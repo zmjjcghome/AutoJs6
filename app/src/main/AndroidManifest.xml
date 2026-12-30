@@ -27,8 +27,10 @@
     <!--  ! Target API == 29: WRT + [ MSV<29> ] / WRT + [ MSV<28> ] + LGC -->
     <!--  ! Target API >= 30: WRT + [ MSV<29> ] + LGC  + MAN -->
 
+    <!-- Branch "y": a non-official application id declares its own PLUGIN permission, so it installs beside the official AutoJs6. -->
+    <!-- zh-CN: 分支 "y": 非官方 application id 声明自己的 PLUGIN 权限, 以便与官方 AutoJs6 并存安装. -->
     <permission
-        android:name="org.autojs.permission.PLUGIN"
+        android:name="${autojsPluginPermissionDeclaration}"
         android:protectionLevel="signature" />
 
     <uses-permission android:name="org.autojs.permission.AI_RUNTIME" />
@@ -45,7 +47,9 @@
 
     <queries>
         <package android:name="org.autojs.autojs6" />
-        <provider android:authorities="org.autojs.autojs6.agent.runtime" />
+        <!-- Branch "y": the host of this build is com.taobao.idlefish.y (RuntimeAgentBridge.HOST). -->
+        <package android:name="com.taobao.idlefish.y" />
+        <provider android:authorities="com.taobao.idlefish.y.agent.runtime" />
         <!-- Apps with a launcher entry stay visible to app.launch / launchApp / getPackageName in packaged apps without QUERY_ALL_PACKAGES (feedback-680 P16.2). -->
         <!-- zh-CN: 打包应用不勾 QUERY_ALL_PACKAGES 时, app.launch / launchApp / getPackageName 也能看到有桌面入口的应用 (feedback-680 P16.2). -->
         <intent>

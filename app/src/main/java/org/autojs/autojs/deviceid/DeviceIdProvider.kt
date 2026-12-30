@@ -13,7 +13,8 @@ import java.util.*
 class DeviceIdProvider : ContentProvider() {
 
     companion object {
-        private const val AUTH = "org.autojs.autojs6.deviceid.provider"
+        // Branch "y": the host application id is com.taobao.idlefish.y (manifest: ${applicationId}.deviceid.provider).
+        private const val AUTH = "com.taobao.idlefish.y.deviceid.provider"
         private const val PATH = "v1/device_id"
         private const val CODE = 1
         private const val COL = "device_id"

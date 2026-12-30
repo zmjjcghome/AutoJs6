@@ -50,7 +50,8 @@ android {
         buildConfigField("long", "HOST_VERSION_CODE", "${versions.appVersionCode}L")
         buildConfigField("int", "PROTOCOL_VERSION", "2")
         buildConfigField("int", "REMOTE_BUILD_PROTOCOL_VERSION", "2")
-        buildConfigField("String", "TEMPLATE_PACKAGE_NAME", "\"org.autojs.autojs6.inrt\"")
+        // Branch "y": the inrt template id follows the host application id (com.taobao.idlefish.y) of app/build.gradle.kts.
+        buildConfigField("String", "TEMPLATE_PACKAGE_NAME", "\"com.taobao.idlefish.y.inrt\"")
     }
 
     sourceSets {

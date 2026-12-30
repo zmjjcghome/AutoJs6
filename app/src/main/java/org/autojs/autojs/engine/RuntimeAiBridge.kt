@@ -337,7 +337,8 @@ internal class RuntimeAiBridge(private val context: Context) : Closeable {
         val methods = setOf("open", "start", "poll", "ack", "cancel", "close")
         val operations = setOf("ask", "chat", "stream", "session", "catalog", "session.ask", "session.chat",
             "session.stream", "session.close", "hasAccess", "requestAccess")
-        private const val HOST_PACKAGE = "org.autojs.autojs6"
+        // Branch "y": the host application id of this build (appApplicationId in app/build.gradle.kts).
+        private const val HOST_PACKAGE = "com.taobao.idlefish.y"
         private const val DEFAULT_TIMEOUT = 120_000L
         private const val MAX_QUEUE_BYTES = 8 * 1024 * 1024
         private fun failure(code: String, message: String = "AI plugin request failed ($code)") = AiPluginRouteException(code, message)

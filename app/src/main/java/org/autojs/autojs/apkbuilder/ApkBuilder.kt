@@ -456,7 +456,8 @@ constructor(
         const val ICON_RES_DIR = "mipmap"
         const val LIBRARY_DIR = "lib"
         const val TEMPLATE_APK_NAME = "template.apk"
-        const val INRT_APP_ID = "org.autojs.autojs6.inrt"
+        // Branch "y": the template id follows the host application id (appApplicationId + ".inrt").
+        const val INRT_APP_ID = "com.taobao.idlefish.y.inrt"
 
         @Volatile
         private var registeredRemoteBuildBackend: RemoteBuildBackend? = null

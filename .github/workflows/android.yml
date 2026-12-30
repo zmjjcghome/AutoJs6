@@ -2,9 +2,12 @@ name: Android CI
 
 on:
   push:
-    branches: [ "master" ]
+    # Branch "y" (custom build): com.taobao.idlefish.y, builds and uploads its own APKs.
+    # zh-CN: 分支 "y" (自定义构建): 包名为 com.taobao.idlefish.y, 同样编译并上传 APK.
+    branches: [ "master", "y" ]
   pull_request:
     branches: [ "master" ]
+  workflow_dispatch:
 
 permissions:
   contents: read

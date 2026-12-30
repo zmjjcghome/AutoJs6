@@ -51,7 +51,7 @@ object EpubPluginHost {
     private val packagedHost = createHost(EpubActions.PACKAGED_SERVICE_ACTION, EpubActions.PACKAGED_PERMISSION)
 
     internal fun isPackaged(context: Context): Boolean =
-        context.packageName != "org.autojs.autojs6" || context.checkSelfPermission(EpubActions.PLUGIN_PERMISSION) != PackageManager.PERMISSION_GRANTED
+        context.packageName != "com.taobao.idlefish.y" || context.checkSelfPermission(EpubActions.PLUGIN_PERMISSION) != PackageManager.PERMISSION_GRANTED
 
     private fun hostFor(context: Context) = if (isPackaged(context)) packagedHost else signedHost
 

@@ -22,7 +22,8 @@ internal enum class PdfEntry(val serviceAction: String, val permission: String, 
     companion object {
 
         /** Package name of the AutoJs6 host. zh-CN: AutoJs6 宿主的包名. */
-        const val HOST_PACKAGE_NAME = "org.autojs.autojs6"
+        /** Package name of the AutoJs6 host (branch "y": com.taobao.idlefish.y). zh-CN: AutoJs6 宿主的包名 (分支 "y" 为 com.taobao.idlefish.y). */
+        const val HOST_PACKAGE_NAME = "com.taobao.idlefish.y"
 
         /**
          * The entry of a caller named [packageName] that holds the signature permission when [pluginPermissionGranted].

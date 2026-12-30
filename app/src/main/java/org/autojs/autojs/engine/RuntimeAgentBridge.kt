@@ -83,7 +83,8 @@ internal class RuntimeAgentBridge(
     }
 
     companion object {
-        const val HOST = "org.autojs.autojs6"
+        // Branch "y": the host application id of this build (appApplicationId in app/build.gradle.kts).
+        const val HOST = "com.taobao.idlefish.y"
         val methods = setOf("open", "start", "poll", "ack", "cancel", "release", "close", "context", "result", "hasAccess", "requestAccess")
         val operations = setOf("run", "get", "list", "catalog", "presets", "status", "run.respond", "run.confirm", "run.cancel", "run.release")
         internal fun string(value: JsonElement): String { require(value.isJsonPrimitive && value.asJsonPrimitive.isString); return value.asString }

@@ -49,7 +49,8 @@ internal class RuntimeAgentRemote(private val context: Context) : Closeable {
         .resolveTrustInfo(context, RuntimeAgentBridge.HOST).isOfficial
 
     companion object {
-        const val AUTHORITY = "org.autojs.autojs6.agent.runtime"
+        // Branch "y": follows the host application id (RuntimeAgentBridge.HOST; app/src/app and main manifests).
+        const val AUTHORITY = "com.taobao.idlefish.y.agent.runtime"
         const val PERMISSION = "org.autojs.permission.AGENT_RUNTIME"
         const val ACCESS_ACTIVITY = "org.autojs.autojs.engine.RuntimeAgentAccessActivity"
     }

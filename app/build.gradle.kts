@@ -25,6 +25,23 @@ plugins {
 
 val globalApplicationId = "org.autojs.autojs6"
 
+// Branch "y" (custom build): a distinct application id, base package name com.taobao.idlefish plus ".y", so this build
+// installs beside the official AutoJs6 (org.autojs.autojs6). The code namespace stays globalApplicationId, so the sources,
+// the generated R class and the plugin contracts do not move; only the installed package id (and the authorities derived
+// from it) changes.
+// zh-CN: 分支 "y" (自定义构建): 独立的 application id, 基础包名 com.taobao.idlefish 加 ".y", 可与官方 AutoJs6 (org.autojs.autojs6) 并存安装.
+// 代码命名空间仍为 globalApplicationId, 因此源码, 生成的 R 类及插件契约均不变, 仅变更已安装的包名 (及其派生的 authority).
+val appApplicationId = "com.taobao.idlefish.y"
+val autojsPluginPermission = "org.autojs.permission.PLUGIN"
+
+// A non-official application id (branch "y") declares its own PLUGIN permission, so it can be installed beside the
+// official AutoJs6 (which declares org.autojs.permission.PLUGIN): two packages defining the same signature permission
+// with different certificates fail to install together (see commit 2f181b9a6, "Route plugin permission declaration by app id").
+// zh-CN: 非官方 application id (分支 "y") 声明自己的 PLUGIN 权限, 以便与官方 AutoJs6 (声明 org.autojs.permission.PLUGIN) 并存安装:
+// 两个使用不同证书的包声明同名 signature 权限时无法同时安装 (参见提交 2f181b9a6).
+fun autojsPluginPermissionDeclarationFor(applicationId: String) =
+    if (applicationId == globalApplicationId) autojsPluginPermission else "$applicationId.permission.PLUGIN"
+
 // The FileProvider authority of each build goes into the manifest placeholder "authorities" and into this
 // BuildConfig field from the same value, so AppFileProvider builds Uris for the provider the app declares.
 val buildConfigFieldNameFileProviderAuthority = "FILE_PROVIDER_AUTHORITY"
@@ -1149,7 +1166,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = applicationId
+        applicationId = appApplicationId
 
         minSdk = versions.sdkVersionMin
         targetSdk = versions.sdkVersionTarget
@@ -1177,7 +1194,7 @@ android {
         javaCompileOptions {
             annotationProcessorOptions {
                 mapOf(
-                    "resourcePackageName" to (this@defaultConfig.applicationId ?: globalApplicationId),
+                    "resourcePackageName" to globalApplicationId,
                     "androidManifestFile" to ("$projectDir/src/main/AndroidManifest.xml")
                 ).let { arguments(it) }
             }
@@ -1226,7 +1243,7 @@ android {
             versionName = versions.appVersionName
             buildConfigField("String", "CHANNEL", "\"$flavorNameApp\"")
             buildConfigField("boolean", buildConfigFieldNameIsInrt, "false")
-            val authorities = "org.autojs.autojs6.fileprovider"
+            val authorities = "$appApplicationId.fileprovider"
             buildConfigField("String", buildConfigFieldNameFileProviderAuthority, "\"$authorities\"")
             manifestPlaceholders.putAll(
                 mapOf(
@@ -1235,6 +1252,7 @@ android {
                     "intentCategory" to "android.intent.category.LAUNCHER",
                     "intentCategoryInrt" to "android.intent.category.DEFAULT",
                     "authorities" to authorities,
+                    "autojsPluginPermissionDeclaration" to autojsPluginPermissionDeclarationFor(appApplicationId),
                     "icon" to "@mipmap/ic_app_launcher_adaptive",
                 )
             )
@@ -1251,7 +1269,7 @@ android {
 
             buildConfigField("String", "CHANNEL", "\"$flavorNameInrt\"")
             buildConfigField("boolean", buildConfigFieldNameIsInrt, "true")
-            val authorities = "org.autojs.autojs6.$flavorNameInrt.fileprovider"
+            val authorities = "$appApplicationId.$flavorNameInrt.fileprovider"
             buildConfigField("String", buildConfigFieldNameFileProviderAuthority, "\"$authorities\"")
 
             manifestPlaceholders.putAll(
@@ -1261,6 +1279,7 @@ android {
                     "intentCategory" to "android.intent.category.DEFAULT",
                     "intentCategoryInrt" to "android.intent.category.LAUNCHER",
                     "authorities" to authorities,
+                    "autojsPluginPermissionDeclaration" to autojsPluginPermissionDeclarationFor("$appApplicationId.$flavorNameInrt"),
                     "icon" to "@mipmap/ic_launcher",
                 )
             )
@@ -2040,14 +2059,14 @@ tasks.register("generateRuntimeKit") {
                     appendLine("  \"schemaVersion\": 1,")
                     appendLine("  \"runtimeKitId\": ${runtimeKitId.toJsonLiteral()},")
                     appendLine("  \"host\": {")
-                    appendLine("    \"packageName\": ${globalApplicationId.toJsonLiteral()},")
+                    appendLine("    \"packageName\": ${appApplicationId.toJsonLiteral()},")
                     appendLine("    \"versionName\": ${versionName.toJsonLiteral()},")
                     appendLine("    \"versionCode\": $versionCode,")
                     appendLine("    \"gitSha\": ${gitSha.toJsonLiteral()}")
                     appendLine("  },")
                     appendLine("  \"template\": {")
                     appendLine("    \"fileName\": \"template.apk\",")
-                    appendLine("    \"packageName\": ${("$globalApplicationId.$flavorNameInrt").toJsonLiteral()},")
+                    appendLine("    \"packageName\": ${("$appApplicationId.$flavorNameInrt").toJsonLiteral()},")
                     appendLine("    \"sha256\": ${templateSha256.toJsonLiteral()},")
                     appendLine("    \"sizeBytes\": ${templateOut.length()},")
                     appendLine("    \"variant\": ${variantName.toJsonLiteral()},")
