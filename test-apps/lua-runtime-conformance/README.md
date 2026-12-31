@@ -56,9 +56,9 @@ both observable receipt branches and apply the same cleanup requirements.
 
 `FakeLuaConformanceControlService` is an exported, test-only Binder service in
 the same `:lua_runtime` process as INFO and runtime services. It is protected by
-`org.autojs.permission.PLUGIN`, and every method additionally verifies the
+`com.taobao.idlefish.y.permission.PLUGIN`, and every method additionally verifies the
 host UID, package ownership, and matching signature. Its action is
-`org.autojs.plugin.lua.runtime.fake.CONTROL`; tests should bind it by explicit
+`com.taobao.idlefish.y.plugin.lua.runtime.fake.CONTROL`; tests should bind it by explicit
 component and retain that binding for the whole scenario.
 
 Control operations are serialized. `selectScenario(metadataValue)` accepts only

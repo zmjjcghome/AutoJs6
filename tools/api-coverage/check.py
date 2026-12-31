@@ -104,7 +104,7 @@ def deferred_members(baseline, rows, policy):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", type=Path, default=HERE.parents[1])
-    parser.add_argument("--documentation", type=Path, help="AutoJs6-Documentation checkout (default: AUTOJS6_DOCUMENTATION_ROOT, else the sibling directory)")
+    parser.add_argument("--documentation", type=Path, help="Idlefish6-Documentation checkout (default: IDLEFISH6_DOCUMENTATION_ROOT, else the sibling directory)")
     parser.add_argument("--declarations", type=Path)
     parser.add_argument("--ace", type=Path)
     parser.add_argument("--typescript", type=Path, help="Optional TypeScript compiler module; defaults to Ace's bundled compiler")
@@ -126,8 +126,8 @@ def main():
                         help="With --write-pending-baseline: also write pending cells the baseline does not list (register them as a pending decision)")
     parser.add_argument("--pending-decision", metavar="TEXT", action="append", default=[],
                         help="With --write-pending-baseline: add a board decision that allows new cells to the baseline's decisions (repeatable)")
-    parser.add_argument("--node", type=Path, help="Node runtime checkout for --matrix (default: sibling AutoJs6-Plugin-NodeJs-Runtime)")
-    parser.add_argument("--bun", type=Path, help="Bun runtime checkout for --matrix (default: sibling AutoJs6-Plugin-Bun-Runtime)")
+    parser.add_argument("--node", type=Path, help="Node runtime checkout for --matrix (default: sibling Idlefish6-Plugin-NodeJs-Runtime)")
+    parser.add_argument("--bun", type=Path, help="Bun runtime checkout for --matrix (default: sibling Idlefish6-Plugin-Bun-Runtime)")
     parser.add_argument("--docs-support", action="store_true",
                         help="Also build runtime-matrix.json and fail when a documentation runtime support table differs from it, or a module root or returned object "
                              "has none (MATRIX.md is compared only with --matrix)")
@@ -136,9 +136,9 @@ def main():
         parser.error("--write-matrix needs the Ace column of MATRIX.md; drop --skip-ace (--matrix --skip-ace reports MATRIX.md as skipped)")
     host = args.host.resolve()
     siblings = host.parent
-    docs = (args.documentation or Path(os.environ.get("AUTOJS6_DOCUMENTATION_ROOT") or siblings / "AutoJs6-Documentation")).resolve()
-    declarations = (args.declarations or siblings / "AutoJs6-TypeScript-Declarations").resolve()
-    ace = (args.ace or siblings / "AutoJs6-Plugin-Ace-Editor").resolve()
+    docs = (args.documentation or Path(os.environ.get("IDLEFISH6_DOCUMENTATION_ROOT") or siblings / "Idlefish6-Documentation")).resolve()
+    declarations = (args.declarations or siblings / "Idlefish6-TypeScript-Declarations").resolve()
+    ace = (args.ace or siblings / "Idlefish6-Plugin-Ace-Editor").resolve()
     output = (args.output or host / "build/reports/api-coverage").resolve()
     output.mkdir(parents=True, exist_ok=True)
     policy = json.loads((HERE / "policy.json").read_text(encoding="utf-8"))
@@ -210,8 +210,8 @@ def main():
         args.matrix = True
     if args.matrix or args.write_matrix or args.docs_support:
         import runtime_matrix
-        node = (args.node or siblings / "AutoJs6-Plugin-NodeJs-Runtime").resolve()
-        bun = (args.bun or siblings / "AutoJs6-Plugin-Bun-Runtime").resolve()
+        node = (args.node or siblings / "Idlefish6-Plugin-NodeJs-Runtime").resolve()
+        bun = (args.bun or siblings / "Idlefish6-Plugin-Bun-Runtime").resolve()
         typescript = args.typescript.resolve() if args.typescript else runtime_matrix.default_typescript(ace)
         surfaces = json.loads((output / "surfaces.json").read_text(encoding="utf-8"))
         surfaces["rows"] += returned_surfaces

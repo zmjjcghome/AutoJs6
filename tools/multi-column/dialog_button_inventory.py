@@ -594,7 +594,7 @@ def elsewhere(inv):
 
 
 def short(path):
-    for prefix, mark in (("app/src/app/java/org/autojs/autojs/", "A/"), ("app/src/main/java/org/autojs/autojs/", "M/")):
+    for prefix, mark in (("app/src/app/java/com/taobao/idlefish/y/", "A/"), ("app/src/main/java/com/taobao/idlefish/y/", "M/")):
         if path.startswith(prefix):
             return mark + path[len(prefix):]
     return path

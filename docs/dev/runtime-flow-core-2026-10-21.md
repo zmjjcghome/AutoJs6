@@ -8,7 +8,7 @@ This batch delivers **22 of the 52 registered Flow root method names**, plus the
 
 - Roots: wait/waitAsync/waitUntil/waitWhile, whenPresent/repeatUntil, waitForStable/waitForVisible/waitForHidden/waitForGone, waitForActivity/waitForPackage, sleep/delay, run/of, all/race/any, cancelAll/defaults/trace.
 - Chains: Promise adoption, then/catch/else/finally/map/run/filter/peek, waits, sleep/delay, timeout/retry, whenPresent/repeatUntil, cancel and toPromise. Chains can fork; cancelling one branch preserves a live sibling.
-- Node main threads and CJS/ESM/nested Workers use flow/autojs6:flow and explicit $autojs.flow. Bun uses host.flow. Callbacks and timers stay in the importing JS runtime. AsyncLocalStorage preserves child ownership across await; late children of cancelled callbacks are cancelled immediately.
+- Node main threads and CJS/ESM/nested Workers use flow/idlefish6:flow and explicit $idlefish.flow. Bun uses host.flow. Callbacks and timers stay in the importing JS runtime. AsyncLocalStorage preserves child ownership across await; late children of cancelled callbacks are cancelled immediately.
 - Stateless host queries return plain node snapshots and observed foreground components. Flow retains no Android node handles across responses. Malformed fields and regexes reject instead of broadening a query.
 - Local callbacks/combinators need no host grant. UI queries require Node accessibility or Bun's existing, default-off accessibility.control and the calling application's bound Android service. Unavailable services cannot make hidden waits succeed. Recovery does not grant permissions or open Settings.
 - Bun retains the ordinary 1024-call budget, four concurrent transport calls, size limits and per-call deadlines. One UI sample uses at least start/poll. Native Bun bytes and its Android/ABI matrix were not changed.
@@ -27,7 +27,7 @@ The remaining 30 registered root names are: `waitThenClick`, `clickWait`, `waitT
 | Bun Runtime | 0.17.0 / 283 | `4dd3cfeb2418c6810db3c330ec5ece82404b5343` |
 | Ace Editor | 2.37.0 / 318 | `ed523116af3a60e3e2efabb66a5bac0b2c47f993` |
 | Offline Docs | 6.8.35 / 197 | `82dba3f53271316b8b0224bd52f49b2a5af3e116` |
-| APK Builder Template | 1.2.22+autojs6-6.8.0 / 574101 | `753aaae8fba55053ed7800908d19c4873ab1be52` |
+| APK Builder Template | 1.2.22+idlefish6-6.8.0 / 574101 | `753aaae8fba55053ed7800908d19c4873ab1be52` |
 | Documentation | revision 156 | `2a499dac3e8b63ce623135db5290b9754832f05f` |
 | TypeScript Declarations | 4.75.0 | `ff128fc69117472d510deecad5ff45d9c7dca8b5` |
 
@@ -36,10 +36,10 @@ The Builder repository build is 100; its paired Android code is 574101. The host
 Runtime Kit:
 
 ```text
-autojs6-runtime-v6.8.0+5741-643c6de26c87f836fdb4cdd8a9359481ed4678c7-arm64-v8a
+idlefish6-runtime-v6.8.0+5741-643c6de26c87f836fdb4cdd8a9359481ed4678c7-arm64-v8a
 ```
 
-Preserved directory: `AutoJs6-Plugin-APK-Builder-Template/.bak/runtime-flow-core-20261021/kit-5741`.
+Preserved directory: `Idlefish6-Plugin-APK-Builder-Template/.bak/runtime-flow-core-20261021/kit-5741`.
 
 Template SHA-256: `acc3f6db632cb0627c5f32fbb333f37ed1f11b2df6be454a9ef8cd964328e0ee`.
 
@@ -90,7 +90,7 @@ Both independently signed generated applications were built on each device throu
 
 Redmi was completed first. Its six original APKs were restored, including host build 5352, SHA-256 `da00c5b7406572a9f66710b376a890c92a34c41854ac95d19f918f17a9041dba`. Its originally enabled host accessibility service was rebound.
 
-Only after Redmi restoration and fresh idle checks was Xiaomi backed up. Its eight originals were restored, including host build 5679, SHA-256 `0e709c94f91c779534b811aaadba3ce89aeac14f34b9b0b28215fe7dc62b1f2b`. Its host accessibility service was originally disabled and remains disabled; the original AutoJs4/Macaw service list was preserved. No earlier Speech/Mail snapshot was used to overwrite this takeover state.
+Only after Redmi restoration and fresh idle checks was Xiaomi backed up. Its eight originals were restored, including host build 5679, SHA-256 `0e709c94f91c779534b811aaadba3ce89aeac14f34b9b0b28215fe7dc62b1f2b`. Its host accessibility service was originally disabled and remains disabled; the original Idlefish4/Macaw service list was preserved. No earlier Speech/Mail snapshot was used to overwrite this takeover state.
 
 Both devices passed original APK-hash, primary-user permission/flag, tracked settings/volume/app-op, Bun-grant and plugin-selection checks. Owned external files and generated apps were removed; original Ace evidence was restored. Backup APKs and recovery receipts remain in the ignored evidence directory. Do not rerun the old collection/restoration helpers on the restored installations.
 

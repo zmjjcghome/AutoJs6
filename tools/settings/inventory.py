@@ -1,4 +1,4 @@
-"""Inventory of the settings, remembered state and stores of the AutoJs6 host (docs/settings/ROADMAP.md P0.2 - P0.4).
+"""Inventory of the settings, remembered state and stores of the Idlefish6 host (docs/settings/ROADMAP.md P0.2 - P0.4).
 
 Usage:
   py -3.12 -I tools/settings/inventory.py [--host HOST] [--date YYYY-MM-DD]
@@ -43,13 +43,13 @@ from xml.parsers import expat
 
 HERE = Path(__file__).resolve().parent
 HOST = HERE.parents[1]
-SCHEMA = 'autojs6.settings-inventory/v1'
+SCHEMA = 'idlefish6.settings-inventory/v1'
 
 JAVA_ROOT = 'app/src/main/java'
 # The host UI cluster lives in the app flavor source set since docs/inrt-slim/ROADMAP.md P4.3; display paths stay
 # package-relative, so the inventory does not depend on the source set of a file.
 JAVA_ROOTS = (JAVA_ROOT, 'app/src/app/java')
-PACKAGE_ROOT = 'org/autojs/autojs/'
+PACKAGE_ROOT = 'com/taobao/idlefish/y/'
 RES_ROOT = 'app/src/main/res'
 # Resources only the host UI needs live in the app flavor source set since docs/inrt-slim/ROADMAP.md P4.4 / P4.5 (the
 # settings pages, their titles); display paths stay `res/...`, so the inventory does not depend on the source set.
@@ -98,7 +98,7 @@ MANUAL_JSON_FILE_SOURCES = {
 # getSharedPreferences( arguments that no generic rule can resolve: (display path, argument) -> (name, how).
 MANUAL_STORE_NAMES = {
     ('runtime/api/modules/storages/Storages.kt', 'it'): (
-        'autojs.localstorage.*', '`.let` 的接收者是 `LocalStorage.NAME_PREFIX + name`'),
+        'idlefish.localstorage.*', '`.let` 的接收者是 `LocalStorage.NAME_PREFIX + name`'),
 }
 
 # Default preference keys that the sources name through constants whose values do not start with "key_" (so the
@@ -1269,7 +1269,7 @@ def render_inventory(data):
     w('')
     w('- 生成日期: %s, 扫描基线: `%s@%s` (扫描范围内未提交文件 %s 个)' % (
         data['date'], g['branch'], g['commit'], g['dirtyScannedFiles']))
-    w('- 源码路径相对 `org/autojs/autojs/` (`app/src/main/java` 与 app 风味源集 `app/src/app/java`, 后者自 inrt-slim P4.3 起放宿主界面簇; '
+    w('- 源码路径相对 `com/taobao/idlefish/y/` (`app/src/main/java` 与 app 风味源集 `app/src/app/java`, 后者自 inrt-slim P4.3 起放宿主界面簇; '
       '其他包保留 `com/...` 等前缀); 资源路径相对 `app/src/main/`.')
     w('- 引用处只计非注释行; 超过 6 处时只列前 6 处, 完整列表见 JSON 基线.')
     w('- kind: Setting (用户设置), State (记忆型状态, 归 `other`), Cache (缓存, 不可导出), ValueConstant (设置值常量, '

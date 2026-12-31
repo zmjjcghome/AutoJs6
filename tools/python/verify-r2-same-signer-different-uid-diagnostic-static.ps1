@@ -6,10 +6,10 @@ $ErrorActionPreference = 'Stop'
 $repositoryRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $runner = Join-Path $PSScriptRoot 'run-r2-same-signer-different-uid-diagnostic.ps1'
 $consumerRoot = Join-Path $repositoryRoot 'test-apps/python-runtime-api-consumer'
-$testSource = Join-Path $consumerRoot 'src/androidTest/java/org/autojs/plugin/python/runtime/consumer/PythonRuntimeSameSignerDifferentUidAndroidTest.kt'
+$testSource = Join-Path $consumerRoot 'src/androidTest/java/com/taobao/idlefish/y/plugin/python/runtime/consumer/PythonRuntimeSameSignerDifferentUidAndroidTest.kt'
 $manifestSource = Join-Path $consumerRoot 'src/main/AndroidManifest.xml'
 $buildSource = Join-Path $consumerRoot 'build.gradle.kts'
-$providerAidl = Join-Path $repositoryRoot 'plugin-api/python-runtime-api/src/main/aidl/org/autojs/plugin/python/runtime/api/IPythonRuntimeProvider.aidl'
+$providerAidl = Join-Path $repositoryRoot 'plugin-api/python-runtime-api/src/main/aidl/com/taobao/idlefish/y/plugin/python/runtime/api/IPythonRuntimeProvider.aidl'
 
 foreach ($requiredFile in @($runner, $testSource, $manifestSource, $buildSource, $providerAidl)) {
     if (-not (Test-Path -LiteralPath $requiredFile -PathType Leaf)) {
@@ -45,10 +45,10 @@ $requiredRunnerContracts = @(
     '$expectedSerial = ''QV710AF65F''',
     '$expectedDeviceAbi = ''arm64-v8a''',
     '$expectedSignerSha256 = ''2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8''',
-    '$hostPackage = ''org.autojs.autojs6''',
-    '$pluginPackage = ''io.github.supermonster003.autojs6.plugin.python.runtime''',
-    '$consumerPackage = ''org.autojs.plugin.python.runtime.consumer''',
-    '$expectedConsumerTestPackage = ''org.autojs.plugin.python.runtime.consumer.test''',
+    '$hostPackage = ''com.taobao.idlefish.y''',
+    '$pluginPackage = ''io.github.supermonster003.idlefish6.plugin.python.runtime''',
+    '$consumerPackage = ''com.taobao.idlefish.y.plugin.python.runtime.consumer''',
+    '$expectedConsumerTestPackage = ''com.taobao.idlefish.y.plugin.python.runtime.consumer.test''',
     '$consumerTestPackageName = $ConsumerTestPackage',
     '$consumerTestPackageName -cne $expectedConsumerTestPackage',
     '[string] $HostSha256',
@@ -59,7 +59,7 @@ $requiredRunnerContracts = @(
     '[switch] $ConfirmDeviceMutation',
     '$PSNativeCommandUseErrorActionPreference = $false',
     '$runnerComponent = "$consumerTestPackageName/androidx.test.runner.AndroidJUnitRunner"',
-    '$testClass = ''org.autojs.plugin.python.runtime.consumer.PythonRuntimeSameSignerDifferentUidAndroidTest''',
+    '$testClass = ''com.taobao.idlefish.y.plugin.python.runtime.consumer.PythonRuntimeSameSignerDifferentUidAndroidTest''',
     '$testMethod = ''sameSignerDifferentUidIsRejectedAtEveryProviderEntry''',
     '@(''-s'', $script:ExactSerial) + $AdbArguments',
     '@(''install'', ''--user'', ''0'', ''-t'', $Artifact.Path)',
@@ -125,7 +125,7 @@ $forbiddenRunnerRegexes = [ordered]@{
     'receipt file write' = '(?im)\b(?:Set-Content|Out-File|Export-Clixml)\b'
     'implicit serial environment mutation' = '(?im)\$env:ANDROID_SERIAL\s*='
     'Android user mutation' = '(?i)(?:\bcreate-user\b|\bremove-user\b|[''"]user[''"]\s*,\s*[''"](?:create|remove)[''"])'
-    'instrumentation opt-in argument' = 'autojs\.python\.'
+    'instrumentation opt-in argument' = 'idlefish\.python\.'
 }
 foreach ($entry in $forbiddenRunnerRegexes.GetEnumerator()) {
     if ($runnerText -match $entry.Value) {
@@ -326,9 +326,9 @@ if ($artifactHashPins -ne 4 -or $artifactSignerPins -ne 4) {
 $requiredTestContracts = @(
     'class PythonRuntimeSameSignerDifferentUidAndroidTest',
     'fun sameSignerDifferentUidIsRejectedAtEveryProviderEntry()',
-    'TARGET_PACKAGE = "org.autojs.plugin.python.runtime.consumer"',
-    'HOST_PACKAGE = "org.autojs.autojs6"',
-    'REAL_PLUGIN_PACKAGE = "io.github.supermonster003.autojs6.plugin.python.runtime"',
+    'TARGET_PACKAGE = "com.taobao.idlefish.y.plugin.python.runtime.consumer"',
+    'HOST_PACKAGE = "com.taobao.idlefish.y"',
+    'REAL_PLUGIN_PACKAGE = "io.github.supermonster003.idlefish6.plugin.python.runtime"',
     'assertEquals("Instrumentation must execute as the consumer target UID", targetUid, Process.myUid())',
     'val targetUidPackages = packageManager.getPackagesForUid(targetUid)?.toSet().orEmpty()',
     'assertTrue("Consumer UID does not own its target package", targetPackage in targetUidPackages)',
@@ -407,8 +407,8 @@ $manifestQueryPackages = @(
     ) | ForEach-Object { $_.Groups[1].Value }
 )
 $expectedManifestQueries = @(
-    'org.autojs.autojs6',
-    'io.github.supermonster003.autojs6.plugin.python.runtime'
+    'com.taobao.idlefish.y',
+    'io.github.supermonster003.idlefish6.plugin.python.runtime'
 )
 if (
     [string]::Join(',', @($manifestQueryPackages | Sort-Object)) -cne
@@ -417,7 +417,7 @@ if (
     $violations.Add("consumer manifest query allowlist drifted: $($manifestQueryPackages -join ',')")
 }
 foreach ($manifestContract in @(
-    '<uses-permission android:name="org.autojs.permission.PLUGIN" />',
+    '<uses-permission android:name="com.taobao.idlefish.y.permission.PLUGIN" />',
     'android:testOnly="true"',
     'android:allowBackup="false"',
     'android:usesCleartextTraffic="false"'
@@ -428,8 +428,8 @@ foreach ($manifestContract in @(
 }
 
 foreach ($buildContract in @(
-    'namespace = "org.autojs.plugin.python.runtime.consumer"',
-    'applicationId = "org.autojs.plugin.python.runtime.consumer"',
+    'namespace = "com.taobao.idlefish.y.plugin.python.runtime.consumer"',
+    'applicationId = "com.taobao.idlefish.y.plugin.python.runtime.consumer"',
     'testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"',
     'assembleDebugAndroidTest',
     'python-runtime-api-debug.aar',

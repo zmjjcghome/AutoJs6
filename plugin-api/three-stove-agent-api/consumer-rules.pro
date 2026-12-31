@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.three.stove.agent.api.** { *; }
--dontwarn org.autojs.plugin.three.stove.agent.api.**
+-keep class com.taobao.idlefish.y.plugin.three.stove.agent.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.three.stove.agent.api.**

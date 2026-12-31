@@ -1,11 +1,11 @@
 """Device check of the wide-screen layout of the file manager (docs/explorer/ROADMAP.md P4.2 - P4.4, D7, T10 - T12).
 
-    py -3.12 -I tools/explorer/device_wide_layout_check.py SERIAL [--apk PATH] [--package org.autojs.autojs6]
+    py -3.12 -I tools/explorer/device_wide_layout_check.py SERIAL [--apk PATH] [--package com.taobao.idlefish.y]
         [--values values-zh] [--locale ar] [--orientations portrait,landscape] [--shots DIR] [--prefix p4-tablet]
         [--dialogs access,backups,favorites] [--no-chooser]
 
 Preconditions:
-  - a debug build of AutoJs6 with the P4 changes, installed or passed with --apk (install -r keeps the data); run-as
+  - a debug build of Idlefish6 with the P4 changes, installed or passed with --apk (install -r keeps the data); run-as
     reads the working directory from the preferences;
   - all files access already granted (the list of the working directory shows), no system dialog pending;
   - --values names the res/values directory whose strings the app shows (values-zh for a Simplified Chinese device);
@@ -298,7 +298,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("serial")
     parser.add_argument("--apk")
-    parser.add_argument("--package", default="org.autojs.autojs6")
+    parser.add_argument("--package", default="com.taobao.idlefish.y")
     parser.add_argument("--values", default="values")
     parser.add_argument("--locale")
     parser.add_argument("--orientations", default="portrait,landscape")

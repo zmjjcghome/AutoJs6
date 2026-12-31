@@ -23,14 +23,14 @@ import sys
 import time
 
 DEVICE_DIR = "/sdcard/Download/aj6-imgui-check"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
-PACKAGE = "org.autojs.autojs6"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
+PACKAGE = "com.taobao.idlefish.y"
 MARK = "AJ6IMGUI"
 LOG_TAIL = 50000
 
 SCRIPT = r"""
 var MARK = 'AJ6IMGUI';
-var PKG = 'io.github.supermonster003.autojs6.plugin.imgui';
+var PKG = 'io.github.supermonster003.idlefish6.plugin.imgui';
 var failed = 0;
 
 function report(name, ok, detail) {

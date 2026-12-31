@@ -22,7 +22,7 @@ package path. Every row needs a human look before it becomes an appendix B decis
 report: the fields of (a) other than weak references (Android Context included), the registries of (c)
 and the files of (b) that call registerReceiver / bindService / addIdleHandler / Looper.prepare or
 create a WebView. Reasons already written for a key are kept, new keys get the reason TODO.
-app/src/test/java/org/autojs/autojs/memory/StaticReferenceScanner.kt implements the same rules and
+app/src/test/java/com/taobao/idlefish/y/memory/StaticReferenceScanner.kt implements the same rules and
 StaticReferenceGuardTest checks that both give the same rows.
 
 --bridge (docs/memory-phase2/ROADMAP.md P0.5 / T7) writes static-audit-bridge-<date>.md to
@@ -165,7 +165,7 @@ def categories(type_text, imports):
             found.add("ScriptEngine")
         elif name in RHINO_SCOPE_TYPES:
             found.add("Scriptable")
-        elif name == "AutoJsContext" or (name == "Context" and qualified.startswith("org.mozilla.javascript")):
+        elif name == "IdlefishContext" or (name == "Context" and qualified.startswith("org.mozilla.javascript")):
             found.add("RhinoContext")
         elif name == "Context":
             found.add("AndroidContext")
@@ -344,7 +344,7 @@ def audit():
         text = file.read_text(encoding="utf-8", errors="replace")
         kotlin = file.suffix == ".kt"
         code = strip_code(text, kotlin)
-        relative = file.relative_to(source / "org" / "autojs" / "autojs").as_posix() if (source / "org" / "autojs" / "autojs") in file.parents else file.relative_to(source).as_posix()
+        relative = file.relative_to(source / "org" / "idlefish" / "idlefish").as_posix() if (source / "org" / "idlefish" / "idlefish") in file.parents else file.relative_to(source).as_posix()
         imports = imports_of(text)
         statics += kotlin_statics(relative, code, imports) if kotlin else java_statics(relative, code, imports)
         for name, register, release in PAIRS:
@@ -381,7 +381,7 @@ GUARD_CALLS = ("registerReceiver", "bindService", "WebView(", "addIdleHandler", 
 GUARD_HEADER = """\
 # Static reference guard whitelist (docs/memory/ROADMAP.md T7 / T8, P4.3; docs/memory-phase2/ROADMAP.md T7, P4.1)
 #
-# Read by app/src/test/java/org/autojs/autojs/memory/StaticReferenceGuardTest.kt (part of :app:testAppDebugUnitTest).
+# Read by app/src/test/java/com/taobao/idlefish/y/memory/StaticReferenceGuardTest.kt (part of :app:testAppDebugUnitTest).
 # Every process-level reference the guard finds in app/src/main/java and app/src/app/java needs a line here with a reason:
 #   field   a Java static field or a Kotlin object / companion object / top-level property whose type mentions
 #           ScriptRuntime, ScriptEngine, a Rhino Scriptable or Context, Activity, View, Fragment, Dialog, an Android
@@ -393,7 +393,7 @@ GUARD_HEADER = """\
 #   manual  an appendix B.1 entry the text scan does not report (instance fields of process singletons, event buses);
 #           written by hand, the test only checks that the file still declares the name
 #
-# Columns: kind | path under org/autojs/autojs/ | name | detail | reason | note. The first four columns of field and
+# Columns: kind | path under com/taobao/idlefish/y/ | name | detail | reason | note. The first four columns of field and
 # call lines are generated. After adding, removing or retyping such a reference run
 #     py -3.12 -I tools/memory/static_audit.py --guard
 # It keeps the reason and note of every existing key, drops keys that are gone and adds new keys with the reason TODO;
@@ -517,7 +517,7 @@ def markdown(date, head, files, statics, pairs):
         "Text scan with comments and strings blanked; types come from declarations (Kotlin types without an annotation are "
         "inferred from a constructor call and marked `inferred`). Ownership is guessed from the package path "
         "(`script`: runtime / execution / core script modules, `page`: ui, otherwise `process`). Paths are relative to "
-        "`org/autojs/autojs/` unless they start elsewhere. Every row needs a human review before it becomes an appendix B decision.",
+        "`com/taobao/idlefish/y/` unless they start elsewhere. Every row needs a human review before it becomes an appendix B decision.",
         "",
         "## Summary",
         "",
@@ -572,7 +572,7 @@ BRIDGE_GROUPS = (
     ("Lua", ("engine/Lua", "core/plugin/lua/")),
     ("Python", ("engine/Python", "core/plugin/python/")),
     ("Shared plugin base (AidlPluginHost, leases, wake, host broker)", ("core/plugin/hostbroker/", "core/plugin/*")),
-    ("Other engine/ (Rhino, AutoJs4, JVM, agent, modules)", ("engine/",)),
+    ("Other engine/ (Rhino, Idlefish4, JVM, agent, modules)", ("engine/",)),
     ("Other core/plugin/ (plugin hosts outside the five runtimes)", ("core/plugin/",)),
 )
 BRIDGE_PAIRS = [
@@ -622,7 +622,7 @@ def bridge_audit():
     files, statics, untyped, pairs, sticky_reads = [], [], [], [], []
     located = {}
     for file, source in source_files():
-        base = source / "org" / "autojs" / "autojs"
+        base = source / "org" / "idlefish" / "idlefish"
         if base not in file.parents:
             continue
         relative = file.relative_to(base).as_posix()
@@ -680,13 +680,13 @@ def bridge_markdown(date, head, files, statics, untyped, pairs, sticky_reads, gu
     selected = {(row[1], row[2].split("#")[0]) for row in guard if row[0] == "field"}
     reasons = whitelist_reasons()
     reported = [row for row in statics if not constant_like(row)]
-    dirty = git_dirty([str(source / "org" / "autojs" / "autojs" / p) for source in SOURCES for p in ("engine", "core/plugin")])
+    dirty = git_dirty([str(source / "org" / "idlefish" / "idlefish" / p) for source in SOURCES for p in ("engine", "core/plugin")])
     worktree = f" plus uncommitted edits in {len(dirty)} files of the scanned directories (line numbers follow that working tree)" if dirty else ""
     lines = [
         f"# Static audit of the plugin engine bridges {date}",
         "",
         f"Generated by `py -3.12 -I tools/memory/static_audit.py --bridge` at `{head}`{worktree} (docs/memory-phase2/ROADMAP.md P0.5 / T7): "
-        f"{len(files)} Java / Kotlin files under `engine/` and `core/plugin/` of `org/autojs/autojs/` in `app/src/main/java` and `app/src/app/java`, grouped by "
+        f"{len(files)} Java / Kotlin files under `engine/` and `core/plugin/` of `com/taobao/idlefish/y/` in `app/src/main/java` and `app/src/app/java`, grouped by "
         "engine. Same text scan as `static_audit.py` (comments and strings blanked; object bodies on their header line are read "
         "too). Every row needs a human review before it becomes an appendix B decision; dispositions are left to P1-P3.",
         "",

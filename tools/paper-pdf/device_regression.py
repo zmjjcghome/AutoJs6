@@ -40,9 +40,9 @@ import sys
 import time
 from pathlib import Path
 
-HOST = "org.autojs.autojs6"
-RUN_ACTIVITY = f"{HOST}/org.autojs.autojs.external.open.RunIntentActivity"
-PLUGIN = "io.github.supermonster003.autojs6.plugin.three.paper.pdf"
+HOST = "com.taobao.idlefish.y"
+RUN_ACTIVITY = f"{HOST}/com.taobao.idlefish.y.external.open.RunIntentActivity"
+PLUGIN = "io.github.supermonster003.idlefish6.plugin.three.paper.pdf"
 BASE = "/sdcard/Documents/3-Paper PDF"
 FIXTURES = f"{BASE}/fixtures"
 RUNNER = f"{BASE}/runner"
@@ -50,7 +50,7 @@ OUTPUT = f"{BASE}/regression"
 RESULT = f"{OUTPUT}/result.txt"
 OCR_SUMMARY = f"{RUNNER}/ocr-summary.json"
 OCR_WORDS = ("SCANNED", "PAGE", "PAPER", "PDF", "HELLO", "WORLD", "2026")
-DEFAULT_PLUGIN_REPO = Path(__file__).resolve().parents[3] / "AutoJs6-Plugin-Three-Paper-PDF"
+DEFAULT_PLUGIN_REPO = Path(__file__).resolve().parents[3] / "Idlefish6-Plugin-Three-Paper-PDF"
 
 
 def adb(serial, *args, check=True, timeout=300):

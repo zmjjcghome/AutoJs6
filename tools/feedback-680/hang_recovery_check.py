@@ -1,5 +1,5 @@
-"""feedback-680 P14 device checks: what happens to AutoJs6 when its main thread hangs, when the process is stopped (as the
-cached app freezer does) and when the main thread crashes, and whether the process comes back with its "Run on AutoJs6
+"""feedback-680 P14 device checks: what happens to Idlefish6 when its main thread hangs, when the process is stopped (as the
+cached app freezer does) and when the main thread crashes, and whether the process comes back with its "Run on Idlefish6
 startup" tasks (F29, roadmap D18). Runs on any debuggable host build: 6.7.0 / 6.8.x without the watchdog are observed
 (INFO lines), a build with the main thread watchdog of P14.2 / P14.3 is checked (PASS / FAIL).
 
@@ -31,7 +31,7 @@ Steps, in order:
                       then a "restart skipped" report and no third restart.
                    q  watchdog builds only: normal use for --quiet-seconds (default 300): launcher, a few scripts, home,
                       screen off and on; no hang report and the heartbeat overhead.
-  --a11y         enable the accessibility service of AutoJs6 before every new process (force-stop removes it), as most
+  --a11y         enable the accessibility service of Idlefish6 before every new process (force-stop removes it), as most
                  users of automation scripts have it; the system then binds it, which also starts a dead process again.
   --teardown     remove the startup task and the test files (hang reports stay unless --clear-reports).
   --restore DIR  the same, then install the backed up APK again if it differs, check its md5 and put the accessibility
@@ -51,12 +51,12 @@ import sys
 import time
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 FILES = f'/data/user/0/{PKG}/files'
 PREFIX = 'f680-p14-'
-STARTUP_ACTION = 'org.autojs.autojs.action.startup'
-A11Y_SERVICE = f'{PKG}/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher'
+STARTUP_ACTION = 'com.taobao.idlefish.y.action.startup'
+A11Y_SERVICE = f'{PKG}/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher'
 REPORTS = 'hang-reports'
 NL = chr(10)
 RESTART_SLACK = 15
@@ -121,8 +121,8 @@ SETTING = r"""'use strict';
     f.delete();
     let result;
     try {
-        let key = context.getString(org.autojs.autojs6.R.string['key_hang_auto_restart_' + value]);
-        let keys = org.autojs.autojs.core.pref.keys.RunningKeys;
+        let key = context.getString(com.taobao.idlefish.y.R.string['key_hang_auto_restart_' + value]);
+        let keys = com.taobao.idlefish.y.core.pref.keys.RunningKeys;
         keys.HANG_AUTO_RESTART.set(key);
         result = 'setting ' + value + ' ' + keys.hangAutoRestartMillis();
     } catch (e) {
@@ -138,7 +138,7 @@ STATS = r"""'use strict';
     let dir = String(context.getFilesDir().getAbsolutePath()) + '/%PREFIX%';
     let result;
     try {
-        result = 'stats ' + android.os.Process.myPid() + ' ' + org.autojs.autojs.tool.hang.MainThreadWatchdog.INSTANCE.statsLine();
+        result = 'stats ' + android.os.Process.myPid() + ' ' + com.taobao.idlefish.y.tool.hang.MainThreadWatchdog.INSTANCE.statsLine();
     } catch (e) {
         result = 'stats unsupported';
     }
@@ -301,7 +301,7 @@ def run_for_result(serial, name, prefix, timeout=30):
 def launcher_activity(serial):
     out = shell(serial, f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}')
     lines = [line.strip() for line in out.splitlines() if line.strip().startswith(f'{PKG}/') and 'leakcanary' not in line]
-    return lines[0] if lines else f'{PKG}/org.autojs.autojs.ui.main.MainActivity'
+    return lines[0] if lines else f'{PKG}/com.taobao.idlefish.y.ui.main.MainActivity'
 
 
 def wait_for(predicate, timeout, interval=0.5):
@@ -380,12 +380,12 @@ def main_stack_frames(serial, name):
 def enable_a11y(serial):
     shell(serial, f'settings put secure enabled_accessibility_services {A11Y_SERVICE}')
     shell(serial, 'settings put secure accessibility_enabled 1')
-    bound = wait_for(lambda: 'label=AutoJs6' in shell(serial, 'dumpsys accessibility | grep -i "Bound services"'), 20, 1.0)
+    bound = wait_for(lambda: 'label=Idlefish6' in shell(serial, 'dumpsys accessibility | grep -i "Bound services"'), 20, 1.0)
     if not bound:
         shell(serial, 'settings put secure enabled_accessibility_services null')
         time.sleep(1)
         shell(serial, f'settings put secure enabled_accessibility_services {A11Y_SERVICE}')
-        bound = wait_for(lambda: 'label=AutoJs6' in shell(serial, 'dumpsys accessibility | grep -i "Bound services"'), 20, 1.0)
+        bound = wait_for(lambda: 'label=Idlefish6' in shell(serial, 'dumpsys accessibility | grep -i "Bound services"'), 20, 1.0)
     return bool(bound)
 
 

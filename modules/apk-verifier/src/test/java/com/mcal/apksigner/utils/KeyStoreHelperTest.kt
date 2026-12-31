@@ -31,7 +31,7 @@ class KeyStoreHelperTest {
     fun `loads a keytool JKS through the bundled reader`() {
         val keyStore = KeyStoreHelper.loadJks(resource("keystore/keytool-jdk8.jks"), PASSWORD)
         assertEquals("JKS", keyStore.type)
-        assertEquals("AutoJs6JKS", keyStore.provider.name)
+        assertEquals("Idlefish6JKS", keyStore.provider.name)
         assertSampleEntry(keyStore)
     }
 
@@ -49,7 +49,7 @@ class KeyStoreHelperTest {
     fun `loadKeyStore dispatches on the file extension`() {
         assertEquals("JKS", KeyStoreHelper.loadKeyStore(resource("keystore/keytool-jdk8.jks"), PASSWORD).type)
         assertEquals("BKS", KeyStoreHelper.loadKeyStore(resource("keystore/spongy158-bks-v2.bks"), PASSWORD).type)
-        assertTrue(KeyStoreHelper.validateKeystorePassword(resource("keystore/spongy158-bks-v2.bks"), "AutoJs6"))
+        assertTrue(KeyStoreHelper.validateKeystorePassword(resource("keystore/spongy158-bks-v2.bks"), "Idlefish6"))
         assertTrue(!KeyStoreHelper.validateKeystorePassword(resource("keystore/spongy158-bks-v2.bks"), "wrong"))
     }
 
@@ -100,10 +100,10 @@ class KeyStoreHelperTest {
     }
 
     private fun assertSampleEntry(keyStore: KeyStore) {
-        assertEquals(listOf("autojs6"), keyStore.aliases().toList())
-        assertTrue(keyStore.isKeyEntry("autojs6"))
-        assertEquals("RSA", keyStore.getKey("autojs6", PASSWORD).algorithm)
-        assertEquals(SAMPLE_CERTIFICATE_SHA256, sha256(keyStore.getCertificate("autojs6")))
+        assertEquals(listOf("idlefish6"), keyStore.aliases().toList())
+        assertTrue(keyStore.isKeyEntry("idlefish6"))
+        assertEquals("RSA", keyStore.getKey("idlefish6", PASSWORD).algorithm)
+        assertEquals(SAMPLE_CERTIFICATE_SHA256, sha256(keyStore.getCertificate("idlefish6")))
     }
 
     private fun sha256(certificate: Certificate): String =
@@ -115,7 +115,7 @@ class KeyStoreHelperTest {
     }
 
     companion object {
-        private val PASSWORD = "AutoJs6".toCharArray()
+        private val PASSWORD = "Idlefish6".toCharArray()
 
         // The same key + certificate sits in every sample (see docs/dev/evidence/apk-size-p4-bks-20260918.md).
         // zh-CN: 每个样本都是同一对密钥与证书 (见 docs/dev/evidence/apk-size-p4-bks-20260918.md).

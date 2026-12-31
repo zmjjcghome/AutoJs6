@@ -6,7 +6,7 @@
 
 - 设备: Xiaomi 23046RP50C (968e9f18), Android 15 / API 35, arm64-v8a, 页大小 4096.
 - 宿主: master `9526a9ec25` 的 debug 构建 (6.8.0, 5328), 主代码未改动, 仅新增测试与工具.
-- APK Builder 模板: 由同一宿主 `:app:generateRuntimeKit` 生成的 universal Runtime Kit 构建的 debug 插件 (1.0.4+autojs6-6.8.0, 528202). 设备原有模板只支持宿主 5279, 无法用于本轮.
+- APK Builder 模板: 由同一宿主 `:app:generateRuntimeKit` 生成的 universal Runtime Kit 构建的 debug 插件 (1.0.4+idlefish6-6.8.0, 528202). 设备原有模板只支持宿主 5279, 无法用于本轮.
 - 插件: OpenCV 1.1.4 (23), Paddle OCR v3 1.0.5 (48), v4 mobile 1.0.4 (23), v5 1.0.4 (74), v6 small 1.0.4 (27), Rapid OCR PP-OCRv6 1.0.5 (32).
 - 工具: `app/src/androidTest/.../OpenCvOcrPackagingDeviceTest.kt` 只启用指定 OCR 插件后打包, 记录构建结果; `tools/opencv-ocr/verify_packaged_ocr.py` 列出产物原生库, 按字节比对来源, 安装运行并收集结果. 回执位于本地 `build/tmp-opencv-ocr/baseline/<场景>/receipt.json`.
 

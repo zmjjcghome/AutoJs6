@@ -1,6 +1,6 @@
 # Terminal sessions and manager dialogs, 2026-09-17
 
-> Moved out: the built-in terminal this report describes was extracted into the 3-Shell Terminal plugin (`AutoJs6-Plugin-Three-Shell-Terminal`) and removed from the host on 2026-10-01 (plugin roadmap P1.3). The report is kept as historical evidence; the current contract is described in [the terminal plugin protocol](../terminal-plugin-protocol-v1.md).
+> Moved out: the built-in terminal this report describes was extracted into the 3-Shell Terminal plugin (`Idlefish6-Plugin-Three-Shell-Terminal`) and removed from the host on 2026-10-01 (plugin roadmap P1.3). The report is kept as historical evidence; the current contract is described in [the terminal plugin protocol](../terminal-plugin-protocol-v1.md).
 
 Follow-up: [terminal and manager interaction refinements](terminal-manager-refinements-20260917.md) supersede the separate command field and startup-close implementation described here.
 
@@ -25,7 +25,7 @@ The upstream EmulatorView does not replace its emulator when attaching a differe
 - All four managers were opened through the drawer in Chinese. For each, status / control / sessions where applicable were collapsed, settings were collapsed, the gear dialog was opened, all original setting labels were compared with the popup, and controls were restored. Client history placement and the divider rules were checked in screenshots.
 - End-to-end drawer exercise: enable terminal, verify no tips popup, create and enter `/storage/emulated/0/Scripts/Node.js-Test`, type `npm install cheerio` without submitting it, leave, observe exactly one session, create another from the description, observe two sessions, disable, and verify the subtitle disappears. Both separating characters were read back as `0x20` from the UI hierarchy. No npm package download was needed.
 - The terminal manager was also checked with two live sessions: its detail dialog showed directory, PID and elapsed time; closing session 1 left session 2 available to open. A long unsent command was visually checked wrapping across two lines with the new keyboard.
-- Screen color picker description showed Settings; clicking it resumed `io.github.supermonster003.autojs6.plugin.screencolorpicker/.MainActivity`.
+- Screen color picker description showed Settings; clicking it resumed `io.github.supermonster003.idlefish6.plugin.screencolorpicker/.MainActivity`.
 - MCP settings: 235 JVM tests, debug / test APK builds, lint with 0 errors and 11 warnings. Five settings and accessibility device tests passed on API 33 physical and emulator devices; the emulator also passed the settings case in dark mode. Light / dark settings and history screenshots were reviewed. Details are in the plugin ROADMAP.
 - New strings were verified in 11 resource directories, with default / English equality, sorted insertion and ASCII punctuation. Ten-language changelogs and generated Markdown were updated. The previous changelog wording that restricted client history to fully expanded controls was corrected.
 

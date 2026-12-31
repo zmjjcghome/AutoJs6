@@ -53,7 +53,7 @@ Gradle version: 9.5.0
 > Task :app:extractDeepLinksDebug UP-TO-DATE
 
 > Task :app:processDebugMainManifest
-D:\idea-projects\AutoJs6-Plugin-Bun-Runtime\app\src\main\AndroidManifest.xml:14:9-41 Warning:
+D:\idea-projects\Idlefish6-Plugin-Bun-Runtime\app\src\main\AndroidManifest.xml:14:9-41 Warning:
 	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
 The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
 
@@ -74,7 +74,7 @@ x86_64: 2884ee9a0f0828661977b17b08324e640f024585e48357cc3fc24ee700d192df (904205
 Android compatibility: API 33 / Android 13 aligned across runtime lock, version.properties, and README sources
 
 > Task :app:compileDebugJavaWithJavac
-Note: D:\idea-projects\AutoJs6-Plugin-Bun-Runtime\app\src\main\java\io\github\supermonster003\autojs6\plugin\bun\runtime\LocalNetworkSettingsActivity.java uses or overrides a deprecated API.
+Note: D:\idea-projects\Idlefish6-Plugin-Bun-Runtime\app\src\main\java\io\github\supermonster003\idlefish6\plugin\bun\runtime\LocalNetworkSettingsActivity.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:processDebugJavaRes UP-TO-DATE
@@ -100,7 +100,7 @@ x86_64: supervisor 4d44ab8a643f8e72e2964adf5a0d7fad0ced0e8aac86657e19eaf790763b4
 > Task :app:assembleDebug
 
 > Task :app:verifyDebugNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Bun-Runtime\app\build\reports\native-alignment\Debug.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-Bun-Runtime\app\build\reports\native-alignment\Debug.json
 
 > Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
@@ -169,12 +169,12 @@ Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Bu
 > Task :app:generateReleaseRFile
 
 > Task :app:compileReleaseKotlin
-w: file:///D:/idea-projects/AutoJs6-Plugin-Bun-Runtime/app/src/main/java/io/github/supermonster003/autojs6/plugin/bun/runtime/BunExecutionRequest.kt:77:43 'fun get(p0: String!): Any?' is deprecated. Deprecated in Java.
+w: file:///D:/idea-projects/Idlefish6-Plugin-Bun-Runtime/app/src/main/java/io/github/supermonster003/idlefish6/plugin/bun/runtime/BunExecutionRequest.kt:77:43 'fun get(p0: String!): Any?' is deprecated. Deprecated in Java.
 
 > Task :app:javaPreCompileRelease UP-TO-DATE
 
 > Task :app:compileReleaseJavaWithJavac
-Note: D:\idea-projects\AutoJs6-Plugin-Bun-Runtime\app\src\main\java\io\github\supermonster003\autojs6\plugin\bun\runtime\LocalNetworkSettingsActivity.java uses or overrides a deprecated API.
+Note: D:\idea-projects\Idlefish6-Plugin-Bun-Runtime\app\src\main\java\io\github\supermonster003\idlefish6\plugin\bun\runtime\LocalNetworkSettingsActivity.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:mergeReleaseArtProfile UP-TO-DATE
@@ -186,7 +186,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:extractDeepLinksRelease UP-TO-DATE
 
 > Task :app:processReleaseMainManifest
-D:\idea-projects\AutoJs6-Plugin-Bun-Runtime\app\src\main\AndroidManifest.xml:14:9-41 Warning:
+D:\idea-projects\Idlefish6-Plugin-Bun-Runtime\app\src\main\AndroidManifest.xml:14:9-41 Warning:
 	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
 The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
 
@@ -194,8 +194,8 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:processReleaseManifestForPackage
 
 > Task :app:lintReportDebug
-Wrote HTML report to file:///D:/idea-projects/AutoJs6-Plugin-Bun-Runtime/app/build/reports/lint-results-debug.html
-Wrote SARIF report to file:///D:/idea-projects/AutoJs6-Plugin-Bun-Runtime/app/build/reports/lint-results-debug.sarif
+Wrote HTML report to file:///D:/idea-projects/Idlefish6-Plugin-Bun-Runtime/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///D:/idea-projects/Idlefish6-Plugin-Bun-Runtime/app/build/reports/lint-results-debug.sarif
 
 > Task :app:lintDebug
 > Task :app:processReleaseJavaRes UP-TO-DATE
@@ -225,7 +225,7 @@ Wrote SARIF report to file:///D:/idea-projects/AutoJs6-Plugin-Bun-Runtime/app/bu
 > Task :app:assembleRelease
 
 > Task :app:verifyReleaseNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Bun-Runtime\app\build\reports\native-alignment\Release.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-Bun-Runtime\app\build\reports\native-alignment\Release.json
 
 > Task :app:verifyReleaseApkRuntimeIntegrity
 OK app-arm64-v8a-release.apk: arm64-v8a 44a83a9b716a2df09c7c62cfee94f99b4d0b389f9326c6318c4831d888e2a250
@@ -235,7 +235,7 @@ OK zipalign -c -P 16 4 (E:\.android\sdk\build-tools\37.0.0\zipalign.exe)
 
 > Task :app:appendDigestToReleasedFiles
 
-[Incubating] Problems report is available at: file:///D:/idea-projects/AutoJs6-Plugin-Bun-Runtime/build/reports/problems/problems-report.html
+[Incubating] Problems report is available at: file:///D:/idea-projects/Idlefish6-Plugin-Bun-Runtime/build/reports/problems/problems-report.html
 
 BUILD SUCCESSFUL in 3m
 146 actionable tasks: 67 executed, 79 up-to-date

@@ -6,8 +6,8 @@
 
 - 候选: 冻结提交 `3a39de78f05a5237e23a053e89992fa17cbc406f`, 没有修改. 在隔离克隆 `E:/.cache/finale-host-d33` 上构建 (`git clone --shared`, 用 `cp` 放入被忽略的签名配置).
 - 构建之后宿主又有两个文档提交 `2d317cf1f` / `b92a74f63` (归档日期与路线图里的路径). 它们只改 `.changelog/`, `.readme/`, `docs/` 与 `app/src/main/assets-app/doc/` (只加入 app 风味的 assets 目录), 不进打包应用模板, 所以本次的 Kit 与模板插件不受影响.
-- Runtime Kit: `autojs6-runtime-v6.8.1+6642-3a39de78f05a5237e23a053e89992fa17cbc406f-universal`. universal 模板 23,135,463 字节, arm64-v8a 21,915,713 字节.
-- 模板插件 (AutoJs6-Plugin-APK-Builder-Template): `9850ea2`, 只在本地. 版本 1.3.0, build 131, 配对宿主 6.8.1 / 6642. v1.3.0 changelog 的 10 种语言都加了第二步条目 (finale F4).
+- Runtime Kit: `idlefish6-runtime-v6.8.1+6642-3a39de78f05a5237e23a053e89992fa17cbc406f-universal`. universal 模板 23,135,463 字节, arm64-v8a 21,915,713 字节.
+- 模板插件 (Idlefish6-Plugin-APK-Builder-Template): `9850ea2`, 只在本地. 版本 1.3.0, build 131, 配对宿主 6.8.1 / 6642. v1.3.0 changelog 的 10 种语言都加了第二步条目 (finale F4).
 - 验收:
 
 | 项 | 结果 |
@@ -26,14 +26,14 @@
 构建在本机运行 (`BUILD_GATE_LOCAL=1`), 因为 Kit 目录 `app/build/runtime-kit/` 不在工作机回传的范围内, 包门禁也要读本机的 `build/intermediates`. BUILD SUCCESSFUL, 18 分 28 秒:
 
 ```
-./gradlew --no-daemon "-Dorg.gradle.jvmargs=-Xms1g -Xmx12001m -Dfile.encoding=UTF-8 -XX:+UseParallelGC" -Pkotlin.compiler.execution.strategy=in-process -Pautojs.git.sha=3a39de78f05a5237e23a053e89992fa17cbc406f :app:generateRuntimeKit :app:assembleAppDebug :app:assembleAppDebugAndroidTest
+./gradlew --no-daemon "-Dorg.gradle.jvmargs=-Xms1g -Xmx12001m -Dfile.encoding=UTF-8 -XX:+UseParallelGC" -Pkotlin.compiler.execution.strategy=in-process -Pidlefish.git.sha=3a39de78f05a5237e23a053e89992fa17cbc406f :app:generateRuntimeKit :app:assembleAppDebug :app:assembleAppDebugAndroidTest
 ```
 
 每个 ABI 的 Kit `template.apk` 与同一次构建的 `app/build/outputs/apk/inrt/release/inrt-v6.8.1-<abi>.apk` 逐字节相同 (sha256 核对), 所以体积报告直接量后者.
 
 ## 2. 包门禁
 
-`py -3.12 -I tools/size/inrt_gates.py package --apk app/build/runtime-kit/autojs6-runtime-kit-v6.8.1+6642-universal/template.apk`, 3 / 3 通过:
+`py -3.12 -I tools/size/inrt_gates.py package --apk app/build/runtime-kit/idlefish6-runtime-kit-v6.8.1+6642-universal/template.apk`, 3 / 3 通过:
 
 - classes: 2,939 个类, 名单内 179 个. 名单外的类引用名单内的类 0 处; 引用 38 个排除包 0 处.
 - manifest: 49 个组件, 名单外 0 个, 意外的 action 0 个.
@@ -59,7 +59,7 @@ armeabi-v7a 同样 +27,320 字节, x86_64 +27,324, x86 +27,328. `resources.arsc`
 - `runtime-kit/` 换成本次的 universal Kit, 运行 `scripts/sync_version_from_runtime_kit.py runtime-kit`: `runtimeKitId` 改为上面的 id, `VERSION_BUILD` / `PLUGIN_VERSION_BUILD` 为 131 (提交后 `git rev-list --count HEAD` 为 131).
 - 脚本在同一宿主版本上重跑会把 `PLUGIN_RELEASE_SEQ` 从 1 推到 2. 已改回 1: 6642 在 `compat-matrix.json` 里还没有发布条目, 发版时 CI 再运行一次脚本得到 664202. 以后重跑 sync 后都要核对 SEQ.
 - 契约文档 `docs/remote-build-protocol.md` 的统计不变: 用 aapt2 重新统计默认资源 (先在旧 Kit 上校准), 带中文的默认字符串仍是 439 条, 其中 `legacy_*` 427 条, 没有 `values-en` 的 282 条.
-- v1.3.0 changelog 的 10 种语言都加了第二步条目 (finale F4): 打包应用也不再包含只供 AutoJs6 使用的伴生包, 文件管理器, 插件中心, 打包与编译代码及相关的库, 以及 6 个 Runtime 插件的客户端代码, 安装包再小约 5.6 MiB, 合计约小 16.5 MiB. 已有的 "约小 5 MiB" (P4 实测 4.83 MiB) 与 "约小 6 MiB" (DEX 编译器 6.39 MiB) 与实测相符, 不改.
+- v1.3.0 changelog 的 10 种语言都加了第二步条目 (finale F4): 打包应用也不再包含只供 Idlefish6 使用的伴生包, 文件管理器, 插件中心, 打包与编译代码及相关的库, 以及 6 个 Runtime 插件的客户端代码, 安装包再小约 5.6 MiB, 合计约小 16.5 MiB. 已有的 "约小 5 MiB" (P4 实测 4.83 MiB) 与 "约小 6 MiB" (DEX 编译器 6.39 MiB) 与实测相符, 不改.
 - 构建与单测在工作机上运行: debug APK 46,687,803 字节 (P5.1 时 46,687,211), `:app:testDebugUnitTest` 73 / 73.
 
 ## 5. 冒烟与三语言
@@ -67,7 +67,7 @@ armeabi-v7a 同样 +27,320 字节, x86_64 +27,324, x86 +27,328. `resources.arsc`
 只读 AVD_API_33 (`avd.sh`, 构建工作机, emulator-5842). 宿主是本次构建的 appDebug x86_64, 测试包是同一次构建的 androidTest, 模板插件是 `9850ea2` 内容的 debug 包:
 
 ```
-py -3.12 -I tools/inrt-slim/smoke/matrix.py -s emulator-5842 --work <DIR> --abi x86_64 --host-apk app/build/outputs/apk/app/debug/autojs6-v6.8.1-x86_64.apk --test-apk app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk --template-apk <模板插件 debug universal APK> --combos default,dex --strict --zxing-jar <zxing core 3.4.1 jar>
+py -3.12 -I tools/inrt-slim/smoke/matrix.py -s emulator-5842 --work <DIR> --abi x86_64 --host-apk app/build/outputs/apk/app/debug/idlefish6-v6.8.1-x86_64.apk --test-apk app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk --template-apk <模板插件 debug universal APK> --combos default,dex --strict --zxing-jar <zxing core 3.4.1 jar>
 ```
 
 | 组合 | 结果 | smoke 包 (字节) | minimal 包 (字节) |
@@ -76,7 +76,7 @@ py -3.12 -I tools/inrt-slim/smoke/matrix.py -s emulator-5842 --work <DIR> --abi 
 | dex (带运行时 DEX 编译) | 39 / 39 | 29,090,907 | 28,848,669 |
 | texts (zh-CN / en / ar 的设置, 日志与共享存储页) | 10 / 10 | - | 22,114,487 (storage 变体) |
 
-覆盖: 打包, 7 个 DEX 不带 D8 与 API 数据库, 两种服务的声明与运行 (无障碍选择器找到 TextView, 服务在 41 ms 内就绪), 悬浮窗, 通知监听, 定时任务, `loadJar` / `loadAar`, 运行时 DEX 编译的拒绝与 dex 组合的可用, WebView 与 JavaAdapter, 宿主专用短名与 6 种只在 AutoJs6 中可用的功能的报错, ZXing, 布局分析 (菜单 7 项, 不含 "Generate code"), 控制台活动, 共享存储与界面文字.
+覆盖: 打包, 7 个 DEX 不带 D8 与 API 数据库, 两种服务的声明与运行 (无障碍选择器找到 TextView, 服务在 41 ms 内就绪), 悬浮窗, 通知监听, 定时任务, `loadJar` / `loadAar`, 运行时 DEX 编译的拒绝与 dex 组合的可用, WebView 与 JavaAdapter, 宿主专用短名与 6 种只在 Idlefish6 中可用的功能的报错, ZXing, 布局分析 (菜单 7 项, 不含 "Generate code"), 控制台活动, 共享存储与界面文字.
 
 前两轮没有计入 (都不是候选的问题):
 
@@ -92,7 +92,7 @@ py -3.12 -I tools/inrt-slim/smoke/matrix.py -s emulator-5842 --work <DIR> --abi 
 `D:/idea-projects/.claude/boards/notes/finale/fleet-tools/apk_old_links.py`:
 
 - Kit universal `template.apk` 与模板插件 debug APK: 没有旧域名.
-- 宿主 appDebug universal: 只有 `classes25.dex` 里的 `docs.autojs6.com`. 它来自 `DocsUtils.kt` 把旧自定义域名的已存地址映射到新的文档页面, 是有意保留的兼容映射.
+- 宿主 appDebug universal: 只有 `classes25.dex` 里的 `docs.idlefish6.com`. 它来自 `DocsUtils.kt` 把旧自定义域名的已存地址映射到新的文档页面, 是有意保留的兼容映射.
 
 ## 7. 宿主之后若再有修复
 

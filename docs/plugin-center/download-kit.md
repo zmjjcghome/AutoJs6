@@ -17,8 +17,8 @@ plugin-center 第二期 P10 (决策 D22, D26, T18 - T20, T31; 路线图 `docs/pl
 | 项 | 值 |
 |---|---|
 | 路径 | 宿主 `plugin-api/download-kit/` (`settings.gradle.kts` 的 `pluginApi` 列表) |
-| 包名 / namespace | `org.autojs.plugin.downloadkit` |
-| 构建约定 | 与 `package-archive-parser` 相同: `org.autojs.build.versions` + `org.autojs.build.jvm-convention` + `com.android.library`, `minSdk` 同宿主, `aarMetadata.minCompileSdk = 36`; 不应用 `maven-central.gradle.kts` |
+| 包名 / namespace | `com.taobao.idlefish.y.plugin.downloadkit` |
+| 构建约定 | 与 `package-archive-parser` 相同: `com.taobao.idlefish.y.build.versions` + `com.taobao.idlefish.y.build.jvm-convention` + `com.android.library`, `minSdk` 同宿主, `aarMetadata.minCompileSdk = 36`; 不应用 `maven-central.gradle.kts` |
 | 依赖 | `api(kotlinx-coroutines-core:1.9.0)` (消费方解析更高版本即可); 运行时用平台的 `org.json` |
 | 宿主接入 | `app/build.gradle.kts`: `implementation(project(":plugin-api:download-kit"))` |
 | 产出 AAR | `gradlew :plugin-api:download-kit:assembleRelease` -> `plugin-api/download-kit/build/outputs/aar/download-kit-release.aar` (P10 时 172058 B; 条目时间戳固定, 同一份源码重复构建字节相同) |

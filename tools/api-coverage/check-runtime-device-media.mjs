@@ -12,7 +12,7 @@ import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {EventEmitter} from 'node:events';
 import {hostExports} from './host-exports.mjs';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), node = resolve(root, '../AutoJs6-Plugin-NodeJs-Runtime');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), node = resolve(root, '../Idlefish6-Plugin-NodeJs-Runtime');
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const source = read(resolve(node, 'app/src/main/cpp/node_bridge_sources.cpp'));
 // A top-level facade function, up to its closing brace at the same indentation.
@@ -24,27 +24,27 @@ const part = head => {
 const factory = name => new Function('return (' + part(`  function ${name}(`) + ')')();
 // Members are only inspected.
 const call = async () => null;
-// The device factory reads the startup snapshot that __autojs6_host_device_info parses from the plugin's device-info module
+// The device factory reads the startup snapshot that __idlefish6_host_device_info parses from the plugin's device-info module
 // (NodeRuntimeModuleInjector and NodeDeviceProfile): every key the plugin writes, with a value of the expected kind.
-const plugin = name => read(resolve(node, 'app/src/main/java/io/github/supermonster003/autojs6/plugin/nodejs', name));
+const plugin = name => read(resolve(node, 'app/src/main/java/io/github/supermonster003/idlefish6/plugin/nodejs', name));
 const injector = plugin('NodeRuntimeModuleInjector.java'), profile = plugin('NodeDeviceProfile.java');
 const injected = injector.slice(injector.indexOf('private String deviceInfoRuntimeModuleSource('), injector.indexOf('return info.toString();'));
 const keys = new Set([...injected.matchAll(/\.put\("(\w+)"/g), ...profile.matchAll(/\.put\("(\w+)"/g)].map(match => match[1]));
 const NUMBERS = ['sdkInt', 'width', 'height', 'density', 'densityDpi', 'scaledDensity', 'pageSize'], OBJECTS = ['manufacturers', 'brands', 'roms', 'sensors'];
 const record = Object.fromEntries([...keys].map(key => [key, NUMBERS.includes(key) ? 1 : OBJECTS.includes(key) ? {} : 'x']));
-const snapshot = new Function('__autojs6_runtime_module_embedded_sources', '__autojs6_device_number_property', 'return (' + part('  function __autojs6_host_device_info(') + ')')(
-  {'autojs6:device-info': {source: JSON.stringify(record)}}, (value, fallback) => Number.isFinite(value) ? value : fallback)();
+const snapshot = new Function('__idlefish6_runtime_module_embedded_sources', '__idlefish6_device_number_property', 'return (' + part('  function __idlefish6_host_device_info(') + ')')(
+  {'idlefish6:device-info': {source: JSON.stringify(record)}}, (value, fallback) => Number.isFinite(value) ? value : fallback)();
 for (const key of [...NUMBERS, ...OBJECTS, 'buildDisplay', 'manufacturer', 'incremental', 'baseOS', 'securityPatch', 'codename', 'marketName']) {
   assert(key in snapshot, `Snapshot field ${key} (plugin and facade)`);
 }
-const device = factory('__autojs6_create_device')(call, snapshot, 'check', {morsePattern: () => []});
-const sensors = factory('__autojs6_create_sensors')(call, EventEmitter, undefined, undefined, {sensors: {}, missing: () => []});
+const device = factory('__idlefish6_create_device')(call, snapshot, 'check', {morsePattern: () => []});
+const sensors = factory('__idlefish6_create_sensors')(call, EventEmitter, undefined, undefined, {sensors: {}, missing: () => []});
 // The main-thread media object needs the bridge; its members are the frozen object literal.
-const mediaBody = part('  function __autojs6_limited_media(');
+const mediaBody = part('  function __idlefish6_limited_media(');
 const mediaLiteral = mediaBody.slice(mediaBody.lastIndexOf('Object.freeze({'));
 const media = Object.fromEntries([...mediaLiteral.matchAll(/^\s+(\w+)(?::[^\n]*|,)?$/gm)].map(match => [match[1], () => {}]));
 
-const types = name => read(resolve(node, `docs/nodejs/types/autojs6-node/${name}.d.ts`));
+const types = name => read(resolve(node, `docs/nodejs/types/idlefish6-node/${name}.d.ts`));
 const body = (text, head) => {
   const start = text.indexOf(head);
   assert(start >= 0, head);
@@ -81,7 +81,7 @@ for (const [module, list] of Object.entries(names)) for (const name of list) che
 assert(names.device.size >= 80 && names.sensors.size >= 21 && names.media.size >= 9, 'Host member counts');
 
 // device.manufacturers / brands / roms: the checks of the host's Device.Manufacturers, RomUtils.Brand and RomUtils.
-const host = path => read(resolve(root, 'app/src/main/java/org/autojs/autojs', path));
+const host = path => read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y', path));
 const deviceJava = host('runtime/api/Device.java'), romUtils = host('util/RomUtils.kt');
 const manufacturers = deviceJava.slice(deviceJava.indexOf('public class Manufacturers'));
 const brandStart = romUtils.indexOf('object Brand');
@@ -103,7 +103,7 @@ const table = source.slice(source.indexOf('hostModuleMethods: {'), source.indexO
 for (const name of ['device', 'sensors', 'media']) assert(new RegExp(`(^|[\\s,{])${name}\\s*:\\s*Object\\.keys\\(`).test(table), `Worker table entry ${name}`);
 assert(source.includes('createDevice(bridgeCall,constants.device,undefined,'), 'Workers pass the morse pattern to device');
 assert(source.includes('createSensors(bridgeCall, SensorEmitter, undefined, undefined,'), 'Workers pass the sensors snapshot');
-assert(part('  async function __autojs6_worker_invoke(').includes(': name === "media" ? __autojs6_limited_media()'), 'Workers forward media');
+assert(part('  async function __idlefish6_worker_invoke(').includes(': name === "media" ? __idlefish6_limited_media()'), 'Workers forward media');
 assert.equal(typeof sensors.register, 'function');
 assert.deepEqual({...sensors.delay}, {normal: 3, ui: 2, game: 1, fastest: 0});
 
@@ -111,7 +111,7 @@ assert.deepEqual({...sensors.delay}, {normal: 3, ui: 2, game: 1, fastest: 0});
 const sensorTable = host('runtime/api/Sensors.java');
 const rhinoNames = [...sensorTable.matchAll(/\.put\("(\w+)", Sensor\.TYPE_\w+\)/g)].map(match => match[1].toLowerCase());
 assert.equal(rhinoNames.length, 12, 'Rhino sensor table');
-const engine = name => read(resolve(root, 'app/src/main/java/org/autojs/autojs/engine', name));
+const engine = name => read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/engine', name));
 const protocol = engine('NodeBridgeProtocol.kt');
 for (const name of rhinoNames) {
   assert(protocol.includes(`"${name}" to Sensor.TYPE_`), `Host sensor name ${name}`);
@@ -131,8 +131,8 @@ for (const method of [...routes, ...identifiers, ...power, 'keepAwake', 'cancelV
   assert.deepEqual(operations.get(method), expected, `Catalog capabilities of device.${method}`);
 }
 assert(/required == DEVICE_IDENTIFIERS \|\|/.test(manifest), 'device.identifiers never implied (host)');
-assert(part('  function __autojs6_bridge_declares_capability(').includes('"device.identifiers"'), 'device.identifiers never implied (facade)');
-const pluginManifest = read(resolve(node, 'app/src/main/java/io/github/supermonster003/autojs6/plugin/nodejs/NodeBridgePermissionManifest.java'));
+assert(part('  function __idlefish6_bridge_declares_capability(').includes('"device.identifiers"'), 'device.identifiers never implied (facade)');
+const pluginManifest = read(resolve(node, 'app/src/main/java/io/github/supermonster003/idlefish6/plugin/nodejs/NodeBridgePermissionManifest.java'));
 assert(pluginManifest.includes('"device.identifiers"'), 'Plugin capability device.identifiers');
 assert(catalog.bridge.permissionCapabilities.some(item => item.id === 'device.identifiers'), 'Catalog capability device.identifiers');
 

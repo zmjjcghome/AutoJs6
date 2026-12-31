@@ -2,7 +2,7 @@
 
 Usage: py -3.12 -I tools/settings/device_export_check.py -s SERIAL [-s SERIAL] [--install APK] [--wait SECONDS]
 
-On every device, device/export_check.js (run inside AutoJs6) calls SettingsExporter.export as the wizard does, without
+On every device, device/export_check.js (run inside Idlefish6) calls SettingsExporter.export as the wizard does, without
 its pages: every category of SettingCategory.ALL, a random password, the archive in the cache of the app. It reads the
 archive back and deletes it: a data category without entries must be left out instead of failing the export, every
 category must read with the device key and the credentials with the password alone. Nothing is tapped and the settings

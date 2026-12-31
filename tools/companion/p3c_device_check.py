@@ -79,12 +79,12 @@ HERE = pathlib.Path(__file__).resolve().parent
 TOOLS = HERE.parent
 sys.path.insert(0, str(TOOLS / 'settings'))
 
-HOST = 'org.autojs.autojs6'
-RUN_ACTIVITY = 'org.autojs.autojs.external.open.RunIntentActivity'
+HOST = 'com.taobao.idlefish.y'
+RUN_ACTIVITY = 'com.taobao.idlefish.y.external.open.RunIntentActivity'
 DEVICE_DIR = '/sdcard/Download/aj6-companion-p3c'
 PACK_NAME = 'p3c-sample.aj6pack'
 RESULT_DIR = 'files/companion-p3c'
-PREFIX = 'io.github.supermonster003.autojs6.plugin.'
+PREFIX = 'io.github.supermonster003.idlefish6.plugin.'
 INSTALLER = PREFIX + 'three.setup.installer'
 FIXTURE = 'p3c-fixture'
 FIXTURE_FILES = {
@@ -277,7 +277,7 @@ def categories_of(args):
     """Every category id but the data ones and "other" (from SettingCategory.kt). zh-CN: 除数据分类与 "other" 外的全部分类 id."""
     if getattr(args, 'categories', None):
         return args.categories.split(',')
-    text = (TOOLS.parent / 'app/src/main/java/org/autojs/autojs/core/pref/SettingCategory.kt').read_text(encoding='utf-8')
+    text = (TOOLS.parent / 'app/src/main/java/com/taobao/idlefish/y/core/pref/SettingCategory.kt').read_text(encoding='utf-8')
     ids = re.findall(r'SettingCategory\(\s*"([a-z0-9_]+)"', text)
     return [i for i in ids if not i.startswith('data_') and i != 'other']
 

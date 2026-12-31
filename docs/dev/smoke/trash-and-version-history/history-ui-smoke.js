@@ -12,15 +12,15 @@ function bytesOf(text) {
     return new java.lang.String(text).getBytes("UTF-8");
 }
 
-var P = Packages.org.autojs.autojs.storage.history;
-var OperationController = Packages.org.autojs.autojs.util.DialogUtils.OperationController;
+var P = Packages.com.taobao.idlefish.y.storage.history;
+var OperationController = Packages.com.taobao.idlefish.y.util.DialogUtils.OperationController;
 var Intent = android.content.Intent;
 var JFile = java.io.File;
 
 var ctx = context.getApplicationContext();
 var hr = new P.HistoryRepository(ctx);
 var tr = new P.TrashRepository(ctx);
-var root = files.getSdcardPath() + "/AutoJs6-smoke-history-ui";
+var root = files.getSdcardPath() + "/Idlefish6-smoke-history-ui";
 var items = [];
 
 function open(className) {
@@ -78,12 +78,12 @@ try {
     items.push(brokenItem);
     new JFile(ctx.getFilesDir(), brokenItem.getBlobRelPath())["delete"]();
 
-    open("org.autojs.autojs.ui.storage.TrashActivity");
+    open("com.taobao.idlefish.y.ui.storage.TrashActivity");
     sleep(3000);
     log("TRASH_SHOWN");
     sleep(7000);
 
-    open("org.autojs.autojs.ui.storage.VersionHistoryActivity");
+    open("com.taobao.idlefish.y.ui.storage.VersionHistoryActivity");
     sleep(3000);
     log("VH_SHOWN");
     sleep(7000);

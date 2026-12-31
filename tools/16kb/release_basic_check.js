@@ -1,6 +1,6 @@
 // Release device check (release_device_check.py, step "basic"): basic script items on the installed host.
 // Run through RunIntentActivity; the result goes to basic-result.json next to this file.
-var dir = '/sdcard/Download/autojs6-release-check';
+var dir = '/sdcard/Download/idlefish6-release-check';
 var out = dir + '/basic-result.json';
 var r = { items: {} };
 function item(name, fn) {
@@ -40,14 +40,14 @@ item('java-interop', function () {
     return s;
 });
 item('https-github-raw', function () {
-    var res = http.get('https://raw.githubusercontent.com/SuperMonster003/AutoJs6/master/version.properties');
+    var res = http.get('https://raw.githubusercontent.com/SuperMonster003/Idlefish6/master/version.properties');
     var body = res.body.string();
     if (res.statusCode !== 200) throw new Error('status ' + res.statusCode);
     var m = /VERSION_BUILD=(\d+)/.exec(body);
     return 'status 200, VERSION_BUILD ' + (m ? m[1] : '?');
 });
 item('https-github-io', function () {
-    var res = http.get('https://supermonster003.github.io/AutoJs6-Documentation/');
+    var res = http.get('https://supermonster003.github.io/Idlefish6-Documentation/');
     if (res.statusCode !== 200) throw new Error('status ' + res.statusCode);
     return 'status 200';
 });

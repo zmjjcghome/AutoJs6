@@ -1,12 +1,12 @@
 /**
- * feedback-680 P31.4 / P31.5: which ABI the plugins that load native code into the AutoJs6 process use.
+ * feedback-680 P31.4 / P31.5: which ABI the plugins that load native code into the Idlefish6 process use.
  *
  * Loads OpenCV (images.initOpenCvIfNeeded + a find-image round trip), ImageQuant (ImageQuantPluginHost.ensureLoaded +
  * images.quantize) and 3-Block Compose (ComposeUiPluginHost.load + its native library), and reports the ABI each one
  * picked, the native libraries mapped into the process and the first error of each step. Draws its own images, needs no
  * screen capture and reads no device identifiers. The result goes to p31-abi-check-result.txt next to this script.
  *
- * zh-CN: feedback-680 P31.4 / P31.5: 把原生代码加载进 AutoJs6 进程的插件各自使用哪个 ABI.
+ * zh-CN: feedback-680 P31.4 / P31.5: 把原生代码加载进 Idlefish6 进程的插件各自使用哪个 ABI.
  * 加载 OpenCV (images.initOpenCvIfNeeded 加一次找图), ImageQuant (ImageQuantPluginHost.ensureLoaded 加 images.quantize)
  * 与 3-Block Compose (ComposeUiPluginHost.load 加其原生库), 报告各自选中的 ABI, 映射进进程的原生库与每步的首个错误.
  * 自己绘制图片, 不需要截图权限, 不读取设备标识. 结果写到脚本所在目录的 p31-abi-check-result.txt.
@@ -106,11 +106,11 @@
             var left = seed % (width - 8), top = (seed >> 4) % (height - 8);
             canvas.drawRect(left, top, left + 6 + seed % 40, top + 6 + (seed >> 12) % 30, paint);
         }
-        return org.autojs.autojs.core.image.ImageWrapper.ofBitmap(bitmap);
+        return com.taobao.idlefish.y.core.image.ImageWrapper.ofBitmap(bitmap);
     }
 
     var info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
-    section('autojs6');
+    section('idlefish6');
     add('version', info.versionName + ' (' + info.versionCode + ')');
     add('Process.is64Bit()', safe(function () { return android.os.Process.is64Bit(); }));
     add('VMRuntime instruction set', safe(function () {
@@ -120,10 +120,10 @@
     add('ro.dalvik.vm.native.bridge', safe(function () { return getprop('ro.dalvik.vm.native.bridge'); }));
     add('process ABIs', safe(function () {
         // 6.8.1+ (feedback-680 P31.2). zh-CN: 6.8.1+ (feedback-680 P31.2).
-        return org.autojs.autojs.util.AndroidUtils.getProcessAbiList();
+        return com.taobao.idlefish.y.util.AndroidUtils.getProcessAbiList();
     }));
     add('plugin center ABI order', safe(function () {
-        return org.autojs.autojs.util.AndroidUtils.getProcessPreferredAbiList();
+        return com.taobao.idlefish.y.util.AndroidUtils.getProcessPreferredAbiList();
     }));
 
     section('opencv');
@@ -149,7 +149,7 @@
     section('imagequant');
     try {
         guarded(function () {
-            var runtime = org.autojs.autojs.core.plugin.imagequant.ImageQuantPluginHost.ensureLoaded(context);
+            var runtime = com.taobao.idlefish.y.core.plugin.imagequant.ImageQuantPluginHost.ensureLoaded(context);
             add('origin', runtime.getOrigin());
             add('plugin version code', runtime.getPackageVersionCode());
             add('abi', runtime.getAbi());
@@ -170,7 +170,7 @@
     var host = null, loaded = null;
     try {
         guarded(function () {
-            host = new org.autojs.autojs.core.plugin.compose.ComposeUiPluginHost(context);
+            host = new com.taobao.idlefish.y.core.plugin.compose.ComposeUiPluginHost(context);
             loaded = host.load();
             add('native path', redact(loaded.getNativePath()));
             var library = loaded.getLoader().findLibrary('androidx.graphics.path');

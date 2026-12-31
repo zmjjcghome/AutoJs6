@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.batchrename.api.** { *; }
--dontwarn org.autojs.plugin.batchrename.api.**
+-keep class com.taobao.idlefish.y.plugin.batchrename.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.batchrename.api.**

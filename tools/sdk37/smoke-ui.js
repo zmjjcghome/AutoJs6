@@ -1,6 +1,6 @@
 "ui";
 
-// Run from AutoJs6 after granting overlay access. Accept the screen-capture
+// Run from Idlefish6 after granting overlay access. Accept the screen-capture
 // dialog for this test's own activity. No screenshot is saved to storage.
 // This covers the script UI / overlay / MediaProjection paths; the Symbols
 // Settings keyboard change still needs its separate activity-level check.

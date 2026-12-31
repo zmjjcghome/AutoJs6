@@ -112,7 +112,7 @@ targets its current owner/profile user and attributes installation to the owner 
 explicitly refuses `allowDowngrade`, `allowTestOnly`, `bypassLowTargetSdk`, another installer
 package, another/all users, and uninstall `keepData`; it never silently ignores these requests.
 The host preserves the plugin's unsupported-argument or authorization result rather than falling
-back to a different authorizer. Authorization to AutoJs6 itself does not grant the plugin access.
+back to a different authorizer. Authorization to Idlefish6 itself does not grant the plugin access.
 
 For new plugin configurations, automatic order is Shizuku, Root, Dhizuku, none. Existing explicit
 orders and enabled-authorizer selections are preserved. Persistent default management filters

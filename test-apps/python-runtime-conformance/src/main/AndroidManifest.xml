@@ -2,12 +2,12 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <queries>
-        <package android:name="org.autojs.autojs6" />
+        <package android:name="com.taobao.idlefish.y" />
     </queries>
 
     <application
         android:allowBackup="false"
-        android:label="AutoJs6 Python Runtime Conformance"
+        android:label="Idlefish6 Python Runtime Conformance"
         android:supportsRtl="true"
         android:testOnly="true"
         android:usesCleartextTraffic="false"
@@ -17,11 +17,11 @@
             android:name=".service.FakePythonRuntimeService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":python_runtime">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.python.RUNTIME" />
+                <action android:name="com.taobao.idlefish.y.plugin.python.RUNTIME" />
             </intent-filter>
         </service>
 

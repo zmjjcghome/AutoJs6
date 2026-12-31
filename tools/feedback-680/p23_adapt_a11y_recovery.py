@@ -16,7 +16,7 @@ Scenarios (each run starts with both services enabled and bound, written with ad
   open-plugin    P23.1 / P23.2: the plugin is stopped (--stop), then its main activity is opened (a cold start);
                  reports whether and when the service is bound again; --screencap saves a screenshot of the main
                  screen at the end (to look at the manual-action hint), --repeat runs several rounds
-  host-recover   P23.3: the plugin is stopped (--stop) and nothing else is done; AutoJs6 keeps running with its own
+  host-recover   P23.3: the plugin is stopped (--stop) and nothing else is done; Idlefish6 keeps running with its own
                  service bound; reports whether and how many seconds after the stop the service is bound again
                  without opening the plugin (the state right after the stop is sampled at once)
 
@@ -133,7 +133,7 @@ try {
 
 
 def host_rewrite(serial, first, second, gap_ms, work):
-    """Writes the two values from inside the AutoJs6 process (needs WRITE_SECURE_SETTINGS for AutoJs6), the way an
+    """Writes the two values from inside the Idlefish6 process (needs WRITE_SECURE_SETTINGS for Idlefish6), the way an
     in-process strategy does it: two Settings.Secure.putString calls with gap_ms between them."""
     device_dir = "/sdcard/Download/aj6-p23"
     out, remote = device_dir + "/writer.txt", device_dir + "/writer.js"
@@ -229,7 +229,7 @@ def one_round(args, serial, others, index, work):
                        "after_stop_bound": after["bound"], "after_stop_stopped": after["stopped"]})
         if args.scenario == "open-plugin":
             adb(serial, "shell", "am", "start", "-n", PLUGIN_MAIN)
-        # host-recover counts from the stop: AutoJs6 acts at once, there is nothing to wait for before.
+        # host-recover counts from the stop: Idlefish6 acts at once, there is nothing to wait for before.
         seconds, final = wait_until(serial, lambda s: s["bound"], args.timeout,
                                     start=stopped_at if args.scenario == "host-recover" else None)
         if args.screencap and args.scenario == "open-plugin":
@@ -251,7 +251,7 @@ def main():
     parser.add_argument("--stop", choices=["force-stop", "kill"], default="force-stop")
     parser.add_argument("--gap-ms", type=int, default=0)
     parser.add_argument("--writer", choices=["shell", "host"], default="shell",
-                        help="rewrite: two settings put in one adb shell command, or two putString calls in AutoJs6")
+                        help="rewrite: two settings put in one adb shell command, or two putString calls in Idlefish6")
     parser.add_argument("--plugin-wss", choices=["on", "off", "keep"], default="keep")
     parser.add_argument("--host-wss", choices=["on", "off", "keep"], default="keep")
     parser.add_argument("--repeat", type=int, default=1)

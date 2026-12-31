@@ -33,8 +33,8 @@ import sys
 import time
 import zipfile
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 SERVER_PORT = 7347
 HELPER_SCRIPT = 'files/f5-server.js'
 MARKER = 'AJ6F5'
@@ -46,8 +46,8 @@ TYPE_BYTES = 2
 UNPACK_FAILED = re.compile(r'Failed to unpack the project sent from VSCode|解压 VSCode 发来的项目失败')
 
 SERVER_SCRIPT = """
-// AutoJs.devPluginService is internal (its getter name carries the module suffix), so find it by prefix.
-let host = org.autojs.autojs.AutoJs.getInstance();
+// Idlefish.devPluginService is internal (its getter name carries the module suffix), so find it by prefix.
+let host = com.taobao.idlefish.y.Idlefish.getInstance();
 let getters = host.getClass().getMethods();
 let svc = null;
 for (let i = 0; i < getters.length; i++) {

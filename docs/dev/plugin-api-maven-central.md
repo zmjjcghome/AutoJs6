@@ -5,14 +5,14 @@ of copying host modules.
 
 | Module | Coordinates | Content |
 |---|---|---|
-| `plugin-api/common-plugin-api` | `io.github.supermonster003:autojs6-common-plugin-api` | `PluginInfo` and other types shared by every plugin; since 1.1.0 the plugin settings transfer contract ([plugin-settings-transfer-protocol-v1.md](plugin-settings-transfer-protocol-v1.md)) with the provider base class `PluginSettingsTransferProvider` and the helper `SharedPreferencesSettingsTransfer` |
-| `plugin-api/plugin-tool-api` | `io.github.supermonster003:autojs6-plugin-tool-api` | the plugin tool contract ([plugin-tool-protocol-v1.md](plugin-tool-protocol-v1.md)) and the optional provider base class `PluginToolProviderService` (D59) |
-| `plugin-api/media-studio-api` | `io.github.supermonster003:autojs6-media-studio-api` | the media studio contract of the `video` and `audio` modules (3-Slate Studio roadmap D20, D28): `IMediaStudioPlugin`, `IMediaStudioCallback` and the constant tables; versioned on its own (1.0.0), released when the maintainer publishes 3-Slate Studio |
-| `plugin-api/pdf-api` | `io.github.supermonster003:autojs6-pdf-api` | the PDF contract of the `pdf` module (3-Paper PDF roadmap D27, D28, [pdf-plugin-protocol-v1.md](pdf-plugin-protocol-v1.md)): `IPdfPlugin`, `IPdfDocument`, `IPdfViewerSession`, the two oneway callbacks and the constant tables; versioned on its own (1.0.0), released when the maintainer publishes 3-Paper PDF |
-| `plugin-api/xlsx-api` | `io.github.supermonster003:autojs6-xlsx-api` | the spreadsheet contract of the `xlsx` module (3-Tally Sheet roadmap D29-D35, [plugin-xlsx-contract.md](plugin-xlsx-contract.md)): `IXlsxPlugin`, `IXlsxWorkbook`, `IXlsxWriter`, `IXlsxViewerSession`, the three oneway callbacks and the constant tables (contract version 2 since 1.1.0); versioned on its own (1.1.0), released when the maintainer publishes 3-Tally Sheet |
+| `plugin-api/common-plugin-api` | `io.github.supermonster003:idlefish6-common-plugin-api` | `PluginInfo` and other types shared by every plugin; since 1.1.0 the plugin settings transfer contract ([plugin-settings-transfer-protocol-v1.md](plugin-settings-transfer-protocol-v1.md)) with the provider base class `PluginSettingsTransferProvider` and the helper `SharedPreferencesSettingsTransfer` |
+| `plugin-api/plugin-tool-api` | `io.github.supermonster003:idlefish6-plugin-tool-api` | the plugin tool contract ([plugin-tool-protocol-v1.md](plugin-tool-protocol-v1.md)) and the optional provider base class `PluginToolProviderService` (D59) |
+| `plugin-api/media-studio-api` | `io.github.supermonster003:idlefish6-media-studio-api` | the media studio contract of the `video` and `audio` modules (3-Slate Studio roadmap D20, D28): `IMediaStudioPlugin`, `IMediaStudioCallback` and the constant tables; versioned on its own (1.0.0), released when the maintainer publishes 3-Slate Studio |
+| `plugin-api/pdf-api` | `io.github.supermonster003:idlefish6-pdf-api` | the PDF contract of the `pdf` module (3-Paper PDF roadmap D27, D28, [pdf-plugin-protocol-v1.md](pdf-plugin-protocol-v1.md)): `IPdfPlugin`, `IPdfDocument`, `IPdfViewerSession`, the two oneway callbacks and the constant tables; versioned on its own (1.0.0), released when the maintainer publishes 3-Paper PDF |
+| `plugin-api/xlsx-api` | `io.github.supermonster003:idlefish6-xlsx-api` | the spreadsheet contract of the `xlsx` module (3-Tally Sheet roadmap D29-D35, [plugin-xlsx-contract.md](plugin-xlsx-contract.md)): `IXlsxPlugin`, `IXlsxWorkbook`, `IXlsxWriter`, `IXlsxViewerSession`, the three oneway callbacks and the constant tables (contract version 2 since 1.1.0); versioned on its own (1.1.0), released when the maintainer publishes 3-Tally Sheet |
 
-The Java packages stay `org.autojs.plugin.common.api` and `org.autojs.plugin.tool.api`. `autojs6-plugin-tool-api`
-depends on `autojs6-common-plugin-api` (API scope) and `kotlin-stdlib`. Consumers need `minSdk` 24 or higher and
+The Java packages stay `com.taobao.idlefish.y.plugin.common.api` and `com.taobao.idlefish.y.plugin.tool.api`. `idlefish6-plugin-tool-api`
+depends on `idlefish6-common-plugin-api` (API scope) and `kotlin-stdlib`. Consumers need `minSdk` 24 or higher and
 `compileSdk` 36 or higher. Unlike the other host modules, both libraries are built for Java 17 bytecode and the Kotlin 2.2
 language, API and standard library, so plugins built with JDK 17 or Kotlin 2.1 and newer compile against them; Java
 consumers have no Kotlin requirement.
@@ -36,7 +36,7 @@ gradlew :plugin-api:common-plugin-api:mavenCentralBundle :plugin-api:plugin-tool
 
 - The publications land in `build/maven-central-staging` of the root project, with `.md5`, `.sha1`, `.sha256` and
   `.sha512` files. This directory also serves as a local Maven repository for testing a plugin against an unreleased
-  version (the third-party sample repository reads it through the Gradle property `autojs6.pluginApiRepo`).
+  version (the third-party sample repository reads it through the Gradle property `idlefish6.pluginApiRepo`).
 - The bundles land in `build/maven-central-bundles`, one zip per library, in the repository layout the Central Portal
   expects (no `maven-metadata.xml`).
 - Without a signing key the artifacts are not signed, which is enough for local tests but refused by the Central Portal.
@@ -59,11 +59,11 @@ gradlew :plugin-api:common-plugin-api:mavenCentralBundle :plugin-api:plugin-tool
 
 1. Set the version in both module build files and run the two `mavenCentralBundle` tasks above with signing configured.
    Check that every artifact in the staging repository has an `.asc` file.
-2. Upload `autojs6-common-plugin-api-<version>-bundle.zip` first, then `autojs6-plugin-tool-api-<version>-bundle.zip`:
+2. Upload `idlefish6-common-plugin-api-<version>-bundle.zip` first, then `idlefish6-plugin-tool-api-<version>-bundle.zip`:
    on the Central Portal under "Publish" > "Publish Component", or through the Publisher API:
    ```
    curl --request POST --header "Authorization: Bearer <base64 of user:token>" \
-     --form bundle=@build/maven-central-bundles/autojs6-common-plugin-api-1.0.0-bundle.zip \
+     --form bundle=@build/maven-central-bundles/idlefish6-common-plugin-api-1.0.0-bundle.zip \
      "https://central.sonatype.com/api/v1/publisher/upload?publishingType=USER_MANAGED"
    ```
 3. Wait for the validation of each deployment, then press "Publish". Releases cannot be removed or replaced afterwards;

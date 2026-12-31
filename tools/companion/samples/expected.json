@@ -5,7 +5,7 @@
     {
       "file": "valid-full.aj6pack",
       "expect": "PASS",
-      "description": "every part: settings archive, AutoJs6 package, installer and plugin embedded, a manifest-only plugin, permissions, two files"
+      "description": "every part: settings archive, Idlefish6 package, installer and plugin embedded, a manifest-only plugin, permissions, two files"
     },
     {
       "file": "valid-minimal.aj6pack",

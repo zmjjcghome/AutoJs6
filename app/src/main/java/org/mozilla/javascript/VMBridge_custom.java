@@ -1,8 +1,8 @@
 package org.mozilla.javascript;
 
 import android.util.Log;
-import org.autojs.autojs.engine.RhinoJavaScriptEngine;
-import org.autojs.autojs.rhino.AutoJsContext;
+import com.taobao.idlefish.y.engine.RhinoJavaScriptEngine;
+import com.taobao.idlefish.y.rhino.IdlefishContext;
 import org.mozilla.javascript.jdk18.VMBridge_jdk18;
 
 import java.lang.ref.WeakReference;
@@ -11,7 +11,7 @@ import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-import static org.autojs.autojs.util.RhinoUtils.isUiThread;
+import static com.taobao.idlefish.y.util.RhinoUtils.isUiThread;
 
 @SuppressWarnings("unused")
 public class VMBridge_custom extends VMBridge_jdk18 {
@@ -37,7 +37,7 @@ public class VMBridge_custom extends VMBridge_jdk18 {
         // zh-CN: 创建代理的脚本, 与其 WrapFactory 一样在此时取得: 在所有运行中的 UI 脚本共用的主线程上, 回调抛出异常时绑定的引擎可能是更新的 UI 脚本.
         // 使用弱引用, 脚本结束后仍被保留的代理不会因此持有该脚本.
         WeakReference<RhinoJavaScriptEngine> creatingEngine = new WeakReference<>(
-                context instanceof AutoJsContext ? ((AutoJsContext) context).getRhinoJavaScriptEngine() : null);
+                context instanceof IdlefishContext ? ((IdlefishContext) context).getRhinoJavaScriptEngine() : null);
         // --- The following code is copied from super class --
         Constructor<?> c = (Constructor<?>) proxyHelper;
         InvocationHandler handler = (proxy, method, args) -> {

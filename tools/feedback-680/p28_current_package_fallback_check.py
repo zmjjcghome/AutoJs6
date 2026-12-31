@@ -8,14 +8,14 @@ Usage:
 Steps, in order:
   --backup DIR   pull the installed host APK into DIR and record its versionCode and md5.
   --install APK  install a (debuggable) host APK with install -r -d, which keeps the data and the Shizuku grant.
-  --run          the accessibility service of AutoJs6 is turned on (the former settings are restored at the end),
+  --run          the accessibility service of Idlefish6 is turned on (the former settings are restored at the end),
                  Settings is brought to the front, and each round runs two scripts, mode auto (currentPackage(),
                  currentActivity() and currentComponent() without a mode) and mode shizuku (the same functions with
                  'shizuku'). A script waits for the user service, reads the accessibility values, blocks the main
                  thread for BLOCK_MS (Shizuku posts onServiceDisconnected() to the main looper, so until then
                  WrappedShizuku still holds the binder of the dead service, the window of F46), and calls the three
                  functions in a loop. Meanwhile this script kills the user service process
-                 (org.autojs.autojs6:shizuku-service-for-autojs6, uid shell) and marks the time on the device.
+                 (com.taobao.idlefish.y:shizuku-service-for-idlefish6, uid shell) and marks the time on the device.
                  The calls are counted in three phases: before (the kill not marked yet), dead (killed, main thread
                  still blocked) and after (main thread free again, the service is rebound in the background).
   --restore DIR  remove the test files and install the backed up APK again if it differs, checking its md5.
@@ -38,12 +38,12 @@ import sys
 import time
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 FILES = f'/data/user/0/{PKG}/files'
 PREFIX = 'f680-p28-'
-SERVICE_PROCESS = f'{PKG}:shizuku-service-for-autojs6'
-A11Y_SERVICE = f'{PKG}/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher'
+SERVICE_PROCESS = f'{PKG}:shizuku-service-for-idlefish6'
+A11Y_SERVICE = f'{PKG}/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher'
 SETTINGS_KEYS = ('enabled_accessibility_services', 'accessibility_enabled')
 SETTINGS_ACTIVITY = 'com.android.settings/.Settings'
 BLOCK_MS = 5000
@@ -198,8 +198,8 @@ def put_settings(serial, values):
 
 
 def bound(serial):
-    # The bound services are listed one per line (MIUI), and the label of a plugin service may start with AutoJs6 too.
-    return 'label=AutoJs6,' in shell(serial, 'dumpsys accessibility | grep "label=AutoJs6,"')
+    # The bound services are listed one per line (MIUI), and the label of a plugin service may start with Idlefish6 too.
+    return 'label=Idlefish6,' in shell(serial, 'dumpsys accessibility | grep "label=Idlefish6,"')
 
 
 def a11y_on(serial, original):
@@ -214,7 +214,7 @@ def a11y_on(serial, original):
 def launcher_activity(serial):
     out = shell(serial, f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}')
     lines = [line.strip() for line in out.splitlines() if line.strip().startswith(f'{PKG}/') and 'leakcanary' not in line]
-    return lines[0] if lines else f'{PKG}/org.autojs.autojs.ui.main.MainActivity'
+    return lines[0] if lines else f'{PKG}/com.taobao.idlefish.y.ui.main.MainActivity'
 
 
 def service_pid(serial):

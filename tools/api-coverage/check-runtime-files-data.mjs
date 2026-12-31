@@ -2,7 +2,7 @@
 // files, zip, mime, recorder (timing), storages and mediainfo, the members of Color / Zip / Storage objects and
 // EpubBook#toString have an entry in the Node runtime (colors / files / mime / recorder / zip in the shared JS tools
 // core of node_bridge_sources.cpp, storages / mediainfo / epub in their bridge facades), a Node declaration and a
-// Worker table entry, and autojs6:global has the Rhino global libraries (Q61), open and Color. colors.theme (Q80),
+// Worker table entry, and idlefish6:global has the Rhino global libraries (Q61), open and Color. colors.theme (Q80),
 // gallery (Q81) and files.batchRename (Q82) are checked by check-runtime-plugin-family.mjs. The values are compared with
 // Rhino by the Node repository's tools/nodejs/api/files-data (unit tests and device_files_data.py).
 import assert from 'node:assert/strict';
@@ -11,16 +11,16 @@ import path, {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {hostExports} from './host-exports.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), workspace = resolve(root, '..');
-const node = resolve(workspace, 'AutoJs6-Plugin-NodeJs-Runtime');
+const node = resolve(workspace, 'Idlefish6-Plugin-NodeJs-Runtime');
 const read = file => readFileSync(file, 'utf8');
 const source = read(resolve(node, 'app/src/main/cpp/node_bridge_sources.cpp'));
 const first = source.indexOf('  // Shared JS tools core.'), last = source.indexOf('  // End shared JS tools core.', first);
 assert(first >= 0 && last > first, 'Shared JS tools core section');
-const create = new Function(source.slice(first, last) + ';return __autojs6_create_js_tools;')();
+const create = new Function(source.slice(first, last) + ';return __idlefish6_create_js_tools;')();
 const core = create({device: {sdkInt: 35, density: 2}, log() {}, warn() {}, java() { throw Error('Coverage inspection must not call the host'); },
   fs, path, cwd: () => root, sdcardPath: '/storage/emulated/0', android: () => ({})});
 const exported = hostExports();
-const types = name => read(resolve(node, `docs/nodejs/types/autojs6-node/${name}.d.ts`));
+const types = name => read(resolve(node, `docs/nodejs/types/idlefish6-node/${name}.d.ts`));
 // A member name may be quoted in the declaration ("var"(...values)).
 const declares = (text, name) => new RegExp(`(^|[^\\w$])["']?${name.replace(/\$/g, '\\$')}["']?\\??(\\(|:|<)`).test(text);
 const hostNames = module => ['Functions', 'Properties', 'Getters'].flatMap(kind => { try { return exported.names(module, kind); } catch { return []; } });
@@ -78,11 +78,11 @@ for (const [object, file] of objects) {
 }
 const color = core.global.Color('#ff8000');
 for (const name of exported.returnedObject('Color').members.map(item => item.name || item)) assert(name in color, `Missing core Color#${name}`);
-// autojs6:global: the Q61 libraries (getters, not compiled here), Rhino's global open and Color.
+// idlefish6:global: the Q61 libraries (getters, not compiled here), Rhino's global open and Color.
 for (const name of ['cheerio', 'dayjs', 'i18n', 'pangu']) {
-  assert(Object.getOwnPropertyDescriptor(core.global, name)?.get?.__autojs6LazyExport, `autojs6:global ${name} getter`);
+  assert(Object.getOwnPropertyDescriptor(core.global, name)?.get?.__idlefish6LazyExport, `idlefish6:global ${name} getter`);
 }
-assert.equal(typeof core.global.open, 'function', 'autojs6:global open');
+assert.equal(typeof core.global.open, 'function', 'idlefish6:global open');
 assert(declares(types('global'), 'open') && declares(types('global'), 'Color'), 'global.d.ts declares open and Color');
 const table = source.slice(source.indexOf('hostModuleMethods: {'), source.indexOf('hostModuleConstants: {'));
 for (const name of ['colors', 'files', 'zip', 'mime', 'recorder', 'storages', 'storage', 'mediainfo']) {

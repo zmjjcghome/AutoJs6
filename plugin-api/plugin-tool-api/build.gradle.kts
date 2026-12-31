@@ -1,11 +1,11 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
 }
 
 android {
-    namespace = "org.autojs.plugin.tool.api"
+    namespace = "com.taobao.idlefish.y.plugin.tool.api"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {
@@ -35,9 +35,9 @@ android {
     }
 }
 
-extra["mavenArtifactId"] = "autojs6-plugin-tool-api"
-extra["mavenName"] = "AutoJs6 Plugin Tool API"
-extra["mavenDescription"] = "Contract of AutoJs6 plugins that describe their own tools for MCP, agents and scripts, with an optional provider base class."
+extra["mavenArtifactId"] = "idlefish6-plugin-tool-api"
+extra["mavenName"] = "Idlefish6 Plugin Tool API"
+extra["mavenDescription"] = "Contract of Idlefish6 plugins that describe their own tools for MCP, agents and scripts, with an optional provider base class."
 extra["mavenVersion"] = "1.1.0"
 apply(from = "../maven-central.gradle.kts")
 

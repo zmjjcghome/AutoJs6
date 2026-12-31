@@ -9,10 +9,10 @@ import {
   relativeToRoot,
 } from "./indices-utils.mjs";
 
-const COMPLETER_PATH = path.join(EDITOR_ASSET_ROOT, "autojs6_completer.js");
-const BRIDGE_PATH = path.join(EDITOR_ASSET_ROOT, "autojs6_ace_bridge.js");
+const COMPLETER_PATH = path.join(EDITOR_ASSET_ROOT, "idlefish6_completer.js");
+const BRIDGE_PATH = path.join(EDITOR_ASSET_ROOT, "idlefish6_ace_bridge.js");
 const LANGUAGE_TOOLS_PATH = path.join(EDITOR_ASSET_ROOT, "../src-min-noconflict/ext-language_tools.js");
-const FALLBACK_INDEX_PATH = path.join(EDITOR_ASSET_ROOT, "autojs_indices.js");
+const FALLBACK_INDEX_PATH = path.join(EDITOR_ASSET_ROOT, "idlefish_indices.js");
 
 function createSandbox() {
   const sandbox = {
@@ -43,9 +43,9 @@ function installCompleter(sandbox) {
       throw new Error(`Unexpected ace.require(${id})`);
     },
   };
-  sandbox.window.AutoJsAceCompleter.install(ace);
+  sandbox.window.IdlefishAceCompleter.install(ace);
   if (languageTools.completers.length !== 1) {
-    throw new Error("Expected exactly one AutoJs6 completer");
+    throw new Error("Expected exactly one Idlefish6 completer");
   }
   return languageTools.completers[0];
 }
@@ -229,7 +229,7 @@ function assertSignatureHelp(completer, line, expected) {
   return help;
 }
 
-function createAutoJs6Completer() {
+function createIdlefish6Completer() {
   const sandbox = createSandbox();
   runScript(sandbox, GENERATED_INDEX_PATH);
   runScript(sandbox, COMPLETER_PATH);
@@ -261,7 +261,7 @@ function assertLanguageToolsAcceptShim() {
 }
 
 // Mobile and IME behavior is verified by the plugin tools/ace-lsp/verify-ace-bridge.mjs.
-const completer = createAutoJs6Completer();
+const completer = createIdlefish6Completer();
 assertIncludes(valuesFor(completer, "toast", "toast"), ["toast"], "toast");
 assertIncludes(valuesFor(completer, "app.la", "la"), ["launch", "launchApp"], "app.la");
 assertIncludes(valuesFor(completer, "files.re", "re"), ["read", "rename"], "files.re");
@@ -272,7 +272,7 @@ assertIncludes(valuesFor(completer, "threads.st", "st"), ["start"], "threads.st"
 assertIncludes(valuesFor(completer, "engines.my", "my"), ["myEngine"], "engines.my");
 assertIncludes(valuesFor(completer, "Object.prototype.", ""), ["hasOwnProperty", "toString"], "Object.prototype.");
 assertIncludes(valuesFor(completer, "Object.", ""), ["assign", "keys", "hasOwn"], "Object.");
-assertIncludes(valuesFor(completer, "app.", ""), ["launch", "autojs", "versionCode"], "app.");
+assertIncludes(valuesFor(completer, "app.", ""), ["launch", "idlefish", "versionCode"], "app.");
 assertIncludes(captionsFor(completer, "app.", ""), ["launch"], "app. caption");
 assertIncludes(valuesFor(completer, "obj.has", "has"), ["hasOwnProperty"], "generic object prototype fallback");
 assertIncludes(valuesFor(completer, "Array.prototype.ma", "ma"), ["map"], "Array.prototype.ma");
@@ -282,7 +282,7 @@ assertIncludes(valuesFor(completer, "[].", ""), ["map", "push"], "literal [].");
 assertIncludes(valuesFor(completer, "(1).", ""), ["toFixed", "toString"], "literal (1).");
 assertIncludes(valuesFor(completer, "({}).", ""), ["hasOwnProperty", "toString"], "literal ({}).");
 assertIncludes(valuesFor(completer, "JSON.str", "str"), ["stringify"], "JSON.str");
-assertIncludes(valuesFor(completer, "app.autojs.", ""), ["version", "setRootMode", "getRootMode"], "app.autojs.");
+assertIncludes(valuesFor(completer, "app.idlefish.", ""), ["version", "setRootMode", "getRootMode"], "app.idlefish.");
 assertIncludes(valuesFor(completer, "RootMod", "RootMod"), ["RootMode"], "RootMod");
 assertIncludes(captionsFor(completer, "app.laun", "laun"), ["launch"], "app.laun caption");
 assertIncludes(
@@ -307,8 +307,8 @@ if (!objectToStringCompletion || objectToStringCompletion.snippet !== "toString(
     `Object.prototype.toString should insert a no-arg call snippet; actual=${JSON.stringify(objectToStringCompletion)}`,
   );
 }
-if (acceptedTextFor(completer, "app.auto", "auto", "autojs") !== "app.autojs") {
-  throw new Error("app.autojs member accept should preserve the receiver");
+if (acceptedTextFor(completer, "app.auto", "auto", "idlefish") !== "app.idlefish") {
+  throw new Error("app.idlefish member accept should preserve the receiver");
 }
 if (acceptedTextFor(completer, "device.base", "base", "baseOS") !== "device.baseOS") {
   throw new Error("device.baseOS member accept should preserve the receiver");
@@ -349,7 +349,7 @@ assertDocIncludes(
 );
 assertHoverIncludes(
   completer,
-  'app.launch("org.autojs.autojs6");',
+  'app.launch("com.taobao.idlefish.y");',
   "launch",
   "app.launch",
   "launch(app: App.Preset | App.Alias | App.PackageName): boolean;",
@@ -366,8 +366,8 @@ assertSignatureHelp(completer, "app.launch(", {
   signature: "launch(app: App.Preset | App.Alias | App.PackageName): boolean",
   activeParameter: 0,
 });
-assertSignatureHelp(completer, "app.autojs.setRootMode('root', ", {
-  caption: "app.autojs.setRootMode",
+assertSignatureHelp(completer, "app.idlefish.setRootMode('root', ", {
+  caption: "app.idlefish.setRootMode",
   signature: "setRootMode(mode: -1 | 0 | 1 | boolean | 'auto' | 'root' | 'non-root', isWriteIntoPreference?: boolean | 'write_into_pref'): void",
   activeParameter: 1,
 });
@@ -420,4 +420,4 @@ assertNoThrow("prototype-like member contexts should not throw", () => {
 assertLanguageToolsAcceptShim();
 
 
-console.log(`AutoJs6 ACE completer tests passed (${relativeToRoot(COMPLETER_PATH)}).`);
+console.log(`Idlefish6 ACE completer tests passed (${relativeToRoot(COMPLETER_PATH)}).`);

@@ -8,31 +8,31 @@ vocabulary and the ceilings listed here. Transaction numbers are frozen in decla
 later contract version may only append methods and optional keys. The host side of this
 protocol (discovery, session client, attachment sink and source, watch bridge) landed with roadmap
 P1.2, and the delivering host build is recorded in `MailIds.REQUIRED_HOST_VERSION_CODE`. The
-plugin side (3-Stamp Mail, package `io.github.supermonster003.autojs6.plugin.three.stamp.mail`)
+plugin side (3-Stamp Mail, package `io.github.supermonster003.idlefish6.plugin.three.stamp.mail`)
 implements every operation of this document: plugin roadmap P2 (build 12) delivered the
 operations, P4 (builds 27 and later) the saved accounts behind `listSavedAccounts` and the alias
 form of `openSession`, P5 (build 35) the watches and P6 (builds 37 to 46) the compatibility
 matrices; the cross-process round trip of P1.3 is `MailPluginRoundTripTest` (see Host Client).
 The script API `mail` is roadmap P3 of the plugin repository and lives in the host; its reference
-is the `mail` module of the AutoJs6 documentation, with the declarations in
-`AutoJs6-TypeScript-Declarations` 4.18.0 (`aj6-int-mail.d.ts`). Nothing in this document changed
+is the `mail` module of the Idlefish6 documentation, with the declarations in
+`Idlefish6-TypeScript-Declarations` 4.18.0 (`aj6-int-mail.d.ts`). Nothing in this document changed
 after P1.1 except the additions recorded below (the `idlePush` preset field, the
 `mailSettingsVersion` capability and the `fetchBody` watch option, all optional).
 
 ## Decision
 
 Mail access is a separate plugin APK with its own UID and process. Eclipse Angus Mail, the MIME
-handlers and the account store live in that plugin and are never loaded into the AutoJs6 process.
+handlers and the account store live in that plugin and are never loaded into the Idlefish6 process.
 The host contributes discovery, a per-session Binder client, file transfer through descriptors
 and the script objects; it never sees a mailbox connection (roadmap D1, D2, D25).
 
 The stable engine, variant and official plugin id are `mail` / `default` / `three-stamp-mail`. The
 discovery actions are:
 
-- `org.autojs.plugin.INFO` (plugin info service)
-- `org.autojs.plugin.MAIL` with category `mail` (plugin service)
+- `com.taobao.idlefish.y.plugin.INFO` (plugin info service)
+- `com.taobao.idlefish.y.plugin.MAIL` with category `mail` (plugin service)
 
-Both services are protected by the signature permission `org.autojs.permission.PLUGIN`.
+Both services are protected by the signature permission `com.taobao.idlefish.y.permission.PLUGIN`.
 Discovery does not grant authority. Before binding, the host requires an exported and enabled
 service that declares the plugin permission and answers the action plus category query of its
 own package. The plugin info must carry engine `mail`, variant `default`, a `mailContractVersion`
@@ -159,7 +159,7 @@ The `MailAccountOptions` of the script API without `password`, `accessToken` and
   "timeout": {"connect": 15000, "read": 60000, "write": 60000},
   "tls": {"trustAll": false},
   "debug": false,
-  "clientId": {"name": "AutoJs6", "version": "6.8.0"}
+  "clientId": {"name": "Idlefish6", "version": "6.8.0"}
 }
 ```
 
@@ -309,8 +309,8 @@ Plugin builds from 24 on advertise the features `append`, `clientSearchFallback`
 (P8) is absent until that phase lands.
 
 `mailSettingsVersion` 1 means the plugin exports the parameterless settings entry
-`org.autojs.plugin.MAIL_SETTINGS` (`MailActions.OPEN_SETTINGS`, category DEFAULT, an activity
-behind `org.autojs.permission.PLUGIN` that opens the plugin's saved-accounts page and finishes;
+`com.taobao.idlefish.y.plugin.MAIL_SETTINGS` (`MailActions.OPEN_SETTINGS`, category DEFAULT, an activity
+behind `com.taobao.idlefish.y.permission.PLUGIN` that opens the plugin's saved-accounts page and finishes;
 an intent carrying data, a clip or extras is ignored). The host linked it from the developer
 options until 2026-11-05 (`MailSettingsPreference` through `OfficialPluginSettingsLauncher`,
 removed together with the AI provider entry when the developer options were reorganized); the
@@ -413,10 +413,10 @@ feature; a version 1 host never calls them and a version 2 plugin must serve ver
   them on `close()`.
 - The plugin checks the caller of `openSession` and `listSavedAccounts` before serving it
   (`HostCallerGuard`, the rule of the MCP Server plugin's `HostCallerVerifier`): the calling UID
-  must be the UID of the installed AutoJs6 host package, that package must be at least the
+  must be the UID of the installed Idlefish6 host package, that package must be at least the
   plugin's `requiresHostVersion`, and the SHA-256 signer sets of host and plugin must be equal
   and non-empty; otherwise it throws `SecurityException("Caller is not the installed same-signer
-  AutoJs6 host: ...")` and nothing reaches the session callback. `getInfo`, `getCapabilities` and
+  Idlefish6 host: ...")` and nothing reaches the session callback. `getInfo`, `getCapabilities` and
   `listProviders` are open to every holder of the plugin permission; every `IMailSession` method
   additionally requires the UID that opened the session.
 - Attachment file names sent by a server are untrusted: the host strips separators, control
@@ -599,8 +599,8 @@ watch's record list before it delivers it (`MailContract.TRIGGER_EVENT_MAIL`).
 
 While a watch has no live `openTrigger` subscriber the plugin sends every event to the host
 package as the explicit broadcast `MailActions.HOST_TRIGGER_ACTION`
-(`org.autojs.autojs6.action.MAIL_TRIGGER`) with the extras `contractVersion` (2), `triggerId`
-and `eventJson`, delivered with the receiver permission `org.autojs.permission.PLUGIN`, so only
+(`com.taobao.idlefish.y.action.MAIL_TRIGGER`) with the extras `contractVersion` (2), `triggerId`
+and `eventJson`, delivered with the receiver permission `com.taobao.idlefish.y.permission.PLUGIN`, so only
 the same-signer host receives it and only a same-signer package can send it. The plugin looks
 the receiver up first (`queryBroadcastReceivers` on the host package, without
 `FLAG_INCLUDE_STOPPED_PACKAGES`): a host that lacks it (version 1 host) is reported on the
@@ -609,7 +609,7 @@ broadcast to a force-stopped host; a host process that merely died is started by
 
 ### Host side
 
-`MailTriggerReceiver` (manifest receiver, exported behind `org.autojs.permission.PLUGIN`)
+`MailTriggerReceiver` (manifest receiver, exported behind `com.taobao.idlefish.y.permission.PLUGIN`)
 parses the event (`MailTriggerEvent`), loads the intent tasks of the action and hands them to
 `MailTriggerDispatcher` on the main thread: a delivery already seen (same watch, folder and
 uid among the last 512) launches nothing; each task listens to one watch or to every watch and
@@ -651,7 +651,7 @@ register the trigger action, so it cannot be spoofed by an unprivileged sender.
   waits for a fresh access token).
 - P4: saved accounts are in plugin builds 27 and later (the encrypted account store behind
   `listSavedAccounts`, the alias form of `openSession`, the settings page with its exported
-  `org.autojs.plugin.MAIL_SETTINGS` entry and the `mailSettingsVersion` capability); the plugin
+  `com.taobao.idlefish.y.plugin.MAIL_SETTINGS` entry and the `mailSettingsVersion` capability); the plugin
   repository records the device evidence in `docs/dev/p4-settings-evidence.md`.
 - P6: the TLS, charset, provider, lifecycle, hostile-input, secret-audit, performance and size
   matrices of the plugin repository (`docs/dev/p6-*.md`, plugin builds 37 to 46) closed without a
@@ -666,7 +666,7 @@ register the trigger action, so it cannot be spoofed by an unprivileged sender.
   XOAUTH2` only in the two-line form, which the plugin now selects for the `outlook` / `office365`
   presets and the Microsoft hosts. The host reads the catalog leniently (`MailProviderCatalog`,
   Gson), so no host change is needed.
-- P7: documentation shipped on 2026-09-20 (the `mail` module pages of `AutoJs6-Documentation`,
+- P7: documentation shipped on 2026-09-20 (the `mail` module pages of `Idlefish6-Documentation`,
   `aj6-int-mail.d.ts` in the declarations 4.18.0, the Ace Editor and Offline Docs plugin bundles,
   the plugin README in ten languages); the host changelog carries the contract, script API and
   watch entries in all ten languages, and the host README has no plugin list to extend. All items

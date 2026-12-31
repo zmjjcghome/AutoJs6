@@ -90,11 +90,11 @@
 | APK | 39,262,046 | 27,761,090 | 21,888,393 | -5,872,697 | -17,373,653 |
 
 - DEX 定义方法: 405,861 -> 305,556 -> 245,841. 定义字节: 41,668,218 -> 31,461,799 -> 24,591,256.
-- `org.autojs.autojs` 的定义字节 (原始 MiB): 16.52 -> 13.60 -> 8.97.
-- `org.autojs.plugin` (官方插件 API 存根) 的定义字节: 1,604,888 -> 1,603,431 -> 662,321. 第二步把只被宿主用到的存根改成了 `appImplementation`.
+- `com.taobao.idlefish.y` 的定义字节 (原始 MiB): 16.52 -> 13.60 -> 8.97.
+- `com.taobao.idlefish.y.plugin` (官方插件 API 存根) 的定义字节: 1,604,888 -> 1,603,431 -> 662,321. 第二步把只被宿主用到的存根改成了 `appImplementation`.
 - resources.arsc: 宿主 10 种非默认语言合计可裁 3,475,267 -> 1,752,709 -> 1,121,486. 第二步 -631,223, -36.0%. 默认配置 897,238 -> 776,943 -> 710,372. 现在每种语言的可裁字节在 47,411 (en) 到 171,759 (ru) 之间, 明细见 [size-p6.20-20261128.md](size-p6.20-20261128.md).
 - 第二步的 DEX 定义字节减少 6,870,543:
-  - `org.autojs.autojs` -4,854,800;
+  - `com.taobao.idlefish.y` -4,854,800;
   - 插件 API 存根 -941,110;
   - 其余约 1.07 MB, 主要是移出的库 (ZXing, apksig, Markwon, retrofit2, wdullaer 等).
 
@@ -143,7 +143,7 @@
 
 | 内容 | 类 | 定义字节 | 决定 |
 | --- | ---: | ---: | --- |
-| python 运行时存根 `org.autojs.plugin.python.runtime.api` | 54 | 99,237 | D57 (Q136): 留在 main, 打包应用里由 `PYTHON` 报错 |
+| python 运行时存根 `com.taobao.idlefish.y.plugin.python.runtime.api` | 54 | 99,237 | D57 (Q136): 留在 main, 打包应用里由 `PYTHON` 报错 |
 | `core.plugin.python` | 2 | 686 | Q136: 超时与参数的两个小类 |
 | `core.debug` | 4 | 3,926 | D48 / P6.19: `DebugHooks` 登记点与三个空接口 |
 | `storage.history` 的清理调度 (HistoryCleanup 等) | 4 | 4,595 | D61; 已包含在上表 `storage` 中 |

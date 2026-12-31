@@ -1,12 +1,12 @@
 """Fresh-install check of the working directory auto creation (docs/explorer/ROADMAP.md P1.5 / T14).
 
-    py -3.12 -I tools/explorer/device_fresh_install_check.py SERIAL [--apk PATH] [--package org.autojs.autojs6]
+    py -3.12 -I tools/explorer/device_fresh_install_check.py SERIAL [--apk PATH] [--package com.taobao.idlefish.y]
         [--wipe-working-dir] [--timeout 40]
 
 Preconditions:
   - an emulator or a test device whose system language is English (the expected texts come from
     app/src/{main,app}/res/values/strings.xml);
-  - the AutoJs6 build to check is installed, or passed with --apk (installed with install -r);
+  - the Idlefish6 build to check is installed, or passed with --apk (installed with install -r);
   - the working directory /sdcard/Scripts holds nothing of value: it is removed by the check, which refuses to run
     while it exists unless --wipe-working-dir is given.
 
@@ -14,18 +14,18 @@ Steps (each prints PASS / FAIL with the key values only):
   1. clear the app data and take storage access back (appops MANAGE_EXTERNAL_STORAGE default on API 30+, pm revoke
      READ / WRITE_EXTERNAL_STORAGE on API 29 and below), remove /sdcard/Scripts; on API 33+ POST_NOTIFICATIONS is
      granted with pm grant, so the system notification prompt does not cover the Files page;
-  2. launch AutoJs6 and read the Files page with a read-only uiautomator dump: the panel says "All files access is
+  2. launch Idlefish6 and read the Files page with a read-only uiautomator dump: the panel says "All files access is
      required to create and browse /storage/emulated/0/Scripts" (API 29 and below: "Storage permission is required
      ...") with the "Grant permission" button, and the directory was not created;
   3. grant the access by command (appops MANAGE_EXTERNAL_STORAGE allow, or pm grant on API 29 and below), then press
-     HOME and bring AutoJs6 back, which is what returning from the system page does (the window regains focus);
+     HOME and bring Idlefish6 back, which is what returning from the system page does (the window regains focus);
   4. /sdcard/Scripts exists, the panel is gone and the file list is shown;
   5. remove /sdcard/Scripts again, force-stop and relaunch with the access kept: the directory is recreated without
      the panel showing.
 
 --tap-grant walks step 3 the way a user does (P5.1): it taps the panel's own "Grant permission" button, expects the
 system page of the access (Settings) in front, grants the access by command while that page shows (its switch is not
-tapped), and presses Back to return to AutoJs6. --shots DIR saves <prefix>-panel.png (step 2), <prefix>-system-page.png
+tapped), and presses Back to return to Idlefish6. --shots DIR saves <prefix>-panel.png (step 2), <prefix>-system-page.png
 (with --tap-grant) and <prefix>-after.png (step 4).
 
 Without --tap-grant nothing on the screen is tapped; no system dialog is answered in either way; the dump and screenshot
@@ -140,7 +140,7 @@ def directory_exists(serial, path):
 
 
 def launcher_component(serial, package):
-    """The home screen entry of AutoJs6; debug builds also have a LeakCanary launcher entry, which is skipped."""
+    """The home screen entry of Idlefish6; debug builds also have a LeakCanary launcher entry, which is skipped."""
     out = shell(serial, f"cmd package query-activities --brief -a android.intent.action.MAIN "
                         f"-c android.intent.category.LAUNCHER {package}")
     components = [line.strip() for line in out.splitlines() if line.strip().startswith(package + "/")]
@@ -152,7 +152,7 @@ def launch(serial, package):
     component = launcher_component(serial, package)
     if component is None:
         raise SystemExit(f"no launcher activity of {package}")
-    # Like a tap on the home screen icon: starts AutoJs6 or brings its task back to the front.
+    # Like a tap on the home screen icon: starts Idlefish6 or brings its task back to the front.
     shell(serial, f"am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -f 0x10200000 -n {component}")
 
 
@@ -203,7 +203,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("serial")
     parser.add_argument("--apk", help="install this APK first (install -r)")
-    parser.add_argument("--package", default="org.autojs.autojs6")
+    parser.add_argument("--package", default="com.taobao.idlefish.y")
     parser.add_argument("--wipe-working-dir", action="store_true", help="allow removing an existing /sdcard/Scripts")
     parser.add_argument("--timeout", type=int, default=40, help="seconds to wait for each screen state")
     parser.add_argument("--tap-grant", action="store_true", help="tap the panel's \"Grant permission\" and come back with Back")

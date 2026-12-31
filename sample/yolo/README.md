@@ -2,7 +2,7 @@
 
 This R3 sample uses the independently installed YOLO NCNN provider. Before running it:
 
-1. Install the provider signed for the current AutoJs6 build.
+1. Install the provider signed for the current Idlefish6 build.
 2. Explicitly authorize and enable it in Plugin Center. Installing it alone keeps it disabled.
 3. Put a local model under `models/yolo11n` with exactly these files:
    `model.json`, `model.ncnn.param`, and `model.ncnn.bin`.

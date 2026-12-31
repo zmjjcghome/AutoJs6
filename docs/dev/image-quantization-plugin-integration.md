@@ -2,20 +2,20 @@
 
 ## Scope
 
-The Image Quantization integration removes its ABI-specific JNI payload and private native dependencies from the ordinary AutoJs6 application while preserving the existing Java and script API. Like the current OpenCV integration, it is an in-process native plugin design rather than an isolated service runtime.
+The Image Quantization integration removes its ABI-specific JNI payload and private native dependencies from the ordinary Idlefish6 application while preserving the existing Java and script API. Like the current OpenCV integration, it is an in-process native plugin design rather than an isolated service runtime.
 
 The boundary is:
 
 | Component | Owner |
 | --- | --- |
-| `Images` PNG save/compress behavior and `PngQuantBridge` Java ABI | AutoJs6 host and APK Builder template |
+| `Images` PNG save/compress behavior and `PngQuantBridge` Java ABI | Idlefish6 host and APK Builder template |
 | `libpngquant_bridge.so` | Official Image Quantization plugin, or an INRT APK produced by APK Builder |
 | libimagequant 2.17.0 and libpng 1.6.49 | Statically linked into `libpngquant_bridge.so` |
 | C++ runtime used by Image Quantization | Statically linked `c++_static` inside `libpngquant_bridge.so` |
-| Plugin discovery, policy validation, staging, lifecycle checks, and loading | AutoJs6 host |
+| Plugin discovery, policy validation, staging, lifecycle checks, and loading | Idlefish6 host |
 | Android system libraries such as `libz`, `liblog`, and `libjnigraphics` | Android platform |
 
-The standalone implementation is maintained as the sibling `AutoJs6-Plugin-Image-Quantization` project. It publishes four single-ABI APKs plus a universal APK. Each ABI contains one private native payload, `libpngquant_bridge.so`; it must not package a separate `libimagequant.so`, `libpng.so`, `libpng16.so`, or `libc++_shared.so`. Every plugin artifact also carries the required GPLv3, libimagequant, libpng, and Android NDK r26b LLVM license material below `assets/licenses/imagequant/`.
+The standalone implementation is maintained as the sibling `Idlefish6-Plugin-Image-Quantization` project. It publishes four single-ABI APKs plus a universal APK. Each ABI contains one private native payload, `libpngquant_bridge.so`; it must not package a separate `libimagequant.so`, `libpng.so`, `libpng16.so`, or `libc++_shared.so`. Every plugin artifact also carries the required GPLv3, libimagequant, libpng, and Android NDK r26b LLVM license material below `assets/licenses/imagequant/`.
 
 ## Contract and discovery
 
@@ -30,11 +30,11 @@ The shared contract is in `plugin-api/imagequant-api`. Contract v1 is locked to:
 
 The plugin exposes a service for:
 
-- Action `org.autojs.plugin.IMAGE_QUANT`.
+- Action `com.taobao.idlefish.y.plugin.IMAGE_QUANT`.
 - Category `imagequant-runtime`.
 - Engine `imagequant`.
 - Variant `2.17.0`.
-- Default package `io.github.supermonster003.autojs6.plugin.imagequant`.
+- Default package `io.github.supermonster003.idlefish6.plugin.imagequant`.
 
 The application or service metadata must declare the contract version, libimagequant version, libpng version, native library name, native NDK version, STL mode, native bridge ABI version, supported ABI inventory, and optional minimum and maximum host versions. The service also exposes the common plugin information Binder used by Plugin Center and APK Builder. The ordinary host resolves the official package on demand; APK Builder may query compatible services by action and variant for packaging.
 
@@ -51,7 +51,7 @@ The host may load an in-process candidate only when all of the following are tru
 7. The plugin contains the bridge library for an ABI supported by the current process bitness.
 8. The value reported by the loaded JNI runtime probe exactly matches the contract.
 
-A user grant alone is deliberately insufficient. The plugin executes native code inside the AutoJs6 process and therefore receives the host's privileges and failure domain. Missing or malformed metadata must fail closed rather than falling back to an unverified payload.
+A user grant alone is deliberately insufficient. The plugin executes native code inside the Idlefish6 process and therefore receives the host's privileges and failure domain. Missing or malformed metadata must fail closed rather than falling back to an unverified payload.
 
 ## Native library staging and loading
 
@@ -66,7 +66,7 @@ ABI preference takes precedence over APK path order. The selected payload is sta
 
 The bridge is then loaded by absolute path and its runtime probe is checked before the first quantization call. The bridge statically contains libimagequant, libpng, and its C++ runtime, so Image Quantization loading must not depend on the host's `libc++_shared.so` or on an accidentally packaged private libpng shared object.
 
-Only an INRT packaged application may load a bundled bridge from its own native library path. The ordinary AutoJs6 host must always pass plugin discovery, enablement, trust, metadata, host-version, ABI, staging, and probe checks. The `verifyImageQuantPluginSeparation` Gradle task rejects host APKs that contain `libpngquant_bridge.so` or a private libpng shared payload.
+Only an INRT packaged application may load a bundled bridge from its own native library path. The ordinary Idlefish6 host must always pass plugin discovery, enablement, trust, metadata, host-version, ABI, staging, and probe checks. The `verifyImageQuantPluginSeparation` Gradle task rejects host APKs that contain `libpngquant_bridge.so` or a private libpng shared payload.
 
 ## Behavior without the plugin
 
@@ -83,17 +83,17 @@ A background script must not force an Activity or dialog to open. A foreground U
 Consequently:
 
 - Disabling or uninstalling the plugin causes subsequent quantization requests to fail policy checks, but it does not remove the already mapped library from the current process.
-- Replacing or updating the plugin must not load a second bridge identity into the same process. The new payload becomes active only after a full AutoJs6 process restart.
+- Replacing or updating the plugin must not load a second bridge identity into the same process. The new payload becomes active only after a full Idlefish6 process restart.
 - A request already executing native code cannot be revoked by uninstalling the package.
-- A native crash still terminates the AutoJs6 process.
+- A native crash still terminates the Idlefish6 process.
 
 Package identity and CRC-based staging prevent stale bytes from being selected on the next process start. They do not make JNI fully hot-unloadable. User-facing lifecycle messages must state the restart requirement.
 
 ## `libc++_shared.so` ownership
 
-Moving Image Quantization out of the host does not by itself allow AutoJs6 to remove `libc++_shared.so`.
+Moving Image Quantization out of the host does not by itself allow Idlefish6 to remove `libc++_shared.so`.
 
-Image Quantization has no shared-libc++ requirement: its bridge is built with `c++_static` and is self-contained with respect to its private C/C++ dependencies. The ordinary host must nevertheless remain the single owner of one process-wide, NDK-aligned `libc++_shared.so` for OpenCV, whose plugin JNI payload is loaded into the AutoJs6 process and deliberately uses `c++_shared`. Host variants that package the embedded Node.js runtime also need that copy for `libnode.so` and the native bridge. The default external Binder Node.js plugin runs in its own plugin process and must own the compatible runtime for that process; it is not a reason by itself to retain a copy in an otherwise native-free host.
+Image Quantization has no shared-libc++ requirement: its bridge is built with `c++_static` and is self-contained with respect to its private C/C++ dependencies. The ordinary host must nevertheless remain the single owner of one process-wide, NDK-aligned `libc++_shared.so` for OpenCV, whose plugin JNI payload is loaded into the Idlefish6 process and deliberately uses `c++_shared`. Host variants that package the embedded Node.js runtime also need that copy for `libnode.so` and the native bridge. The default external Binder Node.js plugin runs in its own plugin process and must own the compatible runtime for that process; it is not a reason by itself to retain a copy in an otherwise native-free host.
 
 Keeping one host-owned copy is necessary because:
 
@@ -112,7 +112,7 @@ Generated applications must be self-contained. They retain the `PngQuantBridge` 
 
 The generated APK must not contain extra private libpng, libimagequant, or shared-libc++ payloads on behalf of Image Quantization. Release verification must cover each supported ABI and confirm both conditions:
 
-- Ordinary AutoJs6 host APKs contain no Image Quantization native payload.
+- Ordinary Idlefish6 host APKs contain no Image Quantization native payload.
 - Generated APKs that select Image Quantization work on a device without the plugin installed.
 
 ## License and source obligations

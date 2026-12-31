@@ -45,7 +45,7 @@ API 37 的 `getconf PAGE_SIZE` 返回 16384, `/proc/self/smaps` 的 `KernelPageS
 | `154924614` | API 37, host target 37 v3, 正式安装页更新不同签名 fixture | 系统回调 5, `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. 退出到桌面不清除结果; PID `7522 -> 7995` 后仍可查看原失败原因 |
 | `266263096` | API 37, host target 37 v3, force-stop 后返回 | 查找原 token 返回 false. 点击继续后显示过期及重新安装提示, 本地状态 1, 旧 session 被 abandon. 这是本地回退, 不记作系统安装失败回调 |
 | `943295966` | API 37, 正常 host target 36 v3, 通知拒绝 | importance 400 后台提交, 返回应用继续, 回调 0, 插件更新成功 |
-| `1972619492` | API 37, 正常 inrt target 29 v3 | importance 400, 通知未授予, 返回应用继续, 回调 0; `installerPackageName=org.autojs.autojs6.inrt` |
+| `1972619492` | API 37, 正常 inrt target 29 v3 | importance 400, 通知未授予, 返回应用继续, 回调 0; `installerPackageName=com.taobao.idlefish.y.inrt` |
 | `1166153041` | API 24, 正常 host target 36 v3, 正式安装入口 | 系统 `CONFIRM_PERMISSIONS` 路径实际安装成功. 暴露确认页返回与最终回调之间短暂显示继续提示的问题, 随后修正 |
 | `1914894935` | API 37, 最终 host target 37, 通知拒绝 + 进程重建复测 | importance 400, PID `10262 -> 10663`, 原 token 可恢复, 系统确认后回调 0, 记录清空 |
 | `129438008` | API 24, 最终正常 host target 36, 正式安装入口复测 | 确认后观察到 `Waiting for the installation status`, 无重复继续提示, 随后回调 0 并清空记录 |

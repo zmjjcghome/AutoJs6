@@ -4,7 +4,7 @@
 
 On API 37 and later, a manual enable action in the plugin center first explains the required plugin permission. The plugin requests Nearby devices under its own UID. Canceling or denying leaves its enable switch off; granting continues that manual enable attempt through the existing ABI and live service checks. A separate Local network permission row is available near the top of the plugin's Settings page. Granting there does not enable the plugin. MCP Server also retains the permission button in its native settings page. Neither settings entry is shown below API 37.
 
-Node.js, Bun and Python no longer declare a MAIN/LAUNCHER permission activity. All four use an explicit, translucent `LocalNetworkPermissionActivity`, protected by the host's signature permission `org.autojs.permission.PLUGIN`. It requests permission and returns without creating a content page or starting the runtime. Permanent denial offers the plugin's own application settings; denial state is read from Android instead of a persistent "already requested" flag. The host checks the actual plugin grant again when an activity returns. Its own local network grant cannot satisfy the plugin requirement.
+Node.js, Bun and Python no longer declare a MAIN/LAUNCHER permission activity. All four use an explicit, translucent `LocalNetworkPermissionActivity`, protected by the host's signature permission `com.taobao.idlefish.y.permission.PLUGIN`. It requests permission and returns without creating a content page or starting the runtime. Permanent denial offers the plugin's own application settings; denial state is read from Android instead of a persistent "already requested" flag. The host checks the actual plugin grant again when an activity returns. Its own local network grant cannot satisfy the plugin requirement.
 
 `PluginEnableStore` rejects enable writes and clears stale enabled flags when a required plugin grant is missing. Automatic mount, runtime selection and MCP inspection use this store without presenting permission UI. The view model reflects the accepted state, and asynchronous enable/probe completions check permission again.
 
@@ -14,7 +14,7 @@ Validation used signed debug APKs, with x86_64 artifacts for native packages. Co
 
 | Repository | Version / build | JVM tests | Python tests |
 | --- | --- | ---: | ---: |
-| AutoJs6 | 6.8.0 / 5280 | 85 | n/a |
+| Idlefish6 | 6.8.0 / 5280 | 85 | n/a |
 | NodeJs-Runtime | 1.5.3 / 175 | 79 | 2 |
 | Bun-Runtime | 0.2.4 / 112 | 59 | 38 |
 | Python-Runtime | 0.5.4 / 110 | 56 | 3 |

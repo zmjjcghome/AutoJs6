@@ -1,15 +1,15 @@
-"""feedback-680 P31.5 device runner: which ABI the plugins that load native code into AutoJs6 use, and whether a plugin
+"""feedback-680 P31.5 device runner: which ABI the plugins that load native code into Idlefish6 use, and whether a plugin
 with its own process runs from a hand-picked ARM package (p31-abi-check.js, p31-quickjs.js).
 
 Usage:
   py -3.12 -I tools/feedback-680/p31_device_check.py SERIAL [--label NAME] [--out DIR]
       [--host-apk APK [--host-abi ABI]] [--plugin-apk APK ...] [--reinstall] [--scripts abi,quickjs] [--keep]
 
-  --host-apk APK      install this AutoJs6 APK first (adb install -r -d, with --abi ABI when --host-abi is given,
+  --host-apk APK      install this Idlefish6 APK first (adb install -r -d, with --abi ABI when --host-abi is given,
                       e.g. arm64-v8a to install a universal package as the translated ARM variant).
   --plugin-apk APK    install this plugin APK first (repeatable).
-  --reinstall         uninstall AutoJs6 and the plugins this script knows before installing (emulators only).
-  --scripts LIST      abi (OpenCV, ImageQuant, 3-Block Compose in the AutoJs6 process) and / or quickjs (QuickJS
+  --reinstall         uninstall Idlefish6 and the plugins this script knows before installing (emulators only).
+  --scripts LIST      abi (OpenCV, ImageQuant, 3-Block Compose in the Idlefish6 process) and / or quickjs (QuickJS
                       Runtime in its own process); default abi,quickjs.
   --keep              keep the scripts and result files on the device.
 
@@ -18,7 +18,7 @@ is force-stopped first, so the plugins are loaded in a new process. Prints PASS 
 results go to DIR as <label>-abi.txt and <label>-quickjs.txt. Fails when a result contains the device serial number or
 the Android ID. Nothing on the screen is tapped.
 
-zh-CN: feedback-680 P31.5 设备脚本: 把原生代码加载进 AutoJs6 的插件使用哪个 ABI, 以及有自己进程的插件用手选的 ARM 安装包能否运行.
+zh-CN: feedback-680 P31.5 设备脚本: 把原生代码加载进 Idlefish6 的插件使用哪个 ABI, 以及有自己进程的插件用手选的 ARM 安装包能否运行.
 宿主须为可调试构建 (脚本经 run-as 写入其 files 目录); 在 emulator-* 上先结束宿主, 让插件在新进程中加载. 只打印通过 / 失败与关键数值,
 完整结果写到 DIR. 结果含设备序列号或 Android ID 时判为失败. 不点击屏幕.
 """
@@ -29,20 +29,20 @@ import sys
 import time
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
+PKG = 'com.taobao.idlefish.y'
 PLUGINS = {
-    'opencv': 'io.github.supermonster003.autojs6.plugin.opencv',
-    'imagequant': 'io.github.supermonster003.autojs6.plugin.imagequant',
-    'compose': 'io.github.supermonster003.autojs6.plugin.three.block.compose',
-    'quickjs': 'io.github.supermonster003.autojs6.plugin.quickjs.runtime',
+    'opencv': 'io.github.supermonster003.idlefish6.plugin.opencv',
+    'imagequant': 'io.github.supermonster003.idlefish6.plugin.imagequant',
+    'compose': 'io.github.supermonster003.idlefish6.plugin.three.block.compose',
+    'quickjs': 'io.github.supermonster003.idlefish6.plugin.quickjs.runtime',
 }
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 HERE = Path(__file__).resolve().parent
 SCRIPTS = {
     'abi': ('p31-abi-check.js', 'p31-abi-check-result.txt'),
     'quickjs': ('p31-quickjs.js', 'p31-quickjs-result.txt'),
 }
-FILES_DIR = f'/data/user/0/{PKG}/files/autojs6-p31'
+FILES_DIR = f'/data/user/0/{PKG}/files/idlefish6-p31'
 
 
 def adb(serial, *args, check=True, timeout=300, stdin=None):
@@ -128,8 +128,8 @@ def first_error(text, section):
 def summarize_abi(text):
     keys = sections(text)
     for label, key in [
-        ('host', 'autojs6.version'), ('isa', 'autojs6.VMRuntime instruction set'),
-        ('64-bit ABIs', 'autojs6.Build.SUPPORTED_64_BIT_ABIS'), ('process ABIs', 'autojs6.process ABIs'),
+        ('host', 'idlefish6.version'), ('isa', 'idlefish6.VMRuntime instruction set'),
+        ('64-bit ABIs', 'idlefish6.Build.SUPPORTED_64_BIT_ABIS'), ('process ABIs', 'idlefish6.process ABIs'),
         ('imagequant abi', 'imagequant.abi'), ('imagequant lib', 'imagequant.native library'),
         ('compose native path', 'compose.native path'),
     ]:
@@ -188,9 +188,9 @@ def main():
     for apk in args.plugin_apk:
         install(serial, apk)
     if not installed(serial, PKG):
-        raise SystemExit('AutoJs6 is not installed')
+        raise SystemExit('Idlefish6 is not installed')
     if not run_as(serial, 'id').startswith('uid='):
-        raise SystemExit('AutoJs6 is not debuggable (run-as failed)')
+        raise SystemExit('Idlefish6 is not debuggable (run-as failed)')
 
     print(f"host: {package_field(serial, PKG, 'versionName')} ({package_field(serial, PKG, 'versionCode')}), "
           f"primaryCpuAbi {package_field(serial, PKG, 'primaryCpuAbi')}")

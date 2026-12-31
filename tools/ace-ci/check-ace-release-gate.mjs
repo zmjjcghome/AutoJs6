@@ -57,7 +57,7 @@ for (const doc of CURRENT_DOCS) {
 
 assertIncludes(
   "docs/dev/ace-editor-integration.md",
-  "AutoJs6-Plugin-Ace-Editor",
+  "Idlefish6-Plugin-Ace-Editor",
   "separate plugin repository ownership",
 );
 assertIncludes(

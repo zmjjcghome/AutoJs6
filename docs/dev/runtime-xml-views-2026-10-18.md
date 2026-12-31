@@ -38,7 +38,7 @@ No release, registry update or remote push was performed.
 
 | Repository | Version |
 | --- | --- |
-| AutoJs6 | 6.8.0, build 3911, Android versionCode 5563 |
+| Idlefish6 | 6.8.0, build 3911, Android versionCode 5563 |
 | Node.js Runtime | 1.9.0, build 257 |
 | Bun Runtime | 0.2.8, build 255 |
 | TypeScript Declarations | 4.54.0 |

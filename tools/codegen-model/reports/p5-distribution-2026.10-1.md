@@ -8,7 +8,7 @@ records local E1 evidence; it does not claim P5 remote E2 or P6 device E3 accept
 
 ## Shared-Assets inputs and local acceptance
 
-The related repository is `D:/idea-projects/AutoJs6-Shared-Assets`. All changes are local
+The related repository is `D:/idea-projects/Idlefish6-Shared-Assets`. All changes are local
 commits. No host or Shared-Assets branch was pushed, and no Release or workflow was created.
 
 | Roadmap scope | Shared-Assets local commit | Completion boundary |
@@ -19,7 +19,7 @@ commits. No host or Shared-Assets branch was pushed, and no Release or workflow 
 | P5.4 workflow | `e3d2f26` | Real fork/private run still required |
 | P5.5 bootstrap preparation tool | `397f844` | Production host resource pair still required |
 
-- Reviewed source: `codegen-models/sources/autojs6.codegen.tiny-test/1/`.
+- Reviewed source: `codegen-models/sources/idlefish6.codegen.tiny-test/1/`.
 - Package: 23,633 bytes, SHA-256
   `9ab137a6e184f52246768a905ea98a09a03cf4da97f221526d70e7b6f32afc17`.
 - License: existing test package's MPL-2.0 terms. This does not select the future official
@@ -44,7 +44,7 @@ Local-evaluation packages are refused in every release mode.
 The local CLI integration executed eleven checks: prepare twice and compare exact bytes,
 validate catalog, validate assets, generate a disposable key outside Git, sign, verify,
 prepare bootstrap, reject byte tampering, and verify simulated release readback/signature.
-The synthetic namespace was `example/AutoJs6-Codegen-Test`; no network call was made.
+The synthetic namespace was `example/Idlefish6-Codegen-Test`; no network call was made.
 The private key was removed. Public signed test material is retained only in JVM test
 resources and ignored local build output.
 
@@ -120,8 +120,8 @@ skips** (parser 8, repository 21, Python/OpenSSL interoperability 3). Public met
 negative zero before fingerprinting, matching Python's numeric equality for immutable fields.
 
 ```powershell
-.\gradlew.bat --offline :app:testAppDebugUnitTest --tests 'org.autojs.autojs.core.accessibility.codegen.*' --tests 'org.autojs.autojs.ui.edit.editor.ace.font.*' --tests 'org.autojs.autojs.core.accessibility.inspector.*' --tests 'org.autojs.autojs.core.automator.filter.*'
-.\gradlew.bat --offline :app:testAppDebugUnitTest --tests 'org.autojs.autojs.core.accessibility.codegen.store.*'
+.\gradlew.bat --offline :app:testAppDebugUnitTest --tests 'com.taobao.idlefish.y.core.accessibility.codegen.*' --tests 'com.taobao.idlefish.y.ui.edit.editor.ace.font.*' --tests 'com.taobao.idlefish.y.core.accessibility.inspector.*' --tests 'com.taobao.idlefish.y.core.automator.filter.*'
+.\gradlew.bat --offline :app:testAppDebugUnitTest --tests 'com.taobao.idlefish.y.core.accessibility.codegen.store.*'
 ```
 
 This is JVM evidence. Neither a production catalog endpoint nor a phone was used. Application

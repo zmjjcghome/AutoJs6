@@ -1,8 +1,8 @@
-"""Inspect a companion pack of AutoJs6 (docs/companion/pack-format-v1.md, ROADMAP P1.5, T1 / T3).
+"""Inspect a companion pack of Idlefish6 (docs/companion/pack-format-v1.md, ROADMAP P1.5, T1 / T3).
 
 Usage: py -3.12 -I tools/companion/pack_inspect.py PACK [--json]
 
-Prints a summary of the pack (size and entries, format and version, creation time and name, AutoJs6 and device, one
+Prints a summary of the pack (size and entries, format and version, creation time and name, Idlefish6 and device, one
 line per plugin, the settings archive, the permission profile and the files), then checks the structure with the rules
 and the order of checks of CompanionPackReader.verify (section 4.2 of the format document), the package digests
 included:
@@ -33,7 +33,7 @@ import zlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "settings"))
 import archive_inspect  # noqa: E402  (tools/settings/archive_inspect.py, T4)
 
-FORMAT = "autojs6-companion-pack"
+FORMAT = "idlefish6-companion-pack"
 MANIFEST = "pack.json"
 SETTINGS = "settings/archive.zip"
 MAX_MANIFEST_BYTES = 1024 * 1024

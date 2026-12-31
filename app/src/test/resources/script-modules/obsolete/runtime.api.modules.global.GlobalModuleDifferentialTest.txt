@@ -104,23 +104,23 @@ true
 [false,false,true,true]
 === resultsAgree js: isStopped(1)
 false
-=== resultsAgree js: requiresAutojsVersion({VERSION_CODE})
+=== resultsAgree js: requiresIdlefishVersion({VERSION_CODE})
 undefined
-=== resultsAgree js: requiresAutojsVersion({VERSION_CODE+1})
+=== resultsAgree js: requiresIdlefishVersion({VERSION_CODE+1})
 throws Error
-=== resultsAgree js: requiresAutojsVersion(461)
+=== resultsAgree js: requiresIdlefishVersion(461)
 undefined
-=== resultsAgree js: requiresAutojsVersion(300)
+=== resultsAgree js: requiresIdlefishVersion(300)
 undefined
-=== resultsAgree js: requiresAutojsVersion(6)
+=== resultsAgree js: requiresIdlefishVersion(6)
 undefined
-=== resultsAgree js: requiresAutojsVersion('6.0.0')
+=== resultsAgree js: requiresIdlefishVersion('6.0.0')
 undefined
-=== resultsAgree js: requiresAutojsVersion('99.0.0')
+=== resultsAgree js: requiresIdlefishVersion('99.0.0')
 throws Error
-=== resultsAgree js: requiresAutojsVersion('abc')
+=== resultsAgree js: requiresIdlefishVersion('abc')
 throws Error
-=== resultsAgree js: requiresAutojsVersion(null)
+=== resultsAgree js: requiresIdlefishVersion(null)
 throws Error
 === resultsAgree js: requiresApi('x')
 throws InternalError

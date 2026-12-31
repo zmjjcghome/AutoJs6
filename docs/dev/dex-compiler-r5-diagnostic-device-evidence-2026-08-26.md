@@ -24,33 +24,33 @@ changes, staging set, or evidence commits described here.
 
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `app/build/outputs/apk/app/debug/autojs6-v6.8.0-x86.apk` | 46,177,867 | `a07e69e20f9a14fafe1c35c1db03604b3103f5a5f4b9894c2b88f5cf666dba69` |
-| `app/build/outputs/apk/app/debug/autojs6-v6.8.0-arm64-v8a.apk` | 46,219,429 | `fca09ff81ba528d7f1b45803a0e1ee38a484ef779c6b008ae20790aa70a05b2c` |
+| `app/build/outputs/apk/app/debug/idlefish6-v6.8.0-x86.apk` | 46,177,867 | `a07e69e20f9a14fafe1c35c1db03604b3103f5a5f4b9894c2b88f5cf666dba69` |
+| `app/build/outputs/apk/app/debug/idlefish6-v6.8.0-arm64-v8a.apk` | 46,219,429 | `fca09ff81ba528d7f1b45803a0e1ee38a484ef779c6b008ae20790aa70a05b2c` |
 | `app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk` | 1,852,928 | `327cc8c5c97f90fde92c2c7a8188e67c4e45d63114785f59aed13f371b47af57` |
-| `app/build/outputs/apk/debug/autojs6-plugin-dex-compiler-v1.0.0.apk` | 11,009,748 | `1cf2b74de1ab9ae387171a31073830872c0ac4c693f349a40e403d4d7d1c782b` |
+| `app/build/outputs/apk/debug/idlefish6-plugin-dex-compiler-v1.0.0.apk` | 11,009,748 | `1cf2b74de1ab9ae387171a31073830872c0ac4c693f349a40e403d4d7d1c782b` |
 
 The last path is relative to the sibling DEX Compiler plugin repository; the
-other paths are relative to AutoJs6. `apksigner verify --print-certs` reported
+other paths are relative to Idlefish6. `apksigner verify --print-certs` reported
 the same V2 signer certificate SHA-256 for all four artifacts:
 `31a681fcfffb3e428420cae280ded89292b12a3b0f59e19b7a73e32a8ae4c213`.
 
 The installed package identities were:
 
-- Host: `org.autojs.autojs6`
-- Instrumentation: `org.autojs.autojs6.test`
-- Provider: `io.github.supermonster003.autojs6.plugin.dexcompiler`
-- Runner: `org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner`
+- Host: `com.taobao.idlefish.y`
+- Instrumentation: `com.taobao.idlefish.y.test`
+- Provider: `io.github.supermonster003.idlefish6.plugin.dexcompiler`
+- Runner: `com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner`
 
 ## R5 Failure And Recovery Gate
 
 The focused method was:
 
 ```text
-org.autojs.autojs.core.plugin.dex.DexCompilerRealProviderAndroidTest#realProviderFailureCarriesR5DiagnosticsAndNextProductionLoadRecordsRoute
+com.taobao.idlefish.y.core.plugin.dex.DexCompilerRealProviderAndroidTest#realProviderFailureCarriesR5DiagnosticsAndNextProductionLoadRecordsRoute
 ```
 
 Each invocation passed
-`-e autojs.dexCompiler.realProvider.enabled true`. The test uses the real
+`-e idlefish.dexCompiler.realProvider.enabled true`. The test uses the real
 production coordinator and real paired provider. It submits a JAR containing a
 malformed class, validates the structured remote failure, then loads a valid
 fixture through `AndroidClassLoader.loadJarWithExperimentalCompiler` and repeats
@@ -63,7 +63,7 @@ The assertions cover all of the following:
 - Retained diagnostic bytes include code, message, optional origin/entry, and
   optional numeric position fields and stay within the 64 KiB protocol ceiling.
 - The diagnostic exposes logical origin `program` and canonical entry
-  `org/autojs/fixture/dexcompiler/Broken.class`.
+  `com/taobao/idlefish/y/fixture/dexcompiler/Broken.class`.
 - Diagnostic messages contain neither the host input path nor an Android
   private absolute path or ISO control character.
 - A failed provider attempt does not create a successful adopted-route record.
@@ -101,8 +101,8 @@ paired APK hashes:
 | `DexCompilerProductionRoutingAndroidTest#cancelledProductionDecisionNeverStartsLocalCompiler` | PASS, `OK (1 test)`, 0 skipped, 0.038 s | A cancelled production decision surfaces `ScriptInterruptedException`, reaches the decision boundary once, and starts no built-in compiler fallback. |
 
 The lifecycle invocation explicitly passed both
-`autojs.dexCompiler.realProviderLifecycle.enabled=true` and
-`autojs.dexCompiler.realProviderLifecycle.serial=QV710AF65F`. The production
+`idlefish.dexCompiler.realProviderLifecycle.enabled=true` and
+`idlefish.dexCompiler.realProviderLifecycle.serial=QV710AF65F`. The production
 cancellation gate was rerun alone so its record contains no skipped companion
 test.
 

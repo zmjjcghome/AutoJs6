@@ -120,7 +120,7 @@ def main():
     parser.add_argument("--list", action="store_true")
     args = parser.parse_args()
     sys.stdout.reconfigure(errors="backslashreplace")
-    docs = args.docs or Path(os.environ.get("AUTOJS6_DOCUMENTATION_ROOT") or HERE.parents[2] / "AutoJs6-Documentation") / "api"
+    docs = args.docs or Path(os.environ.get("IDLEFISH6_DOCUMENTATION_ROOT") or HERE.parents[2] / "Idlefish6-Documentation") / "api"
     items = blocks(docs)
     if args.only:
         wanted = set(args.only.split(","))

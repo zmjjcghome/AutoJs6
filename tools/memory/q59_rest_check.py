@@ -68,15 +68,15 @@ DEVICE_DIR = q59.DEVICE_DIR
 RESULT = q59.RESULT
 CASES = ("mcp", "stove", "archive", "apkbuild", "q60")
 PLUGINS = {
-    "mcp": "io.github.supermonster003.autojs6.plugin.mcp.server",
-    "stove": "io.github.supermonster003.autojs6.plugin.three.stove.agent",
-    "apkbuild": "org.autojs.plugin.apkbuilder.template",
-    "q60": "io.github.supermonster003.autojs6.plugin.mcp.server",
+    "mcp": "io.github.supermonster003.idlefish6.plugin.mcp.server",
+    "stove": "io.github.supermonster003.idlefish6.plugin.three.stove.agent",
+    "apkbuild": "com.taobao.idlefish.y.plugin.apkbuilder.template",
+    "q60": "io.github.supermonster003.idlefish6.plugin.mcp.server",
 }
 # The archive case drives the first of these that is installed: 3-Stack Archive, then Archive Manager, its package before
 # the rename. zh-CN: archive 场景使用其中第一个已安装的插件: 3-Stack Archive, 其次是改名之前的 Archive Manager.
-ARCHIVE_PLUGINS = ("io.github.supermonster003.autojs6.plugin.three.stack.archive",
-                   "io.github.supermonster003.autojs6.plugin.archivemanager")
+ARCHIVE_PLUGINS = ("io.github.supermonster003.idlefish6.plugin.three.stack.archive",
+                   "io.github.supermonster003.idlefish6.plugin.archivemanager")
 Q60_FRACTIONS = tuple(round(0.7 + 0.02 * i, 2) for i in range(16))
 Q60_TAG = "McpServerHost"
 
@@ -116,7 +116,7 @@ let waitPhase = (pred, timeoutMs) => {
 # DialogException, bad window token). Not connectIfNotNormallyClosed() either: the automatic start honours the plugin's
 # USER_STOPPED, which every stop sets, and stays STOPPED. detail() is the state of the owner's McpServerSessionController:
 # "starting" from just before its plugin call (McpServerPluginHost.openServer) until the opening is published.
-MCP_OWNER = r'''let tool = onMain(() => new org.autojs.autojs.app.tool.McpServerTool(app));
+MCP_OWNER = r'''let tool = onMain(() => new com.taobao.idlefish.y.app.tool.McpServerTool(app));
 let ownerField = tool.getClass().getDeclaredField("owner");
 ownerField.setAccessible(true);
 let mcpOwner = ownerField.get(tool);
@@ -229,14 +229,14 @@ if (delay < 0) {
 '''
 
 SETUPS = {
-    "mcp": r'''let inspection = String(org.autojs.autojs.core.plugin.mcp.McpServerPluginInspector.INSTANCE.inspect(app).getState().name());
+    "mcp": r'''let inspection = String(com.taobao.idlefish.y.core.plugin.mcp.McpServerPluginInspector.INSTANCE.inspect(app).getState().name());
 if (inspection !== "AVAILABLE") fail("MCP Server inspection: " + inspection);
 ''' + MCP_OWNER + r'''state.normallyClosed = !!tool.isNormallyClosed();
 if (phase() === OPEN || phase() === "STARTING") fail("the MCP Server is already running");
 ''',
-    "stove": r'''let inspection = String(org.autojs.autojs.core.plugin.agent.ThreeStoveAgentPluginInspector.INSTANCE.inspect(app).getState().name());
+    "stove": r'''let inspection = String(com.taobao.idlefish.y.core.plugin.agent.ThreeStoveAgentPluginInspector.INSTANCE.inspect(app).getState().name());
 if (inspection !== "AVAILABLE") fail("3-Stove Agent inspection: " + inspection);
-let owner = org.autojs.autojs.core.plugin.agent.ThreeStoveAgentConnectionOwner.Companion.get(app);
+let owner = com.taobao.idlefish.y.core.plugin.agent.ThreeStoveAgentConnectionOwner.Companion.get(app);
 let start = () => { owner.connect(null); };
 let stop = () => owner.disconnect();
 let phase = () => String(owner.getState().getValue().getStatus().getState());
@@ -246,11 +246,11 @@ let idle = (p) => p === "detached" || p === "failed";
 let detail = () => null;
 if (phase() === OPEN) fail("the 3-Stove Agent link is already attached");
 ''',
-    "archive": r'''let Registry = org.autojs.autojs.core.plugin.explorer.ExplorerActionRegistry.INSTANCE;
-let Values = Packages.org.autojs.plugin.explorer.api.ExplorerActionValues;
-let EntryPoint = org.autojs.autojs.core.plugin.explorer.ExplorerActionEntryPoint;
-let surface = org.autojs.autojs.core.plugin.explorer.ExplorerSurface.MAIN_FILES;
-let item = new org.autojs.autojs.model.explorer.ExplorerFileItem(__ARCHIVE__, null);
+    "archive": r'''let Registry = com.taobao.idlefish.y.core.plugin.explorer.ExplorerActionRegistry.INSTANCE;
+let Values = Packages.com.taobao.idlefish.y.plugin.explorer.api.ExplorerActionValues;
+let EntryPoint = com.taobao.idlefish.y.core.plugin.explorer.ExplorerActionEntryPoint;
+let surface = com.taobao.idlefish.y.core.plugin.explorer.ExplorerSurface.MAIN_FILES;
+let item = new com.taobao.idlefish.y.model.explorer.ExplorerFileItem(__ARCHIVE__, null);
 let entryPoint = null;
 let action = null;
 let entryPoints = [EntryPoint.DEFAULT_CLICK, EntryPoint.OVERFLOW_MENU];
@@ -267,15 +267,15 @@ for (let i = 0; i < entryPoints.length && action == null; i++) {
 }
 if (action == null) fail("no host-explorer archive action of " + __PLUGIN__ + " matches the archive");
 let open = () => suspending(Packages.kotlin.coroutines.EmptyCoroutineContext.INSTANCE, (cont) => Registry.openArchive(app, surface, entryPoint, item, action,
-    new org.autojs.autojs.core.plugin.explorer.archive.ExplorerArchiveOpenRequestOptions(null), cont));
+    new com.taobao.idlefish.y.core.plugin.explorer.archive.ExplorerArchiveOpenRequestOptions(null), cont));
 let close = (it) => { try { it.close(); } catch (e) { state.closeError = String(e); } };
 ''',
-    "apkbuild": r'''let Host = org.autojs.autojs.apkbuilder.template.ApkBuilderTemplatePluginHost.INSTANCE;
+    "apkbuild": r'''let Host = com.taobao.idlefish.y.apkbuilder.template.ApkBuilderTemplatePluginHost.INSTANCE;
 let warnings = suspending(Packages.kotlinx.coroutines.Dispatchers.getIO(), (cont) => Host.unavailableWarnings(app, cont));
 if (warnings.size() > 0) { state.skip = String(warnings.get(0)); save(); exit(); }
 let open = () => {
     let opened = suspending(Packages.kotlinx.coroutines.Dispatchers.getIO(),
-        (cont) => Host.openBuildSession(app, new Packages.org.autojs.plugin.apkbuilder.template.ApkBuildRequest(), null, null, cont));
+        (cont) => Host.openBuildSession(app, new Packages.com.taobao.idlefish.y.plugin.apkbuilder.template.ApkBuildRequest(), null, null, cont));
     if (opened == null) fail("no APK Builder Template plugin opened a build session");
     return opened;
 };
@@ -283,10 +283,10 @@ let close = (it) => {
     try { it.getSession().close(); } catch (e) { state.closeError = String(e); } finally { it.getBindingLease().close(); }
 };
 ''',
-    "q60": r'''let Host = org.autojs.autojs.core.plugin.mcp.McpServerPluginHost.INSTANCE;
+    "q60": r'''let Host = com.taobao.idlefish.y.core.plugin.mcp.McpServerPluginHost.INSTANCE;
 // Warm what the call runs before its bindService (the host object, the inspection, runBlocking), so the cold part left is the
 // plugin process starting: the window between bindService and the connection.
-org.autojs.autojs.core.plugin.mcp.McpServerPluginInspector.INSTANCE.inspect(app);
+com.taobao.idlefish.y.core.plugin.mcp.McpServerPluginInspector.INSTANCE.inspect(app);
 suspending(Packages.kotlinx.coroutines.Dispatchers.getIO(), (cont) => 0);
 let open = () => suspending(Packages.kotlinx.coroutines.Dispatchers.getIO(), (cont) => Host.getCapabilities(app, cont));
 let close = (it) => {};

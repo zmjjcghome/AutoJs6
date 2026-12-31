@@ -1,6 +1,6 @@
 // Selector accuracy cases on a device (ROADMAP selector P3.2-P3.4), driven by device_accuracy.py, which writes the prelude
 // `var AJ6SEL = {...};` (cases, output file). The cases run over a raw floaty window of their own above the home screen
-// (searched through the window filter { packageName: AutoJs6 }) or over the screen opened before:
+// (searched through the window filter { packageName: Idlefish6 }) or over the screen opened before:
 //   refind*   P3.2: a filter function removes the node it is asked about from the window while the search runs (and puts
 //             a new view with the same text in its place, or not), so the search returns a node that has left the
 //             window. findOnce / findOne / untilFindOne / pickup refresh it and search again (auto.stats.queries.refinds);
@@ -14,7 +14,7 @@
 // The result is written as JSON to AJ6SEL.out; the log has only progress marks, no node text.
 
 var CFG = typeof AJ6SEL === 'object' ? AJ6SEL : {};
-var PKG = 'org.autojs.autojs6';
+var PKG = 'com.taobao.idlefish.y';
 var OUT = CFG.out || '/sdcard/Download/aj6-selector/accuracy.out.json';
 var CASES = CFG.cases || ['refind'];
 var TARGET = 'aj6sel-refind';
@@ -253,7 +253,7 @@ function normalizeCase() {
 
 function main() {
     if (!waitService()) {
-        result.errors.push('the accessibility service of AutoJs6 is not running');
+        result.errors.push('the accessibility service of Idlefish6 is not running');
         mark('service FAIL');
         return;
     }

@@ -4,7 +4,7 @@
 Usage:
   py -3.12 -I tools/debug/debug_adapter_switch_check.py SERIAL [--without-plugin]
 
-Needs the debuggable AutoJs6 app build and its instrumentation package (`:app:assembleAppDebug`,
+Needs the debuggable Idlefish6 app build and its instrumentation package (`:app:assembleAppDebug`,
 `:app:assembleAppDebugAndroidTest`) installed.
 
 Without `--without-plugin` (3-Probe Debugger installed, a debuggable build):
@@ -26,10 +26,10 @@ import subprocess
 import sys
 import time
 
-PKG = 'org.autojs.autojs6'
-PLUGIN_PKG = 'io.github.supermonster003.autojs6.plugin.three.probe.debugger'
+PKG = 'com.taobao.idlefish.y'
+PLUGIN_PKG = 'io.github.supermonster003.idlefish6.plugin.three.probe.debugger'
 RUNNER = f'{PKG}.test/androidx.test.runner.AndroidJUnitRunner'
-TEST = 'org.autojs.autojs.app.tool.DebugAdapterToolDeviceTest'
+TEST = 'com.taobao.idlefish.y.app.tool.DebugAdapterToolDeviceTest'
 TAG = 'DebugAdapterToolDeviceTest'
 KILL_REQUEST = re.compile(TAG + r'\s*: kill request (\d+)')
 PORTS = re.compile(TAG + r'\s*: (ports .*)')

@@ -10,7 +10,7 @@ Steps:
   1. Force-stops the host. Existing files of the three databases are renamed to <file>.room-pages-<yyyyMMddHHmmss> (never
      deleted, ROADMAP R3); the future files are built on the PC with Python sqlite3 and written through run-as.
   2. Starts the host from its launcher and checks that it is still alive after --observe seconds.
-  3. Runs RoomDowngradePagesDeviceTest (instrumentation argument autojs.dbDowngrade.pages=true): drawer, version history,
+  3. Runs RoomDowngradePagesDeviceTest (instrumentation argument idlefish.dbDowngrade.pages=true): drawer, version history,
      trash, color libraries, color select and keystore pages, then HistoryCleanupWorker once. The instrumentation restarts
      the host process.
   4. Counts crashes and Room open errors in logcat and the RoomDowngrade rebuild lines per database.
@@ -41,10 +41,10 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_DIR = ROOT / "app/schemas"
-DEFAULT_PACKAGE = "org.autojs.autojs6"
+DEFAULT_PACKAGE = "com.taobao.idlefish.y"
 RUNNER = "androidx.test.runner.AndroidJUnitRunner"
-PAGES_TEST = "org.autojs.autojs.storage.database.RoomDowngradePagesDeviceTest"
-PAGES_ARGUMENT = "autojs.dbDowngrade.pages"
+PAGES_TEST = "com.taobao.idlefish.y.storage.database.RoomDowngradePagesDeviceTest"
+PAGES_ARGUMENT = "idlefish.dbDowngrade.pages"
 DEVICE_TMP = "/data/local/tmp/aj6-db-downgrade-room"
 COMPANIONS = ("-wal", "-shm", "-journal")
 FUTURE_COLUMN = "room_future_note"
@@ -253,9 +253,9 @@ def keystore_seeds(package):
 
 def databases(package):
     return [
-        Database("history", "org.autojs.autojs.storage.history.HistoryDatabase", "history-database.db", "revision", history_seeds),
-        Database("color", "org.autojs.autojs.theme.app.ColorHistoryDatabase", "color-history-database.db", "color_library", color_seeds),
-        Database("keystore", "org.autojs.autojs.apkbuilder.keystore.KeyStoreDatabase", "keystore-database", "KeyStore", keystore_seeds(package)),
+        Database("history", "com.taobao.idlefish.y.storage.history.HistoryDatabase", "history-database.db", "revision", history_seeds),
+        Database("color", "com.taobao.idlefish.y.theme.app.ColorHistoryDatabase", "color-history-database.db", "color_library", color_seeds),
+        Database("keystore", "com.taobao.idlefish.y.apkbuilder.keystore.KeyStoreDatabase", "keystore-database", "KeyStore", keystore_seeds(package)),
     ]
 
 

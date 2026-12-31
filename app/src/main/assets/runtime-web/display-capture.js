@@ -1,4 +1,4 @@
-function installAutoJs6DisplayCapture(key, options) {
+function installIdlefish6DisplayCapture(key, options) {
   "use strict";
   if (!isSecureContext || !navigator.mediaDevices) throw new DOMException("A secure media context is required", "NotAllowedError");
   if (location.origin !== new URL(options.origin).origin) throw new DOMException("Display capture origin does not match", "NotAllowedError");

@@ -4,15 +4,15 @@ import java.util.zip.ZipFile
 import org.gradle.api.provider.Property
 
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.signs")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.signs")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.application")
 }
 
 val buildTypeRelease = "release"
 val apkFileExtension = "apk"
-val runtimeKitDirProperty = "autojs.apkBuilder.templatePlugin.runtimeKitDir"
+val runtimeKitDirProperty = "idlefish.apkBuilder.templatePlugin.runtimeKitDir"
 
 private fun Any.reflectedNoArgMethod(name: String): Any? =
     javaClass.methods.firstOrNull { it.name == name && it.parameterTypes.isEmpty() }?.invoke(this)
@@ -34,18 +34,18 @@ fun resolveSigningStoreFile(path: String): File {
 }
 
 android {
-    namespace = "org.autojs.plugin.apkbuilder.template.impl"
+    namespace = "com.taobao.idlefish.y.plugin.apkbuilder.template.impl"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {
-        applicationId = "org.autojs.plugin.apkbuilder.template"
+        applicationId = "com.taobao.idlefish.y.plugin.apkbuilder.template"
         minSdk = versions.sdkVersionMin
         targetSdk = versions.sdkVersionTarget
         versionCode = versions.appVersionCode
         versionName = versions.appVersionName
 
-        buildConfigField("String", "PLUGIN_ID", "\"autojs6-apk-builder-template\"")
-        buildConfigField("String", "HOST_PACKAGE_NAME", "\"org.autojs.autojs6\"")
+        buildConfigField("String", "PLUGIN_ID", "\"idlefish6-apk-builder-template\"")
+        buildConfigField("String", "HOST_PACKAGE_NAME", "\"com.taobao.idlefish.y\"")
         buildConfigField("String", "HOST_VERSION_NAME", "\"${versions.appVersionName}\"")
         buildConfigField("long", "HOST_VERSION_CODE", "${versions.appVersionCode}L")
         buildConfigField("int", "PROTOCOL_VERSION", "2")
@@ -96,7 +96,7 @@ androidComponents {
             output.reflectedOutputFileNameProperty()?.set(
                 output.versionName.map { versionName ->
                     val version = versionName.replace("\\s".toRegex(), "-").lowercase()
-                    "autojs6-apk-builder-template-v$version-universal.$apkFileExtension"
+                    "idlefish6-apk-builder-template-v$version-universal.$apkFileExtension"
                 }
             )
         }
@@ -201,7 +201,7 @@ fun verifyRuntimeKit(runtimeKitDir: File) {
 }
 
 val generatedTemplateAssetsDir = layout.buildDirectory.dir("generated/assets/apkBuilderTemplate")
-val refreshTemplateBeforePackagingProperty = "autojs.apkBuilder.templatePlugin.refreshTemplate"
+val refreshTemplateBeforePackagingProperty = "idlefish.apkBuilder.templatePlugin.refreshTemplate"
 val refreshTemplateBeforePackaging = providers.gradleProperty(refreshTemplateBeforePackagingProperty)
     .map { value ->
         value.trim().lowercase().let { it in setOf("true", "1", "yes", "on") }
@@ -210,10 +210,10 @@ val refreshTemplateBeforePackaging = providers.gradleProperty(refreshTemplateBef
 
 val prepareApkBuilderTemplateAssets = tasks.register("prepareApkBuilderTemplateAssets") {
     group = "build"
-    description = "Copies a verified AutoJs6 Runtime Kit into the APK builder template plugin assets."
+    description = "Copies a verified Idlefish6 Runtime Kit into the APK builder template plugin assets."
 
     val defaultRuntimeKitDir = rootProject.file(
-        "app/build/runtime-kit/autojs6-runtime-kit-v${normalizeRuntimeKitVersion(versions.appVersionName)}+${versions.appVersionCode}-universal"
+        "app/build/runtime-kit/idlefish6-runtime-kit-v${normalizeRuntimeKitVersion(versions.appVersionName)}+${versions.appVersionCode}-universal"
     )
     val configuredRuntimeKitDir = providers.gradleProperty(runtimeKitDirProperty).orNull?.let { path ->
         File(path).takeIf { it.isAbsolute } ?: rootProject.file(path)

@@ -4,7 +4,7 @@ Date: 2026-10-30 (Asia/Taipei). Batch: api-coverage P4.4, the Bun column of auto
 
 ## Runtime behavior
 
-The Bun host client (Bun Runtime 40ea7e0, 9b40a39, fa46dda; the later Node fixes synchronized by P4.3 in b01cc86 / 22a2035) carries the Node.js Runtime's shared automation factory. `tools/host-client/sync-automation-family.mjs` copies `__autojs6_create_automation` of Node 9736c852 - 079579ec with its declarations (automation.d.ts, ocr.d.ts, barcode.d.ts), and `sync-events.mjs` / `sync-system.mjs` the events and system factories it uses. `--check` of the three scripts runs in CI and in the host's structure check.
+The Bun host client (Bun Runtime 40ea7e0, 9b40a39, fa46dda; the later Node fixes synchronized by P4.3 in b01cc86 / 22a2035) carries the Node.js Runtime's shared automation factory. `tools/host-client/sync-automation-family.mjs` copies `__idlefish6_create_automation` of Node 9736c852 - 079579ec with its declarations (automation.d.ts, ocr.d.ts, barcode.d.ts), and `sync-events.mjs` / `sync-system.mjs` the events and system factories it uses. `--check` of the three scripts runs in CI and in the host's structure check.
 
 - automator and auto (Q183 (a)) are second modules of accessibility.control: the client sends their calls to the host's accessibility.control route with the Node module in the request, and BunAutomationBridge answers them through RuntimeAutomationBridge, as for Node. They need no grant of their own.
   - press / swipe / gesture* also need accessibility.gesture.
@@ -39,7 +39,7 @@ Device: Redmi 22120RN86C, serial `bek749scrwv4wo8h`, Android 13 / API 33, arm64-
 
 | Package | Before | During | After |
 |---|---|---|---|
-| org.autojs.autojs6 | 6.8.0 (5935) debug, md5 `b958b46599fe2c7188b58a84a1705553` | 6.8.0 (5935) debug arm64 built by P3.4 at 14:59 from an export of host HEAD with e2d824545, md5 `e379843552db1a339ed46eac395d99d7` | reinstalled from the recorded copy, md5 `b958b46599fe2c7188b58a84a1705553` |
+| com.taobao.idlefish.y | 6.8.0 (5935) debug, md5 `b958b46599fe2c7188b58a84a1705553` | 6.8.0 (5935) debug arm64 built by P3.4 at 14:59 from an export of host HEAD with e2d824545, md5 `e379843552db1a339ed46eac395d99d7` | reinstalled from the recorded copy, md5 `b958b46599fe2c7188b58a84a1705553` |
 | Bun runtime plugin | 0.20.0 (293) debug, md5 `bbfca1f67936a60a0700ec1a12e216eb` | 0.21.0 (296) debug arm64 of Bun 37a5f5c, md5 `037d7a71850f8283ee2893997b1b053a` | reinstalled from the recorded copy, md5 `bbfca1f67936a60a0700ec1a12e216eb` |
 
 The 12 Bun grants of the run: absent before, absent after. The run directory `/sdcard/Download/aj6-bun-automation` is removed after each run.
@@ -59,7 +59,7 @@ Commands (host checkout, `--state` a private directory):
 
 ```
 py -3.12 tools/api-coverage/device_bun_automation.py record --serial SERIAL --state STATE
-py -3.12 tools/api-coverage/device_bun_automation.py install --serial SERIAL --state STATE --apk org.autojs.autojs6=HOST.apk --apk io.github.supermonster003.autojs6.plugin.bun.runtime=BUN.apk
+py -3.12 tools/api-coverage/device_bun_automation.py install --serial SERIAL --state STATE --apk com.taobao.idlefish.y=HOST.apk --apk io.github.supermonster003.idlefish6.plugin.bun.runtime=BUN.apk
 py -3.12 tools/api-coverage/device_bun_automation.py grant --serial SERIAL --state STATE --set on --only accessibility.control accessibility.gesture accessibility.service screen.capture events.observe events.key events.touch events.key.intercept ocr.control barcode.control yolo.control flow.control
 py -3.12 tools/api-coverage/device_bun_automation.py compare --serial SERIAL --foreground
 py -3.12 tools/api-coverage/device_bun_automation.py grant --serial SERIAL --state STATE --set off --only accessibility.control accessibility.gesture accessibility.service screen.capture events.key events.touch events.key.intercept ocr.control barcode.control yolo.control flow.control
@@ -84,7 +84,7 @@ Device: Xiaomi 23046RP50C, serial `968e9f18`, Android 15 / API 35, the host's ac
 
 | Package | Before | During | After |
 |---|---|---|---|
-| org.autojs.autojs6 | 6.8.0 (5935) debug, md5 `742b4497ce2a3bc68ff79686aeffcdf8` | debug arm64 of host 29537a241, md5 `b3b7a68f6204322dc22b0bf82a536e3d` | reinstalled, same md5 |
+| com.taobao.idlefish.y | 6.8.0 (5935) debug, md5 `742b4497ce2a3bc68ff79686aeffcdf8` | debug arm64 of host 29537a241, md5 `b3b7a68f6204322dc22b0bf82a536e3d` | reinstalled, same md5 |
 | Bun runtime plugin | 0.2.5 (118), md5 `555d45afcde4c611cb7665909313152b` | 0.21.0 (296) debug arm64 of Bun 7f25ae7, md5 `6860bd5a4cc2d46a856a6f09a31a2e4d` | reinstalled, same md5 |
 
 | Run | Rhino | Bun main | Bun Worker |

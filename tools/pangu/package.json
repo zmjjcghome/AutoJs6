@@ -1,5 +1,5 @@
 {
-  "name": "autojs6-pangu-assets",
+  "name": "idlefish6-pangu-assets",
   "private": true,
   "scripts": {
     "build": "node build.cjs",

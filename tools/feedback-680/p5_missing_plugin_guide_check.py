@@ -38,16 +38,16 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
-OPENCV = 'io.github.supermonster003.autojs6.plugin.opencv'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+OPENCV = 'io.github.supermonster003.idlefish6.plugin.opencv'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 FILES = f'/data/user/0/{PKG}/files'
 PREFIX = 'f680-p5-'
 DUMP = '/data/local/tmp/f680-p5-ui.xml'
 TITLES = ('Plugin Required', '需要安装插件')
 LEGACY = ('[ Legacy SDK Plugin ]', '[ 旧 SDK 插件 ]')
 NOTIFICATION_CHANNEL = 'missing_plugin_guide'
-LOG_ACTIVITY = f'{PKG}/org.autojs.autojs.ui.log.LogActivity'
+LOG_ACTIVITY = f'{PKG}/com.taobao.idlefish.y.ui.log.LogActivity'
 CONSOLE_LINES = ('The script needs plugins that are not available: ', '脚本需要的插件不可用: ')
 CONSOLE_LABELS = ('Install', '去安装')
 WAIT_MAINTAINER = 600
@@ -134,7 +134,7 @@ def backup(serial, target):
 def install(serial, root):
     app_dir = Path(root) / 'app/build/outputs/apk/app/debug'
     abi = shell(serial, 'getprop ro.product.cpu.abi').strip()
-    apks = sorted(app_dir.glob(f'autojs6-v*-{abi}.apk')) or sorted(app_dir.glob('autojs6-v*-universal.apk'))
+    apks = sorted(app_dir.glob(f'idlefish6-v*-{abi}.apk')) or sorted(app_dir.glob('idlefish6-v*-universal.apk'))
     if not apks:
         raise SystemExit(f'No host APK in {app_dir}')
     out = adb(serial, 'install', '-r', '-t', '-d', str(apks[-1]), check=False)

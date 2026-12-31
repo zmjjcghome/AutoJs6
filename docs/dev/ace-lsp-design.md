@@ -5,7 +5,7 @@ setting's historical LSP name, the shipped implementation is a bundled,
 in-process TypeScript Language Service inside the external Ace editor plugin
 APK. It does not load Ace Pro's `lsp.js`, open a WebSocket, start a process, or
 connect to an external language server. Users can explicitly disable the
-feature; static AutoJs6 and ECMAScript completion remains available when it is
+feature; static Idlefish6 and ECMAScript completion remains available when it is
 disabled or degraded.
 
 The bundled TypeScript language service runs entirely in process and is the
@@ -16,7 +16,7 @@ only semantic engine covered by this release.
 - Setting resource/value: `key_ace_lsp_enabled` /
   `key_$_ace_lsp_enabled`
 - Default: `true`
-- Bridge method: `autojs.getLspOptions()`
+- Bridge method: `idlefish.getLspOptions()`
 - Native manager: `AceLspServerManager`
 - Enabled manager identity: `manager=native-local`
 - State and transport: `state=local-language-service` and
@@ -24,24 +24,24 @@ only semantic engine covered by this release.
 - External-server fields: `serverAvailable=false`, `startSupported=false`, and
   no `serverUri`
 - Fallback: `fallback=static-completion`
-- Bundled declaration file: `autojs6/types/lib.autojs6.d.ts`
-- Declaration source: selected `@sm003/autojs6-dts` `aj6-int-*.d.ts` files
-  under `autojs6/types/autojs6`
+- Bundled declaration file: `idlefish6/types/lib.idlefish6.d.ts`
+- Declaration source: selected `@sm003/idlefish6-dts` `aj6-int-*.d.ts` files
+  under `idlefish6/types/idlefish6`
 
 The local service provides semantic completion, hover, diagnostics, and
 signature help for JavaScript and TypeScript documents. JSON documents use the
-JSON-aware diagnostic path. The generated AutoJs6 index and local syntax
+JSON-aware diagnostic path. The generated Idlefish6 index and local syntax
 diagnostics stay active during startup and after any semantic-service failure.
 Semantic results are authoritative when available, so a local variable that
-shadows an AutoJs6 global is described by TypeScript rather than merged with an
+shadows an Idlefish6 global is described by TypeScript rather than merged with an
 unrelated static-global result.
 
 Supported default suffixes are `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.tsx`,
 `.d.ts`, `.json`, `.auto.js`, and `.node.js`. An untitled buffer uses the synthetic
-`file:///autojs6/editor/current.js` document URI.
+`file:///idlefish6/editor/current.js` document URI.
 
 The bundled TypeScript runtime (6.0.3 as of 2026-10-07; the version is pinned
-by the plugin's `verifyAutoJs6LspRuntime` gate, the 4.2.4 baseline named by
+by the plugin's `verifyIdlefish6LspRuntime` gate, the 4.2.4 baseline named by
 earlier revisions of this document has been replaced) provides the syntax
 baseline and local, single-file semantics. Signature help keeps every
 overload (`signatures[]`, `activeSignature`, `parameterDocs`) with the
@@ -50,7 +50,7 @@ this release; unreliable module-not-found diagnostics are suppressed rather
 than presenting missing in-memory project files as editor errors. Modern
 NodeNext/`.mts`/`.cts` module semantics are not claimed by this scope.
 
-Hover tooltip rendering is handled by `AutoJsAceTooltip`. It creates its DOM
+Hover tooltip rendering is handled by `IdlefishAceTooltip`. It creates its DOM
 lazily, uses a local safe-markdown subset, escapes raw HTML, and does not fetch
 markdown resources.
 
@@ -98,7 +98,7 @@ ACE diagnostics; source text is never included in that event.
 
 The static default and the runtime preference fallback are both enabled. An
 explicit stored `false` remains respected, and the settings UI continues to
-expose the switch. When disabled, `autojs.getLspOptions()` returns `{}`, no
+expose the switch. When disabled, `idlefish.getLspOptions()` returns `{}`, no
 TypeScript runtime is loaded, no network transport is created, and the client
 reports static providers.
 
@@ -119,7 +119,7 @@ promised by the local smart-completion setting.
 - Host preference and manager tests verify default-on behavior, explicit
   opt-out, reset behavior, stable file-type gating, `native-local` options, and
   the 512 KiB semantic limit passed through the Editor API.
-- The `AutoJs6-Plugin-Ace-Editor` unit suite verifies the plugin-side manager,
+- The `Idlefish6-Plugin-Ace-Editor` unit suite verifies the plugin-side manager,
   preferences, runtime isolation, assets, and lifecycle contracts.
 - `AceEditorPluginHostDeviceTest` verifies that the trusted plugin reaches
   ready state through the cross-APK ClassLoader boundary and returns sanitized

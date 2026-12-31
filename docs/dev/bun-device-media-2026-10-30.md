@@ -4,7 +4,7 @@ Date: 2026-10-30. Batch: api-coverage P4.1c, the Bun column of device (86 rows: 
 
 ## Runtime behavior
 
-The Bun host client (Bun Runtime 4c43eed - a0cec4c) carries the Node.js Runtime's shared device and sensors factories. `tools/host-client/sync-device-dialogs.mjs` and `sync-sensors.mjs` copy `__autojs6_create_device` and `__autojs6_create_sensors` of Node 3250fa46 / 186fcade / 74f6dfa8, and `--check` keeps the copies equal. The media namespace is Bun's own, with the same shapes as Node's `autojs6:media`. The same client serves the main thread and Workers.
+The Bun host client (Bun Runtime 4c43eed - a0cec4c) carries the Node.js Runtime's shared device and sensors factories. `tools/host-client/sync-device-dialogs.mjs` and `sync-sensors.mjs` copy `__idlefish6_create_device` and `__idlefish6_create_sensors` of Node 3250fa46 / 186fcade / 74f6dfa8, and `--check` keeps the copies equal. The media namespace is Bun's own, with the same shapes as Node's `idlefish6:media`. The same client serves the main thread and Workers.
 
 - Startup snapshot (Q148 (a), Bun Q151 (a) / Q154 (a)). The plugin writes it to `device-info.json` next to the client at the start of every execution (BunRuntimeService, `BunDeviceProfile`, Bun e89ed66), the same values as the Node runtime's NodeDeviceProfile:
   - the Build fields (buildId is Build.DISPLAY, as in Rhino), width / height (the short and long side of the whole display), density (dpi, as in Rhino) and pageSize;
@@ -54,7 +54,7 @@ Device: Redmi 22120RN86C, serial `bek749scrwv4wo8h`, Android 13 / API 33, arm64-
 
 | Package | Before | During | After |
 |---|---|---|---|
-| org.autojs.autojs6 | 6.8.0 (5935) debug, md5 `6624bd371b1b64c1d9189f4c8a5397c9` | 6.8.0 (5935) debug arm64 of an export of host HEAD 10:3x (with bad0bb8bf / c4208e76e / bb01a8323 / b2c78ccc5), md5 `108550636e20ffd9e8c2848c9ce604e2` | reinstalled from the recorded copy, md5 `6624bd371b1b64c1d9189f4c8a5397c9` |
+| com.taobao.idlefish.y | 6.8.0 (5935) debug, md5 `6624bd371b1b64c1d9189f4c8a5397c9` | 6.8.0 (5935) debug arm64 of an export of host HEAD 10:3x (with bad0bb8bf / c4208e76e / bb01a8323 / b2c78ccc5), md5 `108550636e20ffd9e8c2848c9ce604e2` | reinstalled from the recorded copy, md5 `6624bd371b1b64c1d9189f4c8a5397c9` |
 | Bun runtime plugin | 0.20.0 (293) debug, md5 `bbfca1f67936a60a0700ec1a12e216eb` | 0.21.0 (296) debug arm64 of an export of Bun a0cec4c, md5 `d716e037265fda8254edfb4edf8ea972` | reinstalled from the recorded copy, md5 `bbfca1f67936a60a0700ec1a12e216eb` |
 
 The 7 Bun grants of the family: absent before, absent after. The run directory `/sdcard/Download/aj6-bun-device-media` is removed after each run.
@@ -79,7 +79,7 @@ Commands (host checkout, `--state` a private directory):
 
 ```
 py -3.12 tools/api-coverage/device_bun_device_media.py record --serial SERIAL --state STATE
-py -3.12 tools/api-coverage/device_bun_device_media.py install --serial SERIAL --state STATE --apk org.autojs.autojs6=HOST.apk --apk io.github.supermonster003.autojs6.plugin.bun.runtime=BUN.apk
+py -3.12 tools/api-coverage/device_bun_device_media.py install --serial SERIAL --state STATE --apk com.taobao.idlefish.y=HOST.apk --apk io.github.supermonster003.idlefish6.plugin.bun.runtime=BUN.apk
 py -3.12 tools/api-coverage/device_bun_device_media.py grant --serial SERIAL --state STATE --set on --only device.info device.control device.power device.identifiers sensors.control media.control media.library
 py -3.12 tools/api-coverage/device_bun_device_media.py compare --serial SERIAL
 py -3.12 tools/api-coverage/device_bun_device_media.py grant --serial SERIAL --state STATE --set off --only device.info device.power device.identifiers sensors.control media.control media.library

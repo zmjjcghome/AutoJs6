@@ -1,8 +1,8 @@
 # Terminal Plugin Protocol V1
 
 Status: V1 contract module `plugin-api/terminal-api` written on 2026-10-01 for plugin roadmap
-P1.1 of `AutoJs6-Plugin-Three-Shell-Terminal` (3-Shell Terminal, package
-`io.github.supermonster003.autojs6.plugin.three.shell.terminal`). It freezes the two AIDL
+P1.1 of `Idlefish6-Plugin-Three-Shell-Terminal` (3-Shell Terminal, package
+`io.github.supermonster003.idlefish6.plugin.three.shell.terminal`). It freezes the two AIDL
 interfaces, the Bundle keys, the Intent extras, the JSON documents, the closed value sets, the
 error vocabulary and the ceilings listed here. Transaction numbers are frozen in declaration order
 (`TerminalAidlOrderTest`); a later contract version may only append methods and optional keys.
@@ -43,12 +43,12 @@ explanatory dialog (plugin roadmap D3, D10, D25, appendix D Q7).
 The stable engine, variant and official plugin id are `terminal` / `default` /
 `three-shell-terminal`. The discovery actions are:
 
-- `org.autojs.plugin.INFO` (plugin info service, category `terminal`)
-- `org.autojs.plugin.TERMINAL` with category `terminal` (plugin service)
+- `com.taobao.idlefish.y.plugin.INFO` (plugin info service, category `terminal`)
+- `com.taobao.idlefish.y.plugin.TERMINAL` with category `terminal` (plugin service)
 
-Two Activity entries complete the surface: `org.autojs.plugin.TERMINAL_OPEN` (session or manager,
-see Intent Protocol) and `org.autojs.plugin.TERMINAL_SETTINGS` (parameterless). The services and
-both Activities are protected by the signature permission `org.autojs.permission.PLUGIN`.
+Two Activity entries complete the surface: `com.taobao.idlefish.y.plugin.TERMINAL_OPEN` (session or manager,
+see Intent Protocol) and `com.taobao.idlefish.y.plugin.TERMINAL_SETTINGS` (parameterless). The services and
+both Activities are protected by the signature permission `com.taobao.idlefish.y.permission.PLUGIN`.
 Discovery does not grant authority. Before binding, the host requires an exported and enabled
 service that declares the plugin permission and answers the action plus category query of its own
 package. The plugin info must carry engine `terminal`, variant `default`, a
@@ -231,7 +231,7 @@ plugin to `INTERNAL`.
   "node": {
     "available": true,
     "version": "v22.12.0",
-    "packageName": "io.github.supermonster003.autojs6.plugin.nodejs",
+    "packageName": "io.github.supermonster003.idlefish6.plugin.nodejs",
     "pluginVersion": "1.5.1",
     "reason": "available"
   },
@@ -310,9 +310,9 @@ Both sides reject anything beyond them with `INVALID_ARGUMENT` (plugin roadmap D
 
 ## Security Boundary
 
-- Both plugin services and both Activity entries are behind `org.autojs.permission.PLUGIN`. The
+- Both plugin services and both Activity entries are behind `com.taobao.idlefish.y.permission.PLUGIN`. The
   plugin additionally verifies the caller of every Binder method: the calling UID must be the UID
-  of the installed AutoJs6 host package, that package must be at least the plugin's
+  of the installed Idlefish6 host package, that package must be at least the plugin's
   `requiresHostVersion`, and the SHA-256 signer sets of host and plugin must be equal and
   non-empty; otherwise it throws `SecurityException` and nothing reaches a callback.
 - Output pipes are created by the plugin; the host owns and closes the read ends it receives and
@@ -327,10 +327,10 @@ Both sides reject anything beyond them with `INVALID_ARGUMENT` (plugin roadmap D
 
 ## Host Client (P1.2)
 
-Package `org.autojs.autojs.core.plugin.terminal` of the host app (2026-10-01):
+Package `com.taobao.idlefish.y.core.plugin.terminal` of the host app (2026-10-01):
 
 - `TerminalPluginHost`: the `AidlPluginHost<ITerminalPlugin>` wrapper (action
-  `org.autojs.plugin.TERMINAL`, category `terminal`, pre-bind validation of export / permission /
+  `com.taobao.idlefish.y.plugin.TERMINAL`, category `terminal`, pre-bind validation of export / permission /
   action + category, `validatePluginInfo` requiring engine `terminal`, variant `default`, a
   supported `terminalContractVersion` and `requiresHostVersion >=
   TerminalIds.REQUIRED_HOST_VERSION_CODE`). Every method is a suspend function on the pooled
@@ -493,9 +493,9 @@ guard. Visible execution uses the same Android activity-start rules as `app.star
 the system can restrict bringing a screen forward from the background.
 
 The P7 reference pages are `terminal`, `terminalSessionType`, `terminalOpenOptionsType` and
-`terminalErrorType` in AutoJs6-Documentation. They cover the module, both calling forms, session
+`terminalErrorType` in Idlefish6-Documentation. They cover the module, both calling forms, session
 events, error codes and the distinction from `shell()`. The same pages are included in the
-Offline Docs asset snapshot. AutoJs6-TypeScript-Declarations 4.32.0 declares `terminal` and
+Offline Docs asset snapshot. Idlefish6-TypeScript-Declarations 4.32.0 declares `terminal` and
 `$terminal`, their session/event types and the exact Promise result types; its consumer tests
 exercise valid calls and reject twelve invalid call patterns with TypeScript 5.1.3 and 6.0.3.
 Ace consumes that declaration set through its normal generated completion assets.
@@ -509,7 +509,7 @@ older host. Independent terminal use does not require a running host.
 - `plugin-api/terminal-api`: `TerminalAidlOrderTest` freezes the transaction order of both
   interfaces; `TerminalContractTest` pins the literals, the closed value sets, the ceilings and
   the host-only error codes.
-- Host JVM (`org.autojs.autojs.core.plugin.terminal`, 25 tests): `TerminalAvailabilityPolicyTest`
+- Host JVM (`com.taobao.idlefish.y.core.plugin.terminal`, 25 tests): `TerminalAvailabilityPolicyTest`
   (every row of the D25 table), `TerminalOpenRequestTest` (extras in contract order, ceilings,
   forbidden combinations), `TerminalJsonTest` (documents, ceilings, malformed answers),
   `TerminalErrorMapperTest` (phases, encoded codes, host-only codes from a plugin, message

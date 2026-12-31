@@ -5,7 +5,7 @@ This plan covers manual device validation for the external ACE editor plugin. AC
 ## Prerequisites
 
 - Build variant: debug app build.
-- Install a compatible debug build of `AutoJs6-Plugin-Ace-Editor`, enable it in
+- Install a compatible debug build of `Idlefish6-Plugin-Ace-Editor`, enable it in
   Plugin Center, and restart the host before ACE cases.
 - Test devices or emulators: at least API 26, API 29, API 33, and API 35 when available.
 - Settings: keep `Editor engine` on `ACE editor (experimental)` for ACE cases, and switch to `Native editor` for native comparison cases.
@@ -50,26 +50,26 @@ Diagnostics should include the current engine type, ACE health state, last failu
 
 ## Completion And LSP Checks
 
-- The plugin's `autojs6_indices.js` must be regenerated from its canonical
+- The plugin's `idlefish6_indices.js` must be regenerated from its canonical
   completion source when declarations change.
 - Generated declarations, indices, and runtime assets must be verified in the
   plugin repository before publishing its APK.
 - Static completion must work for `toast`, `app.launch`, `files.read`, `images.findImage`, `device.getBattery`, `console.log`, `threads.start`, and `engines.myEngine`.
 - Accepting a highlighted completion with Enter or by tapping the popup must insert the item without an ACE fallback.
-- `autojs_indices.js` is a fallback only; AutoJs6-specific entries should be added to the source JSON.
-- Broad AutoJs6 API entries should come from the bundled `aj6-int-*.d.ts` declaration source first; source JSON fallback entries are for parser gaps and curated global member exposure.
+- `idlefish_indices.js` is a fallback only; Idlefish6-specific entries should be added to the source JSON.
+- Broad Idlefish6 API entries should come from the bundled `aj6-int-*.d.ts` declaration source first; source JSON fallback entries are for parser gaps and curated global member exposure.
 - ACE LSP smart completion is default-on. A fresh preference state should
   enable the bundled TypeScript language service; a stored explicit `false`
   should keep it disabled.
 - With LSP off, `getLspOptions()` returns `{}`, no TypeScript runtime or
-  WebSocket is created, and `AutoJsAceLspClient` reports static providers.
+  WebSocket is created, and `IdlefishAceLspClient` reports static providers.
 - With LSP on, `getLspOptions()` reports `manager=native-local`,
   `state=local-language-service`, `transport=in-process`,
   `serverAvailable=false`, and `startSupported=false`. No external server or
   network transport is expected.
 - The bundled TypeScript language service should become active after first
   paint and provide semantic completion, hover/JSDoc, diagnostics, and
-  signature help while keeping the generated AutoJs6 index as fallback.
+  signature help while keeping the generated Idlefish6 index as fallback.
 - Turning LSP off and back on in an existing editor page should dispose and
   recreate the service without a WebView reload. A transient script-load
   failure should receive only the bounded retry, and destruction must cancel
@@ -88,7 +88,7 @@ Diagnostics should include the current engine type, ACE health state, last failu
   semantics are out of scope, and unresolved imports must not produce
   misleading module-not-found annotations for files the local host cannot
   resolve.
-- `AutoJsAceTooltip` creates its DOM and safe markdown renderer lazily when a
+- `IdlefishAceTooltip` creates its DOM and safe markdown renderer lazily when a
   hover tooltip is requested.
 - Tooltip markdown rendering is local only, escapes raw HTML, and does not fetch
   external markdown resources.
@@ -170,10 +170,10 @@ Preconditions:
 
 Steps:
 1. Run
-   `adb -s <serial> shell pm disable-user --user 0 io.github.supermonster003.autojs6.plugin.ace.editor`.
+   `adb -s <serial> shell pm disable-user --user 0 io.github.supermonster003.idlefish6.plugin.ace.editor`.
 2. Verify the foreground editor without restarting the host.
 3. Run
-   `adb -s <serial> shell pm enable io.github.supermonster003.autojs6.plugin.ace.editor`.
+   `adb -s <serial> shell pm enable io.github.supermonster003.idlefish6.plugin.ace.editor`.
 
 Expected:
 - Package disable switches to Native without losing unsaved content.
@@ -203,7 +203,7 @@ Preconditions:
 
 Steps:
 1. Run
-   `adb -s <serial> uninstall io.github.supermonster003.autojs6.plugin.ace.editor`.
+   `adb -s <serial> uninstall io.github.supermonster003.idlefish6.plugin.ace.editor`.
 2. Save the marker from the Native editor and confirm the file on disk.
 3. Reinstall the plugin with `adb -s <serial> install <ace-plugin.apk>`.
 
@@ -581,7 +581,7 @@ Failure logs:
 ### ACE-COMPLETION-001: Static completion smoke test
 
 Preconditions:
-- The `AutoJs6-Plugin-Ace-Editor` repository and its generated runtime assets
+- The `Idlefish6-Plugin-Ace-Editor` repository and its generated runtime assets
   are available.
 
 Steps:
@@ -591,9 +591,9 @@ Steps:
 
 Expected:
 - Plugin unit tests, assembly, and the host cross-APK smoke test pass.
-- Common AutoJs6 API completions are present.
-- Common AutoJs6 module member completions are declaration-backed in the intermediate API model.
-- Declaration-backed member signatures are preserved in runtime indices and generated `lib.autojs6.d.ts`.
+- Common Idlefish6 API completions are present.
+- Common Idlefish6 module member completions are declaration-backed in the intermediate API model.
+- Declaration-backed member signatures are preserved in runtime indices and generated `lib.idlefish6.d.ts`.
 - Reserved Pro-only API names are absent from source and runtime indices.
 - Accepting a popup item by Enter and by touch does not report `JS_RUNTIME_ERROR`.
 - Missing indices and legacy fallback paths do not throw.
@@ -602,7 +602,7 @@ Failure logs:
 - `Missing required global completion`
 - `Missing required member completion`
 - `Missing required member signature`
-- `Generated AutoJs6 d.ts is missing signature`
+- `Generated Idlefish6 d.ts is missing signature`
 - `contains Pro-only completion`
 
 ### ACE-LSP-001: LSP explicit opt-out behavior
@@ -647,7 +647,7 @@ Steps:
 Expected:
 - ACE remains editable.
 - Semantic completion returns the inferred member and does not merge an
-  unrelated shadowed AutoJs6 global.
+  unrelated shadowed Idlefish6 global.
 - Hover returns the local type and JSDoc, signature help returns the typed local
   parameters, and the error produces a TypeScript diagnostic.
 - Diagnostics include `lspEnabled=true` and `lspState=local-language-service`.
@@ -655,7 +655,7 @@ Expected:
   `serviceStatus=ready`, `tsReady=true`, active providers, loader state, and no
   document text.
 - Diagnostics include `lspTransport=in-process`,
-  a stable encoded `lspDocumentUri` under `file:///autojs6/editor/`, and
+  a stable encoded `lspDocumentUri` under `file:///idlefish6/editor/`, and
   `lspFallback=static-completion`.
 - `getLspOptions()` includes `manager=native-local`,
   `serverAvailable=false`, and `startSupported=false`.
@@ -784,7 +784,7 @@ Steps:
 Expected:
 - Completion accept by Enter and touch inserts the selected item.
 - Long-press and double-tap do not fallback ACE.
-- Action-mode bridge calls are handled without `autojs.startActionMode is not a function`.
+- Action-mode bridge calls are handled without `idlefish.startActionMode is not a function`.
 - Selection entry/exit does not leave the keyboard or editor in a stuck focus state.
 
 Failure logs:
@@ -859,15 +859,15 @@ ACE can remain the default editor, with LSP smart completion default-on, only if
   for first paint, top/middle/bottom tap anchors, repeated IME stress,
   completion accept, long-press selection, CJK input, rotation, fallback, and
   ACE large-file direct loading.
-- `verify-autojs6-indices.mjs`, `test-completer.mjs`,
+- `verify-idlefish6-indices.mjs`, `test-completer.mjs`,
   `test-lsp-client.mjs`, and `test-tooltip.mjs` pass.
 - All fallback cases above return to Native without app crash.
 - Recent small-file input survives fallback through TextMirror in practical tests.
 - Ordinary large files stay on ACE while Native large-file regression coverage
   remains passing.
 - No blocked URL, file bridge, or LSP error prevents basic edit/save/run.
-- `lib.autojs6.d.ts` is generated from the same AutoJs6 completion source.
-- Selected AutoJs6 declaration files and their MPL-2.0 license are bundled under `autojs6/types/autojs6`.
+- `lib.idlefish6.d.ts` is generated from the same Idlefish6 completion source.
+- Selected Idlefish6 declaration files and their MPL-2.0 license are bundled under `idlefish6/types/idlefish6`.
 - `docs/dev/ace-lsp-design.md` documents the bundled local TypeScript service
   as released and default-on while preserving explicit opt-out, resource
   limits, static degradation, and the boundary excluding external servers.

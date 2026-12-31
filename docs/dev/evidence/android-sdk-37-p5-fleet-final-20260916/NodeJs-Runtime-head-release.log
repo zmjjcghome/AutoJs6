@@ -140,7 +140,7 @@ Found assemble task, skip version update.
 > Task :app:assembleRelease
 
 =================================================================
-Version information for autojs6-plugin-nodejs-runtime app library
+Version information for idlefish6-plugin-nodejs-runtime app library
 -----------------------------------------------------------------
 Version name: 1.5.3
 Version code: 174
@@ -151,14 +151,14 @@ Java version: 21
 
 
 > Task :app:verifyReleaseNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-NodeJs-Runtime\app\build\reports\native-alignment\Release.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-NodeJs-Runtime\app\build\reports\native-alignment\Release.json
 
 > Task :app:appendDigestToReleasedFiles
-Destination: D:\idea-projects\AutoJs6-Plugin-NodeJs-Runtime\app\releases\1.5.3
-autojs6-plugin-nodejs-runtime-v1.5.3-arm64-v8a-06210053.apk
-autojs6-plugin-nodejs-runtime-v1.5.3-armeabi-v7a-671523c0.apk
-autojs6-plugin-nodejs-runtime-v1.5.3-universal-cfa35b31.apk
-autojs6-plugin-nodejs-runtime-v1.5.3-x86_64-b8973291.apk
+Destination: D:\idea-projects\Idlefish6-Plugin-NodeJs-Runtime\app\releases\1.5.3
+idlefish6-plugin-nodejs-runtime-v1.5.3-arm64-v8a-06210053.apk
+idlefish6-plugin-nodejs-runtime-v1.5.3-armeabi-v7a-671523c0.apk
+idlefish6-plugin-nodejs-runtime-v1.5.3-universal-cfa35b31.apk
+idlefish6-plugin-nodejs-runtime-v1.5.3-x86_64-b8973291.apk
 
 BUILD SUCCESSFUL in 42s
 100 actionable tasks: 14 executed, 86 up-to-date

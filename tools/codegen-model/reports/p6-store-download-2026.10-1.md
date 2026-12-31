@@ -22,7 +22,7 @@ so this backend work does not add a premature application release-note entry.
 checks the full SPKI digest before creating the existing verifier/repository. Release builds
 require the production namespace/key in both the source-set configuration and the factory.
 Normal debug builds also use production. An explicit source-only switch in
-`app/src/debug/java/org/autojs/autojs/ui/settings/codegen/CodegenCatalogBuildConfiguration.kt`
+`app/src/debug/java/com/taobao/idlefish/y/ui/settings/codegen/CodegenCatalogBuildConfiguration.kt`
 can select the already published P5.4 test source.
 
 | State | Production | Explicit debug test profile |
@@ -110,9 +110,9 @@ Reproduction from the host root:
 
 ```powershell
 $env:CODEGEN_DOWNLOAD_INTEGRATION = '1'
-.\gradlew.bat --offline :app:testAppDebugUnitTest --tests 'org.autojs.autojs.core.accessibility.codegen.*' --tests 'org.autojs.autojs.ui.settings.codegen.*' --tests 'org.autojs.autojs.ui.edit.editor.ace.font.*'
+.\gradlew.bat --offline :app:testAppDebugUnitTest --tests 'com.taobao.idlefish.y.core.accessibility.codegen.*' --tests 'com.taobao.idlefish.y.ui.settings.codegen.*' --tests 'com.taobao.idlefish.y.ui.edit.editor.ace.font.*'
 Remove-Item Env:CODEGEN_DOWNLOAD_INTEGRATION
-.\gradlew.bat --offline -PyoloR6ReleaseAndroidTest=true :app:testAppReleaseUnitTest --tests 'org.autojs.autojs.core.accessibility.codegen.store.ModelCatalogConfigurationTest' --tests 'org.autojs.autojs.ui.settings.codegen.*'
+.\gradlew.bat --offline -PyoloR6ReleaseAndroidTest=true :app:testAppReleaseUnitTest --tests 'com.taobao.idlefish.y.core.accessibility.codegen.store.ModelCatalogConfigurationTest' --tests 'com.taobao.idlefish.y.ui.settings.codegen.*'
 ```
 
 The existing build property selects release as the tested build type, making the release unit

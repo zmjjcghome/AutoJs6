@@ -2,8 +2,8 @@
 
 ## Scope
 
-The Readium EPUB Reader integration lets the AutoJs6 file manager recognize `.epub` e-books and hand
-them to the standalone `AutoJs6-Plugin-Readium-EPUB-Reader` project through the existing Explorer
+The Readium EPUB Reader integration lets the Idlefish6 file manager recognize `.epub` e-books and hand
+them to the standalone `Idlefish6-Plugin-Readium-EPUB-Reader` project through the existing Explorer
 Action v2 contract. The host gains a file type, a previewer hand-off and a per-type archive limit;
 it does not embed any Readium code, WebView rendering or book storage of its own.
 
@@ -11,13 +11,13 @@ The boundary is:
 
 | Component | Owner |
 | --- | --- |
-| `FileUtils.TYPE.EPUB`, its icon and `PreviewerType.EPUB` | AutoJs6 host |
-| Leftmost icon action, primary action resolution and the "open with other apps" fallback | AutoJs6 host (`ExplorerDocumentPreviewerPluginUi`) |
-| Archive extraction limit for a book opened straight out of an archive | AutoJs6 host (`ExplorerArchiveCoordinator`) |
-| Explorer Action envelope, descriptor grant and catalog acceptance | AutoJs6 host (Explorer Action v2, see the protocol documents) |
+| `FileUtils.TYPE.EPUB`, its icon and `PreviewerType.EPUB` | Idlefish6 host |
+| Leftmost icon action, primary action resolution and the "open with other apps" fallback | Idlefish6 host (`ExplorerDocumentPreviewerPluginUi`) |
+| Archive extraction limit for a book opened straight out of an archive | Idlefish6 host (`ExplorerArchiveCoordinator`) |
+| Explorer Action envelope, descriptor grant and catalog acceptance | Idlefish6 host (Explorer Action v2, see the protocol documents) |
 | Parsing, rendering, navigation, progress memory and reader settings | Readium EPUB Reader plugin |
 
-The plugin package is `io.github.supermonster003.autojs6.plugin.readium.epub.reader`. Its catalog
+The plugin package is `io.github.supermonster003.idlefish6.plugin.readium.epub.reader`. Its catalog
 advertises a primary action and an overflow action for `application/epub+zip` and the `.epub`
 extension, both backed by one Activity, and it accepts an `application/zip` MIME type for a file whose
 name ends with `.epub` (sniffed containers), while refusing PDF and comic-book MIME types.
@@ -75,7 +75,7 @@ the plugin's own instrumentation suite.
 
 ## Status
 
-Plugin 1.0.0 (build 65, plugin commit `ca3044b`, release artifact `autojs6-plugin-readium-epub-reader-v1.0.0-d84b0ec1.apk`) is the first release, cut on
+Plugin 1.0.0 (build 65, plugin commit `ca3044b`, release artifact `idlefish6-plugin-readium-epub-reader-v1.0.0-d84b0ec1.apk`) is the first release, cut on
 2026-09-21 against this host at 6.8.0 build 5282 (Explorer Action protocol v2, EPUB contract version 1,
 host protocol 22). The host side of that release is complete: the file type and hand-off above, the
 `plugin-api/epub-api` contract module, the `core/plugin/epub` client, the `epub` script module with its

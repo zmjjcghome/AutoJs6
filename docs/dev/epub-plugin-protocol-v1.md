@@ -2,7 +2,7 @@
 
 Status: final V1 contract, frozen with host commit `261417e90` (plugin roadmap P5.1) and
 delivered by the Readium EPUB Reader plugin (package
-`io.github.supermonster003.autojs6.plugin.readium.epub.reader`, plugin id `readium-epub-reader`)
+`io.github.supermonster003.idlefish6.plugin.readium.epub.reader`, plugin id `readium-epub-reader`)
 from build 48 (book extraction, roadmap P5.2) and build 49 (reader sessions, roadmap P5.3), plus
 the additive contract version 2 (`EpubContract.CONTRACT_VERSION` 2, plugin roadmap P9.4, plugin
 1.1.0): `IEpubBook.getAnnotations`, the `annotations` document, the `highlight` event, the
@@ -13,17 +13,17 @@ JSON field names, the closed value sets, the error vocabulary and the ceilings l
 snapshots the literals. Transaction numbers are frozen in declaration order; a later contract
 version may only append methods and optional keys. The host side of this protocol (discovery,
 book client, reader client, event bridge, launcher, source and output sink) is roadmap P5.4 and
-lives in `org.autojs.autojs.core.plugin.epub`; the delivering host build is recorded in
+lives in `com.taobao.idlefish.y.core.plugin.epub`; the delivering host build is recorded in
 `EpubIds.REQUIRED_HOST_VERSION_CODE` (5282). The script API `epub` (roadmap P6 of the plugin
-repository, `org.autojs.autojs.runtime.api.augment.epub` over this client) is documented in
-AutoJs6-Documentation (`api/epub.md` and its type pages), not here.
+repository, `com.taobao.idlefish.y.runtime.api.augment.epub` over this client) is documented in
+Idlefish6-Documentation (`api/epub.md` and its type pages), not here.
 
 ## Decision
 
 EPUB parsing and rendering stay in a separate plugin APK with its own UID and process. The
 Readium Kotlin Toolkit (3.4.0), the WebView navigator, the book storage (progress, bookmarks,
 recent books) and the read-aloud service live in that plugin and are never loaded into the
-AutoJs6 process. The host contributes discovery, a per-book and per-session Binder client, file
+Idlefish6 process. The host contributes discovery, a per-book and per-session Binder client, file
 transfer through descriptors, the two-step reader launch and, in P6, the script objects
 (plugin roadmap decisions D1, D2, D10, D12).
 
@@ -31,22 +31,22 @@ The same package exports two contract services (D10):
 
 | Service | Action | Category | `PluginInfo.engine` |
 | --- | --- | --- | --- |
-| `ExplorerActionService` | `org.autojs.plugin.EXPLORER_ACTION` | - | `explorer-action` (file manager hand-off, see `readium-epub-reader-plugin-integration.md`) |
-| `ReadiumEpubReaderPluginService` | `org.autojs.plugin.EPUB` | `epub` | `epub` (this document) |
+| `ExplorerActionService` | `com.taobao.idlefish.y.plugin.EXPLORER_ACTION` | - | `explorer-action` (file manager hand-off, see `readium-epub-reader-plugin-integration.md`) |
+| `ReadiumEpubReaderPluginService` | `com.taobao.idlefish.y.plugin.EPUB` | `epub` | `epub` (this document) |
 
-Both answer the common `org.autojs.plugin.INFO` action through the plugin's info service, and
-both are protected by the signature permission `org.autojs.permission.PLUGIN`. Their
+Both answer the common `com.taobao.idlefish.y.plugin.INFO` action through the plugin's info service, and
+both are protected by the signature permission `com.taobao.idlefish.y.permission.PLUGIN`. Their
 `PluginInfo` share `id`, `variant` (`default`), `versionName` and `versionCode`; only `engine`
 and `capabilities` differ. The Plugin Center groups declared services by package, so the
 package keeps a single `Readium EPUB Reader` entry whose activation, enable and disable apply to
 both services; `PluginCenterEpubRegistrationTest` covers the routing (`SERVICE_ACTION_BY_ENGINE`
-resolves `epub` to `org.autojs.plugin.EPUB`, both services are enabled by default, the common
+resolves `epub` to `com.taobao.idlefish.y.plugin.EPUB`, both services are enabled by default, the common
 info endpoint wins for the dual-service package). The engine `epub` is
 `PluginDefaultEnabledPolicy` default-on like the other Explorer Action family plugins (D29).
 On a device (`EpubPluginCenterEntryDeviceTest`, API 33 and API 37 emulators, 2026-09-21) the
 package yields exactly one `InstalledPluginRepository` entry, `Readium EPUB Reader` 1.0.0 with
 id `readium-epub-reader` and variant `default`; the entry carries the Explorer Action identity
-(engine `explorer-action`, service action `org.autojs.plugin.EXPLORER_ACTION`, its own
+(engine `explorer-action`, service action `com.taobao.idlefish.y.plugin.EXPLORER_ACTION`, its own
 `requiresHostVersion`), the `epub` service answers the same id, variant and version, and
 switching the entry off makes `EpubPluginHost` refuse with `PLUGIN_DISABLED` until it is
 switched on again. No change to the grouping rules was needed.
@@ -329,11 +329,11 @@ The two-step launch (plugin decision D12):
    `getState` (the only place it travels).
 2. The host starts the plugin's reader Activity itself with an explicit component (the single
    exported and enabled Activity of the plugin package that answers
-   `org.autojs.plugin.EPUB_READER_OPEN` with category DEFAULT; zero or several such Activities
+   `com.taobao.idlefish.y.plugin.EPUB_READER_OPEN` with category DEFAULT; zero or several such Activities
    are `PLUGIN_INCOMPATIBLE`), the action, the category and the extra
-   `org.autojs.plugin.epub.extra.SESSION_TOKEN`; `FLAG_ACTIVITY_SINGLE_TOP` is always added and
+   `com.taobao.idlefish.y.plugin.epub.extra.SESSION_TOKEN`; `FLAG_ACTIVITY_SINGLE_TOP` is always added and
    `FLAG_ACTIVITY_NEW_TASK` when the context is not an Activity. The Activity sits behind
-   `org.autojs.permission.PLUGIN`. The plugin service never starts an Activity on its own
+   `com.taobao.idlefish.y.permission.PLUGIN`. The plugin service never starts an Activity on its own
    (background-launch restrictions). A reader Activity that is already on top of its task (a
    session closed without `finish` leaves it there, D32) receives the launch in `onNewIntent`
    because of `SINGLE_TOP`; without the flag the activity manager only brings the task to the
@@ -492,13 +492,13 @@ Mixed versions behave as follows:
 
 ## Security Boundary
 
-- The plugin serves only the AutoJs6 host: `CallerGuard` requires that the calling UID owns the
-  package `org.autojs.autojs6` and that the caller's signature matches the plugin's own
+- The plugin serves only the Idlefish6 host: `CallerGuard` requires that the calling UID owns the
+  package `com.taobao.idlefish.y` and that the caller's signature matches the plugin's own
   (`PackageManager.checkSignatures`); the plugin's own UID is accepted in debug builds only (the
   instrumentation tests). Everything else throws `SecurityException` before any descriptor is
-  touched. `org.autojs.autojs6.inrt` (the script runtime package) is not a caller of this
+  touched. `com.taobao.idlefish.y.inrt` (the script runtime package) is not a caller of this
   contract.
-- The services and the reader Activity are exported behind `org.autojs.permission.PLUGIN`, a
+- The services and the reader Activity are exported behind `com.taobao.idlefish.y.permission.PLUGIN`, a
   signature permission; the reader Activity additionally requires an explicit component, the
   contract action and a well-formed token, compared in constant time, and shows nothing for a
   token it does not hold. The token is minted from `SecureRandom`, travels only through
@@ -535,7 +535,7 @@ failure is rethrown. `EpubOutputSink` implements the export convention above. `E
 
 `EpubPluginRoundTripTest`, `EpubReaderRoundTripTest` and `EpubPluginCenterEntryDeviceTest`
 (androidTest, skipped without an installed plugin; run them with
-`-Pandroid.testInstrumentationRunnerArguments.package=org.autojs.autojs.core.plugin.epub`) are
+`-Pandroid.testInstrumentationRunnerArguments.package=com.taobao.idlefish.y.core.plugin.epub`) are
 the cross-process evidence of P5.4 against the plugin at commit `2c08db6` (build 49).
 `EpubPluginRoundTripTest` writes a two-chapter EPUB in the test, opens it through
 `EpubPluginHost.openBook` over the real Binder and checks capabilities, metadata, positions,
@@ -586,10 +586,10 @@ commit `2c08db6`); the physical devices of the plugin matrix carry no host and w
   `ReaderSessionInstrumentationTest` (4) on Sony G8441 (API 28), Redmi 12C (API 33) and the
   API 33 and API 37 emulators.
 - P6.3: closed with host commits `228715dea` (three sample scripts under `sample/电子书`,
-  changelog) and `26d3dee4e` (Ace completion source); AutoJs6-Documentation `65c838e` /
-  `3d2e38d` (versionCode 72); AutoJs6-TypeScript-Declarations `5b77d01` (4.19.0);
-  AutoJs6-Plugin-Ace-Editor `a2320f6` / `7667888` (1.12.0, builds 106 / 107);
-  AutoJs6-Plugin-Offline-Docs `7a48013` (build 52).
+  changelog) and `26d3dee4e` (Ace completion source); Idlefish6-Documentation `65c838e` /
+  `3d2e38d` (versionCode 72); Idlefish6-TypeScript-Declarations `5b77d01` (4.19.0);
+  Idlefish6-Plugin-Ace-Editor `a2320f6` / `7667888` (1.12.0, builds 106 / 107);
+  Idlefish6-Plugin-Offline-Docs `7a48013` (build 52).
 - Script surface deviations from the plugin roadmap draft (documented in `api/epub.md`): no
   `epub.progress(path)` / `epub.bookmarks(path)` (contract v1 has no read path into the store;
   `session.bookmarks()` is the live view); the `open` payload is `{ locator, title, href,

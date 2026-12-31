@@ -10,7 +10,7 @@ For each plugin the plugin settings page of the host is opened by a script (the 
   mcp       MCP Server: expects the settings row with the MCP summary; without a launcher no launch row; tapping the
             settings row opens the plugin's settings activity.
   terminal  3-Shell Terminal: expects the settings row with the terminal summary and the launch row; tapping opens it.
-  stove     3-Stove Agent: without the org.autojs.plugin.SETTINGS_ACTION meta-data only the launch row (Q72); with
+  stove     3-Stove Agent: without the com.taobao.idlefish.y.plugin.SETTINGS_ACTION meta-data only the launch row (Q72); with
             it both rows, and tapping opens the plugin's settings.
   bare      the first installed plugin of a candidate list with neither a launcher nor the meta-data: no settings row,
             the launch row says "No launch page for current plugin".
@@ -28,27 +28,27 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-HOST = "org.autojs.autojs6"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
-SETTINGS_ACTIVITY = "org.autojs.autojs.core.plugin.center.PluginSettingsActivity"
-META = "org.autojs.plugin.SETTINGS_ACTION"
+HOST = "com.taobao.idlefish.y"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
+SETTINGS_ACTIVITY = "com.taobao.idlefish.y.core.plugin.center.PluginSettingsActivity"
+META = "com.taobao.idlefish.y.plugin.SETTINGS_ACTION"
 DEVICE_TMP = "/data/local/tmp/aj6-p12"
 PRIVATE_DIR = "files/p12-probe"
-PREFIX = "io.github.supermonster003.autojs6.plugin."
+PREFIX = "io.github.supermonster003.idlefish6.plugin."
 CASES = {
     "mcp": (PREFIX + "mcp.server", "MCP Server", "summary_plugin_settings_page_mcp_server"),
     "terminal": (PREFIX + "three.shell.terminal", "3-Shell Terminal", "summary_plugin_settings_page_terminal"),
     "stove": (PREFIX + "three.stove.agent", "3-Stove Agent", "summary_plugin_settings_page_three_stove_agent"),
 }
 OFFICIAL = {CASES["mcp"][0], CASES["terminal"][0]}
-BARE_CANDIDATES = ["opencv", "offlinedocs", "dexcompiler", "mlkit.barcode", "imagequant", "yolo.ncnn", "autojs4.runtime"]
+BARE_CANDIDATES = ["opencv", "offlinedocs", "dexcompiler", "mlkit.barcode", "imagequant", "yolo.ncnn", "idlefish4.runtime"]
 KEYS = ["text_plugin_open_settings_page", "text_plugin_jump_to_launch_page", "summary_plugin_jump_to_launch_page",
         "summary_plugin_no_launch_page", "summary_plugin_settings_page_default"] + [c[2] for c in CASES.values()]
 RES = pathlib.Path(__file__).resolve().parents[2] / "app" / "src" / "main" / "res"
 APP_RES = RES.parents[1] / "app" / "res"
 
 FACTS_SCRIPT = """
-var ctx = org.autojs.autojs.app.GlobalAppContext.get();
+var ctx = com.taobao.idlefish.y.app.GlobalAppContext.get();
 var pm = ctx.getPackageManager();
 var lines = [];
 __PACKAGES__.forEach(function (p) {
@@ -70,7 +70,7 @@ files.write(out.getAbsolutePath(), lines.join('\\n'));
 """
 
 OPEN_SCRIPT = """
-var ctx = org.autojs.autojs.app.GlobalAppContext.get();
+var ctx = com.taobao.idlefish.y.app.GlobalAppContext.get();
 var i = new android.content.Intent();
 i.setClassName(ctx, '__ACTIVITY__');
 i.putExtra('extra_package_name', '__PKG__');

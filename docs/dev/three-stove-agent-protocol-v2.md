@@ -17,9 +17,9 @@ extension below is P9.1 host support; Provider and Agent adoption have separate
 roadmap gates.
 
 The contract is `plugin-api/three-stove-agent-api`, package
-`org.autojs.plugin.three.stove.agent.api`. Historical V1 floors (AI Agent 1.0.0,
+`com.taobao.idlefish.y.plugin.three.stove.agent.api`. Historical V1 floors (AI Agent 1.0.0,
 `REQUIRED_HOST_VERSION_CODE` **5286**): the plugin's INFO/runtime metadata required
-AutoJs6 6.8.0 / build **5289**, for inspected actions bound to execution; complete
+Idlefish6 6.8.0 / build **5289**, for inspected actions bound to execution; complete
 public task APIs required build **5293**; registered-script `result`/`context` first
 appeared in build 5287. Consumers must check both installed metadata and the
 feature they intend to use. Native model tool continuations require host build
@@ -33,9 +33,9 @@ addition changed the V1 contract number or AIDL order; V2 changes identifiers on
 ## Identity and discovery
 
 Plugin ID/engine: `three-stove-agent`; variant: `default`; official package:
-`io.github.supermonster003.autojs6.plugin.three.stove.agent`.
-The service action is `org.autojs.plugin.THREE_STOVE_AGENT`, with category `three-stove-agent` and
-the `org.autojs.permission.PLUGIN` signature permission. An INFO service remains
+`io.github.supermonster003.idlefish6.plugin.three.stove.agent`.
+The service action is `com.taobao.idlefish.y.plugin.THREE_STOVE_AGENT`, with category `three-stove-agent` and
+the `com.taobao.idlefish.y.permission.PLUGIN` signature permission. An INFO service remains
 the shared plugin-center discovery surface. ABI support is explicitly empty.
 
 The host selects the exact package and service, checks contract/version metadata,
@@ -355,7 +355,7 @@ usage. No logging includes goals, messages, schema contents or model output.
 
 ## Attachment request authentication
 
-The explicit broadcast action is `org.autojs.autojs6.action.THREE_STOVE_AGENT_ATTACH` and
+The explicit broadcast action is `com.taobao.idlefish.y.action.THREE_STOVE_AGENT_ATTACH` and
 its package is set to the host. The exported receiver requires PLUGIN permission
 and routes to the same process-owned connection flow as script use.
 Its authentication implementation also validates a PendingIntent under
@@ -449,7 +449,7 @@ The scoped host change and its current validation are recorded in
 [P10 host evidence](evidence/ai-agent-p10-host-20260926.md).
 
 The maintained API and type documentation are in
-[AutoJs6 Documentation](https://github.com/SuperMonster003/AutoJs6-Documentation/blob/master/api/ai.md).
+[Idlefish6 Documentation](https://github.com/SuperMonster003/Idlefish6-Documentation/blob/master/api/ai.md).
 Bundled `sample/ai/agent-*.js` files demonstrate basic, interactive and detached
 task control. Registered-script examples are under `sample/agent/`.
 
@@ -460,7 +460,7 @@ official package. It is optional in both built-in profiles. Plugin Center is the
 sole enablement control; the official installation defaults to enabled unless the
 user has explicitly saved a disabled choice.
 
-Download entries come from the separate AutoJs6-Official-Plugins-Index repository.
+Download entries come from the separate Idlefish6-Official-Plugins-Index repository.
 Its generator admits published releases with APK assets and validates the required
 repository inventory. Add 3-Stove Agent to that inventory and regenerate after the
 first APK release is published. Before publication, the wizard omits the missing

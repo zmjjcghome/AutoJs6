@@ -1,10 +1,10 @@
 # Installer script smoke fixtures
 
 `fixture-v1.apk` and `fixture-v2.apk` are the existing, no-code fixtures copied from
-`AutoJs6-Plugin-Three-Setup-Installer/app/src/androidTest/assets`. Their source manifests and
+`Idlefish6-Plugin-Three-Setup-Installer/app/src/androidTest/assets`. Their source manifests and
 rebuild script live in that repository's `tools/spike-fixtures` and
 `tools/build-spike-fixtures.ps1`. Both use package
-`io.github.supermonster003.autojs6.installer.spike.fixture`, contain no application code,
+`io.github.supermonster003.idlefish6.installer.spike.fixture`, contain no application code,
 and have version codes 1 and 2.
 
 SHA-256:

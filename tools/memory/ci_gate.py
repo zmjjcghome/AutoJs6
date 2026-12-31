@@ -44,7 +44,7 @@ sys.path.remove(HERE)
 sys.path.insert(0, HERE)
 
 ROOT = run_gate.ROOT
-PACKAGE = "org.autojs.autojs6"
+PACKAGE = "com.taobao.idlefish.y"
 # S1-S12 of ROADMAP T2 (S4 split into S4a-S4f, S7 with S7b); S13-S16 came later and run only when --scenarios names them.
 CI_SCENARIOS = list(run_gate.SCENARIOS)[:list(run_gate.SCENARIOS).index("S12") + 1]
 # Skips a fresh emulator cannot avoid; any other skip fails the gate, so a lost grant cannot pass silently.
@@ -60,7 +60,7 @@ BRIDGE_UNAVOIDABLE_SKIPS = {
     **{s: "runs on ColorOS only (OPD2413), which no emulator has" for s in ("ND13", "BN5", "QJ5", "LU5", "PY5")},
     "ND6": "the official plugin 3-Block Compose is not installed",
 }
-BLOCK_COMPOSE_PLUGIN = "io.github.supermonster003.autojs6.plugin.three.block.compose"
+BLOCK_COMPOSE_PLUGIN = "io.github.supermonster003.idlefish6.plugin.three.block.compose"
 SUITES = {
     "runtime": {"scenarios": CI_SCENARIOS, "skips": UNAVOIDABLE_SKIPS, "label": "ci", "title": "Memory gate"},
     "bridge": {"scenarios": BRIDGE_CI_SCENARIOS, "skips": BRIDGE_UNAVOIDABLE_SKIPS, "label": "mp2-ci", "title": "Bridge gate"},

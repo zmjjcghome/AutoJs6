@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 /**
  * Shows MaterialDialogs inside another view hierarchy instead of their own windows, for a host whose content has no
- * window of its own (the AutoJs6 ui-mode preview, whose content is embedded in another app's surface).
+ * window of its own (the Idlefish6 ui-mode preview, whose content is embedded in another app's surface).
  *
  * <p>Implemented by a {@link android.content.Context} given to a dialog's builder, and resolved through
  * {@link android.content.ContextWrapper} layers like {@link MaterialDialogThemeOwner}. A presented dialog never gets a

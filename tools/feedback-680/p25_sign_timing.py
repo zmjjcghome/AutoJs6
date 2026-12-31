@@ -34,11 +34,11 @@ import time
 import zipfile
 from pathlib import Path
 
-HOST = 'org.autojs.autojs6'
-PLUGIN = 'org.autojs.plugin.apkbuilder.template'
-RUN_INTENT = f'{HOST}/org.autojs.autojs.external.open.RunIntentActivity'
-BUILD_ACTIVITY = 'org.autojs.autojs.ui.project.BuildActivity'
-LOG_ACTIVITY = 'org.autojs.autojs.ui.log.LogActivity'
+HOST = 'com.taobao.idlefish.y'
+PLUGIN = 'com.taobao.idlefish.y.plugin.apkbuilder.template'
+RUN_INTENT = f'{HOST}/com.taobao.idlefish.y.external.open.RunIntentActivity'
+BUILD_ACTIVITY = 'com.taobao.idlefish.y.ui.project.BuildActivity'
+LOG_ACTIVITY = 'com.taobao.idlefish.y.ui.log.LogActivity'
 SDCARD_DIR = '/storage/emulated/0/脚本'
 PROJECT_NAME = 'f680p25'
 SDCARD_PROJECT = f'{SDCARD_DIR}/{PROJECT_NAME}'
@@ -162,7 +162,7 @@ TRIGGER_JS = r'''
             function ok(name) { return String(method(name).invoke(act)) === 'true'; }
             if (!onUi(function () { return ok('runBuildPrecheck'); })) { Log.w(TAG, 'TRIGGER FAIL precheck dialog'); return; }
             if (!onUi(function () { return ok('checkInputs') && ok('checkAbis'); })) { Log.w(TAG, 'TRIGGER FAIL inputs'); return; }
-            var resolver = ctx.getClassLoader().loadClass('org.autojs.autojs.apkbuilder.template.TemplateApkResolver');
+            var resolver = ctx.getClassLoader().loadClass('com.taobao.idlefish.y.apkbuilder.template.TemplateApkResolver');
             var decision = resolver.getField('INSTANCE').get(null).resolveBlocking(act);
             if (!decision.getCanBuild()) { Log.w(TAG, 'TRIGGER FAIL template unavailable'); return; }
             var source = cls.getDeclaredField('mTemplateApkSource');
@@ -231,7 +231,7 @@ def device_info(serial):
 def project_json(scheme, libs, abis):
     libs_json = ','.join(f'"{lib}"' for lib in libs)
     abis_json = ','.join(f'"{abi}"' for abi in abis)
-    return ('{"name":"F680P25","packageName":"org.autojs.f680p25","versionName":"1.0.0","versionCode":1,'
+    return ('{"name":"F680P25","packageName":"com.taobao.idlefish.y.f680p25","versionName":"1.0.0","versionCode":1,'
             f'"main":"main.js","abis":[{abis_json}],"libs":[{libs_json}],"signatureScheme":"{scheme}"}}')
 
 

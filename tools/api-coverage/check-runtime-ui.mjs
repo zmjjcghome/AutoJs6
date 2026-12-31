@@ -4,7 +4,7 @@
 // RawWindow, WebSocket, InjectableWebClient and of the compose objects ComposeNode / ComposeState / ComposeRef (Q104 / Q106)
 // has a member in the shared UI factory of node_bridge_sources.cpp (byte-identical with portable-ui-compose.js) and a Node
 // declaration; the console controls and input (D-7, Q165), the leveled toasts and the compose session handles are checked in
-// their facades. Workers get floaty / web / terminal by their autojs6: names and the family's globals; the host routes the
+// their facades. Workers get floaty / web / terminal by their idlefish6: names and the family's globals; the host routes the
 // family through RuntimeUiInterop / RuntimeUiWindowControls / RuntimeConsoleBridge / RuntimeTerminalBridge with the
 // capability terminal never implied (Q167 (a)); HOST-API describes the family. Behaviour is compared with Rhino by the Node
 // repository's tools/nodejs/api/test-ui-rhino.js (desktop) and docs/dev/runtime-ui-2026-10-30.md (device).
@@ -13,7 +13,7 @@ import {readFileSync} from 'node:fs';
 import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {hostExports} from './host-exports.mjs';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), node = resolve(root, '../AutoJs6-Plugin-NodeJs-Runtime');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), node = resolve(root, '../Idlefish6-Plugin-NodeJs-Runtime');
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const source = read(resolve(node, 'app/src/main/cpp/node_bridge_sources.cpp'));
 const part = (first, last) => {
@@ -21,14 +21,14 @@ const part = (first, last) => {
   assert(a >= 0 && z > a, first.trim());
   return source.slice(a, z);
 };
-const uiSource = part('  function __autojs6_create_ui(', '  function __autojs6_create_compose(');
-const composeSource = part('  function __autojs6_create_compose(', '  function __autojs6_ui_options(');
+const uiSource = part('  function __idlefish6_create_ui(', '  function __idlefish6_create_compose(');
+const composeSource = part('  function __idlefish6_create_compose(', '  function __idlefish6_ui_options(');
 assert.equal((uiSource + composeSource).trimEnd(), read(resolve(node, 'tools/nodejs/api/portable-ui-compose.js')).trimEnd(),
   'node_bridge_sources.cpp carries portable-ui-compose.js (sync-ui-compose.js)');
 const createUi = new Function('return (' + uiSource + ')')(), createCompose = new Function('return (' + composeSource + ')')();
 
 // A host answering the calls that open the handles; members are only inspected.
-const view = id => ({__autojs6ViewHandle: id, id});
+const view = id => ({__idlefish6ViewHandle: id, id});
 const ANSWERS = {
   'ui.floatyWindow': () => ({id: 'floaty-1', rootView: view('f1')}), 'ui.floatyRawWindow': () => ({id: 'floaty-2', rootView: view('f2')}),
   'terminal.open': () => ({id: 's1', state: 'running', alive: true, exitCode: null}),
@@ -38,7 +38,7 @@ const call = async (module, method) => {
   return answer ? answer() : module === 'ui' && method === 'drainEvents' ? new Promise(() => {}) : null;
 };
 const connectWebSocket = async () => { const connection = {on: () => connection, send: async () => {}, close: async () => {}}; return connection; };
-const ui = createUi(call), family = ui.__autojs6Family({connectWebSocket, exit() {}}), compose = createCompose(call);
+const ui = createUi(call), family = ui.__idlefish6Family({connectWebSocket, exit() {}}), compose = createCompose(call);
 const objects = {
   ui, floaty: family.floaty, web: family.web, terminal: family.terminal,
   ConsoleConfigurator: family.console.build(), FloatyWindow: await family.floaty.window('<frame/>'), RawWindow: await family.floaty.rawWindow('<frame/>'),
@@ -53,7 +53,7 @@ for (const name of ['write', 'waitFor', 'transcript', 'isAlive', 'show', 'close'
 // InjectableWebView is the inflated WebView handle with inject (a Proxy over a host view).
 assert(uiSource.includes('key === "inject" ? client.inject'), 'newInjectableWebView adds inject');
 
-const types = name => read(resolve(node, `docs/nodejs/types/autojs6-node/${name}.d.ts`));
+const types = name => read(resolve(node, `docs/nodejs/types/idlefish6-node/${name}.d.ts`));
 // An interface body, up to the closing brace at the indentation of its head.
 const body = (text, head) => {
   const start = text.indexOf(head);
@@ -116,7 +116,7 @@ for (const object of ['ComposeSession', 'ComposeFloatyWindow']) {
 }
 
 // Facades of the main thread: the console controls and input (Q165 (a)), the leveled toasts, ComposeError.
-const consoleFacade = part('  function __autojs6_limited_console(', '\n  }\n');
+const consoleFacade = part('  function __idlefish6_limited_console(', '\n  }\n');
 const consoleTypes = body(types('console'), 'export interface ConsoleModule extends ConsoleInstance {');
 const CONSOLE = ['isShowing', 'resetBackgroundAlpha', 'resetContentBackgroundAlpha', 'resetTitleBackgroundAlpha', 'setAvoidStatusBar', 'setColorful',
   'setGravity', 'setInputVisible', 'setTimeFormat', 'setTimeVisible', 'setTouchThrough', 'rawInput', 'input', 'build'];
@@ -124,7 +124,7 @@ for (const name of CONSOLE) {
   assert(consoleFacade.includes(`      ${name}: {`), `console.${name}`);
   assert(new RegExp(`(^|[^\\w$])${name}\\(`, 'm').test(consoleTypes), `Missing declaration of console.${name}`);
 }
-const toastFacade = part('  function __autojs6_limited_toast(', '\n  }\n'), toastTypes = types('toast');
+const toastFacade = part('  function __idlefish6_limited_toast(', '\n  }\n'), toastTypes = types('toast');
 const LEVELS = ['Log', 'Info', 'Warn', 'Error', 'Verbose'];
 for (const name of ['dismissAll', ...LEVELS.map(level => 'toast' + level)]) {
   assert(toastFacade.includes(name), `toast.${name}`);
@@ -146,18 +146,18 @@ for (const name of GLOBALS) {
 }
 const globalRows = data.records.filter(row => row.module === '' && GLOBALS.includes(row.member)).map(row => row.member);
 assert.deepEqual(new Set(globalRows), new Set(GLOBALS), 'Every global of the family is a host global');
-assert(source.includes('__autojs6_system_global_names.concat(__autojs6_ui_family().installGlobals(globalThis'), 'The main thread installs the globals');
+assert(source.includes('__idlefish6_system_global_names.concat(__idlefish6_ui_family().installGlobals(globalThis'), 'The main thread installs the globals');
 assert(source.includes('uiFamily.installGlobals(globalThis'), 'Workers install the globals');
-// Workers: the modules by their autojs6: names, the table entries and the toast forwarded to the main thread.
-assert(source.includes('"system", "floaty", "web", "terminal",'), 'Worker modules answer only to autojs6:');
+// Workers: the modules by their idlefish6: names, the table entries and the toast forwarded to the main thread.
+assert(source.includes('"system", "floaty", "web", "terminal",'), 'Worker modules answer only to idlefish6:');
 const table = source.slice(source.indexOf('hostModuleMethods: {'), source.indexOf('\n          },', source.indexOf('hostModuleMethods: {')));
 for (const name of ['floaty', 'web', 'terminal', 'toast']) {
   assert(new RegExp(`(^|[\\s,{])${name}\\s*:\\s*Object\\.keys\\(`).test(table), `Worker table entry ${name}`);
 }
-for (const name of ['floaty', 'web', 'terminal']) assert(source.includes(`"autojs6:${name}": function() { return __autojs6_ui_family().${name}; }`), `factory autojs6:${name}`);
+for (const name of ['floaty', 'web', 'terminal']) assert(source.includes(`"idlefish6:${name}": function() { return __idlefish6_ui_family().${name}; }`), `factory idlefish6:${name}`);
 
 // Host routes and capabilities (Q167 (a)) in the host, the plugin and the catalog.
-const engine = name => read(resolve(root, 'app/src/main/java/org/autojs/autojs/engine', name));
+const engine = name => read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/engine', name));
 const quoted = text => [...text.matchAll(/"(\w+)"/g)].map(match => match[1]);
 // The argument list of the call after `head` (setOf(...), linkedMapOf(...)), up to its balanced closing parenthesis.
 const block = (text, head) => {
@@ -192,14 +192,14 @@ for (const [module, methods] of Object.entries(routes)) {
 }
 assert(routes.terminal.length >= 15 && routes.console.length >= 13, 'terminal and console routes');
 const manifest = engine('NodeBridgePermissionManifest.kt');
-const pluginManifest = read(resolve(node, 'app/src/main/java/io/github/supermonster003/autojs6/plugin/nodejs/NodeBridgePermissionManifest.java'));
+const pluginManifest = read(resolve(node, 'app/src/main/java/io/github/supermonster003/idlefish6/plugin/nodejs/NodeBridgePermissionManifest.java'));
 assert(manifest.includes('const val TERMINAL = "terminal"') && manifest.includes('NodeBridgeModules.TERMINAL -> listOf(TERMINAL)'), 'Host capability terminal');
 assert(pluginManifest.includes('TERMINAL = "terminal"'), 'Plugin capability terminal');
 assert(catalog.bridge.permissionCapabilities.some(item => (item.id ?? item) === 'terminal'), 'Catalog capability terminal');
 // terminal has no parent capability: shell / shell.root never imply it.
-const declares = new Function('return (' + part('  function __autojs6_bridge_declares_capability(', '\n  }\n') + '\n  })')();
+const declares = new Function('return (' + part('  function __idlefish6_bridge_declares_capability(', '\n  }\n') + '\n  })')();
 assert(declares(['terminal'], 'terminal') && !declares(['shell', 'shell.root', 'shell.shizuku'], 'terminal'), 'terminal never implied');
-assert(part('  function __autojs6_bridge_default_permissions(', '\n  }\n').includes('if (moduleName === "terminal") return ["terminal"];'), 'terminal calls request terminal');
+assert(part('  function __idlefish6_bridge_default_permissions(', '\n  }\n').includes('if (moduleName === "terminal") return ["terminal"];'), 'terminal calls request terminal');
 
 const hostApi = read(resolve(node, 'docs/HOST-API.md'));
 assert(hostApi.includes('## UI 族的 Rhino 对照'), 'HOST-API section of the UI family');

@@ -7,7 +7,7 @@ Android View interoperability.
 ## Delivered behavior
 
 - Node main, CJS Workers, ESM Workers and nested Workers expose `ui` and `compose`,
-  including `autojs6:ui` / `autojs6:compose`. Bun exposes `host.ui` and
+  including `idlefish6:ui` / `idlefish6:compose`. Bun exposes `host.ui` and
   `host.compose` through its existing SDK.
 - UI provides native JSON layouts, local state/bind, update/batchUpdate,
   on/once/off and close/closed. Layout windows have independent Activity tasks.
@@ -54,7 +54,7 @@ Android View interoperability.
 6. A floating-session getter was evaluated during object spread before the
    handle existed. The getter is now evaluated on access. Desktop and physical
    tests cover floating creation and geometry.
-7. Qualified `autojs6:ui` / `autojs6:compose` declaration aliases were missing.
+7. Qualified `idlefish6:ui` / `idlefish6:compose` declaration aliases were missing.
    They now resolve in CJS/ESM and Ace. Named Compose exports include `sessions`.
 8. UI argument errors were mislabeled as permission denial. Invalid requests
    now use the invalid-request code. Old tests asserting that Worker UI was

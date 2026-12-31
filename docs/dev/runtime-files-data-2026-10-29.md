@@ -6,13 +6,13 @@ Date: 2026-10-29 (Asia/Taipei). Batch: api-coverage P3.2b (colors / Color, files
 
 The Node.js Runtime plugin (b92e7a99) ports colors (with Color), files (with the Q18 prototype members), zip, mime and the timing recorder into the shared JS tools core of `node_bridge_sources.cpp`, next to the P3.2a modules. Each module is created on first use in the thread that asks for it; the main thread and Workers (CJS, ESM, nested) use the same code, and the Bun runtime syncs it (P4.2b). Argument counts, conversions and error classes follow the host modules (`runtime/api/modules/**`, ScriptArgs).
 
-- Entries: `colors` / `autojs6:colors`, `files`, `mime`, `recorder`, `autojs6:zip` (bare `zip` stays free for the npm package) and `$autojs.zip`; Rhino's global `open` and `Color`, and the libraries dayjs / pangu / cheerio / i18n, are on `autojs6:global`.
+- Entries: `colors` / `idlefish6:colors`, `files`, `mime`, `recorder`, `idlefish6:zip` (bare `zip` stays free for the npm package) and `$idlefish.zip`; Rhino's global `open` and `Color`, and the libraries dayjs / pangu / cheerio / i18n, are on `idlefish6:global`.
 - dayjs / pangu / cheerio / i18n (Q61 (b)) are the host's builds, shipped in the plugin APK (`assets/nodejs/libraries`, 716 KB, about 196 KB compressed) and compiled on first access in each thread. The Worker's axios sends its requests through the main thread's axios.
 - Members that need Java objects go through the Java facade (`java_interop`) and return Promises; the caller releases the handles: files.open / toFile / readAssets and the global open, colors.toColorStateList / setPaintColor / extract / themeColor, and every zip4j call (zip runs in the host process). Zip's zipFile / zipParameters / unzipParameters are async methods (D-12).
 - storages.names / all list the stores Node scripts wrote in the same package and working directory, through a registry store (Q79 (a)); Storage#size is a method returning a Promise. Workers gain storages and mediainfo. EpubBook#toString matches Rhino.
 - Known differences are recorded as Q83 (files.readBytes returns Uint8Array, the 2540 mime constants are not enumerable as in Rhino, recorder(fn) errors are not wrapped, colors.extract also takes Bitmap handles and `images.readPixels` pixels, relative paths of zip and files.open / toFile resolve against Node's working directory). colors.theme, gallery and files.batchRename wait for host bridge modules (Q80 / Q81 / Q82, P3.5).
 
-The APK grows by about 0.3 MB per ABI (0.5 MB universal): the four library files and about 333 KB of embedded script in `libautojs6-node.so`.
+The APK grows by about 0.3 MB per ABI (0.5 MB universal): the four library files and about 333 KB of embedded script in `libidlefish6-node.so`.
 
 ## Rhino values and cases
 
@@ -30,7 +30,7 @@ Device: Xiaomi 23046RP50C, serial `968e9f18`, Android 15 / API 35, arm64-v8a.
 
 | Package | Before | During | After |
 |---|---|---|---|
-| org.autojs.autojs6 | 6.8.0 (5935), base.apk md5 `1de778e01894e156b113dd3fbf1e7714` | unchanged | unchanged |
+| com.taobao.idlefish.y | 6.8.0 (5935), base.apk md5 `1de778e01894e156b113dd3fbf1e7714` | unchanged | unchanged |
 | Node.js Runtime plugin | 1.32.0 (292) debug, md5 `399e7a359fea55557a2415801b3b6b3d` | 1.32.0 (299) debug arm64, md5 `48f0ab9f0751f3999640744af80283c6` | 1.32.0 (292) reinstalled from the saved APK, md5 verified |
 | Node.js Runtime test package | md5 `d9657ce5d549706b4b5a3731f49b8585` | debug androidTest, md5 `554242b12a3016d9ce2217a1d23116b6` | reinstalled, md5 verified |
 | Bun runtime plugin | 0.2.5 (118), md5 `555d45afcde4c611cb7665909313152b` | unchanged | unchanged |
@@ -49,7 +49,7 @@ The debug build was made from an export of Node e1cdf4da with the P3.2b files: t
 
 Found and fixed on the device before these runs: a decimal that rounds to zero prints as "0" (`BigDecimal.stripTrailingZeros`, also checked on a Redmi API 33); the mime separators and the identifier check follow Android's ICU regex, whose `\s` is the Unicode White_Space set (U+00A0 included) and `\w` covers all scripts; JsMime#toString shows a null field as undefined; charset names are looked up the ICU way first (`"utf 8"` is UTF-8) and checked only when not found; Kotlin `require` failures of Zip members are IllegalArgumentException (not InternalError); `getFileHeader` of a missing entry rejects with NullPointerException as in Rhino; colors.extract takes Bitmap handles and pixels, since Node scripts cannot create an ImageWrapper (it needs a host ScriptRuntime).
 
-Two properties of the setup matter for repeating the runs. The host gives a Node project run a wall-clock budget of a few seconds unless `project.json` sets `node.timeoutMs` (`ERR_AUTOJS6_SCRIPT_TIMEOUT`; the stdout relay delivers results after the stop, which looks like a hang); the files-data project sets 900 s. Node's working directory is the plugin's private copy of the project (`.../cache/node-plugin-workspaces/<id>/sandbox`), which the host process cannot write, so the zip cases use absolute paths and `zip.unzip(path, {})` (destination = working directory) is compared by exception class only.
+Two properties of the setup matter for repeating the runs. The host gives a Node project run a wall-clock budget of a few seconds unless `project.json` sets `node.timeoutMs` (`ERR_IDLEFISH6_SCRIPT_TIMEOUT`; the stdout relay delivers results after the stop, which looks like a hang); the files-data project sets 900 s. Node's working directory is the plugin's private copy of the project (`.../cache/node-plugin-workspaces/<id>/sandbox`), which the host process cannot write, so the zip cases use absolute paths and `zip.unzip(path, {})` (destination = working directory) is compared by exception class only.
 
 ## Repeating the checks
 

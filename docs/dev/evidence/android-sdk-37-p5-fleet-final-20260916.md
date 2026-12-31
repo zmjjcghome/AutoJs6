@@ -29,7 +29,7 @@ Bun 与 MCP 的维护者并行工作完成后重新核对最终 HEAD, 未用早�
 
 九仓均通过 `assembleDebug`, `testDebugUnitTest`, `assembleDebugAndroidTest`, `lintDebug` 与 `appendDigestToReleasedFiles` 依赖的 release 构建 / 原生对齐及各仓载荷校验. 最终签名 APK 的路径与 SHA-256 记录在 results.json. Python 的 release 门禁要求 clean tree / 正确提交计数, 已先提交再重跑完整构建通过; 早期脏树失败不作为最终结果. 最终十语 Markdown `--check` 全通过, 三个 Three 仓 `check_repository.py` 在提交后全通过. [文档与仓库检查](android-sdk-37-p5-fleet-final-20260916/final-repository-checks.json).
 
-宿主最终工作树 `:app:assembleAppDebug` 通过, AutoJs6 6.8.0 / 5280. 此次宿主代码为 Advanced Protection 说明及设置页刷新; 并保留已提交 Bun M7 代码所需、工作区中已有的两个设置字段声明. [构建日志](android-sdk-37-p5-fleet-final-20260916/host-current-build.log). 本次没有改动脚本公开 API.
+宿主最终工作树 `:app:assembleAppDebug` 通过, Idlefish6 6.8.0 / 5280. 此次宿主代码为 Advanced Protection 说明及设置页刷新; 并保留已提交 Bun M7 代码所需、工作区中已有的两个设置字段声明. [构建日志](android-sdk-37-p5-fleet-final-20260916/host-current-build.log). 本次没有改动脚本公开 API.
 
 ## 2. 设备与权限边界
 
@@ -53,7 +53,7 @@ Node / Bun / Python 提供插件自身设置入口, 用户点击后申请 Nearby
 
 记录: [Node](android-sdk-37-p5-fleet-final-20260916/NodeJs-Runtime-lan-ui.json), [Bun](android-sdk-37-p5-fleet-final-20260916/Bun-Runtime-lan-ui.json), [Python](android-sdk-37-p5-fleet-final-20260916/Python-Runtime-lan-ui.json), [MCP](android-sdk-37-p5-fleet-final-20260916/MCP-Server-lan-ui.json). 每仓另归档 denied / granted / revoked 的原始测试日志. 这些是 AVD 实际权限与本地 socket 验证, 不替代实体 Wi-Fi、跨 profile、Inspector / Claude Code 的完整客户端组合.
 
-Node 的 [宿主 CLI 夹具](../../../tools/sdk37/fixtures/fleet/node-host-cli.js) 在真正的宿主脚本进程中运行, 从插件 `nativeLibraryDir/libnodexe.so` 直接 exec; JS 资产解包到宿主私有 cache, `AUTOJS6_NODE_CLI_ROOT` 指向 `lib/node_modules`, 未在可写目录放可执行二进制. Node 子进程 UID 为宿主 10239, 与插件 10240 不同, `process.execPath` 等于 `/proc/self/exe` 的实际路径. Node `v24.21.0`, npm / npx `11.19.0`, Corepack `0.36.0` 均通过. [回执](android-sdk-37-p5-fleet-final-20260916/NodeJs-Runtime-host-cli.json). 这是宿主 UID 的真实启动链验证, 未操作终端 UI 或下载 npm 包.
+Node 的 [宿主 CLI 夹具](../../../tools/sdk37/fixtures/fleet/node-host-cli.js) 在真正的宿主脚本进程中运行, 从插件 `nativeLibraryDir/libnodexe.so` 直接 exec; JS 资产解包到宿主私有 cache, `IDLEFISH6_NODE_CLI_ROOT` 指向 `lib/node_modules`, 未在可写目录放可执行二进制. Node 子进程 UID 为宿主 10239, 与插件 10240 不同, `process.execPath` 等于 `/proc/self/exe` 的实际路径. Node `v24.21.0`, npm / npx `11.19.0`, Corepack `0.36.0` 均通过. [回执](android-sdk-37-p5-fleet-final-20260916/NodeJs-Runtime-host-cli.json). 这是宿主 UID 的真实启动链验证, 未操作终端 UI 或下载 npm 包.
 
 ## 4. 真实取色与后台播放
 

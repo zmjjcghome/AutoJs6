@@ -1,6 +1,6 @@
 # Terminal and manager interaction refinements, 2026-09-17
 
-> Moved out: the built-in terminal this report describes was extracted into the 3-Shell Terminal plugin (`AutoJs6-Plugin-Three-Shell-Terminal`) and removed from the host on 2026-10-01 (plugin roadmap P1.3). The report is kept as historical evidence; the current contract is described in [the terminal plugin protocol](../terminal-plugin-protocol-v1.md).
+> Moved out: the built-in terminal this report describes was extracted into the 3-Shell Terminal plugin (`Idlefish6-Plugin-Three-Shell-Terminal`) and removed from the host on 2026-10-01 (plugin roadmap P1.3). The report is kept as historical evidence; the current contract is described in [the terminal plugin protocol](../terminal-plugin-protocol-v1.md).
 
 This follows [the initial terminal and manager work](terminal-managers-20260917.md). The direct-input and selection behavior below supersedes that report's separate command field and draft handling.
 
@@ -35,7 +35,7 @@ The regression now performs 30 cancellations, mixing immediate and briefly delay
 
 - Debug application and instrumentation APKs built successfully with JDK 21; bundled native libraries passed the existing 16384-byte alignment check.
 - 49 terminal JVM tests passed, with no failures or skips.
-- Seven instrumentation tests passed on an owned API 33 x86_64 emulator (`AutoJs6_Refinements_API33`, serial `emulator-5590`): three terminal cases and four project-toolbar cases. They cover shell state and unsubmitted input across session switching, independently closing sessions, the 30 cancellation scenarios, selection snapshots with Chinese characters and long wrapped output, and executable Node.js / Python / legacy / rejected projects.
+- Seven instrumentation tests passed on an owned API 33 x86_64 emulator (`Idlefish6_Refinements_API33`, serial `emulator-5590`): three terminal cases and four project-toolbar cases. They cover shell state and unsubmitted input across session switching, independently closing sessions, the 30 cancellation scenarios, selection snapshots with Chinese characters and long wrapped output, and executable Node.js / Python / legacy / rejected projects.
 - The Node.js fixture matches the reported `host-events` project: `type: node`, `main: main.cjs`, runtime options and permissions, and no APK package/version metadata. The file list now returns an `ExplorerProjectPage` with the containing page as its parent.
 - Manual emulator UI checks covered compact accessibility status heights, stable-mode preference changes through both entry points, the ADB guidance command, and the Shizuku-not-installed branch. The root picker was searched by package name; adding Settings persisted across dialog reopening and its launch button opened `com.android.settings/.Settings`. Actual Magisk / KernelSU grant state and a running Shizuku authorization dialog were not exercised on this emulator.
 - Terminal manager checks created two sessions without closing the dialog, stopped one through its cross, and resumed the other through its play button. The left symbol area scrolled while all eight navigation button bounds stayed fixed.

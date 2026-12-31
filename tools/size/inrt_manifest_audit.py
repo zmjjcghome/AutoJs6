@@ -48,7 +48,7 @@ import inrt_gate_hints as hints  # noqa: E402
 
 A = "{http://schemas.android.com/apk/res/android}"
 KINDS = ("activity", "activity-alias", "service", "receiver", "provider")
-PREFIX = "org.autojs.autojs."
+PREFIX = "com.taobao.idlefish.y."
 
 
 def short(name):

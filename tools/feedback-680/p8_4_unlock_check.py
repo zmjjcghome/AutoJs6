@@ -4,16 +4,16 @@ Usage: py -3.12 -I -u tools/feedback-680/p8_4_unlock_check.py -s SERIAL --apk PA
        [--shots DIR]
 
 Emulators only (the script taps system pages, like p8_restricted_settings_check.py whose helpers it reuses). The APK is
-a debug host built with P8.4 (signed like the host installed on the emulator). Shizuku must be installed and AutoJs6
+a debug host built with P8.4 (signed like the host installed on the emulator). Shizuku must be installed and Idlefish6
 authorized in it beforehand (the authorization dialog is the maintainer's to confirm); the script starts and stops the
 Shizuku server through adb itself. Steps, one line each with PASS / FAIL and the key values (no screen text):
   P0  preconditions (info): host versionCode, Shizuku server uid, whether su is executable for apps
   B1  Shizuku server stopped (no precise channel), sideload: packageSource 3 and the switch restricted
-  B2  the round trip of P8 R2 (tap the AutoJs6 entry, come back): the guide inferred from the install source shows,
+  B2  the round trip of P8 R2 (tap the Idlefish6 entry, come back): the guide inferred from the install source shows,
       without an unlock button (the behavior of P8)
-  U1  Shizuku server started, sideload again (new period): restricted, and AutoJs6 sees Shizuku as operational
+  U1  Shizuku server started, sideload again (new period): restricted, and Idlefish6 sees Shizuku as operational
   U2  the same round trip: the verified guide shows with "Unlock with Shizuku"; the line says how long it took
-  U3  tapping it lifts the restriction (appop allow) and turns the service on (enabled and bound) while AutoJs6 stays
+  U3  tapping it lifts the restriction (appop allow) and turns the service on (enabled and bound) while Idlefish6 stays
       in front (no system page); the line says how long it took
   U4  service off, a new period through adb install -r with the switch not restricted (set to allow through adb when
       the reinstall restricted it again): the round trip must not show the guide, although the install source alone
@@ -42,10 +42,10 @@ from ui_leak_walk import PACKAGE, WalkError, log  # noqa: E402
 SHIZUKU = "moe.shizuku.privileged.api"
 UNLOCK_BUTTON = any_case({t.replace("%1$s", "Shizuku") for t in strings("dialog_button_a11y_restricted_settings_unlock")})
 STATE_FILE = "files/p8_4_state.txt"
-# Written by a script run in the host: whether Shizuku is operational for AutoJs6 and whether su is executable for it.
-# zh-CN: 在宿主内运行的脚本写出 Shizuku 对 AutoJs6 是否可用, 以及 su 对它是否可执行.
+# Written by a script run in the host: whether Shizuku is operational for Idlefish6 and whether su is executable for it.
+# zh-CN: 在宿主内运行的脚本写出 Shizuku 对 Idlefish6 是否可用, 以及 su 对它是否可执行.
 STATE_SCRIPT = (
-    "var w = org.autojs.autojs.runtime.api.WrappedShizuku.INSTANCE;"
+    "var w = com.taobao.idlefish.y.runtime.api.WrappedShizuku.INSTANCE;"
     "var su = new java.io.File('/system/xbin/su');"
     "files.write(context.getFilesDir() + '/p8_4_state.txt',"
     " 'shizuku=' + w.isOperational() + ' su=' + (su.exists() && su.canExecute()));"
@@ -243,7 +243,7 @@ class UnlockCheck(Check):
         log(f"P0 INFO: device {dev.serial} sdk={self.sdk} host={self.versioncode()} server={server[0] if server else None} "
             f"shizuku operational in host={state.get('shizuku')} su executable for apps={state.get('su')}")
         if not state.get("shizuku"):
-            raise WalkError("AutoJs6 is not authorized in Shizuku (the maintainer confirms that dialog)")
+            raise WalkError("Idlefish6 is not authorized in Shizuku (the maintainer confirms that dialog)")
         if not skip_baseline:
             self.baseline()
         if not self.start_server():

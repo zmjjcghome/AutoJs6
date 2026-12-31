@@ -2,14 +2,14 @@
 # evidence/p4.1-p4.2-host-ui-cluster-20261119.md), read by tools/size/inrt_reach_report.py: the gate of P4.2 - P4.3 is
 #   py -3.12 -I tools/size/inrt_reach_report.py --assert-no-refs tools/size/inrt-host-ui-cluster.txt --allow-databinding
 # Format as tools/size/inrt-host-only-packages.txt: one package or top-level class per line, relative to
-# org.autojs.autojs; `!entry` keeps a package or class of a listed parent in main (P4.3 does not move it); `[group]`
+# com.taobao.idlefish.y; `!entry` keeps a package or class of a listed parent in main (P4.3 does not move it); `[group]`
 # starts a group. An exclusion only counts when its group is selected, so each one sits in the group of its parent.
 # Since P4.2 every source file is wholly inside or outside the list, so P4.3 moves whole files (the move list is in the
 # evidence).
 #
 # zh-CN: P4.1 定稿的宿主界面簇, D23 并入布局分析的 "生成代码" (docs/inrt-slim/ROADMAP.md P4.1 - P4.2, evidence/p4.1-p4.2-host-ui-cluster-20261119.md), 由
 # tools/size/inrt_reach_report.py 读取, P4.2 - P4.3 的门禁见上. 格式同 tools/size/inrt-host-only-packages.txt: 每行一个包或
-# 顶层类, 相对 org.autojs.autojs; `!条目` 把名单内父包中的包或类留在 main (P4.3 不移动); `[组名]` 开始一个分组. 排除项只在
+# 顶层类, 相对 com.taobao.idlefish.y; `!条目` 把名单内父包中的包或类留在 main (P4.3 不移动); `[组名]` 开始一个分组. 排除项只在
 # 其分组被选中时生效, 所以每个排除项都放在其父包所在的分组. P4.2 之后每个源文件要么整个在名单内, 要么整个在名单外, P4.3
 # 按整个文件搬迁 (搬迁清单见证据).
 
@@ -51,7 +51,7 @@ ui.doc
 ui.keystore
 ui.timing
 ui.qrcode
-ui.autojs4
+ui.idlefish4
 ui.splash
 ui.floating
 !ui.floating.layoutinspector  # back end of the layout inspection names of app.sendBroadcast (D9, P1.4). zh-CN: app.sendBroadcast 布局分析名字的后端 (D9, P1.4)
@@ -226,9 +226,9 @@ core.plugin.python  # P6.12 (D40): the Python Runtime engine and client; the mai
 ui.python
 external.foreground.PythonLongRunningForegroundService
 engine.PythonPluginScriptEngine
-core.plugin.lua  # P6.23 (D53): the Lua, QuickJS and AutoJs4 Runtime engines and clients; script.Lua*Source stay. zh-CN: P6.23 (D53): Lua, QuickJS 与 AutoJs4 Runtime 引擎与客户端; script.Lua*Source 留在 main
+core.plugin.lua  # P6.23 (D53): the Lua, QuickJS and Idlefish4 Runtime engines and clients; script.Lua*Source stay. zh-CN: P6.23 (D53): Lua, QuickJS 与 Idlefish4 Runtime 引擎与客户端; script.Lua*Source 留在 main
 core.plugin.quickjs
-core.plugin.autojs4
+core.plugin.idlefish4
 engine.LuaEngineExecutionObserver
 engine.LuaEngineRuntimeBackend
 engine.LuaExecutionArgumentMapper
@@ -241,8 +241,8 @@ engine.LuaPluginScriptEngine
 engine.LuaSourceSnapshot
 engine.LuaStoragePrincipal
 engine.QuickJsPluginScriptEngine
-engine.AutoJs4PluginScriptEngine
-script.AutoJs4ScriptSource
+engine.Idlefish4PluginScriptEngine
+script.Idlefish4ScriptSource
 core.plugin.jvm  # P6.27 (D58): the JVM source engine and the clients of the Java Runtime and Kotlin Runtime plugins; script.JvmFileSource / JvmSourceKind stay. zh-CN: P6.27 (D58): JVM 源码引擎与 Java Runtime, Kotlin Runtime 插件的客户端; script.JvmFileSource / JvmSourceKind 留在 main
 ui.jvm
 engine.RemoteJvmScriptEngine
@@ -467,7 +467,7 @@ util.IterableUtils
 util.KotlinUtils
 util.StreamUtils
 util.UrlUtils
-core.plugin.camera  # P6.25 (D54, D63): the clients of the six AutoJs6-only plugin modules (camera, gallery, terminal, yolo, installer, plugins.tools), their script modules and Node / Bun bridges; a packaged app gets the placeholders of runtime.api.modules.ScriptModulePlaceholders (D54) and the defaults of engine.NodeBridgePluginModules (D65). zh-CN: P6.25 (D54, D63): 六个 AutoJs6 专用插件模块 (camera, gallery, terminal, yolo, installer, plugins.tools) 的客户端, 脚本模块与 Node / Bun 桥; 打包应用得到 runtime.api.modules.ScriptModulePlaceholders 的占位对象 (D54) 与 engine.NodeBridgePluginModules 的默认值 (D65)
+core.plugin.camera  # P6.25 (D54, D63): the clients of the six Idlefish6-only plugin modules (camera, gallery, terminal, yolo, installer, plugins.tools), their script modules and Node / Bun bridges; a packaged app gets the placeholders of runtime.api.modules.ScriptModulePlaceholders (D54) and the defaults of engine.NodeBridgePluginModules (D65). zh-CN: P6.25 (D54, D63): 六个 Idlefish6 专用插件模块 (camera, gallery, terminal, yolo, installer, plugins.tools) 的客户端, 脚本模块与 Node / Bun 桥; 打包应用得到 runtime.api.modules.ScriptModulePlaceholders 的占位对象 (D54) 与 engine.NodeBridgePluginModules 的默认值 (D65)
 runtime.api.modules.camera  # P6.25. zh-CN: P6.25
 engine.RuntimeCameraBridge  # P6.25. zh-CN: P6.25
 engine.CameraImageHandles  # P6.25: only RuntimeCameraBridge uses it; RuntimeWebCameraRecording (WebView recording) stays in main. zh-CN: P6.25: 只有 RuntimeCameraBridge 使用; RuntimeWebCameraRecording (WebView 录制) 留在 main
@@ -493,7 +493,7 @@ engine.NodeBridgePluginToolsBridge  # P6.25. zh-CN: P6.25
 engine.PluginToolPaths  # P6.25: declared in NodeBridgePluginToolsBridge.kt. zh-CN: P6.25: 声明在 NodeBridgePluginToolsBridge.kt 中
 engine.PluginToolOutputTree  # P6.25. zh-CN: P6.25
 engine.HostNodeBridgePluginModules  # P6.25 (D63): the Node / Bun bridge adapter of the six modules, registered by the app flavor's FlavorRegistrations.install; a packaged app answers with the defaults of NodeBridgePluginModules. zh-CN: P6.25 (D63): 六个模块的 Node / Bun 桥适配器, 由 app 风味的 FlavorRegistrations.install 登记; 打包应用以 NodeBridgePluginModules 的默认值应答
-core.plugin.alarm  # P6.26 (D55): the plugin parts of the four modules that packaged apps can partly use (alarms, video / audio, files.batchRename, ai.agent) and their plugin hosts; the module shells, alarms.system, the recordings, the batch rename journal answers and the Agent of Node / Bun delegated to AutoJs6 stay in main, a packaged app answers the plugin members through runtime.api.modules.ScriptPluginBackends and engine.NodeBridgePluginModules. zh-CN: P6.26 (D55): 打包应用中能部分使用的四个模块 (alarms, video / audio, files.batchRename, ai.agent) 的插件部分及其插件宿主; 模块壳, alarms.system, 录制, 批量重命名的日志应答与委托给 AutoJs6 的 Node / Bun Agent 留在 main, 打包应用经 runtime.api.modules.ScriptPluginBackends 与 engine.NodeBridgePluginModules 应答插件成员
+core.plugin.alarm  # P6.26 (D55): the plugin parts of the four modules that packaged apps can partly use (alarms, video / audio, files.batchRename, ai.agent) and their plugin hosts; the module shells, alarms.system, the recordings, the batch rename journal answers and the Agent of Node / Bun delegated to Idlefish6 stay in main, a packaged app answers the plugin members through runtime.api.modules.ScriptPluginBackends and engine.NodeBridgePluginModules. zh-CN: P6.26 (D55): 打包应用中能部分使用的四个模块 (alarms, video / audio, files.batchRename, ai.agent) 的插件部分及其插件宿主; 模块壳, alarms.system, 录制, 批量重命名的日志应答与委托给 Idlefish6 的 Node / Bun Agent 留在 main, 打包应用经 runtime.api.modules.ScriptPluginBackends 与 engine.NodeBridgePluginModules 应答插件成员
 core.plugin.mediastudio  # P6.26. zh-CN: P6.26
 core.plugin.batchrename  # P6.26. zh-CN: P6.26
 core.plugin.agent  # P6.26: FlavorRegistrations.initializeMainProcess refreshes ThreeStoveAgentConnectionOwner. zh-CN: P6.26: FlavorRegistrations.initializeMainProcess 刷新 ThreeStoveAgentConnectionOwner
@@ -521,7 +521,7 @@ runtime.api.modules.files.BatchRename  # P6.26: the plugin backend of files.batc
 runtime.api.modules.ai.AiAgentPlugin  # P6.26: the plugin members of ai.agent. zh-CN: P6.26: ai.agent 的插件成员
 runtime.api.modules.ai.AgentRunNativeObject  # P6.26. zh-CN: P6.26
 runtime.api.ai.AiAgentService  # P6.26. zh-CN: P6.26
-engine.RuntimeAgentPluginRuns  # P6.26: the ai.agent runs AutoJs6 owns for Node / Bun (NodeBridgePluginModules.agentHostRuns); RuntimeAgentBridge and RuntimeAgentRemote stay in main. zh-CN: P6.26: AutoJs6 为 Node / Bun 持有的 ai.agent 运行 (NodeBridgePluginModules.agentHostRuns); RuntimeAgentBridge 与 RuntimeAgentRemote 留在 main
+engine.RuntimeAgentPluginRuns  # P6.26: the ai.agent runs Idlefish6 owns for Node / Bun (NodeBridgePluginModules.agentHostRuns); RuntimeAgentBridge and RuntimeAgentRemote stay in main. zh-CN: P6.26: Idlefish6 为 Node / Bun 持有的 ai.agent 运行 (NodeBridgePluginModules.agentHostRuns); RuntimeAgentBridge 与 RuntimeAgentRemote 留在 main
 engine.RuntimeAgentAccessActivity  # P6.26. zh-CN: P6.26
 engine.RuntimeAgentAccessManagementActivity  # P6.26: declared in RuntimeAgentAccessActivity.kt. zh-CN: P6.26: 声明在 RuntimeAgentAccessActivity.kt 中
 engine.RuntimeAgentAccessStore  # P6.26. zh-CN: P6.26

@@ -1,4 +1,4 @@
-# AutoJs6 布局分析 (Layout Inspector) 搜索与筛选 Roadmap
+# Idlefish6 布局分析 (Layout Inspector) 搜索与筛选 Roadmap
 
 本文是布局分析工具 (布局范围分析 / 布局层次分析两个悬浮窗) "搜索与筛选" 能力的可执行状态表.
 以 2026-10-02 的本地代码快照 (`master@77b5a3b0c5`, `VERSION_NAME=6.8.0`) 为起点,
@@ -48,12 +48,12 @@
 
 范围内:
 
-- `app/src/main/java/org/autojs/autojs/ui/floating/LayoutFloatyWindow.kt` (基类: 气泡菜单, 窗口切换时的状态传递, 节点信息对话框)
-- `app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/**` (两个窗口, 两个视图, 节点信息视图, 选择器片段, 离线布局打开)
-- `app/src/main/java/org/autojs/autojs/core/accessibility/NodeInfo.kt` (只读消费, 不改字段)
-- 新增引擎包 `app/src/main/java/org/autojs/autojs/core/accessibility/inspector/**`, 新增界面包 `app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/search/**`
+- `app/src/main/java/com/taobao/idlefish/y/ui/floating/LayoutFloatyWindow.kt` (基类: 气泡菜单, 窗口切换时的状态传递, 节点信息对话框)
+- `app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/**` (两个窗口, 两个视图, 节点信息视图, 选择器片段, 离线布局打开)
+- `app/src/main/java/com/taobao/idlefish/y/core/accessibility/NodeInfo.kt` (只读消费, 不改字段)
+- 新增引擎包 `app/src/main/java/com/taobao/idlefish/y/core/accessibility/inspector/**`, 新增界面包 `app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/search/**`
 - 布局 `res/layout/layout_inspector_search_bar.xml` 等, 字符串 11 个 `strings.xml`, 偏好键 `strings_donottranslate.xml`
-- 单测 `app/src/test/java/org/autojs/autojs/core/accessibility/inspector/**`, `app/src/test/java/org/autojs/autojs/ui/floating/layoutinspector/**`
+- 单测 `app/src/test/java/com/taobao/idlefish/y/core/accessibility/inspector/**`, `app/src/test/java/com/taobao/idlefish/y/ui/floating/layoutinspector/**`
 
 非目标 (本 Roadmap 不处理):
 
@@ -93,7 +93,7 @@
 - [x] P0.1 `InspectorNode` (`core/accessibility/inspector/InspectorNode.kt`): `NodeInfo` 到 `UiNode<InspectorNode>` 的适配 (D10), `parent()` / `child(i)` 按需包装, 身份以 `info` 判等; 附 `InspectorNodes.preOrder(root)` 先序遍历工具. 单测用 `FakeUiNode` 覆盖遍历工具, 适配器本身只经编译与 P1 冒烟验证 (D13). 证据 E3: 提交 `c55d35e0d5`; `TreeMatchTest` 覆盖 `InspectorNodes.preOrder`, 适配器经 P1 三台设备冒烟.
 - [x] P0.2 `KeywordFilter` + `InspectorQuery`: `KeywordFilter(matcher, properties)` 对 text / desc / id / className 任一命中即匹配, 记录 "命中属性" 供高亮与导出; `InspectorQuery(mode, text, regex)` 编译为 `Selector` 或带消息的错误 (`InspectorQueryError`): 关键词模式空文本 = 无条件, 普通文本大小写不敏感子串, 正则开关下按 `JsRegexUtils.compileJsOrPlainRegex` 编译 (非法模式报错); 字段 / 选择器模式在 P4 / P5 接入, 此时返回 "暂不支持" 错误. 证据 E1: 提交 `c55d35e0d5`; `KeywordFilterTest` (8) / `InspectorQueryTest` (5). 实现差异: 入口为 `KeywordFilter.of(keyword, regex, properties)`, 命中属性经 `hit(node)` / `firstMatchRange(value)` 返回; `InspectorQuery.compile()` 返回 `Compiled.Filters(List<Filter>)` 或 `Compiled.Error`, 不组装 `Selector` (`TreeMatch` 直接接收过滤器列表).
 - [x] P0.3 `TreeMatch`: `TreeMatch.evaluate(root, filter)` 返回先序排列的匹配列表, 匹配集合, 保留集合 (匹配 + 祖先), 以及 `next(current)` / `previous(current)` (循环) / `indexOf`; 空过滤器返回 `TreeMatch.ALL` 哨兵 (不裁剪). 泛型于 `UiNode<N>`, 单测用 `FakeUiNode`: 多层命中, 根命中, 零命中, 循环导航. 证据 E1: 提交 `c55d35e0d5`; `TreeMatchTest` (6). 哨兵为 `TreeMatch.unfiltered()` (`isUnfiltered`), 未命名为 `ALL`.
-- [x] P0.4 编译 (`:app:compileAppDebugKotlin`) 与单测 (`:app:testAppDebugUnitTest --tests "org.autojs.autojs.core.accessibility.inspector.*"`) 通过, 提交. 本阶段无用户可见变化, 不写 changelog. 证据 E1: 提交 `c55d35e0d5`; 19 个 JVM 单测通过.
+- [x] P0.4 编译 (`:app:compileAppDebugKotlin`) 与单测 (`:app:testAppDebugUnitTest --tests "com.taobao.idlefish.y.core.accessibility.inspector.*"`) 通过, 提交. 本阶段无用户可见变化, 不写 changelog. 证据 E1: 提交 `c55d35e0d5`; 19 个 JVM 单测通过.
 
 ### P1 关键词搜索栏 (两个窗口)
 
@@ -190,7 +190,7 @@
 | 界面 (改动) | `ui/floating/LayoutFloatyWindow.kt` (会话传递, 菜单), `ui/floating/layoutinspector/LayoutHierarchyFloatyWindow.kt` / `LayoutHierarchyView.java` (P1.3), `LayoutBoundsFloatyWindow.kt` / `LayoutBoundsView.kt` (P1.4, P3.4), `LayoutSnapshotViewer.kt` (会话创建), `ui/floating/CircularMenu.java` (会话创建) |
 | 偏好键 | `res/values/strings_donottranslate.xml`: `key_layout_inspector_query_history`, `key_layout_inspector_query_mode`, `key_layout_inspector_field_mode_introduced`, `key_layout_inspector_selector_mode_introduced`, `key_layout_inspector_filter_profiles`, `key_layout_inspector_filter_profile_selected` |
 | 字符串 | `res/values{,-ar,-en,-es,-fr,-ja,-ko,-ru,-zh,-zh-rHK,-zh-rTW}/strings.xml` |
-| 单测 | `app/src/test/java/org/autojs/autojs/core/accessibility/inspector/*Test.kt`, 复用 `app/src/test/java/org/autojs/autojs/core/automator/FakeUiNode.kt` |
+| 单测 | `app/src/test/java/com/taobao/idlefish/y/core/accessibility/inspector/*Test.kt`, 复用 `app/src/test/java/com/taobao/idlefish/y/core/automator/FakeUiNode.kt` |
 | 文档 | 本文, `docs/dev/layout-inspector-search-architecture.md` (P6.2) |
 
 ## 附录 E. 语法速查

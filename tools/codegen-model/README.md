@@ -39,9 +39,9 @@ adb -s DEVICE install -t -r test-apps/codegen-fixture/build/outputs/apk/debug/co
 python -m unittest discover tools/codegen-model
 ```
 
-Use an installed AutoJs6 build containing P1, with its native accessibility service enabled.
+Use an installed Idlefish6 build containing P1, with its native accessibility service enabled.
 The collector requires an explicit device serial and captures only
-`org.autojs.test.codegen.fixture`. Keep the device unlocked and leave the fixture in the foreground
+`com.taobao.idlefish.y.test.codegen.fixture`. Keep the device unlocked and leave the fixture in the foreground
 while collection runs. Do not run instrumentation against the host during collection, because it
 restarts the accessibility-service process on some devices.
 
@@ -116,7 +116,7 @@ Create the frozen split map before this export (the first manifest may have pend
 python tools/codegen-model/dataset/split.py --input tools/codegen-model/out/cg-ds-2026.10-1 --output tools/codegen-model/out/cg-ds-2026.10-1 --dataset-id cg-ds-2026.10-1 --provenance tools/codegen-model/out/cg-ds-2026.10-1/collection.json
 $env:CODEGEN_DATASET_DIR = (Resolve-Path 'tools/codegen-model/out/cg-ds-2026.10-1').Path
 $env:CODEGEN_GENERATOR_COMMIT = (git rev-parse HEAD).Trim()
-.\gradlew.bat --offline :app:testAppDebugUnitTest --rerun --tests 'org.autojs.autojs.core.accessibility.codegen.dataset.CodeGenDatasetExportTask'
+.\gradlew.bat --offline :app:testAppDebugUnitTest --rerun --tests 'com.taobao.idlefish.y.core.accessibility.codegen.dataset.CodeGenDatasetExportTask'
 Remove-Item Env:CODEGEN_DATASET_DIR, Env:CODEGEN_GENERATOR_COMMIT
 ```
 
@@ -195,7 +195,7 @@ $env:CODEGEN_REAL_DIAGNOSTICS_OUTPUT = 'D:\codegen-private\diagnostics\real-1'
 $env:CODEGEN_REAL_DIAGNOSTICS_PROBES = 'D:\codegen-private\probes\aurora-probes.json'
 $env:CODEGEN_CONSTRUCTION_R3_FIT_BEST = (Resolve-Path 'tools/codegen-model/out/construction-r3-fit-best-1').Path
 $env:CODEGEN_CONSTRUCTION_RANKER = (Resolve-Path 'tools/codegen-model/out/construction-merged-ranker-1').Path
-.\gradlew.bat --offline :app:testAppDebugUnitTest --rerun --tests 'org.autojs.autojs.core.accessibility.codegen.construction.RealGroupDiagnosticsTask'
+.\gradlew.bat --offline :app:testAppDebugUnitTest --rerun --tests 'com.taobao.idlefish.y.core.accessibility.codegen.construction.RealGroupDiagnosticsTask'
 ```
 
 The optional probe file maps a `groupId` to plans such as
@@ -234,7 +234,7 @@ verify the exact rounding for eight. The manifest records actual family and grou
 the split map before training; introducing new families can change hash-ranked assignments.
 
 Real application tasks are split by app (roadmap D25): each app goes to `real-test` when the first
-64 bits of `sha256("autojs6.codegen.real-app-split.v1\0" + app)`, read as a fraction of 2^64, are
+64 bits of `sha256("idlefish6.codegen.real-app-split.v1\0" + app)`, read as a fraction of 2^64, are
 below 0.5, and to `real-train` otherwise. Every app is assigned on its own, so collecting more apps
 never moves an existing app, and a `real-test` app can never have been used for training. For a
 dataset that contains any real tasks, all combined labels, features, split maps, and manifests must
@@ -325,7 +325,7 @@ $env:CODEGEN_PRIVATE_DIR = 'D:\codegen-private'
 $env:CODEGEN_QUEUE_DIR = 'D:\codegen-private\tasks'
 $env:CODEGEN_QUEUE_OUTPUT_DIR = 'D:\codegen-private\candidate-export-1'
 $env:CODEGEN_GENERATOR_COMMIT = (git rev-parse HEAD).Trim()
-.\gradlew.bat --offline :app:testAppDebugUnitTest --rerun --tests 'org.autojs.autojs.core.accessibility.codegen.dataset.CodeGenQueueExportTask'
+.\gradlew.bat --offline :app:testAppDebugUnitTest --rerun --tests 'com.taobao.idlefish.y.core.accessibility.codegen.dataset.CodeGenQueueExportTask'
 Remove-Item Env:CODEGEN_QUEUE_DIR, Env:CODEGEN_QUEUE_OUTPUT_DIR, Env:CODEGEN_GENERATOR_COMMIT
 & tools/codegen-model/out/venv-py312/Scripts/python.exe tools/codegen-model/train/queue.py --candidates D:\codegen-private\candidate-export-1\candidates.jsonl --features D:\codegen-private\candidate-export-1\features.json --model tools/codegen-model/out/p3-first/model.cbm --output D:\codegen-private\queue-1
 ```
@@ -351,13 +351,13 @@ inputs and metadata are checked before a new output file is published; an existi
 never overwritten. Package construction itself does not publish a model or grant official trust.
 
 ```powershell
-& tools/codegen-model/out/venv-py312/Scripts/python.exe tools/codegen-model/package/build_package.py --model-json tools/codegen-model/out/p3-first/model.json --features-json tools/codegen-model/out/p3-first/features.json --dataset-manifest tools/codegen-model/out/cg-ds-2026.10-1/dataset-manifest.json --train-log tools/codegen-model/out/p3-first/train-log.json --metrics tools/codegen-model/out/p3-first/evaluation/metrics.json --license-file PATH_TO_MODEL_LICENSE --spdx MODEL_SPDX_EXPRESSION --publisher AutoJs6 --model-id autojs6.codegen.ranker --version-code 1 --version-name 0.1.0 --display-name "en=AutoJs6 Code Generation Ranker" --min-host-version-code 5318 --output tools/codegen-model/out/p4/candidate-v1.ajcgm
+& tools/codegen-model/out/venv-py312/Scripts/python.exe tools/codegen-model/package/build_package.py --model-json tools/codegen-model/out/p3-first/model.json --features-json tools/codegen-model/out/p3-first/features.json --dataset-manifest tools/codegen-model/out/cg-ds-2026.10-1/dataset-manifest.json --train-log tools/codegen-model/out/p3-first/train-log.json --metrics tools/codegen-model/out/p3-first/evaluation/metrics.json --license-file PATH_TO_MODEL_LICENSE --spdx MODEL_SPDX_EXPRESSION --publisher Idlefish6 --model-id idlefish6.codegen.ranker --version-code 1 --version-name 0.1.0 --display-name "en=Idlefish6 Code Generation Ranker" --min-host-version-code 5318 --output tools/codegen-model/out/p4/candidate-v1.ajcgm
 ```
 
 `--license-file` and `--spdx` require an explicit maintainer choice. The current local acceptance
 candidate uses `LicenseRef-LocalEvaluation` with an unpublished evaluation notice. The committed
 tiny test package uses the repository's existing MPL-2.0 license text; it contains the same six
-trees learned entirely from controlled fixtures, under model ID `autojs6.codegen.tiny-test`.
+trees learned entirely from controlled fixtures, under model ID `idlefish6.codegen.tiny-test`.
 The eventual distributed model's license remains a release decision.
 
 ZIP entries use fixed order, timestamp and permissions and the stored method, making repeated
@@ -389,7 +389,7 @@ propagated. The generation-dialog selection and fallback path will be connected 
 ```powershell
 & tools/codegen-model/out/venv-py312/Scripts/python.exe tools/codegen-model/package/export_parity.py --dataset tools/codegen-model/out/cg-ds-2026.10-1 --reference-model tools/codegen-model/out/p3-first/model.cbm --package tools/codegen-model/out/p4/local-candidate-v1.ajcgm --output tools/codegen-model/out/p4/full-parity
 $env:CODEGEN_PARITY_DIR = (Resolve-Path 'tools/codegen-model/out/p4/full-parity').Path
-.\gradlew.bat --offline :app:testAppDebugUnitTest --rerun --tests 'org.autojs.autojs.core.accessibility.codegen.model.ModelParityTest'
+.\gradlew.bat --offline :app:testAppDebugUnitTest --rerun --tests 'com.taobao.idlefish.y.core.accessibility.codegen.model.ModelParityTest'
 Remove-Item Env:CODEGEN_PARITY_DIR
 ```
 
@@ -412,7 +412,7 @@ is skipped when `CODEGEN_PARITY_DIR` is absent.
 ```powershell
 $env:CODEGEN_BENCH = '1'
 $env:CODEGEN_BENCH_DIR = (Join-Path (Get-Location) 'build/codegen-benchmark/p4')
-.\gradlew.bat --offline :app:testAppDebugUnitTest --rerun --tests 'org.autojs.autojs.core.accessibility.codegen.model.ModelBenchmarkTest'
+.\gradlew.bat --offline :app:testAppDebugUnitTest --rerun --tests 'com.taobao.idlefish.y.core.accessibility.codegen.model.ModelBenchmarkTest'
 Remove-Item Env:CODEGEN_BENCH, Env:CODEGEN_BENCH_DIR
 ```
 

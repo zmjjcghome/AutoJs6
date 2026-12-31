@@ -9,7 +9,7 @@ Scenarios (script 1 captures 40 times 500 ms apart; script 2 starts 3 s after sc
 500 ms apart):
   A  two scripts started separately (RunIntentActivity twice).
   B  a script and the child it starts with engines.execScript.
-  C  a script and a Node execution; skipped when AutoJs6-Plugin-NodeJs-Runtime is not installed.
+  C  a script and a Node execution; skipped when Idlefish6-Plugin-NodeJs-Runtime is not installed.
   D  one script captures 100 times untimed (warm-up), then 100 times timed while a progress bar spins on its own activity
      (the display keeps producing frames); prints p50 / p95 and the scheduling policy (ps PCY) of the host process,
      sampled when the timed captures start and end. --timing switches the segment timing of the host on (P6.1) and adds
@@ -87,8 +87,8 @@ import sys
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
-NODE_PLUGIN = "io.github.supermonster003.autojs6.plugin.nodejs"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
+NODE_PLUGIN = "io.github.supermonster003.idlefish6.plugin.nodejs"
 PRIVATE_DIR = "files/aj6-shared-capture"
 CONSENT_RE = re.compile(r"wm_create_activity.*?([\w.]+/[\w.$]*MediaProjectionPermissionActivity)")
 SHOTS, INTERVAL_MS, SECOND_SHOTS, SECOND_DELAY_S = 40, 500, 10, 3
@@ -580,7 +580,7 @@ def appops_mode(serial, package, op="PROJECT_MEDIA"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("-s", "--serial", required=True)
-    parser.add_argument("--package", default="org.autojs.autojs6")
+    parser.add_argument("--package", default="com.taobao.idlefish.y")
     parser.add_argument("--scenarios", default="ABCD")
     parser.add_argument("--expect", default="after", choices=["before", "after"])
     parser.add_argument("--rerequests", type=int, default=1)

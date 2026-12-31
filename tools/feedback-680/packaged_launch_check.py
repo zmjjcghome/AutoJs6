@@ -4,12 +4,12 @@ Usage:
   py -3.12 -I -X utf8 tools/feedback-680/packaged_launch_check.py SERIAL [--host-apk APK] [--plugin-apk APK]
       [--variants peer,probe,auto,waitfor,ui,uithread,probeq] [--out DIR] [--reuse] [--cleanup]
 
-The host (org.autojs.autojs6) packages a few small projects through its build page with the default permissions
+The host (com.taobao.idlefish.y) packages a few small projects through its build page with the default permissions
 (the APK Builder plugin must be installed and paired with the host version), installs each packaged app and runs it.
 The packaged scripts write their results to logcat (tag F680P16); this script only reads logcat and
 `dumpsys activity activities` and presses HOME. Nothing on the screen is tapped.
 
-Variants (package org.autojs.f680p16.<variant>):
+Variants (package com.taobao.idlefish.y.f680p16.<variant>):
   peer      a trivial app with a launcher icon, used as a third-party launch target (install it first).
   probe     isInstalled / getAppName / getPackageName / getLaunchIntentForPackage for five targets (system app,
             third-party app, the host, the APK Builder plugin (no launcher activity), a package that is not installed),
@@ -41,8 +41,8 @@ HOST = base.HOST
 PLUGIN = base.PLUGIN
 SDCARD_DIR = base.SDCARD_DIR
 TAG = 'F680P16'
-PREFIX = 'org.autojs.f680p16.'
-A11Y_SERVICE = 'org.autojs.autojs.core.accessibility.AccessibilityServiceUsher'
+PREFIX = 'com.taobao.idlefish.y.f680p16.'
+A11Y_SERVICE = 'com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher'
 DEFAULT_PERMISSIONS = [
     'android.permission.' + name for name in (
         'WAKE_LOCK', 'INTERNET', 'READ_EXTERNAL_STORAGE', 'WRITE_EXTERNAL_STORAGE', 'MANAGE_EXTERNAL_STORAGE',
@@ -57,7 +57,7 @@ function mark(text) { Log.i(TAG, 'M ' + text); }
 '''
 
 PROBE_JS = JS_HEAD + r'''
-var PEER = 'org.autojs.f680p16.peer', HOST = 'org.autojs.autojs6';
+var PEER = 'com.taobao.idlefish.y.f680p16.peer', HOST = 'com.taobao.idlefish.y';
 function call(key, fn) {
     var v;
     try { v = fn(); } catch (e) { v = 'THROW ' + String(e).slice(0, 160); }
@@ -92,25 +92,25 @@ out('targetSdk', context.getApplicationInfo().targetSdkVersion);
 out('queryAllPackages', context.checkSelfPermission('android.permission.QUERY_ALL_PACKAGES') == 0);
 out('overlay', android.provider.Settings.canDrawOverlays(context));
 var targets = [['settings', 'com.android.settings'], ['peer', PEER], ['host', HOST],
-    ['nolauncher', 'org.autojs.plugin.apkbuilder.template'], ['missing', 'org.telegram.messenger.web']];
+    ['nolauncher', 'com.taobao.idlefish.y.plugin.apkbuilder.template'], ['missing', 'org.telegram.messenger.web']];
 targets.forEach(function (t) {
     call('isInstalled.' + t[0], function () { return app.isInstalled(t[1]); });
     call('getAppName.' + t[0], function () { return app.getAppName(t[1]); });
     call('launchIntent.' + t[0], function () { return pm.getLaunchIntentForPackage(t[1]) != null; });
 });
-[['Settings', 'settings'], ['F680P16Peer', 'peer'], ['AutoJs6', 'host'], ['Telegram', 'missing']].forEach(function (l) {
+[['Settings', 'settings'], ['F680P16Peer', 'peer'], ['Idlefish6', 'host'], ['Telegram', 'missing']].forEach(function (l) {
     call('getPackageName.' + l[1], function () { return app.getPackageName(l[0]); });
 });
 var steps = [
     ['launch.missing', function () { return app.launch('org.telegram.messenger.web'); }],
-    ['launch.nolauncher', function () { return app.launch('org.autojs.plugin.apkbuilder.template'); }],
+    ['launch.nolauncher', function () { return app.launch('com.taobao.idlefish.y.plugin.apkbuilder.template'); }],
     ['launch.settings', function () { return app.launch('com.android.settings'); }],
     ['launch.peer', function () { return app.launch(PEER); }],
     ['launch.host', function () { return app.launch(HOST); }],
     ['launchPackage.peer', function () { return app.launchPackage(PEER); }],
     ['launchApp.settings', function () { return app.launchApp('Settings'); }],
     ['launchApp.peer', function () { return app.launchApp('F680P16Peer'); }],
-    ['launchApp.host', function () { return app.launchApp('AutoJs6'); }]
+    ['launchApp.host', function () { return app.launchApp('Idlefish6'); }]
 ];
 // Each step: wait until this app is in front, launch, then report whether something covered this app (importance
 // above 100) and hand over to the harness, which looks at the screen and brings this app back.
@@ -145,7 +145,7 @@ AUTO_JS = JS_HEAD + r'''
 mark('A1 before auto');
 auto();
 mark('A2 after auto');
-out('auto.launch.host', app.launch('org.autojs.autojs6'));
+out('auto.launch.host', app.launch('com.taobao.idlefish.y'));
 mark('END');
 '''
 
@@ -153,7 +153,7 @@ WAITFOR_JS = JS_HEAD + r'''
 mark('W1 before auto.waitFor');
 auto.waitFor();
 mark('W2 after auto.waitFor');
-out('waitfor.launch.host', app.launch('org.autojs.autojs6'));
+out('waitfor.launch.host', app.launch('com.taobao.idlefish.y'));
 mark('END');
 '''
 
@@ -172,7 +172,7 @@ threads.start(function () {
     mark('T1 before auto.waitFor');
     auto.waitFor();
     mark('T2 after auto.waitFor');
-    out('uithread.launch.host', app.launch('org.autojs.autojs6'));
+    out('uithread.launch.host', app.launch('com.taobao.idlefish.y'));
     mark('END');
 });
 '''
@@ -416,7 +416,7 @@ def run_probe(serial, variant):
         elif current:
             segments.setdefault(current, []).append(line)
     for name, segment in segments.items():
-        picked = system_launch_lines(segment, ('org.autojs', 'com.android.settings', 'telegram'))
+        picked = system_launch_lines(segment, ('com.taobao.idlefish.y', 'com.android.settings', 'telegram'))
         if picked:
             print(f'    sys[{name}]: ' + ' | '.join(dict.fromkeys(picked)))
     shell(serial, f'appops set {package} SYSTEM_ALERT_WINDOW default')

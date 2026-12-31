@@ -1,7 +1,7 @@
 # AI Provider Protocol V2
 
 This document defines the provider-neutral text/tool-generation Binder contract used
-by AutoJs6 and independently released AI provider plugins. The checked-in API,
+by Idlefish6 and independently released AI provider plugins. The checked-in API,
 codecs, lifecycle policies, and conformance tests are normative. This document
 explains the invariants those implementations enforce.
 
@@ -29,9 +29,9 @@ this change to the earlier text-only boundary on 2026-09-25 for Agent P9.2.
 ## Discovery And Binder Surface
 
 Providers publish an exported service for the exact action
-`org.autojs.plugin.AI_PROVIDER` and require
-`org.autojs.permission.PLUGIN`. The AIDL package is
-`org.autojs.plugin.ai.provider.api`.
+`com.taobao.idlefish.y.plugin.AI_PROVIDER` and require
+`com.taobao.idlefish.y.permission.PLUGIN`. The AIDL package is
+`com.taobao.idlefish.y.plugin.ai.provider.api`.
 
 `IAiProvider` exposes four operations:
 

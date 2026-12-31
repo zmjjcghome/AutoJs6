@@ -36,14 +36,14 @@ function thrown(block) {
 
 var PLUGIN_ID = /^plugin:[A-Za-z][A-Za-z0-9_]*([.][A-Za-z][A-Za-z0-9_]*)+$/;
 var REASONS = ['timeout', 'denied', 'busy', 'failed'];
-var MISSING = 'org.autojs.plugin.not.installed';
+var MISSING = 'com.taobao.idlefish.y.plugin.not.installed';
 
 try {
     // settings.categories(): the host categories in page order, then one item per discovered plugin, sorted.
     var started = Date.now();
     var all = settings.categories();
     info('categories-millis', Date.now() - started);
-    var hostCount = Packages.org.autojs.autojs.core.pref.SettingCategory.ALL.size();
+    var hostCount = Packages.com.taobao.idlefish.y.core.pref.SettingCategory.ALL.size();
     var hosts = all.slice(0, hostCount);
     var plugins = all.slice(hostCount);
     check('categories-host-first', hosts.every(function (c) { return c.kind !== 'plugin'; }) && plugins.every(function (c) { return c.kind === 'plugin'; }),

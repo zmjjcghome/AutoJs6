@@ -3,7 +3,7 @@
 This document records the frozen V1.0/V1.1 contract and the completed R1-R3 deployment
 boundary. The protocol AAR is a build-time SDK. The in-repository conformance
 provider is not a production D8 distribution; the real D8 provider lives in
-the independent sibling project `AutoJs6-Plugin-DEX-Compiler`. The experiment
+the independent sibling project `Idlefish6-Plugin-DEX-Compiler`. The experiment
 remains default-off. After the user explicitly selects an eligible same-signed
 exact component, legacy raw JAR calls from `runtime.loadJar` use V1.0 and the
 explicit non-empty `runtime.loadJarWithClasspath(program, ...orderedClasspath)`
@@ -105,8 +105,8 @@ cover BUSY terminal ownership and cancellation without local fallback. See the
 
 ## Discovery And Trust
 
-The service action is `org.autojs.plugin.DEX_COMPILER`. A candidate must be
-enabled, exported, and protected by `org.autojs.permission.PLUGIN`.
+The service action is `com.taobao.idlefish.y.plugin.DEX_COMPILER`. A candidate must be
+enabled, exported, and protected by `com.taobao.idlefish.y.permission.PLUGIN`.
 
 Compiler output is later executed with host privileges, so general plugin
 authorization is not sufficient. The R1.1 production route accepts only a
@@ -135,9 +135,9 @@ and the plugin's complete current signer set must match the host. The production
 package and exact service identity are:
 
 ```text
-host package: org.autojs.autojs6
-plugin package: io.github.supermonster003.autojs6.plugin.dexcompiler
-exact component: io.github.supermonster003.autojs6.plugin.dexcompiler/io.github.supermonster003.autojs6.plugin.dexcompiler.DexCompilerService
+host package: com.taobao.idlefish.y
+plugin package: io.github.supermonster003.idlefish6.plugin.dexcompiler
+exact component: io.github.supermonster003.idlefish6.plugin.dexcompiler/io.github.supermonster003.idlefish6.plugin.dexcompiler.DexCompilerService
 ```
 
 The user opens **Settings > About app and developer**, long-presses the app icon
@@ -145,9 +145,9 @@ to enter **Developer options**, and selects that component under **DEX compiler
 > Raw JAR compiler provider**. The resulting summary is the authoritative
 visible opt-in state. It proves only that the component is selected and eligible;
 per-request provider use still requires runtime identity revalidation, handshake,
-and dispatch. AutoJs6 never automatically selects a discovered provider.
+and dispatch. Idlefish6 never automatically selects a discovered provider.
 
-Selecting **Built-in D8/dx** and restarting AutoJs6 is the emergency rollback.
+Selecting **Built-in D8/dx** and restarting Idlefish6 is the emergency rollback.
 This is sufficient; host uninstall, host-data clearing, and script deletion are
 not part of the procedure. Disable before uninstalling the plugin. A later
 reinstall must be compatible and same-signed, followed by a new explicit
@@ -444,7 +444,7 @@ ownership. The current gates are 17 host DEX suites/166 tests and 12 plugin
 suites/65 tests, with no failure/error/skipped result and plugin lint at 0 errors.
 
 The representative R2 closeout package at
-`D:\idea-projects\.bak\AutoJs6-DEX-R2-Evidence-20260811\closeout-api34-dab3f857-650d-4107-a3b9-941a1f7e02c2\report.json`
+`D:\idea-projects\.bak\Idlefish6-DEX-R2-Evidence-20260811\closeout-api34-dab3f857-650d-4107-a3b9-941a1f7e02c2\report.json`
 passed real D8 failure/recovery, caller cancellation, and provider-process
 interruption on one authorized API 34 x86_64 target. Each scenario records its
 terminal observation, publication boundary, descriptor/workspace cleanup, and
@@ -461,7 +461,7 @@ R3 adds the public Rhino
 changing the legacy overloads. Host commit
 `2e439a9738f7334cd4750535a884e0d5dce2d1cf` passed 20 DEX suites/176 tests and
 built the Debug and AndroidTest APKs. The representative evidence package at
-`D:\idea-projects\.bak\AutoJs6-DEX-R3-Evidence-20260811\classpath-entry-api34-fa6c21a7-7dda-4bee-9485-bf78906ed83c\report.json`
+`D:\idea-projects\.bak\Idlefish6-DEX-R3-Evidence-20260811\classpath-entry-api34-fa6c21a7-7dda-4bee-9485-bf78906ed83c\report.json`
 records one real-provider method on the authorized `DEX_R1_API34_X64` API
 34/x86_64 target. It passed V1.1 compilation with a parent-visible fixture,
 final `DexClassLoader` execution, exclusion of the compile-only stub from the

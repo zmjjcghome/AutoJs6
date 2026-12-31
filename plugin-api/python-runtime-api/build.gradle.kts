@@ -1,11 +1,11 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
 }
 
 android {
-    namespace = "org.autojs.plugin.python.runtime.api"
+    namespace = "com.taobao.idlefish.y.plugin.python.runtime.api"
 
     compileSdk = versions.sdkVersionCompile
 

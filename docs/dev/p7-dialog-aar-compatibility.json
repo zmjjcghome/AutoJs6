@@ -6,8 +6,8 @@
   "changedRetainedClasses": [],
   "removedClasses": [],
   "addedDialogClasses": [
-    "org/autojs/plugin/compose/api/dialog/DialogInteropV1.class",
-    "org/autojs/plugin/compose/api/dialog/DialogOptionsV1.class",
-    "org/autojs/plugin/compose/api/dialog/DialogRendererFactoryV1.class"
+    "com/taobao/idlefish/y/plugin/compose/api/dialog/DialogInteropV1.class",
+    "com/taobao/idlefish/y/plugin/compose/api/dialog/DialogOptionsV1.class",
+    "com/taobao/idlefish/y/plugin/compose/api/dialog/DialogRendererFactoryV1.class"
   ]
 }

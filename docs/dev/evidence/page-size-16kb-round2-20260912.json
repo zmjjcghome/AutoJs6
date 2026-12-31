@@ -11,7 +11,7 @@
   "samsungSlot": {
     "serial": "localhost:54059",
     "validUntilLocal": "2026-09-11 23:52 CST",
-    "identity": "model=SM-A566B\nfingerprint=samsung/a56xnaeea_16kb/a56x:16/BP2A.250605.031.A3/A566BXXU6BYIF_OXM6BYIF:user/release-keys\nsdk=36\nrelease=16\nabilist=arm64-v8a\npageSize=16384\nlinkerCompat=false\npmCompatDisabled=true\norg.autojs.autojs6 1b576582db30881ab856d4f11ec79529ab6241a0d81d860911bb480aa2260777 pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.autojs6.plugin.paddleocr.v3 f1e286e2c5a5e7aa449d3c646113dfaaf9d6fe12d2932c220aa6c1ed0af1a3d8 pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.autojs6.plugin.paddleocr.v4.server 5261bdc68a08d06d525cb46a6ff5afdf2b5ca123b0572a96dc33c0f4f7c37816 pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.autojs6.plugin.paddleocr.v5.thai 2c73dabe2ae9917865afec7b489aeaad0956940704759920c442b19df7e3df7a pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.autojs6.plugin.paddleocr.v6.tiny 9dc1bb0af105812610d1691f848370cba5fc102138f67e5f89b417b477b69bcd pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3 82c1e5eb2f1cd0537b3e37b4b62df1ea44d4d22489ed30f9f65f172d2f0d3ca8 pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6 12eb557317938f2da75674d2ddf21ae9584185665be9501125782542079822ad pageSizeCompat=pageSizeCompat=0\n",
+    "identity": "model=SM-A566B\nfingerprint=samsung/a56xnaeea_16kb/a56x:16/BP2A.250605.031.A3/A566BXXU6BYIF_OXM6BYIF:user/release-keys\nsdk=36\nrelease=16\nabilist=arm64-v8a\npageSize=16384\nlinkerCompat=false\npmCompatDisabled=true\ncom.taobao.idlefish.y 1b576582db30881ab856d4f11ec79529ab6241a0d81d860911bb480aa2260777 pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.idlefish6.plugin.paddleocr.v3 f1e286e2c5a5e7aa449d3c646113dfaaf9d6fe12d2932c220aa6c1ed0af1a3d8 pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.idlefish6.plugin.paddleocr.v4.server 5261bdc68a08d06d525cb46a6ff5afdf2b5ca123b0572a96dc33c0f4f7c37816 pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.idlefish6.plugin.paddleocr.v5.thai 2c73dabe2ae9917865afec7b489aeaad0956940704759920c442b19df7e3df7a pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.idlefish6.plugin.paddleocr.v6.tiny 9dc1bb0af105812610d1691f848370cba5fc102138f67e5f89b417b477b69bcd pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3 82c1e5eb2f1cd0537b3e37b4b62df1ea44d4d22489ed30f9f65f172d2f0d3ca8 pageSizeCompat=pageSizeCompat=0\nio.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6 12eb557317938f2da75674d2ddf21ae9584185665be9501125782542079822ad pageSizeCompat=pageSizeCompat=0\n",
     "compatibilityPropertiesRestored": false,
     "note": "The slot expired before the compatibility properties could be restored and before the r28c OpenCV / final Rapid / Paddle artifacts were installed."
   },
@@ -70,129 +70,129 @@
     {
       "id": "X1",
       "repos": [
-        "AutoJs6-Plugin-Rapid-OCR-PP-OCRv3",
-        "AutoJs6-Plugin-Rapid-OCR-PP-OCRv6"
+        "Idlefish6-Plugin-Rapid-OCR-PP-OCRv3",
+        "Idlefish6-Plugin-Rapid-OCR-PP-OCRv6"
       ],
       "change": "libs/rapidocr/build.gradle.kts adds -DANDROID_STL=c++_shared so AGP packages the NDK r28.2 libc++_shared.so for all ABIs; opencv-native-4.8.0.aar replaced by the r28c donor (sha256 75f9c45d...)."
     },
     {
       "id": "X2",
       "repos": [
-        "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4",
-        "AutoJs6-Plugin-Paddle-OCR-PP-OCRv5",
-        "AutoJs6-Plugin-Paddle-OCR-PP-OCRv6"
+        "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4",
+        "Idlefish6-Plugin-Paddle-OCR-PP-OCRv5",
+        "Idlefish6-Plugin-Paddle-OCR-PP-OCRv6"
       ],
       "change": "jniLibs arm64-v8a / armeabi-v7a libc++_shared.so replaced by the NDK r28.2 copies (tools/16kb/refresh_libcxx.py --target, provenance JSON); ORTSessionManager materializes model assets once and creates sessions from a file path (memory-mapped) instead of a byte[]; org-opencv-4_8_0/opencv-4.8.0.aar libopencv_java4.so replaced for 4 ABIs by the r28c donor (sha256 8c4b410a...)."
     },
     {
       "id": "X3",
       "repos": [
-        "AutoJs6-Plugin-Paddle-OCR-PP-OCRv3"
+        "Idlefish6-Plugin-Paddle-OCR-PP-OCRv3"
       ],
       "change": "Reproduced on Xiaomi 4 KB with the same pc 0xc7a44 in libpaddle_light_api_shared.so; widths 800-1024 with height 320/352 crash, 1000x640 / 640x320 / 1000x300 / 944x640 pass. Pre-existing Paddle-Lite defect, moved to backlog B7. OpenCV payload synced to r28c."
     },
     {
       "id": "X4",
       "repos": [
-        "AutoJs6"
+        "Idlefish6"
       ],
       "change": "tools/16kb/elf_layout.py (RELRO end vs writable data on 16 KB pages) and tools/16kb/ocr_provider_smoke.py (real ocr.recognizeText calls per provider with receipts) added; OpenCV / ImageQuant policies accept NDK 28.2.13676358 in addition to 26.1.10909125 (host build 5280)."
     },
     {
       "id": "OpenCV",
       "repos": [
-        "AutoJs6-Plugin-OpenCV"
+        "Idlefish6-Plugin-OpenCV"
       ],
       "change": "libopencv_java4.so rebuilt for 4 ABIs with NDK r28c (28.2.13676358, clang 19.0.1); plugin v1.1.2 (build 12) requires host build 5280; provenance sha256 f760265b...."
     }
   ],
   "artifacts": [
     {
-      "path": "AutoJs6/app/build/outputs/apk/app/debug/autojs6-v6.8.0-arm64-v8a.apk",
+      "path": "Idlefish6/app/build/outputs/apk/app/debug/idlefish6-v6.8.0-arm64-v8a.apk",
       "sha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea"
     },
     {
-      "path": "AutoJs6/app/build/outputs/apk/app/debug/autojs6-v6.8.0-x86_64.apk",
+      "path": "Idlefish6/app/build/outputs/apk/app/debug/idlefish6-v6.8.0-x86_64.apk",
       "sha256": "42aef34a7bb33de9c2b7c6cc86a76c572b59211d67f2ed2a0339f8e21c547c8a"
     },
     {
-      "path": "AutoJs6/app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk",
+      "path": "Idlefish6/app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk",
       "sha256": "116f5123cf2e44f9e5a980509061eb4874f41de88fc23c302d277370312111f9"
     },
     {
-      "path": "AutoJs6-Plugin-OpenCV/app/build/outputs/apk/debug/autojs6-plugin-opencv-v1.1.2-arm64-v8a.apk",
+      "path": "Idlefish6-Plugin-OpenCV/app/build/outputs/apk/debug/idlefish6-plugin-opencv-v1.1.2-arm64-v8a.apk",
       "sha256": "e747256bc86768eb106dd77c7476fd69584dfa09a24ee94d47f157651e913d72"
     },
     {
-      "path": "AutoJs6-Plugin-OpenCV/app/build/outputs/apk/debug/autojs6-plugin-opencv-v1.1.2-x86_64.apk",
+      "path": "Idlefish6-Plugin-OpenCV/app/build/outputs/apk/debug/idlefish6-plugin-opencv-v1.1.2-x86_64.apk",
       "sha256": "744c6205e294bfdb9fc5358a42165f1d5f8fb32c7a3b1352516b0e1eacf601b3"
     },
     {
-      "path": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
+      "path": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv3/app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
       "sha256": "6db0070e9c2b3f7d4ec10669edd0376ecd4623de95a5be1a89f3e0d62a72ebb2"
     },
     {
-      "path": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk",
+      "path": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv3/app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk",
       "sha256": "763957bd108caac991576791da63a5626e881ce913816a7c9a173a9de8e168ed"
     },
     {
-      "path": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv6/app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk",
+      "path": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv6/app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk",
       "sha256": "16023221df418e42a95d9ee53ddadb89879637f96d26f3cebbcc92dcb15df85a"
     },
     {
-      "path": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv6/app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk",
+      "path": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv6/app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk",
       "sha256": "078dda32758b73d0734858eb98e363995b2d548dcd0ac693a5bdcd30683e77c3"
     },
     {
-      "path": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv3/app/build/outputs/apk/debug/autojs6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
+      "path": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv3/app/build/outputs/apk/debug/idlefish6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
       "sha256": "dfb9d0d5f4210c41f52b00ee73930442a0df77b7058cee567de1b8ee7d6536e4"
     },
     {
-      "path": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4/app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-arm64-v8a.apk",
+      "path": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4/app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-arm64-v8a.apk",
       "sha256": "2aa27e8e8085a821a81959b8b67d95858610229a1f59962740391414d4cafc7d"
     },
     {
-      "path": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4/app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-server-arm64-v8a.apk",
+      "path": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4/app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-server-arm64-v8a.apk",
       "sha256": "d7daf8b0b1482b0feb5bd8a32938662e4261282dada7241c904639c119b17fb5"
     },
     {
-      "path": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv5/app/build/outputs/apk/thai/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk",
+      "path": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv5/app/build/outputs/apk/thai/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk",
       "sha256": "418788af478616f7b1999208971873e3fb87c979b24a9595ba0a52a9d2b72056"
     },
     {
-      "path": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv5/app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk",
+      "path": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv5/app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk",
       "sha256": "574574515a06b2bd302a83506fd1a43a64e3448e83140f58ecb68f84c50e57de"
     },
     {
-      "path": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv6/app/build/outputs/apk/tiny/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk",
+      "path": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv6/app/build/outputs/apk/tiny/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk",
       "sha256": "19f640e2ab6d4b92342cd266df94ae57bbebe8fb04420d0b6363d3d20d6b1d32"
     },
     {
-      "path": "AutoJs6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/autojs6-plugin-three-stone-ai-v1.1.1-arm64-v8a.apk",
+      "path": "Idlefish6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/idlefish6-plugin-three-stone-ai-v1.1.1-arm64-v8a.apk",
       "sha256": "cad6a96012d2fee0bf68c9e05196b13ca3b98bc3035179755535e87a34f1f945"
     },
     {
-      "path": "AutoJs6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/autojs6-plugin-three-stone-ai-v1.1.1-universal.apk",
+      "path": "Idlefish6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/idlefish6-plugin-three-stone-ai-v1.1.1-universal.apk",
       "sha256": "ac4dab60095d4561bff345405bd7bc30edac3dca4d586a26a9407c1a16136bfe"
     },
     {
-      "path": "AutoJs6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/autojs6-plugin-three-stone-ai-v1.1.1-x86_64.apk",
+      "path": "Idlefish6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/idlefish6-plugin-three-stone-ai-v1.1.1-x86_64.apk",
       "sha256": "c0a74a4531fcc14a41ffc1b10ea5404a0a2f0d2f1e836f3e73fe94632c26e5c1"
     },
     {
-      "path": "AutoJs6-Plugin-Three-Stone-AI/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "path": "Idlefish6-Plugin-Three-Stone-AI/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
       "sha256": "6690d85cd93bc4e29e159b9be71e1e7731e52e7f5f8733133e2be10967064cda"
     },
     {
-      "path": "AutoJs6-Plugin-OpenCV/libs/opencv-native-4.8.0.aar",
+      "path": "Idlefish6-Plugin-OpenCV/libs/opencv-native-4.8.0.aar",
       "sha256": "f760265bbc0bae75f2f906088fee3447eb32d9bc2b4d7ad8fd246923ddc26dd6"
     },
     {
-      "path": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/libs/opencv-native-4.8.0.aar",
+      "path": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv3/libs/opencv-native-4.8.0.aar",
       "sha256": "75f9c45d1c8467128c061e15042b482c57f05c7ebfca8206b4d417faacb609b4"
     },
     {
-      "path": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4/libs/org-opencv-4_8_0/opencv-4.8.0.aar",
+      "path": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4/libs/org-opencv-4_8_0/opencv-4.8.0.aar",
       "sha256": "8c4b410ae07a709d30e75019cf636393ce8784cacbac95ef3f47accf80b5d25c"
     }
   ],
@@ -201,18 +201,18 @@
       "file": "libcxx-old-arm64.so",
       "sha256": "cbf48c05fd429d280da9947a3e59623bc2918a4522e47335330b3fac8bc4c4e1",
       "exitCode": 1,
-      "report": "== D:\\idea-projects\\AutoJs6\\build\\tmp-16kb\\elf\\libcxx-old-arm64.so (1055016 bytes)\n  LOAD  R-X off=0x0 vaddr=0x0 filesz=0xfa5a4 memsz=0xfa5a4 align=0x10000\n  LOAD  RW- off=0xfa7c8 vaddr=0x10a7c8 filesz=0x6948 memsz=0xa058 align=0x10000\n  RELRO start=0x10a7c8 end=0x111000 end%16K=NOT aligned -> mprotect on 16 KB pages would cover 0x111000..0x114000 of writable data (RW LOAD ends 0x114820)\n  verdict: RISK"
+      "report": "== D:\\idea-projects\\Idlefish6\\build\\tmp-16kb\\elf\\libcxx-old-arm64.so (1055016 bytes)\n  LOAD  R-X off=0x0 vaddr=0x0 filesz=0xfa5a4 memsz=0xfa5a4 align=0x10000\n  LOAD  RW- off=0xfa7c8 vaddr=0x10a7c8 filesz=0x6948 memsz=0xa058 align=0x10000\n  RELRO start=0x10a7c8 end=0x111000 end%16K=NOT aligned -> mprotect on 16 KB pages would cover 0x111000..0x114000 of writable data (RW LOAD ends 0x114820)\n  verdict: RISK"
     },
     "r282Libcxx": {
       "file": "libcxx-r282-arm64.so",
       "sha256": "ab4e6c71b96b851de45a8a9bd86369e7dbc2130a44b3b4520564be94847910f2",
       "exitCode": 0,
-      "report": "== D:\\idea-projects\\AutoJs6\\build\\tmp-16kb\\elf\\libcxx-r282-arm64.so (9236352 bytes)\n  LOAD  R-- off=0x0 vaddr=0x0 filesz=0x988a0 memsz=0x988a0 align=0x4000\n  LOAD  R-X off=0x988a0 vaddr=0x9c8a0 filesz=0x8eff8 memsz=0x8eff8 align=0x4000\n  LOAD  RW- off=0x127898 vaddr=0x12f898 filesz=0x9b98 memsz=0xa768 align=0x4000\n  LOAD  RW- off=0x131430 vaddr=0x13d430 filesz=0x238 memsz=0x7d20 align=0x4000\n  RELRO start=0x12f898 end=0x13a000 end%16K=NOT aligned\n  verdict: OK"
+      "report": "== D:\\idea-projects\\Idlefish6\\build\\tmp-16kb\\elf\\libcxx-r282-arm64.so (9236352 bytes)\n  LOAD  R-- off=0x0 vaddr=0x0 filesz=0x988a0 memsz=0x988a0 align=0x4000\n  LOAD  R-X off=0x988a0 vaddr=0x9c8a0 filesz=0x8eff8 memsz=0x8eff8 align=0x4000\n  LOAD  RW- off=0x127898 vaddr=0x12f898 filesz=0x9b98 memsz=0xa768 align=0x4000\n  LOAD  RW- off=0x131430 vaddr=0x13d430 filesz=0x238 memsz=0x7d20 align=0x4000\n  RELRO start=0x12f898 end=0x13a000 end%16K=NOT aligned\n  verdict: OK"
     }
   },
   "libcxxAudit": [
     {
-      "apk": "AutoJs6/app/build/outputs/apk/app/debug/autojs6-v6.8.0-arm64-v8a.apk",
+      "apk": "Idlefish6/app/build/outputs/apk/app/debug/idlefish6-v6.8.0-arm64-v8a.apk",
       "entry": "lib/arm64-v8a/libc++_shared.so",
       "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
       "bytes": 1253544,
@@ -220,7 +220,7 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6/app/build/outputs/apk/app/debug/autojs6-v6.8.0-x86_64.apk",
+      "apk": "Idlefish6/app/build/outputs/apk/app/debug/idlefish6-v6.8.0-x86_64.apk",
       "entry": "lib/x86_64/libc++_shared.so",
       "sha256": "2e855857f80819737d25a663109fedf816a5e996a85423166806014a06593256",
       "bytes": 1229808,
@@ -228,22 +228,22 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6/app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk",
+      "apk": "Idlefish6/app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk",
       "entry": null,
       "note": "no libc++_shared.so (host-provided runtime)"
     },
     {
-      "apk": "AutoJs6-Plugin-OpenCV/app/build/outputs/apk/debug/autojs6-plugin-opencv-v1.1.2-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-OpenCV/app/build/outputs/apk/debug/idlefish6-plugin-opencv-v1.1.2-arm64-v8a.apk",
       "entry": null,
       "note": "no libc++_shared.so (host-provided runtime)"
     },
     {
-      "apk": "AutoJs6-Plugin-OpenCV/app/build/outputs/apk/debug/autojs6-plugin-opencv-v1.1.2-x86_64.apk",
+      "apk": "Idlefish6-Plugin-OpenCV/app/build/outputs/apk/debug/idlefish6-plugin-opencv-v1.1.2-x86_64.apk",
       "entry": null,
       "note": "no libc++_shared.so (host-provided runtime)"
     },
     {
-      "apk": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv3/app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
       "entry": "lib/arm64-v8a/libc++_shared.so",
       "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
       "bytes": 1253544,
@@ -251,7 +251,7 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk",
+      "apk": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv3/app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk",
       "entry": "lib/x86_64/libc++_shared.so",
       "sha256": "2e855857f80819737d25a663109fedf816a5e996a85423166806014a06593256",
       "bytes": 1229808,
@@ -259,7 +259,7 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv6/app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv6/app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk",
       "entry": "lib/arm64-v8a/libc++_shared.so",
       "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
       "bytes": 1253544,
@@ -267,7 +267,7 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv6/app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk",
+      "apk": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv6/app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk",
       "entry": "lib/x86_64/libc++_shared.so",
       "sha256": "2e855857f80819737d25a663109fedf816a5e996a85423166806014a06593256",
       "bytes": 1229808,
@@ -275,7 +275,7 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv3/app/build/outputs/apk/debug/autojs6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv3/app/build/outputs/apk/debug/idlefish6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
       "entry": "lib/arm64-v8a/libc++_shared.so",
       "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
       "bytes": 1253544,
@@ -283,7 +283,7 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4/app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4/app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-arm64-v8a.apk",
       "entry": "lib/arm64-v8a/libc++_shared.so",
       "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
       "bytes": 1253544,
@@ -291,7 +291,7 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4/app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-server-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4/app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-server-arm64-v8a.apk",
       "entry": "lib/arm64-v8a/libc++_shared.so",
       "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
       "bytes": 1253544,
@@ -299,7 +299,7 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv5/app/build/outputs/apk/thai/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv5/app/build/outputs/apk/thai/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk",
       "entry": "lib/arm64-v8a/libc++_shared.so",
       "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
       "bytes": 1253544,
@@ -307,7 +307,7 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv5/app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv5/app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk",
       "entry": "lib/arm64-v8a/libc++_shared.so",
       "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
       "bytes": 1253544,
@@ -315,7 +315,7 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv6/app/build/outputs/apk/tiny/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv6/app/build/outputs/apk/tiny/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk",
       "entry": "lib/arm64-v8a/libc++_shared.so",
       "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
       "bytes": 1253544,
@@ -323,27 +323,27 @@
       "verdict": "OK"
     },
     {
-      "apk": "AutoJs6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/autojs6-plugin-three-stone-ai-v1.1.1-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/idlefish6-plugin-three-stone-ai-v1.1.1-arm64-v8a.apk",
       "entry": null,
       "note": "no libc++_shared.so (host-provided runtime)"
     },
     {
-      "apk": "AutoJs6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/autojs6-plugin-three-stone-ai-v1.1.1-universal.apk",
+      "apk": "Idlefish6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/idlefish6-plugin-three-stone-ai-v1.1.1-universal.apk",
       "entry": null,
       "note": "no libc++_shared.so (host-provided runtime)"
     },
     {
-      "apk": "AutoJs6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/autojs6-plugin-three-stone-ai-v1.1.1-x86_64.apk",
+      "apk": "Idlefish6-Plugin-Three-Stone-AI/app/build/outputs/apk/debug/idlefish6-plugin-three-stone-ai-v1.1.1-x86_64.apk",
       "entry": null,
       "note": "no libc++_shared.so (host-provided runtime)"
     },
     {
-      "apk": "AutoJs6-Plugin-Three-Stone-AI/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "apk": "Idlefish6-Plugin-Three-Stone-AI/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
       "entry": null,
       "note": "no libc++_shared.so (host-provided runtime)"
     },
     {
-      "apk": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv5/app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv5/app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-arm64-v8a.apk",
       "entry": "lib/arm64-v8a/libc++_shared.so",
       "sha256": "9fb28ade1af6a5afde978ee706fac466a5b63d19bbb36e013447ea886199b331",
       "bytes": 1055016,
@@ -351,7 +351,7 @@
       "verdict": "RISK"
     },
     {
-      "apk": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv6/app/build/outputs/apk/small/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-arm64-v8a.apk",
+      "apk": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv6/app/build/outputs/apk/small/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-arm64-v8a.apk",
       "entry": "lib/arm64-v8a/libc++_shared.so",
       "sha256": "9fb28ade1af6a5afde978ee706fac466a5b63d19bbb36e013447ea886199b331",
       "bytes": 1055016,
@@ -368,8 +368,8 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6",
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3"
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6",
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3"
       ],
       "hostApkSha256": "42aef34a7bb33de9c2b7c6cc86a76c572b59211d67f2ed2a0339f8e21c547c8a",
       "results": [
@@ -434,7 +434,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 1279,
-          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. 插件 \"io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3\" 未在插件中心启用. / java.lang.IllegalStateException: 插件 \"io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3\" 未在插件中心启用 (Tmp.js#38) / \tat Tmp.js:38 / \tat Tmp.js:34 / \tat Tmp.js:28 /"
+          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. 插件 \"io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3\" 未在插件中心启用. / java.lang.IllegalStateException: 插件 \"io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3\" 未在插件中心启用 (Tmp.js#38) / \tat Tmp.js:38 / \tat Tmp.js:34 / \tat Tmp.js:28 /"
         }
       ],
       "receiptSha256": "6a32a4922683091d743f3394db61c8f68709cc693d9739be7ebbc0c53e0cb85a",
@@ -448,7 +448,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3"
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3"
       ],
       "hostApkSha256": "0c3b9be25b0ee2dac522c7db3448c87ecbbed7536176b6f95732d22fb9111d56",
       "results": [
@@ -500,7 +500,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 1240,
-          "error": "InternalError: Failed to call method \"ocr.recognizeText\". Plugin \"io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3\" is not enabled in Plugin Center. / java.lang.IllegalStateException: Plugin \"io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3\" is not enabled in Plugin Center (Tmp.js#…"
+          "error": "InternalError: Failed to call method \"ocr.recognizeText\". Plugin \"io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3\" is not enabled in Plugin Center. / java.lang.IllegalStateException: Plugin \"io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3\" is not enabled in Plugin Center (Tmp.js#…"
         }
       ],
       "receiptSha256": "132bb1830969954253df900ece2a2be5602cf1a3d907f094da814502741e1cec",
@@ -514,7 +514,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3"
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3"
       ],
       "hostApkSha256": "0c3b9be25b0ee2dac522c7db3448c87ecbbed7536176b6f95732d22fb9111d56",
       "results": [
@@ -543,7 +543,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v3"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v3"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -572,7 +572,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v3"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v3"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -600,7 +600,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -630,7 +630,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.server"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.server"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -659,7 +659,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.server"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.server"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -691,7 +691,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v5.thai"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v5.thai"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -721,7 +721,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v6.tiny"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v6.tiny"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -750,8 +750,8 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6",
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3"
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6",
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -793,7 +793,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v3"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v3"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -822,7 +822,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v3"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v3"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -850,7 +850,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -880,7 +880,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.server"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.server"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -909,7 +909,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.server"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.server"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -940,7 +940,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v5.server"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v5.server"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -971,7 +971,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v5.server"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v5.server"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -999,7 +999,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v5.thai"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v5.thai"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -1029,7 +1029,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v6.tiny"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v6.tiny"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -1058,8 +1058,8 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6",
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3"
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6",
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -1111,7 +1111,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 1581,
-          "error": "InternalError: Failed to call method \"ocr.recognizeText\". binderDied: ComponentInfo{io.github.supermonster003.autojs6.plugin.paddleocr.v3/io.github.supermonster003.autojs6.plugin.paddleocr.v3.OcrService}. / java.lang.IllegalStateException: binderDied: ComponentInfo{io.github.supermonster003.autojs6.…"
+          "error": "InternalError: Failed to call method \"ocr.recognizeText\". binderDied: ComponentInfo{io.github.supermonster003.idlefish6.plugin.paddleocr.v3/io.github.supermonster003.idlefish6.plugin.paddleocr.v3.OcrService}. / java.lang.IllegalStateException: binderDied: ComponentInfo{io.github.supermonster003.idlefish6.…"
         }
       ],
       "receiptSha256": "53d6e5aac3969193983d7d4d36f1c5f9d96a580302e7ac4ca796f4f243096bab",
@@ -1161,7 +1161,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 1829,
-          "error": "InternalError: Failed to call method \"ocr.recognizeText\". / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:661) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recog…"
+          "error": "InternalError: Failed to call method \"ocr.recognizeText\". / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:661) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recog…"
         }
       ],
       "receiptSha256": "4e84ab5ab167ad9ebdb49047d05426d12e8096ff38210e477d4ea9e6c9c1b383",
@@ -1185,7 +1185,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 61324,
-          "error": "InternalError: Failed to call method \"ocr.recognizeText\". bindService timeout: ComponentInfo{io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile/io.github.supermonster003.autojs6.plugin.paddleocr.v4.PpOcrV4PluginService}. / org.autojs.autojs.core.plugin.ocr.OcrPluginHost$TimeoutException: b…"
+          "error": "InternalError: Failed to call method \"ocr.recognizeText\". bindService timeout: ComponentInfo{io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile/io.github.supermonster003.idlefish6.plugin.paddleocr.v4.PpOcrV4PluginService}. / com.taobao.idlefish.y.core.plugin.ocr.OcrPluginHost$TimeoutException: b…"
         }
       ],
       "receiptSha256": "cdb3da4928a4274970dcbaac36ce2d1f245fcfaf7ac886140dfc6bf0ac93cd04",
@@ -1209,7 +1209,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 1899,
-          "error": "InternalError: Failed to call method \"ocr.recognizeText\". / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:661) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recog…"
+          "error": "InternalError: Failed to call method \"ocr.recognizeText\". / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:661) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recog…"
         }
       ],
       "receiptSha256": "0113660643e428b26620b83b44b9135ab73938c66ed9071daaa14000182cf8f2",
@@ -1404,7 +1404,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v3"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v3"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -1433,7 +1433,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v3"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v3"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -1461,7 +1461,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -1491,7 +1491,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.server"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.server"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -1520,7 +1520,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.server"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.server"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -1550,7 +1550,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v5.thai"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v5.thai"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -1580,7 +1580,7 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v6.tiny"
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v6.tiny"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -1609,8 +1609,8 @@
       "ok": true,
       "complete": true,
       "enabledPackages": [
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6",
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3"
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6",
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3"
       ],
       "hostApkSha256": "08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea",
       "results": [
@@ -1662,7 +1662,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 3524,
-          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
+          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
         }
       ],
       "receiptSha256": "a50d4caf91c1eec3a3f790dd30d6c79bf124fd7f161aa6b18415781a9a77ac47",
@@ -1686,7 +1686,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 5409,
-          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
+          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
         },
         {
           "mode": "paddle",
@@ -1696,7 +1696,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 60827,
-          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. bindService timeout: ComponentInfo{io.github.supermonster003.autojs6.plugin.paddleocr.v3/io.github.supermonster003.autojs6.plugin.paddleocr.v3.OcrService}. / org.autojs.autojs.core.plugin.ocr.OcrPluginHost$TimeoutException: bindService timeout: ComponentIn…"
+          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. bindService timeout: ComponentInfo{io.github.supermonster003.idlefish6.plugin.paddleocr.v3/io.github.supermonster003.idlefish6.plugin.paddleocr.v3.OcrService}. / com.taobao.idlefish.y.core.plugin.ocr.OcrPluginHost$TimeoutException: bindService timeout: ComponentIn…"
         },
         {
           "mode": "paddle",
@@ -1706,7 +1706,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 1569,
-          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
+          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
         },
         {
           "mode": "paddle",
@@ -1716,7 +1716,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 1749,
-          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
+          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
         },
         {
           "mode": "paddle",
@@ -1726,7 +1726,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 1593,
-          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
+          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
         },
         {
           "mode": "paddle",
@@ -1736,7 +1736,7 @@
           "ok": false,
           "text": [],
           "milliseconds": 1656,
-          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
+          "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
         },
         {
           "mode": "paddle",
@@ -1814,7 +1814,7 @@
         "ok": false,
         "text": [],
         "milliseconds": 5409,
-        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
+        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
       },
       {
         "mode": "paddle",
@@ -1824,7 +1824,7 @@
         "ok": false,
         "text": [],
         "milliseconds": 60827,
-        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. bindService timeout: ComponentInfo{io.github.supermonster003.autojs6.plugin.paddleocr.v3/io.github.supermonster003.autojs6.plugin.paddleocr.v3.OcrService}. / org.autojs.autojs.core.plugin.ocr.OcrPluginHost$TimeoutException: bindService timeout: ComponentIn…"
+        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. bindService timeout: ComponentInfo{io.github.supermonster003.idlefish6.plugin.paddleocr.v3/io.github.supermonster003.idlefish6.plugin.paddleocr.v3.OcrService}. / com.taobao.idlefish.y.core.plugin.ocr.OcrPluginHost$TimeoutException: bindService timeout: ComponentIn…"
       },
       {
         "mode": "paddle",
@@ -1834,7 +1834,7 @@
         "ok": false,
         "text": [],
         "milliseconds": 1569,
-        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
+        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
       },
       {
         "mode": "paddle",
@@ -1844,7 +1844,7 @@
         "ok": false,
         "text": [],
         "milliseconds": 1749,
-        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
+        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
       },
       {
         "mode": "paddle",
@@ -1854,7 +1854,7 @@
         "ok": false,
         "text": [],
         "milliseconds": 1593,
-        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
+        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
       },
       {
         "mode": "paddle",
@@ -1864,7 +1864,7 @@
         "ok": false,
         "text": [],
         "milliseconds": 1656,
-        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at org.autojs.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
+        "error": "InternalError: 方法 \"ocr.recognizeText\" 调用失败. / Stack trace: / android.os.DeadObjectException /     at android.os.BinderProxy.transactNative(Native Method) /     at android.os.BinderProxy.transact(BinderProxy.java:684) /     at com.taobao.idlefish.y.plugin.paddle.ocr.api.IOcrPlugin$Stub$Proxy.recognizeText(IOcrP…"
       },
       {
         "mode": "paddle",

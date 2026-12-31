@@ -1,7 +1,7 @@
 # AI Plugin Protocol Pack Evaluation
 
 This note records the architectural decision and current implementation status
-for the provider-neutral AI plugin boundary in AutoJs6.
+for the provider-neutral AI plugin boundary in Idlefish6.
 
 ## Decision
 
@@ -68,7 +68,7 @@ pretending those service IDs are Binder component identities.
 
 ## Existing Host Evidence
 
-AutoJs6 already contains security-sensitive online behavior:
+Idlefish6 already contains security-sensitive online behavior:
 
 - provider definitions and encrypted profile storage;
 - redirect-free and retry-free credential-bearing HTTP clients;

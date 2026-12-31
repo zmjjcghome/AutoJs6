@@ -25,10 +25,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from device_bench import clear_log, console_lines, pref_value_js  # noqa: E402
-CLASSES_KT = HERE.parents[1] / "app/src/main/java/org/autojs/autojs/runtime/api/modules/global/GlobalJavaClasses.kt"
+CLASSES_KT = HERE.parents[1] / "app/src/main/java/com/taobao/idlefish/y/runtime/api/modules/global/GlobalJavaClasses.kt"
 DEVICE_DIR = "/sdcard/Download/aj6-augment-bench"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
-PACKAGE = "org.autojs.autojs6"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
+PACKAGE = "com.taobao.idlefish.y"
 # The end line of a script run in the Chinese or the English app language.
 END_RE = re.compile(r"运行结束|finished in [\d.]+ seconds")
 SWITCH_MARK = "AJ6SWITCH"
@@ -45,7 +45,7 @@ def adb(serial, *args, check=False, text=True):
 def set_pref(serial, key, value, label):
     """Sets the boolean preference [key] through Pref.putBooleanSync in a small script and returns its previous value."""
     lines = [
-        "var pref = org.autojs.autojs.core.pref.Pref.INSTANCE;",
+        "var pref = com.taobao.idlefish.y.core.pref.Pref.INSTANCE;",
         f"var before = {pref_value_js(key)};",
         f"pref.putBooleanSync('{key}', {'true' if value else 'false'});",
         f"console.log('{SWITCH_MARK} ' + before + ' ' + {pref_value_js(key)});",
@@ -198,7 +198,7 @@ def main():
         value = f"error {entry['error']}" if "error" in entry else f"bare={entry['bare']} {entry['type']} {entry['text']}"
         lines.append(f"@lookup.{name}\t{where}\t{value}")
     header = [
-        f"# AutoJs6 script API surface: {snapshot['versionName']} ({snapshot['versionCode']}) on {snapshot['device']}",
+        f"# Idlefish6 script API surface: {snapshot['versionName']} ({snapshot['versionCode']}) on {snapshot['device']}",
         f"# global own properties: {len(snapshot['global'])}; Object.keys(global): {len(snapshot['keysOrder'])}",
         "# columns: path, attributes (E enumerable, W writable, C configurable, A accessor with G getter / S setter), value",
         "# keys order: " + " ".join(snapshot["keysOrder"]),

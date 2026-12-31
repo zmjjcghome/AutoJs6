@@ -40,9 +40,9 @@ sys.path.insert(0, str(HERE))
 import device_bun_js_tools as base  # noqa: E402
 
 sample = base.sample
-MAPLE = "io.github.supermonster003.autojs6.plugin.three.maple.image"
-BATCH = "io.github.supermonster003.autojs6.plugin.batch.rename"
-MACAW = "io.github.supermonster003.autojs6.plugin.three.macaw.speech"
+MAPLE = "io.github.supermonster003.idlefish6.plugin.three.maple.image"
+BATCH = "io.github.supermonster003.idlefish6.plugin.batch.rename"
+MACAW = "io.github.supermonster003.idlefish6.plugin.three.macaw.speech"
 base.PACKAGES = [base.HOST, sample.NODE, sample.BUN, MAPLE, BATCH, MACAW]
 base.DEVICE_DIR = "/sdcard/Download/aj6-plugin-family"
 base.GRANTS_FILE = "plugin-family-grants.json"
@@ -135,8 +135,8 @@ async function aj6Run(env, emit) {
 }
 """
 
-NODE_ENV = ("{colors: require('autojs6:colors'), files: require('autojs6:files'), gallery: require('autojs6:gallery'),"
-            " speech: require('autojs6:speech')}")
+NODE_ENV = ("{colors: require('idlefish6:colors'), files: require('idlefish6:files'), gallery: require('idlefish6:gallery'),"
+            " speech: require('idlefish6:speech')}")
 BUN_ENV = "{colors: host.colors, files: host.files, gallery: host.gallery, speech: host.speech}"
 
 # The denied run. [id, expression, missing]: the call rejects with this missing capability / grant; None: it answers.
@@ -283,7 +283,7 @@ def node_script(form, run, sources, runner="aj6Run", cases_length=None):
 def bun_script(form, run, sources, runner="aj6Run", cases_length=None):
     common = header(run, f"{base.DEVICE_DIR}/{run}", sources) + helpers() + RUNTIME_JS + DENIED_JS
     length = cases_length if cases_length is not None else len(sources)
-    client = "const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE); const host = await createHostClient();"
+    client = "const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE); const host = await createHostClient();"
     if form == "bun":
         return ('"bun";' + NL + common + base.EMIT_JS + f"(async () => {{ try {{ {client} await {runner}({BUN_ENV}, (i, r) => aj6Emit(AJ6_RUN, i, r)); }}"
                 + " catch (e) { aj6Emit(AJ6_RUN, -2, {error: String(e && e.stack || e)}); }" + NL
@@ -387,7 +387,7 @@ def denied(args):
             elif missing is None:
                 result = "pass" if actual.get("ok") == "X" else f"expected X, got {json.dumps(actual)[:160]}"
             elif form.startswith("node"):
-                result = "pass" if actual.get("code") == "ERR_AUTOJS6_BRIDGE_CAPABILITY_NOT_DECLARED" and names(actual, missing) else \
+                result = "pass" if actual.get("code") == "ERR_IDLEFISH6_BRIDGE_CAPABILITY_NOT_DECLARED" and names(actual, missing) else \
                     f"expected {missing} undeclared, got {json.dumps(actual)[:200]}"
             else:
                 grant = BUN_GRANT[missing]

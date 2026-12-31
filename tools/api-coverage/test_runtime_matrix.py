@@ -10,9 +10,9 @@ from runtime_matrix import (MARKDOWN, POLICY_SCHEMA, build, compare_markdown, co
                             markdown_state, parse_host_api, parse_worker_modules, render_markdown, write, write_pending_baseline)
 
 HOST = Path(__file__).resolve().parents[2]
-NODE = HOST.parent / 'AutoJs6-Plugin-NodeJs-Runtime'
-BUN = HOST.parent / 'AutoJs6-Plugin-Bun-Runtime'
-ACE = HOST.parent / 'AutoJs6-Plugin-Ace-Editor'
+NODE = HOST.parent / 'Idlefish6-Plugin-NodeJs-Runtime'
+BUN = HOST.parent / 'Idlefish6-Plugin-Bun-Runtime'
+ACE = HOST.parent / 'Idlefish6-Plugin-Ace-Editor'
 
 HOST_API = '''# Node API
 ## 状态说明
@@ -31,9 +31,9 @@ HOST_API = '''# Node API
 ## 三. 稳定能力与外部依赖 (bridged-policy)
 | 模块 | 门禁 |
 |---|---|
-| `autojs6:fetch` / `axios` | network |
+| `idlefish6:fetch` / `axios` | network |
 ## 四. 本地工具与宿主桥接模块
-`files` (Node fs 便捷封装), `base64`, `jsox` (+.mathx) 由插件本地实现. `autojs6:opencc` 通过真实宿主插件提供.
+`files` (Node fs 便捷封装), `base64`, `jsox` (+.mathx) 由插件本地实现. `idlefish6:opencc` 通过真实宿主插件提供.
 ## 八. 明确不可用 (denied)
 | 项 | 原因 |
 |---|---|
@@ -42,9 +42,9 @@ HOST_API = '''# Node API
 
 FACADE = '''
           hostModuleMethods: {
-            flow:Object.keys(__autojs6_create_flow(()=>{})),
+            flow:Object.keys(__idlefish6_create_flow(()=>{})),
             database: ["open"], sensors: ["policy", "once"],
-            image: Object.keys(__autojs6_limited_image("image")),
+            image: Object.keys(__idlefish6_limited_image("image")),
           },
           hostModuleConstants: {}
 '''
@@ -86,14 +86,14 @@ EXPORTS = {
 
 NODE_SURFACES = {
     'modules': {
-        'autojs6:images': {'members': {'read': member(), 'getSize': member(False), 'captureScreen': member()}},
+        'idlefish6:images': {'members': {'read': member(), 'getSize': member(False), 'captureScreen': member()}},
         'images': {'members': {'read': member(), 'getSize': member(False), 'captureScreen': member()}},
-        'autojs6:flow': {'members': {'waitFor': member(), 'wait': member(), 'wait.async': member()}},
+        'idlefish6:flow': {'members': {'waitFor': member(), 'wait': member(), 'wait.async': member()}},
         'accessibility': {'members': {'click': member()}},
         'files': {'members': {'read': member(False)}},
         'timers': {'members': {'setTimeout': member(False)}},
-        'autojs6:screen_metrics': {'members': {'cX': member()}},
-        'autojs6:database': {'members': {'open': member(), 'close': member()}},
+        'idlefish6:screen_metrics': {'members': {'cX': member()}},
+        'idlefish6:database': {'members': {'open': member(), 'close': member()}},
         'colors': {'members': {'toInt': member(False)}},
         'converter': {'members': {'bytes': member(False, False), 'bytes.toBytes': member(False)}},
     },
@@ -116,7 +116,7 @@ BUN_SURFACES = {
 POLICY = {
     'schema': POLICY_SCHEMA,
     'node': {'nativeModules': {'timers': 'node:timers'}, 'moduleAliases': {'automator': ['accessibility'], 'cvt': ['converter']},
-             'globalModules': ['autojs6:screen_metrics'], 'compatModule': 'autojs6:compat', 'memberAliases': {}},
+             'globalModules': ['idlefish6:screen_metrics'], 'compatModule': 'idlefish6:compat', 'memberAliases': {}},
     'bun': {'namespaceAliases': {'automator': ['accessibility']}, 'globalNamespaces': ['coordinates'],
             'namespaceCapabilities': {'images': ['image.process', 'image.files', 'screen.capture'], 'coordinates': ['screen.metrics']}},
     'exclusions': [
@@ -196,18 +196,18 @@ class StatusTest(unittest.TestCase):
 
     def test_same_name_and_async(self):
         cell = self.rows['images.read']['node_main']
-        self.assertEqual((cell['status'], cell['module'], cell['member'], cell['async'], cell['via']), ('bridged', 'autojs6:images', 'read', True, 'same-name'))
+        self.assertEqual((cell['status'], cell['module'], cell['member'], cell['async'], cell['via']), ('bridged', 'idlefish6:images', 'read', True, 'same-name'))
         self.assertEqual(cell['hostApi'], 'bridged')
         self.assertFalse(self.rows['images.getSize']['node_main']['async'])
         self.assertEqual(self.rows['flow.waitFor']['node_main']['capabilities'], ['accessibility'])
-        self.assertEqual(self.rows['flow.waitFor']['node_main']['explicitGlobal'], '$autojs.flow')
+        self.assertEqual(self.rows['flow.waitFor']['node_main']['explicitGlobal'], '$idlefish.flow')
 
     def test_local_shim_alias_and_owner(self):
         self.assertEqual(self.rows['files.read']['node_main']['status'], 'local-shim')
         click = self.rows['click']['node_main']
         self.assertEqual((click['module'], click['via']), ('accessibility', 'module-alias'))
         capture = self.rows['captureScreen']['node_main']
-        self.assertEqual((capture['module'], capture['member'], capture['via']), ('autojs6:images', 'captureScreen', 'owner-module'))
+        self.assertEqual((capture['module'], capture['member'], capture['via']), ('idlefish6:images', 'captureScreen', 'owner-module'))
         self.assertEqual(self.rows['wait.async']['node_main']['member'], 'wait.async')
         self.assertEqual(self.rows['cX']['node_main']['via'], 'global-module')
         nested = self.rows['cvt.bytes.toBytes']['node_main']
@@ -220,7 +220,7 @@ class StatusTest(unittest.TestCase):
         rows = {row['id']: row for row in matrix(exports)['rows']}
         self.assertEqual(rows['grab']['node_main']['status'], 'pending')
         surfaces_ = copy.deepcopy(NODE_SURFACES)
-        surfaces_['modules']['autojs6:images']['members']['grab'] = member()
+        surfaces_['modules']['idlefish6:images']['members']['grab'] = member()
         result = build(exports, copy.deepcopy(POLICY), POLICY_JSON, surfaces_, BUN_SURFACES, parse_host_api(HOST_API), WORKER)
         rows = {row['id']: row for row in result['rows']}
         self.assertEqual((rows['grab']['node_main']['member'], rows['grab']['node_main']['via']), ('grab', 'alias'))
@@ -237,7 +237,7 @@ class StatusTest(unittest.TestCase):
         self.assertEqual(self.rows['database.open']['node_worker']['status'], 'bridged')
         self.assertEqual(self.rows['database.close']['node_main']['status'], 'bridged')
         self.assertEqual(self.rows['database.close']['node_worker']['status'], 'denied')
-        # image is a Worker module, images is reached through the autojs6:images name only on the main thread.
+        # image is a Worker module, images is reached through the idlefish6:images name only on the main thread.
         self.assertEqual(self.rows['images.read']['node_worker']['status'], 'pending')
 
     def test_bun(self):
@@ -335,7 +335,7 @@ class StatusTest(unittest.TestCase):
                                        'members': [{'name': name, 'kind': 'Functions'} for name in ['then', 'cancel', 'sync', 'abort']]},
                                       {'object': 'Storage', 'producers': [], 'memberSource': 'augment-prototype', 'members': [{'name': 'get', 'kind': 'Functions'}]}]
         node = copy.deepcopy(NODE_SURFACES)
-        node['handles'] = [{'module': 'autojs6:flow', 'type': 'Flow<unknown>', 'members': {'then': member(), 'cancel': member(), 'abort': member(rejects=True)}},
+        node['handles'] = [{'module': 'idlefish6:flow', 'type': 'Flow<unknown>', 'members': {'then': member(), 'cancel': member(), 'abort': member(rejects=True)}},
                            {'module': 'storage', 'type': 'StorageStore', 'members': {'get': member()}}]
         bun = copy.deepcopy(BUN_SURFACES)
         bun['handles'] = [{'type': 'RuntimeFlow.Flow<unknown>', 'members': {'then': member(), 'cancel': member(False)}},
@@ -344,7 +344,7 @@ class StatusTest(unittest.TestCase):
         policy = copy.deepcopy(POLICY)
         policy['returnedObjects'] = {
             '_note': 'x',
-            'Flow': {'node': {'module': 'autojs6:flow', 'type': 'Flow<unknown>'}, 'bun': {'namespace': 'flow', 'type': 'RuntimeFlow.Flow<unknown>'}},
+            'Flow': {'node': {'module': 'idlefish6:flow', 'type': 'Flow<unknown>'}, 'bun': {'namespace': 'flow', 'type': 'RuntimeFlow.Flow<unknown>'}},
             'Storage': {'node': {'module': 'storage', 'type': 'StorageStore', 'typeScope': 'global'},
                         'bun': {'namespace': 'storages', 'type': 'RuntimeStorage.StorageStore', 'capability': 'storage.control'}},
             'Missing': {'node': {'module': 'storage', 'type': 'StorageStore'}},
@@ -352,13 +352,13 @@ class StatusTest(unittest.TestCase):
         result = build(exports, policy, POLICY_JSON, node, bun, parse_host_api(HOST_API), WORKER)
         rows = {row['id']: row for row in result['rows']}
         then = rows['Flow#then']
-        self.assertEqual(then['node_main'], {'status': 'bridged', 'module': 'autojs6:flow', 'type': 'Flow<unknown>', 'member': 'then', 'async': True, 'via': 'handle-type'})
+        self.assertEqual(then['node_main'], {'status': 'bridged', 'module': 'idlefish6:flow', 'type': 'Flow<unknown>', 'member': 'then', 'async': True, 'via': 'handle-type'})
         self.assertEqual(then['node_worker']['status'], 'bridged')
         self.assertEqual(then['bun'], {'status': 'capability-gated', 'namespace': 'flow', 'type': 'RuntimeFlow.Flow<unknown>', 'member': 'then', 'async': True,
                                        'via': 'handle-type', 'capability': 'flow.control'})
         self.assertFalse(rows['Flow#cancel']['bun']['async'])
         self.assertEqual({column: rows['Flow#sync'][column]['status'] for column in ['node_main', 'bun']}, {'node_main': 'pending', 'bun': 'pending'})
-        self.assertEqual(rows['Flow#abort']['node_main'], {'status': 'pending', 'rejects': True, 'module': 'autojs6:flow', 'type': 'Flow<unknown>',
+        self.assertEqual(rows['Flow#abort']['node_main'], {'status': 'pending', 'rejects': True, 'module': 'idlefish6:flow', 'type': 'Flow<unknown>',
                                                             'member': 'abort', 'via': 'handle-type'})
         # storage is not a Worker host module; the Bun grant comes from the mapping.
         self.assertEqual(rows['Storage#get']['node_main']['status'], 'bridged')
@@ -379,8 +379,8 @@ class StatusTest(unittest.TestCase):
                                record('console.input', 'console', 'console'), record('files.write', 'files', 'files')]
         node = copy.deepcopy(NODE_SURFACES)
         node['modules']['files']['members'].update(open=member(False, rejects=True), write=member(False, rejects=True))
-        node['modules']['autojs6:console'] = {'members': {'input': member(False, rejects=True)}}
-        node['modules']['autojs6:compat'] = {'members': {'files.write': member(False)}}
+        node['modules']['idlefish6:console'] = {'members': {'input': member(False, rejects=True)}}
+        node['modules']['idlefish6:compat'] = {'members': {'files.write': member(False)}}
         bun = copy.deepcopy(BUN_SURFACES)
         bun['namespaces']['files'] = {'members': {'open': member(False, rejects=True)}}
         bun['capabilities'].append('files.control')
@@ -406,15 +406,15 @@ class StatusTest(unittest.TestCase):
         exports['records'] += [record('automator.clickAny', 'automator', 'automator', implementation='clickAny'),
                                record('clickAny', '', 'automator', implementation='clickAny')]
         node = copy.deepcopy(NODE_SURFACES)
-        node['modules']['autojs6:flow']['members']['clickAny'] = member()
+        node['modules']['idlefish6:flow']['members']['clickAny'] = member()
         bun = copy.deepcopy(BUN_SURFACES)
         bun['namespaces']['flow']['members']['clickAny'] = member()
         policy = copy.deepcopy(POLICY)
-        policy['node']['memberAliases'] = {name: {'module': 'autojs6:flow', 'member': 'clickAny'} for name in ['automator.clickAny', 'clickAny']}
+        policy['node']['memberAliases'] = {name: {'module': 'idlefish6:flow', 'member': 'clickAny'} for name in ['automator.clickAny', 'clickAny']}
         policy['bun']['memberAliases'] = {name: {'namespace': 'flow', 'member': 'clickAny'} for name in ['automator.clickAny', 'clickAny']}
         rows = {row['id']: row for row in build(exports, policy, POLICY_JSON, node, bun, parse_host_api(HOST_API), WORKER)['rows']}
         for name in ['automator.clickAny', 'clickAny']:
-            self.assertEqual((rows[name]['node_main']['module'], rows[name]['node_main']['via']), ('autojs6:flow', 'member-alias'))
+            self.assertEqual((rows[name]['node_main']['module'], rows[name]['node_main']['via']), ('idlefish6:flow', 'member-alias'))
             self.assertEqual(rows[name]['node_worker']['status'], 'bridged')
             self.assertEqual((rows[name]['bun']['capability'], rows[name]['bun']['via']), ('flow.control', 'member-alias'))
 
@@ -440,7 +440,7 @@ class StatusTest(unittest.TestCase):
                                  {'module': 'threads', 'memberSource': 'script-prototype', 'memberList': 'kotlin-class',
                                   'members': [{'name': 'atomic', 'kind': 'Functions'}]}]
         node = copy.deepcopy(NODE_SURFACES)
-        node['modules']['autojs6:images']['members']['captureScreen2'] = member()
+        node['modules']['idlefish6:images']['members']['captureScreen2'] = member()
         policy = copy.deepcopy(POLICY)
         policy['exclusions'].append({'id': 'java-objects', 'match': ['*'], 'memberSource': 'kotlin-class', 'status': 'not-portable', 'reason': 'java-prototype'})
         result = build(exports, policy, POLICY_JSON, node, BUN_SURFACES, parse_host_api(HOST_API), WORKER)
@@ -510,7 +510,7 @@ class MarkdownTest(unittest.TestCase):
         result = matrix(policy=valid_policy())
         text = render_markdown(result)
         self.assertEqual(text, render_markdown(matrix(policy=valid_policy())))
-        self.assertEqual(markdown_state(text), {'schema': 'autojs6-runtime-matrix-v1', 'dataSource': 'ksp', 'rows': len(EXPORTS['records'])})
+        self.assertEqual(markdown_state(text), {'schema': 'idlefish6-runtime-matrix-v1', 'dataSource': 'ksp', 'rows': len(EXPORTS['records'])})
         self.assertIn('| `threads.start` | not-portable: sync-only (sync-threads) |', text)
         self.assertIn('| images | 3 |', text)
         with tempfile.TemporaryDirectory() as temp:
@@ -662,7 +662,7 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual({row['node_main']['via'] for row in mail}, {'handle-type'})
         # Q28: the Toolkit helpers resolve to flow.
         for name in ['automator.clickAny', 'clickAny']:
-            self.assertEqual((rows[name]['node_main']['module'], rows[name]['bun']['namespace']), ('autojs6:flow', 'flow'))
+            self.assertEqual((rows[name]['node_main']['module'], rows[name]['bun']['namespace']), ('idlefish6:flow', 'flow'))
 
 
     def test_p1_4(self):
@@ -679,38 +679,38 @@ class RepositoryTest(unittest.TestCase):
     def test_p3_1a(self):
         # The app and shell family: app from one factory in both threads (Workers gain app), the D-4 dual-user helpers on
         # the module and the global object, the shell / shizuku members with the Q18 prototype rows, the global key
-        # functions and the ShellProcess members; app.autojs came with the autojs module of P3.1b (Q93 (2), test_p3_1b).
+        # functions and the ShellProcess members; app.idlefish came with the idlefish module of P3.1b (Q93 (2), test_p3_1b).
         rows = {row['id']: row for row in self.matrix['rows']}
         for name in ['app.launchDual', 'launchDual', 'app.getInstalledPackages', 'shell.execCommand', 'shizuku.isRunning', 'Home', 'ShellProcess#getInputStream']:
             for column in ['node_main', 'node_worker']:
                 self.assertEqual(rows[name][column]['status'], 'bridged', (name, column))
-        self.assertEqual((rows['app.launchDual']['node_worker']['module'], rows['Home']['node_worker']['module']), ('autojs6:app', 'autojs6:shell'))
-        self.assertEqual(rows['app.autojs']['node_main']['status'], 'bridged')
+        self.assertEqual((rows['app.launchDual']['node_worker']['module'], rows['Home']['node_worker']['module']), ('idlefish6:app', 'idlefish6:shell'))
+        self.assertEqual(rows['app.idlefish']['node_main']['status'], 'bridged')
 
     def test_p3_1b(self):
-        # The system information & engines family: the autojs6: modules of the shared system factory in both threads, the
-        # global system functions through the autojs6:system global module, powerManager / workManager through module
+        # The system information & engines family: the idlefish6: modules of the shared system factory in both threads, the
+        # global system functions through the idlefish6:system global module, powerManager / workManager through module
         # aliases (power_manager, tasks), the notice extras, plugins.extend* / tools, the host view of engines (Q131 (a)),
         # dialogs.build (Q132 (a)); memory.watch is runtime-native (Q134 (a), D-22).
         rows = {row['id']: row for row in self.matrix['rows']}
         for name, status, module, via in [
-                ('autojs.getRootMode', 'bridged', 'autojs6:autojs', 'same-name'), ('autojs.version.isAtLeast', 'bridged', 'autojs6:autojs', 'same-name'),
-                ('R', 'bridged', 'autojs6:autojs', 'owner-module'), ('app.autojs', 'bridged', 'autojs6:app', 'same-name'),
-                ('installer.session', 'bridged', 'autojs6:installer', 'same-name'), ('memory.collect', 'bridged', 'autojs6:memory', 'same-name'),
-                ('settings.export', 'bridged', 'autojs6:settings', 'same-name'), ('sysprops.getAll', 'bridged', 'autojs6:sysprops', 'same-name'),
-                ('powerManager.isIgnoringBatteryOptimizations', 'bridged', 'autojs6:power_manager', 'module-alias'),
-                ('workManager.addDailyTask', 'bridged', 'autojs6:tasks', 'module-alias'),
-                ('notice.channel.create', 'bridged', 'autojs6:notifications', 'module-alias'),
-                ('currentPackage', 'bridged', 'autojs6:system', 'global-module'), ('waitForActivity', 'bridged', 'autojs6:system', 'global-module'),
-                ('isAutoJs6', 'bridged', 'autojs6:system', 'global-module'), ('engines.execScript', 'bridged', 'engines', 'same-name'),
-                ('engines.execAutoFile', 'bridged', 'engines', 'same-name'), ('dialogs.build', 'bridged', 'autojs6:dialogs', 'same-name'),
+                ('idlefish.getRootMode', 'bridged', 'idlefish6:idlefish', 'same-name'), ('idlefish.version.isAtLeast', 'bridged', 'idlefish6:idlefish', 'same-name'),
+                ('R', 'bridged', 'idlefish6:idlefish', 'owner-module'), ('app.idlefish', 'bridged', 'idlefish6:app', 'same-name'),
+                ('installer.session', 'bridged', 'idlefish6:installer', 'same-name'), ('memory.collect', 'bridged', 'idlefish6:memory', 'same-name'),
+                ('settings.export', 'bridged', 'idlefish6:settings', 'same-name'), ('sysprops.getAll', 'bridged', 'idlefish6:sysprops', 'same-name'),
+                ('powerManager.isIgnoringBatteryOptimizations', 'bridged', 'idlefish6:power_manager', 'module-alias'),
+                ('workManager.addDailyTask', 'bridged', 'idlefish6:tasks', 'module-alias'),
+                ('notice.channel.create', 'bridged', 'idlefish6:notifications', 'module-alias'),
+                ('currentPackage', 'bridged', 'idlefish6:system', 'global-module'), ('waitForActivity', 'bridged', 'idlefish6:system', 'global-module'),
+                ('isIdlefish6', 'bridged', 'idlefish6:system', 'global-module'), ('engines.execScript', 'bridged', 'engines', 'same-name'),
+                ('engines.execAutoFile', 'bridged', 'engines', 'same-name'), ('dialogs.build', 'bridged', 'idlefish6:dialogs', 'same-name'),
                 # plugins stays a local module (HOST-API section 4); extend* use the shared jsox, tools the host routes.
                 ('plugins.extendAllBut', 'local-shim', 'plugins', 'same-name'), ('plugins.tools.callAsync', 'local-shim', 'plugins', 'same-name')]:
             for column in ['node_main', 'node_worker']:
                 cell = rows[name][column]
                 self.assertEqual((cell['status'], cell['module'], cell['via']), (status, module, via), (name, column))
-        # Rhino getClip / setClip: autojs6:compat on the main thread, autojs6:system in Workers.
-        self.assertEqual((rows['getClip']['node_main']['module'], rows['getClip']['node_worker']['module']), ('autojs6:compat', 'autojs6:system'))
+        # Rhino getClip / setClip: idlefish6:compat on the main thread, idlefish6:system in Workers.
+        self.assertEqual((rows['getClip']['node_main']['module'], rows['getClip']['node_worker']['module']), ('idlefish6:compat', 'idlefish6:system'))
         for column in ['node_main', 'node_worker']:
             self.assertEqual((rows['memory.watch'][column]['status'], rows['memory.watch'][column]['reason']), ('not-portable', 'runtime-native'))
         self.assertEqual(rows['plugins.load']['node_worker']['status'], 'not-portable')
@@ -718,15 +718,15 @@ class RepositoryTest(unittest.TestCase):
     def test_p3_1c(self):
         # The device, sensors and media family: the shared device / sensors factories in both threads (the startup snapshot
         # with Rhino's fields, Q148 (a)), Rhino's device queries over RuntimeDeviceBridge with device.identifiers (Q146 (a)),
-        # Rhino's sensor names and delays (Q147 (a)) and Rhino's media members in autojs6:media, forwarded by Workers (Q149 (a)).
+        # Rhino's sensor names and delays (Q147 (a)) and Rhino's media members in idlefish6:media, forwarded by Workers (Q149 (a)).
         rows = {row['id']: row for row in self.matrix['rows']}
         for name, module, capabilities in [
-                ('device.baseOS', 'autojs6:device', None), ('device.manufacturers', 'autojs6:device', None),
-                ('device.getIMEI', 'autojs6:device', ['device', 'device.identifiers']),
-                ('device.keepAwake', 'autojs6:device', ['device', 'device.power']), ('device.vibrate', 'autojs6:device', ['device']),
-                ('sensors.register', 'autojs6:sensors', None), ('sensors.delay', 'autojs6:sensors', None),
-                ('sensors.once', 'autojs6:sensors', ['sensors']), ('media.playMusic', 'autojs6:media', None),
-                ('media.scanFile', 'autojs6:media', None)]:
+                ('device.baseOS', 'idlefish6:device', None), ('device.manufacturers', 'idlefish6:device', None),
+                ('device.getIMEI', 'idlefish6:device', ['device', 'device.identifiers']),
+                ('device.keepAwake', 'idlefish6:device', ['device', 'device.power']), ('device.vibrate', 'idlefish6:device', ['device']),
+                ('sensors.register', 'idlefish6:sensors', None), ('sensors.delay', 'idlefish6:sensors', None),
+                ('sensors.once', 'idlefish6:sensors', ['sensors']), ('media.playMusic', 'idlefish6:media', None),
+                ('media.scanFile', 'idlefish6:media', None)]:
             for column in ['node_main', 'node_worker']:
                 cell = rows[name][column]
                 self.assertEqual((cell['status'], cell['module'], cell['via'], cell.get('capabilities')),
@@ -738,27 +738,27 @@ class RepositoryTest(unittest.TestCase):
                 self.assertNotEqual(row[column]['status'], 'pending', (row['id'], column))
 
     def test_p3_3(self):
-        # The UI family: Rhino's ui members (the content view and window members, D-17 / Q164 (a)), autojs6:floaty / web /
+        # The UI family: Rhino's ui members (the content view and window members, D-17 / Q164 (a)), idlefish6:floaty / web /
         # terminal of the shared UI factory (terminal with its own capability, Q167 (a)), console input and build (Q165 (a) /
         # Q166 (a)), the leveled toasts and the family's globals in their modules (member aliases); the Rhino Java objects
         # ConsoleConfigurator, the floaty windows, WebSocket and the injectable WebView / client (Q168 (a)) and the compose
         # objects of Q104 / Q106 through their handle types; ui.layoutInflater excluded with the Java prototypes (Q169 (a)).
         rows = {row['id']: row for row in self.matrix['rows']}
         for name, status, module, via, capabilities in [
-                ('ui.layout', 'bridged', 'autojs6:ui', 'same-name', None), ('ui.statusBarColor', 'bridged', 'autojs6:ui', 'same-name', None),
-                ('ui.emitter', 'bridged', 'autojs6:ui', 'same-name', None), ('floaty.rawWindow', 'bridged', 'autojs6:floaty', 'same-name', None),
-                ('web.newWebSocket', 'bridged', 'autojs6:web', 'same-name', None), ('terminal.open', 'bridged', 'autojs6:terminal', 'same-name', ['terminal']),
-                ('console.rawInput', 'bridged', 'autojs6:console', 'same-name', ['console']), ('console.build', 'bridged', 'autojs6:console', 'same-name', None),
-                ('console.input', 'bridged', 'autojs6:console', 'same-name', None),
+                ('ui.layout', 'bridged', 'idlefish6:ui', 'same-name', None), ('ui.statusBarColor', 'bridged', 'idlefish6:ui', 'same-name', None),
+                ('ui.emitter', 'bridged', 'idlefish6:ui', 'same-name', None), ('floaty.rawWindow', 'bridged', 'idlefish6:floaty', 'same-name', None),
+                ('web.newWebSocket', 'bridged', 'idlefish6:web', 'same-name', None), ('terminal.open', 'bridged', 'idlefish6:terminal', 'same-name', ['terminal']),
+                ('console.rawInput', 'bridged', 'idlefish6:console', 'same-name', ['console']), ('console.build', 'bridged', 'idlefish6:console', 'same-name', None),
+                ('console.input', 'bridged', 'idlefish6:console', 'same-name', None),
                 ('toast.dismissAll', 'bridged', 'toast', 'same-name', ['toast']), ('toastlog', 'bridged', 'toast', 'member-alias', None),
-                ('isUiThread', 'bridged', 'ui', 'member-alias', None), ('ComposeError', 'bridged', 'autojs6:compose', 'member-alias', None),
-                ('newWebSocket', 'bridged', 'autojs6:web', 'member-alias', None),
-                ('ConsoleConfigurator#setTitle', 'bridged', 'console', 'handle-type', None), ('FloatyWindow#isAdjustEnabled', 'bridged', 'autojs6:floaty', 'handle-type', None),
-                ('RawWindow#setTouchable', 'bridged', 'autojs6:floaty', 'handle-type', None), ('WebSocket#send', 'bridged', 'autojs6:web', 'handle-type', None),
-                ('InjectableWebView#inject', 'bridged', 'autojs6:web', 'handle-type', None), ('ComposeNode#parent', 'bridged', 'autojs6:compose', 'handle-type', None),
-                ('ComposeNode#w', 'bridged', 'autojs6:compose', 'handle-type', None), ('ComposeSession#showSnackbar', 'bridged', 'autojs6:compose', 'handle-type', None),
-                ('ComposeFloatyWindow#setAdjustEnabled', 'bridged', 'autojs6:compose', 'handle-type', None),
-                ('ComposeState#value', 'bridged', 'autojs6:compose', 'handle-type', None), ('ComposeRef#current', 'bridged', 'autojs6:compose', 'handle-type', None)]:
+                ('isUiThread', 'bridged', 'ui', 'member-alias', None), ('ComposeError', 'bridged', 'idlefish6:compose', 'member-alias', None),
+                ('newWebSocket', 'bridged', 'idlefish6:web', 'member-alias', None),
+                ('ConsoleConfigurator#setTitle', 'bridged', 'console', 'handle-type', None), ('FloatyWindow#isAdjustEnabled', 'bridged', 'idlefish6:floaty', 'handle-type', None),
+                ('RawWindow#setTouchable', 'bridged', 'idlefish6:floaty', 'handle-type', None), ('WebSocket#send', 'bridged', 'idlefish6:web', 'handle-type', None),
+                ('InjectableWebView#inject', 'bridged', 'idlefish6:web', 'handle-type', None), ('ComposeNode#parent', 'bridged', 'idlefish6:compose', 'handle-type', None),
+                ('ComposeNode#w', 'bridged', 'idlefish6:compose', 'handle-type', None), ('ComposeSession#showSnackbar', 'bridged', 'idlefish6:compose', 'handle-type', None),
+                ('ComposeFloatyWindow#setAdjustEnabled', 'bridged', 'idlefish6:compose', 'handle-type', None),
+                ('ComposeState#value', 'bridged', 'idlefish6:compose', 'handle-type', None), ('ComposeRef#current', 'bridged', 'idlefish6:compose', 'handle-type', None)]:
             for column in ['node_main', 'node_worker']:
                 cell = rows[name][column]
                 self.assertEqual((cell['status'], cell['module'], cell['via'], cell.get('capabilities')), (status, module, via, capabilities), (name, column))
@@ -778,31 +778,31 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(counts, {'ComposeNode': 28, 'ComposeSession': 7, 'ComposeFloatyWindow': 18, 'ComposeState': 1, 'ComposeRef': 1})
 
     def test_p3_4(self):
-        # The automation family: the autojs6: modules of the shared automation factory in both threads (automator with the
+        # The automation family: the idlefish6: modules of the shared automation factory in both threads (automator with the
         # gesture and service capabilities, auto, threads / continuation / timers local, yolo, selector, qrcode), Rhino's events
-        # members on autojs6:events (Q18), keys codes, ocr modes, the global sleep / wait (wait.async through the member alias)
+        # members on idlefish6:events (Q18), keys codes, ocr modes, the global sleep / wait (wait.async through the member alias)
         # and the family's globals in their owner modules (Q177 (a)); VolatileDispose / YoloDetector through their handle types.
         rows = {row['id']: row for row in self.matrix['rows']}
         for name, status, module, via, capabilities in [
-                ('automator.click', 'bridged', 'autojs6:automator', 'same-name', None), ('click', 'bridged', 'autojs6:automator', 'owner-module', None),
-                ('press', 'bridged', 'autojs6:automator', 'owner-module', ['accessibility', 'accessibility.gesture']),
-                ('auto.start', 'bridged', 'autojs6:auto', 'same-name', ['accessibility', 'accessibility.service']),
-                ('auto.waitFor', 'bridged', 'autojs6:auto', 'same-name', None), ('auto.enable', 'bridged', 'autojs6:auto', 'same-name', None),
-                ('threads.start', 'local-shim', 'autojs6:threads', 'same-name', None), ('sync', 'local-shim', 'autojs6:threads', 'owner-module', None),
-                ('continuation.enabled', 'local-shim', 'autojs6:continuation', 'same-name', None),
-                ('keepAlive', 'local-shim', 'autojs6:timers', 'owner-module', None), ('timers.setIntervalExt', 'local-shim', 'autojs6:timers', 'same-name', None),
-                ('yolo.load', 'bridged', 'autojs6:yolo', 'same-name', ['image', 'yolo']), ('pickup', 'bridged', 'autojs6:selector', 'owner-module', None),
-                ('qrcode.detect', 'bridged', 'autojs6:qrcode', 'same-name', None), ('keys.HOME', 'bridged', 'autojs6:keys', 'same-name', None),
-                ('ocr.mlkit.detect', 'bridged', 'ocr', 'same-name', None), ('events.emitSticky', 'bridged', 'autojs6:events', 'same-name', None),
-                ('events.observeTouch', 'bridged', 'autojs6:events', 'same-name', ['events', 'events.touch']),
-                ('wait', 'bridged', 'autojs6:system', 'global-module', None), ('wait.async', 'bridged', 'autojs6:system', 'member-alias', None),
-                ('VolatileDispose#blockedGet', 'local-shim', 'autojs6:threads', 'handle-type', None),
-                ('YoloDetector#detect', 'bridged', 'autojs6:yolo', 'handle-type', None)]:
+                ('automator.click', 'bridged', 'idlefish6:automator', 'same-name', None), ('click', 'bridged', 'idlefish6:automator', 'owner-module', None),
+                ('press', 'bridged', 'idlefish6:automator', 'owner-module', ['accessibility', 'accessibility.gesture']),
+                ('auto.start', 'bridged', 'idlefish6:auto', 'same-name', ['accessibility', 'accessibility.service']),
+                ('auto.waitFor', 'bridged', 'idlefish6:auto', 'same-name', None), ('auto.enable', 'bridged', 'idlefish6:auto', 'same-name', None),
+                ('threads.start', 'local-shim', 'idlefish6:threads', 'same-name', None), ('sync', 'local-shim', 'idlefish6:threads', 'owner-module', None),
+                ('continuation.enabled', 'local-shim', 'idlefish6:continuation', 'same-name', None),
+                ('keepAlive', 'local-shim', 'idlefish6:timers', 'owner-module', None), ('timers.setIntervalExt', 'local-shim', 'idlefish6:timers', 'same-name', None),
+                ('yolo.load', 'bridged', 'idlefish6:yolo', 'same-name', ['image', 'yolo']), ('pickup', 'bridged', 'idlefish6:selector', 'owner-module', None),
+                ('qrcode.detect', 'bridged', 'idlefish6:qrcode', 'same-name', None), ('keys.HOME', 'bridged', 'idlefish6:keys', 'same-name', None),
+                ('ocr.mlkit.detect', 'bridged', 'ocr', 'same-name', None), ('events.emitSticky', 'bridged', 'idlefish6:events', 'same-name', None),
+                ('events.observeTouch', 'bridged', 'idlefish6:events', 'same-name', ['events', 'events.touch']),
+                ('wait', 'bridged', 'idlefish6:system', 'global-module', None), ('wait.async', 'bridged', 'idlefish6:system', 'member-alias', None),
+                ('VolatileDispose#blockedGet', 'local-shim', 'idlefish6:threads', 'handle-type', None),
+                ('YoloDetector#detect', 'bridged', 'idlefish6:yolo', 'handle-type', None)]:
             for column in ['node_main', 'node_worker']:
                 cell = rows[name][column]
                 self.assertEqual((cell['status'], cell['module'], cell['via'], cell.get('capabilities')), (status, module, via, capabilities), (name, column))
-        # Rhino's sleep: autojs6:compat on the main thread (the first global module that has it), autojs6:system in Workers.
-        self.assertEqual((rows['sleep']['node_main']['module'], rows['sleep']['node_worker']['module']), ('autojs6:compat', 'autojs6:system'))
+        # Rhino's sleep: idlefish6:compat on the main thread (the first global module that has it), idlefish6:system in Workers.
+        self.assertEqual((rows['sleep']['node_main']['module'], rows['sleep']['node_worker']['module']), ('idlefish6:compat', 'idlefish6:system'))
         family = [row for row in self.matrix['rows'] if (row['module'] or row['ownerModule'] or '').split('.')[0] in
                   ('automator', 'auto', 'threads', 'continuation', 'yolo', 'selector', 'qrcode', 'keys', 'ocr', 'events')
                   or row['object'] in ('VolatileDispose', 'YoloDetector')]
@@ -815,19 +815,19 @@ class RepositoryTest(unittest.TestCase):
             self.assertEqual((rows['Flow#await'][column]['status'], rows['Flow#sync'][column]['status']), ('bridged', 'bridged'))
 
     def test_p3_2a(self):
-        # The shared JS tools core: local-shim on the main thread and in Workers, global data functions through autojs6:global.
+        # The shared JS tools core: local-shim on the main thread and in Workers, global data functions through idlefish6:global.
         rows = {row['id']: row for row in self.matrix['rows']}
         for name in ['Mathx.sum', 'util.isEmptyObject', 'util.java.array', 'species.isString', 's13n.point', 'cvt.bytes.strict', 'random', 'isObjectSpecies']:
             for column in ['node_main', 'node_worker']:
                 self.assertEqual(rows[name][column]['status'], 'local-shim', (name, column))
-        self.assertEqual((rows['Mathx.sum']['node_worker']['module'], rows['random']['node_worker']['module']), ('jsox.mathx', 'autojs6:global'))
+        self.assertEqual((rows['Mathx.sum']['node_worker']['module'], rows['random']['node_worker']['module']), ('jsox.mathx', 'idlefish6:global'))
         # Q61 (b) came with P3.2b (test_p3_2b); the Java introspection members are excluded by Q118 (a) (D-11).
         self.assertEqual((rows['util.class']['node_main']['status'], rows['util.class']['node_main']['rule']), ('not-portable', 'java-introspection'))
 
     def test_p3_2b(self):
         # The files and data family: colors / Color, files (with open) and mime in the shared JS tools core, zip, recorder,
         # storages, mediainfo and EpubBook through bridge facades, in both threads; Color / Zip / Storage members through
-        # their Node handle types; Q61 (b) libraries and the Worker's axios on autojs6:global.
+        # their Node handle types; Q61 (b) libraries and the Worker's axios on idlefish6:global.
         rows = {row['id']: row for row in self.matrix['rows']}
         for name, status in [('colors.toInt', 'local-shim'), ('files.isFile', 'local-shim'), ('files.open', 'local-shim'), ('open', 'local-shim'),
                              ('mime.getMediaType', 'local-shim'), ('Color#argb', 'local-shim'), ('zip.unzip', 'bridged'), ('Zip#addFile', 'bridged'),
@@ -836,7 +836,7 @@ class RepositoryTest(unittest.TestCase):
             for column in ['node_main', 'node_worker']:
                 self.assertEqual(rows[name][column]['status'], status, (name, column))
         self.assertEqual({rows[name]['node_worker']['via'] for name in ['Color#argb', 'Zip#addFile', 'Storage#size']}, {'handle-type'})
-        self.assertEqual(rows['axios']['node_worker']['module'], 'autojs6:global')
+        self.assertEqual(rows['axios']['node_worker']['module'], 'idlefish6:global')
         # Q80 / Q81 / Q82 (a): host bridge modules of P3.5; Q63 (a): obsoleted.
         for name in ['colors.theme.get', 'gallery.pick', 'gallery.GalleryError', 'files.batchRename.plan', 'speech.speaker.enroll', 'speech.diarize']:
             for column in ['node_main', 'node_worker']:
@@ -947,7 +947,7 @@ class RepositoryTest(unittest.TestCase):
         # Q217 (a), card D: the objects imgui returns are read from the plugin's d.ts, and one rule covers their members.
         rows = [row for row in self.matrix['rows'] if row['memberSource'] == 'plugin:imgui']
         if not rows:
-            self.skipTest('the members come from the AutoJs6-Plugin-ImGui checkout')
+            self.skipTest('the members come from the Idlefish6-Plugin-ImGui checkout')
         self.assertEqual(len({row['object'] for row in rows}), 13)
         for column in ['node_main', 'node_worker', 'bun']:
             self.assertEqual({(row[column]['status'], row[column].get('reason'), row[column].get('rule')) for row in rows},

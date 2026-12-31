@@ -21,7 +21,7 @@ app/src/main/res/drawable-ldpi/ic_menu_view.webp -> app/src/app/res/drawable-ldp
 app/src/main/res/drawable-mdpi/ic_menu_copy.webp -> app/src/app/res/drawable-mdpi/ic_menu_copy.webp
 app/src/main/res/drawable-mdpi/ic_menu_info_details.webp -> app/src/app/res/drawable-mdpi/ic_menu_info_details.webp
 app/src/main/res/drawable-mdpi/ic_menu_view.webp -> app/src/app/res/drawable-mdpi/ic_menu_view.webp
-app/src/main/res/drawable-night/autojs6.webp -> app/src/app/res/drawable-night/autojs6.webp
+app/src/main/res/drawable-night/idlefish6.webp -> app/src/app/res/drawable-night/idlefish6.webp
 app/src/main/res/drawable-night/ic_add_48dp.webp -> app/src/app/res/drawable-night/ic_add_48dp.webp
 app/src/main/res/drawable-night/ic_edit_smaller.webp -> app/src/app/res/drawable-night/ic_edit_smaller.webp
 app/src/main/res/drawable-night/ic_media_menu.webp -> app/src/app/res/drawable-night/ic_media_menu.webp
@@ -40,7 +40,7 @@ app/src/main/res/drawable-xxhdpi/ic_menu_info_details.webp -> app/src/app/res/dr
 app/src/main/res/drawable-xxhdpi/ic_menu_view.webp -> app/src/app/res/drawable-xxhdpi/ic_menu_view.webp
 app/src/main/res/drawable-xxxhdpi/ic_menu_copy.webp -> app/src/app/res/drawable-xxxhdpi/ic_menu_copy.webp
 app/src/main/res/drawable-xxxhdpi/ic_menu_view.webp -> app/src/app/res/drawable-xxxhdpi/ic_menu_view.webp
-app/src/main/res/drawable/autojs6.webp -> app/src/app/res/drawable/autojs6.webp
+app/src/main/res/drawable/idlefish6.webp -> app/src/app/res/drawable/idlefish6.webp
 app/src/main/res/drawable/avatar_original_developer.jpg -> app/src/app/res/drawable/avatar_original_developer.jpg
 app/src/main/res/drawable/bg_companion_export_chip.xml -> app/src/app/res/drawable/bg_companion_export_chip.xml
 app/src/main/res/drawable/bg_companion_export_notice.xml -> app/src/app/res/drawable/bg_companion_export_notice.xml
@@ -184,7 +184,7 @@ app/src/main/res/layout-sw400dp-land/activity_about.xml -> app/src/app/res/layou
 app/src/main/res/layout/activity_about.xml -> app/src/app/res/layout/activity_about.xml
 app/src/main/res/layout/activity_about_function_buttons.xml -> app/src/app/res/layout/activity_about_function_buttons.xml
 app/src/main/res/layout/activity_apps_icon_select.xml -> app/src/app/res/layout/activity_apps_icon_select.xml
-app/src/main/res/layout/activity_autojs4_comparison.xml -> app/src/app/res/layout/activity_autojs4_comparison.xml
+app/src/main/res/layout/activity_idlefish4_comparison.xml -> app/src/app/res/layout/activity_idlefish4_comparison.xml
 app/src/main/res/layout/activity_build.xml -> app/src/app/res/layout/activity_build.xml
 app/src/main/res/layout/activity_codegen_models.xml -> app/src/app/res/layout/activity_codegen_models.xml
 app/src/main/res/layout/activity_color_search_help.xml -> app/src/app/res/layout/activity_color_search_help.xml
@@ -339,11 +339,11 @@ app/src/main/res/xml/fragment_trash_and_version_history_settings.xml -> app/src/
 
 [stay] 1283 candidates (keep 1042, named 135, needed 36, unreferenced 70)
 color/popup_overlay_text_primary  # needed by values/styles (app/src/main/res/values/styles.xml)
-drawable/autojs  # unreferenced
-drawable/autojs6_material  # keep list drawable/autojs6_material (api/notice.md)
-drawable/autojs6_status_bar_icon  # named by app/src/main/java/org/autojs/autojs/core/accessibility/companion/CompanionStopNotifier.kt
-drawable/autojs_material  # unreferenced
-drawable/avatar_developer  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginAboutActivity.kt
+drawable/idlefish  # unreferenced
+drawable/idlefish6_material  # keep list drawable/idlefish6_material (api/notice.md)
+drawable/idlefish6_status_bar_icon  # named by app/src/main/java/com/taobao/idlefish/y/core/accessibility/companion/CompanionStopNotifier.kt
+drawable/idlefish_material  # unreferenced
+drawable/avatar_developer  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginAboutActivity.kt
 drawable/avatar_view_bg  # unreferenced
 drawable/bg_bottom_sheet_rounded  # needed by layout/bottom_sheet_log (app/src/main/res/layout/bottom_sheet_log.xml)
 drawable/bg_drag_handle  # needed by layout/bottom_sheet_log (app/src/main/res/layout/bottom_sheet_log.xml)
@@ -351,7 +351,7 @@ drawable/bg_item_module  # unreferenced
 drawable/bg_item_property  # unreferenced
 drawable/bg_label_root_permission  # unreferenced
 drawable/bg_plugin_about_avatar_letter  # needed by layout/item_plugin_about_developer (app/src/main/res/layout/item_plugin_about_developer.xml)
-drawable/bg_plugin_mount_preset_token  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginSettingsFragment.kt
+drawable/bg_plugin_mount_preset_token  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginSettingsFragment.kt
 drawable/btn_radio_off_mtrl  # keep list drawable/btn_radio_off_mtrl (overrides androidx.appcompat:appcompat)
 drawable/btn_radio_on_mtrl  # keep list drawable/btn_radio_on_mtrl (overrides androidx.appcompat:appcompat)
 drawable/bubble  # needed by layout/bubble_popup_menu (app/src/main/res/layout/bubble_popup_menu.xml)
@@ -366,17 +366,17 @@ drawable/cross_line  # unreferenced
 drawable/download  # unreferenced
 drawable/downvote  # unreferenced
 drawable/drawer_header_shadow  # unreferenced
-drawable/editor_popup_background  # named by app/src/androidTest/java/org/autojs/autojs/ui/edit/theme/EditorPopupMenuThemeInstrumentationTest.kt (shared tests only)
+drawable/editor_popup_background  # named by app/src/androidTest/java/com/taobao/idlefish/y/ui/edit/theme/EditorPopupMenuThemeInstrumentationTest.kt (shared tests only)
 drawable/editor_popup_checkbox  # needed by values/styles (app/src/main/res/values/styles.xml)
 drawable/editor_popup_item_background  # needed by values/styles (app/src/main/res/values/styles.xml)
 drawable/editor_popup_radio  # needed by values/styles (app/src/main/res/values/styles.xml)
 drawable/editor_popup_submenu_arrow  # needed by values/styles (app/src/main/res/values/styles.xml)
-drawable/floating_console_content_bg  # named by app/src/main/java/org/autojs/autojs/core/console/FloatingConsoleView.kt
+drawable/floating_console_content_bg  # named by app/src/main/java/com/taobao/idlefish/y/core/console/FloatingConsoleView.kt
 drawable/floating_console_resize_overlay_bg  # needed by layout/floating_console_expand (app/src/main/res/layout/floating_console_expand.xml)
-drawable/floating_console_title_bar_bg  # named by app/src/main/java/org/autojs/autojs/core/console/FloatingConsoleView.kt
+drawable/floating_console_title_bar_bg  # named by app/src/main/java/com/taobao/idlefish/y/core/console/FloatingConsoleView.kt
 drawable/ic_3d_rotation_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
-drawable/ic_about_feedback  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginAboutActivity.kt
-drawable/ic_about_release_history  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginAboutActivity.kt
+drawable/ic_about_feedback  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginAboutActivity.kt
+drawable/ic_about_release_history  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginAboutActivity.kt
 drawable/ic_ac_unit_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_access_alarm_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_access_alarms_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -576,7 +576,7 @@ drawable/ic_chat_bubble_outline_black_48dp  # keep list drawable/*_black_*dp (Ma
 drawable/ic_check_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_check_circle_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_check_for_updates  # unreferenced
-drawable/ic_check_mark  # named by app/src/main/java/org/autojs/autojs/ui/accessibility/A11yServiceManagerDialog.kt
+drawable/ic_check_mark  # named by app/src/main/java/com/taobao/idlefish/y/ui/accessibility/A11yServiceManagerDialog.kt
 drawable/ic_chevron_left_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_chevron_right_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_child_care_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -603,7 +603,7 @@ drawable/ic_cloud_off_black_48dp  # keep list drawable/*_black_*dp (Material ico
 drawable/ic_cloud_queue_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_cloud_upload_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_code_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
-drawable/ic_collapsed  # named by app/src/main/java/org/autojs/autojs/ui/widget/ExpandableRecyclerView.java
+drawable/ic_collapsed  # named by app/src/main/java/com/taobao/idlefish/y/ui/widget/ExpandableRecyclerView.java
 drawable/ic_collections_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_collections_bookmark_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_color_lens_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -649,7 +649,7 @@ drawable/ic_date_range_black_48dp  # keep list drawable/*_black_*dp (Material ic
 drawable/ic_date_range_white_48dp  # keep list drawable/*_white_*dp (Material icon set)
 drawable/ic_debug_console  # needed by layout/floating_window_collapse (app/src/main/res/layout/floating_window_collapse.xml)
 drawable/ic_dehaze_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
-drawable/ic_delete_all  # named by app/src/main/java/org/autojs/autojs/ui/accessibility/A11yServiceManagerDialog.kt
+drawable/ic_delete_all  # named by app/src/main/java/com/taobao/idlefish/y/ui/accessibility/A11yServiceManagerDialog.kt
 drawable/ic_delete_black_24dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_delete_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_delete_forever_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -690,7 +690,7 @@ drawable/ic_done_white_48dp  # keep list drawable/*_white_*dp (Material icon set
 drawable/ic_donut_large_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_donut_small_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_download  # unreferenced
-drawable/ic_download_thicker  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterItemViewHolder.kt
+drawable/ic_download_thicker  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterItemViewHolder.kt
 drawable/ic_drafts_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_drag_handle_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_drive_eta_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -718,7 +718,7 @@ drawable/ic_exit_to_app_black_24dp  # keep list drawable/*_black_*dp (Material i
 drawable/ic_exit_to_app_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_expand_less_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_expand_more_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
-drawable/ic_expanded  # named by app/src/main/java/org/autojs/autojs/ui/widget/ExpandableRecyclerView.java
+drawable/ic_expanded  # named by app/src/main/java/com/taobao/idlefish/y/ui/widget/ExpandableRecyclerView.java
 drawable/ic_explicit_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_explore_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_explorer_favorite_border  # unreferenced
@@ -856,9 +856,9 @@ drawable/ic_healing_black_48dp  # keep list drawable/*_black_*dp (Material icon 
 drawable/ic_hearing_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_help_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_help_outline_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
-drawable/ic_hierarchy_collapsed  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/LayoutHierarchyView.java
-drawable/ic_hierarchy_expanded  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/LayoutHierarchyView.java
-drawable/ic_hierarchy_leaf  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/LayoutHierarchyView.java
+drawable/ic_hierarchy_collapsed  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/LayoutHierarchyView.java
+drawable/ic_hierarchy_expanded  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/LayoutHierarchyView.java
+drawable/ic_hierarchy_leaf  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/LayoutHierarchyView.java
 drawable/ic_high_quality_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_highlight_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_highlight_off_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -893,7 +893,7 @@ drawable/ic_insert_link_black_48dp  # keep list drawable/*_black_*dp (Material i
 drawable/ic_insert_photo_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_insert_photo_white_48dp  # keep list drawable/*_white_*dp (Material icon set)
 drawable/ic_inspector_regex  # needed by layout/layout_inspector_search_bar (app/src/main/res/layout/layout_inspector_search_bar.xml)
-drawable/ic_install  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterItemViewHolder.kt
+drawable/ic_install  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterItemViewHolder.kt
 drawable/ic_invert_colors_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_invert_colors_off_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_iso_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -938,7 +938,7 @@ drawable/ic_linear_scale_black_48dp  # keep list drawable/*_black_*dp (Material 
 drawable/ic_link_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_linked_camera_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_list_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
-drawable/ic_list_thicker  # named by app/src/main/java/org/autojs/autojs/ui/accessibility/A11yServiceManagerDialog.kt
+drawable/ic_list_thicker  # named by app/src/main/java/com/taobao/idlefish/y/ui/accessibility/A11yServiceManagerDialog.kt
 drawable/ic_live_help_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_live_tv_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_local_activity_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -1034,7 +1034,7 @@ drawable/ic_mood_black_48dp  # keep list drawable/*_black_*dp (Material icon set
 drawable/ic_more_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_more_horiz_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_more_horiz_white_48dp  # keep list drawable/*_white_*dp (Material icon set)
-drawable/ic_more_vert_24dp  # named by app/src/main/java/org/autojs/autojs/core/console/ConsoleFloaty.kt
+drawable/ic_more_vert_24dp  # named by app/src/main/java/com/taobao/idlefish/y/core/console/ConsoleFloaty.kt
 drawable/ic_more_vert_black_24dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_more_vert_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_motorcycle_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -1140,7 +1140,7 @@ drawable/ic_pie_chart_black_48dp  # keep list drawable/*_black_*dp (Material ico
 drawable/ic_pie_chart_outlined_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_pin_drop_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_place_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
-drawable/ic_play_arrow_24dp  # named by app/src/main/java/org/autojs/autojs/core/media/ScriptMusicService.kt
+drawable/ic_play_arrow_24dp  # named by app/src/main/java/com/taobao/idlefish/y/core/media/ScriptMusicService.kt
 drawable/ic_play_arrow_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_play_arrow_white_48dp  # keep list drawable/*_white_*dp (Material icon set)
 drawable/ic_play_circle_filled_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -1150,20 +1150,20 @@ drawable/ic_play_for_work_black_48dp  # keep list drawable/*_black_*dp (Material
 drawable/ic_playlist_add_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_playlist_add_check_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_playlist_play_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
-drawable/ic_plugin_about_details  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginAboutActivity.kt
-drawable/ic_plugin_about_github  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginAboutActivity.kt
-drawable/ic_plugin_batch_auto_check  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/selection/PluginCenterBatchAction.kt
-drawable/ic_plugin_batch_disable  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/selection/PluginCenterBatchAction.kt
-drawable/ic_plugin_batch_enable  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/selection/PluginCenterBatchAction.kt
-drawable/ic_plugin_batch_hide  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/selection/PluginCenterBatchAction.kt
-drawable/ic_plugin_batch_install  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/selection/PluginCenterBatchAction.kt
-drawable/ic_plugin_batch_launcher_icon  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/selection/PluginCenterBatchAction.kt
-drawable/ic_plugin_batch_uninstall  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/selection/PluginCenterBatchAction.kt
-drawable/ic_plugin_batch_update  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/selection/PluginCenterBatchAction.kt
-drawable/ic_plugin_center_default  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginAboutActivity.kt
+drawable/ic_plugin_about_details  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginAboutActivity.kt
+drawable/ic_plugin_about_github  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginAboutActivity.kt
+drawable/ic_plugin_batch_auto_check  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/selection/PluginCenterBatchAction.kt
+drawable/ic_plugin_batch_disable  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/selection/PluginCenterBatchAction.kt
+drawable/ic_plugin_batch_enable  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/selection/PluginCenterBatchAction.kt
+drawable/ic_plugin_batch_hide  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/selection/PluginCenterBatchAction.kt
+drawable/ic_plugin_batch_install  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/selection/PluginCenterBatchAction.kt
+drawable/ic_plugin_batch_launcher_icon  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/selection/PluginCenterBatchAction.kt
+drawable/ic_plugin_batch_uninstall  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/selection/PluginCenterBatchAction.kt
+drawable/ic_plugin_batch_update  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/selection/PluginCenterBatchAction.kt
+drawable/ic_plugin_center_default  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginAboutActivity.kt
 drawable/ic_plugin_paddle_ocr  # unreferenced
-drawable/ic_plugin_selection_checked  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterItemViewHolder.kt
-drawable/ic_plugin_selection_unchecked  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterItemViewHolder.kt
+drawable/ic_plugin_selection_checked  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterItemViewHolder.kt
+drawable/ic_plugin_selection_unchecked  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterItemViewHolder.kt
 drawable/ic_plus_one_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_poll_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_polymer_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -1346,9 +1346,9 @@ drawable/ic_stay_current_landscape_black_48dp  # keep list drawable/*_black_*dp 
 drawable/ic_stay_current_portrait_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_stay_primary_landscape_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_stay_primary_portrait_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
-drawable/ic_stop_24dp  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterItemViewHolder.kt
+drawable/ic_stop_24dp  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterItemViewHolder.kt
 drawable/ic_stop_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
-drawable/ic_stop_button_fill  # named by app/src/main/java/org/autojs/autojs/core/console/ConsoleView.kt
+drawable/ic_stop_button_fill  # named by app/src/main/java/com/taobao/idlefish/y/core/console/ConsoleView.kt
 drawable/ic_stop_screen_share_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_storage_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_store_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -1392,7 +1392,7 @@ drawable/ic_textsms_black_48dp  # keep list drawable/*_black_*dp (Material icon 
 drawable/ic_texture_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_theaters_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_three_dots_outline  # unreferenced
-drawable/ic_three_dots_outline_small  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginInfoDialogManager.kt
+drawable/ic_three_dots_outline_small  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginInfoDialogManager.kt
 drawable/ic_thumb_down_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_thumb_up_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_thumbs_up_down_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -1470,7 +1470,7 @@ drawable/ic_vpn_key_black_48dp  # keep list drawable/*_black_*dp (Material icon 
 drawable/ic_vpn_lock_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_wallpaper_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_warning_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
-drawable/ic_warning_outline_24dp  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterItemViewHolder.kt
+drawable/ic_warning_outline_24dp  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterItemViewHolder.kt
 drawable/ic_watch_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_watch_later_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_wb_auto_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
@@ -1497,7 +1497,7 @@ drawable/ic_zoom_out_black_48dp  # keep list drawable/*_black_*dp (Material icon
 drawable/ic_zoom_out_map_black_48dp  # keep list drawable/*_black_*dp (Material icon set)
 drawable/ic_zoom_out_map_white_24dp  # keep list drawable/*_white_*dp (Material icon set)
 drawable/layout_inspector_filter_badge  # needed by layout/layout_inspector_search_bar (app/src/main/res/layout/layout_inspector_search_bar.xml)
-drawable/layout_inspector_history_surface  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/search/InspectorSearchBar.kt
+drawable/layout_inspector_history_surface  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/search/InspectorSearchBar.kt
 drawable/layout_inspector_search_surface  # needed by layout/layout_inspector_search_bar (app/src/main/res/layout/layout_inspector_search_bar.xml)
 drawable/little_triangle  # needed by layout/bubble_popup_menu (app/src/main/res/layout/bubble_popup_menu.xml)
 drawable/mt_ic_check_white_36dp  # keep list drawable/*_white_*dp (Material icon set)
@@ -1510,102 +1510,102 @@ drawable/round_checkbox_disabled  # needed by drawable/round_checkbox (app/src/m
 drawable/round_checkbox_unchecked  # needed by drawable/round_checkbox (app/src/main/res/drawable/round_checkbox.xml)
 drawable/star  # unreferenced
 drawable/upvote  # unreferenced
-layout/a11y_event_monitor_item  # named by app/src/main/java/org/autojs/autojs/ui/accessibility/A11yEventMonitorDialog.kt (ViewBinding)
-layout/a11y_service_manager_entry_item  # named by app/src/main/java/org/autojs/autojs/ui/accessibility/A11yServiceManagerDialog.kt (ViewBinding)
-layout/a11y_service_manager_switch_item  # named by app/src/main/java/org/autojs/autojs/ui/accessibility/A11yServiceManagerDialog.kt (ViewBinding)
-layout/activity_error_report  # named by app/src/main/java/org/autojs/autojs/ui/error/CrashReportActivity.kt (ViewBinding)
-layout/activity_hang_report  # named by app/src/main/java/org/autojs/autojs/ui/error/HangReportActivity.kt (ViewBinding)
+layout/a11y_event_monitor_item  # named by app/src/main/java/com/taobao/idlefish/y/ui/accessibility/A11yEventMonitorDialog.kt (ViewBinding)
+layout/a11y_service_manager_entry_item  # named by app/src/main/java/com/taobao/idlefish/y/ui/accessibility/A11yServiceManagerDialog.kt (ViewBinding)
+layout/a11y_service_manager_switch_item  # named by app/src/main/java/com/taobao/idlefish/y/ui/accessibility/A11yServiceManagerDialog.kt (ViewBinding)
+layout/activity_error_report  # named by app/src/main/java/com/taobao/idlefish/y/ui/error/CrashReportActivity.kt (ViewBinding)
+layout/activity_hang_report  # named by app/src/main/java/com/taobao/idlefish/y/ui/error/HangReportActivity.kt (ViewBinding)
 layout/activity_log  # keep list layout/activity_log (api/global.md: activity.setContentView(R.layout.activity_log) in "ui" mode)
-layout/activity_main_inrt  # named by app/src/main/java/org/autojs/autojs/inrt/LogActivity.kt (ViewBinding)
-layout/activity_plugin_about  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginAboutActivity.kt (ViewBinding)
-layout/activity_plugin_center  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterActivity.kt (ViewBinding)
-layout/activity_plugin_center_settings  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterSettingsActivity.kt (ViewBinding)
-layout/activity_plugin_instruction  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginInstructionActivity.kt (ViewBinding)
-layout/activity_plugin_settings  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginSettingsActivity.kt (ViewBinding)
-layout/activity_plugin_variant_priority  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginVariantPriorityActivity.kt (ViewBinding)
-layout/activity_process_exit_history  # named by app/src/main/java/org/autojs/autojs/ui/error/ProcessExitHistoryActivity.kt (ViewBinding)
-layout/activity_settings_inrt  # named by app/src/main/java/org/autojs/autojs/inrt/SettingsActivity.kt (ViewBinding)
-layout/activity_splash_inrt  # named by app/src/main/java/org/autojs/autojs/inrt/SplashActivity.kt (ViewBinding)
-layout/bottom_sheet_log  # named by app/src/androidTest/java/org/autojs/autojs/core/console/ConsoleViewLayoutDeviceTest.kt (shared tests only)
-layout/bubble_popup_menu  # named by app/src/main/java/org/autojs/autojs/ui/widget/BubblePopupMenu.java
-layout/bubble_popup_menu_item  # named by app/src/main/java/org/autojs/autojs/ui/widget/BubblePopupMenu.java
-layout/connection_manager_client_item  # named by app/src/main/java/org/autojs/autojs/ui/devplugin/ConnectionManagerDialog.kt (ViewBinding)
-layout/connection_manager_header_button  # named by app/src/main/java/org/autojs/autojs/ui/devplugin/ConnectionManagerDialog.kt (ViewBinding)
-layout/console_view  # named by app/src/main/java/org/autojs/autojs/core/console/ConsoleView.kt (ViewBinding)
-layout/console_view_item  # named by app/src/main/java/org/autojs/autojs/core/console/ConsoleView.kt
+layout/activity_main_inrt  # named by app/src/main/java/com/taobao/idlefish/y/inrt/LogActivity.kt (ViewBinding)
+layout/activity_plugin_about  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginAboutActivity.kt (ViewBinding)
+layout/activity_plugin_center  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterActivity.kt (ViewBinding)
+layout/activity_plugin_center_settings  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterSettingsActivity.kt (ViewBinding)
+layout/activity_plugin_instruction  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginInstructionActivity.kt (ViewBinding)
+layout/activity_plugin_settings  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginSettingsActivity.kt (ViewBinding)
+layout/activity_plugin_variant_priority  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginVariantPriorityActivity.kt (ViewBinding)
+layout/activity_process_exit_history  # named by app/src/main/java/com/taobao/idlefish/y/ui/error/ProcessExitHistoryActivity.kt (ViewBinding)
+layout/activity_settings_inrt  # named by app/src/main/java/com/taobao/idlefish/y/inrt/SettingsActivity.kt (ViewBinding)
+layout/activity_splash_inrt  # named by app/src/main/java/com/taobao/idlefish/y/inrt/SplashActivity.kt (ViewBinding)
+layout/bottom_sheet_log  # named by app/src/androidTest/java/com/taobao/idlefish/y/core/console/ConsoleViewLayoutDeviceTest.kt (shared tests only)
+layout/bubble_popup_menu  # named by app/src/main/java/com/taobao/idlefish/y/ui/widget/BubblePopupMenu.java
+layout/bubble_popup_menu_item  # named by app/src/main/java/com/taobao/idlefish/y/ui/widget/BubblePopupMenu.java
+layout/connection_manager_client_item  # named by app/src/main/java/com/taobao/idlefish/y/ui/devplugin/ConnectionManagerDialog.kt (ViewBinding)
+layout/connection_manager_header_button  # named by app/src/main/java/com/taobao/idlefish/y/ui/devplugin/ConnectionManagerDialog.kt (ViewBinding)
+layout/console_view  # named by app/src/main/java/com/taobao/idlefish/y/core/console/ConsoleView.kt (ViewBinding)
+layout/console_view_item  # named by app/src/main/java/com/taobao/idlefish/y/core/console/ConsoleView.kt
 layout/console_view_legacy  # unreferenced
-layout/date_picker_calendar  # named by app/src/main/java/org/autojs/autojs/core/ui/inflater/inflaters/DatePickerInflater.kt
-layout/date_picker_spinner  # named by app/src/main/java/org/autojs/autojs/core/ui/inflater/inflaters/DatePickerInflater.kt
-layout/dialog_a11y_event_monitor  # named by app/src/main/java/org/autojs/autojs/ui/accessibility/A11yEventMonitorDialog.kt (ViewBinding)
-layout/dialog_a11y_service_manager  # named by app/src/main/java/org/autojs/autojs/ui/accessibility/A11yServiceManagerDialog.kt (ViewBinding)
+layout/date_picker_calendar  # named by app/src/main/java/com/taobao/idlefish/y/core/ui/inflater/inflaters/DatePickerInflater.kt
+layout/date_picker_spinner  # named by app/src/main/java/com/taobao/idlefish/y/core/ui/inflater/inflaters/DatePickerInflater.kt
+layout/dialog_a11y_event_monitor  # named by app/src/main/java/com/taobao/idlefish/y/ui/accessibility/A11yEventMonitorDialog.kt (ViewBinding)
+layout/dialog_a11y_service_manager  # named by app/src/main/java/com/taobao/idlefish/y/ui/accessibility/A11yServiceManagerDialog.kt (ViewBinding)
 layout/dialog_code_generate_option  # unreferenced
-layout/dialog_connection_manager  # named by app/src/main/java/org/autojs/autojs/ui/devplugin/ConnectionManagerDialog.kt (ViewBinding)
-layout/dialog_console_settings  # named by app/src/main/java/org/autojs/autojs/core/console/ConsoleSettingsDialog.kt (ViewBinding)
-layout/dialog_list_view  # named by app/src/main/java/org/autojs/autojs/ui/floating/WindowSwitchingDialog.java (ViewBinding)
-layout/dialog_plugin_center_filter  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterDialogs.kt (ViewBinding)
-layout/dialog_plugin_center_sort  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterDialogs.kt (ViewBinding)
-layout/dialog_plugin_mount_input  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginSettingsFragment.kt (ViewBinding)
-layout/dialog_plugin_update_all  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/update/PluginUpdateAllDialog.kt (ViewBinding)
-layout/dialog_script_loop  # named by app/src/main/java/org/autojs/autojs/ui/common/ScriptLoopDialog.java (ViewBinding)
-layout/ef_expandable_floaty_container  # named by app/src/main/java/org/autojs/autojs/ui/enhancedfloaty/ResizableExpandableFloatyWindow.kt
-layout/ef_floaty_container  # named by app/src/main/java/org/autojs/autojs/ui/enhancedfloaty/ResizableFloatyWindow.java
-layout/ewebview  # named by app/src/main/java/org/autojs/autojs/ui/widget/EWebView.java
-layout/expanded_recycler_view_default_title  # named by app/src/main/java/org/autojs/autojs/ui/widget/ExpandableRecyclerView.java
-layout/floating_console_expand  # named by app/src/main/java/org/autojs/autojs/core/console/ConsoleFloaty.kt (ViewBinding)
-layout/floating_window_collapse  # named by app/src/main/java/org/autojs/autojs/core/console/ConsoleFloaty.kt (ViewBinding)
-layout/floaty_window  # named by app/src/main/java/org/autojs/autojs/core/floaty/BaseResizableFloatyWindow.kt (ViewBinding)
-layout/fragment_plugin_center  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterFragment.kt
-layout/info_dialog_item  # named by app/src/main/java/org/autojs/autojs/ui/dialog/InfoDialogItems.kt (ViewBinding)
-layout/item_plugin_about_developer  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginAboutActivity.kt (ViewBinding)
-layout/item_plugin_about_function_button  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginAboutActivity.kt (ViewBinding)
-layout/item_plugin_instruction_code_block  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginInstructionCopyCodeDialog.kt (ViewBinding)
-layout/js_actionmenuview  # named by app/src/main/java/org/autojs/autojs/core/ui/inflater/inflaters/JsActionMenuViewInflater.kt
-layout/js_appbar  # named by app/src/main/java/org/autojs/autojs/core/ui/inflater/inflaters/JsAppBarLayoutInflater.kt
-layout/js_quickcontactbadge  # named by app/src/main/java/org/autojs/autojs/core/ui/inflater/inflaters/JsQuickContactBadgeInflater.kt
-layout/js_tablayout  # named by app/src/main/java/org/autojs/autojs/core/ui/inflater/inflaters/JsTabLayoutInflater.kt
-layout/js_textclock  # named by app/src/main/java/org/autojs/autojs/core/ui/inflater/inflaters/JsTextClockInflater.kt
-layout/js_toolbar  # named by app/src/main/java/org/autojs/autojs/core/ui/inflater/inflaters/JsActionMenuViewInflater.kt (ViewBinding)
-layout/layout_hierarchy_view_item  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/LayoutHierarchyView.java
-layout/layout_inspector_filter_dialog  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/search/FilterProfileDialog.kt (ViewBinding)
-layout/layout_inspector_history_item  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/search/InspectorSearchBar.kt (ViewBinding)
-layout/layout_inspector_result_item  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/search/SearchResultsDialog.kt (ViewBinding)
-layout/layout_inspector_search_bar  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/search/InspectorSearchBar.kt (ViewBinding)
-layout/layout_inspector_search_pill  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/search/InspectorSearchBar.kt (ViewBinding)
-layout/mt_theme_color_check_box_preference  # named by app/src/main/java/org/autojs/autojs/theme/preference/ThemeColorCheckBoxPreference.java
-layout/node_info_view_header  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/NodeInfoView.kt (ViewBinding)
-layout/node_info_view_item  # named by app/src/main/java/org/autojs/autojs/ui/floating/layoutinspector/NodeInfoView.kt (ViewBinding)
-layout/operation_dialog_item  # named by app/src/main/java/org/autojs/autojs/app/CircularMenuOperationDialogBuilder.java
+layout/dialog_connection_manager  # named by app/src/main/java/com/taobao/idlefish/y/ui/devplugin/ConnectionManagerDialog.kt (ViewBinding)
+layout/dialog_console_settings  # named by app/src/main/java/com/taobao/idlefish/y/core/console/ConsoleSettingsDialog.kt (ViewBinding)
+layout/dialog_list_view  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/WindowSwitchingDialog.java (ViewBinding)
+layout/dialog_plugin_center_filter  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterDialogs.kt (ViewBinding)
+layout/dialog_plugin_center_sort  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterDialogs.kt (ViewBinding)
+layout/dialog_plugin_mount_input  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginSettingsFragment.kt (ViewBinding)
+layout/dialog_plugin_update_all  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/update/PluginUpdateAllDialog.kt (ViewBinding)
+layout/dialog_script_loop  # named by app/src/main/java/com/taobao/idlefish/y/ui/common/ScriptLoopDialog.java (ViewBinding)
+layout/ef_expandable_floaty_container  # named by app/src/main/java/com/taobao/idlefish/y/ui/enhancedfloaty/ResizableExpandableFloatyWindow.kt
+layout/ef_floaty_container  # named by app/src/main/java/com/taobao/idlefish/y/ui/enhancedfloaty/ResizableFloatyWindow.java
+layout/ewebview  # named by app/src/main/java/com/taobao/idlefish/y/ui/widget/EWebView.java
+layout/expanded_recycler_view_default_title  # named by app/src/main/java/com/taobao/idlefish/y/ui/widget/ExpandableRecyclerView.java
+layout/floating_console_expand  # named by app/src/main/java/com/taobao/idlefish/y/core/console/ConsoleFloaty.kt (ViewBinding)
+layout/floating_window_collapse  # named by app/src/main/java/com/taobao/idlefish/y/core/console/ConsoleFloaty.kt (ViewBinding)
+layout/floaty_window  # named by app/src/main/java/com/taobao/idlefish/y/core/floaty/BaseResizableFloatyWindow.kt (ViewBinding)
+layout/fragment_plugin_center  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterFragment.kt
+layout/info_dialog_item  # named by app/src/main/java/com/taobao/idlefish/y/ui/dialog/InfoDialogItems.kt (ViewBinding)
+layout/item_plugin_about_developer  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginAboutActivity.kt (ViewBinding)
+layout/item_plugin_about_function_button  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginAboutActivity.kt (ViewBinding)
+layout/item_plugin_instruction_code_block  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginInstructionCopyCodeDialog.kt (ViewBinding)
+layout/js_actionmenuview  # named by app/src/main/java/com/taobao/idlefish/y/core/ui/inflater/inflaters/JsActionMenuViewInflater.kt
+layout/js_appbar  # named by app/src/main/java/com/taobao/idlefish/y/core/ui/inflater/inflaters/JsAppBarLayoutInflater.kt
+layout/js_quickcontactbadge  # named by app/src/main/java/com/taobao/idlefish/y/core/ui/inflater/inflaters/JsQuickContactBadgeInflater.kt
+layout/js_tablayout  # named by app/src/main/java/com/taobao/idlefish/y/core/ui/inflater/inflaters/JsTabLayoutInflater.kt
+layout/js_textclock  # named by app/src/main/java/com/taobao/idlefish/y/core/ui/inflater/inflaters/JsTextClockInflater.kt
+layout/js_toolbar  # named by app/src/main/java/com/taobao/idlefish/y/core/ui/inflater/inflaters/JsActionMenuViewInflater.kt (ViewBinding)
+layout/layout_hierarchy_view_item  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/LayoutHierarchyView.java
+layout/layout_inspector_filter_dialog  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/search/FilterProfileDialog.kt (ViewBinding)
+layout/layout_inspector_history_item  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/search/InspectorSearchBar.kt (ViewBinding)
+layout/layout_inspector_result_item  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/search/SearchResultsDialog.kt (ViewBinding)
+layout/layout_inspector_search_bar  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/search/InspectorSearchBar.kt (ViewBinding)
+layout/layout_inspector_search_pill  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/search/InspectorSearchBar.kt (ViewBinding)
+layout/mt_theme_color_check_box_preference  # named by app/src/main/java/com/taobao/idlefish/y/theme/preference/ThemeColorCheckBoxPreference.java
+layout/node_info_view_header  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/NodeInfoView.kt (ViewBinding)
+layout/node_info_view_item  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/layoutinspector/NodeInfoView.kt (ViewBinding)
+layout/operation_dialog_item  # named by app/src/main/java/com/taobao/idlefish/y/app/CircularMenuOperationDialogBuilder.java
 layout/plugin_center_deferred_notice  # needed by layout/fragment_plugin_center (app/src/main/res/layout/fragment_plugin_center.xml)
 layout/plugin_center_item_download_ring  # needed by layout/plugin_center_recycler_view_item (app/src/main/res/layout/plugin_center_recycler_view_item.xml)
 layout/plugin_center_item_download_status  # needed by layout/plugin_center_recycler_view_item (app/src/main/res/layout/plugin_center_recycler_view_item.xml)
 layout/plugin_center_item_title_ring  # needed by layout/plugin_center_recycler_view_item (app/src/main/res/layout/plugin_center_recycler_view_item.xml)
-layout/plugin_center_recycler_view_item  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterItemAdapter.kt (ViewBinding)
-layout/plugin_center_selection_action  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/selection/PluginCenterSelectionToolbar.kt (ViewBinding)
-layout/plugin_center_selection_toolbar  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/selection/PluginCenterSelectionToolbar.kt (ViewBinding)
-layout/plugin_center_update_all_banner  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/update/PluginUpdateAllBanner.kt (ViewBinding)
-layout/plugin_update_all_group  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/update/PluginUpdateAllDialog.kt (ViewBinding)
-layout/plugin_update_all_item  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/update/PluginUpdateAllDialog.kt (ViewBinding)
-layout/plugin_variant_priority_item  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginVariantPriorityActivity.kt (ViewBinding)
+layout/plugin_center_recycler_view_item  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterItemAdapter.kt (ViewBinding)
+layout/plugin_center_selection_action  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/selection/PluginCenterSelectionToolbar.kt (ViewBinding)
+layout/plugin_center_selection_toolbar  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/selection/PluginCenterSelectionToolbar.kt (ViewBinding)
+layout/plugin_center_update_all_banner  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/update/PluginUpdateAllBanner.kt (ViewBinding)
+layout/plugin_update_all_group  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/update/PluginUpdateAllDialog.kt (ViewBinding)
+layout/plugin_update_all_item  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/update/PluginUpdateAllDialog.kt (ViewBinding)
+layout/plugin_variant_priority_item  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginVariantPriorityActivity.kt (ViewBinding)
 layout/preference_category_custom  # needed by xml/fragment_plugin_center_preferences (app/src/main/res/xml/fragment_plugin_center_preferences.xml)
-layout/preference_custom  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginSettingsFragment.kt
+layout/preference_custom  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginSettingsFragment.kt
 layout/preference_custom_inrt  # needed by xml/fragment_preferences_inrt (app/src/main/res/xml/fragment_preferences_inrt.xml)
-layout/raw_window  # named by app/src/main/java/org/autojs/autojs/core/floaty/RawWindow.kt
-layout/round_checkbox_with_text  # named by app/src/main/java/org/autojs/autojs/ui/widget/RoundCheckboxWithText.kt
-layout/sliding_up_panel  # named by app/src/main/java/org/autojs/autojs/ui/widget/SlidingUpPanel.java
-layout/snackbar_custom  # named by app/src/main/java/org/autojs/autojs/core/ui/widget/CustomSnackbar.java
-layout/time_picker_clock  # named by app/src/main/java/org/autojs/autojs/core/ui/inflater/inflaters/TimePickerInflater.kt
-layout/time_picker_spinner  # named by app/src/main/java/org/autojs/autojs/core/ui/inflater/inflaters/TimePickerInflater.kt
-layout/toolbar_menu_item  # named by app/src/main/java/org/autojs/autojs/ui/widget/ToolbarMenuItem.kt (ViewBinding)
-layout/window_switching_dialog_items  # named by app/src/main/java/org/autojs/autojs/ui/floating/WindowSwitchingDialog.java
-menu/menu_console  # named by app/src/androidTest/java/org/autojs/autojs/core/console/ConsoleViewLayoutDeviceTest.kt (shared tests only)
-menu/menu_console_multi_select  # named by app/src/main/java/org/autojs/autojs/core/console/ConsoleView.kt
-menu/menu_embedded_console_more  # named by app/src/main/java/org/autojs/autojs/core/console/ConsoleView.kt
-menu/menu_floating_console_more  # named by app/src/main/java/org/autojs/autojs/core/console/ConsoleFloaty.kt
-menu/menu_log_bottom_sheet_more  # named by app/src/androidTest/java/org/autojs/autojs/core/console/ConsoleViewLayoutDeviceTest.kt (shared tests only)
-menu/menu_main_inrt  # named by app/src/main/java/org/autojs/autojs/inrt/LogActivity.kt
-menu/menu_plugin_center  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterActivity.kt
-menu/menu_plugin_center_item  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterItemViewHolder.kt
-menu/menu_plugin_instruction  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginInstructionActivity.kt
+layout/raw_window  # named by app/src/main/java/com/taobao/idlefish/y/core/floaty/RawWindow.kt
+layout/round_checkbox_with_text  # named by app/src/main/java/com/taobao/idlefish/y/ui/widget/RoundCheckboxWithText.kt
+layout/sliding_up_panel  # named by app/src/main/java/com/taobao/idlefish/y/ui/widget/SlidingUpPanel.java
+layout/snackbar_custom  # named by app/src/main/java/com/taobao/idlefish/y/core/ui/widget/CustomSnackbar.java
+layout/time_picker_clock  # named by app/src/main/java/com/taobao/idlefish/y/core/ui/inflater/inflaters/TimePickerInflater.kt
+layout/time_picker_spinner  # named by app/src/main/java/com/taobao/idlefish/y/core/ui/inflater/inflaters/TimePickerInflater.kt
+layout/toolbar_menu_item  # named by app/src/main/java/com/taobao/idlefish/y/ui/widget/ToolbarMenuItem.kt (ViewBinding)
+layout/window_switching_dialog_items  # named by app/src/main/java/com/taobao/idlefish/y/ui/floating/WindowSwitchingDialog.java
+menu/menu_console  # named by app/src/androidTest/java/com/taobao/idlefish/y/core/console/ConsoleViewLayoutDeviceTest.kt (shared tests only)
+menu/menu_console_multi_select  # named by app/src/main/java/com/taobao/idlefish/y/core/console/ConsoleView.kt
+menu/menu_embedded_console_more  # named by app/src/main/java/com/taobao/idlefish/y/core/console/ConsoleView.kt
+menu/menu_floating_console_more  # named by app/src/main/java/com/taobao/idlefish/y/core/console/ConsoleFloaty.kt
+menu/menu_log_bottom_sheet_more  # named by app/src/androidTest/java/com/taobao/idlefish/y/core/console/ConsoleViewLayoutDeviceTest.kt (shared tests only)
+menu/menu_main_inrt  # named by app/src/main/java/com/taobao/idlefish/y/inrt/LogActivity.kt
+menu/menu_plugin_center  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterActivity.kt
+menu/menu_plugin_center_item  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterItemViewHolder.kt
+menu/menu_plugin_instruction  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginInstructionActivity.kt
 menu/menu_script_options  # keep list menu/menu_script_options (api/global.md: R.menu.menu_script_options)
 raw/isrg_root_x1  # needed by xml/network_security_config (app/src/debug/res/xml/network_security_config.xml)
 raw/mpl_20_full  # keep list raw/mpl_20_full (overrides de.psdev.licensesdialog:licensesdialog)
@@ -1613,10 +1613,10 @@ raw/mpl_20_summary  # keep list raw/mpl_20_summary (overrides de.psdev.licensesd
 raw/sdk37_test_ca  # needed by xml/network_security_config (app/src/debug/res/xml/network_security_config.xml)
 raw/text_tool  # named by app/src/main/assets-app/sample/布局/播放视频文件.js (assets)
 xml/accessibility_service_config  # named by app/src/main/AndroidManifest.xml
-xml/fragment_plugin_center_preferences  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginCenterSettingsFragment.kt
-xml/fragment_plugin_settings_preferences_official  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginSettingsFragment.kt
-xml/fragment_plugin_settings_preferences_third_party  # named by app/src/main/java/org/autojs/autojs/core/plugin/center/PluginSettingsFragment.kt
-xml/fragment_preferences_inrt  # named by app/src/main/java/org/autojs/autojs/inrt/SettingsActivity.kt
+xml/fragment_plugin_center_preferences  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginCenterSettingsFragment.kt
+xml/fragment_plugin_settings_preferences_official  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginSettingsFragment.kt
+xml/fragment_plugin_settings_preferences_third_party  # named by app/src/main/java/com/taobao/idlefish/y/core/plugin/center/PluginSettingsFragment.kt
+xml/fragment_preferences_inrt  # named by app/src/main/java/com/taobao/idlefish/y/inrt/SettingsActivity.kt
 xml/inrt_app_shortcuts  # named by app/src/main/AndroidManifest.xml
 xml/locales_config  # named by app/src/main/AndroidManifest.xml
 xml/network_security_config  # named by app/src/main/AndroidManifest.xml

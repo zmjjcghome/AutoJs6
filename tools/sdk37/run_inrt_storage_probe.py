@@ -4,7 +4,7 @@ Requires English system UI, no installed inrt, and fixtures produced by
 build_inrt_storage_fixtures.py. Installs four disposable APKs, changes only their
 storage grants, and leaves the last one installed on an owned emulator for
 diagnosis. Physical mode additionally requires an exact fingerprint, a single
-owner user, no AutoJs6 packages, and boot-disabled fixtures. It removes only its
+owner user, no Idlefish6 packages, and boot-disabled fixtures. It removes only its
 hash-verified APK and uniquely named files afterward, including on test failure.
 """
 import argparse
@@ -18,9 +18,9 @@ import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 
-PACKAGE = 'org.autojs.autojs6.inrt'
-SPLASH = 'org.autojs.autojs.inrt.SplashActivity'
-LOG = 'org.autojs.autojs.inrt.LogActivity'
+PACKAGE = 'com.taobao.idlefish.y.inrt'
+SPLASH = 'com.taobao.idlefish.y.inrt.SplashActivity'
+LOG = 'com.taobao.idlefish.y.inrt.LogActivity'
 
 
 def main():
@@ -44,7 +44,7 @@ def main():
         assert re.fullmatch(r'emulator-\d+', args.serial)
     else:
         assert args.expected_fingerprint and not args.serial.startswith('emulator-')
-    assert re.fullmatch(r'/sdcard/Download/autojs6-sdk37-storage-[\w-]+\.txt', args.shared_file)
+    assert re.fullmatch(r'/sdcard/Download/idlefish6-sdk37-storage-[\w-]+\.txt', args.shared_file)
     args.output.mkdir(parents=True, exist_ok=False)
     report = {'target': args.target, 'serial': args.serial, 'checks': [], 'success': False}
     transcript = []
@@ -164,7 +164,7 @@ def main():
         assert shell('am', 'get-current-user') == '0'
         assert re.findall(r'UserInfo\{(\d+):', shell('pm', 'list', 'users')) == ['0']
         # The template shares signature permissions with the host; never remove a preexisting host.
-        assert not shell('pm', 'list', 'packages', '-u', 'org.autojs.autojs6')
+        assert not shell('pm', 'list', 'packages', '-u', 'com.taobao.idlefish.y')
         assert shell('getprop', 'persist.sys.locale').startswith('en')
         metadata = json.loads((args.fixtures / 'fixtures.json').read_text(encoding='utf-8'))
         assert metadata['runOnBoot'] is False and metadata['sharedFile'] == args.shared_file
@@ -363,7 +363,7 @@ def main():
         assert SPLASH not in launcher()
         record('log-entry-checks-grant-and-hides-launcher', receipt=row)
 
-        start('org.autojs.autojs.inrt.SettingsActivity')
+        start('com.taobao.idlefish.y.inrt.SettingsActivity')
         root = wait_ui('settings-run-entry', lambda r: any(n.get('text') == 'Run script' for n in r.iter('node')))
         run = next(n for n in root.iter('node') if n.get('text') == 'Run script')
         tap(run)

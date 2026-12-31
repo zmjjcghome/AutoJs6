@@ -8,14 +8,14 @@ Usage:
   py -3.12 -I tools/debug/editor_gutter_long_press_check.py -s SERIAL --work DIR run [--shots PREFIX]
   py -3.12 -I tools/debug/editor_gutter_long_press_check.py -s SERIAL --work DIR restore
 
-backup   pulls the installed AutoJs6 and Ace Editor plugin APKs (base and splits) into WORK/backup and records their
+backup   pulls the installed Idlefish6 and Ace Editor plugin APKs (base and splits) into WORK/backup and records their
          versionCodes, base MD5 and the enabled accessibility services in WORK/backup.json; changes nothing on the device.
 install  installs the given APKs with install -r -t -d (default host and host test: the newest arm64-v8a debug APK and
          the newest androidTest APK under app/build/outputs/apk); the plugin only when --plugin is given, and only the
          plugin when it is given alone. Android 14 and later refuse to downgrade a release plugin even with -d: uninstall
          it first (its data is lost); a failed install prints the reason adb gives.
-run      starts the launcher activity of AutoJs6 (no force-stop: it would turn off its accessibility service), runs the
-         test class and prints PASS / FAIL per test with the case lines of the tag AutoJs6GutterLongPress; --shots saves
+run      starts the launcher activity of Idlefish6 (no force-stop: it would turn off its accessibility service), runs the
+         test class and prints PASS / FAIL per test with the case lines of the tag Idlefish6GutterLongPress; --shots saves
          the screenshots of the test, pulls them into WORK/shots and deletes them from the device.
 restore  reinstalls the saved APKs (install -r -d, install-multiple for splits), checks versionCode and base MD5, uninstalls
          the instrumentation package, deletes /data/local/tmp/probe-ace-gutter-* and reports whether the enabled
@@ -36,12 +36,12 @@ import sys
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-HOST = 'org.autojs.autojs6'
-PLUGIN = 'io.github.supermonster003.autojs6.plugin.ace.editor'
+HOST = 'com.taobao.idlefish.y'
+PLUGIN = 'io.github.supermonster003.idlefish6.plugin.ace.editor'
 TEST_PKG = HOST + '.test'
 RUNNER = TEST_PKG + '/androidx.test.runner.AndroidJUnitRunner'
-TEST_CLASS = 'org.autojs.autojs.ui.edit.editor.engine.EditorGutterLongPressDeviceTest'
-TAG = 'AutoJs6GutterLongPress'
+TEST_CLASS = 'com.taobao.idlefish.y.ui.edit.editor.engine.EditorGutterLongPressDeviceTest'
+TAG = 'Idlefish6GutterLongPress'
 REMOTE_PREFIX = '/data/local/tmp/probe-ace-gutter-'
 
 

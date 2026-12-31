@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.xlsx.api.** { *; }
--dontwarn org.autojs.plugin.xlsx.api.**
+-keep class com.taobao.idlefish.y.plugin.xlsx.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.xlsx.api.**

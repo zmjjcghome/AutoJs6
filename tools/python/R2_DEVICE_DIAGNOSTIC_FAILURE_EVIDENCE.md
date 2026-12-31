@@ -61,18 +61,18 @@ have completed, invoke the helper with the exact inputs used by that run:
 & tools/python/write-r2-device-diagnostic-failure-evidence.ps1 `
   -Serial QV710AF65F `
   -DiagnosticName r2-real-plugin-timeout-rebind `
-  -Selector 'org.autojs.autojs.python.PythonRuntimePluginRealIntegrationTest#timeoutKillsOldBinderThenExactRebindRunsFiniteRequestOnce' `
+  -Selector 'com.taobao.idlefish.y.python.PythonRuntimePluginRealIntegrationTest#timeoutKillsOldBinderThenExactRebindRunsFiniteRequestOnce' `
   -RunnerExitCode 1 `
   -FailureSummary 'Instrumentation returned a non-zero exit after provider timeout.' `
   -RawTranscript build/reports/python/diagnostics/r2-timeout-rebind.raw.log `
   -Artifact @(
-    'host=app/build/outputs/apk/app/debug/autojs6-v6.8.0-alpha7-arm64-v8a.apk',
+    'host=app/build/outputs/apk/app/debug/idlefish6-v6.8.0-alpha7-arm64-v8a.apk',
     'test=app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk',
-    'plugin=D:/idea-projects/AutoJs6-Plugin-Python-Runtime/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk'
+    'plugin=D:/idea-projects/Idlefish6-Plugin-Python-Runtime/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk'
   ) `
   -Source @(
     'runner=tools/python/run-r2-real-plugin-timeout-rebind-diagnostic.ps1',
-    'instrumentation=app/src/androidTest/java/org/autojs/autojs/python/PythonRuntimePluginRealIntegrationTest.kt'
+    'instrumentation=app/src/androidTest/java/com/taobao/idlefish/y/python/PythonRuntimePluginRealIntegrationTest.kt'
   ) `
   -MutationAttempted `
   -MutationObserved `

@@ -1,6 +1,6 @@
 """Checks on a device the late plugin openings of docs/memory/ROADMAP.md Q59 (a session the plugin opens after its script stopped).
 
-Usage: py -3.12 -I -u tools/memory/q59_late_open_check.py -s SERIAL --tag before|after [--cases gallery,yolo,mail,epub,autojs4]
+Usage: py -3.12 -I -u tools/memory/q59_late_open_check.py -s SERIAL --tag before|after [--cases gallery,yolo,mail,epub,idlefish4]
     [--steps 24] [--settle 40] [--yolo-model DIR] [--epub-chapters N] [--evidence DIR]
 
 Each case starts from a cold host (am force-stop, MainActivity) and runs scripts in it (pushed to /sdcard/Download/aj6-q59 and
@@ -13,7 +13,7 @@ Openings: gallery.view (a pushed PNG; the viewer Activity of 3-Maple Image may s
 model copied into the host's files with run-as), mail.connect (opens the plugin session only, no server), epub.open (a
 generated book of --epub-chapters chapters, default 3000, whose parsing in the plugin widens the window; the connections are
 counted on the EPUB plugin of PLUGINS, which must be the only one installed since the host selects among them), and for the
-AutoJs4 runtime an execution of a pushed script through ScriptEngineService, whose own engine is stopped (its forceStop
+Idlefish4 runtime an execution of a pushed script through ScriptEngineService, whose own engine is stopped (its forceStop
 only flags the stop; the admission deadline of 75 s, the other Q59 path, is not reachable).
 
 After the sweep the script waits --settle seconds (the connection pool unbinds idle plugins after 30 s) and counts the
@@ -45,18 +45,18 @@ DEVICE_DIR = "/sdcard/Download/aj6-q59"
 STAGING_DIR = "/data/local/tmp/aj6-q59"
 RESULT = "files/q59-result.json"
 YOLO_DIR = "files/q59-yolo"
-CASES = ("gallery", "yolo", "mail", "epub", "autojs4")
+CASES = ("gallery", "yolo", "mail", "epub", "idlefish4")
 PLUGINS = {
-    "gallery": "io.github.supermonster003.autojs6.plugin.three.maple.image",
-    "yolo": "io.github.supermonster003.autojs6.plugin.yolo.ncnn",
-    "mail": "io.github.supermonster003.autojs6.plugin.three.stamp.mail",
-    "epub": "io.github.supermonster003.autojs6.plugin.readium.epub.reader",
-    "autojs4": "io.github.supermonster003.autojs6.plugin.autojs4.runtime",
+    "gallery": "io.github.supermonster003.idlefish6.plugin.three.maple.image",
+    "yolo": "io.github.supermonster003.idlefish6.plugin.yolo.ncnn",
+    "mail": "io.github.supermonster003.idlefish6.plugin.three.stamp.mail",
+    "epub": "io.github.supermonster003.idlefish6.plugin.readium.epub.reader",
+    "idlefish4": "io.github.supermonster003.idlefish6.plugin.idlefish4.runtime",
 }
 YOLO_COMPONENT = PLUGINS["yolo"] + "/" + PLUGINS["yolo"] + ".provider.YoloProviderService"
-DEFAULT_YOLO_MODEL = REPO.parent / "AutoJs6-Plugin-Yolo-NCNN" / "fixtures" / "local" / "yolo11n"
+DEFAULT_YOLO_MODEL = REPO.parent / "Idlefish6-Plugin-Yolo-NCNN" / "fixtures" / "local" / "yolo11n"
 EPUB_SAMPLE = REPO / "app" / "src" / "androidTest" / "assets" / "runtime-epub" / "book.epub"
-AUTOJS4_DELAYS_MS = (0, 5, 10, 20, 40, 80, 160, 320, 640)
+IDLEFISH4_DELAYS_MS = (0, 5, 10, 20, 40, 80, 160, 320, 640)
 
 # The opening call of each case (`open()` returns what `close(it)` closes).
 OPENINGS = {
@@ -111,15 +111,15 @@ if (delay < 0) {
 }
 '''
 
-AUTOJS4_SCRIPT = r'''let out = new java.io.File(context.getApplicationContext().getFilesDir(), "q59-result.json").getPath();
+IDLEFISH4_SCRIPT = r'''let out = new java.io.File(context.getApplicationContext().getFilesDir(), "q59-result.json").getPath();
 let delay = __DELAY__;
 let state = { delay: delay };
 let save = () => files.write(out, JSON.stringify(state));
-let source = org.autojs.autojs.script.AutoJs4ScriptSource.forFile(new java.io.File(__TARGET__));
-let config = new org.autojs.autojs.execution.ExecutionConfig();
+let source = com.taobao.idlefish.y.script.Idlefish4ScriptSource.forFile(new java.io.File(__TARGET__));
+let config = new com.taobao.idlefish.y.execution.ExecutionConfig();
 config.setWorkingDirectory(source.getWorkingDirectory());
 let t0 = java.lang.System.nanoTime();
-let execution = org.autojs.autojs.AutoJs.getInstance().getScriptEngineService().execute(source, config);
+let execution = com.taobao.idlefish.y.Idlefish.getInstance().getScriptEngineService().execute(source, config);
 let engine = null;
 while ((engine = execution.getEngine()) == null && java.lang.System.nanoTime() - t0 < 5e9) java.lang.Thread.sleep(1);
 state.engineMs = (java.lang.System.nanoTime() - t0) / 1e6;
@@ -134,7 +134,7 @@ if (engine == null) {
 save();
 '''
 
-AUTOJS4_TARGET = "sleep(3000);\n"
+IDLEFISH4_TARGET = "sleep(3000);\n"
 
 
 def log(text=""):
@@ -275,10 +275,10 @@ def prepare(dev, app, case, args):
         if book != EPUB_SAMPLE:
             book.unlink()
         return {"__BOOK__": js(f"{DEVICE_DIR}/q59.epub")}
-    if case == "autojs4":
+    if case == "idlefish4":
         target = HERE / "__pycache__" / "q59-aj4.js"
         target.parent.mkdir(exist_ok=True)
-        target.write_text(AUTOJS4_TARGET, encoding="utf-8")
+        target.write_text(IDLEFISH4_TARGET, encoding="utf-8")
         dev.adb("push", str(target), f"{DEVICE_DIR}/q59-aj4.js", check=True)
         target.unlink()
         return {"__TARGET__": js(f"{DEVICE_DIR}/q59-aj4.js")}
@@ -324,8 +324,8 @@ def large_epub(chapters):
 
 
 def script_for(case, delay, subs):
-    if case == "autojs4":
-        source = AUTOJS4_SCRIPT
+    if case == "idlefish4":
+        source = IDLEFISH4_SCRIPT
     else:
         opening, closing = OPENINGS[case]
         source = SESSION_SCRIPT.replace("__OPEN__", opening).replace("__CLOSE__", closing)
@@ -348,14 +348,14 @@ def run_case(case, dev, app, args):
         result.note = f"{package} is not installed"
         return result
     try:
-        if case != "autojs4":
-            # A fresh plugin process (the AutoJs4 runtime is left alone: it carries an enabled accessibility service).
+        if case != "idlefish4":
+            # A fresh plugin process (the Idlefish4 runtime is left alone: it carries an enabled accessibility service).
             dev.shell(f"am force-stop {package}")
         app.start_main(cold=True)
         subs = prepare(dev, app, case, args)
         result.baseline = connections(dev, package)
-        if case == "autojs4":
-            delays = list(AUTOJS4_DELAYS_MS)
+        if case == "idlefish4":
+            delays = list(IDLEFISH4_DELAYS_MS)
         else:
             calibration = run_and_read(dev, app, f"q59-{case}-calibrate.js", script_for(case, -1, subs),
                                        lambda s: s.get("done"), timeout=180.0)
@@ -369,7 +369,7 @@ def run_case(case, dev, app, args):
             if state.get("error"):
                 raise walk.WalkError(f"delay {delay}: {state['error']}")
             time.sleep(2.5)
-            state["inside"] = case != "autojs4" and "returnedMs" not in state and "openError" not in state
+            state["inside"] = case != "idlefish4" and "returnedMs" not in state and "openError" not in state
             state["connections"] = connections(dev, package)
             result.runs.append(state)
         result.after_runs = connections(dev, package)
@@ -451,7 +451,7 @@ def main():
         "Tag": args.tag,
         "Date": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "Plugins": ", ".join(f"{c} {installed_version(dev, PLUGINS[c]) or 'not installed'}" for c in cases),
-        "Sweep": f"{args.steps} delays from 0 to 1.2 x the warm opening (AutoJs4: {', '.join(map(str, AUTOJS4_DELAYS_MS))} ms "
+        "Sweep": f"{args.steps} delays from 0 to 1.2 x the warm opening (Idlefish4: {', '.join(map(str, IDLEFISH4_DELAYS_MS))} ms "
                  f"after its engine exists), settle {args.settle:.0f} s",
         "EPUB book": f"generated, {args.epub_chapters} chapters" if args.epub_chapters > 0 else "runtime-epub sample",
     }

@@ -1,4 +1,4 @@
-# AutoJs6 Node.js Verification Gates
+# Idlefish6 Node.js Verification Gates
 
 Last reviewed: 2026-08-26.
 
@@ -16,13 +16,13 @@ No Node-specific task is attached to the default host preBuild chain.
 
 ## Plugin Checks
 
-Run from **AutoJs6-Plugin-NodeJs-Runtime**:
+Run from **Idlefish6-Plugin-NodeJs-Runtime**:
 
 ~~~powershell
 .\gradlew.bat verifyNodePluginExamples verifyNodeProjectWizard `
-  verifyAutoJs6NodeTypeDeclarations typeCheckNodeTypescriptSmoke --offline
+  verifyIdlefish6NodeTypeDeclarations typeCheckNodeTypescriptSmoke --offline
 .\gradlew.bat verifyNodeHostIntegration `
-  "-Pautojs.host.root=D:\idea-projects\AutoJs6" --offline
+  "-Pidlefish.host.root=D:\idea-projects\Idlefish6" --offline
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug --offline
 ~~~
 

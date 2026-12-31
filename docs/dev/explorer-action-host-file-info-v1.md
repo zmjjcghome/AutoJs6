@@ -4,7 +4,7 @@
 
 The host-file-information extension lets an authorized Explorer Action plugin enrich an existing
 host-owned file information dialog without replacing the dialog, its actions, or its fallback
-behavior. Its first consumer is APK Inspector: AutoJs6 renders its normal Android package fields
+behavior. Its first consumer is APK Inspector: Idlefish6 renders its normal Android package fields
 first, then may append a compact plugin report containing signature verification, manifest
 component exposure, permission groups, native ABIs, DEX counts, compatibility findings, and the
 source SHA-256.
@@ -71,7 +71,7 @@ plugin-supplied actions.
 
 ## Host fallback invariant
 
-AutoJs6 completes and renders its existing Android package analysis before requesting this optional
+Idlefish6 completes and renders its existing Android package analysis before requesting this optional
 extension. The additional table row starts as `GONE` and becomes visible only after a validated
 success. The original format, label, package name, version, installed version, components, file
 size, signature scheme, SDK, installation exception, icon, Install button, Manifest button, Cancel

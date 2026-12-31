@@ -2,8 +2,8 @@
 
 ## Purpose
 
-The speech plugin (`AutoJs6-Plugin-Three-Macaw-Speech`, display name 3-Macaw Speech) gives AutoJs6 offline speech
-recognition, voice activity detection, wake words and neural speech synthesis on top of sherpa-onnx. AutoJs6 offers it
+The speech plugin (`Idlefish6-Plugin-Three-Macaw-Speech`, display name 3-Macaw Speech) gives Idlefish6 offline speech
+recognition, voice activity detection, wake words and neural speech synthesis on top of sherpa-onnx. Idlefish6 offers it
 as the global script object `speech` (alias `$speech`); the host keeps no recognition or synthesis of its own.
 
 Division of work (plugin roadmap D3, D6, D20, D22):
@@ -15,7 +15,7 @@ Division of work (plugin roadmap D3, D6, D20, D22):
 - Synthesis for playback goes through the system TTS engine the plugin registers: `speech.speak` is the host `tts` with
   the engine fixed to the plugin package. The Binder contract adds synthesis to a file with progress and cancellation.
 
-The contract lives in the host module `plugin-api/speech-api` (package `org.autojs.plugin.speech.api`); its literals
+The contract lives in the host module `plugin-api/speech-api` (package `com.taobao.idlefish.y.plugin.speech.api`); its literals
 are frozen by `SpeechContractTest` and its transaction order by `SpeechAidlOrderTest`. The host client is
 `core/plugin/speech` (`SpeechPluginHost`, `SpeechSessionProxy`, `SpeechErrorMapper`), the script object
 `runtime/api/augment/speech` (`Speech`, `SpeechModels`, `SpeechSession`, `SpeechWakeSession`).
@@ -28,11 +28,11 @@ offline analyses (diarization, language identification, audio tagging) without c
 
 | Item | Value |
 | --- | --- |
-| Capability service | action `org.autojs.plugin.SPEECH`, category `speech` |
-| Info service | action `org.autojs.plugin.INFO`, category `three-macaw-speech` |
-| Permission | `org.autojs.permission.PLUGIN` (signature) on every exported entry |
+| Capability service | action `com.taobao.idlefish.y.plugin.SPEECH`, category `speech` |
+| Info service | action `com.taobao.idlefish.y.plugin.INFO`, category `three-macaw-speech` |
+| Permission | `com.taobao.idlefish.y.permission.PLUGIN` (signature) on every exported entry |
 | Identity | id `three-macaw-speech`, engine `speech`, variant `default` |
-| Package | `io.github.supermonster003.autojs6.plugin.three.macaw.speech` |
+| Package | `io.github.supermonster003.idlefish6.plugin.three.macaw.speech` |
 
 Any package that answers the capability query with engine `speech` and variant `default` may be selected; the Plugin
 Center lists the official package once, under its INFO identity, and probes it through the capability service.
@@ -78,7 +78,7 @@ call: the engine is an ordinary Android `TextToSpeechService` that `tts` and `sp
 Every binding to the capability service carries `BIND_AUTO_CREATE | BIND_ALLOW_ACTIVITY_STARTS |
 BIND_INCLUDE_CAPABILITIES | BIND_IMPORTANT` (`BIND_INCLUDE_CAPABILITIES` from API 29, `BIND_ALLOW_ACTIVITY_STARTS` from
 API 34; `AidlPluginHost.bindFlags`), so the plugin process inherits the host's while-in-use capabilities such as the
-microphone (roadmap D22) and, while AutoJs6 is visible, may start an activity of its own to start its microphone
+microphone (roadmap D22) and, while Idlefish6 is visible, may start an activity of its own to start its microphone
 foreground service (plugin roadmap P3.1). Sessions and operations hold a dedicated binding for their whole life; short
 calls use the pooled binding that idles out after 30 seconds. See "Background microphone" for what the two flags cover.
 
@@ -208,7 +208,7 @@ eight methods after `refreshCatalog`; `SpeechAidlOrderTest` freezes all 22.
   leaves no file at the script's path.
 - A session belongs to the host that opened it. The plugin links to the death of the callback Binder and ends the
   session (releasing the microphone and its foreground service) when the host process dies; 3-Macaw Speech stopped
-  recording within 0.32 to 0.48 seconds of a killed AutoJs6 (plugin roadmap P3.1). The host links to the death of the
+  recording within 0.32 to 0.48 seconds of a killed Idlefish6 (plugin roadmap P3.1). The host links to the death of the
   session Binder and turns the death of the plugin process into one `error` (`SESSION_CLOSED`) and `end` (`error`).
 - The plugin has one microphone: at most one microphone session (dictation or wake) runs in the whole plugin, whichever
   host opened it, and a second one fails with `SESSION_BUSY` instead of waiting. External PCM sessions do not use the
@@ -292,7 +292,7 @@ at once with `cancelled`; both are idempotent. `feed` on a microphone session th
 `onWarning` never ends a session. Besides `hotwords` a model ignores, it reports with `PERMISSION_DENIED` that the
 microphone is silenced (Android hands the plugin all zero samples) or that the microphone foreground service was refused
 (see "Background microphone"). The session keeps running: the audio comes back when the plugin holds the microphone
-capability again, for instance when AutoJs6 returns to the foreground, and `timeoutMillis` may end the session in the
+capability again, for instance when Idlefish6 returns to the foreground, and `timeoutMillis` may end the session in the
 meantime. A missing `RECORD_AUDIO` permission is not a warning: `openSession` and `openWakeSession` fail with
 `PERMISSION_DENIED` (see "Error codes").
 
@@ -393,14 +393,14 @@ version 3", `MICROPHONE_BUSY` (another app records) among them. The script sees 
 
 The user grants the microphone permission in the plugin. Until its home screen does (plugin roadmap P5.1), 3-Macaw
 Speech opens the system dialog from `MicrophonePermissionActivity`
-(`io.github.supermonster003.autojs6.plugin.three.macaw.speech/.service.MicrophonePermissionActivity`, exported behind
-`org.autojs.permission.PLUGIN`, which AutoJs6 holds and adb does not), and the message of `PERMISSION_DENIED` names that
+(`io.github.supermonster003.idlefish6.plugin.three.macaw.speech/.service.MicrophonePermissionActivity`, exported behind
+`com.taobao.idlefish.y.permission.PLUGIN`, which Idlefish6 holds and adb does not), and the message of `PERMISSION_DENIED` names that
 component. A script opens it with `app.startActivity`, for instance:
 
 ```js
 app.startActivity({
-    packageName: 'io.github.supermonster003.autojs6.plugin.three.macaw.speech',
-    className: 'io.github.supermonster003.autojs6.plugin.three.macaw.speech.service.MicrophonePermissionActivity',
+    packageName: 'io.github.supermonster003.idlefish6.plugin.three.macaw.speech',
+    className: 'io.github.supermonster003.idlefish6.plugin.three.macaw.speech.service.MicrophonePermissionActivity',
 });
 ```
 
@@ -413,13 +413,13 @@ The plugin records in its own process. Android lets a process record only while 
 when it is the top app, when it runs a foreground service of type `microphone`, or when a client that holds the
 capability binds it with `BIND_INCLUDE_CAPABILITIES` (API 29+). A process without it reads silenced audio (all zero
 samples; `AudioRecordingConfiguration.isClientSilenced()` from API 29). The host binds with
-`BIND_INCLUDE_CAPABILITIES`, so the plugin records whenever AutoJs6 itself may: while AutoJs6 is visible, and while it
+`BIND_INCLUDE_CAPABILITIES`, so the plugin records whenever Idlefish6 itself may: while Idlefish6 is visible, and while it
 holds a microphone capability of its own (a bound accessibility service or a foreground service of type `microphone`).
 
-Measured on 2026-10-16 with `test-apps/speech-provider-conformance/run_microphone_probe.py` (AutoJs6 without a
+Measured on 2026-10-16 with `test-apps/speech-provider-conformance/run_microphone_probe.py` (Idlefish6 without a
 foreground service; `procState/capability` of host and plugin process in brackets):
 
-| Device | AutoJs6 accessibility service | Foreground | Background (HOME) | Screen off |
+| Device | Idlefish6 accessibility service | Foreground | Background (HOME) | Screen off |
 | --- | --- | --- | --- | --- |
 | Sony XQ-AT72, API 31 | bound | audio | audio (both `5/LCMN`) | audio (both `6/LCMN`) |
 | OnePlus OPD2413, API 35 | off | audio (`2` / `3`, `LCMNFUA`) | silenced (both `15`, none) | silenced |
@@ -429,11 +429,11 @@ The plugin process always carried the host's capability, and nothing more. API 3
 
 ### The plugin's microphone foreground service
 
-The inherited capability ends when AutoJs6 leaves the foreground. 3-Macaw Speech therefore starts a foreground service
+The inherited capability ends when Idlefish6 leaves the foreground. 3-Macaw Speech therefore starts a foreground service
 of type `microphone` (with a recording notification) when a microphone session opens and stops it when the session
 ends (plugin roadmap P3.1, appendix D Q5 (a)). Android lends that service the microphone only if it starts while the
-plugin may record, that is while AutoJs6 is visible or holds the capability itself; from then on the session keeps
-recording with AutoJs6 in the background or the screen off.
+plugin may record, that is while Idlefish6 is visible or holds the capability itself; from then on the session keeps
+recording with Idlefish6 in the background or the screen off.
 
 - Up to API 33 the plugin starts the service from its bound process.
 - From API 34 Android refuses a `microphone` foreground service to a process that is only bound by the visible host
@@ -441,14 +441,14 @@ recording with AutoJs6 in the background or the screen off.
   `MicrophoneStartActivity` instead, is visible for a moment and starts the service from there (directly, if the
   activity did not come up within 1.5 seconds). Android lets a process in the background open an activity only for a
   visible client that bound it with `BIND_ALLOW_ACTIVITY_STARTS`, so the host binds with that flag from API 34;
-  without it the activity is blocked (`BAL_BLOCK`) and the session is silenced as soon as AutoJs6 leaves the foreground.
-- A session opened while AutoJs6 is already in the background without a capability cannot gain one: the service starts
+  without it the activity is blocked (`BAL_BLOCK`) and the session is silenced as soon as Idlefish6 leaves the foreground.
+- A session opened while Idlefish6 is already in the background without a capability cannot gain one: the service starts
   without the microphone (API 33) or is refused (API 34+). The session opens all the same and reports `warning`
-  `PERMISSION_DENIED`. Scripts that listen in the background therefore open the session while AutoJs6 is visible, or
-  while the AutoJs6 accessibility service is bound.
+  `PERMISSION_DENIED`. Scripts that listen in the background therefore open the session while Idlefish6 is visible, or
+  while the Idlefish6 accessibility service is bound.
 
-Measured with `py .python/device_host_scripts.py listen <serial>` of the plugin repository (an AutoJs6 script opens
-`speech.listen` while AutoJs6 is visible, a speaker plays speech, 10 seconds each in the foreground, in the background
+Measured with `py .python/device_host_scripts.py listen <serial>` of the plugin repository (an Idlefish6 script opens
+`speech.listen` while Idlefish6 is visible, a speaker plays speech, 10 seconds each in the foreground, in the background
 (HOME) and with the screen off; `procState/capability` of the plugin process in brackets):
 
 | Device | Foreground | Background (HOME) | Screen off |
@@ -463,7 +463,7 @@ Measured with `py .python/device_host_scripts.py listen <serial>` of the plugin 
 The two API 35 rows ran on 2026-10-16 with the host build 5456 that binds with `BIND_ALLOW_ACTIVITY_STARTS`: the
 microphone foreground service was in the foreground in all three phases, no activity start of the plugin was blocked
 and no `warning` arrived. Before the flag the activity was blocked (`BAL_BLOCK`, caller `BOUND_TOP`) on both. A session
-the OnePlus opened 6 seconds after AutoJs6 went HOME (`device_host_scripts.py late`) still had its activity blocked and
+the OnePlus opened 6 seconds after Idlefish6 went HOME (`device_host_scripts.py late`) still had its activity blocked and
 its service refused; it reported `warning` `PERMISSION_DENIED` for the refusal and for the silenced audio and ran
 silenced until `maxDuration`.
 
@@ -839,23 +839,23 @@ plugin.
 build with every host change of the speech plugin, up to commit `11f75efbe` (`VERSION_BUILD` 3804 + 1652; the P1.3
 temporary value was 5451, the build that first shipped this module).
 Contract version 2 (plugin roadmap P8.3) adds the eight methods, `speechMaxContractVersion` and `speech.speaker` to the
-host for AutoJs6 6.8.0; `SpeechContractTest`, `SpeechAidlOrderTest`, `SpeechScriptArgumentsTest` and
+host for Idlefish6 6.8.0; `SpeechContractTest`, `SpeechAidlOrderTest`, `SpeechScriptArgumentsTest` and
 `AugmentDelegatingModulesTest` cover them. 3-Macaw Speech 1.3.0 implements the feature `speaker`; the minimum host stays
 5456 (plugin roadmap D122), since the negotiation above keeps every other pairing working.
 Plugin roadmap P8.4 defines the keys of `diarizeFile`, `detectLanguage` and `tagAudio` and adds `speech.diarize`,
 `speech.detectLanguage` and `speech.tag` (with their `Async` forms); `SpeechContractTest`, `SpeechScriptArgumentsTest`
 and `SpeechAnalysisHostTest` cover them, and 3-Macaw Speech 1.3.0 implements the three features.
 Contract version 3 (plugin roadmap P11.1) adds the seven methods, `ISpeechResidentObserver`, the options `keepLoaded`
-and `background`, the three error codes, `speech.prepare`, `speech.release` and `speech.resident` to the host for AutoJs6
+and `background`, the three error codes, `speech.prepare`, `speech.release` and `speech.resident` to the host for Idlefish6
 6.8.1; `SpeechContractTest`, `SpeechAidlOrderTest`, `SpeechContractV3HostTest` and `SpeechScriptArgumentsV3Test` cover
 them. 3-Macaw Speech 1.6.0 speaks version 3 from P11.1 on and declares the features as P11.2 and P11.3 implement them;
 until then it answers the new methods and options with `FEATURE_UNAVAILABLE`.
 Plugin roadmap P15.3 adds the feature `speechTimestamps`, the option `timestamps` and the keys `wordOffsets`,
-`wordStarts` and `wordEnds` (with the `words` of the script results) to the host for AutoJs6 6.8.1 and to 3-Macaw
+`wordStarts` and `wordEnds` (with the `words` of the script results) to the host for Idlefish6 6.8.1 and to 3-Macaw
 Speech 1.7.0.
 Plugin roadmap P15.4 adds the code `MICROPHONE_BUSY`, the features `speechPause` and `speechAutoYield`, the methods
 `ISpeechSession.pause` / `resume` and `ISpeechPlugin.setResidentPaused`, the keys `autoYield`, `paused` and `holder`, the
 pause reasons `script` and `app`, `SpeechWakeSession.pause()` / `resume()` and `speech.resident.pause()` / `resume()` /
-`paused` to the host for AutoJs6 6.8.1 and to 3-Macaw Speech 1.7.0; `SpeechContractTest`, `SpeechAidlOrderTest`,
+`paused` to the host for Idlefish6 6.8.1 and to 3-Macaw Speech 1.7.0; `SpeechContractTest`, `SpeechAidlOrderTest`,
 `SpeechMicrophoneHostTest` and `SpeechScriptArgumentsMicrophoneTest` cover the host side. The minimum host stays as it
 is (D281).

@@ -29,7 +29,7 @@
 
 最终共 33 项. 四组分别检查私有脚本无存储授权启动、取消不执行、未授权返回不执行、授权后实际共享文件读写、缺少权限时保留隐藏项目入口、Log 入口复核授权并恢复隐藏配置、设置页运行脚本、Manifest 缺少权限时停止. 两组 API 37 都在系统设置授权后杀掉后台应用进程, 返回后仅产生一次新的成功回执.
 
-测试通过普通 `am start` 进入真实 Activity, 不在 instrumentation 内执行存储脚本, 未启用 `no-isolated-storage`. 共享文件使用专用 `/sdcard/Download/autojs6-sdk37-storage-*.txt`, 脚本必须读回初始内容并写入新内容; 私有回执位于 `files/storage-result.jsonl`, 更新项目 assets 不会覆盖该文件. XML 和实际文件结果分别证明 UI 与执行结果.
+测试通过普通 `am start` 进入真实 Activity, 不在 instrumentation 内执行存储脚本, 未启用 `no-isolated-storage`. 共享文件使用专用 `/sdcard/Download/idlefish6-sdk37-storage-*.txt`, 脚本必须读回初始内容并写入新内容; 私有回执位于 `files/storage-result.jsonl`, 更新项目 assets 不会覆盖该文件. XML 和实际文件结果分别证明 UI 与执行结果.
 
 另有 `SharedStorageBuildConfigDeviceTest` 在 API 24 / 37 的正常 target 29 inrt 上各通过 3/3, 共 6 个 JUnit 用例. 验证旧项目默认值、显式 true / false 的项目与远程 JSON 往返、打包配置保存 / 导入 / 导出及固定字段策略. 逐方法核对开始和成功状态, 未跳过或重复计数.
 
@@ -56,10 +56,10 @@ target 37 / API 37 的私有脚本完成过一次真实模拟器重启, 重启�
 
 - 主仓库正常宿主 / inrt 的 debug、release 及 inrt AndroidTest assemble 成功; 最终常规构建 3m 36s, 修正配置测试后的 AndroidTest 增量构建 11s. target 37 debug 覆盖构建成功, 仅用于诊断. 最终四个 APK 经 aapt2 / apksigner 核对, target 为宿主 36 / inrt 29, 签名均为原签名 `31a681fc...ae4c213`; 完整 SHA-256 在 JSON 中.
 - assemble 触发 native page alignment 检查并通过. 已知 `RemoveWorkManagerInitializer` Fatal Lint 仍存在, 当前构建配置未因此中断; 不宣称完整 Lint 通过.
-- Documentation 的 QA / progress 已更新, 执行 `auto-generate-for-autojs6.bat --dry-run` 与正式 `--verify-offline`, 生成 129 个模块, 同步 QA / progress / 搜索索引三个资产. Markdown normalize 与生成器 `--check` 通过. 文档版本 6.8.0 / 68.
+- Documentation 的 QA / progress 已更新, 执行 `auto-generate-for-idlefish6.bat --dry-run` 与正式 `--verify-offline`, 生成 129 个模块, 同步 QA / progress / 搜索索引三个资产. Markdown normalize 与生成器 `--check` 通过. 文档版本 6.8.0 / 68.
 - Offline Docs 为 6.8.1 / build 41, 10 语言 changelog 与生成文档已同步; 2 个单元测试通过. 最终 debug / release 构建及 `verifyOfflineDocsApks` 通过, 185 个文档资产共 10615957 bytes, 内容摘要 `08b023de666f31777014efda5e3e00f857ef2d8498a56a787bccd766bd080472`.
 - `aj6dts.bat -Publish` 执行本地声明生成、TypeScript 验证和复制, 没有 npm 发布. 声明包版本 4.13.0, 新增 LaunchConfig 属性及 getter / setter; 资源和 libraries 声明同步当前构建产物, 包括前轮 Media3 后的依赖闭包. 该仓库没有独立 build 字段. 两仓 `aj6-int-*` 已按文本逐个核对一致, 无需修改内容.
-- Ace Editor 为 1.4.0 / build 93, 10 语言 changelog 和生成文档已同步. 执行 `generateAutoJs6LspDeclarations`, 生成结果无需额外 LSP 文件差异. 31 个测试 suite 共 167 项通过, debug / release 构建及 native 对齐通过. 未升级这两个插件自身的 Gradle 工具链, 未将本地构建计作 Q6 独立版本已经发布.
+- Ace Editor 为 1.4.0 / build 93, 10 语言 changelog 和生成文档已同步. 执行 `generateIdlefish6LspDeclarations`, 生成结果无需额外 LSP 文件差异. 31 个测试 suite 共 167 项通过, debug / release 构建及 native 对齐通过. 未升级这两个插件自身的 Gradle 工具链, 未将本地构建计作 Q6 独立版本已经发布.
 
 关联仓库本地提交: Documentation `f14dde4`, Offline Docs `806f852`, TypeScript Declarations `0d8d683`, Ace Editor `4f99d9b`. 插件 build 41 / 93 与提交后的 HEAD 计数一致, 四仓工作区在提交后干净.
 

@@ -5,13 +5,13 @@ Usage: py -3.12 -I tools/mediastudio/device_microphone_permission_check.py -s SE
        py -3.12 -I tools/mediastudio/device_microphone_permission_check.py -s SERIAL --state DIR run --runtime rhino|node|bun --expect allow|deny|granted [--method video]
        py -3.12 -I tools/mediastudio/device_microphone_permission_check.py -s SERIAL --state DIR restore
 
-- status: whether AutoJs6 (user 0) holds RECORD_AUDIO, with its permission flags.
+- status: whether Idlefish6 (user 0) holds RECORD_AUDIO, with its permission flags.
 - revoke: saves the state of RECORD_AUDIO into --state (once, so a second revoke keeps the original), revokes it and
   clears the user-set / user-fixed flags, so that Android shows its dialog again (revoking kills the host process).
-- run: records 2 s from the microphone with audio.record (Rhino; or the Node.js facade autojs6:audio in a project that
+- run: records 2 s from the microphone with audio.record (Rhino; or the Node.js facade idlefish6:audio in a project that
   declares media and media.recording; or Bun's host.audio with the grants mediastudio.control and
   screen.record.microphone, set for the run and restored afterwards) with the host launcher activity in the foreground.
-  Without the permission AutoJs6 shows the Android permission dialog, which the person running the check answers on the
+  Without the permission Idlefish6 shows the Android permission dialog, which the person running the check answers on the
   device: --expect allow (PASS when the recording is saved and the permission is granted afterwards), --expect deny
   (PASS when the call fails with PERMISSION_DENIED, the message points to Android settings and the permission stays
   denied); --expect granted runs with the permission already held (PASS when the recording is saved, no dialog).
@@ -25,12 +25,12 @@ installs and their restore are left to the caller (for example the 3-Slate Studi
 
 zh-CN: 在设备上检查 audio.record 的麦克风权限申请 (3-Slate Studio 路线图附录 D Q123 (b)).
 
-- status: AutoJs6 (用户 0) 是否持有 RECORD_AUDIO 及其权限标志.
+- status: Idlefish6 (用户 0) 是否持有 RECORD_AUDIO 及其权限标志.
 - revoke: 把 RECORD_AUDIO 的状态存入 --state (只存一次, 第二次 revoke 保留原状态), 撤销该权限并清除 user-set / user-fixed 标志, 使
   Android 再次显示对话框 (撤销会结束宿主进程).
 - run: 在宿主启动器活动位于前台时用 audio.record 录 2 秒麦克风 (Rhino; 或在声明 media 与 media.recording 的项目中用 Node.js 门面
-  autojs6:audio; 或 Bun 的 host.audio, 授权 mediastudio.control 与 screen.record.microphone 只在本次运行时设置, 之后还原). 缺少权限时
-  AutoJs6 弹出 Android 权限对话框, 由运行检查的人在设备上作答: --expect allow (录音已保存且之后已获得权限为 PASS), --expect deny
+  idlefish6:audio; 或 Bun 的 host.audio, 授权 mediastudio.control 与 screen.record.microphone 只在本次运行时设置, 之后还原). 缺少权限时
+  Idlefish6 弹出 Android 权限对话框, 由运行检查的人在设备上作答: --expect allow (录音已保存且之后已获得权限为 PASS), --expect deny
   (调用失败于 PERMISSION_DENIED, 消息指引到系统设置且权限仍未授予为 PASS); --expect granted 在已持有权限时运行 (录音已保存且无对话框为 PASS).
   --method video (仅 Rhino, Q130 (a)) 先调用 images.requestScreenCapture (Android 的屏幕捕获对话框, 同样在设备上确认), 再用
   video.record({audio: 'microphone'}) 录制; allow 还要求有音轨.
@@ -223,7 +223,7 @@ def cmd_run(args):
         print(f"WAIT {runtime}: confirm the screen capture dialog on {serial} first", flush=True)
     if expect != "granted":
         answer = "Allow (While using the app)" if expect == "allow" else "Deny (Don't allow)"
-        print(f"WAIT {runtime}: answer the microphone permission dialog of AutoJs6 on {serial} with {answer}", flush=True)
+        print(f"WAIT {runtime}: answer the microphone permission dialog of Idlefish6 on {serial} with {answer}", flush=True)
     saved = None
     try:
         if runtime == "bun":

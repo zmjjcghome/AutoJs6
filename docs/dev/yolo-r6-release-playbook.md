@@ -5,10 +5,10 @@ TEST-SIGNED APK 或单台设备结果写成完整生产发布结论。
 
 ## 1. 固定身份与首发范围
 
-- Host application ID：`org.autojs.autojs6`。
-- Provider application ID：`io.github.supermonster003.autojs6.plugin.yolo.ncnn`。
+- Host application ID：`com.taobao.idlefish.y`。
+- Provider application ID：`io.github.supermonster003.idlefish6.plugin.yolo.ncnn`。
 - Provider service：
-  `io.github.supermonster003.autojs6.plugin.yolo.ncnn.provider.YoloProviderService`。
+  `io.github.supermonster003.idlefish6.plugin.yolo.ncnn.provider.YoloProviderService`。
 - Host 和 Provider 必须由同一个经发布负责人确认的生产证书签发。受控 producer 会读取
   授权的 `sign.properties` 与 JKS，但不打印、记录或通过命令行传递 alias/password，并在
   finally 中删除临时副本；publishable/recovery consumer 只接收证书 SHA-256 指纹和

@@ -169,8 +169,8 @@ function describeAliases() {
 // ScriptSurfaceGateTest (roadmap P6.2) runs everything above this line on the JVM, with its own part instead of the
 // rest of the script (no files / device there, and the subtrees of global itself and of the same $ aliases not repeated).
 let snapshot = {
-    versionName: String(autojs.versionName),
-    versionCode: Number(autojs.versionCode),
+    versionName: String(idlefish.versionName),
+    versionCode: Number(idlefish.versionCode),
     device: String(device.brand) + " " + String(device.model) + " API " + String(device.sdkInt),
     keysOrder: Object.keys(global),
     aliases: {},

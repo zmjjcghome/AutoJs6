@@ -45,7 +45,7 @@ import device_store_check as base  # noqa: E402
 REMOTE_DIR = "/sdcard/Download/aj6-auto-backup-check"
 NOTIFICATION = re.compile(r"pkg=" + re.escape(base.PACKAGE) + r" user=\S+ id=3061\b")
 PHASES = ["prepare", "operation", "periodic", "notify", "change-start", "change-verify", "restore"]
-CHANGE_PREFIX = "autojs6-settings-auto-change-"
+CHANGE_PREFIX = "idlefish6-settings-auto-change-"
 
 
 def js(value):

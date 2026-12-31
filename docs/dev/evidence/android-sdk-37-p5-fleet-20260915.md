@@ -59,7 +59,7 @@
 ## 4. APK-Builder-Template (P5.2)
 
 - `41f06fd`: SDK 37 / 37, `VERSION_BUILD` / `PLUGIN_VERSION_BUILD` 44, 十语 changelog 追加到未发布的 v1.0.3 (与 `ce6dfd9` 的 resources.arsc 修复、`35846fb` 的开关移除同一版本); `.github/workflows/build-from-runtime-kit.yml` 在 zipalign 记录之后用 `aapt dump badging` 断言 kit 的 `template.apk` `targetSdkVersion` 等于 `version.properties` 的 `TARGET_SDK_VERSION`. 插件测试与 `scripts/` 无 targetSdk 硬编码 (P3.4 已核).
-- 本地门禁: `generate_markdown.py` / `--check` / `check_repository.py --pending-commit` / `:app:assembleDebug :app:testDebugUnitTest` 通过; `:app:assembleRelease -Pautojs.apkBuilder.templatePlugin.runtimeKitDir=<5280 universal kit>` 产物 badging `targetSdkVersion 37`, 内嵌 `assets/runtime-kit/template.apk` 为 inrt 5280 target 37.
+- 本地门禁: `generate_markdown.py` / `--check` / `check_repository.py --pending-commit` / `:app:assembleDebug :app:testDebugUnitTest` 通过; `:app:assembleRelease -Pidlefish.apkBuilder.templatePlugin.runtimeKitDir=<5280 universal kit>` 产物 badging `targetSdkVersion 37`, 内嵌 `assets/runtime-kit/template.apk` 为 inrt 5280 target 37.
 - AVD: 覆盖安装该发布包 (installed targetSdk 37) 后 `run_packaged_examples.py` 三个示例全部 PASS (`android-sdk-37-p5-apk-builder-examples-20260915.md` / `-results-20260915.json`).
 
 ## 5. 工具与命令

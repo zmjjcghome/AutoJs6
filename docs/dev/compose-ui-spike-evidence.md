@@ -8,9 +8,9 @@ the script-facing `compose` API. P0.3 / Q1 was decided on 2026-10-02; the histor
 - Plugin baseline: `master@3af9f57`, 1.0.0 / 6. Measurements below used build 6 with the P0.2 changes.
 - Host baseline: `e86186920d`, 6.8.0 / 5309. The original host worktree had unrelated uncommitted
   inspector, terminal, package parser and documentation changes. None were changed or staged here.
-- Host changes live in the separate `AutoJs6-ComposeUi-Spike` worktree, branch `spike/compose-ui-p0`.
-  `-PcomposeUiSpike=true` builds package `org.autojs.autojs6.compose.spike`, with separate providers,
-  preferences and test package. Existing AutoJs6 installations were not replaced.
+- Host changes live in the separate `Idlefish6-ComposeUi-Spike` worktree, branch `spike/compose-ui-p0`.
+  `-PcomposeUiSpike=true` builds package `com.taobao.idlefish.y.compose.spike`, with separate providers,
+  preferences and test package. Existing Idlefish6 installations were not replaced.
 - `plugin-api/compose-ui-api` builds a release AAR with no Compose dependency. The `api.spike`
   package and contract version -1 explicitly distinguish it from the future V1 API.
   SHA-256: `c39b0cc59834d1b9e98d7b2fdde5b8184eae7ff9fe8ff2d32a843f53a44ca437`.
@@ -97,7 +97,7 @@ declared methods. Signed distribution and 16 KB native alignment use appendDiges
 
 Final metadata build 7 was rechecked before committing: the release plugin passed all 5 host
 probe tests again on both devices. The local signed artifact is
-`releases/autojs6-plugin-compose-ui-v1.0.0-f7a437db.apk` (1,459,210 bytes). Build-7 debug APK is
+`releases/idlefish6-plugin-compose-ui-v1.0.0-f7a437db.apk` (1,459,210 bytes). Build-7 debug APK is
 9,223,166 bytes. JVM tests: 24 passed. Lint debug: no issues. Lint release: zero errors, three
 unused identity-resource warnings (plugin_engine / plugin_id / plugin_variant, referenced by
 contract tests). Native inventory, signature, CRC32 and 16 KB alignment gates passed.
@@ -110,16 +110,16 @@ Plugin (from this repository):
 ```powershell
 py .python/generate_markdown.py --check
 py .python/generate_launcher_icons.py --check
-.\gradlew.bat '-Pautojs.gradle.build.number.auto.increment.enabled=false' '-Pautojs.gradle.build.time.update.enabled=false' :app:testDebugUnitTest :app:verifySharedClasspath :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug :app:lintRelease :app:appendDigestToReleasedFiles
-py .python/verify_apk_classpath.py app/build/outputs/apk/debug/autojs6-plugin-compose-ui-v1.0.0.apk app/build/outputs/apk/release/autojs6-plugin-compose-ui-v1.0.0.apk
+.\gradlew.bat '-Pidlefish.gradle.build.number.auto.increment.enabled=false' '-Pidlefish.gradle.build.time.update.enabled=false' :app:testDebugUnitTest :app:verifySharedClasspath :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug :app:lintRelease :app:appendDigestToReleasedFiles
+py .python/verify_apk_classpath.py app/build/outputs/apk/debug/idlefish6-plugin-compose-ui-v1.0.0.apk app/build/outputs/apk/release/idlefish6-plugin-compose-ui-v1.0.0.apk
 ```
 
 Host (from the isolated worktree):
 
 ```powershell
-.\gradlew.bat '-PcomposeUiSpike=true' '-Pautojs.gradle.build.number.auto.increment.enabled=false' '-Pautojs.gradle.build.time.update.enabled=false' :plugin-api:compose-ui-api:assembleRelease :app:verifyComposeUiSharedClasspath :app:assembleAppDebug :app:assembleAppDebugAndroidTest
-adb -s <serial> shell appops set org.autojs.autojs6.compose.spike SYSTEM_ALERT_WINDOW allow
-adb -s <serial> shell am instrument -w -r -e class org.autojs.autojs.core.plugin.compose.ComposeUiSpikeDeviceTest org.autojs.autojs6.compose.spike.test/androidx.test.runner.AndroidJUnitRunner
+.\gradlew.bat '-PcomposeUiSpike=true' '-Pidlefish.gradle.build.number.auto.increment.enabled=false' '-Pidlefish.gradle.build.time.update.enabled=false' :plugin-api:compose-ui-api:assembleRelease :app:verifyComposeUiSharedClasspath :app:assembleAppDebug :app:assembleAppDebugAndroidTest
+adb -s <serial> shell appops set com.taobao.idlefish.y.compose.spike SYSTEM_ALERT_WINDOW allow
+adb -s <serial> shell am instrument -w -r -e class com.taobao.idlefish.y.core.plugin.compose.ComposeUiSpikeDeviceTest com.taobao.idlefish.y.compose.spike.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 Install the matching ABI host APK, the host test APK and one plugin variant first. Tests use their
@@ -209,14 +209,14 @@ the real foreground Activity/process state and instrumented assertions.
 Host reproduction (after installing the matching ABI host, test APK and plugin):
 
 ```powershell
-.\gradlew.bat '-PcomposeUiSpike=true' '-Pautojs.gradle.build.number.auto.increment.enabled=false' '-Pautojs.gradle.build.time.update.enabled=false' :app:verifyComposeUiSharedClasspath :app:testAppDebugUnitTest --tests org.autojs.autojs.core.plugin.compose.ComposeUiSharedClasspathTest --tests org.autojs.autojs.core.plugin.center.PluginDefaultEnabledPolicyTest --tests org.autojs.autojs.core.plugin.center.PluginNativeAlignmentPolicyTest --tests org.autojs.autojs.ui.explorer.ExplorerViewStateLifecyclePolicyTest :app:assembleAppDebug :app:assembleAppDebugAndroidTest :app:assembleAppRelease
+.\gradlew.bat '-PcomposeUiSpike=true' '-Pidlefish.gradle.build.number.auto.increment.enabled=false' '-Pidlefish.gradle.build.time.update.enabled=false' :app:verifyComposeUiSharedClasspath :app:testAppDebugUnitTest --tests com.taobao.idlefish.y.core.plugin.compose.ComposeUiSharedClasspathTest --tests com.taobao.idlefish.y.core.plugin.center.PluginDefaultEnabledPolicyTest --tests com.taobao.idlefish.y.core.plugin.center.PluginNativeAlignmentPolicyTest --tests com.taobao.idlefish.y.ui.explorer.ExplorerViewStateLifecyclePolicyTest :app:assembleAppDebug :app:assembleAppDebugAndroidTest :app:assembleAppRelease
 # API 24 test fixture only:
-adb -s <serial> shell pm grant org.autojs.autojs6.compose.spike android.permission.READ_EXTERNAL_STORAGE
-adb -s <serial> shell pm grant org.autojs.autojs6.compose.spike android.permission.WRITE_EXTERNAL_STORAGE
+adb -s <serial> shell pm grant com.taobao.idlefish.y.compose.spike android.permission.READ_EXTERNAL_STORAGE
+adb -s <serial> shell pm grant com.taobao.idlefish.y.compose.spike android.permission.WRITE_EXTERNAL_STORAGE
 # API 33 test fixture only:
-adb -s <serial> shell pm grant org.autojs.autojs6.compose.spike android.permission.POST_NOTIFICATIONS
-adb -s <serial> shell appops set org.autojs.autojs6.compose.spike SYSTEM_ALERT_WINDOW allow
-adb -s <serial> shell am instrument -w -r -e class org.autojs.autojs.core.plugin.compose.ComposeUiSpikeDeviceTest,org.autojs.autojs.ui.main.drawer.DrawerLifecycleInstrumentationTest,org.autojs.autojs.core.plugin.center.PluginCenterPresentationDeviceTest org.autojs.autojs6.compose.spike.test/androidx.test.runner.AndroidJUnitRunner
+adb -s <serial> shell pm grant com.taobao.idlefish.y.compose.spike android.permission.POST_NOTIFICATIONS
+adb -s <serial> shell appops set com.taobao.idlefish.y.compose.spike SYSTEM_ALERT_WINDOW allow
+adb -s <serial> shell am instrument -w -r -e class com.taobao.idlefish.y.core.plugin.compose.ComposeUiSpikeDeviceTest,com.taobao.idlefish.y.ui.main.drawer.DrawerLifecycleInstrumentationTest,com.taobao.idlefish.y.core.plugin.center.PluginCenterPresentationDeviceTest com.taobao.idlefish.y.compose.spike.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 Not rerun: the full host JVM/lint suites, inrt APK assembly/device execution, API 28/31/35/37 device

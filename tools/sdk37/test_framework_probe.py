@@ -38,9 +38,9 @@ class FrameworkEvidenceTest(unittest.TestCase):
 
     def test_effective_compat_uses_package_override_not_raw_override(self):
         lines = [f"ChangeId({number}; name={name}; enableSinceTargetSdk=37; "
-                 "packageOverrides={org.autojs.autojs6=false}; rawOverrides={org.autojs.autojs6=true})"
+                 "packageOverrides={com.taobao.idlefish.y=false}; rawOverrides={com.taobao.idlefish.y=true})"
                  for name, number in CHANGES.items()]
-        states = compat_state("\n".join(lines), "org.autojs.autojs6", 37)
+        states = compat_state("\n".join(lines), "com.taobao.idlefish.y", 37)
         self.assertTrue(all(not row["enabled"] and row["source"] == "packageOverrides" for row in states.values()))
         other = compat_state("\n".join(lines), "unrelated.package", 37)
         self.assertTrue(all(row["enabled"] for row in other.values()))
@@ -48,17 +48,17 @@ class FrameworkEvidenceTest(unittest.TestCase):
     def test_unknown_or_missing_compat_definition_fails(self):
         lines = [f"ChangeId({number}; name={name}; enableSinceTargetSdk=37)" for name, number in CHANGES.items()]
         with self.assertRaises(ValueError):
-            compat_state("\n".join(lines[:-1]), "org.autojs.autojs6", 37)
+            compat_state("\n".join(lines[:-1]), "com.taobao.idlefish.y", 37)
         with self.assertRaises(ValueError):
-            compat_state("\n".join(lines).replace("enableSinceTargetSdk=37", "enableSinceTargetSdk=38"), "org.autojs.autojs6", 37)
+            compat_state("\n".join(lines).replace("enableSinceTargetSdk=37", "enableSinceTargetSdk=38"), "com.taobao.idlefish.y", 37)
 
     def test_permission_page_requires_host_identity_and_actual_switch_state(self):
         xml = '''<hierarchy><node package="com.android.settings" text="All files access"/>
-<node package="com.android.settings" text="AutoJs6"/>
+<node package="com.android.settings" text="Idlefish6"/>
 <node package="com.android.settings" text="Allow access to manage all files" checkable="true" checked="true"/></hierarchy>'''
         self.assertTrue(validate_allfiles_page(xml, True))
         self.assertFalse(validate_allfiles_page(xml, False))
-        self.assertFalse(validate_allfiles_page(xml.replace("AutoJs6", "Another app"), True))
+        self.assertFalse(validate_allfiles_page(xml.replace("Idlefish6", "Another app"), True))
         self.assertFalse(validate_allfiles_page(xml.replace("com.android.settings", "unrelated.app"), True))
 
     def test_task_cleanup_is_limited_to_simple_host_tasks_in_user_zero(self):
@@ -68,13 +68,13 @@ class FrameworkEvidenceTest(unittest.TestCase):
             def shell(self, *args):
                 self.calls.append(args)
                 listing = """RootTask id=20 displayId=0 userId=0
-  taskId=20: org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity topActivity=ComponentInfo{com.google.android.photopicker/MainActivity}
+  taskId=20: com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity topActivity=ComponentInfo{com.google.android.photopicker/MainActivity}
 RootTask id=21 displayId=0 userId=0
   taskId=21: unrelated.app/MainActivity
 RootTask id=22 displayId=0 userId=10
-  taskId=22: org.autojs.autojs6/MainActivity
+  taskId=22: com.taobao.idlefish.y/MainActivity
 RootTask id=23 displayId=0 userId=0
-  taskId=23: org.autojs.autojs6/MainActivity
+  taskId=23: com.taobao.idlefish.y/MainActivity
   taskId=24: unrelated.app/MainActivity
 """
                 return {"exitCode": 0, "stdout": listing if args == ("am", "stack", "list") else ""}

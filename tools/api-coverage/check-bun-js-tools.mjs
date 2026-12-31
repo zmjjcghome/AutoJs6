@@ -11,10 +11,10 @@ import {resolve, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {hostExports} from './host-exports.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), workspace = resolve(root, '..');
-const bun = resolve(workspace, 'AutoJs6-Plugin-Bun-Runtime'), node = resolve(workspace, 'AutoJs6-Plugin-NodeJs-Runtime');
+const bun = resolve(workspace, 'Idlefish6-Plugin-Bun-Runtime'), node = resolve(workspace, 'Idlefish6-Plugin-NodeJs-Runtime');
 const read = path => readFileSync(path, 'utf8');
 execFileSync(process.execPath, [resolve(bun, 'tools/host-client/sync-js-tools.mjs'), '--check', '--node-root', node], {stdio: 'inherit'});
-const {createHostClient} = await import(pathToFileURL(resolve(bun, 'app/src/main/assets/autojs6/host-client.mjs')));
+const {createHostClient} = await import(pathToFileURL(resolve(bun, 'app/src/main/assets/idlefish6/host-client.mjs')));
 // A client without any grant: the JS tools are local, so building them must not reach the host.
 const host = await createHostClient({socket: 'coverage', fetch: async url => {
   assert(url.endsWith('/info'), 'Coverage inspection must not call the host');
@@ -29,7 +29,7 @@ const LIBRARIES =['axios', 'dayjs', 'pangu', 'cheerio', 'i18n', 'Color', 'open']
 // host.global also carries the global system functions of the system information family (P4.1b), which
 // check-bun-system.mjs checks.
 const SYSTEM_GLOBALS = ['currentPackage', 'currentActivity', 'currentComponent', 'waitForActivity', 'waitForPackage', 'exit', 'stop', 'isRunning',
-  'isStopped', 'isShuttingDown', 'notStopped', 'requiresApi', 'requiresAutojsVersion', 'setScreenMetrics', 'getClip', 'setClip', 'WIDTH', 'HEIGHT', 'isAutoJs6'];
+  'isStopped', 'isShuttingDown', 'notStopped', 'requiresApi', 'requiresIdlefishVersion', 'setScreenMetrics', 'getClip', 'setClip', 'WIDTH', 'HEIGHT', 'isIdlefish6'];
 // And the globals of the UI family (P4.3, checked by check-bun-ui-family.mjs) and of the automation family (P4.4, checked
 // by check-bun-automation-family.mjs).
 const UI_GLOBALS = ['isUiThread', 'toastLog', 'toastVerbose', 'toastInfo', 'toastWarn', 'toastError', 'toastlog', 'toastverbose', 'toastinfo', 'toastwarn',
@@ -43,7 +43,7 @@ const groups = [
   ['jsox', host.jsox], ['Mathx', host.jsox.mathx], ['Arrayx', host.jsox.arrayx], ['Numberx', host.jsox.numberx],
   ['cvt.bytes', host.cvt.bytes], ['fmt.bytes', host.fmt.bytes],
 ];
-const declarations = read(resolve(bun, 'app/src/main/assets/autojs6/host-client.d.mts'));
+const declarations = read(resolve(bun, 'app/src/main/assets/idlefish6/host-client.d.mts'));
 const section = (begin, end) => {
   const first = declarations.indexOf(begin), last = declarations.indexOf(end, first);
   assert(first >= 0 && last > first, `host-client.d.mts section ${begin}`);
@@ -80,7 +80,7 @@ for (const [client, name] of [['util', 'RuntimeUtil'], ['species', 'RuntimeSpeci
 }
 // The pinyin constants: every registered one, with the numbers of the Node runtime's pinyin module (both runtimes
 // convert through the same host pinyin bridge).
-const pinyinTypes = section('interface PinyinApi', '\n}'), nodePinyin = read(resolve(node, 'docs/nodejs/types/autojs6-node/pinyin.d.ts'));
+const pinyinTypes = section('interface PinyinApi', '\n}'), nodePinyin = read(resolve(node, 'docs/nodejs/types/idlefish6-node/pinyin.d.ts'));
 const constants = exported.names('pinyin', 'Properties');
 for (const name of constants) {
   const expected = new RegExp(`readonly ${name}: (\\d+);`).exec(nodePinyin);

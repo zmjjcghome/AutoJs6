@@ -1,15 +1,15 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.application")
 }
 
 android {
-    namespace = "org.autojs.plugin.ai.provider.fake"
+    namespace = "com.taobao.idlefish.y.plugin.ai.provider.fake"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {
-        applicationId = "org.autojs.plugin.ai.provider.fake"
+        applicationId = "com.taobao.idlefish.y.plugin.ai.provider.fake"
         minSdk = versions.sdkVersionMin
         targetSdk = versions.sdkVersionTarget
         versionCode = 1

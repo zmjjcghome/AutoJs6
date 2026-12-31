@@ -84,7 +84,7 @@ and compare `maxBridgeEventWindowCount` across runs.
 ## Debug Hooks And Stress Method
 
 Runtime failure hooks live in the debug build of
-`AutoJs6-Plugin-Ace-Editor` and must be controlled through its ClassLoader or
+`Idlefish6-Plugin-Ace-Editor` and must be controlled through its ClassLoader or
 plugin-local tests:
 
 - `AceEditorTestHooks.forceAssetMissing`

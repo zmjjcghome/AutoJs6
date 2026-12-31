@@ -34,4 +34,4 @@
 
 ## 其他子菜单
 
-插件分组与 "AutoJs4" 的子菜单标题走同一段代码 (`ExplorerOptionsMenu.headerTitle`), 不另行测试.
+插件分组与 "Idlefish4" 的子菜单标题走同一段代码 (`ExplorerOptionsMenu.headerTitle`), 不另行测试.

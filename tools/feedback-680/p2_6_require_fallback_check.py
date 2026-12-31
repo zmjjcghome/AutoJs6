@@ -44,7 +44,7 @@ try {{
 
 LAUNCH_SCRIPT = """
 let dir = '/data/user/0/%PKG%/%DIR%';
-new org.autojs.autojs.project.ProjectLauncher(dir).launch(org.autojs.autojs.AutoJs.getInstance().getScriptEngineService());
+new com.taobao.idlefish.y.project.ProjectLauncher(dir).launch(com.taobao.idlefish.y.Idlefish.getInstance().getScriptEngineService());
 """
 
 

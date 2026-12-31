@@ -11,32 +11,32 @@ import q59_rest_check as rest
 
 SERVICES = """ACTIVITY MANAGER SERVICES (dumpsys activity services)
   User 0 active services:
-  * ServiceRecord{c2c476d u0 io.github.supermonster003.autojs6.plugin.archivemanager/.ExplorerActionService}
-    intent={act=org.autojs.plugin.explorer.action cmp=io.github.supermonster003.autojs6.plugin.archivemanager/.ExplorerActionService}
+  * ServiceRecord{c2c476d u0 io.github.supermonster003.idlefish6.plugin.archivemanager/.ExplorerActionService}
+    intent={act=com.taobao.idlefish.y.plugin.explorer.action cmp=io.github.supermonster003.idlefish6.plugin.archivemanager/.ExplorerActionService}
     * IntentBindRecord{f63d9d1 CREATE}:
       requested=true received=true hasBound=true doRebind=false
-      * Client AppBindRecord{d1a2737 ProcessRecord{67801dc 2450:org.autojs.autojs6/u0a778}}
+      * Client AppBindRecord{d1a2737 ProcessRecord{67801dc 2450:com.taobao.idlefish.y/u0a778}}
         Per-process Connections:
-          ConnectionRecord{b4e8f3e u0 CR io.github.supermonster003.autojs6.plugin.archivemanager/.ExplorerActionService:@7c213f9}
-          ConnectionRecord{6696d96 u0 CR io.github.supermonster003.autojs6.plugin.archivemanager/.ExplorerActionService:@10e94b1}
+          ConnectionRecord{b4e8f3e u0 CR io.github.supermonster003.idlefish6.plugin.archivemanager/.ExplorerActionService:@7c213f9}
+          ConnectionRecord{6696d96 u0 CR io.github.supermonster003.idlefish6.plugin.archivemanager/.ExplorerActionService:@10e94b1}
       * Client AppBindRecord{a1b2c3d ProcessRecord{1234567 3100:com.example.other/u0a200}}
         Per-process Connections:
-          ConnectionRecord{77aa001 u0 CR io.github.supermonster003.autojs6.plugin.archivemanager/.ExplorerActionService:@1}
+          ConnectionRecord{77aa001 u0 CR io.github.supermonster003.idlefish6.plugin.archivemanager/.ExplorerActionService:@1}
     All Connections:
-      ConnectionRecord{b4e8f3e u0 CR io.github.supermonster003.autojs6.plugin.archivemanager/.ExplorerActionService:@7c213f9}
-      ConnectionRecord{6696d96 u0 CR io.github.supermonster003.autojs6.plugin.archivemanager/.ExplorerActionService:@10e94b1}
-      ConnectionRecord{77aa001 u0 CR io.github.supermonster003.autojs6.plugin.archivemanager/.ExplorerActionService:@1}
-  * ServiceRecord{5e5e5e5 u0 io.github.supermonster003.autojs6.plugin.archivemanager/.ArchiveSessionService}
+      ConnectionRecord{b4e8f3e u0 CR io.github.supermonster003.idlefish6.plugin.archivemanager/.ExplorerActionService:@7c213f9}
+      ConnectionRecord{6696d96 u0 CR io.github.supermonster003.idlefish6.plugin.archivemanager/.ExplorerActionService:@10e94b1}
+      ConnectionRecord{77aa001 u0 CR io.github.supermonster003.idlefish6.plugin.archivemanager/.ExplorerActionService:@1}
+  * ServiceRecord{5e5e5e5 u0 io.github.supermonster003.idlefish6.plugin.archivemanager/.ArchiveSessionService}
     * IntentBindRecord{0f0f0f0 CREATE}:
-      * Client AppBindRecord{0a0a0a0 ProcessRecord{67801dc 2450:org.autojs.autojs6/u0a778}}
+      * Client AppBindRecord{0a0a0a0 ProcessRecord{67801dc 2450:com.taobao.idlefish.y/u0a778}}
         Per-process Connections:
-          ConnectionRecord{c0ffee1 u0 CR io.github.supermonster003.autojs6.plugin.archivemanager/.ArchiveSessionService:@2}
+          ConnectionRecord{c0ffee1 u0 CR io.github.supermonster003.idlefish6.plugin.archivemanager/.ArchiveSessionService:@2}
     All Connections:
-      ConnectionRecord{c0ffee1 u0 CR io.github.supermonster003.autojs6.plugin.archivemanager/.ArchiveSessionService:@2}
+      ConnectionRecord{c0ffee1 u0 CR io.github.supermonster003.idlefish6.plugin.archivemanager/.ArchiveSessionService:@2}
 """
 
 PACKAGE = """Packages:
-  Package [io.github.supermonster003.autojs6.plugin.three.stove.agent] (5a5a5a5):
+  Package [io.github.supermonster003.idlefish6.plugin.three.stove.agent] (5a5a5a5):
     User 0: ceDataInode=75698 installed=true hidden=false suspended=false distractionFlags=0 stopped=%s notLaunched=false enabled=0
     User 999: ceDataInode=0 installed=false hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0
 """
@@ -44,15 +44,15 @@ PACKAGE = """Packages:
 
 MCP_SERVICES = """ACTIVITY MANAGER SERVICES (dumpsys activity services)
   User 0 active services:
-  * ServiceRecord{ae103fa u0 io.github.supermonster003.autojs6.plugin.mcp.server/.McpServerPluginService}
-    intent={act=org.autojs.plugin.mcp.server cmp=io.github.supermonster003.autojs6.plugin.mcp.server/.McpServerPluginService}
+  * ServiceRecord{ae103fa u0 io.github.supermonster003.idlefish6.plugin.mcp.server/.McpServerPluginService}
+    intent={act=com.taobao.idlefish.y.plugin.mcp.server cmp=io.github.supermonster003.idlefish6.plugin.mcp.server/.McpServerPluginService}
     isForeground=false foregroundId=0 foregroundNoti=null
-  * ServiceRecord{4a363c8 u0 io.github.supermonster003.autojs6.plugin.mcp.server/.McpServerService}
+  * ServiceRecord{4a363c8 u0 io.github.supermonster003.idlefish6.plugin.mcp.server/.McpServerService}
     isForeground=true foregroundId=19779 foregroundNoti=Notification(channel=mcp_server)
     startRequested=true delayedStop=false stopIfKilled=true callStart=true lastStartId=1
 
   Connection bindings to services:
-  * ConnectionRecord{9d59845 u0 CR io.github.supermonster003.autojs6.plugin.mcp.server/.McpServerPluginService:@6110bc}
+  * ConnectionRecord{9d59845 u0 CR io.github.supermonster003.idlefish6.plugin.mcp.server/.McpServerPluginService:@6110bc}
     isForeground=true
 """
 
@@ -65,8 +65,8 @@ class FakeDevice:
         return self.output
 
 
-THREE_STACK_ARCHIVE = "io.github.supermonster003.autojs6.plugin.three.stack.archive"
-ARCHIVE_MANAGER = "io.github.supermonster003.autojs6.plugin.archivemanager"
+THREE_STACK_ARCHIVE = "io.github.supermonster003.idlefish6.plugin.three.stack.archive"
+ARCHIVE_MANAGER = "io.github.supermonster003.idlefish6.plugin.archivemanager"
 
 
 class InstalledDevice:
@@ -122,7 +122,7 @@ class PluginForTest(unittest.TestCase):
 
 class RecordsTest(unittest.TestCase):
     def test_records_of_the_host_by_service_ignoring_other_clients_and_the_all_connections_list(self):
-        found = rest.records(FakeDevice(SERVICES), "io.github.supermonster003.autojs6.plugin.archivemanager")
+        found = rest.records(FakeDevice(SERVICES), "io.github.supermonster003.idlefish6.plugin.archivemanager")
         self.assertEqual(found, {"ExplorerActionService": {"b4e8f3e", "6696d96"}, "ArchiveSessionService": {"c0ffee1"}})
         self.assertEqual(rest.counts(found), {"ExplorerActionService": 2, "ArchiveSessionService": 1})
 
@@ -148,11 +148,11 @@ class RecordsTest(unittest.TestCase):
         self.assertEqual(rest.new_records(baseline, settled), 3)
 
     def test_services_in_the_foreground_and_started(self):
-        found = rest.services(FakeDevice(MCP_SERVICES), "io.github.supermonster003.autojs6.plugin.mcp.server")
+        found = rest.services(FakeDevice(MCP_SERVICES), "io.github.supermonster003.idlefish6.plugin.mcp.server")
         self.assertEqual(found, {"McpServerPluginService": (False, False), "McpServerService": (True, True)})
 
     def test_stopped_state_of_user_0(self):
-        package = "io.github.supermonster003.autojs6.plugin.three.stove.agent"
+        package = "io.github.supermonster003.idlefish6.plugin.three.stove.agent"
         self.assertTrue(rest.stopped(FakeDevice(PACKAGE % "true"), package))
         self.assertFalse(rest.stopped(FakeDevice(PACKAGE % "false"), package))
         self.assertFalse(rest.stopped(FakeDevice("Unable to find package"), package))
@@ -189,7 +189,7 @@ class SweepTest(unittest.TestCase):
 
 
 class ScriptTest(unittest.TestCase):
-    SUBS = {"__ARCHIVE__": '"/sdcard/Download/aj6-q59/q59r.zip"', "__PLUGIN__": '"io.github.supermonster003.autojs6.plugin.three.stack.archive"'}
+    SUBS = {"__ARCHIVE__": '"/sdcard/Download/aj6-q59/q59r.zip"', "__PLUGIN__": '"io.github.supermonster003.idlefish6.plugin.three.stack.archive"'}
 
     def test_every_case_fills_every_placeholder(self):
         for case in rest.CASES:

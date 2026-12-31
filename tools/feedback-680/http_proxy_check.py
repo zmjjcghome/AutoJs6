@@ -58,8 +58,8 @@ from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 FILES = f'/data/user/0/{PKG}/files'
 PREFIX = 'f680p19_'
 GUEST_HOST = '10.0.2.2'
@@ -562,7 +562,7 @@ def wait_for(predicate, timeout, interval=0.5):
 def launcher_activity(serial):
     out = shell(serial, f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}')
     lines = [line.strip() for line in out.splitlines() if line.strip().startswith(f'{PKG}/') and 'leakcanary' not in line]
-    return lines[0] if lines else f'{PKG}/org.autojs.autojs.ui.main.MainActivity'
+    return lines[0] if lines else f'{PKG}/com.taobao.idlefish.y.ui.main.MainActivity'
 
 
 def prepare(serial, apk):

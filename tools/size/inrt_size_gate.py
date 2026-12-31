@@ -50,7 +50,7 @@ import inrt_size_baseline as baseline  # noqa: E402
 
 ROOT = HERE.parent.parent
 BUDGET = HERE / "inrt-size-budget.json"
-SCHEMA = "autojs.inrt-size-budget/v1"
+SCHEMA = "idlefish.inrt-size-budget/v1"
 KIB = 1024
 # DEX packages below this many defined bytes are not recorded (the file stays small); they count as 0 in the comparison.
 # zh-CN: 定义字节低于此值的 DEX 包不记录 (文件保持精简), 比较时按 0 计.

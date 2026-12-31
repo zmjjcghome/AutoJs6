@@ -19,7 +19,7 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Pinyin\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Pinyin\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
@@ -29,12 +29,12 @@
       {
         "name": "device install app-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.pinyin badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.pinyin badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (7 tests) (io.github.supermonster003.autojs6.plugin.pinyin.test)"
+        "detail": "OK (7 tests) (io.github.supermonster003.idlefish6.plugin.pinyin.test)"
       },
       {
         "name": "git diff --check",
@@ -71,7 +71,7 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Pinyin\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Pinyin\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
@@ -81,12 +81,12 @@
       {
         "name": "device install app-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.pinyin badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.pinyin badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (7 tests) (io.github.supermonster003.autojs6.plugin.pinyin.test)"
+        "detail": "OK (7 tests) (io.github.supermonster003.idlefish6.plugin.pinyin.test)"
       },
       {
         "name": "git diff --check",
@@ -101,7 +101,7 @@
       {
         "name": "check_repository",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Pinyin\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Pinyin\",\n  \"errors\": []\n}"
       }
     ],
     "committed": "2527cd5",
@@ -133,7 +133,7 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Pinyin4j\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Pinyin4j\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
@@ -143,12 +143,12 @@
       {
         "name": "device install app-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.pinyin4j badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.pinyin4j badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (2 tests) (io.github.supermonster003.autojs6.plugin.pinyin4j.test)"
+        "detail": "OK (2 tests) (io.github.supermonster003.idlefish6.plugin.pinyin4j.test)"
       },
       {
         "name": "git diff --check",
@@ -163,7 +163,7 @@
       {
         "name": "check_repository",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Pinyin4j\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Pinyin4j\",\n  \"errors\": []\n}"
       }
     ],
     "committed": "28507f5",
@@ -200,12 +200,12 @@
       {
         "name": "device install app-universal-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.mediainfo badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.mediainfo badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (16 tests) (io.github.supermonster003.autojs6.plugin.mediainfo.test)"
+        "detail": "OK (16 tests) (io.github.supermonster003.idlefish6.plugin.mediainfo.test)"
       },
       {
         "name": "git diff --check",
@@ -242,17 +242,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "D:/idea-projects/AutoJs6-Plugin-ImGui/build/reports/problems/problems-report.html\n\nBUILD SUCCESSFUL in 14s\n87 actionable tasks: 43 executed, 44 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html\nNote: Some input files use or override a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "D:/idea-projects/Idlefish6-Plugin-ImGui/build/reports/problems/problems-report.html\n\nBUILD SUCCESSFUL in 14s\n87 actionable tasks: 43 executed, 44 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html\nNote: Some input files use or override a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-imgui-v1.9.3-universal.apk",
+        "name": "device install idlefish6-plugin-imgui-v1.9.3-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.imgui badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.imgui badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (5 tests) (io.github.supermonster003.autojs6.plugin.imgui.test)"
+        "detail": "OK (5 tests) (io.github.supermonster003.idlefish6.plugin.imgui.test)"
       },
       {
         "name": "git diff --check",
@@ -292,14 +292,14 @@
         "detail": "le write error --- out of disk space?\nException in thread \"SDK 34 Main Thread\" ------- write threw an exception\nOutput file write error --- out of disk space?\nException in thread \"SDK 34 Main Thread\" ------- write threw an exception\nOutput file write error --- out of disk space?\nException in thread \"SDK 34 Main Thread\" ------- write threw an exception\nOutput file write error --- out of disk space?"
       },
       {
-        "name": "device install autojs6-plugin-image-tools-v1.2.1.apk",
+        "name": "device install idlefish6-plugin-image-tools-v1.2.1.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.imagetools badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.imagetools badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (2 tests) (io.github.supermonster003.autojs6.plugin.imagetools.test)"
+        "detail": "OK (2 tests) (io.github.supermonster003.idlefish6.plugin.imagetools.test)"
       },
       {
         "name": "git diff --check",
@@ -339,14 +339,14 @@
         "detail": "wer\\app\\build\\reports\\native-alignment\\Debug.json\n\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 15s\n83 actionable tasks: 34 executed, 49 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-image-viewer-v1.3.1.apk",
+        "name": "device install idlefish6-plugin-image-viewer-v1.3.1.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.imageviewer badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.imageviewer badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (48 tests) (io.github.supermonster003.autojs6.plugin.imageviewer.test)"
+        "detail": "OK (48 tests) (io.github.supermonster003.idlefish6.plugin.imageviewer.test)"
       },
       {
         "name": "git diff --check",
@@ -386,14 +386,14 @@
         "detail": "nCV\\app\\build\\reports\\native-alignment\\Debug.json\n\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 11s\n81 actionable tasks: 36 executed, 45 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-opencv-v1.1.4-universal.apk",
+        "name": "device install idlefish6-plugin-opencv-v1.1.4-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.opencv badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.opencv badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (1 test) (io.github.supermonster003.autojs6.plugin.opencv.test)"
+        "detail": "OK (1 test) (io.github.supermonster003.idlefish6.plugin.opencv.test)"
       },
       {
         "name": "git diff --check",
@@ -433,14 +433,14 @@
         "detail": "tion\\app\\build\\reports\\native-alignment\\Debug.json\n\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 5s\n89 actionable tasks: 44 executed, 45 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-image-quantization-v1.0.3-universal.apk",
+        "name": "device install idlefish6-plugin-image-quantization-v1.0.3-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.imagequant badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.imagequant badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "t.Assert.assertEquals(Assert.java:146)\n\tat org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)\n\tat org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)\n\t... 38 more\n\nFAILURES!!!\nTests run: 17,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.imagequant.test)"
+        "detail": "t.Assert.assertEquals(Assert.java:146)\n\tat org.junit.internal.ExactComparisonCriteria.assertElementsEqual(ExactComparisonCriteria.java:8)\n\tat org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:76)\n\t... 38 more\n\nFAILURES!!!\nTests run: 17,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.imagequant.test)"
       },
       {
         "name": "git diff --check",
@@ -475,14 +475,14 @@
         "detail": "ask :app:mergeProjectDexDebugAndroidTest UP-TO-DATE\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 3s\n89 actionable tasks: 39 executed, 50 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-image-quantization-v1.0.3-universal.apk",
+        "name": "device install idlefish6-plugin-image-quantization-v1.0.3-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.imagequant badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.imagequant badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (16 tests) (io.github.supermonster003.autojs6.plugin.imagequant.test, -e notClass io.github.supermonster003.autojs6.plugin.imagequant.PngQuantDocumentationInstrumentedTest)"
+        "detail": "OK (16 tests) (io.github.supermonster003.idlefish6.plugin.imagequant.test, -e notClass io.github.supermonster003.idlefish6.plugin.imagequant.PngQuantDocumentationInstrumentedTest)"
       },
       {
         "name": "git diff --check",
@@ -522,14 +522,14 @@
         "detail": "Docs\\app\\build\\reports\\native-alignment\\Debug.json\n\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 5s\n81 actionable tasks: 38 executed, 43 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-offline-docs-v6.8.2-universal.apk",
+        "name": "device install idlefish6-plugin-offline-docs-v6.8.2-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.offlinedocs badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.offlinedocs badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (2 tests) (io.github.supermonster003.autojs6.plugin.offlinedocs.test)"
+        "detail": "OK (2 tests) (io.github.supermonster003.idlefish6.plugin.offlinedocs.test)"
       },
       {
         "name": "git diff --check",
@@ -566,17 +566,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "\\v1\\FrozenR1CompilerService.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\AutoJs6-Plugin-TypeScript-Engine\\r2-public-preview\\src\\main\\java\\io\\github\\supermonster003\\autojs6\\plugin\\typescript\\publicpreview\\R2PublicPreviewInstrumentation.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "\\v1\\FrozenR1CompilerService.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\Idlefish6-Plugin-TypeScript-Engine\\r2-public-preview\\src\\main\\java\\io\\github\\supermonster003\\idlefish6\\plugin\\typescript\\publicpreview\\R2PublicPreviewInstrumentation.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-typescript-engine-v0.6.3-universal.apk",
+        "name": "device install idlefish6-plugin-typescript-engine-v0.6.3-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.typescript badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.typescript badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "rInstrumentationTest.kt:4354)\n\tat io.github.supermonster003.autojs6.plugin.typescript.R2ProjectCompilerInstrumentationTest.phaseEntryHardStopCoversCancelAndTimeoutAcrossAllWorkerPhases(R2ProjectCompilerInstrumentationTest.kt:1043)\n\nFAILURES!!!\nTests run: 104,  Failures: 10\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.typescript.test)"
+        "detail": "rInstrumentationTest.kt:4354)\n\tat io.github.supermonster003.idlefish6.plugin.typescript.R2ProjectCompilerInstrumentationTest.phaseEntryHardStopCoversCancelAndTimeoutAcrossAllWorkerPhases(R2ProjectCompilerInstrumentationTest.kt:1043)\n\nFAILURES!!!\nTests run: 104,  Failures: 10\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.typescript.test)"
       },
       {
         "name": "git diff --check",
@@ -608,17 +608,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "\\v1\\FrozenR1CompilerService.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\AutoJs6-Plugin-TypeScript-Engine\\r2-public-preview\\src\\main\\java\\io\\github\\supermonster003\\autojs6\\plugin\\typescript\\publicpreview\\R2PublicPreviewInstrumentation.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "\\v1\\FrozenR1CompilerService.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\Idlefish6-Plugin-TypeScript-Engine\\r2-public-preview\\src\\main\\java\\io\\github\\supermonster003\\idlefish6\\plugin\\typescript\\publicpreview\\R2PublicPreviewInstrumentation.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-typescript-engine-v0.6.3-universal.apk",
+        "name": "device install idlefish6-plugin-typescript-engine-v0.6.3-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.typescript badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.typescript badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (94 tests) (io.github.supermonster003.autojs6.plugin.typescript.test, -e notClass io.github.supermonster003.autojs6.plugin.typescript.R1AcceptedLifecycleInstrumentationTest#runningSystemJobIsRedeliveredAfterOverlappedSupervisorAndCompilerDeath,io.github.supermonster003.autojs6.plugin.typescript.R2BinderCompilationInstrumentationTest#capacityBoundaryNaturalDeadlinePublishesTimeoutCleansBinderStateAndRecovers,io.github.supermonster003.autojs6.plugin.typescript.R2BinderCompilationInstrumentationTest#repeatedCapacityBoundaryBinderJobsReachCompilerPssFdAndTransientCleanupPlateau,io.github.supermonster003.autojs6.plugin.typescript.R2BinderCompilationInstrumentationTest#deflatedCapacityAcceptsMetadataAwareExpandedLimitAndRejectsPlusOne,io.github.supermonster003.autojs6.plugin.typescript.R2BinderCompilationInstrumentationTest#rhinoAndNodeRevisionOneStopEmitForSourceDiagnosticsThroughPublicShapedService,io.github.supermonster003.autojs6.plugin.typescript.R2BinderCompilationInstrumentationTest#invalidOuterAuthorityPreservesOutputAndDoesNotConsumeTheRequestOwner,io.github.supermonster003.autojs6.plugin.typescript.R2BinderCompilationInstrumentationTest#publicPreviewRequiresAdditiveMetadataAndPostReturnAcknowledgement,io.github.supermonster003.autojs6.plugin.typescript.R2BinderCompilationInstrumentationTest#storedContainerCapacityAcceptsMetadataAwareLimitAndRejectsPlusOne,io.github.supermonster003.autojs6.plugin.typescript.R2ProjectCompilerInstrumentationTest#provisionalRhinoProjectEmitsGoldenAndTypeErrorEmitsNothing,io.github.supermonster003.autojs6.plugin.typescript.R2ProjectCompilerInstrumentationTest#phaseEntryHardStopCoversCancelAndTimeoutAcrossAllWorkerPhases)"
+        "detail": "OK (94 tests) (io.github.supermonster003.idlefish6.plugin.typescript.test, -e notClass io.github.supermonster003.idlefish6.plugin.typescript.R1AcceptedLifecycleInstrumentationTest#runningSystemJobIsRedeliveredAfterOverlappedSupervisorAndCompilerDeath,io.github.supermonster003.idlefish6.plugin.typescript.R2BinderCompilationInstrumentationTest#capacityBoundaryNaturalDeadlinePublishesTimeoutCleansBinderStateAndRecovers,io.github.supermonster003.idlefish6.plugin.typescript.R2BinderCompilationInstrumentationTest#repeatedCapacityBoundaryBinderJobsReachCompilerPssFdAndTransientCleanupPlateau,io.github.supermonster003.idlefish6.plugin.typescript.R2BinderCompilationInstrumentationTest#deflatedCapacityAcceptsMetadataAwareExpandedLimitAndRejectsPlusOne,io.github.supermonster003.idlefish6.plugin.typescript.R2BinderCompilationInstrumentationTest#rhinoAndNodeRevisionOneStopEmitForSourceDiagnosticsThroughPublicShapedService,io.github.supermonster003.idlefish6.plugin.typescript.R2BinderCompilationInstrumentationTest#invalidOuterAuthorityPreservesOutputAndDoesNotConsumeTheRequestOwner,io.github.supermonster003.idlefish6.plugin.typescript.R2BinderCompilationInstrumentationTest#publicPreviewRequiresAdditiveMetadataAndPostReturnAcknowledgement,io.github.supermonster003.idlefish6.plugin.typescript.R2BinderCompilationInstrumentationTest#storedContainerCapacityAcceptsMetadataAwareLimitAndRejectsPlusOne,io.github.supermonster003.idlefish6.plugin.typescript.R2ProjectCompilerInstrumentationTest#provisionalRhinoProjectEmitsGoldenAndTypeErrorEmitsNothing,io.github.supermonster003.idlefish6.plugin.typescript.R2ProjectCompilerInstrumentationTest#phaseEntryHardStopCoversCancelAndTimeoutAcrossAllWorkerPhases)"
       },
       {
         "name": "git diff --check",
@@ -655,7 +655,7 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-DEX-Compiler\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-DEX-Compiler\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
@@ -700,14 +700,14 @@
         "detail": "tor\\app\\build\\reports\\native-alignment\\Debug.json\n\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 15s\n83 actionable tasks: 34 executed, 49 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-file-inspector-v1.1.1.apk",
+        "name": "device install idlefish6-plugin-file-inspector-v1.1.1.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.fileinspector badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.fileinspector badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (18 tests) (io.github.supermonster003.autojs6.plugin.fileinspector.test)"
+        "detail": "OK (18 tests) (io.github.supermonster003.idlefish6.plugin.fileinspector.test)"
       },
       {
         "name": "git diff --check",
@@ -752,14 +752,14 @@
         "detail": "ebugAndroidTest\n> Task :app:compileDebugUnitTestKotlin\n> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE\n> Task :app:processDebugUnitTestJavaRes UP-TO-DATE\n> Task :app:testDebugUnitTest\n\nBUILD SUCCESSFUL in 51s\n87 actionable tasks: 38 executed, 49 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-apk-inspector-v1.2.1.apk",
+        "name": "device install idlefish6-plugin-apk-inspector-v1.2.1.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.apkinspector badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.apkinspector badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (2 tests) (io.github.supermonster003.autojs6.plugin.apkinspector.test)"
+        "detail": "OK (2 tests) (io.github.supermonster003.idlefish6.plugin.apkinspector.test)"
       },
       {
         "name": "git diff --check",
@@ -806,12 +806,12 @@
       {
         "name": "device install app-universal-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.quickjs.runtime badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.quickjs.runtime badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (3 tests) (io.github.supermonster003.autojs6.plugin.quickjs.runtime.test)"
+        "detail": "OK (3 tests) (io.github.supermonster003.idlefish6.plugin.quickjs.runtime.test)"
       },
       {
         "name": "git diff --check",
@@ -863,12 +863,12 @@
       {
         "name": "device install app-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.java.runtime badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.java.runtime badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "(Assert.java:89)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat org.autojs.plugin.jvmsource.java.JvmSourceR2ReadOnlyDexInstrumentationTest.diskDexIsReadOnlyBeforeFirstContentByte(JvmSourceR2ReadOnlyDexInstrumentationTest.kt:35)\n\nFAILURES!!!\nTests run: 16,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.java.runtime.test)"
+        "detail": "(Assert.java:89)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat com.taobao.idlefish.y.plugin.jvmsource.java.JvmSourceR2ReadOnlyDexInstrumentationTest.diskDexIsReadOnlyBeforeFirstContentByte(JvmSourceR2ReadOnlyDexInstrumentationTest.kt:35)\n\nFAILURES!!!\nTests run: 16,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.java.runtime.test)"
       },
       {
         "name": "git diff --check",
@@ -910,17 +910,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "pp:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\AutoJs6-Plugin-Kotlin-Runtime\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 1m 52s\n154 actionable tasks: 92 executed, 16 from cache, 46 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html"
+        "detail": "pp:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\Idlefish6-Plugin-Kotlin-Runtime\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 1m 52s\n154 actionable tasks: 92 executed, 16 from cache, 46 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html"
       },
       {
         "name": "device install app-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.kotlin.runtime badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.kotlin.runtime badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "Assert.java:89)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat org.autojs.plugin.jvmsource.kotlin.JvmSourceR2ReadOnlyDexInstrumentationTest.diskDexIsReadOnlyBeforeFirstContentByte(JvmSourceR2ReadOnlyDexInstrumentationTest.kt:35)\n\nFAILURES!!!\nTests run: 3,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.kotlin.runtime.test)"
+        "detail": "Assert.java:89)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat com.taobao.idlefish.y.plugin.jvmsource.kotlin.JvmSourceR2ReadOnlyDexInstrumentationTest.diskDexIsReadOnlyBeforeFirstContentByte(JvmSourceR2ReadOnlyDexInstrumentationTest.kt:35)\n\nFAILURES!!!\nTests run: 3,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.kotlin.runtime.test)"
       },
       {
         "name": "git diff --check",
@@ -967,12 +967,12 @@
       {
         "name": "device install app-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.java.runtime badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.java.runtime badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (15 tests) (io.github.supermonster003.autojs6.plugin.java.runtime.test, -e notClass org.autojs.plugin.jvmsource.java.JvmSourceR2ReadOnlyDexInstrumentationTest)"
+        "detail": "OK (15 tests) (io.github.supermonster003.idlefish6.plugin.java.runtime.test, -e notClass com.taobao.idlefish.y.plugin.jvmsource.java.JvmSourceR2ReadOnlyDexInstrumentationTest)"
       },
       {
         "name": "git diff --check",
@@ -1024,12 +1024,12 @@
       {
         "name": "device install app-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.kotlin.runtime badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.kotlin.runtime badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (2 tests) (io.github.supermonster003.autojs6.plugin.kotlin.runtime.test, -e notClass org.autojs.plugin.jvmsource.kotlin.JvmSourceR2ReadOnlyDexInstrumentationTest)"
+        "detail": "OK (2 tests) (io.github.supermonster003.idlefish6.plugin.kotlin.runtime.test, -e notClass com.taobao.idlefish.y.plugin.jvmsource.kotlin.JvmSourceR2ReadOnlyDexInstrumentationTest)"
       },
       {
         "name": "git diff --check",
@@ -1066,22 +1066,22 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-DEX-Compiler\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-DEX-Compiler\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "=========\n\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\AutoJs6-Plugin-DEX-Compiler\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 26s\n83 actionable tasks: 27 executed, 56 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
+        "detail": "=========\n\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\Idlefish6-Plugin-DEX-Compiler\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 26s\n83 actionable tasks: 27 executed, 56 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-dex-compiler-v1.1.2.apk",
+        "name": "device install idlefish6-plugin-dex-compiler-v1.1.2.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.dexcompiler badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.dexcompiler badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (2 tests) (io.github.supermonster003.autojs6.plugin.dexcompiler.test)"
+        "detail": "OK (2 tests) (io.github.supermonster003.idlefish6.plugin.dexcompiler.test)"
       },
       {
         "name": "git diff --check",
@@ -1096,7 +1096,7 @@
       {
         "name": "check_repository",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-DEX-Compiler\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-DEX-Compiler\",\n  \"errors\": []\n}"
       }
     ],
     "committed": "8383eeb",

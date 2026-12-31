@@ -1,6 +1,6 @@
 # Compose UI contract V2
 
-F.4 adds the wide component set under `org.autojs.plugin.compose.api.v2.ComposeUiV2`.
+F.4 adds the wide component set under `com.taobao.idlefish.y.plugin.compose.api.v2.ComposeUiV2`.
 `ComposeUiContract.CONTRACT_VERSION` is 2 and `MIN_SUPPORTED` stays 1. The minimum
 host for a V2 renderer is `ComposeUiV2.REQUIRED_HOST_VERSION_CODE = 5322`.
 The historical V1 deployment constant remains 5316.

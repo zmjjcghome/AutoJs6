@@ -1,12 +1,12 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
     kotlin("plugin.parcelize")
 }
 
 android {
-    namespace = "org.autojs.plugin.common.api"
+    namespace = "com.taobao.idlefish.y.plugin.common.api"
 
     compileSdk = versions.sdkVersionCompile
 
@@ -36,9 +36,9 @@ android {
     }
 }
 
-extra["mavenArtifactId"] = "autojs6-common-plugin-api"
-extra["mavenName"] = "AutoJs6 Common Plugin API"
-extra["mavenDescription"] = "Common Binder types and contracts of AutoJs6 plugins, such as PluginInfo and the plugin settings transfer provider."
+extra["mavenArtifactId"] = "idlefish6-common-plugin-api"
+extra["mavenName"] = "Idlefish6 Common Plugin API"
+extra["mavenDescription"] = "Common Binder types and contracts of Idlefish6 plugins, such as PluginInfo and the plugin settings transfer provider."
 extra["mavenVersion"] = "1.1.1"
 apply(from = "../maven-central.gradle.kts")
 

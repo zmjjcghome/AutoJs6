@@ -26,9 +26,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SNAPSHOT = ROOT / "app" / "src" / "androidTest" / "assets" / "ui" / "android-attrs-coverage.json"
-PACKAGE = "org.autojs.autojs6"
-RUNNER = "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
-TEST = "org.autojs.autojs.core.ui.inflater.AndroidAttributeCoverageDeviceTest"
+PACKAGE = "com.taobao.idlefish.y"
+RUNNER = "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
+TEST = "com.taobao.idlefish.y.core.ui.inflater.AndroidAttributeCoverageDeviceTest"
 OUTPUT = "files/android-attrs-coverage.json"
 SNAPSHOT_API = 37
 SECTIONS = ("views", "layouts")
@@ -41,7 +41,7 @@ def adb(serial: str, *args: str) -> bytes:
 def install(serial: str) -> None:
     abi = adb(serial, "shell", "getprop", "ro.product.cpu.abi").decode().strip()
     outputs = ROOT / "app" / "build" / "outputs" / "apk"
-    apks = sorted((outputs / "app" / "debug").glob(f"autojs6-v*-{abi}.apk")) or sorted((outputs / "app" / "debug").glob("autojs6-v*-universal.apk"))
+    apks = sorted((outputs / "app" / "debug").glob(f"idlefish6-v*-{abi}.apk")) or sorted((outputs / "app" / "debug").glob("idlefish6-v*-universal.apk"))
     if not apks:
         sys.exit(f"no host debug APK for {abi}; build :app:assembleAppDebug first")
     for apk, flags in ((apks[-1], ["-r", "-d", "-t"]), (outputs / "androidTest" / "app" / "debug" / "app-app-debug-androidTest.apk", ["-r", "-t"])):

@@ -3,7 +3,7 @@
 ## Purpose
 
 Protocol v26 lets an action that renames its targets (v25 `targetRename`) read the photo metadata of those targets
-and of the entries it listed below them. Its consumer is the Batch Rename plugin (`AutoJs6-Plugin-Batch-Rename`,
+and of the entries it listed below them. Its consumer is the Batch Rename plugin (`Idlefish6-Plugin-Batch-Rename`,
 roadmap D34): the metadata variables `$CAMERA_MAKE` ... `$COLOR_SPACE` of its file manager screen need the values the
 `files.batchRename` script path reads on the host. The host reads the files; the plugin still receives no file and no
 descriptor, only raw values.

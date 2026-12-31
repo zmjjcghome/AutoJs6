@@ -2,11 +2,11 @@
 
 // feedback-680 P33.1 device driver for the Ace editor plugin's formatter: loads the plugin's Ace build (ace.js,
 // mode-javascript.js, ext-beautify.js, pushed to <dir>/ace by tools/feedback-680/p33_device_format.py from the plugin's
-// release tag) into a WebView and runs the same call the plugin's bridge makes (autojs6_ace_bridge.js beautify():
+// release tag) into a WebView and runs the same call the plugin's bridge makes (idlefish6_ace_bridge.js beautify():
 // ace.require("ace/ext/beautify").beautify(session)) on every sample in <dir>/list.txt. One line per sample goes to
 // <dir>/ace-result.txt. zh-CN: 在 WebView 里用 Ace 插件的 ext/beautify 逐个格式化样本, 每个样本一行结果.
 
-var DIR = '/sdcard/autojs6-p33';
+var DIR = '/sdcard/idlefish6-p33';
 var RESULT = DIR + '/ace-result.txt';
 var PROGRESS = DIR + '/ace-progress.txt';
 var OUT_DIR = DIR + '/out-ace';

@@ -4,7 +4,7 @@
 
 - 预览页: https://claude.ai/code/artifact/0e8b34a0-fc3d-41a4-8f72-18ceebf18bbb (源文件在看板笔记目录 `.claude/boards/notes/ui-theme/theme-preview-v2/`, `build.py` 从本仓库的 `tokens-draft/` 注入取值后生成 `theme-preview-v2.html`).
 - token 源表草稿: `tokens-draft/` (格式见其中的 README). 校验: `py -3.12 -I docs/ui-theme/tokens-draft/verify.py` (2026-11-21: 五风格 121 / 121 个角色, 经典 139 项与资源相等, 0 项不符, 45 项是运行时规则或库的类常量, 不能静态核对).
-- 依据: roadmap 的 D1 - D12, T2, T11, Q15 (A), Q19 (B), Q21 (A); 立项调研 research-01 (玻璃真机验证), research-02 (宿主主题基础设施); `AUTOJS6_PLUGIN_STANDALONE_SETTINGS_AGENTS.md` 第 4 - 9 节 (Material 3 的间距, 中性色与 HCT 规则); 2026-11-14 的五风格预览页.
+- 依据: roadmap 的 D1 - D12, T2, T11, Q15 (A), Q19 (B), Q21 (A); 立项调研 research-01 (玻璃真机验证), research-02 (宿主主题基础设施); `IDLEFISH6_PLUGIN_STANDALONE_SETTINGS_AGENTS.md` 第 4 - 9 节 (Material 3 的间距, 中性色与 HCT 规则); 2026-11-14 的五风格预览页.
 
 ## 1. 主题的结构
 
@@ -277,7 +277,7 @@ P1.7 的真机组件画廊是 "玻璃效果是否达到预期" 的检查点 (在
 
 ## 7. 终端字体 (Q18)
 
-宿主现在没有打包等宽字体 (只有 `assets/fonts/droid_sans.ttf` 190,776 B 与打包应用的 `roboto_medium.ttf`); Ace 编辑器的内置 Iosevka 不在宿主里. 候选取自 AutoJs6-Shared-Assets 的 `ace-fonts` (已审计许可与字符覆盖, 编辑器字体下载目录里都有). 体积是 2026-11-21 把 woff2 转为 TTF 实测, APK 增量按 zlib 9 级压缩估算; 拉丁子集 = Basic Latin, Latin-1, Latin Extended-A, 通用标点, 箭头, 制表符. 只量了 Regular, Bold 体积相近.
+宿主现在没有打包等宽字体 (只有 `assets/fonts/droid_sans.ttf` 190,776 B 与打包应用的 `roboto_medium.ttf`); Ace 编辑器的内置 Iosevka 不在宿主里. 候选取自 Idlefish6-Shared-Assets 的 `ace-fonts` (已审计许可与字符覆盖, 编辑器字体下载目录里都有). 体积是 2026-11-21 把 woff2 转为 TTF 实测, APK 增量按 zlib 9 级压缩估算; 拉丁子集 = Basic Latin, Latin-1, Latin Extended-A, 通用标点, 箭头, 制表符. 只量了 Regular, Bold 体积相近.
 
 | 字体 (版本) | 许可 | 保留字体名 | 完整 TTF (APK 增量) | 拉丁子集 TTF (APK 增量) | 说明 |
 | --- | --- | --- | ---: | ---: | --- |
@@ -293,7 +293,7 @@ P1.7 的真机组件画廊是 "玻璃效果是否达到预期" 的检查点 (在
 选项 (看板 Q18, 维护者选 A):
 
 - A (推荐, 2026-11-21 已决): 内置 JetBrains Mono 拉丁子集, Regular 与 Bold 两个字重, APK 约 +112 KB (2 x 56 KB), 中文回落系统字体. 随包附 OFL 许可文本并登记到 "关于 > 开源许可".
-- B: 内置 IBM Plex Mono 拉丁子集, 约 +66 KB, 子集须改名 (例如 "AutoJs6 Plex Mono" 不可用 "Plex", 需另取名).
+- B: 内置 IBM Plex Mono 拉丁子集, 约 +66 KB, 子集须改名 (例如 "Idlefish6 Plex Mono" 不可用 "Plex", 需另取名).
 - C: 系统 monospace, 0 KB, 观感各设备不一.
 - 共同的后续问题 (P6.1 再定, 不阻塞): 共用主题库给插件用终端风格时, 每个插件各带一份字体 (+约 112 KB), 或由宿主经契约 v2 提供字体文件.
 

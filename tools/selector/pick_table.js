@@ -2,7 +2,7 @@
 // differences D6 (b) and P1.1 allow): driven by device_pick_table.py, which writes the prelude `var AJ6SEL = {...};`.
 //
 // The searches run on a raw floaty window of fixed synthetic content (texts and descriptions start with "aj6pt"),
-// searched alone through the window filter { packageName: AutoJs6 }, so the table does not depend on other screens:
+// searched alone through the window filter { packageName: Idlefish6 }, so the table does not depend on other screens:
 //
 //   frame (the window root)
 //     box      LinearLayout, desc aj6pt-box
@@ -26,7 +26,7 @@
 // AJ6SEL.out.
 
 var CFG = typeof AJ6SEL === 'object' ? AJ6SEL : {};
-var PKG = 'org.autojs.autojs6';
+var PKG = 'com.taobao.idlefish.y';
 var OUT = CFG.out || '/sdcard/Download/aj6-selector/pick_table.out.json';
 
 // PickResultType spellings (core/automator/pick/PickResultType.kt groups, in order).
@@ -101,13 +101,13 @@ function shape(v, depth) {
     }
     if (isJava(v)) {
         var cls = String(v.getClass().getName());
-        if (v instanceof org.autojs.autojs.core.automator.UiObject) return { t: 'UiObject', node: node(v) };
-        if (v instanceof org.autojs.autojs.core.automator.UiObjectCollection) {
+        if (v instanceof com.taobao.idlefish.y.core.automator.UiObject) return { t: 'UiObject', node: node(v) };
+        if (v instanceof com.taobao.idlefish.y.core.automator.UiObjectCollection) {
             var items = [];
             for (var i = 0; i < Math.min(4, v.size()); i++) items.push(v.get(i) ? node(v.get(i)) : null);
             return { t: 'UiObjectCollection', n: Number(v.size()), items: items };
         }
-        if (v instanceof org.autojs.autojs.core.accessibility.UiSelector) return { t: 'UiSelector', v: clip(v.toString()) };
+        if (v instanceof com.taobao.idlefish.y.core.accessibility.UiSelector) return { t: 'UiSelector', v: clip(v.toString()) };
         if (cls === 'org.opencv.core.Point') return { t: 'Point', v: [Math.round(v.x), Math.round(v.y)] };
         if (v instanceof android.graphics.Rect) return { t: 'Rect', v: String(v.toShortString()) };
         if (v instanceof java.lang.CharSequence) return { t: 'CharSequence', v: clip(v) };
@@ -116,7 +116,7 @@ function shape(v, depth) {
         return { t: cls };
     }
     if (t === 'object') {
-        if (v instanceof org.autojs.autojs.core.automator.UiObjectCollection) return { t: 'UiObjectCollection', n: Number(v.size()) };
+        if (v instanceof com.taobao.idlefish.y.core.automator.UiObjectCollection) return { t: 'UiObjectCollection', n: Number(v.size()) };
         if (typeof v.size === 'function' && typeof v.get === 'function') {
             var list = [];
             for (var k = 0; k < Math.min(4, v.size()); k++) list.push(v.get(k) ? node(v.get(k)) : null);
@@ -467,7 +467,7 @@ var SWEEP_EXCLUDED = /^(recycle|wait.*|notify.*|getClass|hashCode|equals|toStrin
 function sweepNames() {
     // Class.forName from the script sees no app classes; start from a node and walk up to UiObject itself.
     var cls = desc('aj6pt-row').findOnce().getClass();
-    while (cls !== null && String(cls.getName()) !== 'org.autojs.autojs.core.automator.UiObject') cls = cls.getSuperclass();
+    while (cls !== null && String(cls.getName()) !== 'com.taobao.idlefish.y.core.automator.UiObject') cls = cls.getSuperclass();
     var methods = cls.getMethods();
     var names = {};
     for (var i = 0; i < methods.length; i++) {
@@ -481,7 +481,7 @@ function sweepNames() {
     return Object.keys(names).sort();
 }
 
-// Node actions not performed on the hit (they run on the overlay of AutoJs6 itself): showTooltip on a view without a
+// Node actions not performed on the hit (they run on the overlay of Idlefish6 itself): showTooltip on a view without a
 // tooltip throws a NullPointerException in View.showLongClickTooltip on the main thread and kills the process (seen on
 // 22120RN86C, API 33); hideTooltip and the drag, press-and-hold, suggestion, IME and paste actions are left out with
 // it. They are still resolved by name on no hit.
@@ -524,7 +524,7 @@ function sectionExists() {
 // class yet, this call initializes it correctly.
 function collectionSpelling() {
     try {
-        var type = org.autojs.autojs.core.automator.pick.PickResultType.Companion.of('{}');
+        var type = com.taobao.idlefish.y.core.automator.pick.PickResultType.Companion.of('{}');
         return String(type.getClass().getSimpleName());
     } catch (e) {
         return errorText(e);
@@ -535,7 +535,7 @@ function run() {
     result.collectionSpelling = collectionSpelling();
     for (var i = 0; i < 100 && !auto.isRunning(); i++) sleep(100);
     if (!auto.isRunning()) {
-        result.errors.push('the accessibility service of AutoJs6 is not running');
+        result.errors.push('the accessibility service of Idlefish6 is not running');
         return;
     }
     createOverlay();

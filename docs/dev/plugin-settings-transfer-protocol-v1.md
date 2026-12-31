@@ -1,28 +1,28 @@
 # Plugin Settings Transfer Protocol V1
 
 Status: normative since common-plugin-api 1.1.0, `purpose` of `importSettings` since 1.1.1 (docs/settings/ROADMAP.md section 6: D24-D33, T22-T24; P15.1; appendix C Q70 / Q73). The
-constants live in `plugin-api:common-plugin-api` as `AutoJs6PluginSettingsTransferContract`; the same library ships
+constants live in `plugin-api:common-plugin-api` as `Idlefish6PluginSettingsTransferContract`; the same library ships
 the plugin side as `PluginSettingsTransferProvider` and `SharedPreferencesSettingsTransfer` (P15.2). A plugin that
 takes part needs no newer host than its current minimum: the provider is passive and hosts before 6.8.1 never call it
 (D31).
 
 ## Purpose
 
-The settings archive (`autojs6-settings-<yyyymmdd-hhmmss>.zip`, appendix B of the roadmap) holds the host settings by
+The settings archive (`idlefish6-settings-<yyyymmdd-hhmmss>.zip`, appendix B of the roadmap) holds the host settings by
 category. An official plugin keeps its own settings in its own process (its SharedPreferences, files or database),
 which the host cannot and must not read. This protocol lets the plugin give its settings to the host as one JSON
 document (`exportSettings`) and take such a document back (`importSettings`). The host stores the document as
 `plugins/<packageName>/settings.json`, verbatim or sealed when the plugin marks it sensitive (see Secrets), and never
 interprets the plugin's own fields.
 
-The direction is the reverse of `official-plugin-settings-contract-v1.md` (`AutoJs6HostSettingsContract`, the host's
-read-only appearance snapshot for plugins): here the plugin exposes the ContentProvider and AutoJs6 is the caller.
+The direction is the reverse of `official-plugin-settings-contract-v1.md` (`Idlefish6HostSettingsContract`, the host's
+read-only appearance snapshot for plugins): here the plugin exposes the ContentProvider and Idlefish6 is the caller.
 
 ## Pieces
 
 | Piece | Where | Roadmap |
 | --- | --- | --- |
-| Constants | `AutoJs6PluginSettingsTransferContract` (`common-plugin-api`) | T22, P15.2 |
+| Constants | `Idlefish6PluginSettingsTransferContract` (`common-plugin-api`) | T22, P15.2 |
 | Plugin provider base class | `PluginSettingsTransferProvider` (`common-plugin-api`) | D28, T30, P15.2 |
 | SharedPreferences helper | `SharedPreferencesSettingsTransfer` (`common-plugin-api`) | D28, P15.2 |
 | Discovery, calls, host provider | `core/pref/plugin/`: `PluginSettingsDiscovery`, `PluginSettingsTransferClient`, `ContentProviderPluginSettingsProvider` | D26, D27, T25, P16.1 |
@@ -33,20 +33,20 @@ read-only appearance snapshot for plugins): here the plugin exposes the ContentP
 
 ## Constants
 
-All names are `const val` members of `AutoJs6PluginSettingsTransferContract` (T22):
+All names are `const val` members of `Idlefish6PluginSettingsTransferContract` (T22):
 
 | Constant | Value |
 | --- | --- |
-| `META_DATA_SETTINGS_TRANSFER` | `org.autojs.plugin.contract.SETTINGS_TRANSFER` (application meta-data, `Int`: the highest protocol version the plugin serves) |
-| `AUTHORITY_SUFFIX` | `.autojs6.settings` (authority `<packageName>.autojs6.settings`; `authorityOf` / `contentUriOf`) |
-| `PLUGIN_PERMISSION` | `org.autojs.permission.PLUGIN` |
+| `META_DATA_SETTINGS_TRANSFER` | `com.taobao.idlefish.y.plugin.contract.SETTINGS_TRANSFER` (application meta-data, `Int`: the highest protocol version the plugin serves) |
+| `AUTHORITY_SUFFIX` | `.idlefish6.settings` (authority `<packageName>.idlefish6.settings`; `authorityOf` / `contentUriOf`) |
+| `PLUGIN_PERMISSION` | `com.taobao.idlefish.y.permission.PLUGIN` |
 | `PROTOCOL_VERSION` | `1` |
 | `METHOD_EXPORT_SETTINGS`, `METHOD_IMPORT_SETTINGS` | `exportSettings`, `importSettings` |
 | Request keys | `protocolVersion`, `hostPackageName`, `hostVersionCode`, `purpose`, `payload` |
 | Result keys | `protocolVersion`, `payload`, `entries`, `sensitive`, `written`, `skipped`, `restartNeeded`, `error` |
 | `PURPOSE_EXPORT`, `PURPOSE_BACKUP` | `export`, `backup` |
 | Error codes | `UNSUPPORTED_PROTOCOL`, `INVALID_PAYLOAD`, `NEWER_FORMAT`, `TOO_LARGE`, `BUSY`, `FAILED` |
-| `PAYLOAD_FORMAT`, `PAYLOAD_FORMAT_VERSION` | `autojs6-plugin-settings`, `1` |
+| `PAYLOAD_FORMAT`, `PAYLOAD_FORMAT_VERSION` | `idlefish6-plugin-settings`, `1` |
 | Payload keys | `format`, `formatVersion`, `packageName`, `versionCode`, `versionName`, `exportedAt`, `entries`, `settings` |
 | Typed value keys and tags | `t`, `v`; `bool`, `int`, `long`, `float`, `string`, `stringSet`, `json` |
 | `MAX_PAYLOAD_BYTES` | `262144` (256 KiB in UTF-8) |
@@ -59,10 +59,10 @@ A plugin takes part when all of these hold (D26):
 1. It is an official plugin (signer classified as official) and enabled in the plugin center. The host uses the plugin
    center's own checks (`PluginTrustManager`, `PluginEnableStore` with `PluginDefaultEnabledPolicy`) and skips a
    disabled application.
-2. Its application declares the meta-data `org.autojs.plugin.contract.SETTINGS_TRANSFER` with the highest protocol
+2. Its application declares the meta-data `com.taobao.idlefish.y.plugin.contract.SETTINGS_TRANSFER` with the highest protocol
    version it supports (`Int`, `1` for this document).
-3. It exports a ContentProvider with the authority `<packageName>.autojs6.settings`, protected by
-   `org.autojs.permission.PLUGIN` (the permission that already protects its `org.autojs.plugin.INFO` service), and the
+3. It exports a ContentProvider with the authority `<packageName>.idlefish6.settings`, protected by
+   `com.taobao.idlefish.y.permission.PLUGIN` (the permission that already protects its `com.taobao.idlefish.y.plugin.INFO` service), and the
    provider belongs to the plugin package.
 
 The host checks all three with `PackageManager` before any call. Third-party plugins are not admitted in v1 (appendix C
@@ -74,18 +74,18 @@ A plugin declares the provider and the meta-data like this:
 <application>
     <provider
         android:name=".SettingsTransferProvider"
-        android:authorities="${applicationId}.autojs6.settings"
+        android:authorities="${applicationId}.idlefish6.settings"
         android:exported="true"
-        android:permission="org.autojs.permission.PLUGIN" />
+        android:permission="com.taobao.idlefish.y.permission.PLUGIN" />
     <meta-data
-        android:name="org.autojs.plugin.contract.SETTINGS_TRANSFER"
+        android:name="com.taobao.idlefish.y.plugin.contract.SETTINGS_TRANSFER"
         android:value="1" />
 </application>
 ```
 
 ## Calls
 
-Both methods go through `ContentResolver.call(Uri.parse("content://<packageName>.autojs6.settings"), method, null,
+Both methods go through `ContentResolver.call(Uri.parse("content://<packageName>.idlefish6.settings"), method, null,
 extras)`, made synchronously from a worker thread of the host with a timeout of 10 seconds per call (D27). Every
 request and every result carries `protocolVersion`.
 
@@ -96,8 +96,8 @@ Request extras:
 | Key | Type | Meaning |
 | --- | --- | --- |
 | `protocolVersion` | `Int` | `1` |
-| `hostPackageName` | `String` | Application id of the calling AutoJs6 |
-| `hostVersionCode` | `Long` | Version code of the calling AutoJs6 |
+| `hostPackageName` | `String` | Application id of the calling Idlefish6 |
+| `hostVersionCode` | `Long` | Version code of the calling Idlefish6 |
 | `purpose` | `String` | `export` or `backup`, see below |
 
 Result Bundle:
@@ -155,9 +155,9 @@ Result Bundle:
 
 ```json
 {
-  "format": "autojs6-plugin-settings",
+  "format": "idlefish6-plugin-settings",
   "formatVersion": 1,
-  "packageName": "org.autojs.plugin.sample",
+  "packageName": "com.taobao.idlefish.y.plugin.sample",
   "versionCode": 12,
   "versionName": "1.2.0",
   "exportedAt": "2026-10-20T15:30:00+08:00",
@@ -247,7 +247,7 @@ Import:
 ## Plugin behavior
 
 - `call` checks the caller before anything else: the calling package must be known (`getCallingPackage()` not empty)
-  and must hold `org.autojs.permission.PLUGIN`, a signature permission defined by AutoJs6; otherwise it throws
+  and must hold `com.taobao.idlefish.y.permission.PLUGIN`, a signature permission defined by Idlefish6; otherwise it throws
   `SecurityException`. `android:permission` on the provider does not cover `call`, so the check is the provider's own.
   The provider serves no other method: `query`, `getType` and `insert` return null, `update`, `delete` and `openFile`
   are not served.
@@ -296,7 +296,7 @@ class SettingsTransferProvider : PluginSettingsTransferProvider() {
 ### Restart
 
 When imported entries apply only after the plugin restarts, `importSettings` answers `restartNeeded = true` and the
-plugin restarts itself; AutoJs6 only tells the user (D32). `PluginSettingsTransferProvider.restartProcessAfterImport`
+plugin restarts itself; Idlefish6 only tells the user (D32). `PluginSettingsTransferProvider.restartProcessAfterImport`
 (T30, `false` by default) does this for the plugin: when it is true and the result has `restartNeeded`, the process
 exits about 500 ms after the result is returned, unless an activity of the plugin is in the foreground; the next call
 or binding starts it again.

@@ -1,7 +1,7 @@
 "use strict";
 
 const providerComponent =
-  "io.github.supermonster003.autojs6.plugin.yolo.ncnn/.provider.YoloProviderService";
+  "io.github.supermonster003.idlefish6.plugin.yolo.ncnn/.provider.YoloProviderService";
 const modelDirectory = files.path("./models/yolo11n");
 const imagePath = files.path("./bus.jpg");
 

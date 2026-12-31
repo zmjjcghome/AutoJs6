@@ -1,5 +1,5 @@
-"""P24 (feedback-680 F36, Q128): the notice AutoJs6 shows when a follow-host companion (3-Adapt A11y) stays stopped
-after AutoJs6 could only broadcast to it, and the regressions around it.
+"""P24 (feedback-680 F36, Q128): the notice Idlefish6 shows when a follow-host companion (3-Adapt A11y) stays stopped
+after Idlefish6 could only broadcast to it, and the regressions around it.
 
 Usage: py -3.12 -I tools/feedback-680/p24_companion_stop_notice.py -s SERIAL --scenario SCENARIO
        [--stop force-stop|kill] [--repeat N] [--plugin-wss on|off|keep] [--host-wss on|off|keep]
@@ -8,32 +8,32 @@ Usage: py -3.12 -I tools/feedback-680/p24_companion_stop_notice.py -s SERIAL --s
        [--window S]
        [--timeout S] [--json OUT]
 
-Scenarios (each round starts with both services enabled and bound, AutoJs6 keeps running with its own service):
+Scenarios (each round starts with both services enabled and bound, Idlefish6 keeps running with its own service):
 
   notice      the plugin is stopped (--stop) and nothing else is done; samples every second for --window seconds
               whether the plugin service runs again and whether the notice (tag = plugin package, id 0x6805002) is
-              posted, reports seconds from the stop to the notice; expect a notice after about 10 s when AutoJs6
+              posted, reports seconds from the stop to the notice; expect a notice after about 10 s when Idlefish6
               cannot write the setting and the broadcast does not bring the plugin back (ColorOS), no notice when it
               comes back in time. --open then starts the plugin's launcher activity (what tapping the notice starts)
               and reports when the service runs again and when the notice is gone; --await-tap S instead waits up
               to S seconds for the maintainer to tap the notice on the device and reports the plugin activity that
               came to the foreground, when the service runs again and when the notice is gone; --send-intent does
-              what the tap does without the maintainer: a script run by AutoJs6 (RunIntentActivity) takes this notice
+              what the tap does without the maintainer: a script run by Idlefish6 (RunIntentActivity) takes this notice
               from NotificationManager.getActiveNotifications and sends its own contentIntent (the PendingIntent
-              AutoJs6 posted), then the same is reported as for --await-tap (the script and its result file under
+              Idlefish6 posted), then the same is reported as for --await-tap (the script and its result file under
               /sdcard/Download/aj6-p24 are removed afterwards)
   user-off    the plugin service is taken out of the list while its package runs (what switching it off in the
               system settings does, Q127); expect no notice and no write-back
 
---expect restored is the regression where AutoJs6 can write the setting itself (--host-wss on): the service must run
-again and no notice may be shown. AutoJs6 restores a companion at most 5 times in 10 minutes per process (Q107; refused
-restores are logged as "left alone" and counted as limited=N); --fresh-host force-stops AutoJs6 before every round so
+--expect restored is the regression where Idlefish6 can write the setting itself (--host-wss on): the service must run
+again and no notice may be shown. Idlefish6 restores a companion at most 5 times in 10 minutes per process (Q107; refused
+restores are logged as "left alone" and counted as limited=N); --fresh-host force-stops Idlefish6 before every round so
 that each round starts with an empty budget (its setup enables the services again).
 
 A round where the system binds a killed plugin again on its own (it is not kept as crashed) is reported as
 "system reconnected" and expects no notice. The notice is read with dumpsys notification (current list only); its
 title, channel and the activity its tap starts (the requestIntent of its PendingIntentRecord in dumpsys activity intents,
-owned by AutoJs6, compared with the plugin's launcher activity) are printed shortened. --host-notify grants or revokes POST_NOTIFICATIONS of AutoJs6 for the run (off: the notice must be
+owned by Idlefish6, compared with the plugin's launcher activity) are printed shortened. --host-notify grants or revokes POST_NOTIFICATIONS of Idlefish6 for the run (off: the notice must be
 logged only, "posted=false"). Every change is undone at the end, also after an error (the setting,
 accessibility_enabled, the three permissions, a stopped plugin is force-stopped again). The device dialog for tapping
 the notice is left to the maintainer; nothing is tapped and uiautomator dump is not used.
@@ -96,7 +96,7 @@ def launcher_of(serial, package):
 
 
 def tap_target(serial, record):
-    """The activity the notice's tap starts: the requestIntent of its PendingIntentRecord, owned by AutoJs6."""
+    """The activity the notice's tap starts: the requestIntent of its PendingIntentRecord, owned by Idlefish6."""
     if not record:
         return None
     out = adb(serial, "shell", "dumpsys", "activity", "intents", timeout=60).stdout
@@ -106,7 +106,7 @@ def tap_target(serial, record):
     chunk = out[index:index + 1500]
     head = chunk.splitlines()[0]
     if HOST not in head or "startActivity" not in head:
-        return "not an activity of AutoJs6: " + head[:80]
+        return "not an activity of Idlefish6: " + head[:80]
     match = re.search(r"cmp=([\w.]+/[\w.$]+)", chunk)
     return match.group(1) if match else None
 
@@ -122,7 +122,7 @@ def resumed_activity(serial):
     return package + "/" + (package + cls if cls.startswith(".") else cls)
 
 
-RUN_ACTIVITY = HOST + "/org.autojs.autojs.external.open.RunIntentActivity"
+RUN_ACTIVITY = HOST + "/com.taobao.idlefish.y.external.open.RunIntentActivity"
 SEND_DIR = "/sdcard/Download/aj6-p24"
 SEND_JS = """
 var out = '__DIR__/send.out';
@@ -154,7 +154,7 @@ files.write(out, result + String.fromCharCode(10));
 
 
 def send_notice_intent(serial, wait=20):
-    """Has AutoJs6 send the contentIntent of the notice it posted for the plugin; returns the script's result line."""
+    """Has Idlefish6 send the contentIntent of the notice it posted for the plugin; returns the script's result line."""
     script = SEND_JS.replace("__DIR__", SEND_DIR).replace("__ID__", str(NOTICE_ID)).replace("__TAG__", PLUGIN)
     local = pathlib.Path(__file__).with_name("p24_send.tmp.js")
     local.write_text(script, encoding="utf-8")
@@ -165,7 +165,7 @@ def send_notice_intent(serial, wait=20):
     finally:
         local.unlink(missing_ok=True)
     try:
-        # RunIntentActivity runs reliably only with AutoJs6 in the foreground (API 35 freezes cached apps).
+        # RunIntentActivity runs reliably only with Idlefish6 in the foreground (API 35 freezes cached apps).
         adb(serial, "shell", "am", "start", "-n", HOST_MAIN)
         time.sleep(2)
         adb(serial, "shell", "am", "start", "-n", RUN_ACTIVITY, "-e", "path", SEND_DIR + "/p24_send.js")
@@ -269,7 +269,7 @@ def one_round(args, serial, others, index):
 
         if args.send_intent:
             record["sent"] = send_notice_intent(serial)
-            print(f"round {index}: notice intent sent from AutoJs6: {record['sent']}", flush=True)
+            print(f"round {index}: notice intent sent from Idlefish6: {record['sent']}", flush=True)
         else:
             print(f"round {index}: notice shown, waiting up to {args.await_tap:.0f} s for the maintainer to tap it",
                   flush=True)
@@ -329,7 +329,7 @@ def main():
     parser.add_argument("--stop", choices=["force-stop", "kill"], default="force-stop")
     parser.add_argument("--expect", choices=["notice", "none", "logged", "restored"], default="notice",
                         help="notice: shown after about 10 s; none: never shown; logged: only a log line (no permission); "
-                             "restored: written back by AutoJs6 and never shown")
+                             "restored: written back by Idlefish6 and never shown")
     parser.add_argument("--plugin-wss", choices=["on", "off", "keep"], default="keep")
     parser.add_argument("--host-wss", choices=["on", "off", "keep"], default="keep")
     parser.add_argument("--host-notify", choices=["on", "off", "keep"], default="keep")
@@ -337,9 +337,9 @@ def main():
     parser.add_argument("--await-tap", type=float, default=0,
                         help="seconds to wait for the maintainer to tap the notice (instead of --open)")
     parser.add_argument("--send-intent", action="store_true",
-                        help="send the notice's own contentIntent from a script run by AutoJs6 (instead of --open)")
+                        help="send the notice's own contentIntent from a script run by Idlefish6 (instead of --open)")
     parser.add_argument("--fresh-host", action="store_true",
-                        help="force-stop AutoJs6 before every round (empty restore budget, Q107)")
+                        help="force-stop Idlefish6 before every round (empty restore budget, Q107)")
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--window", type=float, default=25, help="seconds sampled after the stop")
     parser.add_argument("--timeout", type=float, default=30, help="seconds to wait after opening the plugin")

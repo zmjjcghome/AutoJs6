@@ -25,20 +25,20 @@ from physical_device import Device, SUITES, parse_instrumentation, run, snapshot
 from run_parcel_tests import CONTROLS, WIRE, effective_parcel_policy
 
 ROOT = Path(__file__).resolve().parents[2]
-HOST = "org.autojs.autojs6"
-INRT = "org.autojs.autojs6.inrt"
+HOST = "com.taobao.idlefish.y"
+INRT = "com.taobao.idlefish.y.inrt"
 RUNNER_SUFFIX = ".test/androidx.test.runner.AndroidJUnitRunner"
 ANDROID_TEST = ROOT / "app/src/androidTest/java"
 APK_ROOT = ROOT / "app/build/outputs/apk"
-PLUGIN_PREFIX = "io.github.supermonster003.autojs6.plugin."
-A11Y_SERVICE = HOST + "/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
-RUN_INTENT_ACTIVITY = HOST + "/org.autojs.autojs.external.open.RunIntentActivity"
+PLUGIN_PREFIX = "io.github.supermonster003.idlefish6.plugin."
+A11Y_SERVICE = HOST + "/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
+RUN_INTENT_ACTIVITY = HOST + "/com.taobao.idlefish.y.external.open.RunIntentActivity"
 SMOKE_SCRIPT = ROOT / "sample/accessibility/smoke-legacy-api.js"
 PROJECT_ASSET = "assets/project/project.json"
 WRAPPER = Path(__file__).with_name("gate-a11y-wrapper.js")
-MEDIA_CLASS = "org.autojs.autojs.core.media.ScriptMusicDeviceTest"
-LOOPER_PLATFORM_CLASS = "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest"
-LOOPER_SCRIPT_CLASS = "org.autojs.autojs.core.looper.ScriptLooperCompatibilityDeviceTest"
+MEDIA_CLASS = "com.taobao.idlefish.y.core.media.ScriptMusicDeviceTest"
+LOOPER_PLATFORM_CLASS = "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest"
+LOOPER_SCRIPT_CLASS = "com.taobao.idlefish.y.core.looper.ScriptLooperCompatibilityDeviceTest"
 LOOPER_CHANGES = ("USE_NEW_MESSAGEQUEUE", "LOOPER_CLEARS_THREAD_INTERRUPTED", "OVERRIDDEN_THREAD_START_METHOD")
 NATIVE_PLUGINS = (PLUGIN_PREFIX + "opencv", PLUGIN_PREFIX + "imagequant")
 DEVICE_SUITES = ("cleartext", "dex", "install-state", "looper-platform", "media", "parcel", "native")
@@ -227,11 +227,11 @@ def set_a11y_services(device, services):
 def a11y_bound(device):
     dump = device.shell("dumpsys", "accessibility")["stdout"]
     # The bound entry shows the app label only; the class name appears in the enabled list.
-    return bool(re.search(r"Bound services:\{[^\n]*label=AutoJs6\b", dump)) and A11Y_SERVICE in dump
+    return bool(re.search(r"Bound services:\{[^\n]*label=Idlefish6\b", dump)) and A11Y_SERVICE in dump
 
 
 def enable_a11y(device, restart_host=False):
-    """Emulator preparation: (re)bind the AutoJs6 service, allow overlays, wake the screen; wait until bound.
+    """Emulator preparation: (re)bind the Idlefish6 service, allow overlays, wake the screen; wait until bound.
 
     A service whose process was killed by instrumentation stays in the system's "Crashed services" set and is
     not rebound until the secure setting changes, so the service is always removed and re-added once.
@@ -400,7 +400,7 @@ def main():
     parser.add_argument("--inrt-apk", type=Path, help="A packaged inrt fixture (with assets/project) to use instead of the bare template")
     parser.add_argument("--reinstall-on-mismatch", action="store_true", help="Emulator only: uninstall on signature mismatch and retry")
     parser.add_argument("--suite", action="append", default=[], choices=("auto",) + ALL_SUITES, help="Repeat to select; default auto")
-    parser.add_argument("--enable-a11y", action="store_true", help="Emulator only: enable the AutoJs6 accessibility service for the smoke")
+    parser.add_argument("--enable-a11y", action="store_true", help="Emulator only: enable the Idlefish6 accessibility service for the smoke")
     parser.add_argument("--soak-ms", type=int, default=5000, help="looper-full soak; the README uses 120000 for the final target 37 run")
     parser.add_argument("--timeout", type=int, default=300, help="Per-suite instrumentation timeout in seconds")
     parser.add_argument("--junit-results", type=Path, action="append", default=[], help="Gradle test-results directories to summarize")
@@ -507,7 +507,7 @@ def main():
                     record["policy"] = policy
                 elif suite == "looper-full":
                     if not (enable_a11y(device) if args.enable_a11y else A11Y_SERVICE in a11y_services(device)):
-                        step(suite, "SKIP", "AutoJs6 accessibility is not enabled (use --enable-a11y on an emulator)")
+                        step(suite, "SKIP", "Idlefish6 accessibility is not enabled (use --enable-a11y on an emulator)")
                         continue
                     expect = looper_expectations(sdk, target, compat_overrides(compat_dump, HOST, LOOPER_CHANGES))
                     time.sleep(SETTLE_SECONDS)
@@ -516,7 +516,7 @@ def main():
                 elif suite == "a11y-smoke":
                     # Instrumentation leaves the service unbound ("Crashed services"); stop any stuck engine and rebind first.
                     if not (enable_a11y(device, restart_host=True) if args.enable_a11y else a11y_bound(device)):
-                        step(suite, "SKIP", "AutoJs6 accessibility is not enabled (use --enable-a11y on an emulator)")
+                        step(suite, "SKIP", "Idlefish6 accessibility is not enabled (use --enable-a11y on an emulator)")
                         continue
                     record = a11y_smoke(device, out, timeout=max(args.timeout, 240))
                     step(suite, "PASS" if record["success"] else "FAIL",

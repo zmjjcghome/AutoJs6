@@ -17,16 +17,16 @@ Verification before branch integration:
 Build command:
 
 ```powershell
-.\gradlew.bat :app:assembleAppDebug :app:assembleAppDebugAndroidTest :app:testAppDebugUnitTest --tests 'org.autojs.autojs.pio.PFilesTest' --tests 'org.autojs.autojs.script.JavaScriptSourceTest' --tests 'org.autojs.autojs.ui.main.task.*' --console=plain
+.\gradlew.bat :app:assembleAppDebug :app:assembleAppDebugAndroidTest :app:testAppDebugUnitTest --tests 'com.taobao.idlefish.y.pio.PFilesTest' --tests 'com.taobao.idlefish.y.script.JavaScriptSourceTest' --tests 'com.taobao.idlefish.y.ui.main.task.*' --console=plain
 ```
 
-Device test classes: `org.autojs.autojs.pio.PathDisplayInstrumentationTest` and `org.autojs.autojs.engine.NodeMediaProjectInstrumentationTest`, with instrumentation argument `mediaProjectRoot=/storage/emulated/0/Scripts/TestQ`.
+Device test classes: `com.taobao.idlefish.y.pio.PathDisplayInstrumentationTest` and `com.taobao.idlefish.y.engine.NodeMediaProjectInstrumentationTest`, with instrumentation argument `mediaProjectRoot=/storage/emulated/0/Scripts/TestQ`.
 
 Local raw evidence is under `build/verification/path-display-branch-audit/`, including `build-paths.log`, `path-device-tests.log`, `generate-paths.log`, and the branch/worktree snapshots taken before changes. The full-path log examples in the earlier terminal/console/media evidence document describe its earlier verification run; this change updates their subsequent display behavior.
 
 ## JVM branch integration
 
-The six nested `codex/m9-*` branches contain eight commits with real additions: the explicit JVM execution path supports clipboard calls, JSON arguments, safe exception class names, execution observations, bounded multi-file Java source archives and named entry classes. They are integrated through the maximal `codex/m9-arbitrary-entry` branch. The session preserves the existing checked-in `autojs.jvmSource.experimental=true` setting. The Gradle provider falls back to false only if this property is absent; the current application build enables it.
+The six nested `codex/m9-*` branches contain eight commits with real additions: the explicit JVM execution path supports clipboard calls, JSON arguments, safe exception class names, execution observations, bounded multi-file Java source archives and named entry classes. They are integrated through the maximal `codex/m9-arbitrary-entry` branch. The session preserves the existing checked-in `idlefish.jvmSource.experimental=true` setting. The Gradle provider falls back to false only if this property is absent; the current application build enables it.
 
 The merge keeps the current SDK 37 configuration, Python heartbeat handling and R8 fixture digest. Version code 5281 meets the Java provider's existing host requirement. Protocol negotiation now retains compatibility with the installed Kotlin provider's protocol 1.1 / entry API 2, while selecting protocol 1.6 / entry API 4 with a compatible Java provider. Capability fingerprints bind the negotiated entry API; newer request fields and observations remain gated by their protocol versions.
 
@@ -112,15 +112,15 @@ Three local branches remain:
 
 The release candidate and local historical reference retain their original tips. The optional question about including the release candidate did not receive a reply, so the stated preservation assumption was used.
 
-All six worktree status snapshots match the initial inspection. The clean `D:/idea-projects/AutoJs6-m19-worktree` was detached at its original commit `7fda1c629` before deleting its branch. Its files and directory remain available. The two existing dirty backup worktrees retain their uncommitted edits and untracked tests; the remaining detached worktrees were not changed.
+All six worktree status snapshots match the initial inspection. The clean `D:/idea-projects/Idlefish6-m19-worktree` was detached at its original commit `7fda1c629` before deleting its branch. Its files and directory remain available. The two existing dirty backup worktrees retain their uncommitted edits and untracked tests; the remaining detached worktrees were not changed.
 
 | Worktree | Preserved state |
 | --- | --- |
-| `D:/idea-projects/AutoJs6` | Committed integration on master |
+| `D:/idea-projects/Idlefish6` | Committed integration on master |
 | `D:/idea-projects/.a6-sdk37-webview-20260913` | Clean, detached at 16ba3901f |
 | `D:/idea-projects/.bak/cleanup-20260912/worktrees/.a6-g3-legacy-host` | Existing uncommitted work, detached at fff913caa |
-| `D:/idea-projects/.bak/cleanup-20260912/worktrees/AutoJs6-Archive-Ui-Verify` | Existing uncommitted work, detached at c02f4ed6d |
-| `D:/idea-projects/AutoJs6-m19-worktree` | Clean, detached at original 7fda1c629 |
-| `D:/idea-projects/AutoJs6-mcp-p4-worktree` | Clean, detached at 9c3ba2e52 |
+| `D:/idea-projects/.bak/cleanup-20260912/worktrees/Idlefish6-Archive-Ui-Verify` | Existing uncommitted work, detached at c02f4ed6d |
+| `D:/idea-projects/Idlefish6-m19-worktree` | Clean, detached at original 7fda1c629 |
+| `D:/idea-projects/Idlefish6-mcp-p4-worktree` | Clean, detached at 9c3ba2e52 |
 
 The full pre-audit branch/worktree snapshots, per-branch merge previews, ancestry checks and deletion output are retained locally under the verification directory. The table above preserves every removed branch name and full original tip in version control.

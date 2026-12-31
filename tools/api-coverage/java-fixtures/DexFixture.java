@@ -1,4 +1,4 @@
-package org.autojs.fixture.runtime;
+package com.taobao.idlefish.y.fixture.runtime;
 
 public final class DexFixture {
     public static String identity() { return "actual-dex-fixture"; }

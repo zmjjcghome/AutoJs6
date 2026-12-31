@@ -79,7 +79,7 @@
       "physicalDevice": true,
       "fixtures": {
         "templateSha256": "ebbb7ad4684ad98a8037fc24a1794eb641f2b667f97372e9cf1f556466038064",
-        "sharedFile": "/sdcard/Download/autojs6-sdk37-storage-samsung-normal-20260914.txt",
+        "sharedFile": "/sdcard/Download/idlefish6-sdk37-storage-samsung-normal-20260914.txt",
         "runOnBoot": false,
         "fixtures": [
           {
@@ -200,7 +200,7 @@
       "physicalDevice": true,
       "fixtures": {
         "templateSha256": "a1e9e0f955bd716c18fabd96b60027f343783932c431c639af37302cc6ba3b60",
-        "sharedFile": "/sdcard/Download/autojs6-sdk37-storage-samsung-target37-20260914.txt",
+        "sharedFile": "/sdcard/Download/idlefish6-sdk37-storage-samsung-target37-20260914.txt",
         "runOnBoot": false,
         "fixtures": [
           {
@@ -302,7 +302,7 @@
       "physicalDevice": true,
       "fixtures": {
         "templateSha256": "ebbb7ad4684ad98a8037fc24a1794eb641f2b667f97372e9cf1f556466038064",
-        "sharedFile": "/sdcard/Download/autojs6-sdk37-storage-samsung-normal-20260914.txt",
+        "sharedFile": "/sdcard/Download/idlefish6-sdk37-storage-samsung-normal-20260914.txt",
         "runOnBoot": false,
         "fixtures": [
           {
@@ -483,7 +483,7 @@
   "fixtureSets": {
     "normal-fixtures": {
       "templateSha256": "ebbb7ad4684ad98a8037fc24a1794eb641f2b667f97372e9cf1f556466038064",
-      "sharedFile": "/sdcard/Download/autojs6-sdk37-storage-samsung-normal-20260914.txt",
+      "sharedFile": "/sdcard/Download/idlefish6-sdk37-storage-samsung-normal-20260914.txt",
       "runOnBoot": false,
       "fixtures": [
         {
@@ -518,7 +518,7 @@
     },
     "target37-fixtures": {
       "templateSha256": "a1e9e0f955bd716c18fabd96b60027f343783932c431c639af37302cc6ba3b60",
-      "sharedFile": "/sdcard/Download/autojs6-sdk37-storage-samsung-target37-20260914.txt",
+      "sharedFile": "/sdcard/Download/idlefish6-sdk37-storage-samsung-target37-20260914.txt",
       "runOnBoot": false,
       "fixtures": [
         {
@@ -553,7 +553,7 @@
     },
     "upgrade-fixtures": {
       "templateSha256": "a1e9e0f955bd716c18fabd96b60027f343783932c431c639af37302cc6ba3b60",
-      "sharedFile": "/sdcard/Download/autojs6-sdk37-storage-samsung-normal-20260914.txt",
+      "sharedFile": "/sdcard/Download/idlefish6-sdk37-storage-samsung-normal-20260914.txt",
       "runOnBoot": false,
       "fixtures": [
         {
@@ -658,7 +658,7 @@
         "list",
         "packages",
         "-u",
-        "org.autojs.autojs6"
+        "com.taobao.idlefish.y"
       ],
       "code": 0,
       "stdout": "",

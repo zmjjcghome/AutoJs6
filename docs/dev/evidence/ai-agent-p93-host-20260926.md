@@ -35,7 +35,7 @@ declarations were changed.
 
 ## Verification
 
-The clean isolated checkout `AutoJs6-Agent-P9-Verification-20260925` started at host
+The clean isolated checkout `Idlefish6-Agent-P9-Verification-20260925` started at host
 `52ce694f92`. It received only this task's source changes and used the standard Android
 test certificate. The main workspace's signing configuration and the separate Rhino
 upstream work were left intact.
@@ -83,8 +83,8 @@ copy likewise preserves all 47 non-signature entries from the tested Android APK
 
 | Production-signed local artifact | SHA-256 |
 | --- | --- |
-| `build/p93-host-private/production/autojs6-v6.8.0-p93-final-arm64-v8a.apk` | `4112189a49177ebe187ed8fea04fcb83dfc8fa74bdbbf5b83eaefd486e7c7059` |
-| `build/p93-host-private/production/autojs6-v6.8.0-p93-androidTest.apk` | `a300690c23cca6f2405d607270638979099eeeca0bed19fa239e189feb65a544` |
+| `build/p93-host-private/production/idlefish6-v6.8.0-p93-final-arm64-v8a.apk` | `4112189a49177ebe187ed8fea04fcb83dfc8fa74bdbbf5b83eaefd486e7c7059` |
+| `build/p93-host-private/production/idlefish6-v6.8.0-p93-androidTest.apk` | `a300690c23cca6f2405d607270638979099eeeca0bed19fa239e189feb65a544` |
 
 The certificate SHA-256 is
 `31a681fcfffb3e428420cae280ded89292b12a3b0f59e19b7a73e32a8ae4c213`.

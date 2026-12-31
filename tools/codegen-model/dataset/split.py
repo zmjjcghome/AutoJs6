@@ -31,8 +31,8 @@ RATIOS = (0.70, 0.15, 0.15)
 FAMILIES = ("SELF", "SELF_INDEX", "ANCHOR_PATH", "ANCHOR_SEARCH", "CONTAINER_ITEMS", "SELF_RELATIVE")
 # Feature schemas the host can extract or project; schema 2 added the relative family (roadmap D22).
 SUPPORTED_FEATURE_SCHEMAS = (1, 2)
-HASH_NAMESPACE = "autojs6.codegen.family-split.v1"
-REAL_HASH_NAMESPACE = "autojs6.codegen.real-app-split.v1"
+HASH_NAMESPACE = "idlefish6.codegen.family-split.v1"
+REAL_HASH_NAMESPACE = "idlefish6.codegen.real-app-split.v1"
 # Fraction of real applications held out for real-test (D25); the rest may train.
 REAL_TEST_FRACTION = 0.5
 

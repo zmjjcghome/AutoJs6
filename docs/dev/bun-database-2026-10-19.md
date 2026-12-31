@@ -5,7 +5,7 @@ The public database/sqlite facade is available in Bun and Node.js CJS/ESM/nested
 ## Delivered API and corrected behavior
 
 - Bun exposes `host.database.open` and callable `host.sqlite` / `host.sqlite.open`, with `database.control` as an independent default-off Plugin Center grant and packaged `bun.hostCapabilities` entry. All supported locales are synchronized.
-- Node main threads, Workers and the Bun SDK use the same self-contained public factory. Worker imports support `database`, `sqlite`, `autojs6:database` and `autojs6:sqlite`; native `node:sqlite` remains the native Node module. The host facade returns Promise-based open/exec/run/get/all/transaction/close operations and data snapshots.
+- Node main threads, Workers and the Bun SDK use the same self-contained public factory. Worker imports support `database`, `sqlite`, `idlefish6:database` and `idlefish6:sqlite`; native `node:sqlite` remains the native Node module. The host facade returns Promise-based open/exec/run/get/all/transaction/close operations and data snapshots.
 - Object open options now preserve timeoutMs/AbortSignal and reject a missing name. The pre-change desktop reproduction recorded timeoutMs=10000 instead of 37, an unforwarded signal, and an empty object becoming the database name `undefined`. The new facade tests verify the corrected cases before transport.
 - Native query binding now preserves SQL NULL, integer, real and boolean parameter types instead of converting query parameters to strings. BLOB results retain the existing base64 object shape. Multirow INSERT/REPLACE returns the actual change count, ignored inserts return 0/null, and leading SQL comments do not defeat command classification.
 - Database cleanup runs on its SQLite executor thread, rolling back unfinished manual transactions before closing. Worker exit closes handles opened through that Worker, including late open responses. Cancelled, timed-out or otherwise unclaimed Bun opens release their eventual native handles. database.close no longer closes another resource type just because its ID is supplied.
@@ -17,7 +17,7 @@ The internal transaction used to keep INSERT metrics on one SQLite connection in
 
 | Component | Candidate |
 | --- | --- |
-| AutoJs6 | 6.8.0, Android 5580 |
+| Idlefish6 | 6.8.0, Android 5580 |
 | Node.js Runtime | 1.16.0, build 264 |
 | Bun Runtime | 0.5.0, build 264 |
 | TypeScript declarations | 4.63.0 |
@@ -26,7 +26,7 @@ The internal transaction used to keep INSERT metrics on one SQLite connection in
 | Offline Docs | 6.8.20, build 173 |
 | APK Builder | 1.2.10, build 85, paired host 5580 |
 
-Runtime Kit: `autojs6-runtime-v6.8.0+5580-58ec97ab7875171009d26a8160778721a1cc5f60-arm64-v8a`. Its source basis is host commit `58ec97ab7875171009d26a8160778721a1cc5f60` plus this delivery's working changes; the basis hash is not claimed to be the final content commit. Tested APK hashes, per-phase install receipts and actual template DEX hashes identify the local candidates. Documentation source `09d3a488e03444d84bafcd51eb5ac970e83919bc` is pinned in both Offline Docs provenance files. Node's native bridge was rebuilt; Node/V8 versions and Bun's native payload bytes/support matrix were not changed. Nothing was pushed, published or uploaded to a registry/catalog.
+Runtime Kit: `idlefish6-runtime-v6.8.0+5580-58ec97ab7875171009d26a8160778721a1cc5f60-arm64-v8a`. Its source basis is host commit `58ec97ab7875171009d26a8160778721a1cc5f60` plus this delivery's working changes; the basis hash is not claimed to be the final content commit. Tested APK hashes, per-phase install receipts and actual template DEX hashes identify the local candidates. Documentation source `09d3a488e03444d84bafcd51eb5ac970e83919bc` is pinned in both Offline Docs provenance files. Node's native bridge was rebuilt; Node/V8 versions and Bun's native payload bytes/support matrix were not changed. Nothing was pushed, published or uploaded to a registry/catalog.
 
 ## Physical verification
 
@@ -54,12 +54,12 @@ Ace's seven physical cases include default-setting database method popups, nulla
 
 | JVM suite | Discovered | Skipped |
 | --- | ---: | ---: |
-| AutoJs6 | 4724 | 26 |
-| AutoJs6-Plugin-NodeJs-Runtime | 96 | 0 |
-| AutoJs6-Plugin-Bun-Runtime | 59 | 0 |
-| AutoJs6-Plugin-Ace-Editor | 187 | 0 |
-| AutoJs6-Plugin-APK-Builder-Template | 40 | 0 |
-| AutoJs6-Plugin-Offline-Docs | 2 | 0 |
+| Idlefish6 | 4724 | 26 |
+| Idlefish6-Plugin-NodeJs-Runtime | 96 | 0 |
+| Idlefish6-Plugin-Bun-Runtime | 59 | 0 |
+| Idlefish6-Plugin-Ace-Editor | 187 | 0 |
+| Idlefish6-Plugin-APK-Builder-Template | 40 | 0 |
+| Idlefish6-Plugin-Offline-Docs | 2 | 0 |
 
 Total: 5108 discovered, 5082 passed, 26 skipped, zero failures/errors. These are local candidate checks, not a new release or native 16 KiB runtime acceptance.
 

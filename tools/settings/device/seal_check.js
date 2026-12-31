@@ -20,9 +20,9 @@ function check(name, ok, detail) {
     out((ok ? 'PASS ' : 'FAIL ') + name + (detail ? ' ' + detail : ''));
 }
 
-var pref = Packages.org.autojs.autojs.core.pref;
+var pref = Packages.com.taobao.idlefish.y.core.pref;
 var archive = pref.archive;
-var exporter = Packages.org.autojs.autojs.ui.settings.transfer.SettingsExporter;
+var exporter = Packages.com.taobao.idlefish.y.ui.settings.transfer.SettingsExporter;
 
 function readerOf(file, key) {
     var opener = new Packages.kotlin.jvm.functions.Function0({

@@ -1,13 +1,13 @@
-=== globalsMatchTheCurrentModule current: ['__autojs6Tsx', '__autojs6TsxFragment'].map(function (k) { var d = Object.getOwnPropertyDescriptor(this, k); return k + ':' + typeof this[k] + ':' + (d ? [d.writable, d.enumerable, d.configurable].join('/') : 'none'); }, this).join()
-"__autojs6Tsx:function:true/true/false,__autojs6TsxFragment:object:true/true/false"
+=== globalsMatchTheCurrentModule current: ['__idlefish6Tsx', '__idlefish6TsxFragment'].map(function (k) { var d = Object.getOwnPropertyDescriptor(this, k); return k + ':' + typeof this[k] + ':' + (d ? [d.writable, d.enumerable, d.configurable].join('/') : 'none'); }, this).join()
+"__idlefish6Tsx:function:true/true/false,__idlefish6TsxFragment:object:true/true/false"
 === surfaceMatchesTheCurrentModule surface: ui
 Widget	function	0	EW-
-__autojs6TsxFragment	object	-	EW-
+__idlefish6TsxFragment	object	-	EW-
 run	function	0	EW-
 inflate	function	0	EW-
 useAndroidLayout	function	0	EW-
 isUiThread	function	0	EW-
-__autojs6Tsx	function	0	EW-
+__idlefish6Tsx	function	0	EW-
 post	function	0	EW-
 layout	function	0	EW-
 layoutFile	function	0	EW-

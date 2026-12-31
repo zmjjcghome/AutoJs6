@@ -1,5 +1,5 @@
 from helper import greeting
-from autojs6 import app, device, execution, project
+from idlefish6 import app, device, execution, project
 
 
 app_info = app.snapshot()

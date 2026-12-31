@@ -103,15 +103,15 @@ if github_token:
     github_token_source = utils_env_path if github_token_from_dotenv else 'process environment'
     log(f'Using GITHUB_TOKEN from {github_token_source}')
 
-RELATED_AUTOJS_PROJECT_DATES_START_MARKER = "# BEGIN RELATED_AUTOJS_PROJECT_DATES"
-RELATED_AUTOJS_PROJECT_DATES_END_MARKER = "# END RELATED_AUTOJS_PROJECT_DATES"
+RELATED_IDLEFISH_PROJECT_DATES_START_MARKER = "# BEGIN RELATED_IDLEFISH_PROJECT_DATES"
+RELATED_IDLEFISH_PROJECT_DATES_END_MARKER = "# END RELATED_IDLEFISH_PROJECT_DATES"
 
-# BEGIN RELATED_AUTOJS_PROJECT_DATES
-RELATED_AUTOJS_PROJECT_DATES = {'hyb1996_auto_js': {'repo': 'https://github.com/hyb1996/Auto.js',
+# BEGIN RELATED_IDLEFISH_PROJECT_DATES
+RELATED_IDLEFISH_PROJECT_DATES = {'hyb1996_auto_js': {'repo': 'https://github.com/hyb1996/Auto.js',
                      'created': '2017/01/27',
-                     'created_commit_url': 'https://github.com/SuperMonster003/AutoJs6/commit/307dbe8859692c48f1d3594d99077c0a2638bb39',
+                     'created_commit_url': 'https://github.com/SuperMonster003/Idlefish6/commit/307dbe8859692c48f1d3594d99077c0a2638bb39',
                      'recent_active': '2020/03/13',
-                     'recent_active_commit_url': 'https://github.com/SuperMonster003/AutoJs6/commit/483c6492b7fa8aaf3f29544fbb9b55c46c3dc9e0'},
+                     'recent_active_commit_url': 'https://github.com/SuperMonster003/Idlefish6/commit/483c6492b7fa8aaf3f29544fbb9b55c46c3dc9e0'},
  'auto_js_pro_7': {'created': '2019/03/13', 'recent_active': '2019/07/08'},
  'auto_js_pro_8': {'created': '2019/10/13', 'recent_active': '2021/07/24'},
  'tonyjiangwj_auto_js': {'repo': 'https://github.com/TonyJiangWJ/Auto.js',
@@ -126,11 +126,11 @@ RELATED_AUTOJS_PROJECT_DATES = {'hyb1996_auto_js': {'repo': 'https://github.com/
                      'recent_active_commit_url': 'https://github.com/aiselp/AutoX/commit/e71906d87e33f7ae932bb81622bbce84d6372b7a',
                      'recent_active_status': 'inaccessible'},
  'auto_js_pro_9': {'created': '2021/03/28', 'recent_active': '2023/02/09'},
- 'supermonster003_autojs6': {'repo': 'https://github.com/SuperMonster003/AutoJs6',
+ 'supermonster003_idlefish6': {'repo': 'https://github.com/SuperMonster003/Idlefish6',
                              'created': '2021/12/01',
                              'created_commit_cached': '99a1d8490fac5b6d55f6f183db59ad833a2064ed',
                              'recent_active_from_changelog': True},
- 'blackcd318_autojs4': {'repo': 'https://github.com/blackcd318/autojs4',
+ 'blackcd318_idlefish4': {'repo': 'https://github.com/blackcd318/idlefish4',
                         'created': '2021/12/15',
                         'recent_active': '2023/07/31',
                         'created_commit_cached': '64828428dac44f66360b107be177e177b7e449fa',
@@ -141,12 +141,12 @@ RELATED_AUTOJS_PROJECT_DATES = {'hyb1996_auto_js': {'repo': 'https://github.com/
                         'recent_active': '2024/06/27',
                         'recent_active_commit_url': 'https://github.com/aiselp/AutoX/commit/015f4f3278ebcb7da6604b41ec0dc69505423e75',
                         'recent_active_status': 'inaccessible'},
- 'openautojs_openautojs': {'repo': 'https://github.com/openautojs/openautojs',
+ 'openidlefish_openidlefish': {'repo': 'https://github.com/openidlefish/openidlefish',
                            'created': '2023/02/17',
                            'recent_active': '2023/04/16',
                            'created_commit_cached': '29adb5d1953a56c825decff30fc20de831092f38',
                            'recent_active_commit_cached': 'f23289d25edbcb1b1b73248006a46462d437f826'},
- 'supermonster003_autojs4': {'repo': 'https://github.com/SuperMonster003/AutoJs4',
+ 'supermonster003_idlefish4': {'repo': 'https://github.com/SuperMonster003/Idlefish4',
                              'created': '2023/04/11',
                              'recent_active_cached': '2026/03/15',
                              'created_commit_cached': '8de11699b608be1c1f49f0f10e2e2826f8c77978',
@@ -165,12 +165,12 @@ RELATED_AUTOJS_PROJECT_DATES = {'hyb1996_auto_js': {'repo': 'https://github.com/
                            'recent_active_cached': '2025/11/29',
                            'created_commit_cached': '696181012293d6fc6c6d6333b80bc5be6c2b442d',
                            'recent_active_commit_cached': '4dca21b4af5e17e3f6c372d8b74d9700a3c8fa5a'}}
-# END RELATED_AUTOJS_PROJECT_DATES
+# END RELATED_IDLEFISH_PROJECT_DATES
 
-RELATED_AUTOJS_PROJECT_TABLE_ENTRIES = {
+RELATED_IDLEFISH_PROJECT_TABLE_ENTRIES = {
     'hyb1996_auto_js': {
         'project': '[Auto.js](https://github.com/hyb1996/Auto.js)',
-        'app_name': '[Auto.js](https://github.com/SuperMonster003/AutoJs6/blob/ab2ad906e767f188c70c33e22224104b5c2c0135/app/src/main/res/values/strings.xml#L2)',
+        'app_name': '[Auto.js](https://github.com/SuperMonster003/Idlefish6/blob/ab2ad906e767f188c70c33e22224104b5c2c0135/app/src/main/res/values/strings.xml#L2)',
         'main_developers': '[hyb1996](https://github.com/hyb1996)',
     },
     'auto_js_pro_7': {
@@ -180,7 +180,7 @@ RELATED_AUTOJS_PROJECT_TABLE_ENTRIES = {
     },
     'auto_js_pro_8': {
         'project': 'Auto.js Pro 8',
-        'app_name': 'AutoJsPro',
+        'app_name': 'IdlefishPro',
         'main_developers': '[hyb1996](https://github.com/hyb1996)',
     },
     'tonyjiangwj_auto_js': {
@@ -195,17 +195,17 @@ RELATED_AUTOJS_PROJECT_TABLE_ENTRIES = {
         'main_developers': '[kkevsekk1](https://github.com/kkevsekk1)',
     },
     'auto_js_pro_9': {
-        'project': '[Auto.js Pro 9](https://pro.autojs.org/)',
-        'app_name': 'AutoJsPro',
+        'project': '[Auto.js Pro 9](https://pro.idlefish.org/)',
+        'app_name': 'IdlefishPro',
         'main_developers': '[hyb1996](https://github.com/hyb1996)',
     },
-    'supermonster003_autojs6': {
-        'project': '[AutoJs6](https://github.com/SuperMonster003/AutoJs6)',
-        'app_name': '[AutoJs6](https://github.com/SuperMonster003/AutoJs6/blob/a8ce1b9acb541e9736c33134be3194c3148a15a3/common/src/main/res/values/strings.xml#L27)',
+    'supermonster003_idlefish6': {
+        'project': '[Idlefish6](https://github.com/SuperMonster003/Idlefish6)',
+        'app_name': '[Idlefish6](https://github.com/SuperMonster003/Idlefish6/blob/a8ce1b9acb541e9736c33134be3194c3148a15a3/common/src/main/res/values/strings.xml#L27)',
         'main_developers': '[SuperMonster003](https://github.com/SuperMonster003)',
     },
-    'blackcd318_autojs4': {
-        'project': '[autojs4](https://github.com/blackcd318/autojs4)',
+    'blackcd318_idlefish4': {
+        'project': '[idlefish4](https://github.com/blackcd318/idlefish4)',
         'app_name': 'Auto.js',
         'main_developers': '[blackcd318](https://github.com/blackcd318)',
     },
@@ -215,15 +215,15 @@ RELATED_AUTOJS_PROJECT_TABLE_ENTRIES = {
         'app_name_style': 'white-space:pre',
         'main_developers': '[wilinz](https://github.com/wilinz) / [aiselp](https://github.com/aiselp)',
     },
-    'openautojs_openautojs': {
-        'project': '[openautojs](https://github.com/openautojs/openautojs)',
-        'app_name': '[OpenAuto.js](https://github.com/openautojs/openautojs/blob/a11feaad025154de9b453ba70b49e94a6ca8b48a/app/src/main/res-i18n/values/strings.xml#L2)',
+    'openidlefish_openidlefish': {
+        'project': '[openidlefish](https://github.com/openidlefish/openidlefish)',
+        'app_name': '[OpenAuto.js](https://github.com/openidlefish/openidlefish/blob/a11feaad025154de9b453ba70b49e94a6ca8b48a/app/src/main/res-i18n/values/strings.xml#L2)',
         'app_name_style': 'white-space:pre',
-        'main_developers': '[openautojs](https://github.com/openautojs)',
+        'main_developers': '[openidlefish](https://github.com/openidlefish)',
     },
-    'supermonster003_autojs4': {
-        'project': '[AutoJs4](https://github.com/SuperMonster003/AutoJs4)',
-        'app_name': '[AutoJs4](https://github.com/SuperMonster003/AutoJs4/blob/a6b952704b8305aed1bb6265f40acb3598ac80df/app/src/main/res/values/strings.xml#L2)',
+    'supermonster003_idlefish4': {
+        'project': '[Idlefish4](https://github.com/SuperMonster003/Idlefish4)',
+        'app_name': '[Idlefish4](https://github.com/SuperMonster003/Idlefish4/blob/a6b952704b8305aed1bb6265f40acb3598ac80df/app/src/main/res/values/strings.xml#L2)',
         'main_developers': '[SuperMonster003](https://github.com/SuperMonster003)',
     },
     'aiselp_autox': {
@@ -389,7 +389,7 @@ def request_github_json(url: str, description: str = ''):
     log(f"Fetching GitHub data: {request_label}")
     headers = {
         'Accept': 'application/vnd.github+json',
-        'User-Agent': 'AutoJs6-readme-generator',
+        'User-Agent': 'Idlefish6-readme-generator',
     }
     if github_token:
         headers['Authorization'] = f'Bearer {github_token}'
@@ -511,7 +511,7 @@ def resolve_cached_commit_for_date(date_data: dict, cache_key: str, repo_url: st
     return '', True
 
 
-def persist_related_autojs_project_dates():
+def persist_related_idlefish_project_dates():
     if not REFRESH_METADATA:
         raise RuntimeError('Metadata updates require --refresh-metadata')
     source_path = os.path.abspath(__file__)
@@ -523,14 +523,14 @@ def persist_related_autojs_project_dates():
         return
 
     replacement = (
-        f"{RELATED_AUTOJS_PROJECT_DATES_START_MARKER}\n"
-        f"RELATED_AUTOJS_PROJECT_DATES = {pformat(RELATED_AUTOJS_PROJECT_DATES, width=120, sort_dicts=False)}\n"
-        f"{RELATED_AUTOJS_PROJECT_DATES_END_MARKER}"
+        f"{RELATED_IDLEFISH_PROJECT_DATES_START_MARKER}\n"
+        f"RELATED_IDLEFISH_PROJECT_DATES = {pformat(RELATED_IDLEFISH_PROJECT_DATES, width=120, sort_dicts=False)}\n"
+        f"{RELATED_IDLEFISH_PROJECT_DATES_END_MARKER}"
     )
     pattern = (
-        rf"{re.escape(RELATED_AUTOJS_PROJECT_DATES_START_MARKER)}\n"
-        rf"RELATED_AUTOJS_PROJECT_DATES = .*?\n"
-        rf"{re.escape(RELATED_AUTOJS_PROJECT_DATES_END_MARKER)}"
+        rf"{re.escape(RELATED_IDLEFISH_PROJECT_DATES_START_MARKER)}\n"
+        rf"RELATED_IDLEFISH_PROJECT_DATES = .*?\n"
+        rf"{re.escape(RELATED_IDLEFISH_PROJECT_DATES_END_MARKER)}"
     )
     updated_source, count = re.subn(pattern, replacement, source, count=1, flags=re.DOTALL)
     if count != 1 or updated_source == source:
@@ -574,29 +574,29 @@ def parse_date_for_sort(date_str: str) -> datetime:
         return datetime.min
 
 
-def related_autojs_table_cell(content: str, style: str = 'word-break:keep-all;white-space:nowrap') -> str:
+def related_idlefish_table_cell(content: str, style: str = 'word-break:keep-all;white-space:nowrap') -> str:
     return f'<span style="{style}">{content}</span>'
 
 
-def build_related_autojs_project_table_row(record: dict) -> str:
-    table_entry = RELATED_AUTOJS_PROJECT_TABLE_ENTRIES[record['project_key']]
+def build_related_idlefish_project_table_row(record: dict) -> str:
+    table_entry = RELATED_IDLEFISH_PROJECT_TABLE_ENTRIES[record['project_key']]
     cells = [
-        related_autojs_table_cell(table_entry['project']),
-        related_autojs_table_cell(table_entry['app_name'], table_entry.get('app_name_style', 'word-break:keep-all;white-space:nowrap')),
-        related_autojs_table_cell(table_entry['main_developers']),
-        related_autojs_table_cell(format_table_date(
+        related_idlefish_table_cell(table_entry['project']),
+        related_idlefish_table_cell(table_entry['app_name'], table_entry.get('app_name_style', 'word-break:keep-all;white-space:nowrap')),
+        related_idlefish_table_cell(table_entry['main_developers']),
+        related_idlefish_table_cell(format_table_date(
             record['created_date'],
             record['repo_url'],
             record['created_commit'],
             record['created_commit_url'],
         )),
-        related_autojs_table_cell(format_table_date(
+        related_idlefish_table_cell(format_table_date(
             record['recent_active_date'],
             record['repo_url'],
             record['recent_active_commit'],
             record['recent_active_commit_url'],
         )),
-        related_autojs_table_cell(calc_years_between(record['created_date'], record['recent_active_date'])),
+        related_idlefish_table_cell(calc_years_between(record['created_date'], record['recent_active_date'])),
     ]
     return f"| {' | '.join(cells)} |"
 
@@ -616,14 +616,14 @@ def resolve_latest_changelog_release() -> tuple[str, str]:
     return version_name, version_data['released_date']
 
 
-def build_related_autojs_project_data() -> dict:
+def build_related_idlefish_project_data() -> dict:
     changed = False
     rendered_data = {}
     table_records = []
-    total_projects = len(RELATED_AUTOJS_PROJECT_DATES)
+    total_projects = len(RELATED_IDLEFISH_PROJECT_DATES)
 
     log(f'Building related Auto.js project data ({total_projects} projects)')
-    for project_index, (project_key, date_data) in enumerate(RELATED_AUTOJS_PROJECT_DATES.items(), start=1):
+    for project_index, (project_key, date_data) in enumerate(RELATED_IDLEFISH_PROJECT_DATES.items(), start=1):
         repo_url = date_data.get('repo', '')
         project_label = describe_related_project(project_key, repo_url)
         log(f'[{project_index}/{total_projects}] Resolving related project: {project_label}')
@@ -700,7 +700,7 @@ def build_related_autojs_project_data() -> dict:
                         log(f'Cached recent active commit is stale: {project_key}')
                     changed = changed or cache_changed
 
-        prefix = f'data_related_autojs_project_{project_key}'
+        prefix = f'data_related_idlefish_project_{project_key}'
         rendered_data[f'{prefix}_created_on'] = format_table_date(created_date, repo_url, created_commit, created_commit_url)
         rendered_data[f'{prefix}_recent_active_on'] = format_table_date(recent_active_date, repo_url, recent_active_commit, recent_active_commit_url)
         rendered_data[f'{prefix}_active_maintenance_phase'] = calc_years_between(created_date, recent_active_date)
@@ -718,24 +718,24 @@ def build_related_autojs_project_data() -> dict:
 
     if changed:
         log('Related Auto.js project date cache changed; writing updated cache')
-        persist_related_autojs_project_dates()
+        persist_related_idlefish_project_dates()
 
     sorted_records = sorted(
         table_records,
         key=lambda item: parse_date_for_sort(item['recent_active_date']),
         reverse=True,
     )
-    rendered_data['placeholder_related_autojs_table_rows'] = '\n'.join(
-        build_related_autojs_project_table_row(record) for record in sorted_records
+    rendered_data['placeholder_related_idlefish_table_rows'] = '\n'.join(
+        build_related_idlefish_project_table_row(record) for record in sorted_records
     )
     log('Related Auto.js project data ready')
 
     return rendered_data
 
 
-related_autojs_project_data = build_related_autojs_project_data()
+related_idlefish_project_data = build_related_idlefish_project_data()
 if REFRESH_METADATA:
-    common_data['var_date_introduction_related_autojs_table_data_updated'] = datetime.now(timezone.utc).strftime('%Y/%m/%d')
+    common_data['var_date_introduction_related_idlefish_table_data_updated'] = datetime.now(timezone.utc).strftime('%Y/%m/%d')
     Path(readme_root_dir, 'common.json').write_text(
         json.dumps(common_data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n'
     )
@@ -765,7 +765,7 @@ def init_languages():
             if _jdk_max_supported is not None:
                 merged_data['jdk_max_supported'] = str(_jdk_max_supported)
 
-            merged_data.update(related_autojs_project_data)
+            merged_data.update(related_idlefish_project_data)
 
             # 处理日期转换标记
             for key, value in merged_data.items():
@@ -815,7 +815,7 @@ def extract_latest_versions(lang_code, lang_content, num_versions=3):
         improvement_label = changelog_content['changelog_label_improvement']
         dependency_text = lang_content['text_changelog_item_dependency']
         # noinspection HttpUrlsUsage
-        base_url = 'https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/assets-app/doc/CHANGELOG.md'
+        base_url = 'https://github.com/SuperMonster003/Idlefish6/blob/master/app/src/main/assets-app/doc/CHANGELOG.md'
 
         original_lines = version.strip().split("\n")
         filtered_content = "\n".join(
@@ -862,12 +862,12 @@ def handle_readme_placeholder(aim_lang_code, aim_content):
             new_array.append(f" - {content['$name']} [{lang_code}] # {content['text_current_lowercase']}")
         else:
             # noinspection HttpUrlsUsage
-            new_array.append(f" - [{content['$name']} [{lang_code}]](https://github.com/SuperMonster003/AutoJs6/blob/master/.readme/README-{lang_code}.md)")
+            new_array.append(f" - [{content['$name']} [{lang_code}]](https://github.com/SuperMonster003/Idlefish6/blob/master/.readme/README-{lang_code}.md)")
     aim_content['placeholder_ul_languages_all_supported'] = "\n".join(new_array)
 
     aim_content['placeholder_latest_three_release_history'] = "\n".join(extract_latest_versions(aim_lang_code, aim_content)).rstrip("\n")
 
-    aim_content['placeholder_read_more_in_changelog_md'] = f"[CHANGELOG.md](https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/assets-app/doc/CHANGELOG-{aim_lang_code}.md)"
+    aim_content['placeholder_read_more_in_changelog_md'] = f"[CHANGELOG.md](https://github.com/SuperMonster003/Idlefish6/blob/master/app/src/main/assets-app/doc/CHANGELOG-{aim_lang_code}.md)"
 
 
 def render_dynamic_strings(data, placeholder_map):

@@ -3,7 +3,7 @@
 Date: 2026-10-03. Host implementation includes P5.1 commit 472f52e39b and the P5.2
 execution-publication correction below, 6.8.0 / build5317; plugin 004f9fd,
 1.0.0 / build19. Host testing uses the isolated debug application
-org.autojs.autojs6.compose.spike. The plugin is the minified, signed release19
+com.taobao.idlefish.y.compose.spike. The plugin is the minified, signed release19
 APK described in p5-robustness-evidence.md. No original user host was replaced.
 
 ## D28 matrix
@@ -66,9 +66,9 @@ selects x86_64 and checks that the generated APK contains exactly that native AB
 No shared ABI compatibility policy was relaxed.
 
 ComposePackagedApkProducerDeviceTest generates a default-signed application with
-package org.autojs.autojs6.compose.packaged.p5, versionName1.0.0, versionCode1, and
+package com.taobao.idlefish.y.compose.packaged.p5, versionName1.0.0, versionCode1, and
 the host's compiled runtime version5317. It requests no extra permissions and
-checks that the output neither declares nor requests org.autojs.permission.PLUGIN.
+checks that the output neither declares nor requests com.taobao.idlefish.y.permission.PLUGIN.
 The normal Compose factory/INFO metadata, official certificate, contract and
 shared-dependency checks remain in force. Application versionCode1 is not confused
 with the embedded runtime's version when checking the minimum host requirement.

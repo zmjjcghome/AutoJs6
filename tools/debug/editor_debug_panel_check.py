@@ -7,7 +7,7 @@ Ace Editor plugin).
 Usage:
   py -3.12 -I tools/debug/editor_debug_panel_check.py SERIAL [--tests panel,ui,e4] [--case [CLASS#]NAME] [--shots PREFIX] [--out DIR]
 
-Needs the debuggable AutoJs6 app build and its instrumentation package (`:app:assembleAppDebug`,
+Needs the debuggable Idlefish6 app build and its instrumentation package (`:app:assembleAppDebug`,
 `:app:assembleAppDebugAndroidTest`) installed on the device. The host is brought to the front first (a frozen or
 throttled background process makes the editor tests flaky, see the notes of the host on device tests).
 
@@ -28,12 +28,12 @@ import subprocess
 import sys
 import time
 
-PKG = 'org.autojs.autojs6'
+PKG = 'com.taobao.idlefish.y'
 RUNNER = f'{PKG}.test/androidx.test.runner.AndroidJUnitRunner'
 CLASSES = {
-    'panel': 'org.autojs.autojs.ui.edit.debug.EditorDebugPanelDeviceTest',
-    'ui': 'org.autojs.autojs.ui.edit.debug.EditorDebugUiDeviceTest',
-    'e4': 'org.autojs.autojs.ui.edit.debug.EditorE4FixesDeviceTest',
+    'panel': 'com.taobao.idlefish.y.ui.edit.debug.EditorDebugPanelDeviceTest',
+    'ui': 'com.taobao.idlefish.y.ui.edit.debug.EditorDebugUiDeviceTest',
+    'e4': 'com.taobao.idlefish.y.ui.edit.debug.EditorE4FixesDeviceTest',
 }
 REMOTE_PREFIX = '/data/local/tmp/probe-p8-panel-'
 

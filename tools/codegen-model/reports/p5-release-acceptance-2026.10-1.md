@@ -6,12 +6,12 @@ publication of the production ranker or Android-device acceptance.
 
 ## Reviewed run and release
 
-- Repository: `SuperMonster003/AutoJs6-Codegen-Distribution-Test` (public test repository).
-- [Workflow run 37138706446](https://github.com/SuperMonster003/AutoJs6-Codegen-Distribution-Test/actions/runs/37138706446), attempt 1, result `success`.
+- Repository: `SuperMonster003/Idlefish6-Codegen-Distribution-Test` (public test repository).
+- [Workflow run 37138706446](https://github.com/SuperMonster003/Idlefish6-Codegen-Distribution-Test/actions/runs/37138706446), attempt 1, result `success`.
 - Event: `workflow_dispatch`; actor and triggering actor: `SuperMonster003`.
 - Reviewed commit: `8a0ae0128913f40b7fca306c76efc7c6209ac477`, branch `main`.
 - Created: `2026-10-04 00:56:44 +08:00`; completed: `2026-10-04 00:57:03 +08:00`.
-- [Release codegen-models-v1](https://github.com/SuperMonster003/AutoJs6-Codegen-Distribution-Test/releases/tag/codegen-models-v1), ID `402604433`, published at `2026-10-04 00:56:59 +08:00`.
+- [Release codegen-models-v1](https://github.com/SuperMonster003/Idlefish6-Codegen-Distribution-Test/releases/tag/codegen-models-v1), ID `402604433`, published at `2026-10-04 00:56:59 +08:00`.
 - Release state: published prerelease, not a draft. Its lightweight tag resolves to the
   same reviewed commit as the workflow.
 - Test key ID: `p256-fc44588d1cb789dc`.
@@ -21,7 +21,7 @@ publication of the production ranker or Android-device acceptance.
 
 | Asset | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `autojs6-codegen-autojs6.codegen.tiny-test-v1-9ab137a6.ajcgm` | 23,633 | `9ab137a6e184f52246768a905ea98a09a03cf4da97f221526d70e7b6f32afc17` |
+| `idlefish6-codegen-idlefish6.codegen.tiny-test-v1-9ab137a6.ajcgm` | 23,633 | `9ab137a6e184f52246768a905ea98a09a03cf4da97f221526d70e7b6f32afc17` |
 | `catalog-v1.json` | 2,094 | `7a96afa530738232f521ee53d76dce628e960947cb8f97d7aa879ebd19796b43` |
 | `catalog-v1.sig.json` | 222 | `04cd4032ae1f8342f8289924c17f0e942832f69d37a0a7e0b922d5a8d829dda4` |
 
@@ -47,7 +47,7 @@ reported asset digests also matched the independently computed values.
    No second publication or workflow dispatch was attempted.
 
 The source and downloaded materials are preserved locally under
-`D:/idea-projects/AutoJs6-Codegen-Distribution-Test/build/acceptance-run-37138706446/`.
+`D:/idea-projects/Idlefish6-Codegen-Distribution-Test/build/acceptance-run-37138706446/`.
 Raw logs and downloaded artifacts remain ignored; this report contains only public aggregate
 evidence and public integrity metadata.
 

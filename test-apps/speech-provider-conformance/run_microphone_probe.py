@@ -1,18 +1,18 @@
 """Background microphone probe of 3-Macaw Speech roadmap D22 (P1.2) on one device.
 
-A script started through AutoJs6's RunIntentActivity (no instrumentation, so the host process keeps its real state)
+A script started through Idlefish6's RunIntentActivity (no instrumentation, so the host process keeps its real state)
 opens `speech.listen()`; the host binds the fake speech plugin of this test app with BIND_INCLUDE_CAPABILITIES and the
 fake records with AudioRecord in its own process (another uid), reporting a `vad` event every 500 ms. The driver keeps
-AutoJs6 in the foreground, then sends it to the background (HOME), then turns the screen off, and classifies the events
+Idlefish6 in the foreground, then sends it to the background (HOME), then turns the screen off, and classifies the events
 of each phase: `audio` (non-zero samples, not silenced) or `silenced` (all samples zero or isClientSilenced). For each
-phase it also samples `procState/capability` of the AutoJs6 process and of the plugin process (`dumpsys activity
-processes`; capability letters L location, C camera, M microphone, N network) and reports whether the AutoJs6
-accessibility service is bound, because a bound accessibility service keeps AutoJs6 capable in the background (an
+phase it also samples `procState/capability` of the Idlefish6 process and of the plugin process (`dumpsys activity
+processes`; capability letters L location, C camera, M microphone, N network) and reports whether the Idlefish6
+accessibility service is bound, because a bound accessibility service keeps Idlefish6 capable in the background (an
 enabled service the system fails to bind gives nothing).
 
 Prerequisites: the host debug build with the speech module, this test app (`adb install -t`), and RECORD_AUDIO granted
-to the test app by the maintainer (`adb shell am start -n org.autojs.plugin.speech.fake/.FakeSpeechPermissionActivity`
-shows the system dialog), and all-files access of AutoJs6 (the script and its result live in shared storage). The
+to the test app by the maintainer (`adb shell am start -n com.taobao.idlefish.y.plugin.speech.fake/.FakeSpeechPermissionActivity`
+shows the system dialog), and all-files access of Idlefish6 (the script and its result live in shared storage). The
 driver never grants permissions itself and removes its files when it is done. The screen-off phase locks a device with
 a secure lock screen: unlock it before every run (a run behind the lock screen is reported as INVALID).
 
@@ -27,9 +27,9 @@ import sys
 import tempfile
 import time
 
-HOST = "org.autojs.autojs6"
-FAKE = "org.autojs.plugin.speech.fake"
-REMOTE_DIR = "/sdcard/Download/autojs6-speech-probe"
+HOST = "com.taobao.idlefish.y"
+FAKE = "com.taobao.idlefish.y.plugin.speech.fake"
+REMOTE_DIR = "/sdcard/Download/idlefish6-speech-probe"
 PHASE_SECONDS = 8
 PHASES = ("foreground", "background", "screen-off")
 
@@ -59,9 +59,9 @@ def granted(serial):
 
 
 def storage_allowed(serial, sdk):
-    """The probe files live in shared storage: AutoJs6 reads the script and writes the result with all-files access.
+    """The probe files live in shared storage: Idlefish6 reads the script and writes the result with all-files access.
 
-    The app-specific directory is no option: when AutoJs6 never created it, `adb shell mkdir` creates it owned by
+    The app-specific directory is no option: when Idlefish6 never created it, `adb shell mkdir` creates it owned by
     shell and the app cannot read it ("file does not exist").
     """
     if int(sdk) < 30:
@@ -92,7 +92,7 @@ def states(serial):
 
 
 def accessibility(serial):
-    """`bound`, `enabled, not bound` (the system still tries to bind it, so it gives AutoJs6 nothing) or `off`."""
+    """`bound`, `enabled, not bound` (the system still tries to bind it, so it gives Idlefish6 nothing) or `off`."""
     enabled = adb(serial, "shell", "settings", "get", "secure", "enabled_accessibility_services", check=False)
     if not any(item.startswith(HOST + "/") for item in enabled.split(":")):
         return "off"
@@ -116,7 +116,7 @@ def probe(serial):
         print(f"{label}: BLOCKED RECORD_AUDIO not granted to {FAKE}; ask the maintainer to allow it in the dialog of FakeSpeechPermissionActivity")
         return False
     if not storage_allowed(serial, sdk):
-        print(f"{label}: BLOCKED AutoJs6 has no all-files access; ask the maintainer to allow it in the system settings")
+        print(f"{label}: BLOCKED Idlefish6 has no all-files access; ask the maintainer to allow it in the system settings")
         return False
     a11y = accessibility(serial)
     total = PHASE_SECONDS * len(PHASES) + 4
@@ -130,7 +130,7 @@ def probe(serial):
     adb(serial, "shell", "am", "start", "-n", launcher(serial))
     time.sleep(2)
     adb(serial, "shell", "am", "start", "-a", "android.intent.action.VIEW", "-t", "application/x-javascript",
-        "-d", f"file://{REMOTE_DIR}/probe.js", "-n", f"{HOST}/org.autojs.autojs.external.open.RunIntentActivity")
+        "-d", f"file://{REMOTE_DIR}/probe.js", "-n", f"{HOST}/com.taobao.idlefish.y.external.open.RunIntentActivity")
     started = False
     for _ in range(8):
         time.sleep(1)
@@ -139,7 +139,7 @@ def probe(serial):
             break
     if not started:
         adb(serial, "shell", "rm", "-rf", REMOTE_DIR, check=False)
-        print(f"{label}: BLOCKED the script did not start; a secure lock screen keeps activities from starting (ask the maintainer to unlock the device), or AutoJs6 cannot read {REMOTE_DIR} (see its toast)")
+        print(f"{label}: BLOCKED the script did not start; a secure lock screen keeps activities from starting (ask the maintainer to unlock the device), or Idlefish6 cannot read {REMOTE_DIR} (see its toast)")
         return False
     marks = {"foreground": device_now(serial)}
     sampled = {}
@@ -189,10 +189,10 @@ def probe(serial):
         verdict = "audio" if audio == len(events) else ("silenced" if audio == 0 else "mixed")
         if phase == "foreground" and not sampled[phase].startswith("host 2/"):
             # 2 is PROCESS_STATE_TOP; 12 (TOP_SLEEPING) means the screen went off before the run.
-            print(f"{label}: INVALID AutoJs6 was not the top app in the foreground phase ({sampled[phase]}); keep the device unlocked with the screen on")
+            print(f"{label}: INVALID Idlefish6 was not the top app in the foreground phase ({sampled[phase]}); keep the device unlocked with the screen on")
             ok = False
         print(f"{label}: {phase}: {verdict} (events {len(events)}, with audio {audio}, flagged silenced {silenced}, peak {peak}; procState/capability {sampled[phase]})")
-    print(f"{label}: end reason {result.get('reason')}, host foreground service in the background phase {'on' if host_fgs else 'off'}, AutoJs6 accessibility service {a11y}")
+    print(f"{label}: end reason {result.get('reason')}, host foreground service in the background phase {'on' if host_fgs else 'off'}, Idlefish6 accessibility service {a11y}")
     return ok
 
 

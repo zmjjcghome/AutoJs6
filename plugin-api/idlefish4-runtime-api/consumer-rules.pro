@@ -1,0 +1,1 @@
+-keep class com.taobao.idlefish.y.plugin.idlefish4.runtime.api.** { *; }

@@ -58,7 +58,7 @@ Release task: `:plugin-api:compose-ui-api:assembleRelease` in host branch `spike
 | Host loading/INFO regression | Redmi API 33, host 5309 + signed release plugin 9: 6/6 |
 | Plugin activation/discovery regression | Redmi API 33, matching debug plugin/test APKs: 5/5 |
 | Docs/icons | 36 generated documents consistent; icon check passes |
-| Signed local plugin gate | `autojs6-plugin-compose-ui-v1.0.0-fb94ae8d.apk`, 1460194 bytes, CRC32/signature/native inventory/16 KB alignment pass |
+| Signed local plugin gate | `idlefish6-plugin-compose-ui-v1.0.0-fb94ae8d.apk`, 1460194 bytes, CRC32/signature/native inventory/16 KB alignment pass |
 
 Parcelable tests exercise all value/patch/command variants and fixed tags, nested frames, event
 Bundle detachment, the byte budget, bad headers/counts/Boolean tags, borrowed bitmap identity,
@@ -79,13 +79,13 @@ the renderer is still the retained P0 implementation, not the future complete V1
 Host contract:
 
 ```powershell
-.\gradlew.bat '-Pautojs.gradle.build.number.auto.increment.enabled=false' '-Pautojs.gradle.build.time.update.enabled=false' :plugin-api:compose-ui-api:testDebugUnitTest :plugin-api:compose-ui-api:assembleRelease :plugin-api:compose-ui-api:assembleDebugAndroidTest
+.\gradlew.bat '-Pidlefish.gradle.build.number.auto.increment.enabled=false' '-Pidlefish.gradle.build.time.update.enabled=false' :plugin-api:compose-ui-api:testDebugUnitTest :plugin-api:compose-ui-api:assembleRelease :plugin-api:compose-ui-api:assembleDebugAndroidTest
 adb -s <serial> install -r plugin-api/compose-ui-api/build/outputs/apk/androidTest/debug/compose-ui-api-debug-androidTest.apk
-adb -s <serial> shell am instrument -w -r -e class org.autojs.plugin.compose.api.ComposeUiParcelTest org.autojs.plugin.compose.api.test/androidx.test.runner.AndroidJUnitRunner
+adb -s <serial> shell am instrument -w -r -e class com.taobao.idlefish.y.plugin.compose.api.ComposeUiParcelTest com.taobao.idlefish.y.plugin.compose.api.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 Host integration uses the existing isolated `-PcomposeUiSpike=true` package and
-`:app:testAppDebugUnitTest --tests org.autojs.autojs.core.plugin.compose.ComposeUiSharedClasspathTest`,
+`:app:testAppDebugUnitTest --tests com.taobao.idlefish.y.core.plugin.compose.ComposeUiSharedClasspathTest`,
 `:app:assembleAppDebug`, `:app:assembleAppDebugAndroidTest`, and ComposeUiSpikeDeviceTest.
 Plugin verification uses its normal JVM/build/lint/distribution gates and
 `.python/verify_apk_classpath.py`. No external app, release/index or remote Git write was performed.

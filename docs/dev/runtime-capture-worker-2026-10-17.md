@@ -19,8 +19,8 @@ sources and locally tested APKs, not published releases or complete Rhino parity
   their existing separate grants and JSON limits. Stop cancels pending consent or
   releases the active projection; execution exit also cleans up. This delivers
   screen frames, not video encoding or a recorded video file.
-- Node Worker CJS, ESM and nested Workers can import `opencc`/`autojs6:opencc`,
-  `image`/`images` and their canonical `autojs6:` aliases. All 33 OpenCC members and
+- Node Worker CJS, ESM and nested Workers can import `opencc`/`idlefish6:opencc`,
+  `image`/`images` and their canonical `idlefish6:` aliases. All 33 OpenCC members and
   41 image functions reuse the main-thread public wrappers. Bare `opencc` retains
   npm precedence. Text is stringified before structured clone to preserve Buffer
   and custom `toString` behavior.

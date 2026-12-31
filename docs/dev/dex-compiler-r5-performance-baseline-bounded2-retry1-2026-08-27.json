@@ -1,5 +1,5 @@
 {
-  "schema": "autojs.dex-compiler.r5-performance/v1",
+  "schema": "idlefish.dex-compiler.r5-performance/v1",
   "campaignId": "ca325848-b14f-42ab-aca3-745baf3674ff",
   "status": "BLOCKED",
   "benchmarkClassification": "R5_BASELINE",
@@ -55,9 +55,9 @@
   },
   "artifacts": [
     {
-      "label": "AutoJs6 host",
-      "path": "C:\\r5p\\app\\build\\outputs\\apk\\app\\debug\\autojs6-v6.8.0-arm64-v8a.apk",
-      "packageName": "org.autojs.autojs6",
+      "label": "Idlefish6 host",
+      "path": "C:\\r5p\\app\\build\\outputs\\apk\\app\\debug\\idlefish6-v6.8.0-arm64-v8a.apk",
+      "packageName": "com.taobao.idlefish.y",
       "versionCode": 5276,
       "versionName": "6.8.0",
       "sizeBytes": 42427353,
@@ -67,9 +67,9 @@
       "debuggable": false
     },
     {
-      "label": "AutoJs6 androidTest",
+      "label": "Idlefish6 androidTest",
       "path": "C:\\r5p\\app\\build\\outputs\\apk\\androidTest\\app\\debug\\app-app-debug-androidTest.apk",
-      "packageName": "org.autojs.autojs6.test",
+      "packageName": "com.taobao.idlefish.y.test",
       "versionCode": null,
       "versionName": "",
       "sizeBytes": 1711264,
@@ -80,8 +80,8 @@
     },
     {
       "label": "DEX compiler plugin",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-DEX-Compiler\\app\\build\\outputs\\apk\\release\\autojs6-plugin-dex-compiler-v1.0.0.apk",
-      "packageName": "io.github.supermonster003.autojs6.plugin.dexcompiler",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-DEX-Compiler\\app\\build\\outputs\\apk\\release\\idlefish6-plugin-dex-compiler-v1.0.0.apk",
+      "packageName": "io.github.supermonster003.idlefish6.plugin.dexcompiler",
       "versionCode": 4,
       "versionName": "1.0.0",
       "sizeBytes": 6638094,
@@ -93,7 +93,7 @@
   ],
   "initialPackageState": [
     {
-      "packageName": "org.autojs.autojs6",
+      "packageName": "com.taobao.idlefish.y",
       "initiallyInstalledForUser0": true,
       "initiallyGlobalKnown": true,
       "apkCount": 1,
@@ -102,14 +102,14 @@
       ]
     },
     {
-      "packageName": "org.autojs.autojs6.test",
+      "packageName": "com.taobao.idlefish.y.test",
       "initiallyInstalledForUser0": false,
       "initiallyGlobalKnown": false,
       "apkCount": 0,
       "apkSha256": []
     },
     {
-      "packageName": "io.github.supermonster003.autojs6.plugin.dexcompiler",
+      "packageName": "io.github.supermonster003.idlefish6.plugin.dexcompiler",
       "initiallyInstalledForUser0": false,
       "initiallyGlobalKnown": false,
       "apkCount": 0,
@@ -117,7 +117,7 @@
     }
   ],
   "packageRestoration": "NOT_VERIFIED",
-  "recoverySnapshotPath": "C:\\Users\\wu2du\\AppData\\Local\\Temp\\autojs-dex-r5-fce973f0-7a47-4e76-bcd3-f2db9a0a73d4",
+  "recoverySnapshotPath": "C:\\Users\\wu2du\\AppData\\Local\\Temp\\idlefish-dex-r5-fce973f0-7a47-4e76-bcd3-f2db9a0a73d4",
   "corpora": [
     {
       "schemaVersion": 1,
@@ -548,7 +548,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -625,7 +625,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -702,7 +702,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -779,7 +779,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -856,7 +856,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -933,7 +933,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1010,7 +1010,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1087,7 +1087,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1164,7 +1164,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1241,7 +1241,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1318,7 +1318,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1395,7 +1395,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1472,7 +1472,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1549,7 +1549,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1626,7 +1626,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1703,7 +1703,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1780,7 +1780,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1857,7 +1857,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1934,7 +1934,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2011,7 +2011,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2088,7 +2088,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2165,7 +2165,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2242,7 +2242,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2319,7 +2319,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2396,7 +2396,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2473,7 +2473,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2550,7 +2550,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2627,7 +2627,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2704,7 +2704,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2781,7 +2781,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2858,7 +2858,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2935,7 +2935,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3012,7 +3012,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3089,7 +3089,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3166,7 +3166,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3243,7 +3243,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3320,7 +3320,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3397,7 +3397,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3474,7 +3474,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3551,7 +3551,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3628,7 +3628,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3705,7 +3705,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3782,7 +3782,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3859,7 +3859,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3936,7 +3936,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4013,7 +4013,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4090,7 +4090,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4167,7 +4167,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4244,7 +4244,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4321,7 +4321,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4398,7 +4398,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4475,7 +4475,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4552,7 +4552,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4629,7 +4629,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4706,7 +4706,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4783,7 +4783,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4860,7 +4860,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4937,7 +4937,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5014,7 +5014,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5091,7 +5091,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5168,7 +5168,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5245,7 +5245,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5322,7 +5322,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5399,7 +5399,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5476,7 +5476,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5553,7 +5553,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5630,7 +5630,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5707,7 +5707,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5784,7 +5784,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5861,7 +5861,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5938,7 +5938,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6015,7 +6015,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6092,7 +6092,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6169,7 +6169,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6246,7 +6246,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6323,7 +6323,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6400,7 +6400,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6477,7 +6477,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6554,7 +6554,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6631,7 +6631,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6708,7 +6708,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6785,7 +6785,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6862,7 +6862,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6939,7 +6939,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7016,7 +7016,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7093,7 +7093,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7170,7 +7170,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7247,7 +7247,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7324,7 +7324,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7401,7 +7401,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7478,7 +7478,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7555,7 +7555,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7632,7 +7632,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7709,7 +7709,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -8196,19 +8196,19 @@
     "statisticalInferenceClaimed": false,
     "note": "This report records repeated descriptive measurements; promotion thresholds are evaluated separately."
   },
-  "error": "force-stop AutoJs6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
+  "error": "force-stop Idlefish6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
   "cleanupErrors": [
-    "java8-1x8/BUILTIN: force-stop AutoJs6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
-    "java8-1x8/PLUGIN: force-stop AutoJs6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
-    "java8-128x8/BUILTIN: force-stop AutoJs6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
-    "java8-128x8/PLUGIN: force-stop AutoJs6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
-    "workspace: force-stop AutoJs6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
-    "force-stop: force-stop AutoJs6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
+    "java8-1x8/BUILTIN: force-stop Idlefish6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
+    "java8-1x8/PLUGIN: force-stop Idlefish6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
+    "java8-128x8/BUILTIN: force-stop Idlefish6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
+    "java8-128x8/PLUGIN: force-stop Idlefish6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
+    "workspace: force-stop Idlefish6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
+    "force-stop: force-stop Idlefish6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
     "final-device: read device property ro.product.manufacturer failed with exit code 1\nadb.exe: device 'QV710AF65F' not found"
   ],
   "restorationErrors": [
-    "io.github.supermonster003.autojs6.plugin.dexcompiler: query global package record for io.github.supermonster003.autojs6.plugin.dexcompiler failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
-    "org.autojs.autojs6.test: query global package record for org.autojs.autojs6.test failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
-    "org.autojs.autojs6: restore package org.autojs.autojs6 failed with exit code 1\nadb.exe: device 'QV710AF65F' not found"
+    "io.github.supermonster003.idlefish6.plugin.dexcompiler: query global package record for io.github.supermonster003.idlefish6.plugin.dexcompiler failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
+    "com.taobao.idlefish.y.test: query global package record for com.taobao.idlefish.y.test failed with exit code 1\nadb.exe: device 'QV710AF65F' not found",
+    "com.taobao.idlefish.y: restore package com.taobao.idlefish.y failed with exit code 1\nadb.exe: device 'QV710AF65F' not found"
   ]
 }

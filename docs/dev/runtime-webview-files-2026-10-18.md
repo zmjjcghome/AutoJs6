@@ -99,12 +99,12 @@ existing opt-in JSOX behavior. It restores its preferences and rotation afterwar
 
 | JVM suite | Cases | Skipped under existing conditions |
 |---|---:|---:|
-| AutoJs6 | 4717 | 26 |
-| AutoJs6-Plugin-NodeJs-Runtime | 96 | 0 |
-| AutoJs6-Plugin-Bun-Runtime | 59 | 0 |
-| AutoJs6-Plugin-Ace-Editor | 187 | 0 |
-| AutoJs6-Plugin-APK-Builder-Template | 39 | 0 |
-| AutoJs6-Plugin-Offline-Docs | 2 | 0 |
+| Idlefish6 | 4717 | 26 |
+| Idlefish6-Plugin-NodeJs-Runtime | 96 | 0 |
+| Idlefish6-Plugin-Bun-Runtime | 59 | 0 |
+| Idlefish6-Plugin-Ace-Editor | 187 | 0 |
+| Idlefish6-Plugin-APK-Builder-Template | 39 | 0 |
+| Idlefish6-Plugin-Offline-Docs | 2 | 0 |
 
 Total: 5100 cases, 26 skipped, zero failures/errors. Host app/test APKs
 and the real Runtime Kit build successfully. Node NDK syntax/native builds,
@@ -129,7 +129,7 @@ project setting, and execution-only project parsing is verified independently.
 
 | Repository | Candidate |
 |---|---|
-| AutoJs6 | 6.8.0, build 3914, Android versionCode 5566 |
+| Idlefish6 | 6.8.0, build 3914, Android versionCode 5566 |
 | Node.js Runtime | 1.12.0, build 260 |
 | Bun Runtime | 0.2.11, build 258 |
 | TypeScript Declarations | 4.57.0 |

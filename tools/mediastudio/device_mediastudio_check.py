@@ -4,7 +4,7 @@ Usage: py -3.12 -I tools/mediastudio/device_mediastudio_check.py -s SERIAL [--ho
        [--src MP4] [--screenshot DIR] [--skip-api] [--skip-center] [--skip-create-script] [--skip-create-uri]
        [--measure-binder] [--runtimes node,bun] [--record [--record-size WxH]] [--keep]
 
-1. host / plugin: the installed AutoJs6 versionCode (with --host-apk: whether base.apk is that file, SHA-256;
+1. host / plugin: the installed Idlefish6 versionCode (with --host-apk: whether base.apk is that file, SHA-256;
    --install-host installs it first) and the installed 3-Slate Studio versionCode. The shell resolves the INFO and the
    MEDIA_STUDIO service of the plugin.
 2. api (a script run through RunIntentActivity after bringing the host launcher activity to the front):
@@ -16,7 +16,7 @@ Usage: py -3.12 -I tools/mediastudio/device_mediastudio_check.py -s SERIAL [--ho
    to 1 s - 4 s with onProgress, the result is probed again, trimAsync cuts 2 s, then tasks() and cancelAll() are read.
 3. center: the Plugin Center opens filtered by "Slate"; a screenshot goes to --screenshot (looked at by the person
    running the check, not parsed).
-4. create-script: the shell sends CREATE_SCRIPT (refused: it lacks org.autojs.permission.PLUGIN). The host then sends
+4. create-script: the shell sends CREATE_SCRIPT (refused: it lacks com.taobao.idlefish.y.permission.PLUGIN). The host then sends
    itself requests (one script run each): multi-byte code over 512 KiB in UTF-8 (180000 chars, refused), ASCII code over
    200000 chars (refused), ASCII code just below 200000 chars and a small code with a suggested name (both opened by the
    editor as unsaved new documents, each in a new editor instance; no file appears in the working directory). Each
@@ -35,8 +35,8 @@ Usage: py -3.12 -I tools/mediastudio/device_mediastudio_check.py -s SERIAL [--ho
    log line "CREATE_SCRIPT accepted" / "CREATE_SCRIPT refused: <error>" and the new EditActivity records; a refused
    request leaves no copy. A screenshot of the small document goes to --screenshot. The sender is the host itself, so
    the read grant of a real sender (ClipData + FLAG_GRANT_READ_URI_PERMISSION) is not exercised here.
-6. runtimes (--runtimes node,bun, 3-Slate Studio roadmap P1.6): the same calls through the Node.js runtime (autojs6:video
-   / autojs6:audio in a project whose project.json declares media, screen_capture and image) and the Bun runtime
+6. runtimes (--runtimes node,bun, 3-Slate Studio roadmap P1.6): the same calls through the Node.js runtime (idlefish6:video
+   / idlefish6:audio in a project whose project.json declares media, screen_capture and image) and the Bun runtime
    (host.video / host.audio with the grant mediastudio.control, plus screen.capture and screen.record for --record; the
    grants are set for the run and restored afterwards). Each run prints its steps to the console, read from the
    GlobalConsole logcat (so not on OPD2413, whose logd drops bursts of lines): isAvailable, version, trim without a range
@@ -55,13 +55,13 @@ Usage: py -3.12 -I tools/mediastudio/device_mediastudio_check.py -s SERIAL [--ho
 Nothing here answers a dialog or taps the screen. Output: PASS / FAIL / INFO per check with the key values. The pushed
 files are removed afterwards unless --keep is given. Restoring the previous host build is left to the caller.
 
-zh-CN: 在设备上检查 3-Slate Studio 的宿主一侧 (3-Slate Studio 路线图 P1.3 - P1.7). 1. 宿主 / 插件: 已装 AutoJs6 的 versionCode (给出
+zh-CN: 在设备上检查 3-Slate Studio 的宿主一侧 (3-Slate Studio 路线图 P1.3 - P1.7). 1. 宿主 / 插件: 已装 Idlefish6 的 versionCode (给出
 --host-apk 时比对 base.apk 的 SHA-256, --install-host 先安装) 与已装 3-Slate Studio 的 versionCode; shell 解析插件的 INFO 与 MEDIA_STUDIO 服务.
 2. api (先把宿主启动器活动切到前台, 再经 RunIntentActivity 运行脚本): $video === video, $audio === audio, isAvailable, version; 在 UI 线程上
 (ui.run) 的同步调用报 INVALID_OPTIONS; 不带范围的 trim 在调用插件之前报 INVALID_OPTIONS. 未装插件时 probe, trim, version, tasks 与 probeAsync
 报 PLUGIN_UNAVAILABLE, 错误是 MediaStudioError 实例 (任务表在插件里), cancelAll 返回 0. 装有插件时: 素材 (--src, 推到插件自己的外部文件目录, 不需要全部文件访问) 先 probe, 再用
 onProgress 剪成 1 s - 4 s, 结果再 probe 一次, trimAsync 剪 2 s, 然后读取 tasks() 与 cancelAll(). 3. center: 打开按 "Slate" 过滤的插件中心,
-截图存到 --screenshot (由运行检查的人查看, 不解析). 4. create-script: shell 发送 CREATE_SCRIPT (被拒: 没有 org.autojs.permission.PLUGIN).
+截图存到 --screenshot (由运行检查的人查看, 不解析). 4. create-script: shell 发送 CREATE_SCRIPT (被拒: 没有 com.taobao.idlefish.y.permission.PLUGIN).
 然后宿主给自己发送请求 (每次单独运行一个脚本): UTF-8 超过 512 KiB 的多字节代码 (180000 个字符, 拒绝), 超过 200000 个字符的 ASCII 代码 (拒绝),
 略低于 200000 个字符的 ASCII 代码与带建议文件名的小段代码 (编辑器都打开为未保存的新文档, 每次一个新的编辑器实例, 工作目录里不出现文件). 每次尝试按
 logcat (CREATE_SCRIPT 与 EditActivity 的 ActivityTaskManager START 行, 带 parcel 大小的 TransactionTooLargeException), 发送方异常与 dumpsys
@@ -74,7 +74,7 @@ activity activities 中的 EditActivity 记录判断 (系统只把已打开的�
 file:// URI 与同时带 code 和 codeUri 的请求 (INVALID_REQUEST). 每次尝试按 CreateScriptActivity 的日志行 "CREATE_SCRIPT accepted" /
 "CREATE_SCRIPT refused: <错误码>" 与新增的 EditActivity 记录判断; 被拒的请求不留副本. 小文件文档的截图存到 --screenshot. 发送方是宿主自己,
 所以真实发送方的读取授权 (ClipData + FLAG_GRANT_READ_URI_PERMISSION) 不在这里验证. 6. runtimes (--runtimes node,bun, 3-Slate Studio 路线图 P1.6):
-经 Node.js 运行时 (project.json 声明 media, screen_capture 与 image 的项目里的 autojs6:video / autojs6:audio) 与 Bun 运行时 (host.video /
+经 Node.js 运行时 (project.json 声明 media, screen_capture 与 image 的项目里的 idlefish6:video / idlefish6:audio) 与 Bun 运行时 (host.video /
 host.audio, 授权 mediastudio.control, --record 另加 screen.capture 与 screen.record; 授权只在本次运行期间设置, 结束后还原) 做同样的调用.
 每次运行把各步结果打印到控制台, 从 GlobalConsole logcat 读取 (所以不能用 OPD2413, 它的 logd 会丢弃连发的行): isAvailable, version, 不带范围的
 trim (INVALID_OPTIONS), probe, 用 onProgress 剪成 1 s - 4 s (调用返回 Promise), 剪出的文件再 probe 一次, trimAsync 剪 2 s, probeAsync,
@@ -99,17 +99,17 @@ import time
 import uuid
 from pathlib import Path
 
-HOST = "org.autojs.autojs6"
-PLUGIN = "io.github.supermonster003.autojs6.plugin.three.slate.studio"
-REMOTE = "/sdcard/Download/autojs6-mediastudio-check"
+HOST = "com.taobao.idlefish.y"
+PLUGIN = "io.github.supermonster003.idlefish6.plugin.three.slate.studio"
+REMOTE = "/sdcard/Download/idlefish6-mediastudio-check"
 PLUGIN_WORK = f"/sdcard/Android/data/{PLUGIN}/files/mediastudio-check"
-CENTER_CLASS = "org.autojs.autojs.core.plugin.center.PluginCenterActivity"
-RUN_INTENT = f"{HOST}/org.autojs.autojs.external.open.RunIntentActivity"
-SERVICES = (("org.autojs.plugin.INFO", "three-slate-studio"), ("org.autojs.plugin.MEDIA_STUDIO", "media-studio"))
-ACTION_CREATE_SCRIPT = "org.autojs.autojs.action.CREATE_SCRIPT"
+CENTER_CLASS = "com.taobao.idlefish.y.core.plugin.center.PluginCenterActivity"
+RUN_INTENT = f"{HOST}/com.taobao.idlefish.y.external.open.RunIntentActivity"
+SERVICES = (("com.taobao.idlefish.y.plugin.INFO", "three-slate-studio"), ("com.taobao.idlefish.y.plugin.MEDIA_STUDIO", "media-studio"))
+ACTION_CREATE_SCRIPT = "com.taobao.idlefish.y.action.CREATE_SCRIPT"
 MAX_CODE_BYTES = 512 * 1024
 CJK = 0x4E2D  # a three-byte UTF-8 character (U+4E2D); zh-CN: UTF-8 占三个字节的字符 (U+4E2D)
-RUNTIMES = {"node": "io.github.supermonster003.autojs6.plugin.nodejs", "bun": "io.github.supermonster003.autojs6.plugin.bun.runtime"}
+RUNTIMES = {"node": "io.github.supermonster003.idlefish6.plugin.nodejs", "bun": "io.github.supermonster003.idlefish6.plugin.bun.runtime"}
 NODE_PERMISSIONS = ["media", "screen_capture", "image"]
 BUN_GRANTS = ["mediastudio.control"]
 BUN_RECORD_GRANTS = ["screen.capture", "screen.record"]
@@ -229,7 +229,7 @@ try {
     r.message = String(e.message || e).slice(0, 200);
 }
 try {
-    var dir = String(Packages.org.autojs.autojs.core.pref.Pref.INSTANCE.getScriptDirPath());
+    var dir = String(Packages.com.taobao.idlefish.y.core.pref.Pref.INSTANCE.getScriptDirPath());
     r.dir = dir;
     r.fileExists = "@@NAME@@" ? files.exists(files.join(dir, "@@NAME@@")) : null;
 } catch (e) {
@@ -300,7 +300,7 @@ try {
     r.message = String(e.message || e).slice(0, 200);
 }
 try {
-    var dir = String(Packages.org.autojs.autojs.core.pref.Pref.INSTANCE.getScriptDirPath());
+    var dir = String(Packages.com.taobao.idlefish.y.core.pref.Pref.INSTANCE.getScriptDirPath());
     r.fileExists = "@@NAME@@" ? files.exists(files.join(dir, "@@NAME@@")) : null;
 } catch (e) {
     r.dirError = String(e.message || e);
@@ -401,17 +401,17 @@ async function main() {
 """
 
 NODE_PRELUDE = """
-    video = require("autojs6:video");
-    audio = require("autojs6:audio");
-    images = require("autojs6:images");
+    video = require("idlefish6:video");
+    audio = require("idlefish6:audio");
+    images = require("idlefish6:images");
     out("same", { video: require("video") === video, audio: require("audio") === audio });
 """
 NODE_TAIL = """
 main().catch(e => out("fatal", String((e && e.stack) || e).slice(0, 300))).then(() => out("done", true));
 """
 BUN_PRELUDE = """
-    const sdk = process.env.AUTOJS6_HOST_CLIENT_MODULE;
-    if (!sdk) throw new Error("AUTOJS6_HOST_CLIENT_MODULE is not set (Bun host capability bridge off)");
+    const sdk = process.env.IDLEFISH6_HOST_CLIENT_MODULE;
+    if (!sdk) throw new Error("IDLEFISH6_HOST_CLIENT_MODULE is not set (Bun host capability bridge off)");
     const { createHostClient } = await import(sdk);
     const host = await createHostClient();
     video = host.video;
@@ -430,7 +430,7 @@ var OUT = "@@OUT@@", GRANTS = @@GRANTS@@;
 var r = { before: {}, after: {} };
 try {
     Object.keys(GRANTS).forEach(function (name) {
-        var key = org.autojs.autojs.core.pref.keys.CredentialKeys.BUN_HOST_CAPABILITY_GRANT.key(name);
+        var key = com.taobao.idlefish.y.core.pref.keys.CredentialKeys.BUN_HOST_CAPABILITY_GRANT.key(name);
         var before = key.storedOrNull();
         r.before[name] = before === null ? "absent" : String(before);
         if (GRANTS[name] === "absent") key.set(null, true); else key.set(java.lang.Boolean.valueOf(GRANTS[name] === "true"), true);
@@ -533,7 +533,7 @@ def launcher(serial):
     listed = adb(serial, "shell", "cmd", "package", "query-activities", "--brief", "-a", "android.intent.action.MAIN",
                  "-c", "android.intent.category.LAUNCHER", HOST)
     own = [line.strip() for line in listed.splitlines() if line.strip().startswith(HOST + "/") and "leakcanary" not in line]
-    return own[0] if own else f"{HOST}/org.autojs.autojs.ui.splash.SplashActivity"
+    return own[0] if own else f"{HOST}/com.taobao.idlefish.y.ui.splash.SplashActivity"
 
 
 def query_services(serial, action, category):
@@ -818,7 +818,7 @@ def check_runtime(serial, runtime, remote_src, with_plugin, record, record_size=
     if runtime == "node":
         same = (steps.get("same") or {})
         report("PASS" if same.get("video") is True and same.get("audio") is True else "FAIL", f"{p}.modules",
-               f"require('video') === require('autojs6:video') {same.get('video')}, audio {same.get('audio')}")
+               f"require('video') === require('idlefish6:video') {same.get('video')}, audio {same.get('audio')}")
     available = (steps.get("available") or {}).get("value") or {}
     report("PASS" if available.get("video") is with_plugin and available.get("audio") is with_plugin else "FAIL",
            f"{p}.isAvailable", f"video {available.get('video')}, audio {available.get('audio')}")
@@ -950,7 +950,7 @@ def starts_since(serial, since):
             continue
         elif f"act={ACTION_CREATE_SCRIPT}" in line:
             found.append((at, "create", None))
-        elif "org.autojs.autojs.ui.edit.EditActivity" in line:
+        elif "com.taobao.idlefish.y.ui.edit.EditActivity" in line:
             found.append((at, "editor", None))
     return found
 

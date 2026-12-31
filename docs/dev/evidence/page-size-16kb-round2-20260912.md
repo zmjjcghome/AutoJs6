@@ -32,7 +32,7 @@ Samsung 时段 `localhost:54059` 有效期至 2026-09-11 23:52 CST; 验收期间
 `tools/16kb/elf_layout.py` 对 Paddle v4 原 `arm64-v8a/libc++_shared.so` (sha256 `cbf48c05fd429d28…`) 与 r28.2 副本 (sha256 `ab4e6c71b96b851d…`) 的判定:
 
 ```
-== D:\idea-projects\AutoJs6\build\tmp-16kb\elf\libcxx-old-arm64.so (1055016 bytes)
+== D:\idea-projects\Idlefish6\build\tmp-16kb\elf\libcxx-old-arm64.so (1055016 bytes)
   LOAD  R-X off=0x0 vaddr=0x0 filesz=0xfa5a4 memsz=0xfa5a4 align=0x10000
   LOAD  RW- off=0xfa7c8 vaddr=0x10a7c8 filesz=0x6948 memsz=0xa058 align=0x10000
   RELRO start=0x10a7c8 end=0x111000 end%16K=NOT aligned -> mprotect on 16 KB pages would cover 0x111000..0x114000 of writable data (RW LOAD ends 0x114820)
@@ -40,7 +40,7 @@ Samsung 时段 `localhost:54059` 有效期至 2026-09-11 23:52 CST; 验收期间
 ```
 
 ```
-== D:\idea-projects\AutoJs6\build\tmp-16kb\elf\libcxx-r282-arm64.so (9236352 bytes)
+== D:\idea-projects\Idlefish6\build\tmp-16kb\elf\libcxx-r282-arm64.so (9236352 bytes)
   LOAD  R-- off=0x0 vaddr=0x0 filesz=0x988a0 memsz=0x988a0 align=0x4000
   LOAD  R-X off=0x988a0 vaddr=0x9c8a0 filesz=0x8eff8 memsz=0x8eff8 align=0x4000
   LOAD  RW- off=0x127898 vaddr=0x12f898 filesz=0x9b98 memsz=0xa768 align=0x4000
@@ -135,31 +135,31 @@ Xiaomi 23046RP50C (API 35, 4096) 上安装相同 Paddle v3 产物, 同一生成�
 
 | APK | 条目 | SHA-256 (前 16 位) | RELRO 末端 | 判定 |
 | --- | --- | --- | --- | --- |
-| `autojs6-v6.8.0-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
-| `autojs6-v6.8.0-x86_64.apk` | `lib/x86_64/libc++_shared.so` | `2e855857f8081973` | `0x134000` | OK |
+| `idlefish6-v6.8.0-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
+| `idlefish6-v6.8.0-x86_64.apk` | `lib/x86_64/libc++_shared.so` | `2e855857f8081973` | `0x134000` | OK |
 | `app-app-debug-androidTest.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
-| `autojs6-plugin-opencv-v1.1.2-arm64-v8a.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
-| `autojs6-plugin-opencv-v1.1.2-x86_64.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
-| `autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
-| `autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk` | `lib/x86_64/libc++_shared.so` | `2e855857f8081973` | `0x134000` | OK |
-| `autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
-| `autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk` | `lib/x86_64/libc++_shared.so` | `2e855857f8081973` | `0x134000` | OK |
-| `autojs6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
-| `autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
-| `autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-server-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
-| `autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
-| `autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
-| `autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
-| `autojs6-plugin-three-stone-ai-v1.1.1-arm64-v8a.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
-| `autojs6-plugin-three-stone-ai-v1.1.1-universal.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
-| `autojs6-plugin-three-stone-ai-v1.1.1-x86_64.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
+| `idlefish6-plugin-opencv-v1.1.2-arm64-v8a.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
+| `idlefish6-plugin-opencv-v1.1.2-x86_64.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
+| `idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
+| `idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk` | `lib/x86_64/libc++_shared.so` | `2e855857f8081973` | `0x134000` | OK |
+| `idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
+| `idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk` | `lib/x86_64/libc++_shared.so` | `2e855857f8081973` | `0x134000` | OK |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-server-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `cd61762848882a16` | `0x13a000` | OK |
+| `idlefish6-plugin-three-stone-ai-v1.1.1-arm64-v8a.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
+| `idlefish6-plugin-three-stone-ai-v1.1.1-universal.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
+| `idlefish6-plugin-three-stone-ai-v1.1.1-x86_64.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
 | `app-debug-androidTest.apk` | - | - | - | no libc++_shared.so (host-provided runtime) |
-| `autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `9fb28ade1af6a5af` | `0x111000` | RISK |
-| `autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `9fb28ade1af6a5af` | `0x111000` | RISK |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `9fb28ade1af6a5af` | `0x111000` | RISK |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-arm64-v8a.apk` | `lib/arm64-v8a/libc++_shared.so` | `9fb28ade1af6a5af` | `0x111000` | RISK |
 
 ## 宿主加载 OpenCV 的最终产物
 
-宿主 build 5280 (`autojs6-v6.8.0-*.apk`) + OpenCV 插件 v1.1.2 (r28c) 的 `OpenCvPluginHostDeviceTest` (加载 / 运算 / 原生异常不杀宿主, 并断言 `nativeNdkVersion` 属于受支持集合):
+宿主 build 5280 (`idlefish6-v6.8.0-*.apk`) + OpenCV 插件 v1.1.2 (r28c) 的 `OpenCvPluginHostDeviceTest` (加载 / 运算 / 原生异常不杀宿主, 并断言 `nativeNdkVersion` 属于受支持集合):
 
 | 设备 | 宿主 versionCode | OpenCV 插件 | 结果 |
 | --- | --- | --- | --- |
@@ -182,28 +182,28 @@ Xiaomi 23046RP50C (API 35, 4096) 上安装相同 Paddle v3 产物, 同一生成�
 
 | 产物 | 仓库 | SHA-256 |
 | --- | --- | --- |
-| `autojs6-v6.8.0-arm64-v8a.apk` | AutoJs6 | `08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea` |
-| `autojs6-v6.8.0-x86_64.apk` | AutoJs6 | `42aef34a7bb33de9c2b7c6cc86a76c572b59211d67f2ed2a0339f8e21c547c8a` |
-| `app-app-debug-androidTest.apk` | AutoJs6 | `116f5123cf2e44f9e5a980509061eb4874f41de88fc23c302d277370312111f9` |
-| `autojs6-plugin-opencv-v1.1.2-arm64-v8a.apk` | AutoJs6-Plugin-OpenCV | `e747256bc86768eb106dd77c7476fd69584dfa09a24ee94d47f157651e913d72` |
-| `autojs6-plugin-opencv-v1.1.2-x86_64.apk` | AutoJs6-Plugin-OpenCV | `744c6205e294bfdb9fc5358a42165f1d5f8fb32c7a3b1352516b0e1eacf601b3` |
-| `autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk` | AutoJs6-Plugin-Rapid-OCR-PP-OCRv3 | `6db0070e9c2b3f7d4ec10669edd0376ecd4623de95a5be1a89f3e0d62a72ebb2` |
-| `autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk` | AutoJs6-Plugin-Rapid-OCR-PP-OCRv3 | `763957bd108caac991576791da63a5626e881ce913816a7c9a173a9de8e168ed` |
-| `autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk` | AutoJs6-Plugin-Rapid-OCR-PP-OCRv6 | `16023221df418e42a95d9ee53ddadb89879637f96d26f3cebbcc92dcb15df85a` |
-| `autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk` | AutoJs6-Plugin-Rapid-OCR-PP-OCRv6 | `078dda32758b73d0734858eb98e363995b2d548dcd0ac693a5bdcd30683e77c3` |
-| `autojs6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk` | AutoJs6-Plugin-Paddle-OCR-PP-OCRv3 | `dfb9d0d5f4210c41f52b00ee73930442a0df77b7058cee567de1b8ee7d6536e4` |
-| `autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-arm64-v8a.apk` | AutoJs6-Plugin-Paddle-OCR-PP-OCRv4 | `2aa27e8e8085a821a81959b8b67d95858610229a1f59962740391414d4cafc7d` |
-| `autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-server-arm64-v8a.apk` | AutoJs6-Plugin-Paddle-OCR-PP-OCRv4 | `d7daf8b0b1482b0feb5bd8a32938662e4261282dada7241c904639c119b17fb5` |
-| `autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk` | AutoJs6-Plugin-Paddle-OCR-PP-OCRv5 | `418788af478616f7b1999208971873e3fb87c979b24a9595ba0a52a9d2b72056` |
-| `autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk` | AutoJs6-Plugin-Paddle-OCR-PP-OCRv5 | `574574515a06b2bd302a83506fd1a43a64e3448e83140f58ecb68f84c50e57de` |
-| `autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk` | AutoJs6-Plugin-Paddle-OCR-PP-OCRv6 | `19f640e2ab6d4b92342cd266df94ae57bbebe8fb04420d0b6363d3d20d6b1d32` |
-| `autojs6-plugin-three-stone-ai-v1.1.1-arm64-v8a.apk` | AutoJs6-Plugin-Three-Stone-AI | `cad6a96012d2fee0bf68c9e05196b13ca3b98bc3035179755535e87a34f1f945` |
-| `autojs6-plugin-three-stone-ai-v1.1.1-universal.apk` | AutoJs6-Plugin-Three-Stone-AI | `ac4dab60095d4561bff345405bd7bc30edac3dca4d586a26a9407c1a16136bfe` |
-| `autojs6-plugin-three-stone-ai-v1.1.1-x86_64.apk` | AutoJs6-Plugin-Three-Stone-AI | `c0a74a4531fcc14a41ffc1b10ea5404a0a2f0d2f1e836f3e73fe94632c26e5c1` |
-| `app-debug-androidTest.apk` | AutoJs6-Plugin-Three-Stone-AI | `6690d85cd93bc4e29e159b9be71e1e7731e52e7f5f8733133e2be10967064cda` |
-| `opencv-native-4.8.0.aar` | AutoJs6-Plugin-OpenCV | `f760265bbc0bae75f2f906088fee3447eb32d9bc2b4d7ad8fd246923ddc26dd6` |
-| `opencv-native-4.8.0.aar` | AutoJs6-Plugin-Rapid-OCR-PP-OCRv3 | `75f9c45d1c8467128c061e15042b482c57f05c7ebfca8206b4d417faacb609b4` |
-| `opencv-4.8.0.aar` | AutoJs6-Plugin-Paddle-OCR-PP-OCRv4 | `8c4b410ae07a709d30e75019cf636393ce8784cacbac95ef3f47accf80b5d25c` |
+| `idlefish6-v6.8.0-arm64-v8a.apk` | Idlefish6 | `08b04a489156edd836a9966cfaabace3b425e24207c15b1e454557057fb639ea` |
+| `idlefish6-v6.8.0-x86_64.apk` | Idlefish6 | `42aef34a7bb33de9c2b7c6cc86a76c572b59211d67f2ed2a0339f8e21c547c8a` |
+| `app-app-debug-androidTest.apk` | Idlefish6 | `116f5123cf2e44f9e5a980509061eb4874f41de88fc23c302d277370312111f9` |
+| `idlefish6-plugin-opencv-v1.1.2-arm64-v8a.apk` | Idlefish6-Plugin-OpenCV | `e747256bc86768eb106dd77c7476fd69584dfa09a24ee94d47f157651e913d72` |
+| `idlefish6-plugin-opencv-v1.1.2-x86_64.apk` | Idlefish6-Plugin-OpenCV | `744c6205e294bfdb9fc5358a42165f1d5f8fb32c7a3b1352516b0e1eacf601b3` |
+| `idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk` | Idlefish6-Plugin-Rapid-OCR-PP-OCRv3 | `6db0070e9c2b3f7d4ec10669edd0376ecd4623de95a5be1a89f3e0d62a72ebb2` |
+| `idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk` | Idlefish6-Plugin-Rapid-OCR-PP-OCRv3 | `763957bd108caac991576791da63a5626e881ce913816a7c9a173a9de8e168ed` |
+| `idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk` | Idlefish6-Plugin-Rapid-OCR-PP-OCRv6 | `16023221df418e42a95d9ee53ddadb89879637f96d26f3cebbcc92dcb15df85a` |
+| `idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk` | Idlefish6-Plugin-Rapid-OCR-PP-OCRv6 | `078dda32758b73d0734858eb98e363995b2d548dcd0ac693a5bdcd30683e77c3` |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk` | Idlefish6-Plugin-Paddle-OCR-PP-OCRv3 | `dfb9d0d5f4210c41f52b00ee73930442a0df77b7058cee567de1b8ee7d6536e4` |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-arm64-v8a.apk` | Idlefish6-Plugin-Paddle-OCR-PP-OCRv4 | `2aa27e8e8085a821a81959b8b67d95858610229a1f59962740391414d4cafc7d` |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-server-arm64-v8a.apk` | Idlefish6-Plugin-Paddle-OCR-PP-OCRv4 | `d7daf8b0b1482b0feb5bd8a32938662e4261282dada7241c904639c119b17fb5` |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk` | Idlefish6-Plugin-Paddle-OCR-PP-OCRv5 | `418788af478616f7b1999208971873e3fb87c979b24a9595ba0a52a9d2b72056` |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk` | Idlefish6-Plugin-Paddle-OCR-PP-OCRv5 | `574574515a06b2bd302a83506fd1a43a64e3448e83140f58ecb68f84c50e57de` |
+| `idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk` | Idlefish6-Plugin-Paddle-OCR-PP-OCRv6 | `19f640e2ab6d4b92342cd266df94ae57bbebe8fb04420d0b6363d3d20d6b1d32` |
+| `idlefish6-plugin-three-stone-ai-v1.1.1-arm64-v8a.apk` | Idlefish6-Plugin-Three-Stone-AI | `cad6a96012d2fee0bf68c9e05196b13ca3b98bc3035179755535e87a34f1f945` |
+| `idlefish6-plugin-three-stone-ai-v1.1.1-universal.apk` | Idlefish6-Plugin-Three-Stone-AI | `ac4dab60095d4561bff345405bd7bc30edac3dca4d586a26a9407c1a16136bfe` |
+| `idlefish6-plugin-three-stone-ai-v1.1.1-x86_64.apk` | Idlefish6-Plugin-Three-Stone-AI | `c0a74a4531fcc14a41ffc1b10ea5404a0a2f0d2f1e836f3e73fe94632c26e5c1` |
+| `app-debug-androidTest.apk` | Idlefish6-Plugin-Three-Stone-AI | `6690d85cd93bc4e29e159b9be71e1e7731e52e7f5f8733133e2be10967064cda` |
+| `opencv-native-4.8.0.aar` | Idlefish6-Plugin-OpenCV | `f760265bbc0bae75f2f906088fee3447eb32d9bc2b4d7ad8fd246923ddc26dd6` |
+| `opencv-native-4.8.0.aar` | Idlefish6-Plugin-Rapid-OCR-PP-OCRv3 | `75f9c45d1c8467128c061e15042b482c57f05c7ebfca8206b4d417faacb609b4` |
+| `opencv-4.8.0.aar` | Idlefish6-Plugin-Paddle-OCR-PP-OCRv4 | `8c4b410ae07a709d30e75019cf636393ce8784cacbac95ef3f47accf80b5d25c` |
 
 Rapid v3 / v6, Paddle v3 / v5 / v6 与 Three-Stone 的被测 APK 在版本号递增之前构建, 文件名仍为旧版本名; Paddle v4 为递增后的 v1.0.2 构建. 发布候选包必须从已提交的源码重新生成并按维护者清单 R1 / R5 验收.
 

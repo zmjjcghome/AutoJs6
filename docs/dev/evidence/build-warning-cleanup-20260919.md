@@ -12,7 +12,7 @@ These changes do not alter the public script API or declaration contracts.
 
 ## Shared build plugin fixes and rollout status
 
-The companion repository `AutoJs6-Gradle-Platform-Versions` contains commits
+The companion repository `Idlefish6-Gradle-Platform-Versions` contains commits
 `0c5e428` (native alignment) and `65501e1` (SDK XML compatibility), released as
 version 1.8.3. Its two fixes were verified locally and in GitHub Actions:
 
@@ -26,9 +26,9 @@ version 1.8.3. Its two fixes were verified locally and in GitHub Actions:
    tasks, as it already excludes `AndroidTest`. Real APK assemblies still run
    alignment verification and still fail when their APK is missing.
 
-The existing [publication workflow](https://github.com/SuperMonster003/AutoJs6-Gradle-Platform-Versions/actions/runs/35413646734)
+The existing [publication workflow](https://github.com/SuperMonster003/Idlefish6-Gradle-Platform-Versions/actions/runs/35413646734)
 published version 1.8.3 to Maven Central and Gradle Plugin Portal and created the
-[GitHub release](https://github.com/SuperMonster003/AutoJs6-Gradle-Platform-Versions/releases/tag/v1.8.3).
+[GitHub release](https://github.com/SuperMonster003/Idlefish6-Gradle-Platform-Versions/releases/tag/v1.8.3).
 Both repositories returned the implementation POM/JAR and both plugin markers.
 The implementation JAR SHA-256 is
 `d2498690b3e163ffae1f7aebc31d4749935d75c142b2324f2878ac79fd6e4e71` in both repositories.
@@ -51,7 +51,7 @@ IDEA-compatible AGP 9.1.1. The Kotlin daemon process was confirmed to use
 version selection:
 
 ```text
--Pautojs.buildPlugins.includeBuild=D:/idea-projects/AutoJs6-Gradle-Platform-Versions
+-Pidlefish.buildPlugins.includeBuild=D:/idea-projects/Idlefish6-Gradle-Platform-Versions
 -Didea.active=true
 -Didea.version=2026.2.3
 -Didea.vendor.name=JetBrains
@@ -91,7 +91,7 @@ possible Gradle tasks are warning-free.
 
 Native alignment evidence is in
 `app/build/reports/native-alignment/AppDebug.json`; the APK is
-`app/build/outputs/apk/app/debug/autojs6-v6.8.0-universal.apk`.
+`app/build/outputs/apk/app/debug/idlefish6-v6.8.0-universal.apk`.
 
 All 10 host changelog JSON files were updated for v6.8.0 with the current date,
 and `.python/generate_markdown.py` regenerated their Markdown output.

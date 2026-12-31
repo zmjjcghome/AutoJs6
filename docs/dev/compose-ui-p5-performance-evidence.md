@@ -1,7 +1,7 @@
 # P5.3 performance and footprint evidence
 
 Date: 2026-10-03. Measured implementation: host commit
-`472f52e39b151be10920fe774958e4aed9d8b808`, AutoJs6 6.8.0 / 5317 with the isolated debug host,
+`472f52e39b151be10920fe774958e4aed9d8b808`, Idlefish6 6.8.0 / 5317 with the isolated debug host,
 and minified Compose UI release 1.0.0 / 19. Both accepted runs passed exact sample-set,
 uniqueness, process-identity and PSS-pairing validation: 118 records per device, 236 total.
 The compact [performance summary](p5-performance-summary.json) records the main values and method.
@@ -113,7 +113,7 @@ noise. API35's negative post-list delta illustrates why one process sequence is 
 measurement. Five nearby readings are not five independent process samples. All nine stages are
 preserved in the compact summary, without a strict PSS threshold.
 
-Measured plugin file: `autojs6-plugin-compose-ui-v1.0.0-5b2f63ce.apk`.
+Measured plugin file: `idlefish6-plugin-compose-ui-v1.0.0-5b2f63ce.apk`.
 APK size: **2375069 B (2.265 MiB)**.
 One `classes.dex`: 6167508 uncompressed bytes,
 **7143 class definitions / 44721 method references**.

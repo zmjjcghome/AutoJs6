@@ -1,7 +1,7 @@
 # Memory gate Android SDK built for x86 (5835) 20261022
 
 - Device: Google Android SDK built for x86, API 24, serial emulator-5584
-- Host: org.autojs.autojs6 versionCode 5835 (6.8.0), debuggable
+- Host: com.taobao.idlefish.y versionCode 5835 (6.8.0), debuggable
 - Run: Android_SDK_built_for_x86-5835-20261022134532, label p6, 2026-10-22T04:21:48.046732+00:00 -> 2026-10-22T05:45:55.051250+00:00
 - Device state at start: {'batteryLevel': 100, 'powered': ['AC'], 'wakefulness': 'Awake'}
 - Merged runs: Android_SDK_built_for_x86-5835-20261022122148 (all); Android_SDK_built_for_x86-5835-20261022132801 (S7, S7b); Android_SDK_built_for_x86-5835-20261022134532 (S7b)
@@ -119,12 +119,12 @@
 
 ```
 JNI_GLOBAL
-  org.autojs.autojs.core.plugin.speech.SpeechSessionCallbackBinder.gate
-  org.autojs.autojs.core.plugin.speech.SpeechEventGate.sink
-  org.autojs.autojs.runtime.api.augment.speech.SpeechSessionRunner.controller
-  org.autojs.autojs.runtime.api.augment.speech.SpeechSession$Controller.session
-  org.autojs.autojs.runtime.api.augment.speech.SpeechSession.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.plugin.speech.SpeechSessionCallbackBinder.gate
+  com.taobao.idlefish.y.core.plugin.speech.SpeechEventGate.sink
+  com.taobao.idlefish.y.runtime.api.augment.speech.SpeechSessionRunner.controller
+  com.taobao.idlefish.y.runtime.api.augment.speech.SpeechSession$Controller.session
+  com.taobao.idlefish.y.runtime.api.augment.speech.SpeechSession.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S13 F: 22 exited runtimes in the dump, dump 20651 ms, analysis 9114 ms
@@ -133,12 +133,12 @@ JNI_GLOBAL
 
 ```
 JNI_GLOBAL
-  org.autojs.autojs.core.plugin.speech.SpeechSessionCallbackBinder.gate
-  org.autojs.autojs.core.plugin.speech.SpeechEventGate.sink
-  org.autojs.autojs.runtime.api.augment.speech.SpeechSessionRunner.controller
-  org.autojs.autojs.runtime.api.augment.speech.SpeechSession$Controller.session
-  org.autojs.autojs.runtime.api.augment.speech.SpeechSession.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.plugin.speech.SpeechSessionCallbackBinder.gate
+  com.taobao.idlefish.y.core.plugin.speech.SpeechEventGate.sink
+  com.taobao.idlefish.y.runtime.api.augment.speech.SpeechSessionRunner.controller
+  com.taobao.idlefish.y.runtime.api.augment.speech.SpeechSession$Controller.session
+  com.taobao.idlefish.y.runtime.api.augment.speech.SpeechSession.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 

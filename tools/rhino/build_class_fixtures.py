@@ -19,7 +19,7 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tools/rhino/fixtures"
-PACKAGE = "org/autojs/rhino/fixture"
+PACKAGE = "com/taobao/idlefish/y/rhino/fixture"
 CLASS_FILE_VERSION = 51
 
 

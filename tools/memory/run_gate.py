@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "sdk37"))
 import physical_device  # noqa: E402
 
-TEST_CLASS = "org.autojs.autojs.memory.RuntimeLeakGateDeviceTest"
+TEST_CLASS = "com.taobao.idlefish.y.memory.RuntimeLeakGateDeviceTest"
 STATUS_KEY = "aj6mem_json"
 LOG_TAG = "AJ6MEM"
 SCENARIOS = {
@@ -72,7 +72,7 @@ CAPTURE_SCENARIOS = {"S4a", "S4f", "S4g", "S4h"}
 SCENARIO_PARAMS = {"S4f": {"warmups": 1, "iterations": 3}}
 DEVICE_DIR = "/sdcard/Android/data/{package}/files/memory-gate"
 
-BRIDGE_TEST_CLASS = "org.autojs.autojs.memory.bridge.BridgeLeakGateDeviceTest"
+BRIDGE_TEST_CLASS = "com.taobao.idlefish.y.memory.bridge.BridgeLeakGateDeviceTest"
 BRIDGE_SCENARIOS = {
     "ND1": "nd01EmptyScript",
     "ND2": "nd02HostCapabilities",
@@ -110,11 +110,11 @@ BRIDGE_SCENARIOS = {
     "PY4": "py04PluginKilled",
     "PY5": "py05ColorOsRebind",
 }
-NODE_PLUGIN = "io.github.supermonster003.autojs6.plugin.nodejs"
-BUN_PLUGIN = "io.github.supermonster003.autojs6.plugin.bun.runtime"
-QUICKJS_PLUGIN = "io.github.supermonster003.autojs6.plugin.quickjs.runtime"
-LUA_PLUGIN = "io.github.supermonster003.autojs6.plugin.lua.runtime"
-PYTHON_PLUGIN = "io.github.supermonster003.autojs6.plugin.python.runtime"
+NODE_PLUGIN = "io.github.supermonster003.idlefish6.plugin.nodejs"
+BUN_PLUGIN = "io.github.supermonster003.idlefish6.plugin.bun.runtime"
+QUICKJS_PLUGIN = "io.github.supermonster003.idlefish6.plugin.quickjs.runtime"
+LUA_PLUGIN = "io.github.supermonster003.idlefish6.plugin.lua.runtime"
+PYTHON_PLUGIN = "io.github.supermonster003.idlefish6.plugin.python.runtime"
 # Engine of a bridge scenario by its prefix (docs/memory-phase2/ROADMAP.md T2), and the plugin package of each engine.
 BRIDGE_ENGINES = {"ND": "node", "BN": "bun", "QJ": "quickjs", "LU": "lua", "PY": "python"}
 BRIDGE_PLUGINS = {"node": NODE_PLUGIN, "bun": BUN_PLUGIN, "quickjs": QUICKJS_PLUGIN, "lua": LUA_PLUGIN, "python": PYTHON_PLUGIN}
@@ -770,7 +770,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("-s", "--serial", required=True)
     parser.add_argument("--adb", default="adb")
-    parser.add_argument("--package", type=physical_device.package_name, default="org.autojs.autojs6")
+    parser.add_argument("--package", type=physical_device.package_name, default="com.taobao.idlefish.y")
     parser.add_argument("--suite", choices=tuple(SUITES), default="runtime",
                         help="runtime: the first gate S1-S18 (docs/memory); bridge: the bridge gate ND1-ND13 / BN1-BN5 / QJ1-QJ5 (docs/memory-phase2)")
     parser.add_argument("--scenarios", help="Comma list, e.g. S1,S2 or ND1,ND7a (default all of the suite)")

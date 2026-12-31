@@ -5,7 +5,7 @@ core/plugin/javapackage PackagedJavaPackages / PackagedJavaPackageAssets, ROADMA
         --template-apk TEMPLATE.apk --plugin-apk JAVA_LIBRARIES.apk --pinyin4j-apk PINYIN4J.apk --work DIR
 
 --template-apk is the APK Builder Template plugin built from a Runtime Kit of the same host (`:app:generateRuntimeKit`,
-then that repository with -Pautojs.apkBuilder.templatePlugin.runtimeKitDir); its debug build, so that the original can
+then that repository with -Pidlefish.apkBuilder.templatePlugin.runtimeKitDir); its debug build, so that the original can
 be installed back over it. Steps:
 
     1. pull the installed host, test package, template plugin and the two plugins to --work, install the given ones;
@@ -37,12 +37,12 @@ import device_bench as db  # noqa: E402
 
 HOST = db.PACKAGE
 TEST = f"{HOST}.test"
-TEMPLATE = "org.autojs.plugin.apkbuilder.template"
-JAVA_LIBRARIES = "io.github.supermonster003.autojs6.plugin.java.libraries"
-PINYIN4J = "io.github.supermonster003.autojs6.plugin.pinyin4j"
+TEMPLATE = "com.taobao.idlefish.y.plugin.apkbuilder.template"
+JAVA_LIBRARIES = "io.github.supermonster003.idlefish6.plugin.java.libraries"
+PINYIN4J = "io.github.supermonster003.idlefish6.plugin.pinyin4j"
 APPS = {app: f"{HOST}.jp2{app}" for app in "abcd"}
 RUNNER = f"{TEST}/androidx.test.runner.AndroidJUnitRunner"
-PRODUCER = "org.autojs.autojs.apkbuilder.template.PackagedJavaPackagesProducerDeviceTest"
+PRODUCER = "com.taobao.idlefish.y.apkbuilder.template.PackagedJavaPackagesProducerDeviceTest"
 OUTPUTS = f"/sdcard/Android/data/{HOST}/files"
 PRODUCER_RE = re.compile(r"JP2_PRODUCER app=(\w) bytes=(\d+) files=(\[.*?\]) payloads=(\[.*\])$")
 NOTICES_RE = re.compile(r"JP2_NOTICES app=(\w) notices=(\[.*\])$")
@@ -134,7 +134,7 @@ def backup(serial, work):
 
 def produce(serial, apps):
     db.clear_log(serial)
-    out = db.adb(serial, "shell", "am", "instrument", "-w", "-r", "-e", "class", PRODUCER, "-e", "autojs.jp2.apps", ",".join(apps), RUNNER).stdout
+    out = db.adb(serial, "shell", "am", "instrument", "-w", "-r", "-e", "class", PRODUCER, "-e", "idlefish.jp2.apps", ",".join(apps), RUNNER).stdout
     if "OK (1 test)" not in out:
         sys.exit(f"producer {apps}: {out.strip()[-800:]}")
     log = db.adb(serial, "logcat", "-d", "-t", str(db.LOG_TAIL)).stdout.splitlines()

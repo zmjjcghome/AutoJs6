@@ -25,7 +25,7 @@ bound, not a presentation timestamp or pure renderer time.
 | Item | Value |
 | --- | --- |
 | Device | Owned API35 x86_64 google_apis AVD, `sdk_gphone64_x86_64`, build `AE3A.240806.043` |
-| Host | Isolated `org.autojs.autojs6.compose.spike` 6.8.0 / 5322 debug, source `6a166c3841` plus this harness |
+| Host | Isolated `com.taobao.idlefish.y.compose.spike` 6.8.0 / 5322 debug, source `6a166c3841` plus this harness |
 | Plugin | Compose UI 1.1.0 / 36 minified release |
 | Sampling | 2 excluded warmups, then 10 samples per layer, 8 ms polling |
 

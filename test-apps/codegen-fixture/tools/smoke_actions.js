@@ -1,7 +1,7 @@
 /* Executes only fixture selectors after the driver confirms the target window is ready. */
 let directory = context.getExternalFilesDir(null).getAbsolutePath() + "/codegen-fixture-smoke/";
 let config = JSON.parse(files.read(directory + "config.json"));
-let fixturePackage = "org.autojs.test.codegen.fixture";
+let fixturePackage = "com.taobao.idlefish.y.test.codegen.fixture";
 if (config.format !== 1 || !/^[a-f0-9]{32}$/.test(String(config.runId))) throw new Error("Invalid smoke configuration");
 function publish(name, value) {
     let temporary = new java.io.File(directory + name + ".tmp");
@@ -20,7 +20,7 @@ try {
         sleep(50);
     }
     if (!request) throw new Error("Fixture action gate timed out");
-    let serviceApi = org.autojs.autojs.core.accessibility;
+    let serviceApi = com.taobao.idlefish.y.core.accessibility;
     let accessibilityTool = new serviceApi.AccessibilityTool(context);
     for (let action of request.actions) {
         accessibilityTool.clearCache();

@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.screencolorpicker.api.** { *; }
--dontwarn org.autojs.plugin.screencolorpicker.api.**
+-keep class com.taobao.idlefish.y.plugin.screencolorpicker.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.screencolorpicker.api.**

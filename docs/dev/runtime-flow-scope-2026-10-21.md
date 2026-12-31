@@ -24,15 +24,15 @@ Signatures, examples, defaults and limits are documented in Documentation api/ru
 | Bun Runtime final APK | 0.19.0 / 288 | `3438ee3052e4ae5face554b02b8fec1ae4aa890a` |
 | Ace Editor final APK | 2.40.0 / 321 | `ebb893b44a1ed92582df10229e0cb4dd5e0916e2` |
 | Offline Docs | 6.8.38 / 198 | `ace66e7f7c3780cb3577fb84b955a8d4bb708670` |
-| APK Builder Template | 1.2.24+autojs6-6.8.0 / 578801 | `f4aba9ccc586275e2c831f78da71ea68b42f78e6` |
+| APK Builder Template | 1.2.24+idlefish6-6.8.0 / 578801 | `f4aba9ccc586275e2c831f78da71ea68b42f78e6` |
 | TypeScript Declarations | 4.78.0 | `c645705b0b3352d0879bf6e81253c68a802e588a` |
 | Documentation | revision 161 | `763172aecf64a250aea07915965124c5d249d168` |
 
 The production host and kit are source b2eccefd8d3545485139f0cb91bc810261759b1e. The later 64cb9782e8841ea534694bdcb29f616bf6a60dc9 fixture commit changes only Android tests. Main APK bytes are unchanged by that fixture update. Node's later declaration commits likewise leave its tested APK bytes unchanged.
 
-Runtime Kit: `autojs6-runtime-v6.8.0+5788-b2eccefd8d3545485139f0cb91bc810261759b1e-arm64-v8a`.
+Runtime Kit: `idlefish6-runtime-v6.8.0+5788-b2eccefd8d3545485139f0cb91bc810261759b1e-arm64-v8a`.
 
-Retained directory: `D:/idea-projects/AutoJs6-Plugin-APK-Builder-Template/.bak/runtime-flow-scope-20261021/kit-5788`.
+Retained directory: `D:/idea-projects/Idlefish6-Plugin-APK-Builder-Template/.bak/runtime-flow-scope-20261021/kit-5788`.
 
 Builder repository build 106 uses Android code 578801 and pairs host 5788 exactly. Independently signed generated applications have different certificates from the host and DEX hashes equal to the retained template.
 
@@ -77,7 +77,7 @@ Redmi's six original APKs, including host 5352, are restored and SHA-256 verifie
 
 Generated applications, test-only installations and owned fixture files are removed. Permission flags, settings, volumes, app-ops, original Ace evidence, Bun grants and plugin selections are verified. Original APK backups remain retained. Device helpers are historical evidence; do not rerun them on restored devices without reviewing their state assumptions.
 
-Evidence root: D:/idea-projects/AutoJs6/.bak/runtime-flow-scope-20261021.
+Evidence root: D:/idea-projects/Idlefish6/.bak/runtime-flow-scope-20261021.
 
 - artifact-map.json, per-device accepted-component-artifacts.json and runtime-kit.json bind immutable APKs, certificates and source identities.
 - redmi/accepted-evidence.json and xiaomi-final/accepted-evidence.json contain accepted results and signatures/DEX checks.

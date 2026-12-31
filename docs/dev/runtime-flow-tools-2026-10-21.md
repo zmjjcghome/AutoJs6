@@ -25,17 +25,17 @@ The full signatures, defaults and resource limits are in Documentation api/runti
 | Bun Runtime | 0.18.0 / 287 | `12ec437ef3663cd1b472634ae193f56d74217112` |
 | Ace Editor tested APK | 2.38.0 / 319 | `6202885c89ea49fa150c5e5645a482d6f495dd5c` |
 | Offline Docs | 6.8.37 / 199 | `7f007752df62a0873a157a94650c859636b3fe73` |
-| APK Builder Template | 1.2.23+autojs6-6.8.0 / 575701 | `761afee64c0e97c145c0e3267a0199645168ed96` |
+| APK Builder Template | 1.2.23+idlefish6-6.8.0 / 575701 | `761afee64c0e97c145c0e3267a0199645168ed96` |
 | Flow declarations | 4.76.0 | `73cc97542e6105bd61ccea091a83a51f02bbff5c` |
 | Documentation snapshot | revision 158 | `2a2f1474295be3a9d21ce25850840c8555c59233` |
 
 Runtime Kit:
 
 ```text
-autojs6-runtime-v6.8.0+5757-8717dc91604aec4f7d108088c37dc914cd293187-arm64-v8a
+idlefish6-runtime-v6.8.0+5757-8717dc91604aec4f7d108088c37dc914cd293187-arm64-v8a
 ```
 
-The retained kit directory is `D:/idea-projects/AutoJs6-Plugin-APK-Builder-Template/.bak/runtime-flow-tools-20261021/kit-5757`. Builder repository build 104 pairs host 5757 and uses Android versionCode 575701. All generated app DEX hashes match this exact template, and their signing certificates differ from the host certificate.
+The retained kit directory is `D:/idea-projects/Idlefish6-Plugin-APK-Builder-Template/.bak/runtime-flow-tools-20261021/kit-5757`. Builder repository build 104 pairs host 5757 and uses Android versionCode 575701. All generated app DEX hashes match this exact template, and their signing certificates differ from the host certificate.
 
 The final device cohort uses the same production and instrumentation source. Earlier Redmi acceptance on build 5752 is retained separately; after Xiaomi exposed a coordinate issue, Redmi was backed up again in redmi-final and repeated with the final cohort. The stricter fixture establishes checkbox state and checks all 18 target clicks.
 
@@ -80,7 +80,7 @@ Real operations include node/ancestor/bounds clicking, input and verification, c
 
 Both devices were backed up again immediately before this batch. Xiaomi's current original host was build 5741 with SHA-256 `09fa32a58a1259deec7bee17e56b198171465a2a46786fc9db425d12c0b4883c`; older speech/core backups were not used to overwrite that state. APK hashes, runtime permission flags, accessibility configuration, system settings, volumes and app-ops were checked after restoration. Originally enabled host accessibility was rebound. Temporary installations/generated applications and owned fixture files were removed; original Ace evidence and Bun/plugin grants were restored. Original APK backups are retained in this batch's evidence.
 
-Evidence root: `D:/idea-projects/AutoJs6/.bak/runtime-flow-tools-20261021`.
+Evidence root: `D:/idea-projects/Idlefish6/.bak/runtime-flow-tools-20261021`.
 
 - `artifact-map.json`, `runtime-kit.json`, `runtime-kit-location.json`: immutable component artifacts and accepted kit identity.
 - `redmi-final/accepted-evidence.json`, `xiaomi/accepted-evidence.json`: accepted tests, program results, signatures and DEX checks.

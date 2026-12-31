@@ -21,7 +21,7 @@ files written.
                        to WORK and checked with pack_inspect.py (structure, 3 embedded + 1 manifest-only, settings,
                        permissions, 4 files); with --password the settings archive gets a password slot whose password
                        the test makes and keeps in its private directory, copied to WORK/password.txt (never printed)
-  use --pack FILE      P9.1: a pack made elsewhere (autojs6-companion build) instead of an export: copied to WORK,
+  use --pack FILE      P9.1: a pack made elsewhere (idlefish6-companion build) instead of an export: copied to WORK,
                        checked with pack_inspect.py, its facts written to WORK/export.json for fresh / apply / again
                        (its manifest-only plugins must be installed at the same version beforehand; the working
                        directory is taken from the first apply)
@@ -70,17 +70,17 @@ import zipfile
 HERE = pathlib.Path(__file__).resolve().parent
 TOOLS = HERE.parent
 ROOT = TOOLS.parent
-HOST = 'org.autojs.autojs6'
-RUNNER = 'org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner'
-TEST = 'org.autojs.autojs.ui.companion.apply.CompanionPackDeviceTest'
-PREFIX = 'io.github.supermonster003.autojs6.plugin.'
-ACCESSIBILITY_SERVICE = 'org.autojs.autojs.core.accessibility.AccessibilityServiceUsher'
-NOTIFICATION_LISTENER = 'org.autojs.autojs.core.notification.NotificationListenerService'
+HOST = 'com.taobao.idlefish.y'
+RUNNER = 'com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner'
+TEST = 'com.taobao.idlefish.y.ui.companion.apply.CompanionPackDeviceTest'
+PREFIX = 'io.github.supermonster003.idlefish6.plugin.'
+ACCESSIBILITY_SERVICE = 'com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher'
+NOTIFICATION_LISTENER = 'com.taobao.idlefish.y.core.notification.NotificationListenerService'
 DEVICE_DIR = '/sdcard/Download/aj6-companion-p5'
 PACK_NAME = 'p5-sample.aj6pack'
 OUT_DIR = 'files/companion-p5'
 FIXTURE = 'p5-fixture'
-DEFAULT_INDEX = ROOT.parent / 'AutoJs6-Official-Plugins-Index'
+DEFAULT_INDEX = ROOT.parent / 'Idlefish6-Official-Plugins-Index'
 failures = []
 
 
@@ -223,7 +223,7 @@ def cmd_host(args):
     root = pathlib.Path(args.root)
     abi = shell(serial, 'getprop ro.product.cpu.abi').strip()
     app_dir = root / 'app/build/outputs/apk/app/debug'
-    apks = sorted(app_dir.glob('autojs6-v*-%s.apk' % abi)) or sorted(app_dir.glob('autojs6-v*-universal.apk'))
+    apks = sorted(app_dir.glob('idlefish6-v*-%s.apk' % abi)) or sorted(app_dir.glob('idlefish6-v*-universal.apk'))
     test_apk = root / 'app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk'
     for label, apk in (('host', apks[-1] if apks else None), ('test', test_apk)):
         if apk is None or not apk.exists():
@@ -296,7 +296,7 @@ def cmd_export(args):
 
 
 def cmd_use(args):
-    """P9.1: the facts of a pack autojs6-companion build made, as export would give them. zh-CN: build 做出的包, 写成 export 的结果."""
+    """P9.1: the facts of a pack idlefish6-companion build made, as export would give them. zh-CN: build 做出的包, 写成 export 的结果."""
     serial, work = args.serial, pathlib.Path(args.work)
     work.mkdir(parents=True, exist_ok=True)
     local = work / PACK_NAME
@@ -360,8 +360,8 @@ def cmd_fresh(args):
     grant(serial, level)
     # The other permissions of the pack, so the permission step asks for nothing (no system page; P3.4 has the wizard).
     # zh-CN: 包内的其他权限照原样授予, 权限步骤不弹系统页面 (带预选的向导见 P3.4).
-    # Every entry adb can grant (the table of P8.2, as `autojs6-companion deploy` grants them; P10.1 packs carry nine).
-    # zh-CN: adb 能授予的条目都授予 (P8.2 的表, 与 autojs6-companion deploy 相同; P10.1 的包有九项).
+    # Every entry adb can grant (the table of P8.2, as `idlefish6-companion deploy` grants them; P10.1 packs carry nine).
+    # zh-CN: adb 能授予的条目都授予 (P8.2 的表, 与 idlefish6-companion deploy 相同; P10.1 的包有九项).
     ops = {'usage_stats': 'GET_USAGE_STATS', 'display_over_other_apps': 'SYSTEM_ALERT_WINDOW',
            'write_system_settings': 'WRITE_SETTINGS', 'project_media': 'PROJECT_MEDIA'}
     for pid in res['permissions']:
@@ -603,7 +603,7 @@ def cmd_cross(args):
 
 
 def cmd_retired(args):
-    text = (ROOT / 'app/src/main/java/org/autojs/autojs/core/companion/CompanionRetiredPackages.kt').read_text(encoding='utf-8')
+    text = (ROOT / 'app/src/main/java/com/taobao/idlefish/y/core/companion/CompanionRetiredPackages.kt').read_text(encoding='utf-8')
     snapshot = {PREFIX + a: PREFIX + b for a, b in re.findall(r'"([a-z0-9.]+)"\s+to\s+"([a-z0-9.]+)"', text)}
     index = json.loads((pathlib.Path(args.index) / 'retired-packages.json').read_text(encoding='utf-8'))['replacements']
     only_snapshot = sorted(set(snapshot) - set(index))

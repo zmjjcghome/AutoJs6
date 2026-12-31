@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.mediastudio.api.** { *; }
--dontwarn org.autojs.plugin.mediastudio.api.**
+-keep class com.taobao.idlefish.y.plugin.mediastudio.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.mediastudio.api.**

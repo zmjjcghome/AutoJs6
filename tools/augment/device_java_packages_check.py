@@ -21,7 +21,7 @@ checks StringUtils, IOUtils / FilenameUtils / FileUtils and ObjectMapper writing
 library comes from a PathClassLoader over the base.apk of the plugin), plugin-disabled, and not-installed again after the
 uninstall (after-uninstall). The plugin is left uninstalled.
 
-retired: the packages of libraries AutoJs6 no longer includes (PluginJavaPackageCatalog.RETIRED) in five forms; each must
+retired: the packages of libraries Idlefish6 no longer includes (PluginJavaPackageCatalog.RETIRED) in five forms; each must
 end with the notice of its library, with the replacing module and plugin where the catalog has them. No plugin is touched.
 
 bench: bench/java_packages/bench.js and bench_dex.js (failed lookups after runtime.loadDex of --probe-apk) run once to warm
@@ -43,8 +43,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import device_bench as db  # noqa: E402
 
-PINYIN4J = "io.github.supermonster003.autojs6.plugin.pinyin4j"
-JAVA_LIBRARIES = "io.github.supermonster003.autojs6.plugin.java.libraries"
+PINYIN4J = "io.github.supermonster003.idlefish6.plugin.pinyin4j"
+JAVA_LIBRARIES = "io.github.supermonster003.idlefish6.plugin.java.libraries"
 LOCAL = db.HERE / "bench" / "java_packages"
 REMOTE = f"{db.DEVICE_DIR}/java-packages"
 MARK_RE = re.compile(r"AJ6JP (\S+) (.+)$")
@@ -148,8 +148,8 @@ def installed(serial, plugin):
 def set_plugin_enabled(serial, plugin, enabled):
     value = "true" if enabled else "false"
     text = (
-        "var store = org.autojs.autojs.core.plugin.center.PluginEnableStore.INSTANCE;\n"
-        "var context = org.autojs.autojs.app.GlobalAppContext.get();\n"
+        "var store = com.taobao.idlefish.y.core.plugin.center.PluginEnableStore.INSTANCE;\n"
+        "var context = com.taobao.idlefish.y.app.GlobalAppContext.get();\n"
         f"store.setEnabled(context, '{plugin}', {value});\n"
         f"console.log('{SWITCH_MARK} ' + store.isEnabled(context, '{plugin}', true));\n"
     )

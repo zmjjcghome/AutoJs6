@@ -16,8 +16,8 @@ import {resolve, dirname, join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {hostExports} from './host-exports.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), workspace = resolve(root, '..');
-const bun = resolve(workspace, 'AutoJs6-Plugin-Bun-Runtime'), node = resolve(workspace, 'AutoJs6-Plugin-NodeJs-Runtime');
-const ace = resolve(workspace, 'AutoJs6-Plugin-Ace-Editor');
+const bun = resolve(workspace, 'Idlefish6-Plugin-Bun-Runtime'), node = resolve(workspace, 'Idlefish6-Plugin-NodeJs-Runtime');
+const ace = resolve(workspace, 'Idlefish6-Plugin-Ace-Editor');
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 for (const script of ['sync-device-dialogs.mjs', 'sync-sensors.mjs']) {
   execFileSync(process.execPath, [resolve(bun, 'tools/host-client', script), '--check', '--node-root', node], {stdio: 'inherit'});
@@ -30,7 +30,7 @@ const DEVICE_INFO = {sdkInt: 35, density: 2.75, densityDpi: 440, scaledDensity: 
   pageSize: 4096, marketName: 'market', manufacturers: {isXiaomi: true}, brands: {isRedmi: true}, roms: {isMiui: true},
   sensors: {light: {name: 'light', type: 5}}};
 const directory = mkdtempSync(join(tmpdir(), 'aj6-bun-device-media-'));
-copyFileSync(resolve(bun, 'app/src/main/assets/autojs6/host-client.mjs'), join(directory, 'host-client.mjs'));
+copyFileSync(resolve(bun, 'app/src/main/assets/idlefish6/host-client.mjs'), join(directory, 'host-client.mjs'));
 writeFileSync(join(directory, 'device-info.json'), JSON.stringify(DEVICE_INFO));
 // createHostClient reads the file, so it stays until the end.
 process.on('exit', () => rmSync(directory, {recursive: true, force: true}));
@@ -50,8 +50,8 @@ const hostCalls = [];
 const host = await client(FAMILY, hostCalls);
 
 // host-client.d.mts type-checks.
-const ts = createRequire(import.meta.url)(resolve(ace, JSON.parse(read(resolve(ace, 'tools/ace-lsp/ace-builds-lock.json'))).assetRoot, 'autojs6/typescript/typescript.js'));
-const declarationsFile = resolve(bun, 'app/src/main/assets/autojs6/host-client.d.mts');
+const ts = createRequire(import.meta.url)(resolve(ace, JSON.parse(read(resolve(ace, 'tools/ace-lsp/ace-builds-lock.json'))).assetRoot, 'idlefish6/typescript/typescript.js'));
+const declarationsFile = resolve(bun, 'app/src/main/assets/idlefish6/host-client.d.mts');
 const program = ts.createProgram([declarationsFile], {noEmit: true, strict: true, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.NodeNext,
   moduleResolution: ts.ModuleResolutionKind.NodeNext, lib: ['lib.es2022.d.ts', 'lib.dom.d.ts'], types: []});
 const diagnostics = ts.getPreEmitDiagnostics(program).filter(item => item.file?.fileName.endsWith('host-client.d.mts'))
@@ -93,7 +93,7 @@ assert.deepEqual(hostCalls, [], 'Reading the family must not call the host');
 for (const name of ['rotation', 'orientation', 'imei', 'serial']) assert.equal(typeof Object.getOwnPropertyDescriptor(host.device, name)?.get, 'function', `device.${name} getter`);
 
 // Method tables: client == host white list; the grants are host grants with plugin center switches and strings.
-const engine = name => read(resolve(root, 'app/src/main/java/org/autojs/autojs/engine', name));
+const engine = name => read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/engine', name));
 const protocol = engine('NodeBridgeProtocol.kt'), deviceBridge = engine('RuntimeDeviceBridge.kt'), bridge = engine('BunAutomationBridge.kt');
 const registry = (text, name) => {
   const body = text.match(new RegExp(`val ${name}(?:: Set<String>)? = setOf\\(([^)]*)\\)`))?.[1];
@@ -108,7 +108,7 @@ assert.deepEqual(sdk.HOST_API_METHODS['media.library'], ['scanFile'], 'media.lib
 for (const pattern of [/Grants\.DEVICE_CONTROL to NodeBridgeModules\.deviceMethods \+ NodeBridgeModules\.deviceRhinoControls \+ RuntimeDeviceBridge\.methods/,
   /Grants\.MEDIA_CONTROL to NodeBridgeModules\.mediaPlaybackMethods/, /Grants\.MEDIA_LIBRARY to setOf\("scanFile"\)/,
   /Grants\.DEVICE_IDENTIFIERS in grants\) add\(NodeBridgePermissionManifest\.DEVICE_IDENTIFIERS\)/]) assert(pattern.test(bridge), `BunAutomationBridge ${pattern}`);
-const grantsFile = read(resolve(root, 'app/src/main/java/org/autojs/autojs/core/plugin/bun/BunHostCapabilityGrants.kt'));
+const grantsFile = read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/core/plugin/bun/BunHostCapabilityGrants.kt'));
 const preferences = read(resolve(root, 'app/src/main/res/xml/fragment_plugin_settings_preferences_official.xml'));
 const strings = read(resolve(root, 'app/src/main/res/values/strings_bun_device.xml')) + read(resolve(root, 'app/src/main/res/values/strings_bun_media.xml'));
 const hostCapability = declarations.match(/export type HostCapability = ([^;]*);/)[1];

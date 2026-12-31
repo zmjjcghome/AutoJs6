@@ -959,7 +959,7 @@ Note: Recompile with -Xlint:unchecked for details.
 > Task :app:assembleAppDebug
 
 ==============================================================
-Version information for AutoJs6 app library
+Version information for Idlefish6 app library
 --------------------------------------------------------------
 Version name: 6.8.0
 Version code: 5280
@@ -970,9 +970,9 @@ Java version: 21
 
 
 > Task :app:verifyAppDebugNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6\app\build\reports\native-alignment\AppDebug.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6\app\build\reports\native-alignment\AppDebug.json
 
-[Incubating] Problems report is available at: file:///D:/idea-projects/AutoJs6/build/reports/problems/problems-report.html
+[Incubating] Problems report is available at: file:///D:/idea-projects/Idlefish6/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 

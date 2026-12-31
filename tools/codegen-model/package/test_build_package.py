@@ -198,7 +198,7 @@ class PackageFixture:
         (self.root / "LICENSE").write_text("Handwritten test fixture license; not a trained model.\n", encoding="utf-8")
 
     def build(self, name="first.ajcgm", **overrides):
-        options = {"spdx": "LicenseRef-TestFixture", "publisher": "AutoJs6 tests", "model_id": "autojs6.codegen.unit-test",
+        options = {"spdx": "LicenseRef-TestFixture", "publisher": "Idlefish6 tests", "model_id": "idlefish6.codegen.unit-test",
                    "version_code": 1, "version_name": "1-test", "display_name": {"en": "Test ranker", "zh-Hans": "测试排序器"},
                    "min_host_version_code": 1, "output": self.root / name}
         options.update(overrides)

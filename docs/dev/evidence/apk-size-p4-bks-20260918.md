@@ -15,8 +15,8 @@
 | `spongy158-bks-v1.bks` | SpongyCastle prov 1.58.0.0, 类型 `BKS-V1` | `0000 0001` | 2,227 |
 | `bc170-bks-v2.bks` | BouncyCastle bcprov-jdk15on 1.70, 类型 `BKS` | `0000 0002` | 2,227 |
 | `bc181-bks-v2.bks` | BouncyCastle bcprov-jdk18on 1.81, 类型 `BKS` | `0000 0002` | 2,227 |
-| `default_key_store.bks` | 仓库资产 `app/src/main/assets/default_key_store.bks` (口令 / 别名 `AutoJs6`, 证书 `c4530b8e…`) | `0000 0002` | 2,172 |
-| `autojs.keystore` | 仓库资产 (JKS 格式, 口令未知, 已被 `appMergedAssetPruneIncludes` 剪除, 不进入 APK) | `feed feed 0000 0002` | 2,062 |
+| `default_key_store.bks` | 仓库资产 `app/src/main/assets/default_key_store.bks` (口令 / 别名 `Idlefish6`, 证书 `c4530b8e…`) | `0000 0002` | 2,172 |
+| `idlefish.keystore` | 仓库资产 (JKS 格式, 口令未知, 已被 `appMergedAssetPruneIncludes` 剪除, 不进入 APK) | `feed feed 0000 0002` | 2,062 |
 
 BouncyCastle 1.70 与 1.81 不再注册 `BKS-V1` 类型 (provider 的 KeyStore 服务只有 `BKS` / `BouncyCastle` / `PKCS12*` / `BCFKS*`), 所以 v1 样本只由 SpongyCastle 1.58 产生; 这与 Android 系统 BC 一致 (下表: 所有 API 级别都没有 `BKS-V1` 类型, 但 `BKS` 类型能读取 v1 文件).
 
@@ -38,7 +38,7 @@ BouncyCastle 1.70 与 1.81 不再注册 `BKS-V1` 类型 (provider 的 KeyStore �
 - `KeyStore.getInstance("BKS-V1", "BC")`: `no such algorithm: BKS-V1 for provider BC` (类型不存在, 但 `BKS` 类型读取 v1 文件成功).
 - `KeyStore.getInstance("JKS")`: `JKS KeyStore not available` (Android 没有 JKS provider, 宿主的纯 Java 读取器 `JKS.java` 承担 JKS).
 - 系统 `BKS` 加载 JKS 文件: `Wrong version of key store.` (格式区分正常).
-- `autojs.keystore` 用 6 个候选口令均报 `Incorrect password, or integrity check failed.`: 文件按 JKS 解析, 口令未知; 该资产不进入 APK, 与本决策无关.
+- `idlefish.keystore` 用 6 个候选口令均报 `Incorrect password, or integrity check failed.`: 文件按 JKS 解析, 口令未知; 该资产不进入 APK, 与本决策无关.
 - 加载结果中 `provider=BC` 表示系统 provider; SpongyCastle 只以 `provider=SC` 出现在 `JksKeyStore` 的元数据里 (它把 SpongyCastle provider 对象当作 `KeyStore` 构造参数), P4.3 改为不注册任何服务的 `JksProvider`.
 
 原始输出: `build/tmp-size/p4/result-<serial>.txt` (会话临时目录, 不入库); 关键行摘录:
@@ -48,8 +48,8 @@ device: google Android SDK built for x86 api 24 (7.0), host 6.8.0
 OK  providers -> AndroidNSSP 1, AndroidOpenSSL 1, CertPathProvider 1, AndroidKeyStoreBCWorkaround 1, BC 1.54, HarmonyJSSE 1, AndroidKeyStore 1
 OK  BC KeyStore types -> BKS, BouncyCastle, PKCS12
 --- spongy158-bks-v1.bks (2227 bytes)
-OK    system BKS/BC -> type=BKS provider=BC aliases=[autojs6] key=RSA/PKCS#8 cert=366f848e93cbcf4e
-OK    KeyStoreHelper.loadBks -> type=BKS provider=BC aliases=[autojs6] key=RSA/PKCS#8 cert=366f848e93cbcf4e
+OK    system BKS/BC -> type=BKS provider=BC aliases=[idlefish6] key=RSA/PKCS#8 cert=366f848e93cbcf4e
+OK    KeyStoreHelper.loadBks -> type=BKS provider=BC aliases=[idlefish6] key=RSA/PKCS#8 cert=366f848e93cbcf4e
 --- device-created .bks
 OK    createKeyStore + writeKeyStore -> type=BKS provider=BC bytes=2226 header=2
 OK    reload via system BKS/BC -> type=BKS provider=BC aliases=[device] key=RSA/PKCS#8 cert=366f848e93cbcf4e

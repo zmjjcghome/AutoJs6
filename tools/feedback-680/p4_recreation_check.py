@@ -50,24 +50,24 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-PKG = 'org.autojs.autojs6'
-RUNNER = 'org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner'
+PKG = 'com.taobao.idlefish.y'
+RUNNER = 'com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner'
 TEST_CLASSES = [
-    'org.autojs.autojs.ui.edit.editor.EditorRecreationDeviceTest',
-    'org.autojs.autojs.ui.log.LogActivityStateRestoreDeviceTest',
+    'com.taobao.idlefish.y.ui.edit.editor.EditorRecreationDeviceTest',
+    'com.taobao.idlefish.y.ui.log.LogActivityStateRestoreDeviceTest',
 ]
-EDIT_INTENT = f'{PKG}/org.autojs.autojs.external.open.EditIntentActivity'
-LOG_ACTIVITY = f'{PKG}/org.autojs.autojs.ui.log.LogActivity'
-EDIT_ACTIVITY_NAME = 'org.autojs.autojs.ui.edit.EditActivity'
-LOG_ACTIVITY_NAME = 'org.autojs.autojs.ui.log.LogActivity'
+EDIT_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.EditIntentActivity'
+LOG_ACTIVITY = f'{PKG}/com.taobao.idlefish.y.ui.log.LogActivity'
+EDIT_ACTIVITY_NAME = 'com.taobao.idlefish.y.ui.edit.EditActivity'
+LOG_ACTIVITY_NAME = 'com.taobao.idlefish.y.ui.log.LogActivity'
 ROUND_TRIP_FILE = 'files/p4-round-trip.js'
 SEED_LOG_FILE = 'files/p4-seed-log.js'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 # IActivityTaskManager.startActivityFromRecents per API level (read from framework.jar). zh-CN: 各 API 级别的事务码 (取自 framework.jar).
 RECENTS_TRANSACTION = {31: 12, 33: 14}
 SEED_LINE = re.compile(r'p4 seed log line (\d+)')
-RESTORED_NOTICE = re.compile(r'已恢复 AutoJs6 在后台被系统结束前的日志|Restored the logs from before the system stopped AutoJs6 in the background')
-LOST_NOTICE = re.compile(r'AutoJs6 在后台被系统结束前的日志已无法查看|Logs from before the system stopped AutoJs6 in the background are no longer available')
+RESTORED_NOTICE = re.compile(r'已恢复 Idlefish6 在后台被系统结束前的日志|Restored the logs from before the system stopped Idlefish6 in the background')
+LOST_NOTICE = re.compile(r'Idlefish6 在后台被系统结束前的日志已无法查看|Logs from before the system stopped Idlefish6 in the background are no longer available')
 DUMP_FILE = '/data/local/tmp/f680-p4-log-page.xml'
 LOGCAT_KEYS = re.compile(
     r'am_proc_died|am_kill|am_low_memory|am_proc_start|am_crash|am_anr|am_create_activity|am_restart_activity|'
@@ -136,7 +136,7 @@ def install(serial, root):
     app_dir = root / 'app/build/outputs/apk/app/debug'
     test_apk = root / 'app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk'
     abi = shell(serial, 'getprop ro.product.cpu.abi').strip()
-    apks = sorted(app_dir.glob(f'autojs6-v*-{abi}.apk')) or sorted(app_dir.glob('autojs6-v*-universal.apk'))
+    apks = sorted(app_dir.glob(f'idlefish6-v*-{abi}.apk')) or sorted(app_dir.glob('idlefish6-v*-universal.apk'))
     if not apks:
         raise SystemExit(f'No host APK in {app_dir}')
     for label, apk in (('host', apks[-1]), ('test', test_apk)):

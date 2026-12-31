@@ -36,7 +36,7 @@ public final class P72DbpBench {
             String[] kv = args[i].split("=", 2);
             ClassLoader loader = (ClassLoader) pathClassLoader.getConstructor(String.class, ClassLoader.class)
                     .newInstance(kv[1] + ":" + runner, boot);
-            Class<?> type = Class.forName("org.autojs.p72dbp.Runner", true, loader);
+            Class<?> type = Class.forName("com.taobao.idlefish.y.p72dbp.Runner", true, loader);
             labels.add(kv[0]);
             runs.add(type.getMethod("run", String.class, String.class));
         }

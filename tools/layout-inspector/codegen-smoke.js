@@ -11,7 +11,7 @@ function save() { files.write(reportPath, JSON.stringify(report, null, 2)); }
 save();
 
 let finished = false;
-let activityName = "org.autojs.autojs.ui.floating.codegen.CodeGenSmokeActivity";
+let activityName = "com.taobao.idlefish.y.ui.floating.codegen.CodeGenSmokeActivity";
 let watchdog = threads.start(function () {
     sleep(120000);
     if (!finished) {
@@ -30,7 +30,7 @@ try {
         page = runtime.app.getCurrentActivity();
         return page && String(page.getClass().getName()) === activityName;
     });
-    let accessibility = org.autojs.autojs.core.accessibility;
+    let accessibility = com.taobao.idlefish.y.core.accessibility;
     waitUntil("Accessibility bound", function () { return accessibility.AccessibilityService.Companion.getInstance() !== null; });
     sleep(400);
     let cg = accessibility.codegen;

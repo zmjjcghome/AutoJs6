@@ -27,7 +27,7 @@ claim that an older production host APK was reinstalled and tested this round.
 
 ## Completed verification
 
-The clean isolated checkout `AutoJs6-Agent-P9-Verification-20260925` is aligned
+The clean isolated checkout `Idlefish6-Agent-P9-Verification-20260925` is aligned
 to the source commit above. Its current scoped test XML and build logs report:
 
 | Check | Result |

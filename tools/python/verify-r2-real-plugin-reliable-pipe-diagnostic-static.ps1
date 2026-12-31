@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $runner = Join-Path $PSScriptRoot 'run-r2-real-plugin-reliable-pipe-diagnostic.ps1'
 $testSource = Join-Path `
     (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) `
-    'app/src/androidTest/java/org/autojs/autojs/core/plugin/python/PythonRuntimeRealPluginReliablePipeDiagnosticTest.kt'
+    'app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/python/PythonRuntimeRealPluginReliablePipeDiagnosticTest.kt'
 foreach ($requiredFile in @($runner, $testSource)) {
     if (-not (Test-Path -LiteralPath $requiredFile -PathType Leaf)) {
         throw "Missing R2 reliable-pipe diagnostic source: $requiredFile"
@@ -39,12 +39,12 @@ $requiredRunnerContracts = @(
     '[string] $PluginSha256',
     '[switch] $ConfirmDeviceMutation',
     '$PSNativeCommandUseErrorActionPreference = $false',
-    '''org.autojs.autojs6''',
-    '''org.autojs.autojs6.test''',
-    '''io.github.supermonster003.autojs6.plugin.python.runtime''',
-    '''org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginReliablePipeDiagnosticTest''',
+    '''com.taobao.idlefish.y''',
+    '''com.taobao.idlefish.y.test''',
+    '''io.github.supermonster003.idlefish6.plugin.python.runtime''',
+    '''com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginReliablePipeDiagnosticTest''',
     '''producerErrorRejectsBeforeCpythonThenExactRebindExecutesFiniteSource''',
-    '''autojs.python.r2.reliablePipe.enabled''',
+    '''idlefish.python.r2.reliablePipe.enabled''',
     '@(''-s'', $script:ExactSerial) + $AdbArguments',
     '@(''install'', ''--user'', ''0'', ''-t'', $Artifact.Path)',
     '@(''shell'', ''pm'', ''list'', ''users'')',
@@ -105,9 +105,9 @@ if ($missingRunnerContracts.Count -gt 0) {
 $requiredTestContracts = @(
     'class PythonRuntimeRealPluginReliablePipeDiagnosticTest',
     'fun producerErrorRejectsBeforeCpythonThenExactRebindExecutesFiniteSource()',
-    'ARG_ENABLED = "autojs.python.r2.reliablePipe.enabled"',
-    'REAL_PLUGIN_PACKAGE = "io.github.supermonster003.autojs6.plugin.python.runtime"',
-    'REAL_PROVIDER_ID = "org.autojs.python.runtime.cpython"',
+    'ARG_ENABLED = "idlefish.python.r2.reliablePipe.enabled"',
+    'REAL_PLUGIN_PACKAGE = "io.github.supermonster003.idlefish6.plugin.python.runtime"',
+    'REAL_PROVIDER_ID = "com.taobao.idlefish.y.python.runtime.cpython"',
     'EXPECTED_PYTHON_VERSION = "3.13.9"',
     'PythonImplementation.CPYTHON',
     'PythonIsolationMode.DEDICATED_PLUGIN_PROCESS',
@@ -173,7 +173,7 @@ foreach ($entry in $forbiddenRunnerRegexes.GetEnumerator()) {
 }
 $forbiddenTestRegexes = [ordered]@{
     'JUnit assumption or skip' = '(?i)\b(?:Assume|assumeTrue|assumeFalse|assumeNotNull|assumeNoException)\b'
-    'fake provider reference' = 'org\.autojs\.plugin\.python\.runtime\.fake'
+    'fake provider reference' = 'org\.idlefish\.plugin\.python\.runtime\.fake'
     'raw ParcelFileDescriptor dup' = 'ParcelFileDescriptor\s*\.\s*dup\s*\('
     'raw Os dup' = '(?:android\.system\.)?Os\s*\.\s*dup\s*\('
     'raw file-descriptor adoption' = 'ParcelFileDescriptor\s*\.\s*adoptFd\s*\('

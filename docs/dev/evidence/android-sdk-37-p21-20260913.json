@@ -41,12 +41,12 @@
       "snapshot": "normal-final",
       "flavor": "app",
       "kind": "app",
-      "name": "autojs6-v6.8.0-universal.apk",
+      "name": "idlefish6-v6.8.0-universal.apk",
       "sha256": "abb9da5494ebbfb7d40b5553415ac8a84425c6458ae069b527642eec0a4f0c2d",
       "size": 51207054,
       "localNetworkPermission": false,
       "target": "targetSdkVersion:'36'",
-      "file": "build/sdk37-p21/normal-final/autojs6-v6.8.0-universal.apk"
+      "file": "build/sdk37-p21/normal-final/idlefish6-v6.8.0-universal.apk"
     },
     {
       "snapshot": "normal-final",
@@ -85,12 +85,12 @@
       "snapshot": "target37-final",
       "flavor": "app",
       "kind": "app",
-      "name": "autojs6-v6.8.0-universal.apk",
+      "name": "idlefish6-v6.8.0-universal.apk",
       "sha256": "e691fef568a5fa0e78476a28d58b9891506a9a329364b01a6f3695031c438e89",
       "size": 51207054,
       "localNetworkPermission": true,
       "target": "targetSdkVersion:'37'",
-      "file": "build/sdk37-p21/target37-final/autojs6-v6.8.0-universal.apk"
+      "file": "build/sdk37-p21/target37-final/idlefish6-v6.8.0-universal.apk"
     },
     {
       "snapshot": "target37-final",
@@ -228,7 +228,7 @@
     }
   ],
   "unitTests": {
-    "name": "org.autojs.autojs.core.http.LocalNetworkDiagnosticsTest",
+    "name": "com.taobao.idlefish.y.core.http.LocalNetworkDiagnosticsTest",
     "tests": 5,
     "failures": 0,
     "errors": 0,
@@ -241,7 +241,7 @@
       "publicIpv4BoundariesDoNotGetHints"
     ],
     "report": {
-      "file": "app/build/test-results/testAppDebugUnitTest/TEST-org.autojs.autojs.core.http.LocalNetworkDiagnosticsTest.xml",
+      "file": "app/build/test-results/testAppDebugUnitTest/TEST-com.taobao.idlefish.y.core.http.LocalNetworkDiagnosticsTest.xml",
       "bytes": 1126,
       "sha256": "64db57f045f866e799b3dcb99ee71144ecb49c312113d2ae9dc34928c8d62fe0"
     }
@@ -252,7 +252,7 @@
       "targetSdk": 36,
       "time": "2026-09-13T03:34:14.353422+00:00",
       "serial": "emulator-5560",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "suite": "transports",
       "expectedAccess": "granted",
       "host": "10.0.2.2",
@@ -270,14 +270,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
         "-e",
         "sdk37.lanAllowed",
         "true",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 11,
       "skipped": 0,
@@ -384,7 +384,7 @@
       "targetSdk": 36,
       "time": "2026-09-13T03:34:23.583024+00:00",
       "serial": "emulator-5560",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "suite": "transports",
       "expectedAccess": "granted",
       "host": "10.0.2.2",
@@ -402,14 +402,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
         "-e",
         "sdk37.lanAllowed",
         "true",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 11,
       "skipped": 0,
@@ -516,7 +516,7 @@
       "targetSdk": 37,
       "time": "2026-09-13T03:38:59.787504+00:00",
       "serial": "emulator-5560",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "suite": "transports",
       "expectedAccess": "denied",
       "host": "10.0.2.2",
@@ -534,14 +534,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
         "-e",
         "sdk37.lanAllowed",
         "false",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 9,
       "skipped": 2,
@@ -648,7 +648,7 @@
       "targetSdk": 37,
       "time": "2026-09-13T03:39:21.446485+00:00",
       "serial": "emulator-5560",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "suite": "transports",
       "expectedAccess": "granted",
       "host": "10.0.2.2",
@@ -666,14 +666,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
         "-e",
         "sdk37.lanAllowed",
         "true",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 11,
       "skipped": 0,
@@ -780,7 +780,7 @@
       "targetSdk": 36,
       "time": "2026-09-13T03:36:14.974146+00:00",
       "serial": "emulator-5562",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "suite": "transports",
       "expectedAccess": "granted",
       "host": "10.0.2.2",
@@ -798,14 +798,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
         "-e",
         "sdk37.lanAllowed",
         "true",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 11,
       "skipped": 0,
@@ -906,7 +906,7 @@
       "targetSdk": 29,
       "time": "2026-09-13T03:36:19.997214+00:00",
       "serial": "emulator-5562",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "suite": "transports",
       "expectedAccess": "granted",
       "host": "10.0.2.2",
@@ -924,14 +924,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
         "-e",
         "sdk37.lanAllowed",
         "true",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.inrt.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.inrt.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 11,
       "skipped": 0,
@@ -1032,7 +1032,7 @@
       "targetSdk": 37,
       "time": "2026-09-13T03:37:13.725637+00:00",
       "serial": "emulator-5562",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "suite": "transports",
       "expectedAccess": "granted",
       "host": "10.0.2.2",
@@ -1050,14 +1050,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
         "-e",
         "sdk37.lanAllowed",
         "true",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 11,
       "skipped": 0,
@@ -1160,7 +1160,7 @@
       "targetSdk": 37,
       "time": "2026-09-13T03:37:40.191763+00:00",
       "serial": "emulator-5562",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "suite": "transports",
       "expectedAccess": "granted",
       "host": "10.0.2.2",
@@ -1178,14 +1178,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#runtimePermissionNameUsesTheExistingApiAndSkipsLegacyTargets,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawTcpAndUdpFollowTheSystemPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#inboundAcceptIsProtectedEvenWhenBindSucceeds,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#ipv4AndIpv6LoopbackRemainUsableWithoutLocalNetworkPermission,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#scriptHttpSyncAndAsyncFailuresKeepTheCauseAndExplainRecovery,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#webSocketUpgradeUsesTheSamePermissionDiagnostics,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#rawPahoMqttFollowsTheSystemPermissionWithoutAnAutomaticPrompt,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerReportsMissingPermissionBeforeAdvertisingAListener,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devServerAcceptsTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#devClientCompletesTheVsCodeHandshakeAfterGrant,com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#nodeControlledFetchPreservesItsErrorCodeAndAddsThePermissionHint",
         "-e",
         "sdk37.lanAllowed",
         "true",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.inrt.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.inrt.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 11,
       "skipped": 0,
@@ -1288,7 +1288,7 @@
       "targetSdk": 37,
       "time": "2026-09-13T03:32:23.408492+00:00",
       "serial": "emulator-5560",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "suite": "retry",
       "expectedAccess": "denied",
       "host": "10.0.2.2",
@@ -1306,14 +1306,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#permissionRequestCanBeDeniedRetriedAndGranted",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#permissionRequestCanBeDeniedRetriedAndGranted",
         "-e",
         "sdk37.lanAllowed",
         "false",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 1,
       "skipped": 0,
@@ -1370,7 +1370,7 @@
       "targetSdk": 37,
       "time": "2026-09-13T03:32:40.087040+00:00",
       "serial": "emulator-5560",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "suite": "retry",
       "expectedAccess": "denied",
       "host": "10.0.2.2",
@@ -1388,14 +1388,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#permissionRequestCanBeDeniedRetriedAndGranted",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#permissionRequestCanBeDeniedRetriedAndGranted",
         "-e",
         "sdk37.lanAllowed",
         "false",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.inrt.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.inrt.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 1,
       "skipped": 0,
@@ -1452,7 +1452,7 @@
       "targetSdk": 37,
       "time": "2026-09-13T03:31:46.437476+00:00",
       "serial": "emulator-5560",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "suite": "denial",
       "expectedAccess": "denied",
       "host": "10.0.2.2",
@@ -1470,14 +1470,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#repeatedDenialOffersSettingsWithoutOpeningItAutomatically",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#repeatedDenialOffersSettingsWithoutOpeningItAutomatically",
         "-e",
         "sdk37.lanAllowed",
         "false",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 1,
       "skipped": 0,
@@ -1534,7 +1534,7 @@
       "targetSdk": 37,
       "time": "2026-09-13T03:33:18.540236+00:00",
       "serial": "emulator-5560",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "suite": "nearby",
       "expectedAccess": "denied",
       "host": "10.0.2.2",
@@ -1552,14 +1552,14 @@
         "-r",
         "-e",
         "class",
-        "org.autojs.autojs.permission.LocalNetworkPermissionDeviceTest#existingNearbyDevicesGrantAvoidsAnotherSystemPrompt",
+        "com.taobao.idlefish.y.permission.LocalNetworkPermissionDeviceTest#existingNearbyDevicesGrantAvoidsAnotherSystemPrompt",
         "-e",
         "sdk37.lanAllowed",
         "false",
         "-e",
         "sdk37.lanHost",
         "10.0.2.2",
-        "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "passed": 1,
       "skipped": 0,
@@ -1677,14 +1677,14 @@
     "packageVersion": "4.11.1",
     "generatedManifests": [
       {
-        "file": "app/build/generated/aceLspAssets/editor/ace-builds-1.4.12/autojs6/types/generated/manifest.json",
+        "file": "app/build/generated/aceLspAssets/editor/ace-builds-1.4.12/idlefish6/types/generated/manifest.json",
         "sha256": "e209e4318c1be6e5336150949fcfbd0a9627bba84908d4417034dac401b46aa4"
       }
     ],
     "success": true
   },
   "declarationGeneration": {
-    "autoJs6": {
+    "idlefish6": {
       "commit": "d9465be13b36b39e76c77eab9f09f9ed6cf144e7"
     },
     "generator": {
@@ -1693,12 +1693,12 @@
     },
     "outputs": {
       "main": {
-        "file": "generated/declarations/autojs6/aj6-main-app.d.ts",
+        "file": "generated/declarations/idlefish6/aj6-main-app.d.ts",
         "size": 1063125,
         "sha256": "ce0c5e71b35b9d43c4835b55308070b4bf190bffa6c175b1cad8756e22163871"
       },
       "resources": {
-        "file": "generated/declarations/autojs6/aj6-resources.d.ts",
+        "file": "generated/declarations/idlefish6/aj6-resources.d.ts",
         "size": 378632,
         "sha256": "2f9bbeff2c884f67aa202a5445ae01a1885d9ba058bba18f018bb8abb6152f98"
       },

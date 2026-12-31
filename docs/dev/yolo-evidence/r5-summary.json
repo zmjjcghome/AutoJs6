@@ -46,7 +46,7 @@
     }
   },
   "invocation": {
-    "command": "pwsh -NoProfile -File .\\tools\\yolo\\verify-yolo-r5.ps1 -DeviceSerial QV710AF65F -SiblingPath D:\\idea-projects\\AutoJs6-Plugin-Yolo-NCNN -Qv710SoakConfirmedIdle",
+    "command": "pwsh -NoProfile -File .\\tools\\yolo\\verify-yolo-r5.ps1 -DeviceSerial QV710AF65F -SiblingPath D:\\idea-projects\\Idlefish6-Plugin-Yolo-NCNN -Qv710SoakConfirmedIdle",
     "explicitDeviceSerial": "QV710AF65F",
     "parallelGradle": false,
     "connectedGradleTasks": [],
@@ -74,17 +74,17 @@
   },
   "apks": {
     "host": {
-      "applicationId": "org.autojs.autojs6",
+      "applicationId": "com.taobao.idlefish.y",
       "sha256": "9e057b0d0424ba63ebe10a1bbf7a833bf3e467ac5353f419f5d6c9076b42f499",
       "signerSha256": "2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8"
     },
     "instrumentation": {
-      "applicationId": "org.autojs.autojs6.test",
+      "applicationId": "com.taobao.idlefish.y.test",
       "sha256": "a3701bd1029bf4236b782b86d09e0c266db8d62360e982cce9dde8e82379322c",
       "signerSha256": "2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8"
     },
     "providerRc": {
-      "applicationId": "io.github.supermonster003.autojs6.plugin.yolo.ncnn",
+      "applicationId": "io.github.supermonster003.idlefish6.plugin.yolo.ncnn",
       "versionName": "0.1.0-rc-test-signed",
       "sha256": "270e75793f8d812066a8210fe88b9235c910d6ab2d2562394d940db007c23aa7",
       "signerSha256": "2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8",
@@ -96,7 +96,7 @@
       "modelFree": true
     },
     "fakeProvider": {
-      "applicationId": "org.autojs.plugin.yolo.fake",
+      "applicationId": "com.taobao.idlefish.y.plugin.yolo.fake",
       "sha256": "0559f7fb534dd2fe603a0a945baeb3f3fee85e1712e5821bdfb1148d1fa2170b",
       "signerSha256": "2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8",
       "testOnly": true
@@ -108,27 +108,27 @@
     "passedTests": 5,
     "tests": [
       {
-        "class": "org.autojs.autojs.core.plugin.yolo.YoloProviderR5ConformanceAndroidTest",
+        "class": "com.taobao.idlefish.y.core.plugin.yolo.YoloProviderR5ConformanceAndroidTest",
         "method": "duplicateAndLateTerminalsFailClosedWithoutCompletingAnotherRequest",
         "status": "PASS"
       },
       {
-        "class": "org.autojs.autojs.core.plugin.yolo.YoloProviderR5ConformanceAndroidTest",
+        "class": "com.taobao.idlefish.y.core.plugin.yolo.YoloProviderR5ConformanceAndroidTest",
         "method": "busyAndBothTimeoutCancellationOutcomesAreDeterministic",
         "status": "PASS"
       },
       {
-        "class": "org.autojs.autojs.core.plugin.yolo.YoloProviderR5ConformanceAndroidTest",
+        "class": "com.taobao.idlefish.y.core.plugin.yolo.YoloProviderR5ConformanceAndroidTest",
         "method": "wrongCallbackUidAndProviderDeathInvalidateThePinnedSession",
         "status": "PASS"
       },
       {
-        "class": "org.autojs.autojs.core.plugin.yolo.YoloRealProviderR5DescriptorAndroidTest",
+        "class": "com.taobao.idlefish.y.core.plugin.yolo.YoloRealProviderR5DescriptorAndroidTest",
         "method": "hostileRegularDescriptorsFailVersionedThenProductionHostDetectsAndReopens",
         "status": "PASS"
       },
       {
-        "class": "org.autojs.autojs.core.plugin.yolo.YoloRealProviderR5ResourceAndroidTest",
+        "class": "com.taobao.idlefish.y.core.plugin.yolo.YoloRealProviderR5ResourceAndroidTest",
         "method": "productionHostMaintainsBoundedResourcesAcrossTwoHundredFrames",
         "status": "PASS"
       }
@@ -300,7 +300,7 @@
   },
   "packaging": {
     "providerCandidate": "TEST_SIGNED_NONDEBUGGABLE_RC",
-    "applicationId": "io.github.supermonster003.autojs6.plugin.yolo.ncnn",
+    "applicationId": "io.github.supermonster003.idlefish6.plugin.yolo.ncnn",
     "versionName": "0.1.0-rc-test-signed",
     "minSdk": 24,
     "targetSdk": 36,
@@ -316,7 +316,7 @@
       "releaseShrinkerAdmission": "R6"
     },
     "native": {
-      "entry": "lib/arm64-v8a/libautojs_yolo.so",
+      "entry": "lib/arm64-v8a/libidlefish_yolo.so",
       "length": 5319472,
       "sha256": "67d5e81d077b778855547b3ee41e8e6643c86a0a095163486b8d2dbf538152e0",
       "elfClass": "ELF64",

@@ -1,7 +1,7 @@
 # Memory gate Android SDK built for x86 (5781) 20261021
 
 - Device: Google Android SDK built for x86, API 24, serial emulator-5554
-- Host: org.autojs.autojs6 versionCode 5781 (6.8.0), debuggable
+- Host: com.taobao.idlefish.y versionCode 5781 (6.8.0), debuggable
 - Run: Android_SDK_built_for_x86-5781-20261021220623, label p4-cold, 2026-10-21T14:06:23.900536+00:00 -> 2026-10-21T14:33:50.026830+00:00
 - Device state at start: {'batteryLevel': 100, 'powered': ['AC'], 'wakefulness': 'Awake'}
 - PROJECT_MEDIA app-op (ROADMAP Q3): `allow` during S4a normal, S4a force, S4f normal, S4f force, before `default`, afterwards `default`

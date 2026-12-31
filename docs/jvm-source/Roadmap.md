@@ -1,4 +1,4 @@
-# AutoJs6 Java/Kotlin 脚本执行 Roadmap（v2）
+# Idlefish6 Java/Kotlin 脚本执行 Roadmap（v2）
 
 最后更新：2026-08-22
 
@@ -13,7 +13,7 @@
 
 ## 1. 目标与原则
 
-目标：用户在 AutoJs6 中可以像运行 `.js` 一样直接运行 `.java` / `.kt` 单文件；
+目标：用户在 Idlefish6 中可以像运行 `.js` 一样直接运行 `.java` / `.kt` 单文件；
 编译执行能力由独立插件 APK 提供（存放于 `D:\idea-projects\`，热插拔），
 宿主只保留路由、代理引擎与插件发现。
 
@@ -31,7 +31,7 @@
 技术链路已被真机证明可行，这是本 Roadmap 的最大依据：
 
 - **Java 管线端到端真机通过**：`Main.java → ECJ 3.26.0 → D8 8.13.17 → DEX 校验
-  → 独立 worker 进程 → InMemoryDexClassLoader → AutoJsJvmEntry.run()`，
+  → 独立 worker 进程 → InMemoryDexClassLoader → IdlefishJvmEntry.run()`，
   API 31 与 API 34 真机各通过一次完整链路（`build/reports/jvm-source/r1-device-runs/`），
   API 24/25/26 亦有 provider 内部管线冒烟通过（API 24/25 走 private DexClassLoader，
   NIO desugaring 兼容问题已修复）。
@@ -39,15 +39,15 @@
   `AndroidJvmSourceTransport`（Binder + 同签名校验）、`RemoteJvmScriptEngine`
   （stdout/stderr/诊断 → console）均已实现。
 - **协议完整**：`plugin-api/jvm-source-api`，5 个 AIDL 接口 + 编解码 + 入口 ABI
-  （`AutoJsJvmEntry` / `JvmScriptContext`），发现 action `org.autojs.plugin.JVM_SOURCE`。
+  （`IdlefishJvmEntry` / `JvmScriptContext`），发现 action `com.taobao.idlefish.y.plugin.JVM_SOURCE`。
 - **Java provider APK 完整**：`plugins/jvm-source-java-provider`，独立
-  applicationId（`org.autojs.plugin.jvmsource.java`）、零权限申请、
+  applicationId（`com.taobao.idlefish.y.plugin.jvmsource.java`）、零权限申请、
   `:compiler` / `:worker` 独立进程、与宿主同签名。
 
 当前用户脚本跑不起来的原因不是缺实现，而是链路被五道人为闸门锁死：
 
 1. `EditorScriptRunPolicy` 无条件隐藏 `.java`/`.kt` 的运行按钮（`EditorView` 四处联动拦截）。
-2. `autojs.jvmSource.experimental=false` 默认关闭 → `RemoteJvmScriptEngine` 从不注册。
+2. `idlefish.jvmSource.experimental=false` 默认关闭 → `RemoteJvmScriptEngine` 从不注册。
 3. 没有 provider 选择机制：`JvmSourceProviderSelection.setExact` 无任何生产调用方。
 4. 执行要求防伪 token（`runJvmSourceExplicit`），但生产代码中无人签发。
 5. 脚本形态锁死：文件名必须是 `Main.java`、禁止 package/import、入口类硬编码 `Main`。
@@ -56,7 +56,7 @@
 
 - **Kotlin provider 是空壳**：6 个源文件、无编译器、服务 disabled、标注 Unavailable。
   Kotlin 侧一切从零算起（但可复用 Java provider 的 worker/DEX/校验代码）。
-- **当前实现绕开了 AutoJs6 成熟的插件体系**（`AidlPluginHost`、`PluginInfo`/INFO 服务、
+- **当前实现绕开了 Idlefish6 成熟的插件体系**（`AidlPluginHost`、`PluginInfo`/INFO 服务、
   Plugin Center、信任管理），自建了一套并行机制；且 provider 源码长在宿主仓库里，
   不符合"独立插件项目"的定位。`work-java` 分支落后 master 123 个提交，
   全部 jvm-source 改动尚未提交。
@@ -67,7 +67,7 @@
 | --- | --- | --- |
 | M0 打通最短可用链路 | 成功路径与编译诊断真机短 smoke 通过 | 编辑器运行 `Main.java`，console 出结果与错误 |
 | M1 放宽脚本形态 | **完成**（2026-08-22 package/import 文件列表真机 smoke 通过） | 任意文件名 + 文件列表直接运行 |
-| M2 Java 插件工程独立化 | **完成**（2026-08-22 独立插件真机热插拔闭环通过） | `D:\idea-projects\AutoJs6-Plugin-Java-Runtime` 独立构建、热插拔 |
+| M2 Java 插件工程独立化 | **完成**（2026-08-22 独立插件真机热插拔闭环通过） | `D:\idea-projects\Idlefish6-Plugin-Java-Runtime` 独立构建、热插拔 |
 | M3 宿主侧回归主线 | **完成**（2026-08-22 master 真机 smoke 通过） | 宿主改动合入 master，接入 Plugin Center 体验 |
 | M4 Kotlin 运行时插件 | **完成**（2026-08-22 三入口与编译诊断真机 smoke 通过） | `.kt` 单文件可运行 |
 | M5 脚本能力面扩展 | **完成**（2026-08-22 API 31 Java/Kotlin 真机 smoke 通过） | 流式 console、可取消 sleep 与宿主 toast 可在脚本中调用 |
@@ -85,7 +85,7 @@ M2 完成前的开发验证都在本 worktree（`work-java`）内进行；M4 可
 - [x] 解除 R0–R4 gate 脚本挂载：从 `app/build.gradle.kts` 移除
       `apply(from = "jvm-source-r*-gate.gradle.kts")` 五行，令 marker 校验不再阻碍改动
       （脚本文件本身可延后删除）。
-- [x] 默认启用功能：`gradle.properties` 中 `autojs.jvmSource.experimental=true`。
+- [x] 默认启用功能：`gradle.properties` 中 `idlefish.jvmSource.experimental=true`。
 - [x] 放开编辑器：`EditorScriptRunPolicy` 改为"功能启用且是 `.java` 时允许运行"；
       编辑器 tmp 保存对 `.java` 使用唯一子目录下的 `Main.java`
       （`TmpScriptFiles.createWithExactName`）。修复 `refreshDocumentRunPolicy` 在
@@ -126,7 +126,7 @@ M2 完成前的开发验证都在本 worktree（`work-java`）内进行；M4 可
 - [x] provider 缺失/未启用/签名不符时给出明确、可读的失败提示。即使首次运行尚无
       selection，也会在绑定前分别映射为 `JVM_SOURCE_PROVIDER_MISSING`、
       `JVM_SOURCE_PROVIDER_DISABLED`、`JVM_SOURCE_PROVIDER_UNTRUSTED`，并给出安装、启用或
-      安装匹配 AutoJs6 签名 provider 的恢复动作；入口级 JVM 测试已覆盖。
+      安装匹配 Idlefish6 签名 provider 的恢复动作；入口级 JVM 测试已覆盖。
 - [x] 2026-08-22 离线回归与交付构建通过：公共 API/源码布局 36/36、宿主受影响范围
       98/98、Java provider 全量 112/112，共 246/246 且无跳过；宿主 arm64 与 provider
       APK 均由同一 SM003 证书完成 v2 签名并通过 `apksigner verify`。
@@ -144,15 +144,15 @@ M2 完成前的开发验证都在本 worktree（`work-java`）内进行；M4 可
 目标：编译执行能力搬出宿主仓库，成为 `D:\idea-projects\` 下可独立构建、
 热插拔的插件项目；宿主仅保留引擎与传输。
 
-- [x] 新建 `D:\idea-projects\AutoJs6-Plugin-Java-Runtime` 并初始化独立 Git 仓库，采用 Lua Runtime 的
+- [x] 新建 `D:\idea-projects\Idlefish6-Plugin-Java-Runtime` 并初始化独立 Git 仓库，采用 Lua Runtime 的
       hermetic 工程模式（独立 settings.gradle.kts、`protocol/` 目录放
       `common-plugin-api` / `protocol-wire-api` / `jvm-source-api` 三个冻结 AAR + SHA-256 锁定文件、
       `sign.properties` + `sm003.jks` 签名）；首个 lock 如实标记为 dirty worktree snapshot。
 - [x] 迁移 `plugins/jvm-source-java-provider` 全部源码与测试入新仓库，独立构建出签名 APK；
-      applicationId 按插件惯例改为 `io.github.supermonster003.autojs6.plugin.java.runtime`
+      applicationId 按插件惯例改为 `io.github.supermonster003.idlefish6.plugin.java.runtime`
       （宿主按 action 发现，不依赖包名）。冻结输入校验、112/112 provider 测试与 `assembleDebug`
       均在不包含宿主 sibling project 的独立 Gradle 图中离线通过。
-- [x] 补充插件体系接入件：INFO 服务（`org.autojs.plugin.INFO` + `PluginInfo`）、
+- [x] 补充插件体系接入件：INFO 服务（`com.taobao.idlefish.y.plugin.INFO` + `PluginInfo`）、
       `requiresHostVersion` meta-data，使 Plugin Center 能识别、启停该插件；最终 APK 保持零 Android
       权限请求，同时暴露受 signature permission 保护的 INFO 与 JVM_SOURCE 服务。
 - [x] 宿主移除 `plugins/jvm-source-java-provider` 模块、源目录与 settings 条目；旧副本先移动到
@@ -176,7 +176,7 @@ M2 完成前的开发验证都在本 worktree（`work-java`）内进行；M4 可
 - [x] 精简分支：R0–R4 gate 脚本、`tools/jvm-source/` 证据工具链、旧仓内 Kotlin R4
       scaffold 与 `build/reports/jvm-source/` receipt 均已移出工作树；docs 只保留本 Roadmap
       与 `PROTOCOL.md`。源码材料可从独立 Java 插件工程的 `.migration-backup/`
-      恢复；5.88 GB 生成报告移至同盘 `E:\AutoJs6-Migration-Backup\m3-retired-jvm-source-20260822`。
+      恢复；5.88 GB 生成报告移至同盘 `E:\Idlefish6-Migration-Backup\m3-retired-jvm-source-20260822`。
 - [x] 将宿主侧改动（script/engine/core.plugin.jvm/editor 接线）整体移植到 master；
       合并进 master 当前的 Node/Python/Lua 路由与编辑器运行策略，而不是覆盖这些后续演进。
       文件列表、编辑器、外部 file/content intent 与持久化入口均继续汇聚到显式 JVM runner。
@@ -193,7 +193,7 @@ M2 完成前的开发验证都在本 worktree（`work-java`）内进行；M4 可
       （1 项既有跳过）通过，Kotlin/Java 编译及 `assembleAppDebug` 通过；
       `jvm-source-api:lintDebug` 通过。app 全仓 lint 在分析 Kotlin Gradle script 时因
       AGP 9.3.0/Lint 内部 `findFirCompiledSymbol` 异常中止，未产生源码告警，不作为通过项。
-      arm64 APK 为 `org.autojs.autojs6` 6.8.0 (5276)，SM003 v2 签名验证通过；master 构建的
+      arm64 APK 为 `com.taobao.idlefish.y` 6.8.0 (5276)，SM003 v2 签名验证通过；master 构建的
       `jvm-source-api-debug.aar` 与独立插件冻结 AAR 字节及 SHA-256 完全一致。
 - [x] master 真机 smoke 完成：独立 Java Runtime 禁用时，文件管理器运行按钮与 ADB
       `RunIntentActivity` 均稳定显示 Plugin Center 引导；API 31 首轮暴露的
@@ -206,7 +206,7 @@ M2 完成前的开发验证都在本 worktree（`work-java`）内进行；M4 可
 
 目标：`.kt` 单文件与 `.java` 同等体验。这是真正的新开发。
 
-- [x] 新建 `D:\idea-projects\AutoJs6-Plugin-Kotlin-Runtime`，工程模式同 M2；独立 Git/Gradle
+- [x] 新建 `D:\idea-projects\Idlefish6-Plugin-Kotlin-Runtime`，工程模式同 M2；独立 Git/Gradle
       工程消费与 Java Runtime 相同的三份冻结 AAR 与 SHA-256 锁，不读取宿主 sibling project。
 - [x] 编译器落地：`kotlin-compiler-embeddable 2.3.21`（本机 Gradle 缓存已有）
       + D8 `8.13.17`（与 Java provider 对齐同版本，避免拉取未缓存的 8.13.19）。
@@ -278,7 +278,7 @@ M2 完成前的开发验证都在本 worktree（`work-java`）内进行；M4 可
 ### M6 — 发布与插件索引
 
 - [x] 两个插件仓库补 README、示例脚本、版本号规范。
-- [ ] 提交 `AutoJs6-Official-Plugins-Index` 条目（packageName、engine、versionCode、
+- [ ] 提交 `Idlefish6-Official-Plugins-Index` 条目（packageName、engine、versionCode、
       digest 等 schemaVersion 2 字段）。
 - [x] 宿主发版说明中声明支持范围：单文件 Java 8 目标（Java Runtime minApi 24）/
       Kotlin 2.3（Kotlin Runtime minApi 26），并列出实际抽样验证的 API；未验证 API 不作声明。
@@ -306,7 +306,7 @@ M2 完成前的开发验证都在本 worktree（`work-java`）内进行；M4 可
 - 正式索引项不能在本地预造：两个 provider 仓库当前均无首个 commit、remote、tag 或 GitHub
   release，而索引生成器以已发布 tag 的源码、release APK 大小/digest 与可选 admission
   manifest 为事实来源。完成首次 commit/push/tag/release 后，再运行
-  `AutoJs6-Official-Plugins-Index/tools/generate_official_plugin_index.py` 并提交生成差异。
+  `Idlefish6-Official-Plugins-Index/tools/generate_official_plugin_index.py` 并提交生成差异。
 
 ## 5. 减法清单（M0 立即执行，不设前置）
 
@@ -335,17 +335,17 @@ M2 完成前的开发验证都在本 worktree（`work-java`）内进行；M4 可
   kotlin-compiler-embeddable 2.3.21 与 Trove4J 1.0.20200330。日常构建加 `--offline`；
   不要随手升级依赖版本（会触发外网拉取，当前网络易触发 Cloudflare 524）。
   确需新依赖时单独一次在线构建拉取，成功后立刻回到 offline。
-- **签名**：宿主与全部插件统一使用 `D:\idea-projects\AutoJs6\sign.properties` +
-  `D:\idea-projects\AutoJs6\app\sm003.jks`（signature 权限要求同签名，debug 构建也用它）。
+- **签名**：宿主与全部插件统一使用 `D:\idea-projects\Idlefish6\sign.properties` +
+  `D:\idea-projects\Idlefish6\app\sm003.jks`（signature 权限要求同签名，debug 构建也用它）。
 - **Gradle**：不同时运行两个 Gradle 构建即可，无其他仪式。
 - **设备验证**：每个里程碑一次手动真机冒烟即可推进；出问题记 issue、修复、继续。
 
 ## 8. 历史资料索引（只读）
 
 - 旧阶段制 Roadmap、验收合同、gate 与证据工具已从主工作树退役；源码材料保存在
-  `D:\idea-projects\AutoJs6-Plugin-Java-Runtime\.migration-backup\m3-retired-host-evidence`。
+  `D:\idea-projects\Idlefish6-Plugin-Java-Runtime\.migration-backup\m3-retired-host-evidence`。
 - 旧生成报告保存在
-  `E:\AutoJs6-Migration-Backup\m3-retired-jvm-source-20260822\build-reports-jvm-source`；
+  `E:\Idlefish6-Migration-Backup\m3-retired-jvm-source-20260822\build-reports-jvm-source`；
   它们不再是阶段状态或发布判断的真值来源，可在确认不再需要后永久删除。
-- 插件工程参照：`D:\idea-projects\AutoJs6-Plugin-Lua-Runtime`（hermetic 模式）、
-  `AutoJs6-Plugin-DEX-Compiler`（convention 模式）、`docs/lua/ROADMAP.md`（里程碑风格来源)
+- 插件工程参照：`D:\idea-projects\Idlefish6-Plugin-Lua-Runtime`（hermetic 模式）、
+  `Idlefish6-Plugin-DEX-Compiler`（convention 模式）、`docs/lua/ROADMAP.md`（里程碑风格来源)

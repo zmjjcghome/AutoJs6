@@ -16,7 +16,7 @@ with `--compare <previous release JSON>` the script exits with status 3 (after w
 reports) when any APK is more than N percent larger than its counterpart.
 
 APKs are matched to baseline entries by file name with the version replaced by `*`
-(`autojs6-v6.8.0-universal.apk` -> `autojs6-v*-universal.apk`), so a newer build can be
+(`idlefish6-v6.8.0-universal.apk` -> `idlefish6-v*-universal.apk`), so a newer build can be
 compared with an older baseline without renaming anything.
 
 `apkanalyzer` is looked up in this order: --apkanalyzer, $APKANALYZER, then
@@ -35,13 +35,13 @@ import sys
 import zipfile
 from pathlib import Path
 
-SCHEMA = "autojs.apk-size-report/v1"
+SCHEMA = "idlefish.apk-size-report/v1"
 MIB = 1024 * 1024
 
 # Packages the roadmap tracks explicitly; they always appear in the DEX table and in the
 # comparison, regardless of the size threshold, so a removal shows up as an explicit row.
 WATCH_PACKAGES = [
-    "org.autojs.autojs",
+    "com.taobao.idlefish.y",
     "com.stardust",
     "org.mozilla.javascript",
     "com.android.tools.r8",

@@ -6,8 +6,8 @@
 no `jni/` entries.
 
 The matching `libopencv_java4.so` runtime is distributed by the official
-AutoJs6 OpenCV plugin. The SHA-256 of the retained upstream `classes.jar` is
+Idlefish6 OpenCV plugin. The SHA-256 of the retained upstream `classes.jar` is
 `340976552fda3cce525021f0b072427cabf0aa1c786fb80cfc4a3a8105d90b3f`.
 
-OpenCV 4.8.0 is distributed under the Apache License 2.0. AutoJs6 exposes the
+OpenCV 4.8.0 is distributed under the Apache License 2.0. Idlefish6 exposes the
 corresponding attribution and license text in its Licenses screen.

@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.opencc.api.** { *; }
--dontwarn org.autojs.plugin.opencc.api.**
+-keep class com.taobao.idlefish.y.plugin.opencc.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.opencc.api.**

@@ -2,7 +2,7 @@
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
-rootProject.name = "AutoJs6"
+rootProject.name = "Idlefish6"
 
 // Remove stale PASS receipts before project build scripts are compiled. This
 // covers root-script compilation/configuration failures which occur before a
@@ -36,7 +36,7 @@ stalePythonReceipts.forEach { staleReceipt ->
 
 pluginManagement {
     // Optional composite for developing the shared build plugins before publication.
-    providers.gradleProperty("autojs.buildPlugins.includeBuild").orNull?.let { includeBuild(it) }
+    providers.gradleProperty("idlefish.buildPlugins.includeBuild").orNull?.let { includeBuild(it) }
     repositories {
         gradlePluginPortal()
         mavenCentral()
@@ -109,7 +109,7 @@ private val pluginApi = listOf(
     "lua-runtime-api",
     "bun-runtime-api",
     "quickjs-runtime-api",
-    "autojs4-runtime-api",
+    "idlefish4-runtime-api",
     "nodejs-api",
     "python-runtime-api",
     "typescript-api",

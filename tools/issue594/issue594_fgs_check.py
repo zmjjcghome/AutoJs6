@@ -58,8 +58,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from device_common import HOST_FILES, adb, backup, enable_template, install, installed, instrument  # noqa: E402
 
-PRODUCER = "org.autojs.autojs.apkbuilder.template.Issue594ForegroundServiceProducerDeviceTest"
-APP_PACKAGE = "org.autojs.autojs6.issue594{}"
+PRODUCER = "com.taobao.idlefish.y.apkbuilder.template.Issue594ForegroundServiceProducerDeviceTest"
+APP_PACKAGE = "com.taobao.idlefish.y.issue594{}"
 APPS = ("custom", "default")
 FGS = ("android.permission.FOREGROUND_SERVICE", "android.permission.FOREGROUND_SERVICE_SPECIAL_USE")
 SERVICE_FRAME = "AppForegroundService.onCreate"
@@ -83,7 +83,7 @@ def produce(serial, apps, work):
     for app in apps:
         adb(serial, "shell", "rm", "-f", f"{HOST_FILES}/issue594-{app}.apk", f"{HOST_FILES}/issue594-{app}.json")
     started = time.monotonic()
-    results, out = instrument(serial, PRODUCER, "-e", "autojs.issue594.apps", ",".join(apps))
+    results, out = instrument(serial, PRODUCER, "-e", "idlefish.issue594.apps", ",".join(apps))
     if list(results.values()) != ["pass"]:
         stack = out.split("stack=", 1)[-1].strip().splitlines()[:4] if "stack=" in out else out.strip().splitlines()[-4:]
         sys.exit(f"producer: {results or 'no result'}; " + " | ".join(l.strip() for l in stack)[:600])

@@ -34,9 +34,9 @@ import tempfile
 import time
 
 DEVICE_DIR = "/sdcard/Download/aj6-memory-probe"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
-PACKAGE = "org.autojs.autojs6"
-PLUGIN_PREFIX = "io.github.supermonster003.autojs6.plugin."
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
+PACKAGE = "com.taobao.idlefish.y"
+PLUGIN_PREFIX = "io.github.supermonster003.idlefish6.plugin."
 
 # Ordinary-script versions of the gate scenarios (the normal mode of app/src/androidTest/.../GateScenarios.kt).
 SCENARIOS = {
@@ -72,7 +72,7 @@ BRIDGE_SCENARIOS = {
             '    console.log("mp2-p4 ND2 " + Object.keys(info || {}).length);\n'
             '})().catch((e) => { console.error("mp2-p4 ND2 error " + e); process.exitCode = 1; });\n'
         ),
-        "package.json": '{"autojs6":{"node":{"permissions":["device","toast"]}}}\n',
+        "package.json": '{"idlefish6":{"node":{"permissions":["device","toast"]}}}\n',
     }),
     "BN1": ("bun", "bun.runtime", {
         "main.js": '"bun";\nconsole.log("mp2-p4 BN1");\n',
@@ -81,10 +81,10 @@ BRIDGE_SCENARIOS = {
         "main.js": (
             '"bun";\n'
             "(async () => {\n"
-            "    const unix = process.env.AUTOJS6_HOST_BRIDGE_SOCKET;\n"
-            '    if (!unix) throw new Error("AUTOJS6_HOST_BRIDGE_SOCKET is not set");\n'
+            "    const unix = process.env.IDLEFISH6_HOST_BRIDGE_SOCKET;\n"
+            '    if (!unix) throw new Error("IDLEFISH6_HOST_BRIDGE_SOCKET is not set");\n'
             "    const call = async (id, body) => {\n"
-            '        const response = await fetch("http://autojs6/v1/" + id, { unix, method: "POST", body: JSON.stringify(body) });\n'
+            '        const response = await fetch("http://idlefish6/v1/" + id, { unix, method: "POST", body: JSON.stringify(body) });\n'
             "        const reply = await response.json();\n"
             '        if (!reply.ok) throw new Error(id + " " + response.status + " " + (reply.error && reply.error.code));\n'
             "        return reply.result;\n"
@@ -110,17 +110,17 @@ BRIDGE_SCENARIOS = {
         ),
     }),
     "LU1": ("lua", "lua.runtime", {
-        "main.lua": 'local autojs = require("autojs")\nautojs.console.log("mp2-p4 LU1")\n',
+        "main.lua": 'local idlefish = require("idlefish")\nidlefish.console.log("mp2-p4 LU1")\n',
     }),
     "LU2": ("lua", "lua.runtime", {
         "main.lua": (
-            'local autojs = require("autojs")\n'
-            "local info = autojs.device.info()\n"
-            'autojs.storage.put("mp2p4", "x")\n'
-            'local stored = autojs.storage.get("mp2p4") ~= nil\n'
-            'autojs.storage.remove("mp2p4")\n'
-            'autojs.ui.toast("mp2-p4 LU2")\n'
-            'autojs.console.log("mp2-p4 LU2 " .. tostring(info.sdkInt) .. " " .. tostring(stored))\n'
+            'local idlefish = require("idlefish")\n'
+            "local info = idlefish.device.info()\n"
+            'idlefish.storage.put("mp2p4", "x")\n'
+            'local stored = idlefish.storage.get("mp2p4") ~= nil\n'
+            'idlefish.storage.remove("mp2p4")\n'
+            'idlefish.ui.toast("mp2-p4 LU2")\n'
+            'idlefish.console.log("mp2-p4 LU2 " .. tostring(info.sdkInt) .. " " .. tostring(stored))\n'
         ),
     }),
     "PY1": ("python", "python.runtime", {
@@ -128,7 +128,7 @@ BRIDGE_SCENARIOS = {
     }),
     "PY2": ("python", "python.runtime", {
         "main.py": (
-            "from autojs6 import device, files, toast\n"
+            "from idlefish6 import device, files, toast\n"
             "info = device.info()\n"
             'data = "x" * 8192\n'
             'files.write_text("mp2p4_py2.txt", data)\n'

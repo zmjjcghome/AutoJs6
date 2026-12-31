@@ -1,7 +1,7 @@
 # Memory gate 23046RP50C (6551) 20261101
 
 - Device: Xiaomi 23046RP50C, API 35, serial 968e9f18
-- Host: org.autojs.autojs6 versionCode 6551 (6.8.0), debuggable
+- Host: com.taobao.idlefish.y versionCode 6551 (6.8.0), debuggable
 - Run: 23046RP50C-6551-20261101194655, label group-ocr-interval, 2026-11-01T11:46:55.932072+00:00 -> 2026-11-01T11:58:17.772310+00:00
 - Device state at start: {'batteryLevel': 100, 'powered': ['USB'], 'wakefulness': 'Awake'}
 - PROJECT_MEDIA app-op (ROADMAP Q3): `allow` during S4a normal, S4a force, S4g normal, S4g force, before `default`, afterwards `default`

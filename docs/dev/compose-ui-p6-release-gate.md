@@ -123,7 +123,7 @@ was weakened or failed test omitted.
 
 Final artifact:
 
-- releases/autojs6-plugin-compose-ui-v1.0.0-d9cdec3c.apk
+- releases/idlefish6-plugin-compose-ui-v1.0.0-d9cdec3c.apk
 - 2378609 bytes; CRC32 d9cdec3c.
 - SHA-256 c2d7ddae7d8311b4b82c991b7fe6f1c92547b4b1df7dfd018f1f43b0be7be8cc.
 - One DEX,7143 class definitions and44721 method references.
@@ -132,7 +132,7 @@ Final artifact:
   unchanged. No new timing/PSS observations are claimed for this artifact.
 
 The Offline Docs signed companion is
-autojs6-plugin-offline-docs-v6.8.6-universal-5923dfdb.apk (4003313 bytes). Its208
+idlefish6-plugin-offline-docs-v6.8.6-universal-5923dfdb.apk (4003313 bytes). Its208
 content files total12399989 bytes, canonical content digest
 8d1e785c3ddf186118ccd5de252b1b7140e2f6962be8ed17ea6ed19d058b7bfd.
 Older Offline Docs releases were retained. Ace's pre-existing untracked releases

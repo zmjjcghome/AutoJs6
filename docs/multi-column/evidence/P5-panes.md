@@ -50,7 +50,7 @@ P5.4 新增的用例:
 | 平板 (等效小米平板 968e9f18) | 1800 x 2880 @ 340 | 847 x 1355 | 4 |
 | 窄屏 (等效 G8441) | 720 x 1280 @ 320 | 360 x 640 | 2 |
 
-RTL 用 `cmd locale set-app-locales org.autojs.autojs6 --locales ar` 切到阿拉伯语 (手机尺寸), 测试参数 `expectRtl true`, 测完还原.
+RTL 用 `cmd locale set-app-locales com.taobao.idlefish.y --locales ar` 切到阿拉伯语 (手机尺寸), 测试参数 `expectRtl true`, 测完还原.
 
 | 测试类 | 条目 | 手机 | 平板 | 窄屏 | 阿拉伯语 RTL |
 | --- | --- | --- | --- | --- | --- |

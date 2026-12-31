@@ -1,17 +1,17 @@
 ComposeUiIds.ENGINE=compose
-ComposeUiIds.HOST_PACKAGE_NAME=org.autojs.autojs6
+ComposeUiIds.HOST_PACKAGE_NAME=com.taobao.idlefish.y
 ComposeUiIds.PLUGIN_ID=three-block-compose
-ComposeUiIds.PLUGIN_PACKAGE_NAME=io.github.supermonster003.autojs6.plugin.three.block.compose
+ComposeUiIds.PLUGIN_PACKAGE_NAME=io.github.supermonster003.idlefish6.plugin.three.block.compose
 ComposeUiIds.REQUIRED_HOST_VERSION_CODE=5316
 ComposeUiIds.VARIANT=default
 ComposeUiContract.CONTRACT_VERSION=1
-ComposeUiContract.INFO_ACTION=org.autojs.plugin.INFO
+ComposeUiContract.INFO_ACTION=com.taobao.idlefish.y.plugin.INFO
 ComposeUiContract.INFO_CATEGORY=three-block-compose
-ComposeUiContract.META_RENDERER_FACTORY=org.autojs.plugin.compose.RENDERER_FACTORY
+ComposeUiContract.META_RENDERER_FACTORY=com.taobao.idlefish.y.plugin.compose.RENDERER_FACTORY
 ComposeUiContract.META_REQUIRES_HOST_VERSION=requiresHostVersion
 ComposeUiContract.MIN_SUPPORTED=1
 ComposeUiContract.NO_NODE_ID=-1
-ComposeUiContract.PLUGIN_PERMISSION=org.autojs.permission.PLUGIN
+ComposeUiContract.PLUGIN_PERMISSION=com.taobao.idlefish.y.permission.PLUGIN
 ComposeUiContract.SYSTEM_CALLBACK_ID=0
 ComposeUiCapabilityKeys.COMPONENTS=components
 ComposeUiCapabilityKeys.COMPOSE_VERSION=composeVersion
@@ -263,133 +263,133 @@ enum PropertyUpdate=SET_PROPS, EDIT_COMMAND
 enum PayloadType=STRING, BOOLEAN, INTEGER, LONG, NUMBER
 interface ComposeUiRendererFactory.capabilities():android.os.Bundle
 interface ComposeUiRendererFactory.contractVersion():int
-interface ComposeUiRendererFactory.create(org.autojs.plugin.compose.api.loading.ComposeUiHostEnvironment):org.autojs.plugin.compose.api.loading.ComposeUiRenderer
-interface ComposeUiHostEnvironment.getEventSink():org.autojs.plugin.compose.api.loading.ComposeUiEventSink
+interface ComposeUiRendererFactory.create(com.taobao.idlefish.y.plugin.compose.api.loading.ComposeUiHostEnvironment):com.taobao.idlefish.y.plugin.compose.api.loading.ComposeUiRenderer
+interface ComposeUiHostEnvironment.getEventSink():com.taobao.idlefish.y.plugin.compose.api.loading.ComposeUiEventSink
 interface ComposeUiHostEnvironment.getHostContext():android.content.Context
-interface ComposeUiHostEnvironment.getInitialTheme():org.autojs.plugin.compose.api.model.ThemeSpec
+interface ComposeUiHostEnvironment.getInitialTheme():com.taobao.idlefish.y.plugin.compose.api.model.ThemeSpec
 interface ComposeUiHostEnvironment.getMainExecutor():java.util.concurrent.Executor
 interface ComposeUiHostEnvironment.getSessionId():int
-interface ComposeUiRenderer.apply(org.autojs.plugin.compose.api.model.UiPatchBatch):void
+interface ComposeUiRenderer.apply(com.taobao.idlefish.y.plugin.compose.api.model.UiPatchBatch):void
 interface ComposeUiRenderer.dispose():void
-interface ComposeUiRenderer.execute(org.autojs.plugin.compose.api.model.UiCommand):void
-interface ComposeUiRenderer.setTheme(org.autojs.plugin.compose.api.model.ThemeSpec):void
+interface ComposeUiRenderer.execute(com.taobao.idlefish.y.plugin.compose.api.model.UiCommand):void
+interface ComposeUiRenderer.setTheme(com.taobao.idlefish.y.plugin.compose.api.model.ThemeSpec):void
 interface ComposeUiRenderer.view():android.view.View
-interface ComposeUiEventSink.enqueue(org.autojs.plugin.compose.api.model.UiEvent):void
-model org.autojs.plugin.compose.api.model.ComposeParcelable.describeContents():int
-model org.autojs.plugin.compose.api.model.ComposeParcelable.equals(java.lang.Object):boolean
-model org.autojs.plugin.compose.api.model.ComposeParcelable.hashCode():int
-model org.autojs.plugin.compose.api.model.ComposeParcelable.toString():java.lang.String
-model org.autojs.plugin.compose.api.model.ComposeParcelable.writeToParcel(android.os.Parcel, int):void
-model org.autojs.plugin.compose.api.model.UiValue.getKind():org.autojs.plugin.compose.api.model.ValueKind
-model org.autojs.plugin.compose.api.model.UiValue$Str(java.lang.String)
-model org.autojs.plugin.compose.api.model.UiValue$Str.getValue():java.lang.String
-model org.autojs.plugin.compose.api.model.UiValue$Num(double)
-model org.autojs.plugin.compose.api.model.UiValue$Num.getValue():double
-model org.autojs.plugin.compose.api.model.UiValue$Bool(boolean)
-model org.autojs.plugin.compose.api.model.UiValue$Bool.getValue():boolean
-model org.autojs.plugin.compose.api.model.UiValue$Color(int)
-model org.autojs.plugin.compose.api.model.UiValue$Color.getArgb():int
-model org.autojs.plugin.compose.api.model.UiValue$Dp(double)
-model org.autojs.plugin.compose.api.model.UiValue$Dp.getValue():double
-model org.autojs.plugin.compose.api.model.UiValue$Sp(double)
-model org.autojs.plugin.compose.api.model.UiValue$Sp.getValue():double
-model org.autojs.plugin.compose.api.model.UiValue$Enum(java.lang.String)
-model org.autojs.plugin.compose.api.model.UiValue$Enum.getValue():java.lang.String
-model org.autojs.plugin.compose.api.model.UiValue$TextStyle()
-model org.autojs.plugin.compose.api.model.UiValue$TextStyle(java.lang.String, java.lang.Double, java.lang.Integer, java.lang.Boolean, java.lang.Double, java.lang.Double)
-model org.autojs.plugin.compose.api.model.UiValue$TextStyle.getFontFamily():java.lang.String
-model org.autojs.plugin.compose.api.model.UiValue$TextStyle.getFontSize():java.lang.Double
-model org.autojs.plugin.compose.api.model.UiValue$TextStyle.getFontWeight():java.lang.Integer
-model org.autojs.plugin.compose.api.model.UiValue$TextStyle.getItalic():java.lang.Boolean
-model org.autojs.plugin.compose.api.model.UiValue$TextStyle.getLetterSpacing():java.lang.Double
-model org.autojs.plugin.compose.api.model.UiValue$TextStyle.getLineHeight():java.lang.Double
-model org.autojs.plugin.compose.api.model.UiValue$BitmapRef(android.graphics.Bitmap)
-model org.autojs.plugin.compose.api.model.UiValue$BitmapRef.get():android.graphics.Bitmap
-model org.autojs.plugin.compose.api.model.UiValue$IconName(java.lang.String)
-model org.autojs.plugin.compose.api.model.UiValue$IconName.getValue():java.lang.String
-model org.autojs.plugin.compose.api.model.UiValue$Shape(org.autojs.plugin.compose.api.model.ShapeKind, double)
-model org.autojs.plugin.compose.api.model.UiValue$Shape.getRadius():double
-model org.autojs.plugin.compose.api.model.UiValue$Shape.getShape():org.autojs.plugin.compose.api.model.ShapeKind
-model org.autojs.plugin.compose.api.model.UiValue$ListOf(java.util.List<? extends org.autojs.plugin.compose.api.model.UiValue>)
-model org.autojs.plugin.compose.api.model.UiValue$ListOf.getValues():java.util.List<org.autojs.plugin.compose.api.model.UiValue>
-model org.autojs.plugin.compose.api.model.ModifierOp(java.lang.String, java.util.List<? extends org.autojs.plugin.compose.api.model.UiValue>, org.autojs.plugin.compose.api.model.ScopeKind)
-model org.autojs.plugin.compose.api.model.ModifierOp.getArgs():java.util.List<org.autojs.plugin.compose.api.model.UiValue>
-model org.autojs.plugin.compose.api.model.ModifierOp.getName():java.lang.String
-model org.autojs.plugin.compose.api.model.ModifierOp.getScope():org.autojs.plugin.compose.api.model.ScopeKind
-model org.autojs.plugin.compose.api.model.UiNode(int, java.lang.String, java.lang.String, java.util.Map<java.lang.String, ? extends org.autojs.plugin.compose.api.model.UiValue>, java.util.List<org.autojs.plugin.compose.api.model.ModifierOp>, java.util.List<java.lang.Integer>, java.util.Map<java.lang.String, java.lang.Integer>, java.util.Map<java.lang.String, java.lang.Integer>)
-model org.autojs.plugin.compose.api.model.UiNode.getCallbacks():java.util.Map<java.lang.String, java.lang.Integer>
-model org.autojs.plugin.compose.api.model.UiNode.getChildren():java.util.List<java.lang.Integer>
-model org.autojs.plugin.compose.api.model.UiNode.getKey():java.lang.String
-model org.autojs.plugin.compose.api.model.UiNode.getModifier():java.util.List<org.autojs.plugin.compose.api.model.ModifierOp>
-model org.autojs.plugin.compose.api.model.UiNode.getNodeId():int
-model org.autojs.plugin.compose.api.model.UiNode.getProps():java.util.Map<java.lang.String, org.autojs.plugin.compose.api.model.UiValue>
-model org.autojs.plugin.compose.api.model.UiNode.getSlots():java.util.Map<java.lang.String, java.lang.Integer>
-model org.autojs.plugin.compose.api.model.UiNode.getType():java.lang.String
-model org.autojs.plugin.compose.api.model.UiTree(int, java.util.List<org.autojs.plugin.compose.api.model.UiNode>)
-model org.autojs.plugin.compose.api.model.UiTree.getNodes():java.util.List<org.autojs.plugin.compose.api.model.UiNode>
-model org.autojs.plugin.compose.api.model.UiTree.getRootId():int
-model org.autojs.plugin.compose.api.model.ThemeSpec()
-model org.autojs.plugin.compose.api.model.ThemeSpec(java.lang.Integer, java.util.Map<java.lang.String, java.lang.Integer>, java.lang.Boolean, boolean, java.lang.String, java.lang.Double)
-model org.autojs.plugin.compose.api.model.ThemeSpec.getColorOverrides():java.util.Map<java.lang.String, java.lang.Integer>
-model org.autojs.plugin.compose.api.model.ThemeSpec.getDark():java.lang.Boolean
-model org.autojs.plugin.compose.api.model.ThemeSpec.getDynamicColor():boolean
-model org.autojs.plugin.compose.api.model.ThemeSpec.getFontFamily():java.lang.String
-model org.autojs.plugin.compose.api.model.ThemeSpec.getFontScale():java.lang.Double
-model org.autojs.plugin.compose.api.model.ThemeSpec.getSeedArgb():java.lang.Integer
-model org.autojs.plugin.compose.api.model.UiPatch$SetProps(int, java.util.Map<java.lang.String, ? extends org.autojs.plugin.compose.api.model.UiValue>, java.util.List<org.autojs.plugin.compose.api.model.ModifierOp>, java.util.Map<java.lang.String, java.lang.Integer>)
-model org.autojs.plugin.compose.api.model.UiPatch$SetProps.getCallbacks():java.util.Map<java.lang.String, java.lang.Integer>
-model org.autojs.plugin.compose.api.model.UiPatch$SetProps.getModifier():java.util.List<org.autojs.plugin.compose.api.model.ModifierOp>
-model org.autojs.plugin.compose.api.model.UiPatch$SetProps.getNodeId():int
-model org.autojs.plugin.compose.api.model.UiPatch$SetProps.getProps():java.util.Map<java.lang.String, org.autojs.plugin.compose.api.model.UiValue>
-model org.autojs.plugin.compose.api.model.UiPatch$Insert(int, int, org.autojs.plugin.compose.api.model.UiTree)
-model org.autojs.plugin.compose.api.model.UiPatch$Insert.getIndex():int
-model org.autojs.plugin.compose.api.model.UiPatch$Insert.getParentId():int
-model org.autojs.plugin.compose.api.model.UiPatch$Insert.getSubtree():org.autojs.plugin.compose.api.model.UiTree
-model org.autojs.plugin.compose.api.model.UiPatch$Remove(int, int)
-model org.autojs.plugin.compose.api.model.UiPatch$Remove.getNodeId():int
-model org.autojs.plugin.compose.api.model.UiPatch$Remove.getParentId():int
-model org.autojs.plugin.compose.api.model.UiPatch$Move(int, int, int)
-model org.autojs.plugin.compose.api.model.UiPatch$Move.getNodeId():int
-model org.autojs.plugin.compose.api.model.UiPatch$Move.getParentId():int
-model org.autojs.plugin.compose.api.model.UiPatch$Move.getToIndex():int
-model org.autojs.plugin.compose.api.model.UiPatch$ReplaceSlot(int, java.lang.String, org.autojs.plugin.compose.api.model.UiTree)
-model org.autojs.plugin.compose.api.model.UiPatch$ReplaceSlot.getParentId():int
-model org.autojs.plugin.compose.api.model.UiPatch$ReplaceSlot.getSlot():java.lang.String
-model org.autojs.plugin.compose.api.model.UiPatch$ReplaceSlot.getSubtree():org.autojs.plugin.compose.api.model.UiTree
-model org.autojs.plugin.compose.api.model.UiPatch$SetRoot(org.autojs.plugin.compose.api.model.UiTree)
-model org.autojs.plugin.compose.api.model.UiPatch$SetRoot.getTree():org.autojs.plugin.compose.api.model.UiTree
-model org.autojs.plugin.compose.api.model.UiPatchBatch(int, long, java.util.List<? extends org.autojs.plugin.compose.api.model.UiPatch>)
-model org.autojs.plugin.compose.api.model.UiPatchBatch.getGeneration():long
-model org.autojs.plugin.compose.api.model.UiPatchBatch.getPatches():java.util.List<org.autojs.plugin.compose.api.model.UiPatch>
-model org.autojs.plugin.compose.api.model.UiPatchBatch.getSessionId():int
-model org.autojs.plugin.compose.api.model.UiEvent(int, long, int, java.lang.String, int, android.os.Bundle)
-model org.autojs.plugin.compose.api.model.UiEvent.getCallbackId():int
-model org.autojs.plugin.compose.api.model.UiEvent.getGeneration():long
-model org.autojs.plugin.compose.api.model.UiEvent.getNodeId():int
-model org.autojs.plugin.compose.api.model.UiEvent.getPayload():android.os.Bundle
-model org.autojs.plugin.compose.api.model.UiEvent.getSessionId():int
-model org.autojs.plugin.compose.api.model.UiEvent.getType():java.lang.String
-model org.autojs.plugin.compose.api.model.TextSelection(int, int)
-model org.autojs.plugin.compose.api.model.TextSelection.getEnd():int
-model org.autojs.plugin.compose.api.model.TextSelection.getStart():int
-model org.autojs.plugin.compose.api.model.UiCommand$Focus(int)
-model org.autojs.plugin.compose.api.model.UiCommand$Focus.getNodeId():int
-model org.autojs.plugin.compose.api.model.UiCommand$Blur(int)
-model org.autojs.plugin.compose.api.model.UiCommand$Blur.getNodeId():int
-model org.autojs.plugin.compose.api.model.UiCommand$ScrollTo(int, java.lang.Integer, java.lang.Integer)
-model org.autojs.plugin.compose.api.model.UiCommand$ScrollTo.getIndex():java.lang.Integer
-model org.autojs.plugin.compose.api.model.UiCommand$ScrollTo.getNodeId():int
-model org.autojs.plugin.compose.api.model.UiCommand$ScrollTo.getOffset():java.lang.Integer
-model org.autojs.plugin.compose.api.model.UiCommand$Edit(int, java.lang.String, org.autojs.plugin.compose.api.model.TextSelection, long)
-model org.autojs.plugin.compose.api.model.UiCommand$Edit.getEditSeq():long
-model org.autojs.plugin.compose.api.model.UiCommand$Edit.getNodeId():int
-model org.autojs.plugin.compose.api.model.UiCommand$Edit.getSelection():org.autojs.plugin.compose.api.model.TextSelection
-model org.autojs.plugin.compose.api.model.UiCommand$Edit.getText():java.lang.String
-model org.autojs.plugin.compose.api.model.UiCommand$ShowSnackbar(java.lang.String, java.lang.String, org.autojs.plugin.compose.api.model.SnackbarDuration, java.lang.Integer)
-model org.autojs.plugin.compose.api.model.UiCommand$ShowSnackbar.getActionLabel():java.lang.String
-model org.autojs.plugin.compose.api.model.UiCommand$ShowSnackbar.getCallbackId():java.lang.Integer
-model org.autojs.plugin.compose.api.model.UiCommand$ShowSnackbar.getDuration():org.autojs.plugin.compose.api.model.SnackbarDuration
-model org.autojs.plugin.compose.api.model.UiCommand$ShowSnackbar.getMessage():java.lang.String
+interface ComposeUiEventSink.enqueue(com.taobao.idlefish.y.plugin.compose.api.model.UiEvent):void
+model com.taobao.idlefish.y.plugin.compose.api.model.ComposeParcelable.describeContents():int
+model com.taobao.idlefish.y.plugin.compose.api.model.ComposeParcelable.equals(java.lang.Object):boolean
+model com.taobao.idlefish.y.plugin.compose.api.model.ComposeParcelable.hashCode():int
+model com.taobao.idlefish.y.plugin.compose.api.model.ComposeParcelable.toString():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.ComposeParcelable.writeToParcel(android.os.Parcel, int):void
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue.getKind():com.taobao.idlefish.y.plugin.compose.api.model.ValueKind
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Str(java.lang.String)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Str.getValue():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Num(double)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Num.getValue():double
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Bool(boolean)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Bool.getValue():boolean
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Color(int)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Color.getArgb():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Dp(double)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Dp.getValue():double
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Sp(double)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Sp.getValue():double
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Enum(java.lang.String)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Enum.getValue():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$TextStyle()
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$TextStyle(java.lang.String, java.lang.Double, java.lang.Integer, java.lang.Boolean, java.lang.Double, java.lang.Double)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$TextStyle.getFontFamily():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$TextStyle.getFontSize():java.lang.Double
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$TextStyle.getFontWeight():java.lang.Integer
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$TextStyle.getItalic():java.lang.Boolean
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$TextStyle.getLetterSpacing():java.lang.Double
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$TextStyle.getLineHeight():java.lang.Double
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$BitmapRef(android.graphics.Bitmap)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$BitmapRef.get():android.graphics.Bitmap
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$IconName(java.lang.String)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$IconName.getValue():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Shape(com.taobao.idlefish.y.plugin.compose.api.model.ShapeKind, double)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Shape.getRadius():double
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$Shape.getShape():com.taobao.idlefish.y.plugin.compose.api.model.ShapeKind
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$ListOf(java.util.List<? extends com.taobao.idlefish.y.plugin.compose.api.model.UiValue>)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiValue$ListOf.getValues():java.util.List<com.taobao.idlefish.y.plugin.compose.api.model.UiValue>
+model com.taobao.idlefish.y.plugin.compose.api.model.ModifierOp(java.lang.String, java.util.List<? extends com.taobao.idlefish.y.plugin.compose.api.model.UiValue>, com.taobao.idlefish.y.plugin.compose.api.model.ScopeKind)
+model com.taobao.idlefish.y.plugin.compose.api.model.ModifierOp.getArgs():java.util.List<com.taobao.idlefish.y.plugin.compose.api.model.UiValue>
+model com.taobao.idlefish.y.plugin.compose.api.model.ModifierOp.getName():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.ModifierOp.getScope():com.taobao.idlefish.y.plugin.compose.api.model.ScopeKind
+model com.taobao.idlefish.y.plugin.compose.api.model.UiNode(int, java.lang.String, java.lang.String, java.util.Map<java.lang.String, ? extends com.taobao.idlefish.y.plugin.compose.api.model.UiValue>, java.util.List<com.taobao.idlefish.y.plugin.compose.api.model.ModifierOp>, java.util.List<java.lang.Integer>, java.util.Map<java.lang.String, java.lang.Integer>, java.util.Map<java.lang.String, java.lang.Integer>)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiNode.getCallbacks():java.util.Map<java.lang.String, java.lang.Integer>
+model com.taobao.idlefish.y.plugin.compose.api.model.UiNode.getChildren():java.util.List<java.lang.Integer>
+model com.taobao.idlefish.y.plugin.compose.api.model.UiNode.getKey():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.UiNode.getModifier():java.util.List<com.taobao.idlefish.y.plugin.compose.api.model.ModifierOp>
+model com.taobao.idlefish.y.plugin.compose.api.model.UiNode.getNodeId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiNode.getProps():java.util.Map<java.lang.String, com.taobao.idlefish.y.plugin.compose.api.model.UiValue>
+model com.taobao.idlefish.y.plugin.compose.api.model.UiNode.getSlots():java.util.Map<java.lang.String, java.lang.Integer>
+model com.taobao.idlefish.y.plugin.compose.api.model.UiNode.getType():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.UiTree(int, java.util.List<com.taobao.idlefish.y.plugin.compose.api.model.UiNode>)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiTree.getNodes():java.util.List<com.taobao.idlefish.y.plugin.compose.api.model.UiNode>
+model com.taobao.idlefish.y.plugin.compose.api.model.UiTree.getRootId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.ThemeSpec()
+model com.taobao.idlefish.y.plugin.compose.api.model.ThemeSpec(java.lang.Integer, java.util.Map<java.lang.String, java.lang.Integer>, java.lang.Boolean, boolean, java.lang.String, java.lang.Double)
+model com.taobao.idlefish.y.plugin.compose.api.model.ThemeSpec.getColorOverrides():java.util.Map<java.lang.String, java.lang.Integer>
+model com.taobao.idlefish.y.plugin.compose.api.model.ThemeSpec.getDark():java.lang.Boolean
+model com.taobao.idlefish.y.plugin.compose.api.model.ThemeSpec.getDynamicColor():boolean
+model com.taobao.idlefish.y.plugin.compose.api.model.ThemeSpec.getFontFamily():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.ThemeSpec.getFontScale():java.lang.Double
+model com.taobao.idlefish.y.plugin.compose.api.model.ThemeSpec.getSeedArgb():java.lang.Integer
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$SetProps(int, java.util.Map<java.lang.String, ? extends com.taobao.idlefish.y.plugin.compose.api.model.UiValue>, java.util.List<com.taobao.idlefish.y.plugin.compose.api.model.ModifierOp>, java.util.Map<java.lang.String, java.lang.Integer>)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$SetProps.getCallbacks():java.util.Map<java.lang.String, java.lang.Integer>
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$SetProps.getModifier():java.util.List<com.taobao.idlefish.y.plugin.compose.api.model.ModifierOp>
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$SetProps.getNodeId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$SetProps.getProps():java.util.Map<java.lang.String, com.taobao.idlefish.y.plugin.compose.api.model.UiValue>
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$Insert(int, int, com.taobao.idlefish.y.plugin.compose.api.model.UiTree)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$Insert.getIndex():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$Insert.getParentId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$Insert.getSubtree():com.taobao.idlefish.y.plugin.compose.api.model.UiTree
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$Remove(int, int)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$Remove.getNodeId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$Remove.getParentId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$Move(int, int, int)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$Move.getNodeId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$Move.getParentId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$Move.getToIndex():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$ReplaceSlot(int, java.lang.String, com.taobao.idlefish.y.plugin.compose.api.model.UiTree)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$ReplaceSlot.getParentId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$ReplaceSlot.getSlot():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$ReplaceSlot.getSubtree():com.taobao.idlefish.y.plugin.compose.api.model.UiTree
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$SetRoot(com.taobao.idlefish.y.plugin.compose.api.model.UiTree)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatch$SetRoot.getTree():com.taobao.idlefish.y.plugin.compose.api.model.UiTree
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatchBatch(int, long, java.util.List<? extends com.taobao.idlefish.y.plugin.compose.api.model.UiPatch>)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatchBatch.getGeneration():long
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatchBatch.getPatches():java.util.List<com.taobao.idlefish.y.plugin.compose.api.model.UiPatch>
+model com.taobao.idlefish.y.plugin.compose.api.model.UiPatchBatch.getSessionId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiEvent(int, long, int, java.lang.String, int, android.os.Bundle)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiEvent.getCallbackId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiEvent.getGeneration():long
+model com.taobao.idlefish.y.plugin.compose.api.model.UiEvent.getNodeId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiEvent.getPayload():android.os.Bundle
+model com.taobao.idlefish.y.plugin.compose.api.model.UiEvent.getSessionId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiEvent.getType():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.TextSelection(int, int)
+model com.taobao.idlefish.y.plugin.compose.api.model.TextSelection.getEnd():int
+model com.taobao.idlefish.y.plugin.compose.api.model.TextSelection.getStart():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$Focus(int)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$Focus.getNodeId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$Blur(int)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$Blur.getNodeId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$ScrollTo(int, java.lang.Integer, java.lang.Integer)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$ScrollTo.getIndex():java.lang.Integer
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$ScrollTo.getNodeId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$ScrollTo.getOffset():java.lang.Integer
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$Edit(int, java.lang.String, com.taobao.idlefish.y.plugin.compose.api.model.TextSelection, long)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$Edit.getEditSeq():long
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$Edit.getNodeId():int
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$Edit.getSelection():com.taobao.idlefish.y.plugin.compose.api.model.TextSelection
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$Edit.getText():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$ShowSnackbar(java.lang.String, java.lang.String, com.taobao.idlefish.y.plugin.compose.api.model.SnackbarDuration, java.lang.Integer)
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$ShowSnackbar.getActionLabel():java.lang.String
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$ShowSnackbar.getCallbackId():java.lang.Integer
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$ShowSnackbar.getDuration():com.taobao.idlefish.y.plugin.compose.api.model.SnackbarDuration
+model com.taobao.idlefish.y.plugin.compose.api.model.UiCommand$ShowSnackbar.getMessage():java.lang.String
 component Column NODE children=MANY scope=COLUMN_ROW commands=
   prop arrangement kinds=ENUM enum=top, center, bottom, spaceBetween, spaceAround, spaceEvenly min=null max=null exclusive=false integer=false list=:0..2000 required=false default=ENUM[top] aliases=verticalArrangement update=SET_PROPS
   prop alignment kinds=ENUM enum=start, center, end min=null max=null exclusive=false integer=false list=:0..2000 required=false default=ENUM[start] aliases=horizontalAlignment update=SET_PROPS

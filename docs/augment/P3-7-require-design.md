@@ -220,7 +220,7 @@ JVM 差分 (主):
   - 报告者在 Rhino shell 中复现不出.
 - 根因 (JVM 实测, 用 v6.7.0 的 Rhino jar):
   - 6.7.0 的 `Module._load` 为 `return NativeRequire.require(file)`, 文件模块由 Rhino Require 在 ModuleScope 中执行, ModuleScope 的原型为全局.
-  - 初始化脚本时 `ScriptRuntime.initScript` 发现顶层 const / let 名已能经原型链看到 (AutoJs6 的全局 `log`), 于是调用 `redefineProperty`, 抛出 redeclaration.
+  - 初始化脚本时 `ScriptRuntime.initScript` 发现顶层 const / let 名已能经原型链看到 (Idlefish6 的全局 `log`), 于是调用 `redefineProperty`, 抛出 redeclaration.
   - 触发条件是与全局对象上的属性同名, 而不是兄弟模块之间同名: 非全局名 `cfg` 在两个兄弟模块中不冲突. shell 的全局没有 `log`, 所以复现不出.
   - 报告说的 "第二个文件" 是 main.js 之后加载的第一个模块 lib/a.js.
 - 现状 (master, 两态都已修复):

@@ -1,4 +1,4 @@
-package org.autojs.sdk37.fleetfixture;
+package com.taobao.idlefish.y.sdk37.fleetfixture;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;

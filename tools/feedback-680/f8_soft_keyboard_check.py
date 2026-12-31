@@ -30,10 +30,10 @@ import sys
 import time
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
-EDIT_INTENT = f'{PKG}/org.autojs.autojs.external.open.EditIntentActivity'
-EDIT_ACTIVITY = f'{PKG}/org.autojs.autojs.ui.edit.EditActivity'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
+EDIT_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.EditIntentActivity'
+EDIT_ACTIVITY = f'{PKG}/com.taobao.idlefish.y.ui.edit.EditActivity'
 PREFS = f'shared_prefs/{PKG}_preferences.xml'
 ENGINE_KEY = 'key_$_editor_engine'
 SELECTION_KEY = 'key_$_editor_engine_selection_mode'
@@ -201,7 +201,7 @@ def check_engine(serial, engine, rounds, size):
 def install(serial, root):
     app_dir = Path(root) / 'app/build/outputs/apk/app/debug'
     abi = shell(serial, 'getprop ro.product.cpu.abi').strip()
-    apks = sorted(app_dir.glob(f'autojs6-v*-{abi}.apk')) or sorted(app_dir.glob('autojs6-v*-universal.apk'))
+    apks = sorted(app_dir.glob(f'idlefish6-v*-{abi}.apk')) or sorted(app_dir.glob('idlefish6-v*-universal.apk'))
     if not apks:
         raise SystemExit(f'No host APK in {app_dir}')
     out = adb(serial, 'install', '-r', '-d', str(apks[-1]), check=False)

@@ -7,7 +7,7 @@
  * 需要悬浮窗权限.
  *
  * 帧的生命周期:
- * - 分析回调里的 img 只在回调执行期间有效. 回调返回后 AutoJs6 立即回收它并把缓冲还给插件, 之后再访问会抛 "图像已回收".
+ * - 分析回调里的 img 只在回调执行期间有效. 回调返回后 Idlefish6 立即回收它并把缓冲还给插件, 之后再访问会抛 "图像已回收".
  * - 画框在另一个线程上进行, 所以回调里只保存检测结果 (普通数值), 不保存 img; 确需保留画面时用 img.clone(), 用完自己 recycle().
  * - 检测比帧间隔慢时, 新帧被丢弃而不是排队, 预览不受影响, 框总是对应较新的一帧. 丢帧数见 meta.dropped.
  * 可选参数 (engines.execScriptFile 的 arguments): model 为模型目录, seconds 为运行秒数, output 为写入结果摘要 (JSON) 的文件.
@@ -16,7 +16,7 @@
 let args = engines.myEngine().execArgv;
 let modelDir = args.model ? String(args.model) : files.path('./models/yolo11n');
 let seconds = args.seconds ? Number(args.seconds) : 60;
-let yoloComponent = 'io.github.supermonster003.autojs6.plugin.yolo.ncnn/.provider.YoloProviderService';
+let yoloComponent = 'io.github.supermonster003.idlefish6.plugin.yolo.ncnn/.provider.YoloProviderService';
 
 if (!camera.isAvailable()) {
     toastLog('3-Prism Camera 插件不可用, 请在插件中心安装或启用后重试');

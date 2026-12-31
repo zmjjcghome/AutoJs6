@@ -49,7 +49,7 @@
           "engines": 1,
           "vm_java_heap_kb": 16030,
           "sources_after_gc": [
-            "/data/data/org.autojs.autojs6/files/aj6-devproto-helper.js"
+            "/data/data/com.taobao.idlefish.y/files/aj6-devproto-helper.js"
           ],
           "pss_kb": 197949,
           "java_heap_kb": 23136
@@ -61,7 +61,7 @@
           "engines": 1,
           "vm_java_heap_kb": 16451,
           "sources_after_gc": [
-            "/data/data/org.autojs.autojs6/files/aj6-devproto-helper.js"
+            "/data/data/com.taobao.idlefish.y/files/aj6-devproto-helper.js"
           ],
           "pss_kb": 205477,
           "java_heap_kb": 23880
@@ -98,7 +98,7 @@
           "engines": 1,
           "vm_java_heap_kb": 16517,
           "sources_after_gc": [
-            "/data/data/org.autojs.autojs6/files/aj6-devproto-helper.js"
+            "/data/data/com.taobao.idlefish.y/files/aj6-devproto-helper.js"
           ],
           "pss_kb": 216357,
           "java_heap_kb": 32864
@@ -110,7 +110,7 @@
           "engines": 1,
           "vm_java_heap_kb": 19274,
           "sources_after_gc": [
-            "/data/data/org.autojs.autojs6/files/aj6-devproto-helper.js"
+            "/data/data/com.taobao.idlefish.y/files/aj6-devproto-helper.js"
           ],
           "pss_kb": 216261,
           "java_heap_kb": 25828
@@ -169,7 +169,7 @@
           "engines": 1,
           "vm_java_heap_kb": 18831,
           "sources_after_gc": [
-            "/data/data/org.autojs.autojs6/files/aj6-devproto-helper.js"
+            "/data/data/com.taobao.idlefish.y/files/aj6-devproto-helper.js"
           ],
           "pss_kb": 216098,
           "java_heap_kb": 25572
@@ -181,7 +181,7 @@
           "engines": 1,
           "vm_java_heap_kb": 17474,
           "sources_after_gc": [
-            "/data/data/org.autojs.autojs6/files/aj6-devproto-helper.js"
+            "/data/data/com.taobao.idlefish.y/files/aj6-devproto-helper.js"
           ],
           "pss_kb": 214781,
           "java_heap_kb": 25076

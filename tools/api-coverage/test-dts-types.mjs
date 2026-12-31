@@ -12,9 +12,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const index = process.argv.indexOf("--typescript");
 let compiler = index > 0 ? path.resolve(process.argv[index + 1]) : null;
 if (!compiler) {
-    const ace = path.resolve(here, "../../../AutoJs6-Plugin-Ace-Editor");
+    const ace = path.resolve(here, "../../../Idlefish6-Plugin-Ace-Editor");
     const lock = JSON.parse(fs.readFileSync(path.join(ace, "tools/ace-lsp/ace-builds-lock.json"), "utf8"));
-    compiler = path.join(ace, lock.assetRoot, "autojs6/typescript/typescript.js");
+    compiler = path.join(ace, lock.assetRoot, "idlefish6/typescript/typescript.js");
 }
 const ts = createRequire(import.meta.url)(compiler);
 

@@ -20,8 +20,8 @@ stop     stops the plugin one way and prints every state change for SECONDS seco
          MODE: force-stop (am force-stop), crash (am crash on the ":mcp_server" process, which holds the session: it dies
          without FLAG_STOPPED, as in a low memory kill), swipe (adb input swipe X1,Y1 -> X2,Y2, e.g. a recents card), tap (adb input tap, e.g. "clear all" in
          recents), none (only observe, after a manual step). When the host process itself is gone at the end
-         (a clear-all also ends AutoJs6), the host is opened again and the state after its automatic restore is printed.
-         --via-recents: opens recents first (KEYCODE_APP_SWITCH) and then swipes / taps there. ColorOS freezes AutoJs6
+         (a clear-all also ends Idlefish6), the host is opened again and the state after its automatic restore is printed.
+         --via-recents: opens recents first (KEYCODE_APP_SWITCH) and then swipes / taps there. ColorOS freezes Idlefish6
          in the background, so the helper cannot answer meanwhile: only process ids are followed, and the host is
          brought to the front afterwards to print the state it shows then. --from-home: goes home before opening
          recents (ColorOS spares the app recents was opened from when "clear all" is tapped).
@@ -48,7 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import devplugin_project_run as dev  # noqa: E402
 
 PKG = dev.PKG
-PLUGIN = 'io.github.supermonster003.autojs6.plugin.mcp.server'
+PLUGIN = 'io.github.supermonster003.idlefish6.plugin.mcp.server'
 DIR = f'/data/user/0/{PKG}/files'
 HELPER_SCRIPT = 'files/f680-p17-mcp.js'
 CMD_FILE = 'files/f680-p17-cmd.json'
@@ -61,10 +61,10 @@ let ctx = context.getApplicationContext();
 let mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
 let PLUGIN = '%PLUGIN%';
 let DIR = '%DIR%';
-let McpServerTool = org.autojs.autojs.app.tool.McpServerTool;
-let Inspector = org.autojs.autojs.core.plugin.mcp.McpServerPluginInspector.INSTANCE;
-let Store = org.autojs.autojs.core.plugin.center.PluginEnableStore.INSTANCE;
-let Wake = org.autojs.autojs.core.plugin.center.PluginWakeManager.INSTANCE;
+let McpServerTool = com.taobao.idlefish.y.app.tool.McpServerTool;
+let Inspector = com.taobao.idlefish.y.core.plugin.mcp.McpServerPluginInspector.INSTANCE;
+let Store = com.taobao.idlefish.y.core.plugin.center.PluginEnableStore.INSTANCE;
+let Wake = com.taobao.idlefish.y.core.plugin.center.PluginWakeManager.INSTANCE;
 function onMain(fn) {
     let box = { done: false, value: null, error: null };
     mainHandler.post(new java.lang.Runnable({ run() {
@@ -124,7 +124,7 @@ function on() {
     return s;
 }
 function openSettings() {
-    let intent = new android.content.Intent('org.autojs.plugin.mcp.server.action.OPEN_SETTINGS').setPackage(PLUGIN)
+    let intent = new android.content.Intent('com.taobao.idlefish.y.plugin.mcp.server.action.OPEN_SETTINGS').setPackage(PLUGIN)
         .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
     return { error: onMain(() => { ctx.startActivity(intent); return true; }).error };
 }
@@ -380,7 +380,7 @@ def main():
     for line in plugin_log_lines(serial)[:24]:
         print(f'  log {line}')
     if not host_survived:
-        print('host: the AutoJs6 process ended too; opening it again')
+        print('host: the Idlefish6 process ended too; opening it again')
         time.sleep(3)
         if not start_helper(serial):
             print('helper: FAIL after the host restart')

@@ -1,4 +1,4 @@
-package org.autojs.sdk37.fleetfixture;
+package com.taobao.idlefish.y.sdk37.fleetfixture;
 
 import android.app.Activity;
 import android.content.ClipData;
@@ -31,9 +31,9 @@ public class FixtureActivity extends Activity {
         if (state == null && ("amber".equals(player) || "terra".equals(player))) {
             root.postDelayed(() -> {
                 boolean video = "amber".equals(player);
-                String pkg = "io.github.supermonster003.autojs6.plugin." + (video ? "three.amber.player" : "audioplayer");
+                String pkg = "io.github.supermonster003.idlefish6.plugin." + (video ? "three.amber.player" : "audioplayer");
                 // The public receiver is resolved by its documented ACTION_VIEW contract.
-                Uri uri = Uri.parse("content://org.autojs.sdk37.fleetfixture.files/fixture." + (video ? "mp4" : "m4a"));
+                Uri uri = Uri.parse("content://com.taobao.idlefish.y.sdk37.fleetfixture.files/fixture." + (video ? "mp4" : "m4a"));
                 Intent view = new Intent(Intent.ACTION_VIEW).setPackage(pkg)
                     .setDataAndType(uri, video ? "video/mp4" : "audio/mp4")
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);

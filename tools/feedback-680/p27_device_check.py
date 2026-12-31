@@ -6,7 +6,7 @@ Usage:
       [--host-apk APK [--host-abi ABI]] [--plugin-apk APK] [--reinstall] [--fresh] [--grant-storage]
       [--scripts diagnose,find,inject] [--keep] [--container]
 
-  --host-apk APK      install this AutoJs6 APK first (adb install -r -d, with --abi ABI when --host-abi is given,
+  --host-apk APK      install this Idlefish6 APK first (adb install -r -d, with --abi ABI when --host-abi is given,
                       e.g. arm64-v8a to install a universal package as the translated ARM variant).
   --plugin-apk APK    install this OpenCV plugin APK first.
   --reinstall         uninstall the host and the OpenCV plugin before installing (own AVD only).
@@ -16,7 +16,7 @@ Usage:
                       Default on emulator-* serials only; on a phone the host must already have that access,
                       or be a debuggable build (the scripts are then pushed into its files directory by run-as).
   --scripts LIST      scripts to run, comma separated (default diagnose,find). inject runs p27-inject.js: the ABI
-                      selection of the installed AutoJs6 with injected device ABI orders (needs the OpenCV plugin).
+                      selection of the installed Idlefish6 with injected device ABI orders (needs the OpenCV plugin).
   --keep              keep the scripts and result files on the device.
   --container         the device is a disposable container (redroid, P32.3), treated like an own emulator:
                       --reinstall is allowed, the host is force-stopped and gets MANAGE_EXTERNAL_STORAGE.
@@ -35,17 +35,17 @@ import sys
 import time
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
-OPENCV = 'io.github.supermonster003.autojs6.plugin.opencv'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+OPENCV = 'io.github.supermonster003.idlefish6.plugin.opencv'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 HERE = Path(__file__).resolve().parent
 SCRIPTS = {
     'diagnose': ('p27-diagnose.js', 'p27-diagnose-result.txt'),
     'find': ('p27-find-image.js', 'p27-find-image-result.txt'),
     'inject': ('p27-inject.js', 'p27-inject-result.txt'),
 }
-SDCARD_DIR = '/sdcard/Download/autojs6-p27'
-FILES_DIR = f'/data/user/0/{PKG}/files/autojs6-p27'
+SDCARD_DIR = '/sdcard/Download/idlefish6-p27'
+FILES_DIR = f'/data/user/0/{PKG}/files/idlefish6-p27'
 FALLBACKS = ('/sdcard/Download', f'/sdcard/Android/data/{PKG}/files')
 ADB = os.environ.get('ADB') or 'adb'
 
@@ -153,9 +153,9 @@ def summarize_diagnose(text):
             key, value = line.split(': ', 1)
             keys[f'{current}.{key}'] = value
     picks = [
-        ('host', '.autojs6'), ('abis', 'abi.Build.SUPPORTED_ABIS'), ('bridge', 'abi.ro.dalvik.vm.native.bridge'),
+        ('host', '.idlefish6'), ('abis', 'abi.Build.SUPPORTED_ABIS'), ('bridge', 'abi.ro.dalvik.vm.native.bridge'),
         ('uname', 'abi.Os.uname().machine'), ('is64', 'abi.Process.is64Bit()'),
-        ('host isa', 'autojs6.nativeLibraryDir instruction set'), ('host apk', 'autojs6.apk lib ABIs'),
+        ('host isa', 'idlefish6.nativeLibraryDir instruction set'), ('host apk', 'idlefish6.apk lib ABIs'),
         ('plugin', 'opencv-plugin.version'), ('plugin apk', 'opencv-plugin.apk lib ABIs'),
     ]
     for label, key in picks:
@@ -199,7 +199,7 @@ def main():
     if args.plugin_apk:
         install(serial, args.plugin_apk)
     if not installed(serial, PKG):
-        raise SystemExit('AutoJs6 is not installed')
+        raise SystemExit('Idlefish6 is not installed')
 
     print(f"host: {package_field(serial, PKG, 'versionName')} ({package_field(serial, PKG, 'versionCode')}), "
           f"primaryCpuAbi {package_field(serial, PKG, 'primaryCpuAbi')}")

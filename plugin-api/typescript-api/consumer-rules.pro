@@ -1,1 +1,1 @@
--keep class org.autojs.plugin.typescript.api.** { *; }
+-keep class com.taobao.idlefish.y.plugin.typescript.api.** { *; }

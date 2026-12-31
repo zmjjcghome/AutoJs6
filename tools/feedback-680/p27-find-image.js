@@ -1,5 +1,5 @@
 /**
- * AutoJs6 最小找图用例 (feedback-680 P27.4).
+ * Idlefish6 最小找图用例 (feedback-680 P27.4).
  *
  * 用 Android 绘图接口画一张 320x200 的图, 从中裁出 48x36 的模板, 再用 images.findImage 找回它的位置.
  * 不需要截图权限, 也不读取任何设备信息. 结果写到脚本所在目录的 p27-find-image-result.txt.
@@ -50,7 +50,7 @@
     var image = null, template = null;
     started = java.lang.System.currentTimeMillis();
     try {
-        image = org.autojs.autojs.core.image.ImageWrapper.ofBitmap(bitmap);
+        image = com.taobao.idlefish.y.core.image.ImageWrapper.ofBitmap(bitmap);
         template = images.clip(image, X, Y, TW, TH);
         var point = images.findImage(image, template, { threshold: 0.9 });
         var cost = java.lang.System.currentTimeMillis() - started;

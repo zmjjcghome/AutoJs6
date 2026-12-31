@@ -14,7 +14,7 @@ ROADMAP P6.1 的设计. 门禁脚本 `tools/augment/ci_timing_gate.py`, 基线 `
 ## 2. 在哪跑
 
 - 工作流: GitHub 托管的 `ubuntu-latest` (开 KVM), `reactivecircus/android-emulator-runner@v2.38.0`, API 35 `google_apis` x86_64, `pixel_7`, 2 核, 4096M 内存, 6000M 磁盘, `swiftshader_indirect`. 与 `memory-gate.yml` 同一配方 (该工作流用 runner 默认的 2 核, 这里明写 `cores: 2`, 因为基线是在 2 核上测的). API 35 是两个模拟器工作流共用的稳定镜像; 换镜像或核数要重测基线.
-- 触发: push / pull request 到 master 且改动了 `app/src/main/java/org/autojs/autojs/runtime/api/modules/**`, `app/src/main/java/org/autojs/autojs/core/automator/**` (选择器实现, Q152 的变慢就来自这里; 附录 C Q154), `build-logic/ksp-script-modules-*/**`, `tools/augment/**` 或工作流本身; 也可手动 (workflow_dispatch, 可选基线档案与只跑部分调用文件). 同一分支 / PR 的新运行取消旧运行.
+- 触发: push / pull request 到 master 且改动了 `app/src/main/java/com/taobao/idlefish/y/runtime/api/modules/**`, `app/src/main/java/com/taobao/idlefish/y/core/automator/**` (选择器实现, Q152 的变慢就来自这里; 附录 C Q154), `build-logic/ksp-script-modules-*/**`, `tools/augment/**` 或工作流本身; 也可手动 (workflow_dispatch, 可选基线档案与只跑部分调用文件). 同一分支 / PR 的新运行取消旧运行.
 - 本机: 在同配方的 AVD 上跑同一个脚本, 步骤与 CI 完全相同 (见第 6 节命令). 门禁会安装宿主并改设置, 遇到非模拟器设备 (`ro.kernel.qemu` / `ro.boot.qemu` 不为 1) 直接拒绝.
 - 时长: 本机 (模拟器进程优先级调高后, 第 7 节) 每次约 17 分钟: 暖机约 3 分钟, 每轮 21 个脚本约 7 分钟; 有重测时另加一次暖机与所重测脚本的时间. CI 上的时长要等实跑 (另加构建), 工作流上限 120 分钟.
 
@@ -102,7 +102,7 @@ CI_TIMING_PROBLEM calls/automator: timeout: timeout value=- baseline=- limit=-
 - 重测: 有检查未通过时 (且只在此时), 只把未通过项所在的脚本在新进程中 (force-stop, 同样暖机) 重测一次, 每项取两次尝试中较好的值, 超时以重测为准; 两次尝试都写进结果 JSON. 通过的运行不多花时间; 一项要两次都超出才算失败, 而真实回归两次都在. 本卡的通过验证 (本机负载高, 每轮约 780 s) 首次尝试有 5 项超出 1-15% (例如 threads.disposable-arity 1.31, 上限 1.23), 重测时都回到各自基线附近 (0.94-1.98), 结论 PASS.
 - 本机的其他负载: 本卡测量时其他会话的 Gradle 构建同时在跑 (CPU 负载 50-70%), 一轮从约 430 s 拉长到 810 s, 噪声也明显变大. 本机跑门禁或测基线时, 把模拟器进程 (`qemu-system-x86_64-headless`) 的优先级调到 "高于正常" (PowerShell: `(Get-Process qemu-system-x86_64-headless).PriorityClass = 'AboveNormal'`), 让它接近 CI 上独占的 runner. 附录 A "P6.1" 的基线是这样测的.
 - 模拟器上的三个坑 (已在门禁里处理, 本机试测时都曾让数字失真):
-  1. API 30 起脚本在 `/sdcard/Download` 下, 宿主需要 "所有文件访问", `install -g` 不给; 门禁用 `appops set --uid org.autojs.autojs6 MANAGE_EXTERNAL_STORAGE allow`. 没有它时 RunIntentActivity 只弹出提示, 没有脚本运行.
+  1. API 30 起脚本在 `/sdcard/Download` 下, 宿主需要 "所有文件访问", `install -g` 不给; 门禁用 `appops set --uid com.taobao.idlefish.y MANAGE_EXTERNAL_STORAGE allow`. 没有它时 RunIntentActivity 只弹出提示, 没有脚本运行.
   2. API 34 起系统冻结缓存进程 (cached apps freezer): RunIntentActivity 结束后宿主没有前台组件, 成为缓存进程后会停在脚本中途, 直到下一次启动 Activity. 表现为单次调用 0.15-2 s 的离群值和跑 8 分钟的调用文件. 门禁 `settings put global cached_apps_freezer disabled` (立即生效, 不需重启), 结束时恢复原值.
   3. 模拟器 logcat 默认只有 2 MiB 缓冲, 计时行会丢 (表现为 n=1); 门禁设为 16 MiB. 另外, 脚本一次运行超时后仍在宿主里跑, 会与下一个脚本重叠; 门禁记为 `timeout`, 换新进程再继续.
 - 不需要 `device_r2.py --verify` 的进程核验 (附录 C Q76): 那是为 XQ-AT72 上 top-app 与 background 相差 4-6 倍的调度组, 以及可调试构建有时让 `ScriptMessages` 停在解释执行而设; 模拟器的 background 与 top-app 都是 CPU 0-1, 没有调度组差异, 而解释执行这类整进程的偏移由新进程重测兜住 (两次尝试在不同进程里, 取较好的). 核验每个脚本多两次 simpleperf 剖析 (各约 15 s), 21 个脚本约多 10 分钟, 不值得.

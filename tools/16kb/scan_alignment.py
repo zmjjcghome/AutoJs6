@@ -1,6 +1,6 @@
-"""16 KB page-size readiness scan for AutoJs6 and its sibling plugin repositories.
+"""16 KB page-size readiness scan for Idlefish6 and its sibling plugin repositories.
 
-For each project (default: AutoJs6 plus every AutoJs6-Plugin-* directory next to it) the script
+For each project (default: Idlefish6 plus every Idlefish6-Plugin-* directory next to it) the script
 inspects the newest APK per variant directory under **/build/outputs/apk, every checked-in .so file,
 and every .so inside AAR / JAR files in the repo. For each shared library it reports the ELF
 PT_LOAD minimum alignment, the zip compression flag, the zip data offset alignment, and the
@@ -10,10 +10,10 @@ zh-CN: 跨仓库巡检脚本 (roadmap: docs/dev/page-size-16kb-roadmap.md). 单�
 
 Usage:
   python tools/16kb/scan_alignment.py                      # scan all sibling projects
-  python tools/16kb/scan_alignment.py --project D:/idea-projects/AutoJs6 --max-apks 2
+  python tools/16kb/scan_alignment.py --project D:/idea-projects/Idlefish6 --max-apks 2
   python tools/16kb/scan_alignment.py --apk path/to/app.apk  # single APK mode
 
-Environment overrides: AUTOJS6_PROJECTS_ROOT (parent directory of the repos), ANDROID_HOME
+Environment overrides: IDLEFISH6_PROJECTS_ROOT (parent directory of the repos), ANDROID_HOME
 (for aapt2), MAX_APKS (newest APK groups per project, default 5). Exit code is 1 when any
 64-bit (arm64-v8a / x86_64) shared library fails the 16 KB checks.
 """
@@ -35,7 +35,7 @@ STRICT_ABIS = ("arm64-v8a", "x86_64")
 
 
 def projects_root() -> Path:
-    override = os.environ.get("AUTOJS6_PROJECTS_ROOT")
+    override = os.environ.get("IDLEFISH6_PROJECTS_ROOT")
     return Path(override) if override else REPO_ROOT.parent
 
 
@@ -77,7 +77,7 @@ def default_project_dirs(root: Path):
     for p in sorted(root.iterdir()):
         if not p.is_dir():
             continue
-        if p.name == "AutoJs6" or p.name.startswith("AutoJs6-Plugin-"):
+        if p.name == "Idlefish6" or p.name.startswith("Idlefish6-Plugin-"):
             yield p
 
 

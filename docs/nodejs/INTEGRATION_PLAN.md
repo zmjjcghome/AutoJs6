@@ -1,4 +1,4 @@
-# AutoJs6 Node.js Host/Plugin Integration
+# Idlefish6 Node.js Host/Plugin Integration
 
 Last reviewed: 2026-08-26.
 
@@ -16,7 +16,7 @@ The migration is complete: Node runtime execution is plugin-only.
    execution, cancellation, and runtime cleanup.
 6. Plugin bridge calls return to the host capability broker.
 7. The host validates declaration, permission, provider health, limits, and resource
-   ownership before invoking Android/AutoJs6 APIs.
+   ownership before invoking Android/Idlefish6 APIs.
 8. Results and permitted workspace changes return to the host.
 
 ## Source Boundaries
@@ -42,5 +42,5 @@ The plugin owns the cross-repository API/capability alignment guard.
 - The host APK never copies native libraries from the plugin repository.
 - Runtime defaults and optional runtime behavior are implemented by the plugin.
 
-See [Testing](TESTING.md) for acceptance and [Security model](https://github.com/SuperMonster003/AutoJs6-Plugin-NodeJs-Runtime/blob/master/docs/nodejs/SECURITY_MODEL.md)
+See [Testing](TESTING.md) for acceptance and [Security model](https://github.com/SuperMonster003/Idlefish6-Plugin-NodeJs-Runtime/blob/master/docs/nodejs/SECURITY_MODEL.md)
 for authority boundaries.

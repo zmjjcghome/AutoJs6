@@ -1,6 +1,6 @@
 # 截图回归 (ui-theme P0.5, T13)
 
-`screenshots.py` 驱动设备测试 `UiThemeScreenshotDeviceTest` (`app/src/androidTestApp/java/org/autojs/autojs/ui/theme/`), 逐页打开宿主页面并截图 (风格 x 语言 x 明暗), 再逐像素比对两次截图, 输出每张图的差异率与差异图. 路线图: `docs/ui-theme/ROADMAP.md` P0.5 / T13; 经典基线的证据: `docs/ui-theme/evidence/P0.5-*.md`.
+`screenshots.py` 驱动设备测试 `UiThemeScreenshotDeviceTest` (`app/src/androidTestApp/java/com/taobao/idlefish/y/ui/theme/`), 逐页打开宿主页面并截图 (风格 x 语言 x 明暗), 再逐像素比对两次截图, 输出每张图的差异率与差异图. 路线图: `docs/ui-theme/ROADMAP.md` P0.5 / T13; 经典基线的证据: `docs/ui-theme/evidence/P0.5-*.md`.
 
 ## 文件
 

@@ -63,8 +63,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from device_common import HOST_FILES, adb, backup, enable_template, install, installed, instrument  # noqa: E402
 from issue594_fgs_check import crash_summary, declared_permissions, read_result  # noqa: E402
 
-PRODUCER = "org.autojs.autojs.apkbuilder.template.Issue594ScreenCaptureProducerDeviceTest"
-APP_PACKAGE = "org.autojs.autojs6.q8{}"
+PRODUCER = "com.taobao.idlefish.y.apkbuilder.template.Issue594ScreenCaptureProducerDeviceTest"
+APP_PACKAGE = "com.taobao.idlefish.y.q8{}"
 APPS = ("capture", "capturefull", "boot")
 EXPECTATIONS = ("refused", "granted", "unfixed")
 MEDIA_PROJECTION = "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
@@ -89,7 +89,7 @@ def produce(serial, apps, work):
     for app in apps:
         adb(serial, "shell", "rm", "-f", f"{HOST_FILES}/q8-{app}.apk", f"{HOST_FILES}/q8-{app}.json")
     started = time.monotonic()
-    results, out = instrument(serial, PRODUCER, "-e", "autojs.issue594.q8apps", ",".join(apps))
+    results, out = instrument(serial, PRODUCER, "-e", "idlefish.issue594.q8apps", ",".join(apps))
     if list(results.values()) != ["pass"]:
         stack = out.split("stack=", 1)[-1].strip().splitlines()[:4] if "stack=" in out else out.strip().splitlines()[-4:]
         sys.exit(f"producer: {results or 'no result'}; " + " | ".join(l.strip() for l in stack)[:600])

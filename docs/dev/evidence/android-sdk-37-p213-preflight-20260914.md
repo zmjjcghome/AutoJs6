@@ -37,10 +37,10 @@ description 包含 `MemoryLimiter:AnonSwap`. 官方调试命令包括 status / m
 
 ## 2. 现有报告链路
 
-- [CrashHandler.kt](../../../app/src/main/java/org/autojs/autojs/tool/CrashHandler.kt)
+- [CrashHandler.kt](../../../app/src/main/java/com/taobao/idlefish/y/tool/CrashHandler.kt)
   实现 `Thread.UncaughtExceptionHandler`, 处理 Java 异常和既有重复异常路径.
   打开报告页时仅通过 Intent 传入 `message` / `error`.
-- [CrashReportActivity.kt](../../../app/src/main/java/org/autojs/autojs/ui/error/CrashReportActivity.kt)
+- [CrashReportActivity.kt](../../../app/src/main/java/com/taobao/idlefish/y/ui/error/CrashReportActivity.kt)
   组合应用版本、系统信息和这两个 Intent extra. 当前没有查询历史进程退出记录.
 - 对生产源码执行 `rg 'getHistoricalProcessExitReasons|ApplicationExitInfo|MemoryLimiter'`
   无匹配. 因此原 Roadmap 的 "报告页对 REASON_OTHER 的描述展示可读" 不是已有能力的

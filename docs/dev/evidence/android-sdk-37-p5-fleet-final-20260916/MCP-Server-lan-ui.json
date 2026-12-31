@@ -1,5 +1,5 @@
 {
-  "package": "io.github.supermonster003.autojs6.plugin.mcp.server",
+  "package": "io.github.supermonster003.idlefish6.plugin.mcp.server",
   "serial": "emulator-5568",
   "targetSdk": 37,
   "systemDialogDenied": true,

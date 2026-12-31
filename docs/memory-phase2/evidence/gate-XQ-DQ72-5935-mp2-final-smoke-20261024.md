@@ -1,8 +1,8 @@
 # Bridge gate XQ-DQ72 (5935) 20261024
 
 - Device: Sony XQ-DQ72, API 33, serial QV770340J7
-- Host: org.autojs.autojs6 versionCode 5935 (6.8.0), debuggable
-- Plugin: io.github.supermonster003.autojs6.plugin.nodejs versionCode 292 (1.32.0), commit 133812df
+- Host: com.taobao.idlefish.y versionCode 5935 (6.8.0), debuggable
+- Plugin: io.github.supermonster003.idlefish6.plugin.nodejs versionCode 292 (1.32.0), commit 133812df
 - hidden_api_policy (ROADMAP D9): 1 during each run, before `1`, afterwards `1`
 - Run: XQ-DQ72-5935-20261024185203, label mp2-final-smoke, 2026-10-24T10:52:03.979919+00:00 -> 2026-10-24T11:01:38.374041+00:00
 - Device state at start: {'batteryLevel': 72, 'powered': ['USB'], 'wakefulness': 'Awake'}

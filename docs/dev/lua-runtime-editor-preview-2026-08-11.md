@@ -17,8 +17,8 @@
 
 ```text
 :app:testAppDebugUnitTest
---tests org.autojs.autojs.ui.edit.editor.service.EditorScriptRunPolicyTest
---tests org.autojs.autojs.core.plugin.lua.LuaRuntimeFailurePresentationTest
+--tests com.taobao.idlefish.y.ui.edit.editor.service.EditorScriptRunPolicyTest
+--tests com.taobao.idlefish.y.core.plugin.lua.LuaRuntimeFailurePresentationTest
 ```
 
 结果：

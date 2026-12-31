@@ -26,7 +26,7 @@
       "pageSize": 4096,
       "pageSizeSource": "/proc/self/smaps KernelPageSize",
       "kernelMapPageSize": 4096,
-      "accessibilityServices": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+      "accessibilityServices": "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
     }
   ],
   "validation": {
@@ -281,7 +281,7 @@
   "probeRecords": [
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "bg-denied",
         "route": "install",
@@ -297,13 +297,13 @@
         "sendImportance": 400,
         "windowFocusAtSend": false,
         "installSession": 873037193,
-        "fixtureReadError": "java.lang.IllegalArgumentException: Unknown authority org.autojs.sdk37.balfixture",
+        "fixtureReadError": "java.lang.IllegalArgumentException: Unknown authority com.taobao.idlefish.y.sdk37.balfixture",
         "completed": true
       }
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "bg-notification-first",
         "route": "install",
@@ -319,13 +319,13 @@
         "sendImportance": 100,
         "windowFocusAtSend": false,
         "installSession": 200057667,
-        "fixtureReadError": "java.lang.IllegalArgumentException: Unknown authority org.autojs.sdk37.balfixture",
+        "fixtureReadError": "java.lang.IllegalArgumentException: Unknown authority com.taobao.idlefish.y.sdk37.balfixture",
         "completed": true
       }
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "bg-notification-second",
         "route": "install",
@@ -341,13 +341,13 @@
         "sendImportance": 400,
         "windowFocusAtSend": false,
         "installSession": 1683033218,
-        "fixtureReadError": "java.lang.IllegalArgumentException: Unknown authority org.autojs.sdk37.balfixture",
+        "fixtureReadError": "java.lang.IllegalArgumentException: Unknown authority com.taobao.idlefish.y.sdk37.balfixture",
         "completed": true
       }
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "conflict-rebuilt",
         "route": "install-recovery",
@@ -365,7 +365,7 @@
         "installations": [
           {
             "sessionId": 154924614,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "status": 5,
             "generation": 2,
             "confirmationTokenExists": false
@@ -376,7 +376,7 @@
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "foreground-conflict",
         "route": "install-ui",
@@ -397,7 +397,7 @@
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "normal36-return",
         "route": "install-recovery",
@@ -415,7 +415,7 @@
         "installations": [
           {
             "sessionId": 943295966,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "status": -1,
             "generation": 1,
             "confirmationTokenExists": true
@@ -426,7 +426,7 @@
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "rebuilt-denied",
         "route": "install-recovery",
@@ -444,19 +444,19 @@
         "installations": [
           {
             "sessionId": 873037193,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "status": -1,
             "generation": 1,
             "confirmationTokenExists": true
           }
         ],
-        "fixtureReadError": "java.lang.IllegalArgumentException: Unknown authority org.autojs.sdk37.balfixture",
+        "fixtureReadError": "java.lang.IllegalArgumentException: Unknown authority com.taobao.idlefish.y.sdk37.balfixture",
         "completed": true
       }
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "recovery_1789285795210439100",
         "route": "install",
@@ -477,7 +477,7 @@
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "recovery_1789285845838853100",
         "route": "install-recovery",
@@ -495,7 +495,7 @@
         "installations": [
           {
             "sessionId": 266263096,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "status": -1,
             "generation": 1,
             "confirmationTokenExists": false
@@ -506,7 +506,7 @@
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "recovery_1789285991355246700",
         "route": "install",
@@ -527,7 +527,7 @@
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "recovery_1789286453306986300",
         "route": "install",
@@ -548,7 +548,7 @@
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "recovery_1789286526936549900",
         "route": "install-recovery",
@@ -566,7 +566,7 @@
         "installations": [
           {
             "sessionId": 1914894935,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "status": -1,
             "generation": 1,
             "confirmationTokenExists": true
@@ -577,7 +577,7 @@
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "result": {
         "case": "inrt29-return",
         "route": "install-recovery",
@@ -595,7 +595,7 @@
         "installations": [
           {
             "sessionId": 1972619492,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "status": -1,
             "generation": 1,
             "confirmationTokenExists": true
@@ -606,7 +606,7 @@
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "result": {
         "case": "recovery_1789286106248176100",
         "route": "install",
@@ -627,7 +627,7 @@
     },
     {
       "serial": "emulator-5568",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "result": {
         "case": "recovery_1789286692619586700",
         "route": "install-ui",
@@ -648,7 +648,7 @@
     },
     {
       "serial": "emulator-5570",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "recovery_1789286103570790600",
         "route": "install-ui",
@@ -669,7 +669,7 @@
     },
     {
       "serial": "emulator-5570",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "result": {
         "case": "recovery_1789286582268228200",
         "route": "install-ui",
@@ -692,14 +692,14 @@
   "snapshots": [
     {
       "name": "api24-confirmation",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "pid": "3786",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 1166153041,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286104201,
             "status": -1,
             "generation": 1,
@@ -718,7 +718,7 @@
     },
     {
       "name": "api24-final-result",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "pid": "3786",
       "ledger": {
         "version": 1,
@@ -730,14 +730,14 @@
     },
     {
       "name": "api24-installed",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "pid": "3786",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 1166153041,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286104201,
             "status": -1,
             "generation": 1,
@@ -756,14 +756,14 @@
     },
     {
       "name": "api24-reviewed-after-confirmation",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "pid": "4401",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 129438008,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286583008,
             "status": -1,
             "generation": 1,
@@ -781,14 +781,14 @@
     },
     {
       "name": "api24-reviewed-confirmation",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "pid": "4401",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 129438008,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286583008,
             "status": -1,
             "generation": 1,
@@ -807,7 +807,7 @@
     },
     {
       "name": "api24-reviewed-success",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "pid": "4401",
       "ledger": {
         "version": 1,
@@ -825,7 +825,7 @@
         "sessions": [
           {
             "sessionId": 873037193,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285263127,
             "status": -1,
             "generation": 1,
@@ -853,7 +853,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -878,7 +878,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -887,7 +887,7 @@
           },
           {
             "sessionId": 1683033218,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285405779,
             "status": 3,
             "generation": 2,
@@ -909,11 +909,11 @@
         "sessions": [
           {
             "sessionId": 154924614,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285680260,
             "status": 5,
             "generation": 2,
-            "detail": "INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package org.autojs.sdk37.balfixture signatures do not match newer version; ignoring!",
+            "detail": "INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.taobao.idlefish.y.sdk37.balfixture signatures do not match newer version; ignoring!",
             "appLabel": "SDK37 BAL Fixture"
           }
         ]
@@ -934,18 +934,18 @@
         "sessions": [
           {
             "sessionId": 154924614,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285680260,
             "status": 5,
             "generation": 2,
-            "detail": "INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package org.autojs.sdk37.balfixture signatures do not match newer version; ignoring!",
+            "detail": "INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.taobao.idlefish.y.sdk37.balfixture signatures do not match newer version; ignoring!",
             "appLabel": "SDK37 BAL Fixture"
           }
         ]
       },
       "visibleTexts": [
         "Failed",
-        "Package installation failed: INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package org.autojs.sdk37.balfixture signatures do not match newer version; ignoring!",
+        "Package installation failed: INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.taobao.idlefish.y.sdk37.balfixture signatures do not match newer version; ignoring!",
         "DISMISS"
       ]
     },
@@ -957,11 +957,11 @@
         "sessions": [
           {
             "sessionId": 154924614,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285680260,
             "status": 5,
             "generation": 2,
-            "detail": "INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package org.autojs.sdk37.balfixture signatures do not match newer version; ignoring!",
+            "detail": "INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.taobao.idlefish.y.sdk37.balfixture signatures do not match newer version; ignoring!",
             "appLabel": "SDK37 BAL Fixture"
           }
         ]
@@ -981,18 +981,18 @@
         "sessions": [
           {
             "sessionId": 154924614,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285680260,
             "status": 5,
             "generation": 2,
-            "detail": "INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package org.autojs.sdk37.balfixture signatures do not match newer version; ignoring!",
+            "detail": "INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.taobao.idlefish.y.sdk37.balfixture signatures do not match newer version; ignoring!",
             "appLabel": "SDK37 BAL Fixture"
           }
         ]
       },
       "visibleTexts": [
         "Failed",
-        "Package installation failed: INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package org.autojs.sdk37.balfixture signatures do not match newer version; ignoring!",
+        "Package installation failed: INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.taobao.idlefish.y.sdk37.balfixture signatures do not match newer version; ignoring!",
         "DISMISS"
       ]
     },
@@ -1004,7 +1004,7 @@
         "sessions": [
           {
             "sessionId": 266263096,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285807734,
             "status": -1,
             "generation": 1,
@@ -1030,7 +1030,7 @@
         "sessions": [
           {
             "sessionId": 266263096,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285807734,
             "status": 1,
             "generation": 2,
@@ -1053,7 +1053,7 @@
         "sessions": [
           {
             "sessionId": 266263096,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285807734,
             "status": -1,
             "generation": 1,
@@ -1078,7 +1078,7 @@
         "sessions": [
           {
             "sessionId": 154924614,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285680260,
             "status": -1,
             "generation": 1,
@@ -1097,14 +1097,14 @@
     },
     {
       "name": "inrt-reviewed-confirmation",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "pid": "11143",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 1114123554,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286694878,
             "status": -1,
             "generation": 1,
@@ -1123,7 +1123,7 @@
     },
     {
       "name": "inrt-reviewed-settled",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "pid": "11143",
       "ledger": {
         "version": 1,
@@ -1135,14 +1135,14 @@
     },
     {
       "name": "inrt-reviewed-success",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "pid": "11143",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 1114123554,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286694878,
             "status": -1,
             "generation": 1,
@@ -1158,14 +1158,14 @@
     },
     {
       "name": "inrt29-background",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "pid": "9614",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 1972619492,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286120000,
             "status": -1,
             "generation": 1,
@@ -1183,19 +1183,19 @@
         "Phone",
         "Messages",
         "Chrome",
-        "AutoJs6.inrt"
+        "Idlefish6.inrt"
       ]
     },
     {
       "name": "inrt29-confirmation",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "pid": "9614",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 1972619492,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286120000,
             "status": -1,
             "generation": 1,
@@ -1214,14 +1214,14 @@
     },
     {
       "name": "inrt29-return",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "pid": "9614",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 1972619492,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286120000,
             "status": -1,
             "generation": 1,
@@ -1240,7 +1240,7 @@
     },
     {
       "name": "inrt29-success",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "pid": "9614",
       "ledger": {
         "version": 1,
@@ -1258,7 +1258,7 @@
         "sessions": [
           {
             "sessionId": 943295966,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286005163,
             "status": -1,
             "generation": 1,
@@ -1283,7 +1283,7 @@
         "sessions": [
           {
             "sessionId": 943295966,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286005163,
             "status": -1,
             "generation": 1,
@@ -1302,7 +1302,7 @@
     },
     {
       "name": "normal36-success",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "pid": "9014",
       "ledger": {
         "version": 1,
@@ -1320,7 +1320,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1329,7 +1329,7 @@
           },
           {
             "sessionId": 1683033218,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285405779,
             "status": -1,
             "generation": 1,
@@ -1339,7 +1339,7 @@
         ]
       },
       "visibleTexts": [
-        "AutoJs6",
+        "Idlefish6",
         "•",
         "1 minute ago",
         "2",
@@ -1378,7 +1378,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1389,7 +1389,7 @@
       },
       "visibleTexts": [
         "App installation",
-        "Continue to confirm the app installation.\n\nio.github.supermonster003.autojs6.plugin.screencolorpicker",
+        "Continue to confirm the app installation.\n\nio.github.supermonster003.idlefish6.plugin.screencolorpicker",
         "DISMISS",
         "CONTINUE"
       ]
@@ -1402,7 +1402,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1411,7 +1411,7 @@
           },
           {
             "sessionId": 1683033218,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285405779,
             "status": -1,
             "generation": 1,
@@ -1440,7 +1440,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1449,7 +1449,7 @@
           },
           {
             "sessionId": 1683033218,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285405779,
             "status": 3,
             "generation": 2,
@@ -1471,7 +1471,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1480,7 +1480,7 @@
           },
           {
             "sessionId": 1683033218,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285405779,
             "status": -1,
             "generation": 1,
@@ -1504,7 +1504,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1513,7 +1513,7 @@
           },
           {
             "sessionId": 1683033218,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285405779,
             "status": -1,
             "generation": 1,
@@ -1523,19 +1523,19 @@
         ]
       },
       "visibleTexts": [
-        "AutoJs6",
+        "Idlefish6",
         "•",
         "1 minute ago",
         "2",
         "App installation",
         "•",
-        "org.autojs.sdk37.balfixture",
+        "com.taobao.idlefish.y.sdk37.balfixture",
         "•",
         "1 minute ago",
         "Continue to confirm the app installation.",
         "App installation",
         "•",
-        "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+        "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
         "•",
         "2 minutes ago",
         "Continue to confirm the app installation.",
@@ -1565,7 +1565,7 @@
         "sessions": [
           {
             "sessionId": 873037193,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285263127,
             "status": -1,
             "generation": 1,
@@ -1576,7 +1576,7 @@
       },
       "visibleTexts": [
         "App installation",
-        "Continue to confirm the app installation.\n\nio.github.supermonster003.autojs6.plugin.screencolorpicker",
+        "Continue to confirm the app installation.\n\nio.github.supermonster003.idlefish6.plugin.screencolorpicker",
         "DISMISS",
         "CONTINUE"
       ]
@@ -1589,7 +1589,7 @@
         "sessions": [
           {
             "sessionId": 873037193,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285263127,
             "status": -1,
             "generation": 1,
@@ -1624,7 +1624,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1648,7 +1648,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1673,7 +1673,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1685,9 +1685,9 @@
       "visibleTexts": [
         "App installation",
         "Continue to confirm the app installation.",
-        "AutoJs6",
+        "Idlefish6",
         "•",
-        "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+        "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
         "•",
         "4 minutes ago",
         "Notification cooldown is now on",
@@ -1714,14 +1714,14 @@
     },
     {
       "name": "reviewed37-before-kill",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "pid": "10262",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 1914894935,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286466964,
             "status": -1,
             "generation": 1,
@@ -1739,19 +1739,19 @@
         "Phone",
         "Messages",
         "Chrome",
-        "AutoJs6.inrt"
+        "Idlefish6.inrt"
       ]
     },
     {
       "name": "reviewed37-confirmation",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "pid": "10663",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 1914894935,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286466964,
             "status": -1,
             "generation": 1,
@@ -1770,14 +1770,14 @@
     },
     {
       "name": "reviewed37-return-prompt",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "pid": "10663",
       "ledger": {
         "version": 1,
         "sessions": [
           {
             "sessionId": 1914894935,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789286466964,
             "status": -1,
             "generation": 1,
@@ -1796,7 +1796,7 @@
     },
     {
       "name": "reviewed37-success",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "pid": "10663",
       "ledger": {
         "version": 1,
@@ -1814,7 +1814,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1823,7 +1823,7 @@
           },
           {
             "sessionId": 1683033218,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285405779,
             "status": -1,
             "generation": 1,
@@ -1833,7 +1833,7 @@
         ]
       },
       "visibleTexts": [
-        "AutoJs6",
+        "Idlefish6",
         "•",
         "now",
         "2",
@@ -1872,7 +1872,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1881,7 +1881,7 @@
           },
           {
             "sessionId": 1683033218,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285405779,
             "status": -1,
             "generation": 1,
@@ -1891,7 +1891,7 @@
         ]
       },
       "visibleTexts": [
-        "AutoJs6",
+        "Idlefish6",
         "•",
         "now",
         "2",
@@ -1930,7 +1930,7 @@
         "sessions": [
           {
             "sessionId": 200057667,
-            "packageName": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+            "packageName": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
             "createdAt": 1789285384650,
             "status": -1,
             "generation": 1,
@@ -1939,7 +1939,7 @@
           },
           {
             "sessionId": 1683033218,
-            "packageName": "org.autojs.sdk37.balfixture",
+            "packageName": "com.taobao.idlefish.y.sdk37.balfixture",
             "createdAt": 1789285405779,
             "status": -1,
             "generation": 1,

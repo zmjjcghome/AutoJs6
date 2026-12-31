@@ -1,15 +1,15 @@
 """Device check of the file and directory menus of the file manager (docs/explorer/ROADMAP.md P7.1 - P7.5, D15, D20,
 D21, T23 - T25, appendix B Q18).
 
-    py -3.12 -I tools/explorer/device_menu_check.py SERIAL [--package org.autojs.autojs6] [--values values-zh]
-        [--plugins archive,autojs4] [--archive-title "3-Stack Archive"] [--backups] [--columns4] [--no-drag]
+    py -3.12 -I tools/explorer/device_menu_check.py SERIAL [--package com.taobao.idlefish.y] [--values values-zh]
+        [--plugins archive,idlefish4] [--archive-title "3-Stack Archive"] [--backups] [--columns4] [--no-drag]
         [--shots DIR] [--prefix p7-tablet] [--groups P7A,P7B]
 
 Preconditions: a debug build with the P7 changes installed (run-as reads the settings), all files access granted, no
 system dialog pending, and --values naming the res/values directory of the language the app shows (values-zh for a
 Simplified Chinese device). --plugins names the plugins installed on the device whose menus are expected: "archive"
-(3-Stack Archive, a catalog without menuGroupLabel, so its menu is named after the plugin) and "autojs4" (AutoJs4
-Runtime); a plugin not named is expected to be absent from the menus ("autojs4": no AutoJs4 entry at all). --groups
+(3-Stack Archive, a catalog without menuGroupLabel, so its menu is named after the plugin) and "idlefish4" (Idlefish4
+Runtime); a plugin not named is expected to be absent from the menus ("idlefish4": no Idlefish4 entry at all). --groups
 names the two groups the check creates (P7A and P7B below); a Pinyin keyboard keeps letters typed after a digit in its
 composition, so give such a device digit-only names (for example 7701,7702).
 
@@ -17,11 +17,11 @@ Steps (each prints PASS / FAIL with the key values only):
   1. setup: create <working directory>/p7check (d01, proj with project.json and main.js, f01.js, f02.txt), launch, go
      home through the path menu and open p7check; a stored menu layout is not expected (the check stops otherwise);
   2. file menu of f01.js: "More" is the last first-level entry; "Version history", "Send" and "Open with other apps"
-     are not first-level entries; no "Install AutoJs4 Runtime" entry; the plugin menus of --plugins are present (and
-     "AutoJs4" absent without "autojs4"); "More" lists those three and "Customize menu items" (screenshots
-     <prefix>-file-menu.png, <prefix>-file-more.png; with plugins <prefix>-file-autojs4.png, <prefix>-file-archive.png);
+     are not first-level entries; no "Install Idlefish4 Runtime" entry; the plugin menus of --plugins are present (and
+     "Idlefish4" absent without "idlefish4"); "More" lists those three and "Customize menu items" (screenshots
+     <prefix>-file-menu.png, <prefix>-file-more.png; with plugins <prefix>-file-idlefish4.png, <prefix>-file-archive.png);
   3. directory menu of d01: "More" is last and lists "Customize menu items"; the project directory "proj" lists the
-     AutoJs4 menu only with "autojs4" (screenshot <prefix>-dir-menu.png);
+     Idlefish4 menu only with "idlefish4" (screenshot <prefix>-dir-menu.png);
   4. "Customize menu items" from the file menu: the page lists "More" as a preset group (and the plugin rows with their
      source) (<prefix>-customize.png); a new group P7A with a subgroup P7B (options menu and row menu), "Rename"
      moved into P7B and "Copy path" into P7A ("Move to"), "Delete" hidden with its switch (<prefix>-customize-edited.png);
@@ -329,7 +329,7 @@ def to_p7check(serial, package):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("serial")
-    parser.add_argument("--package", default="org.autojs.autojs6")
+    parser.add_argument("--package", default="com.taobao.idlefish.y")
     parser.add_argument("--values", default="values")
     parser.add_argument("--plugins", default="")
     parser.add_argument("--archive-title", default="3-Stack Archive")
@@ -359,7 +359,7 @@ def main():
     _, _, density = wide.screen(serial)
     more, customize = t("text_explorer_menu_more"), t("text_explorer_customize_menu")
     moved = [t("text_version_history"), t("text_send"), t("text_open_by_other_apps")]
-    autojs4_items = [t("text_run_with_autojs4"), t("text_compare_with_autojs4")]
+    idlefish4_items = [t("text_run_with_idlefish4"), t("text_compare_with_idlefish4")]
     try:
         base.report("setup: open p7check", to_p7check(serial, package), check_dir)
 
@@ -369,22 +369,22 @@ def main():
         first = items[:]
         base.report("file menu: More is last", bool(first) and first[-1] == more, f"{len(first)} entries, last {first[-1] if first else None!r}")
         base.report("file menu: moved entries not first-level", not any(m in first for m in moved), ", ".join(m for m in moved if m in first) or "none")
-        base.report("file menu: no install entry", not any("AutoJs4 Runtime" in i for i in first))
-        if "autojs4" in plugins:
-            base.report("file menu: AutoJs4 menu", "AutoJs4" in first and not any(i in first for i in autojs4_items))
+        base.report("file menu: no install entry", not any("Idlefish4 Runtime" in i for i in first))
+        if "idlefish4" in plugins:
+            base.report("file menu: Idlefish4 menu", "Idlefish4" in first and not any(i in first for i in idlefish4_items))
         else:
-            base.report("file menu: no AutoJs4 entry", not any("AutoJs4" in i for i in first))
+            base.report("file menu: no Idlefish4 entry", not any("Idlefish4" in i for i in first))
         if "archive" in plugins:
             base.report("file menu: archive plugin menu", args.archive_title in first, args.archive_title)
         sub = open_entry(serial, more, customize)
         base.screenshot(serial, shots, f"{prefix}-file-more.png")
         base.report("file menu: More lists the three and Customize", sub == moved + [customize], " | ".join(sub))
         close_menus(serial)
-        if "autojs4" in plugins:
+        if "idlefish4" in plugins:
             open_row_menu(serial, "f01.js")
-            sub = open_entry(serial, "AutoJs4", autojs4_items[0])
-            base.screenshot(serial, shots, f"{prefix}-file-autojs4.png")
-            base.report("file menu: AutoJs4 submenu", sub == autojs4_items, " | ".join(sub))
+            sub = open_entry(serial, "Idlefish4", idlefish4_items[0])
+            base.screenshot(serial, shots, f"{prefix}-file-idlefish4.png")
+            base.report("file menu: Idlefish4 submenu", sub == idlefish4_items, " | ".join(sub))
             close_menus(serial)
         if "archive" in plugins:
             open_row_menu(serial, "f01.js")
@@ -400,13 +400,13 @@ def main():
         items = open_row_menu(serial, "d01")
         base.screenshot(serial, shots, f"{prefix}-dir-menu.png")
         base.report("dir menu: More is last", bool(items) and items[-1] == more, f"{len(items)} entries")
-        base.report("dir menu: no AutoJs4 entry outside a project", not any("AutoJs4" in i for i in items))
+        base.report("dir menu: no Idlefish4 entry outside a project", not any("Idlefish4" in i for i in items))
         sub = open_entry(serial, more, customize)
         base.report("dir menu: More lists Customize", sub == [customize], " | ".join(sub))
         close_menus(serial)
         items = open_row_menu(serial, "proj")
-        expected = "autojs4" in plugins
-        base.report("project menu: AutoJs4 menu", ("AutoJs4" in items) == expected, f"expected {expected}")
+        expected = "idlefish4" in plugins
+        base.report("project menu: Idlefish4 menu", ("Idlefish4" in items) == expected, f"expected {expected}")
         close_menus(serial)
 
         # 4. The customization page.
@@ -419,9 +419,9 @@ def main():
         preset = page_row(serial, more)
         base.report("page: More is a preset group", preset is not None and preset[1] == t("text_explorer_menu_preset_group"),
                     preset[1] if preset else "row not found")
-        if "autojs4" in plugins:
-            row = page_row(serial, "AutoJs4")
-            base.report("page: AutoJs4 group row", row is not None, row[1] if row else "row not found")
+        if "idlefish4" in plugins:
+            row = page_row(serial, "Idlefish4")
+            base.report("page: Idlefish4 group row", row is not None, row[1] if row else "row not found")
         if "archive" in plugins:
             row = page_row(serial, args.archive_title)
             base.report("page: archive plugin row", row is not None, row[1] if row else "row not found")

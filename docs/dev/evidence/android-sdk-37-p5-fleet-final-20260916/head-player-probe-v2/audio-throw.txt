@@ -63,7 +63,7 @@ Message handler (watch for unhandled messages):
 09-16 10:31:23:215 player piid:287 event:stopped
 09-16 10:31:23:216 releasing player piid:287, uid:10246
 09-16 10:34:22:423 player piid:231 event:started
-09-16 10:34:32:594 new player piid:295 uid/pid:10252/9310 package:io.github.supermonster003.autojs6.plugin.audioplayer type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:321
+09-16 10:34:32:594 new player piid:295 uid/pid:10252/9310 package:io.github.supermonster003.idlefish6.plugin.audioplayer type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:321
 09-16 10:34:32:595 port updated portId:[26] mapped to player piid:295
 09-16 10:34:32:627 player piid:295 event:started
 09-16 10:34:32:638 player piid:295 event:muted updated source:none
@@ -91,7 +91,7 @@ Message handler (watch for unhandled messages):
 09-16 10:34:58:344 player piid:295 event:stopped
 09-16 10:34:58:344 releasing player piid:295, uid:10252
 09-16 10:37:27:718 player piid:231 event:started
-09-16 10:42:20:413 new player piid:303 uid/pid:10246/9955 package:io.github.supermonster003.autojs6.plugin.videoplayer type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:329
+09-16 10:42:20:413 new player piid:303 uid/pid:10246/9955 package:io.github.supermonster003.idlefish6.plugin.videoplayer type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:329
 09-16 10:42:20:414 port updated portId:[27] mapped to player piid:303
 09-16 10:42:20:498 player piid:303 event:started
 09-16 10:42:20:501 player piid:303 event:muted updated source:none
@@ -115,7 +115,7 @@ Message handler (watch for unhandled messages):
 09-16 10:42:46:969 player piid:303 event:stopped
 09-16 10:42:46:969 releasing player piid:303, uid:10246
 09-16 10:42:50:382 player piid:231 event:started
-09-16 10:42:56:119 new player piid:311 uid/pid:10252/10314 package:io.github.supermonster003.autojs6.plugin.audioplayer type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:337
+09-16 10:42:56:119 new player piid:311 uid/pid:10252/10314 package:io.github.supermonster003.idlefish6.plugin.audioplayer type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:337
 09-16 10:42:56:121 port updated portId:[28] mapped to player piid:311
 09-16 10:42:56:157 player piid:311 event:started
 09-16 10:42:56:162 player piid:311 event:muted updated source:none
@@ -154,8 +154,8 @@ Message handler (watch for unhandled messages):
 
   mHardeningOverride=3
 ## Hardening enforcement
-09-16 10:12:55:056 AudioHardening background playback muted for io.github.supermonster003.autojs6.plugin.videoplayer (10246), level: partial, reason: 0, usage: USAGE_MEDIA
-09-16 10:17:24:152 AudioHardening background playback muted for io.github.supermonster003.autojs6.plugin.videoplayer (10246), level: partial, reason: 0, usage: USAGE_MEDIA
+09-16 10:12:55:056 AudioHardening background playback muted for io.github.supermonster003.idlefish6.plugin.videoplayer (10246), level: partial, reason: 0, usage: USAGE_MEDIA
+09-16 10:17:24:152 AudioHardening background playback muted for io.github.supermonster003.idlefish6.plugin.videoplayer (10246), level: partial, reason: 0, usage: USAGE_MEDIA
 
 ## MediaFocusControl
   has focus policy:false
@@ -171,26 +171,26 @@ No external focus policy
 
 
 focus commands as seen by MediaFocusControl
-09-16 10:08:49:248 requestAudioFocus() from uid/pid 10246/7185 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7b665b3 callingPack=io.github.supermonster003.autojs6.plugin.videoplayer req=1 flags=0x1 sdk=37
-09-16 10:09:27:478 focus owner: android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7b665b3 in uid: 10246 pack: io.github.supermonster003.autojs6.plugin.videoplayer event:  died
-09-16 10:09:32:351 requestAudioFocus() from uid/pid 10246/7444 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@26bef17androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@d97ff04 callingPack=io.github.supermonster003.autojs6.plugin.videoplayer req=1 flags=0x1 sdk=37
-09-16 10:12:36:348 focus owner: android.media.AudioManager@26bef17androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@d97ff04 in uid: 10246 pack: io.github.supermonster003.autojs6.plugin.videoplayer event:  died
-09-16 10:12:40:368 requestAudioFocus() from uid/pid 10246/7706 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7b665b3 callingPack=io.github.supermonster003.autojs6.plugin.videoplayer req=1 flags=0x1 sdk=37
-09-16 10:12:55:310 abandonAudioFocus() from uid/pid 10246/7706 clientId=android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7b665b3 callingPack=io.github.supermonster003.autojs6.plugin.videoplayer
-09-16 10:17:08:471 requestAudioFocus() from uid/pid 10246/7706 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@3b73eac callingPack=io.github.supermonster003.autojs6.plugin.videoplayer req=1 flags=0x1 sdk=37
-09-16 10:22:19:068 abandonAudioFocus() from uid/pid 10246/7706 clientId=android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@3b73eac callingPack=io.github.supermonster003.autojs6.plugin.videoplayer
+09-16 10:08:49:248 requestAudioFocus() from uid/pid 10246/7185 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7b665b3 callingPack=io.github.supermonster003.idlefish6.plugin.videoplayer req=1 flags=0x1 sdk=37
+09-16 10:09:27:478 focus owner: android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7b665b3 in uid: 10246 pack: io.github.supermonster003.idlefish6.plugin.videoplayer event:  died
+09-16 10:09:32:351 requestAudioFocus() from uid/pid 10246/7444 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@26bef17androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@d97ff04 callingPack=io.github.supermonster003.idlefish6.plugin.videoplayer req=1 flags=0x1 sdk=37
+09-16 10:12:36:348 focus owner: android.media.AudioManager@26bef17androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@d97ff04 in uid: 10246 pack: io.github.supermonster003.idlefish6.plugin.videoplayer event:  died
+09-16 10:12:40:368 requestAudioFocus() from uid/pid 10246/7706 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7b665b3 callingPack=io.github.supermonster003.idlefish6.plugin.videoplayer req=1 flags=0x1 sdk=37
+09-16 10:12:55:310 abandonAudioFocus() from uid/pid 10246/7706 clientId=android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7b665b3 callingPack=io.github.supermonster003.idlefish6.plugin.videoplayer
+09-16 10:17:08:471 requestAudioFocus() from uid/pid 10246/7706 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@3b73eac callingPack=io.github.supermonster003.idlefish6.plugin.videoplayer req=1 flags=0x1 sdk=37
+09-16 10:22:19:068 abandonAudioFocus() from uid/pid 10246/7706 clientId=android.media.AudioManager@f241722androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@3b73eac callingPack=io.github.supermonster003.idlefish6.plugin.videoplayer
 09-16 10:22:31:061 requestAudioFocus() from uid/pid 10185/1103 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@d22210e callingPack=com.android.systemui req=3 flags=0x0 sdk=37
 09-16 10:22:33:909 abandonAudioFocus() from uid/pid 10185/1103 clientId=android.media.AudioManager@d22210e callingPack=com.android.systemui
 09-16 10:22:35:829 requestAudioFocus() from uid/pid 10185/1103 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@d5375dd callingPack=com.android.systemui req=3 flags=0x0 sdk=37
 09-16 10:22:37:198 abandonAudioFocus() from uid/pid 10185/1103 clientId=android.media.AudioManager@d5375dd callingPack=com.android.systemui
-09-16 10:30:52:097 requestAudioFocus() from uid/pid 10246/8921 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@7b665b3androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7180770 callingPack=io.github.supermonster003.autojs6.plugin.videoplayer req=1 flags=0x1 sdk=37
-09-16 10:31:23:211 abandonAudioFocus() from uid/pid 10246/8921 clientId=android.media.AudioManager@7b665b3androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7180770 callingPack=io.github.supermonster003.autojs6.plugin.videoplayer
-09-16 10:34:31:564 requestAudioFocus() from uid/pid 10252/9310 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@fb19246androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@150cc07 callingPack=io.github.supermonster003.autojs6.plugin.audioplayer req=1 flags=0x1 sdk=37
-09-16 10:34:58:374 abandonAudioFocus() from uid/pid 10252/9310 clientId=android.media.AudioManager@fb19246androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@150cc07 callingPack=io.github.supermonster003.autojs6.plugin.audioplayer
-09-16 10:42:18:684 requestAudioFocus() from uid/pid 10246/9955 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@a82fcedandroidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@f241722 callingPack=io.github.supermonster003.autojs6.plugin.videoplayer req=1 flags=0x1 sdk=37
-09-16 10:42:46:967 abandonAudioFocus() from uid/pid 10246/9955 clientId=android.media.AudioManager@a82fcedandroidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@f241722 callingPack=io.github.supermonster003.autojs6.plugin.videoplayer
-09-16 10:42:55:383 requestAudioFocus() from uid/pid 10252/10314 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@43f72ccandroidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@9c63915 callingPack=io.github.supermonster003.autojs6.plugin.audioplayer req=1 flags=0x1 sdk=37
-09-16 10:43:37:675 abandonAudioFocus() from uid/pid 10252/10314 clientId=android.media.AudioManager@43f72ccandroidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@9c63915 callingPack=io.github.supermonster003.autojs6.plugin.audioplayer
+09-16 10:30:52:097 requestAudioFocus() from uid/pid 10246/8921 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@7b665b3androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7180770 callingPack=io.github.supermonster003.idlefish6.plugin.videoplayer req=1 flags=0x1 sdk=37
+09-16 10:31:23:211 abandonAudioFocus() from uid/pid 10246/8921 clientId=android.media.AudioManager@7b665b3androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@7180770 callingPack=io.github.supermonster003.idlefish6.plugin.videoplayer
+09-16 10:34:31:564 requestAudioFocus() from uid/pid 10252/9310 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@fb19246androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@150cc07 callingPack=io.github.supermonster003.idlefish6.plugin.audioplayer req=1 flags=0x1 sdk=37
+09-16 10:34:58:374 abandonAudioFocus() from uid/pid 10252/9310 clientId=android.media.AudioManager@fb19246androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@150cc07 callingPack=io.github.supermonster003.idlefish6.plugin.audioplayer
+09-16 10:42:18:684 requestAudioFocus() from uid/pid 10246/9955 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@a82fcedandroidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@f241722 callingPack=io.github.supermonster003.idlefish6.plugin.videoplayer req=1 flags=0x1 sdk=37
+09-16 10:42:46:967 abandonAudioFocus() from uid/pid 10246/9955 clientId=android.media.AudioManager@a82fcedandroidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@f241722 callingPack=io.github.supermonster003.idlefish6.plugin.videoplayer
+09-16 10:42:55:383 requestAudioFocus() from uid/pid 10252/10314 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@43f72ccandroidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@9c63915 callingPack=io.github.supermonster003.idlefish6.plugin.audioplayer req=1 flags=0x1 sdk=37
+09-16 10:43:37:675 abandonAudioFocus() from uid/pid 10252/10314 clientId=android.media.AudioManager@43f72ccandroidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@9c63915 callingPack=io.github.supermonster003.idlefish6.plugin.audioplayer
 09-16 11:00:10:085 requestAudioFocus() from uid/pid 10185/1103 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@b712203 callingPack=com.android.systemui req=3 flags=0x0 sdk=37
 09-16 11:00:11:562 abandonAudioFocus() from uid/pid 10185/1103 clientId=android.media.AudioManager@b712203 callingPack=com.android.systemui
 Multi Audio Focus enabled :false

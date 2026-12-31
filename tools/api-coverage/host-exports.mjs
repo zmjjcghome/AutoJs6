@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const host = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const RUN_CHECK = 'run `python tools/api-coverage/check.py` first (it needs script-modules.json from `gradlew :app:kspAppDebugKotlin`)';
 
-export function hostExports(file = process.env.AUTOJS6_API_COVERAGE_EXPORTS || resolve(host, 'build/reports/api-coverage/exports.json')) {
+export function hostExports(file = process.env.IDLEFISH6_API_COVERAGE_EXPORTS || resolve(host, 'build/reports/api-coverage/exports.json')) {
   if (!existsSync(file)) throw Error(`${file} is missing; ${RUN_CHECK}`);
   const data = JSON.parse(readFileSync(file, 'utf8'));
   if (data.dataSource?.kind !== 'ksp') throw Error(`${file} was read from ${data.dataSource?.kind}, not script-modules.json; ${RUN_CHECK}`);

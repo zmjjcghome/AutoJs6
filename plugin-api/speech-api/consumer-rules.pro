@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.speech.api.** { *; }
--dontwarn org.autojs.plugin.speech.api.**
+-keep class com.taobao.idlefish.y.plugin.speech.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.speech.api.**

@@ -20,11 +20,11 @@ param(
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
-$hostPackage = "org.autojs.autojs6"
-$testPackage = "org.autojs.autojs6.test"
-$providerPackage = "io.github.supermonster003.autojs6.plugin.lua.runtime"
+$hostPackage = "com.taobao.idlefish.y"
+$testPackage = "com.taobao.idlefish.y.test"
+$providerPackage = "io.github.supermonster003.idlefish6.plugin.lua.runtime"
 $runner = "$testPackage/androidx.test.runner.AndroidJUnitRunner"
-$selector = "org.autojs.autojs.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions"
+$selector = "com.taobao.idlefish.y.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions"
 $packages = @($hostPackage, $testPackage, $providerPackage)
 
 function Invoke-AdbBounded {
@@ -293,7 +293,7 @@ try {
         "-s", $Serial,
         "shell", "am", "instrument", "-w", "-r",
         "-e", "class", $selector,
-        "-e", "autojs.luaRuntime.officialProvider.enabled", "true",
+        "-e", "idlefish.luaRuntime.officialProvider.enabled", "true",
         $runner
     )
     $testResult.Lines | ForEach-Object { Write-Output "TEST> $_" }

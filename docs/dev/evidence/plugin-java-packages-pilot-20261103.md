@@ -4,7 +4,7 @@
 
 ## 1. 做法
 
-- 登记表 `core/plugin/javapackage/PluginJavaPackageCatalog`: 包前缀 -> 插件包名, 插件中心 engine, 标题, 最低版本 (首项 `net.sourceforge.pinyin4j` -> Pinyin4j 1.4.0). 插件只能导出登记给它的包, 且须在 application meta-data `org.autojs.plugin.javaPackages.EXPORTS` 中声明; 登记表不收 `java.`, `android.`, `kotlin.`, `org.mozilla.`, `org.autojs.` 等前缀 (单元测试守护).
+- 登记表 `core/plugin/javapackage/PluginJavaPackageCatalog`: 包前缀 -> 插件包名, 插件中心 engine, 标题, 最低版本 (首项 `net.sourceforge.pinyin4j` -> Pinyin4j 1.4.0). 插件只能导出登记给它的包, 且须在 application meta-data `com.taobao.idlefish.y.plugin.javaPackages.EXPORTS` 中声明; 登记表不收 `java.`, `android.`, `kotlin.`, `org.mozilla.`, `com.taobao.idlefish.y.` 等前缀 (单元测试守护).
 - 加载: `AndroidClassLoader.loadClass` 在宿主 (`parent.loadClass`) 抛出 `ClassNotFoundException` 之后才查登记表, 命中时由 `PluginJavaPackages` 从插件 APK 加载. 加载器为 `PathClassLoader(插件 APK, 父加载器 = 启动类加载器)`, 库在插件 APK 内解析自己的依赖; 不绑定服务, 不启动插件进程. 状态 (安装, 授权, 插件中心开关, 导出声明) 缓存到插件的包广播或插件中心开关 (`PluginStateChangeRegistry`); 每个已安装版本一个加载器, 卸载后移除.
 - 指引: 名字失败时 Rhino 不报错, 名字成为 Java 包, 脚本在调用, `new` 或 `importClass` 时才失败. `new` 与 `importClass` 的消息含 `[JavaPackage <名字>]`; 解释模式下调用静态方法 (直接或经变量) 的消息只有方法名 (`toHanyuPinyinStringArray is not a function, it is object.`), `importPackage` 之后按类名调用的消息只有类名 (`"PinyinHelper" is not defined.`). 因此 `PluginJavaPackages` 记下最近 32 个找不到类的登记名字 (只在登记包下的查找失败时记一次), 消息不含包名时用其中的方法名或类名补全. `ScriptEngineService` 在脚本因错误结束时把错误交给 `PluginJavaPackageMessages.forError` 读一次 (含 cause 链), 名字属于登记包且插件不能使用时, 在错误之后打印指引并附到 toast. 四种原因 (未安装, 未授权, 插件中心关闭, 版本没有导出) 与打包应用各一条消息, 10 种语言 (`strings_plugin_java_packages.xml`).
 - 顺带: `AndroidClassLoader.loadClass` 遍历 `runtime.loadDex / loadJar / loadAar` 登记的加载器时, 不再为每个 `ClassNotFoundException` 打印异常栈 (其他异常照常打印).
@@ -112,7 +112,7 @@ py -3.12 -I tools/augment/device_java_packages_check.py -s QV710AF65F states --p
 
 ## 5. Java Libraries 插件 (2026-11-05)
 
-宿主 4af7048853 把 `org.apache.commons.lang3`, `org.apache.commons.io`, `com.fasterxml.jackson` 从 `RETIRED` 移到导出登记, 由官方插件 Java Libraries 1.0.0 (`io.github.supermonster003.autojs6.plugin.java.libraries`, engine `java-libraries`) 提供 Commons Lang3 3.18.0, Commons IO 2.8.0 与 Jackson 2.13.4.2. 第 4 节表中这三个包所在的两行不再适用; ICU4J (`com.ibm.icu`) 等其余条目仍在 `RETIRED`.
+宿主 4af7048853 把 `org.apache.commons.lang3`, `org.apache.commons.io`, `com.fasterxml.jackson` 从 `RETIRED` 移到导出登记, 由官方插件 Java Libraries 1.0.0 (`io.github.supermonster003.idlefish6.plugin.java.libraries`, engine `java-libraries`) 提供 Commons Lang3 3.18.0, Commons IO 2.8.0 与 Jackson 2.13.4.2. 第 4 节表中这三个包所在的两行不再适用; ICU4J (`com.ibm.icu`) 等其余条目仍在 `RETIRED`.
 
 设备 XQ-AT72 (QV710AF65F, Android 12). 宿主为 4af7048853 的 debug 构建 (versionCode 6640, 官方证书, 在隔离克隆中构建). 插件为 jl-p0 于 2026-11-05 12:17 构建的 debug 包 (1.0.0, versionCode 4, 3184756 字节, 官方证书), 安装后即已授权并默认启用, 不需要手动授权. 命令:
 
@@ -151,8 +151,8 @@ py -3.12 -I tools/augment/device_java_packages_check.py -s QV710AF65F states --p
 设备 XQ-AT72 (QV710AF65F, Android 12). 构建均在隔离克隆中完成:
 
 - 宿主: debug 构建 (versionCode 6640, 官方证书), 含 P2.1 / P2.2 的改动, 由 androidTest 在其中打包.
-- Runtime Kit: 同一克隆 `:app:generateRuntimeKit` (`autojs6-runtime-kit-v6.8.1+6640-arm64-v8a`), 含下文的打包应用错误报告修复.
-- 模板: APK Builder Template 仓库 4265520 以 `-Pautojs.apkBuilder.templatePlugin.runtimeKitDir=<该 Kit>` 构建的 debug 包.
+- Runtime Kit: 同一克隆 `:app:generateRuntimeKit` (`idlefish6-runtime-kit-v6.8.1+6640-arm64-v8a`), 含下文的打包应用错误报告修复.
+- 模板: APK Builder Template 仓库 4265520 以 `-Pidlefish.apkBuilder.templatePlugin.runtimeKitDir=<该 Kit>` 构建的 debug 包.
 - 插件: Java Libraries 1.0.0 debug 包 (versionCode 5), Pinyin4j 仓库 `releases/` 下的 1.4.0 发布包.
 
 ```

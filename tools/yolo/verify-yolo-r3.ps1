@@ -4,7 +4,7 @@ param(
     [ValidateNotNullOrEmpty()]
     [string] $DeviceSerial,
 
-    [string] $SiblingPath = "D:\idea-projects\AutoJs6-Plugin-Yolo-NCNN",
+    [string] $SiblingPath = "D:\idea-projects\Idlefish6-Plugin-Yolo-NCNN",
 
     [switch] $Qv710SoakConfirmedIdle
 )
@@ -12,12 +12,12 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$hostPackage = "org.autojs.autojs6"
-$providerPackage = "io.github.supermonster003.autojs6.plugin.yolo.ncnn"
+$hostPackage = "com.taobao.idlefish.y"
+$providerPackage = "io.github.supermonster003.idlefish6.plugin.yolo.ncnn"
 $testPackage = "$hostPackage.test"
 $providerComponent = "$providerPackage/.provider.YoloProviderService"
 $runner = "androidx.test.runner.AndroidJUnitRunner"
-$testClass = "org.autojs.autojs.runtime.api.modules.yolo.YoloRhinoR3AndroidTest"
+$testClass = "com.taobao.idlefish.y.runtime.api.modules.yolo.YoloRhinoR3AndroidTest"
 $testMethod = "publicYoloApiRunsProductionRhinoThroughExactRemoteProvider"
 $protectedQv710 = "QV710AF65F"
 $fixturePrivateDirectory = "files/yolo-r3-fixture"
@@ -216,9 +216,9 @@ function Assert-YoloR3ApkClean {
             $forbiddenFixtureLeafNames -contains [System.IO.Path]::GetFileName($_).ToLowerInvariant()
         })
         Assert-YoloR3Condition ($forbidden.Count -eq 0) "$Label embeds local YOLO fixture/model bytes: $($forbidden -join ', ')"
-        $native = @($entries | Where-Object { $_ -eq 'lib/arm64-v8a/libautojs_yolo.so' })
+        $native = @($entries | Where-Object { $_ -eq 'lib/arm64-v8a/libidlefish_yolo.so' })
         if ($RequireNative) {
-            Assert-YoloR3Condition ($native.Count -eq 1) "Provider APK must contain exactly one arm64 libautojs_yolo.so"
+            Assert-YoloR3Condition ($native.Count -eq 1) "Provider APK must contain exactly one arm64 libidlefish_yolo.so"
         } else {
             Assert-YoloR3Condition ($native.Count -eq 0) "$Label must not contain plugin native code"
         }
@@ -306,8 +306,8 @@ $gradleArguments = @(
     "--no-parallel",
     "--max-workers=2",
     "-Pkotlin.compiler.execution.strategy=in-process",
-    "-Pautojs.gradle.build.number.auto.increment.enabled=false",
-    "-Pautojs.gradle.build.time.update.enabled=false"
+    "-Pidlefish.gradle.build.number.auto.increment.enabled=false",
+    "-Pidlefish.gradle.build.time.update.enabled=false"
 )
 Invoke-YoloR3External -FilePath $providerGradle -Arguments @($gradleArguments + ":app:assembleDebug") -WorkingDirectory $siblingRoot
 Invoke-YoloR3External -FilePath $mainGradle -Arguments @($gradleArguments + ":app:assembleAppDebug") -WorkingDirectory $repositoryRoot
@@ -340,9 +340,9 @@ foreach ($packageName in @($hostPackage, $providerPackage, $testPackage)) {
     )
 }
 
-$deviceStaging = "/data/local/tmp/autojs6-yolo-r3-$([guid]::NewGuid().ToString('N'))"
+$deviceStaging = "/data/local/tmp/idlefish6-yolo-r3-$([guid]::NewGuid().ToString('N'))"
 Assert-YoloR3Condition (
-    $deviceStaging -match '^/data/local/tmp/autojs6-yolo-r3-[0-9a-f]{32}$'
+    $deviceStaging -match '^/data/local/tmp/idlefish6-yolo-r3-[0-9a-f]{32}$'
 ) "Unsafe R3 device staging path"
 $deviceResult = $null
 $instrumentationText = ""
@@ -392,7 +392,7 @@ try {
     Assert-YoloR3Condition ([int]$deviceResult.schemaVersion -eq 1 -and $deviceResult.status -eq "PASS") "R3 device result did not report PASS"
     Assert-YoloR3Condition ($deviceResult.component -eq $providerComponent) "R3 used an unexpected provider component"
     Assert-YoloR3Condition ([bool]$deviceResult.productionRhino) "R3 did not run the production Rhino engine"
-    Assert-YoloR3Condition ($deviceResult.engineClass -eq "org.autojs.autojs.engine.LoopBasedJavaScriptEngine") "R3 started an unexpected script engine"
+    Assert-YoloR3Condition ($deviceResult.engineClass -eq "com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine") "R3 started an unexpected script engine"
     Assert-YoloR3Condition ([bool]$deviceResult.sameSigner -and [bool]$deviceResult.separateProviderUid) "R3 provider identity isolation failed"
     Assert-YoloR3Condition ([bool]$deviceResult.defaultOffObserved) "R3 did not observe default-off before explicit opt-in"
     Assert-YoloR3Condition ([bool]$deviceResult.publicApiPresent) "R3 public yolo API was absent"

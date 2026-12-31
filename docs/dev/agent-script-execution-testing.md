@@ -35,7 +35,7 @@ for 310 seconds, including the maximum 300-second execution deadline. It cannot 
 link's invocation. Numeric execution-ID stop calls keep their existing behavior. No AIDL
 transaction or contract version changes are needed, but the plugin requires host build 5287.
 
-`ThreeStoveAgentPluginRoundTripTest`, enabled with `-e autojs.agent.plugin true`, also exercises the real
+`ThreeStoveAgentPluginRoundTripTest`, enabled with `-e idlefish.agent.plugin true`, also exercises the real
 installed plugin with a scripted model: missing parameter feedback, a question, per-call
 confirmation, file/project execution, model `done`, the retained script result, timeout and
 task cancellation. The cleanup project deletes only the fixture's own old installer and keeps
@@ -56,7 +56,7 @@ contribute lines to the same window.
 
 ```powershell
 .\gradlew.bat :app:testAppDebugUnitTest --tests '*AgentScriptExecutionStateTest'
-adb -s <serial> shell am instrument -w -r -e class org.autojs.autojs.engine.AgentRegisteredScriptExecutionTest org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
+adb -s <serial> shell am instrument -w -r -e class com.taobao.idlefish.y.engine.AgentRegisteredScriptExecutionTest com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 The fixture uses host cache directories and removes them afterwards. It does not require a real

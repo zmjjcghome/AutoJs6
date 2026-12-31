@@ -3,9 +3,9 @@ through RunIntentActivity and prints one line per item: PASS / FAIL and the medi
 
 Usage: py -3.12 -I tools/selector/device_bench.py -s SERIAL [--scenarios settings main overlay] [--rounds 10]
     [--cpu-rounds 10] [--idle-rounds 3] [--cpu-ms 10000] [--new-modules on|off] [--save] [--label NAME]
-Screens: settings = home page of the system settings (restarted with am start -S), main = AutoJs6 main screen,
+Screens: settings = home page of the system settings (restarted with am start -S), main = Idlefish6 main screen,
 overlay = home screen with a raw floaty window of 300 TextViews (created by the script, searched through the window
-filter). The accessibility service of AutoJs6 must be enabled (the script only waits for it) and AutoJs6 needs the
+filter). The accessibility service of Idlefish6 must be enabled (the script only waits for it) and Idlefish6 needs the
 floaty permission for the overlay; dialogs on the device are left to the maintainer.
 --new-modules sets the switch of the new script module layer for the run and restores it afterwards (the baseline of
 2026-10-25 ran with on, the default of the build).
@@ -124,7 +124,7 @@ def run(args, info):
     print(f"device {info['model']} API {info['sdk']} versionCode {info['versionCode']} (build {info['build']})"
           f" new modules {info['newModules']} {info['date']}")
     if not d.a11y_enabled(s):
-        print("FAIL the accessibility service of AutoJs6 is not enabled on the device (enable it on the device first)")
+        print("FAIL the accessibility service of Idlefish6 is not enabled on the device (enable it on the device first)")
         return 1
     report = {"device": info, "scenarios": {}}
     all_ok = True

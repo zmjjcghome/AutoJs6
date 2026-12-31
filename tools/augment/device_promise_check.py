@@ -1,4 +1,4 @@
-"""ROADMAP P4.2 / Q95: the global Promise on a device (the built-in Promise of Rhino since P9.5 of Rhino-For-AutoJs6).
+"""ROADMAP P4.2 / Q95: the global Promise on a device (the built-in Promise of Rhino since P9.5 of Rhino-For-Idlefish6).
 
     py -3.12 -I tools/augment/device_promise_check.py -s SERIAL [--sample] [--scenarios] [--bench]
 

@@ -22,9 +22,9 @@ import pathlib
 import subprocess
 import sys
 
-HOST = "org.autojs.autojs6"
+HOST = "com.taobao.idlefish.y"
 TEST = f"{HOST}.test"
-TEMPLATE = "org.autojs.plugin.apkbuilder.template"
+TEMPLATE = "com.taobao.idlefish.y.plugin.apkbuilder.template"
 RUNNER = f"{TEST}/androidx.test.runner.AndroidJUnitRunner"
 HOST_FILES = f"/sdcard/Android/data/{HOST}/files"
 

@@ -4,7 +4,7 @@
   "repositories": [
     {
       "name": "Accessibility-Compat",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Accessibility-Compat",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Accessibility-Compat",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -21,7 +21,7 @@
     },
     {
       "name": "Ace-Editor",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Ace-Editor",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Ace-Editor",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -37,7 +37,7 @@
     },
     {
       "name": "APK-Builder-Template",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-APK-Builder-Template",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-APK-Builder-Template",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -51,7 +51,7 @@
     },
     {
       "name": "APK-Inspector",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-APK-Inspector",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-APK-Inspector",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -65,7 +65,7 @@
     },
     {
       "name": "Archive-Manager",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Archive-Manager",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Archive-Manager",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -79,7 +79,7 @@
     },
     {
       "name": "Bun-Runtime",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Bun-Runtime",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Bun-Runtime",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 33,
@@ -96,7 +96,7 @@
     },
     {
       "name": "DEX-Compiler",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-DEX-Compiler",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-DEX-Compiler",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -110,7 +110,7 @@
     },
     {
       "name": "File-Inspector",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-File-Inspector",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-File-Inspector",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -124,7 +124,7 @@
     },
     {
       "name": "HTML-Previewer",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-HTML-Previewer",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-HTML-Previewer",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -140,7 +140,7 @@
     },
     {
       "name": "Image-Quantization",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Image-Quantization",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Image-Quantization",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -154,7 +154,7 @@
     },
     {
       "name": "Image-Tools",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Image-Tools",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Image-Tools",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -168,7 +168,7 @@
     },
     {
       "name": "Image-Viewer",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Image-Viewer",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Image-Viewer",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -182,7 +182,7 @@
     },
     {
       "name": "ImGui",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-ImGui",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-ImGui",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -196,7 +196,7 @@
     },
     {
       "name": "Java-Runtime",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Java-Runtime",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Java-Runtime",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -210,7 +210,7 @@
     },
     {
       "name": "Kotlin-Runtime",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Kotlin-Runtime",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Kotlin-Runtime",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 26,
@@ -224,7 +224,7 @@
     },
     {
       "name": "Lua-Runtime",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Lua-Runtime",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Lua-Runtime",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -238,7 +238,7 @@
     },
     {
       "name": "Markdown-Previewer",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Markdown-Previewer",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Markdown-Previewer",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -254,7 +254,7 @@
     },
     {
       "name": "MCP-Server",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-MCP-Server",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-MCP-Server",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -273,7 +273,7 @@
     },
     {
       "name": "MediaInfo",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-MediaInfo",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-MediaInfo",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -287,7 +287,7 @@
     },
     {
       "name": "MLKit-Barcode",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-MLKit-Barcode",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-MLKit-Barcode",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -301,7 +301,7 @@
     },
     {
       "name": "MLKit-OCR",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-MLKit-OCR",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-MLKit-OCR",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -315,7 +315,7 @@
     },
     {
       "name": "NodeJs-Runtime",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-NodeJs-Runtime",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-NodeJs-Runtime",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -333,7 +333,7 @@
     },
     {
       "name": "Offline-Docs",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Offline-Docs",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Offline-Docs",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -347,7 +347,7 @@
     },
     {
       "name": "OpenCC",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-OpenCC",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-OpenCC",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -363,7 +363,7 @@
     },
     {
       "name": "OpenCV",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-OpenCV",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-OpenCV",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -377,7 +377,7 @@
     },
     {
       "name": "Paddle-OCR-PP-OCRv3",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Paddle-OCR-PP-OCRv3",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Paddle-OCR-PP-OCRv3",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -391,7 +391,7 @@
     },
     {
       "name": "Paddle-OCR-PP-OCRv4",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Paddle-OCR-PP-OCRv4",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Paddle-OCR-PP-OCRv4",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 26,
@@ -405,7 +405,7 @@
     },
     {
       "name": "Paddle-OCR-PP-OCRv5",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Paddle-OCR-PP-OCRv5",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Paddle-OCR-PP-OCRv5",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 26,
@@ -419,7 +419,7 @@
     },
     {
       "name": "Paddle-OCR-PP-OCRv6",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Paddle-OCR-PP-OCRv6",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Paddle-OCR-PP-OCRv6",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 26,
@@ -433,7 +433,7 @@
     },
     {
       "name": "Pinyin",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Pinyin",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Pinyin",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -447,7 +447,7 @@
     },
     {
       "name": "Pinyin4j",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Pinyin4j",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Pinyin4j",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -461,7 +461,7 @@
     },
     {
       "name": "Python-Runtime",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Python-Runtime",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Python-Runtime",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -478,7 +478,7 @@
     },
     {
       "name": "QuickJS-Runtime",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-QuickJS-Runtime",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-QuickJS-Runtime",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -492,7 +492,7 @@
     },
     {
       "name": "R8-Compiler",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-R8-Compiler",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-R8-Compiler",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -506,7 +506,7 @@
     },
     {
       "name": "Rapid-OCR-PP-OCRv3",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Rapid-OCR-PP-OCRv3",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Rapid-OCR-PP-OCRv3",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -520,7 +520,7 @@
     },
     {
       "name": "Rapid-OCR-PP-OCRv6",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Rapid-OCR-PP-OCRv6",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Rapid-OCR-PP-OCRv6",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -534,7 +534,7 @@
     },
     {
       "name": "Screen-Color-Picker",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Screen-Color-Picker",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Screen-Color-Picker",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -552,7 +552,7 @@
     },
     {
       "name": "Three-Ember-Player",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Three-Ember-Player",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Three-Ember-Player",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -570,7 +570,7 @@
     },
     {
       "name": "Three-Stone-AI",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Three-Stone-AI",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Three-Stone-AI",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -586,7 +586,7 @@
     },
     {
       "name": "Three-Terra-Player",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Three-Terra-Player",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Three-Terra-Player",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -604,7 +604,7 @@
     },
     {
       "name": "TypeScript-Engine",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-TypeScript-Engine",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-TypeScript-Engine",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,
@@ -618,7 +618,7 @@
     },
     {
       "name": "Yolo-NCNN",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Yolo-NCNN",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Yolo-NCNN",
       "compileSdk": 37,
       "targetSdk": 37,
       "minSdk": 24,

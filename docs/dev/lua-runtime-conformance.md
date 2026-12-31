@@ -19,15 +19,15 @@ exists.
 
 ## R0 Local Gate
 
-Run from the AutoJs6 host checkout without ADB or connected tasks:
+Run from the Idlefish6 host checkout without ADB or connected tasks:
 
 ```powershell
 $gradleArgs = @(
     ':plugin-api:protocol-wire-api:testDebugUnitTest'
     ':plugin-api:lua-runtime-api:testDebugUnitTest'
     ':plugin-api:lua-runtime-api:assembleDebug'
-    '-Pautojs.gradle.build.number.auto.increment.enabled=false'
-    '-Pautojs.gradle.build.time.update.enabled=false'
+    '-Pidlefish.gradle.build.number.auto.increment.enabled=false'
+    '-Pidlefish.gradle.build.time.update.enabled=false'
     '--no-daemon'
     '--console=plain'
 )
@@ -156,8 +156,8 @@ Repeat the fixture build gate without ADB or connected tasks as follows:
 $r2FixtureGradleArgs = @(
     ':test-apps:lua-runtime-conformance:testDebugUnitTest'
     ':test-apps:lua-runtime-conformance:assembleDebug'
-    '-Pautojs.gradle.build.number.auto.increment.enabled=false'
-    '-Pautojs.gradle.build.time.update.enabled=false'
+    '-Pidlefish.gradle.build.number.auto.increment.enabled=false'
+    '-Pidlefish.gradle.build.time.update.enabled=false'
     '--no-daemon'
     '--console=plain'
 )
@@ -175,8 +175,8 @@ process plus explicit fixture release/cleanup. Skipped cases are not passes.
 ## R3 Independent Provider Build And Artifact Checkpoint
 
 At the recorded checkpoint, the sibling checkout at the historical path
-`E:\AutoJs6-Plugin-Lua-Runtime` (now migrated to
-`D:\idea-projects\AutoJs6-Plugin-Lua-Runtime`) was clean at independent revision
+`E:\Idlefish6-Plugin-Lua-Runtime` (now migrated to
+`D:\idea-projects\Idlefish6-Plugin-Lua-Runtime`) was clean at independent revision
 `3be87d6c7f354649cded9b580fa53eceeb849791`, with `VERSION_BUILD=12` matching
 its 12-commit history. The repository-owned Gradle 9.6.1 wrapper pins
 distribution SHA-256
@@ -184,7 +184,7 @@ distribution SHA-256
 and wrapper-JAR SHA-256
 `497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7`.
 
-The staged AARs are pinned to clean AutoJs6 revision
+The staged AARs are pinned to clean Idlefish6 revision
 `ae422391759810ce9dbbf0bc119bb47834c66b85`:
 
 - `common-plugin-api.aar`:
@@ -249,14 +249,14 @@ runner. Both observed Binder death and rebound to a new PID and nonce. See
 `docs/dev/lua-runtime-fault-recovery-device-evidence-2026-08-10.md`.
 
 On 2026-08-11, the official Provider was built with a one-invocation opt-in and
-its production INFO/RUNTIME services were discovered by the real AutoJs6 host.
+its production INFO/RUNTIME services were discovered by the real Idlefish6 host.
 One exact instrumentation method executed `return 7` and `return 8` sequentially
 through the host proxy, read-only PFD, remote session, and native runner. The
 repositories still default the Provider off. See
 `docs/dev/lua-runtime-official-provider-smoke-2026-08-11.md`.
 
 At sibling revision `cf79c461a2ff4117e0e733cdaf0fc652985418cf`, M3.1 adds a
-restricted built-in `require("autojs")` whose only functions are
+restricted built-in `require("idlefish")` whose only functions are
 `console.log(string)` and `console.error(string)`. The existing output sequence,
 credits, chunk, and total-byte limits remain authoritative. The official
 Provider smoke at host revision `d4b6e41e9d8fb7456ef0cb7f5994a4df18672e69`
@@ -265,7 +265,7 @@ console, returned `Int64(8)`, and restored all three packages for users 0 and
 10. See `docs/dev/lua-runtime-console-smoke-2026-08-11.md`.
 
 M3.2 then froze supported `ExecutionConfig` values into a quota-bound value tree and mapped them
-to `require("autojs").arguments`; its exact production smoke returned `Int64(9)` and restored the
+to `require("idlefish").arguments`; its exact production smoke returned `Int64(9)` and restored the
 same device. See `docs/dev/lua-runtime-arguments-smoke-2026-08-11.md`.
 
 At host revision `9729b5c7c4c5807f1ab494f03df93a59e3e8e3be` and sibling revision
@@ -292,7 +292,7 @@ packages for users 0 and 10. Evidence is limited to an internal app-file happy p
 
 At sibling revision `0497d5061171421e655e0256ef5a1fe1566c5a23`, M5 produced the signed,
 provider-enabled `0.1.0-rc.1` release candidate. Its 43/43 JVM tests and release artifact gate pass;
-all three APKs use the AutoJs6 official signer, have exact ABI inventories, 16 KiB ELF LOAD/ZIP
+all three APKs use the Idlefish6 official signer, have exact ABI inventories, 16 KiB ELF LOAD/ZIP
 alignment, and exclude the fault harness. The same frozen host/test/Provider artifacts passed the
 official production smoke on API 24/x86_64, API 31/arm64-v8a/4 KiB, and API 37/x86_64/16 KiB.
 Focused Explorer/editor/task routing tests and exact Rhino, native-editor, and canonical R6

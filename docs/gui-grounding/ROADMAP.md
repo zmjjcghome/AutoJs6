@@ -5,8 +5,8 @@
 - 立项: 2026-11-16, 立项会话 local_07d3c798-cb1e-49e1-a867-3b1585a9431a
 - 看板: `D:/idea-projects/.claude/boards/gui-grounding.md`; 调研笔记: `D:/idea-projects/.claude/boards/notes/gui-grounding/` (brief.md, research-01 至 08)
 - 目标版本 (原定, 均未实施): 宿主 6.8.1 (基线 `master@69a4d0b65`, `VERSION_BUILD=6640`); 3-Stone AI 当时的下一个次版本 (基线 `0e6a1f5`, 1.7.0 已发布; 版本号见 D16); 3-Stove Agent 当时的下一个次版本 (基线 `ab3153be`, 1.4.1 开发中; 版本号见附录 A Q20)
-- 涉及仓库: `AutoJs6` (宿主, 本文件所在), `AutoJs6-Plugin-Three-Stone-AI`, `AutoJs6-Plugin-Three-Stove-Agent`, `AutoJs6-Documentation`, `AutoJs6-Plugin-Offline-Docs`, `AutoJs6-TypeScript-Declarations`, `AutoJs6-Plugin-Ace-Editor`
-- 路径缩写: `J/` = `app/src/main/java/org/autojs/autojs/`, `A/` = `J/core/plugin/ai/`, `R/` = `J/runtime/api/ai/`, `M/` = `J/runtime/api/modules/ai/`, `PA/` = `plugin-api/`, `S/` = 3-Stone AI 的 `app/src/main/java/io/github/supermonster003/autojs6/plugin/threestoneai/`
+- 涉及仓库: `Idlefish6` (宿主, 本文件所在), `Idlefish6-Plugin-Three-Stone-AI`, `Idlefish6-Plugin-Three-Stove-Agent`, `Idlefish6-Documentation`, `Idlefish6-Plugin-Offline-Docs`, `Idlefish6-TypeScript-Declarations`, `Idlefish6-Plugin-Ace-Editor`
+- 路径缩写: `J/` = `app/src/main/java/com/taobao/idlefish/y/`, `A/` = `J/core/plugin/ai/`, `R/` = `J/runtime/api/ai/`, `M/` = `J/runtime/api/modules/ai/`, `PA/` = `plugin-api/`, `S/` = 3-Stone AI 的 `app/src/main/java/io/github/supermonster003/idlefish6/plugin/threestoneai/`
 
 核心目标一句话: 脚本在选择器, OCR 与找图都找不到目标时, 把自己截的图和一句描述交给用户配置的视觉模型, 取回目标在图片中的一个点 (`ai.locate`), 点不点由脚本自己决定; 模型可换, 不绑定 UI-TARS.
 
@@ -91,13 +91,13 @@
 | T13 | 预检豁免 (D5): 只有自定义预设能设, 默认关, 在 3-Stone AI 界面里打开并确认; 经目标信息的豁免标记告知宿主, 宿主跳过预检并把 `precheck` 记为 `exempt`. 脚本参数与导入的设置都不能打开它 | P5.6 |
 | T14 | 上限 (D7): 每分钟上限由 3-Stone AI 在收到定位请求时按调用方 UID 的滑动窗口执行; 每次运行上限由宿主按 `ScriptRuntime` 计数, 上限值取自提供方的定位记录 (T5). 两个值在 3-Stone AI 设置里可调 | P3.3 |
 | T15 | 支付应用清单是宿主资产, 内容复制自 3-Stove Agent 的 8 个包名并注明来源; 前台包名取 `ActivityInfoProvider.latestPackage` | P3.3 |
-| T16 | 打包应用 (D6): 宿主 `AbstractAutoJs.isInrt` 为真时 `ai.locate` 直接以 `LOCATE_PACKAGED_APP` 拒绝; 3-Stone AI 对非宿主调用方 (运行时服务) 不声明 `gui-grounding`, 收到带定位标记的请求答权限拒绝 | P3.3, P5.5 |
+| T16 | 打包应用 (D6): 宿主 `AbstractIdlefish.isInrt` 为真时 `ai.locate` 直接以 `LOCATE_PACKAGED_APP` 拒绝; 3-Stone AI 对非宿主调用方 (运行时服务) 不声明 `gui-grounding`, 收到带定位标记的请求答权限拒绝 | P3.3, P5.5 |
 | T17 | 预设 (3-Stone AI): 一条预设 = 系统提示词 + 用户模板 (含指令占位) + 解析方式 + 坐标约定 + 图片预缩放规则 (边长倍数, 像素上下限) + 输出 token 上限 + 模型 ID 匹配规则 (用于自动建议). 内置预设是只读资产; 自定义预设复用内置的解析方式与坐标约定. 插件把模型输出统一成 T4 的应答; 发出前按预设重编码图片, 使模型端不再二次缩放 | P5.1 |
 | T18 | 模型开关 (3-Stone AI): profile schema 6 增加 "模型 -> 预设" 映射, 默认空; 开启 GUI 定位的前提是该模型已开图片输入; 首次为某个服务开启时说明截图会发往哪个来源. 另有一个 "默认定位模型" 设置, `ai.locate` 未指定 `target` 时使用 | P5.2 |
 | T19 | 明文开关 (3-Stone AI): 全局设置 "允许连接本机与局域网的 HTTP 服务", 默认关, 打开时确认框说明对话, 截图与密钥都以明文传输; 关着时不能保存 `http://` 地址, 已保存的明文服务显示为不可用; 服务卡片带 "HTTP" 标记. 网络层只对通过 T6 的地址放行明文, 不跟随到其他主机的重定向 | P4.2 |
 | T20 | 设置迁移: 3-Stone AI 与 3-Stove Agent 新增的设置项进各自的导出 / 导入; 明文开关与预检豁免不随导入生效 (导入后保持关, 由用户重新打开) | P4.5, P5.9 |
 | T21 | 试定位页 (3-Stone AI): 选一张图, 输入描述, 在图上标出返回的点并显示耗时与模型原文. 用于核对模型与预设配置, 自定义预设靠它调试. 立项时定为包含 (未单独出题) | P5.7 |
-| T22 | 日志与留存: 宿主每次定位在 AutoJs6 日志记一行 (目标, 预设, 结果类别, 预检状态, 耗时), 不含图片与指令正文; 图片只以临时文件经描述符交给插件, 打开后即删除; 3-Stone AI 不把图片落盘 (试定位页也不保存) | P3.3 |
+| T22 | 日志与留存: 宿主每次定位在 Idlefish6 日志记一行 (目标, 预设, 结果类别, 预检状态, 耗时), 不含图片与指令正文; 图片只以临时文件经描述符交给插件, 打开后即删除; 3-Stone AI 不把图片落盘 (试定位页也不保存) | P3.3 |
 | T23 | 评测: 端到端评测走真实链路 (设备上的脚本循环调用 `ai.locate`), 工具放宿主 `tools/gui-grounding/`. 样本用 research-05 的做法 (CAGUI 定位子集 20 张 + 2 张本地合成验证图); CAGUI 的许可未核实, 样本不入库, 只入库评测脚本与结果数字. 模型服务在本机, 模拟器经 `10.0.2.2` 访问 (属于 D14 的范围) | P6.1 |
 | T24 | Agent (D13): 契约 `PA/three-stove-agent-api` 加一个定位操作, 宿主用与 `screen_capture` 相同的方式取图后走同一条定位管线 (支付应用拦截, 预检, 每分钟上限); 每次运行上限换成 Agent 自己的模型调用预算. Agent 路径不认预检豁免 (附录 A Q19, 待确认) | P7.1 |
 | T25 | 发版顺序: 3-Stone AI 新版可以先于宿主 6.8.1 公开 (旧宿主协商到 2.1, 定位与明文目标对脚本不可见); 3-Stove Agent 新版依赖宿主 6.8.1 的契约, 最低宿主版本随之提高 | P8.5 |
@@ -121,7 +121,7 @@
 
 每条的验收都包含:
 
-- 宿主: `:plugin-api:ai-common-api:test :plugin-api:ai-provider-api:test` 与 `:app:testAppDebugUnitTest --tests 'org.autojs.autojs.core.plugin.ai.*' --tests 'org.autojs.autojs.runtime.api.ai.*' --tests 'org.autojs.autojs.memory.StaticReferenceGuardTest'` 通过; `:app:assembleAppDebug` 通过 (改了设备测试时加 `:app:assembleAppDebugAndroidTest`). 改了 changelog 时 10 种语言齐全, 先 `py -3.12 -I .python/check_translations.py --record-sync` 再 `py -3.12 .python/generate_markdown.py`, 之后 `py -3.12 -I .python/check_translations.py` 与 `py -3.12 .python/generate_markdown.py --check` 通过. ASCII 标点用 `py -3.12 -I tools/plugin-center/ascii_punctuation_check.py --since <本条目开工时的 HEAD>` 检查新增行.
+- 宿主: `:plugin-api:ai-common-api:test :plugin-api:ai-provider-api:test` 与 `:app:testAppDebugUnitTest --tests 'com.taobao.idlefish.y.core.plugin.ai.*' --tests 'com.taobao.idlefish.y.runtime.api.ai.*' --tests 'com.taobao.idlefish.y.memory.StaticReferenceGuardTest'` 通过; `:app:assembleAppDebug` 通过 (改了设备测试时加 `:app:assembleAppDebugAndroidTest`). 改了 changelog 时 10 种语言齐全, 先 `py -3.12 -I .python/check_translations.py --record-sync` 再 `py -3.12 .python/generate_markdown.py`, 之后 `py -3.12 -I .python/check_translations.py` 与 `py -3.12 .python/generate_markdown.py --check` 通过. ASCII 标点用 `py -3.12 -I tools/plugin-center/ascii_punctuation_check.py --since <本条目开工时的 HEAD>` 检查新增行.
 - 3-Stone AI 与 3-Stove Agent: 各自 `AGENTS.md` "Validation" 一节的命令 (`generate_markdown.py --check`, `check_repository.py`, `:app:assembleDebug :app:testDebugUnitTest`, 改了界面或清单时加 `:app:lintDebug`); 提交前按其规则设置 `VERSION_BUILD`.
 - 证据写入本仓库 `docs/gui-grounding/evidence/<条目>-<设备或环境>-<日期>.md` (插件的证据放插件仓库自己的证据目录, 这里只记路径), 数字回填附录 B.
 - 每完成一个条目就在本文件勾选并写一行落点 (提交 hash, 关键数字); 不是 "本文件唯一写者" 的卡片把结论写进看板, 由下一批的写者回填.
@@ -140,7 +140,7 @@
 - [ ] P1.4 文档: `docs/dev/ai-provider-protocol-v2.md` 增加 "Negotiated 2.2" 一节 (GUI grounding, cleartext private origins); 新建 `docs/gui-grounding/CONTRACT.md`: `ai.locate` 的参数, 结果, 错误码, 管线顺序 (T7 - T11), 供 P3, P5, P7 与文档卡共用. 验收: 两份文档与 P1.1 / P1.2 的实现逐项对应, 无悬空名称.
 - [ ] P1.5 供插件同步的制品: 在不含其他会话未提交改动的副本里 (隔离克隆, 见记忆 host-isolated-clone-build) 构建 `protocol-wire-api`, `common-plugin-api`, `ai-common-api`, `ai-provider-api` 的 release AAR, 把来源提交 hash, 构建命令与四个文件的 SHA-256 写进证据; AAR 本身放共享笔记目录供 P4 取用, 不入宿主仓库. 验收: 证据里的哈希可由同一提交重现.
 
-### P2 文档先行 (批次 1, 与 P1 并行; 不改本文件, 结论写看板, 勾选由 P3 回填; 仓库: `AutoJs6-Documentation`, `AutoJs6-Plugin-Offline-Docs`)
+### P2 文档先行 (批次 1, 与 P1 并行; 不改本文件, 结论写看板, 勾选由 P3 回填; 仓库: `Idlefish6-Documentation`, `Idlefish6-Plugin-Offline-Docs`)
 
 - [ ] P2.1 文档站新页 "视觉脱困" (D15): 分层策略 (选择器与 `auto.explain` -> OCR / 找图 -> 视觉模型, 说明各层解决什么); 公开版 6.8.0 可用的做法: `images.captureScreen` + `http` 调用用户自己的 OpenAI 兼容模型服务, 以一种坐标约定为例给出换算; 延迟与成本的实测量级 (无显卡 16 - 35 s / 步, 只适合偶尔脱困); 不支持的用途与应用协议风险 (红线 9); 截图会离开手机的提醒. 示例用系统设置等中性界面. 验收: 示例脚本在 6.8.0 或当前调试包上对本机模型服务实际跑通一次 (没有可用模型环境时登记为待补并写明); 页面进导航; 按该仓库 `AGENTS.md` 生成站点与离线文档并分别提交.
 - [ ] P2.2 文档站新页 "电脑上的 GUI 模型经 MCP Server 操作手机" (D15): 说明现有能力的组合方式 (`screen_capture` 取图, `ui_click` 的坐标形式只在 `ui_gesture` 组开启时可用, 截图只到用户自己的电脑), 同样的用途声明; 不新增任何代码. 页面放文档站, MCP Server 插件 README 的文档入口处加链接 (该仓库 10 种语言 README 一并更新). 验收: 文中每个工具名, 组名与默认值都与 MCP Server 当前 README 一致; 两个仓库的生成检查通过.
@@ -157,7 +157,7 @@
 - [ ] P3.6 api-coverage 登记 (D12): `ai.locate` 进导出与矩阵, Node main / Worker / Bun 三列记为待桥接, 按该主题的流程重生成受影响的文件. 验收: `tools/api-coverage/check.py --matrix` 通过, pending 基线的变化只有这一个名称.
 - [ ] P3.7 设备端到端 (临时 AVD, 假提供方): 脚本调用 `ai.locate` 走完 点 / 未找到 / 多点 / 拒绝 / 超过每次运行上限 / 超过每分钟上限 / 预检命中 / 目标未开定位 八种情形, 每种的兑现值或错误码与 CONTRACT.md 一致. 验收: 工具 `tools/gui-grounding/locate_device_check.py` 输出每项 PASS / FAIL, 证据入库.
 - [ ] P3.8 changelog v6.8.1 (10 种语言; 草稿见附录 C) 与宿主内置示例 (示例代码里加一个 "视觉定位" 示例: 先选择器, 再 OCR, 最后 `ai.locate`, 用中性界面). 验收: 生成与翻译检查通过; 示例在 P3.7 的环境里跑通.
-- [ ] P3.9 文档与声明: 文档站 `api/ai.md` 增加 `ai.locate` 一节 (参数, 结果, 错误码, 上限, 预检, 不可用的场合), 运行时支持表标明只 Rhino; d.ts (`AutoJs6-TypeScript-Declarations` 与 `AutoJs6-Plugin-Ace-Editor` 同步, 版本按宿主 `AGENTS.md` "关联项目" 的规则递增, Ace 跑 `:app:generateAutoJs6LspDeclarations`); 离线文档同步. 验收: 各仓库的生成与检查通过并分别提交.
+- [ ] P3.9 文档与声明: 文档站 `api/ai.md` 增加 `ai.locate` 一节 (参数, 结果, 错误码, 上限, 预检, 不可用的场合), 运行时支持表标明只 Rhino; d.ts (`Idlefish6-TypeScript-Declarations` 与 `Idlefish6-Plugin-Ace-Editor` 同步, 版本按宿主 `AGENTS.md` "关联项目" 的规则递增, Ace 跑 `:app:generateIdlefish6LspDeclarations`); 离线文档同步. 验收: 各仓库的生成与检查通过并分别提交.
 
 ### P4 3-Stone AI: 局域网明文 HTTP (批次 2, 依赖 P1, 与 P3 并行; 不改本文件, 结论写看板, 勾选由 P5 回填; 设备: 临时 AVD, 本机起一个 http 的 OpenAI 兼容假服务)
 
@@ -236,7 +236,7 @@
 
 3-Stone AI (开发中的版本):
 
-- feature: 模型支持开启 "GUI 定位" 并选择定位预设, 供 AutoJs6 的 ai.locate 使用 (需要 AutoJs6 6.8.1 或更高版本)
+- feature: 模型支持开启 "GUI 定位" 并选择定位预设, 供 Idlefish6 的 ai.locate 使用 (需要 Idlefish6 6.8.1 或更高版本)
 - feature: 支持自定义定位预设, 并提供 "试定位" 页面核对模型与预设的配置
 - feature: 设置增加 "允许连接本机与局域网的 HTTP 服务" 选项 (默认关闭), 开启后服务地址可填写回环与私有网段 IP 的 http 地址
 

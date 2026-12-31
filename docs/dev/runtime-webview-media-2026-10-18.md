@@ -99,12 +99,12 @@ receipts bind each APK's actual device hash, including the replaced Node-main AP
 
 | JVM suite | Cases | Existing skips |
 |---|---:|---:|
-| AutoJs6 | 4717 | 26 |
-| AutoJs6-Plugin-NodeJs-Runtime | 96 | 0 |
-| AutoJs6-Plugin-Bun-Runtime | 59 | 0 |
-| AutoJs6-Plugin-Ace-Editor | 187 | 0 |
-| AutoJs6-Plugin-APK-Builder-Template | 39 | 0 |
-| AutoJs6-Plugin-Offline-Docs | 2 | 0 |
+| Idlefish6 | 4717 | 26 |
+| Idlefish6-Plugin-NodeJs-Runtime | 96 | 0 |
+| Idlefish6-Plugin-Bun-Runtime | 59 | 0 |
+| Idlefish6-Plugin-Ace-Editor | 187 | 0 |
+| Idlefish6-Plugin-APK-Builder-Template | 39 | 0 |
+| Idlefish6-Plugin-Offline-Docs | 2 | 0 |
 
 All JVM suites have zero failures/errors. Host app/test APKs and the real Runtime
 Kit, Node/Bun/Ace/Builder debug/test APKs, and Offline Docs debug/release content

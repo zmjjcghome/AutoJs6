@@ -2,7 +2,7 @@
   "format": 1,
   "groupId": "manual-collection",
   "source": "fixture",
-  "app": "org.autojs.test.codegen.fixture",
+  "app": "com.taobao.idlefish.y.test.codegen.fixture",
   "screenFamily": "manual-grid",
   "request": {"scope": "collection", "attributes": ["id", "text", "desc"], "action": "click", "receiver": "self"},
   "captureState": 0,

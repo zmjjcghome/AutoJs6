@@ -60,14 +60,14 @@ S01-S03 与小组件 / 通知现有 [框架复跑工具](../../tools/sdk37/READM
 ```powershell
 $Sdk37Adb = 'E:/.android/sdk/platform-tools/adb.exe'
 $Sdk37Serial = 'QV770340J7' # 替换为本轮唯一待测设备.
-$Sdk37Package = 'org.autojs.autojs6'
+$Sdk37Package = 'com.taobao.idlefish.y'
 $env:JAVA_HOME = 'E:/.java/jdk-21.0.1'
 
 # 每组单独构建并归档 APK 和 output-metadata.json, 以免后一次构建覆盖前一组.
 ./gradlew :app:assembleAppDebug :app:assembleAppDebugAndroidTest
 ./gradlew :app:assembleInrtDebug :app:assembleInrtDebugAndroidTest
-./gradlew :app:assembleAppDebug :app:assembleAppDebugAndroidTest '-Pautojs.sdk.target.override=37'
-./gradlew :app:assembleInrtDebug :app:assembleInrtDebugAndroidTest '-Pautojs.sdk.target.override=37'
+./gradlew :app:assembleAppDebug :app:assembleAppDebugAndroidTest '-Pidlefish.sdk.target.override=37'
+./gradlew :app:assembleInrtDebug :app:assembleInrtDebugAndroidTest '-Pidlefish.sdk.target.override=37'
 
 & 'E:/.android/sdk/build-tools/37.0.0/aapt2.exe' dump badging '<实际 APK 路径>'
 Get-FileHash -Algorithm SHA256 '<实际 APK 路径>'
@@ -222,7 +222,7 @@ VERIFIED: Android 17 上后台音频有生命周期限制, target 37 后后台 F
 | [ ] L04 | ASM 与 IntentSender 对照 | 专用 D37 | 第 3.4 节及 ASM 证据中的 12 组适用用例; 再分新 task / clear-task / 多窗口; 可见发送、后台发送、真实 a11y 例外和 SAW 例外分开记录 | 受保护同 task 下层启动有明确拦截日志, 例外 / disable有实际目标; 方法返回不等于打开; 新任务组合需独立结论 | P2.5 |
 | [ ] L05 | 文件分享 / URI / 打开其他应用 | 全部 + D37 | app.viewFile、分享测试图片 / 文本、文件选择器结果, 从可见页与后台脚本分别调用; 自有 fixture 测显式 Intent 与外来嵌套 Intent 转发, debug 检查隐式 URI 授权诊断 | 接收应用能在声明授权内读取专用文件, 无越权 / FileUriExposedException; 外来 Intent 不擅自获得额外权限; 缺授权、重定向保护或后台受限能理解; API 37 诊断不能无条件在旧系统调用 | P2.15 / P3.3 |
 | [ ] M01 | 全屏 / 单应用 MediaProjection | 全部 + D37 | smoke-ui.js 各跑全屏和单应用, 取消后重试, 连续两个会话, 系统停止后重启; 看实际像素、回调、FGS | 每次会话合法取得授权, 图片非空且内容 / 裁剪正确, 停止释放资源, 取消不会被当授权成功 | P2.15 / P3.2 |
-| [ ] M02 | Xiaomi 单应用截图已知缺口 | D35 | 同机同授权先用 compile 36 / target 36, 再 compile 37 / target 36, 最后 compile 37 / target 37; 单应用选 AutoJs6, 与全屏对照; 记录系统结果和宿主回调 | 找到“单应用返回未授权”的最小条件并归类; 现状未解决前此项保持 FAIL / BLOCKED, 不能拿 AVD 成功关闭 | P1 观察 / P2.15 |
+| [ ] M02 | Xiaomi 单应用截图已知缺口 | D35 | 同机同授权先用 compile 36 / target 36, 再 compile 37 / target 36, 最后 compile 37 / target 37; 单应用选 Idlefish6, 与全屏对照; 记录系统结果和宿主回调 | 找到“单应用返回未授权”的最小条件并归类; 现状未解决前此项保持 FAIL / BLOCKED, 不能拿 AVD 成功关闭 | P1 观察 / P2.15 |
 | [ ] M03 | resize、旋转、镜像与安全窗口 | D35 + D37 | 捕获时旋转、分屏、改窗口尺寸, 检查 resize 回调 / 图片尺寸; 在自有 FLAG_SECURE 测试页验证禁止内容, 检查镜像权限路径 | 尺寸变化后继续正确捕获, 无旧 VirtualDisplay / ImageReader 泄漏; 安全内容按系统拒绝, 不绕过保护 | P2.12 / P2.15 |
 | [ ] M04 | 完整 Screen Color Picker | D33 或 D35 + D37 | 从真实抽屉入口授权插件, 授予 overlay / capture, 在自有已知色块上拖动 / 点击, 回传颜色; 取消、停止、重开 | 颜色与测试色块一致并说明色彩空间, 窗口坐标正确, 回传确实到达宿主; 到权限说明页不算完成 | P2.5 / P5.4 |
 
@@ -248,7 +248,7 @@ VERIFIED: Android 17 上后台音频有生命周期限制, target 37 后后台 F
 
 ## 5. inrt 用户 APK 专属清单
 
-这些用例必须使用最终 Runtime Kit 经真实 APK Builder 生成的独立 applicationId. `org.autojs.autojs6.inrt` 调试包可用于提前诊断, 不替代用户 APK; 编译工具链和模板还没准备好时记 BLOCKED. 覆盖 API 30 的存储边界可先用 AVD, 但 D33 / D35 / D37 的用户 APK 实机验收仍保留.
+这些用例必须使用最终 Runtime Kit 经真实 APK Builder 生成的独立 applicationId. `com.taobao.idlefish.y.inrt` 调试包可用于提前诊断, 不替代用户 APK; 编译工具链和模板还没准备好时记 BLOCKED. 覆盖 API 30 的存储边界可先用 AVD, 但 D33 / D35 / D37 的用户 APK 实机验收仍保留.
 
 | ID | 测试项 | 设备 | 测试方法 / 自动化 | 预期结果 | Roadmap |
 | --- | --- | --- | --- | --- | --- |

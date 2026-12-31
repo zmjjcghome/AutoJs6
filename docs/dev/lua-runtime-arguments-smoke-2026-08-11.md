@@ -2,16 +2,16 @@
 
 ## 结论
 
-M3.2 已完成。AutoJs6 宿主会在 Lua 引擎初始化时冻结 `ExecutionConfig` 参数，将允许的值
+M3.2 已完成。Idlefish6 宿主会在 Lua 引擎初始化时冻结 `ExecutionConfig` 参数，将允许的值
 转换为有配额上限的 `LuaValue`，再经 production Binder/PFD/session 链传入独立插件进程。
-Lua 5.4.8 脚本可通过 `require("autojs").arguments` 读取该快照。
+Lua 5.4.8 脚本可通过 `require("idlefish").arguments` 读取该快照。
 
 本阶段只实现数据输入，不开放 `Context`、`Intent`、Java 对象、反射或新的 Host
 Capability Broker 权限。
 
 ## 固定输入
 
-- AutoJs6 revision：`4ae0e48ee7a4562d8a5a1341d14696fe496bd61a`。
+- Idlefish6 revision：`4ae0e48ee7a4562d8a5a1341d14696fe496bd61a`。
 - 独立插件 revision：`04b082d877578cd40af4ec1eebd2e53b39d1e35a`，
   `VERSION_BUILD=17`。
 - 设备：`QV710AF65F`，Android API 31，`arm64-v8a`；fingerprint：
@@ -21,8 +21,8 @@ Capability Broker 权限。
 
 | APK | SHA-256 |
 | --- | --- |
-| AutoJs6 arm64-v8a debug | `dfedb57952b7831b6e10beae6d254ebbd0214c9dc46c2bb594439d95979c00ef` |
-| AutoJs6 androidTest | `ac632dc8522d38294a43ef60847c31c1dcf20d21aabe59d8e160aeac5f9e8b48` |
+| Idlefish6 arm64-v8a debug | `dfedb57952b7831b6e10beae6d254ebbd0214c9dc46c2bb594439d95979c00ef` |
+| Idlefish6 androidTest | `ac632dc8522d38294a43ef60847c31c1dcf20d21aabe59d8e160aeac5f9e8b48` |
 | Lua Provider arm64-v8a debug | `614a8c3a30b7ced5a534bb71ab18b01fbafd37b4b278d76fb247782e6e2cd028` |
 
 ## 实现与构建
@@ -42,7 +42,7 @@ Capability Broker 权限。
 精确 selector：
 
 ```text
-org.autojs.autojs.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions
+com.taobao.idlefish.y.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions
 ```
 
 测试先执行 `return 7`，再传入：
@@ -62,7 +62,7 @@ Time: 1.92
 OK (1 test)
 INSTRUMENTATION_CODE: -1
 M3_OFFICIAL_PROVIDER_SMOKE=PASS
-REMOTE_PROCESS=20708 io.github.supermonster003.autojs6.plugin.lua.runtime:lua_runtime
+REMOTE_PROCESS=20708 io.github.supermonster003.idlefish6.plugin.lua.runtime:lua_runtime
 ```
 
 安装后拉取的三个 APK 摘要均与本地审计值一致。测试结束后 Host、Provider 和测试包均成功

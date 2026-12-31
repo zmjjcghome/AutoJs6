@@ -8,7 +8,7 @@ import sys
 from physical_device import Device, parse_instrumentation, snapshot, utc_now, write_json
 
 
-TEST_CLASS = "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest"
+TEST_CLASS = "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest"
 SUITES = {
     "transport": ["defaultTrustRejectsThePrivateCa", "debugCaTrustIsLimitedToItsDeclaredDomains",
                   "explicitCtRejectsAnUnloggedButTrustedChain"],
@@ -34,7 +34,7 @@ def main():
     device = Device(args.adb, args.serial)
     device.require_online()
     args.output.mkdir(parents=True, exist_ok=False)
-    package = "org.autojs.autojs6"
+    package = "com.taobao.idlefish.y"
     snapshot(device, [package], args.output / "before")
     package_state = (args.output / "before" / (package + "-package.txt")).read_text(encoding="utf-8")
     target = re.search(r"\btargetSdk=(\d+)\b", package_state)

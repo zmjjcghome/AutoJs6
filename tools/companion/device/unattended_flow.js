@@ -1,16 +1,16 @@
 // Device side of tools/companion/device_unattended_check.py (docs/companion/ROADMAP.md P6.1 - P6.5). The Python side
-// prepends "var AJ6 = {...};" (phase and parameters). Runs inside AutoJs6, as an ordinary app: it reads and sets what
+// prepends "var AJ6 = {...};" (phase and parameters). Runs inside Idlefish6, as an ordinary app: it reads and sets what
 // adb cannot (the plugin center switches, the first welcome, the operation "Undo last import" undoes), and calls the
-// unattended entry from the uid of AutoJs6, which the entry must refuse (R2). One JSON result goes to
+// unattended entry from the uid of Idlefish6, which the entry must refuse (R2). One JSON result goes to
 // files/companion-p6/result-<phase>.json of the host. No value of a setting and no password is written (R4).
-// zh-CN: device_unattended_check.py 的设备端 (ROADMAP P6.1 - P6.5). 以普通应用的身份在 AutoJs6 中运行: 读取与设置 adb 做不到的内容 (插件中心开关,
-// 首次欢迎, "撤销上次导入" 将撤销的操作), 并以 AutoJs6 的 uid 调用无人值守入口, 入口必须拒绝 (R2). 结果 JSON 写入宿主
+// zh-CN: device_unattended_check.py 的设备端 (ROADMAP P6.1 - P6.5). 以普通应用的身份在 Idlefish6 中运行: 读取与设置 adb 做不到的内容 (插件中心开关,
+// 首次欢迎, "撤销上次导入" 将撤销的操作), 并以 Idlefish6 的 uid 调用无人值守入口, 入口必须拒绝 (R2). 结果 JSON 写入宿主
 // files/companion-p6/result-<phase>.json. 不写入任何设置值与口令 (R4).
 
 var app = context.getApplicationContext();
-var center = Packages.org.autojs.autojs.core.plugin.center;
-var transfer = Packages.org.autojs.autojs.ui.settings.transfer;
-var keys = Packages.org.autojs.autojs.core.pref.keys;
+var center = Packages.com.taobao.idlefish.y.core.plugin.center;
+var transfer = Packages.com.taobao.idlefish.y.ui.settings.transfer;
+var keys = Packages.com.taobao.idlefish.y.core.pref.keys;
 var OUT_DIR = new java.io.File(app.getFilesDir(), 'companion-p6');
 OUT_DIR.mkdirs();
 var result = { phase: AJ6.phase, checks: [], data: {} };
@@ -20,7 +20,7 @@ function check(name, ok, detail) {
 }
 
 function enabledOf(name) {
-    var installed = Packages.org.autojs.autojs.core.plugin.installer.PackageChangeObserver.INSTANCE.isPackageInstalled(app, name);
+    var installed = Packages.com.taobao.idlefish.y.core.plugin.installer.PackageChangeObserver.INSTANCE.isPackageInstalled(app, name);
     if (String(installed) !== 'true') return null;
     var byDefault = center.PluginDefaultEnabledPolicy.INSTANCE.isEnabledByDefault(app, null, name);
     return String(center.PluginEnableStore.INSTANCE.isEnabled(app, name, byDefault)) === 'true';
@@ -51,7 +51,7 @@ phases.states = function () {
     result.data.lastOperation = lastOperation();
 };
 
-// The unattended entry called from the uid of AutoJs6, an ordinary app: refused (R2). zh-CN: 以 AutoJs6 (普通应用) 的 uid 调用, 应被拒绝.
+// The unattended entry called from the uid of Idlefish6, an ordinary app: refused (R2). zh-CN: 以 Idlefish6 (普通应用) 的 uid 调用, 应被拒绝.
 phases.reject = function () {
     var uri = android.net.Uri.parse('content://' + app.getPackageName() + '.companion');
     var outcome;

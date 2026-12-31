@@ -1,6 +1,6 @@
 # inrt 清单审计
 
-生成时间: 2026-11-18 19:43; 输入: bek749scrwv4wo8h-minimal.apk; 包名 org.autojs.autojs6.inrtslim.minimal, 组件 131 个
+生成时间: 2026-11-18 19:43; 输入: bek749scrwv4wo8h-minimal.apk; 包名 com.taobao.idlefish.y.inrtslim.minimal, 组件 131 个
 
 结果: 不通过 (73 components outside the allowlist)
 
@@ -21,15 +21,15 @@
 | B-launch | activity-alias | `~.launcher.TransparentBackgroundIconAlias` | true | - | - | A.MAIN |
 | B-launch | activity | `~.ui.main.MainActivity` | true | - | - | - |
 | B-launch | activity | `~.ui.splash.SplashActivity` | true | - | - | - |
-| B-open | activity | `~.external.open.CreateScriptActivity` | true | - | org.autojs.permission.PLUGIN | org.autojs.autojs.action.CREATE_SCRIPT |
+| B-open | activity | `~.external.open.CreateScriptActivity` | true | - | com.taobao.idlefish.y.permission.PLUGIN | com.taobao.idlefish.y.action.CREATE_SCRIPT |
 | B-open | activity | `~.external.open.ImportProjectIntentActivity` | true | - | - | - |
 | B-open | activity | `~.external.open.RunProjectIntentActivity` | true | - | - | - |
-| B-plugin | receiver | `~.core.plugin.agent.ThreeStoveAgentAttachRequestReceiver` | true | - | org.autojs.permission.PLUGIN | org.autojs.autojs6.action.THREE_STOVE_AGENT_ATTACH |
-| B-plugin | activity | `~.core.plugin.center.PluginSettingsBridgeActivity` | true | - | org.autojs.permission.PLUGIN | org.autojs.autojs6.action.PLUGIN_SETTINGS |
+| B-plugin | receiver | `~.core.plugin.agent.ThreeStoveAgentAttachRequestReceiver` | true | - | com.taobao.idlefish.y.permission.PLUGIN | com.taobao.idlefish.y.action.THREE_STOVE_AGENT_ATTACH |
+| B-plugin | activity | `~.core.plugin.center.PluginSettingsBridgeActivity` | true | - | com.taobao.idlefish.y.permission.PLUGIN | com.taobao.idlefish.y.action.PLUGIN_SETTINGS |
 | B-plugin | provider | `~.core.plugin.explorer.output.ExplorerActionOutputProvider` | false | - | - | - |
 | B-plugin | activity | `~.core.plugin.explorer.output.ExplorerActionOutputProxyActivity` | false | - | - | - |
-| B-plugin | provider | `~.core.plugin.settings.OfficialPluginSettingsProvider` | true | - | org.autojs.permission.PLUGIN | - |
-| B-plugin | service | `~.core.ui.preview.UiPreviewService` | true | - | org.autojs.permission.PLUGIN | org.autojs.plugin.ui.PREVIEW |
+| B-plugin | provider | `~.core.plugin.settings.OfficialPluginSettingsProvider` | true | - | com.taobao.idlefish.y.permission.PLUGIN | - |
+| B-plugin | service | `~.core.ui.preview.UiPreviewService` | true | - | com.taobao.idlefish.y.permission.PLUGIN | com.taobao.idlefish.y.plugin.ui.PREVIEW |
 | B-plugin | provider | `~.model.explorer.PrivilegedEditProvider` | false | - | - | - |
 | B-plugin | provider | `~.model.explorer.PrivilegedViewProvider` | false | - | - | - |
 | B-python | service | `~.external.foreground.PythonLongRunningForegroundService` | false | - | - | - |
@@ -51,7 +51,7 @@
 | B-ui | activity | `~.theme.app.IntelligentLibraryEditorActivity` | implicit-false | - | - | - |
 | B-ui | activity | `~.theme.app.UserColorLibraryActivity` | implicit-false | - | - | - |
 | B-ui | activity | `~.theme.app.VirtualColorLibraryActivity` | implicit-false | - | - | - |
-| B-ui | activity | `~.ui.autojs4.AutoJs4ComparisonActivity` | false | - | - | - |
+| B-ui | activity | `~.ui.idlefish4.Idlefish4ComparisonActivity` | false | - | - | - |
 | B-ui | activity | `~.ui.companion.apply.CompanionPackApplyActivity` | false | - | - | - |
 | B-ui | activity | `~.ui.doc.DocumentationActivity` | true | - | - | - |
 | B-ui | activity | `~.ui.edit.EditActivity` | implicit-false | - | - | - |
@@ -77,7 +77,7 @@
 | B-ui | activity | `~.ui.shortcut.AppsIconSelectActivity` | implicit-false | - | - | - |
 | B-ui | activity | `~.ui.shortcut.ShortcutBackupActivity` | false | - | - | - |
 | B-ui | activity | `~.ui.shortcut.ShortcutCreateActivity` | implicit-false | - | - | - |
-| B-ui | activity | `~.ui.storage.BatchRenameHistoryActivity` | true | - | org.autojs.permission.PLUGIN | org.autojs.autojs6.action.RENAME_HISTORY |
+| B-ui | activity | `~.ui.storage.BatchRenameHistoryActivity` | true | - | com.taobao.idlefish.y.permission.PLUGIN | com.taobao.idlefish.y.action.RENAME_HISTORY |
 | B-ui | activity | `~.ui.storage.DiffActivity` | implicit-false | - | - | - |
 | B-ui | activity | `~.ui.storage.RevisionListActivity` | implicit-false | - | - | - |
 | B-ui | activity | `~.ui.storage.TrashActivity` | implicit-false | - | - | - |

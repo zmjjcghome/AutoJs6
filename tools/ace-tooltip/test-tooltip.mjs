@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const HOST_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 // The editor assets live in the separately checked out Ace editor plugin; keep legacy host layouts usable.
-const PROJECT_ROOT = process.env.AUTOJS6_ACE_EDITOR_ROOT
-  ? path.resolve(process.env.AUTOJS6_ACE_EDITOR_ROOT)
+const PROJECT_ROOT = process.env.IDLEFISH6_ACE_EDITOR_ROOT
+  ? path.resolve(process.env.IDLEFISH6_ACE_EDITOR_ROOT)
   : HOST_ROOT;
 const TOOLTIP_PATH = path.join(
   PROJECT_ROOT,
@@ -18,8 +18,8 @@ const TOOLTIP_PATH = path.join(
   "assets",
   "editor",
   "ace-builds-1.4.12",
-  "autojs6",
-  "autojs6_tooltip.js",
+  "idlefish6",
+  "idlefish6_tooltip.js",
 );
 
 function createElement(tagName) {
@@ -85,7 +85,7 @@ function createSandbox() {
 
 function runTooltip(sandbox) {
   vm.runInContext(fs.readFileSync(TOOLTIP_PATH, "utf8"), sandbox, { filename: TOOLTIP_PATH });
-  return sandbox.window.AutoJsAceTooltip;
+  return sandbox.window.IdlefishAceTooltip;
 }
 
 function createEditor() {
@@ -152,7 +152,7 @@ const rendered = tooltip.renderMarkdown([
   "```",
 ].join("\n"));
 
-assert(rendered.includes("autojs6_hover_tooltip_heading"), "Markdown heading should render");
+assert(rendered.includes("idlefish6_hover_tooltip_heading"), "Markdown heading should render");
 assert(rendered.includes("<li>uses <code>code</code></li>"), "Markdown list and inline code should render");
 assert(rendered.includes("<strong>bold</strong>"), "Markdown bold should render");
 assert(rendered.includes("&lt;script&gt;alert(1)&lt;/script&gt;"), "Markdown renderer must escape HTML");

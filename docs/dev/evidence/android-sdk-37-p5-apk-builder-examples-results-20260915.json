@@ -19,7 +19,7 @@
     {
       "name": "host",
       "status": "PASS",
-      "detail": "host targetSdk 37 versionCode 5280; plugin 1.0.3+autojs6-6.8.0 kit autojs6-runtime-v6.8.0+5280-6da20f96975f5b38d4b7c2a8224f9a52f9c9108f-universal for host 5280"
+      "detail": "host targetSdk 37 versionCode 5280; plugin 1.0.3+idlefish6-6.8.0 kit idlefish6-runtime-v6.8.0+5280-6da20f96975f5b38d4b7c2a8224f9a52f9c9108f-universal for host 5280"
     },
     {
       "name": "produce",
@@ -49,7 +49,7 @@
         "size": 38153965,
         "sha256": "0dc11646d5347bad82666fcbf5eff3e8cb747007b030ec7a1d52ed8c3e9c45ea",
         "hasProject": true,
-        "package": "org.autojs.autojs6.sdk37.a11y",
+        "package": "com.taobao.idlefish.y.sdk37.a11y",
         "versionCode": 1,
         "versionName": "1.0",
         "compileSdk": 37,
@@ -65,7 +65,7 @@
         [
           "badging",
           true,
-          "package org.autojs.autojs6.sdk37.a11y, target 37, LAN permission True"
+          "package com.taobao.idlefish.y.sdk37.a11y, target 37, LAN permission True"
         ],
         [
           "install",
@@ -80,17 +80,17 @@
         [
           "launcher-activity",
           true,
-          "org.autojs.autojs6.sdk37.a11y/org.autojs.autojs.inrt.SplashActivity"
+          "com.taobao.idlefish.y.sdk37.a11y/com.taobao.idlefish.y.inrt.SplashActivity"
         ],
         [
           "launch",
           true,
-          "utojs6.sdk37.a11y/org.autojs.autojs.inrt.SplashActivity }\nStatus: ok\nLaunchState: WARM\nActivity: org.autojs.autojs6.sdk37.a11y/org.autojs.autojs.inrt.LogActivity\nTotalTime: 992\nWaitTime: 1007\nComplete"
+          "utojs6.sdk37.a11y/com.taobao.idlefish.y.inrt.SplashActivity }\nStatus: ok\nLaunchState: WARM\nActivity: com.taobao.idlefish.y.sdk37.a11y/com.taobao.idlefish.y.inrt.LogActivity\nTotalTime: 992\nWaitTime: 1007\nComplete"
         ]
       ],
       "receipt": {
         "example": "a11y",
-        "package": "org.autojs.autojs6.sdk37.a11y",
+        "package": "com.taobao.idlefish.y.sdk37.a11y",
         "api": 37,
         "target": 37,
         "checks": [
@@ -173,7 +173,7 @@
         "size": 38153962,
         "sha256": "964ef5b7abf557069b710b42a868f5b4ad6138f3e8bfa4af27c43970e584d919",
         "hasProject": true,
-        "package": "org.autojs.autojs6.sdk37.ui",
+        "package": "com.taobao.idlefish.y.sdk37.ui",
         "versionCode": 1,
         "versionName": "1.0",
         "compileSdk": 37,
@@ -189,7 +189,7 @@
         [
           "badging",
           true,
-          "package org.autojs.autojs6.sdk37.ui, target 37, LAN permission True"
+          "package com.taobao.idlefish.y.sdk37.ui, target 37, LAN permission True"
         ],
         [
           "install",
@@ -199,12 +199,12 @@
         [
           "launcher-activity",
           true,
-          "org.autojs.autojs6.sdk37.ui/org.autojs.autojs.inrt.SplashActivity"
+          "com.taobao.idlefish.y.sdk37.ui/com.taobao.idlefish.y.inrt.SplashActivity"
         ],
         [
           "launch",
           true,
-          "utojs6.sdk37.ui/org.autojs.autojs.inrt.SplashActivity }\nStatus: ok\nLaunchState: COLD\nActivity: org.autojs.autojs6.sdk37.ui/org.autojs.autojs.inrt.SplashActivity\nTotalTime: 1072\nWaitTime: 1084\nComplete"
+          "utojs6.sdk37.ui/com.taobao.idlefish.y.inrt.SplashActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.taobao.idlefish.y.sdk37.ui/com.taobao.idlefish.y.inrt.SplashActivity\nTotalTime: 1072\nWaitTime: 1084\nComplete"
         ],
         [
           "ui-predictive-back-finishes-activity",
@@ -214,7 +214,7 @@
       ],
       "receipt": {
         "example": "ui",
-        "package": "org.autojs.autojs6.sdk37.ui",
+        "package": "com.taobao.idlefish.y.sdk37.ui",
         "api": 37,
         "target": 37,
         "checks": [
@@ -296,7 +296,7 @@
         "size": 38154031,
         "sha256": "ce04ffa4a6eb6f59b95ed97acc9372fa6828b79b2390d889ad3e91e743d7d953",
         "hasProject": true,
-        "package": "org.autojs.autojs6.sdk37.timer",
+        "package": "com.taobao.idlefish.y.sdk37.timer",
         "versionCode": 1,
         "versionName": "1.0",
         "compileSdk": 37,
@@ -312,7 +312,7 @@
         [
           "badging",
           true,
-          "package org.autojs.autojs6.sdk37.timer, target 37, LAN permission True"
+          "package com.taobao.idlefish.y.sdk37.timer, target 37, LAN permission True"
         ],
         [
           "install",
@@ -322,12 +322,12 @@
         [
           "launcher-activity",
           true,
-          "org.autojs.autojs6.sdk37.timer/org.autojs.autojs.inrt.SplashActivity"
+          "com.taobao.idlefish.y.sdk37.timer/com.taobao.idlefish.y.inrt.SplashActivity"
         ],
         [
           "launch",
           true,
-          "s6.sdk37.timer/org.autojs.autojs.inrt.SplashActivity }\nStatus: ok\nLaunchState: COLD\nActivity: org.autojs.autojs6.sdk37.timer/org.autojs.autojs.inrt.SplashActivity\nTotalTime: 721\nWaitTime: 739\nComplete"
+          "s6.sdk37.timer/com.taobao.idlefish.y.inrt.SplashActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.taobao.idlefish.y.sdk37.timer/com.taobao.idlefish.y.inrt.SplashActivity\nTotalTime: 721\nWaitTime: 739\nComplete"
         ],
         [
           "timed-task-fired",
@@ -343,7 +343,7 @@
       },
       "receipt": {
         "example": "timer",
-        "package": "org.autojs.autojs6.sdk37.timer",
+        "package": "com.taobao.idlefish.y.sdk37.timer",
         "api": 37,
         "target": 37,
         "checks": [
@@ -420,18 +420,18 @@
       }
     }
   },
-  "pluginVersion": "1.0.3+autojs6-6.8.0",
+  "pluginVersion": "1.0.3+idlefish6-6.8.0",
   "runtimeKit": {
-    "runtimeKitId": "autojs6-runtime-v6.8.0+5280-6da20f96975f5b38d4b7c2a8224f9a52f9c9108f-universal",
+    "runtimeKitId": "idlefish6-runtime-v6.8.0+5280-6da20f96975f5b38d4b7c2a8224f9a52f9c9108f-universal",
     "host": {
-      "packageName": "org.autojs.autojs6",
+      "packageName": "com.taobao.idlefish.y",
       "versionName": "6.8.0",
       "versionCode": 5280,
       "gitSha": "6da20f96975f5b38d4b7c2a8224f9a52f9c9108f"
     },
     "template": {
       "fileName": "template.apk",
-      "packageName": "org.autojs.autojs6.inrt",
+      "packageName": "com.taobao.idlefish.y.inrt",
       "sha256": "0e906eee82f78d76baa1a57345cce701aac174e99cde5cbe36ddab4ce53a574f",
       "sizeBytes": 39179165,
       "variant": "inrt-universal",

@@ -3,10 +3,10 @@ override (red line 13), on a temporary AVD.
 
 Usage: py -3.12 -I -u tools/plugin-center/p11_app_update_check.py -s SERIAL --work DIR COMMAND [options]
 
-  make-fake --out FILE    an APK named like the host (org.autojs.autojs6, versionCode 999999) signed with the debug keystore of
+  make-fake --out FILE    an APK named like the host (com.taobao.idlefish.y, versionCode 999999) signed with the debug keystore of
                           the SDK, so its certificate differs from the host's
   serve NAME=APK ...      local HTTP/1.1 server for the device (adb reverse), one JSON line per request in WORK/server.log. It
-                          answers /version.properties and /repos/p11/autojs6/releases/latest from WORK/config.json (re-read on
+                          answers /version.properties and /repos/p11/idlefish6/releases/latest from WORK/config.json (re-read on
                           every request) and the assets: /ok/NAME (Range honoured, If-Range ignored like GitHub's release
                           assets), /cut1/NAME (the first request without Range is cut at 40 %), /slow/NAME (as /ok/, at the
                           rate of the config), /reset (the cut happens again)
@@ -65,15 +65,15 @@ HOST = p1.HOST
 STORE = 'cache/app_update'
 OVERRIDE = 'files/app_update_source_override.json'
 TAG = 'AppUpdate'
-OWNER, REPO = 'p11', 'autojs6'
+OWNER, REPO = 'p11', 'idlefish6'
 CUT_FRACTION = 0.4
 INSTALLER_PACKAGES = ('com.google.android.packageinstaller', 'com.android.packageinstaller')
 POSITIVE = 'md_buttonDefaultPositive'
 NEGATIVE = 'md_buttonDefaultNegative'
 
 OPEN_ABOUT_JS = """
-var ctx = org.autojs.autojs.app.GlobalAppContext.get();
-var About = ctx.getClassLoader().loadClass('org.autojs.autojs.ui.settings.AboutActivity');
+var ctx = com.taobao.idlefish.y.app.GlobalAppContext.get();
+var About = ctx.getClassLoader().loadClass('com.taobao.idlefish.y.ui.settings.AboutActivity');
 function about() {
     var a = runtime.app.getCurrentActivity();
     return a != null && a.getClass() == About ? a : null;
@@ -97,12 +97,12 @@ sleep(500);
 """
 
 SAVE_JS = OPEN_ABOUT_JS + """
-var Updates = org.autojs.autojs.network.update.AppUpdates.INSTANCE;
+var Updates = com.taobao.idlefish.y.network.update.AppUpdates.INSTANCE;
 var state = Updates.downloader(ctx).restore();
 if (state.getClass().getSimpleName() != 'Downloaded') throw new Error('No downloaded package: ' + state);
 for (var n = 0; n < 2; n++) {
     act.runOnUiThread(new java.lang.Runnable({ run: function () {
-        org.autojs.autojs.network.update.AppUpdateUi.INSTANCE.saveToDownload(act, state.getTarget(), state.getKey());
+        com.taobao.idlefish.y.network.update.AppUpdateUi.INSTANCE.saveToDownload(act, state.getTarget(), state.getKey());
     } }));
     sleep(4000);
 }
@@ -111,15 +111,15 @@ for (var n = 0; n < 2; n++) {
 
 CHECK_DIALOG_JS = OPEN_ABOUT_JS + """
 act.runOnUiThread(new java.lang.Runnable({ run: function () {
-    new org.autojs.autojs.network.UpdateChecker.Builder(act)
-        .setPromptMode(org.autojs.autojs.network.UpdateChecker.PromptMode.DIALOG)
+    new com.taobao.idlefish.y.network.UpdateChecker.Builder(act)
+        .setPromptMode(com.taobao.idlefish.y.network.UpdateChecker.PromptMode.DIALOG)
         .setGitHubMainBranch('master').build().checkNow();
 } }));
 sleep(500);
 """
 
 PROBE_JS = """
-var ctx = org.autojs.autojs.app.GlobalAppContext.get();
+var ctx = com.taobao.idlefish.y.app.GlobalAppContext.get();
 var act = null;
 for (var i = 0; i < 50 && act == null; i++) {
     var a = runtime.app.getCurrentActivity();
@@ -260,7 +260,7 @@ def make_handler(files, work):
                 name = cfg['asset']
                 body, _, _, sha = files[name]
                 asset = {
-                    'name': 'autojs6-v%s-universal-p11.apk' % cfg['version'],
+                    'name': 'idlefish6-v%s-universal-p11.apk' % cfg['version'],
                     'size': len(body),
                     'content_type': 'application/vnd.android.package-archive',
                     'browser_download_url': 'http://127.0.0.1:%d/%s/%s' % (cfg['port'], cfg['route'], name),
@@ -674,7 +674,7 @@ def scenario_save(args):
     if not m:
         sys.exit('run scenario away first (a downloaded package is needed)')
     key = m.group(1)
-    name = 'autojs6-v%s-universal-p11.apk' % config(args)['version']
+    name = 'idlefish6-v%s-universal-p11.apk' % config(args)['version']
     base = name[:-4]
     paths = ['/sdcard/Download/%s' % name, '/sdcard/Download/%s (1).apk' % base]
     for path in paths:

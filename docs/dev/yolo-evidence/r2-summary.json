@@ -39,20 +39,20 @@
   },
   "apks": {
     "host": {
-      "path": "E:\\AutoJs6-Worktree-Yolo\\app\\build\\outputs\\apk\\app\\debug\\autojs6-v6.8.0-alpha7-arm64-v8a.apk",
+      "path": "E:\\Idlefish6-Worktree-Yolo\\app\\build\\outputs\\apk\\app\\debug\\idlefish6-v6.8.0-alpha7-arm64-v8a.apk",
       "sha256": "7e611b22828f0bde95b9f4c4884c51c34d6b31ab137512878d5cd4ccac331301",
       "signerSha256": "2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8",
       "modelFree": true
     },
     "provider": {
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Yolo-NCNN\\app\\build\\outputs\\apk\\debug\\autojs6-plugin-yolo-ncnn-v0.1.0-arm64-v8a.apk",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Yolo-NCNN\\app\\build\\outputs\\apk\\debug\\idlefish6-plugin-yolo-ncnn-v0.1.0-arm64-v8a.apk",
       "sha256": "a595a0521b7025b67e6fff87cdf99328cdd3b8192ecdfd918ed3627e38aeebf7",
       "signerSha256": "2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8",
       "modelFree": true,
       "nativeArm64": true
     },
     "instrumentation": {
-      "path": "E:\\AutoJs6-Worktree-Yolo\\app\\build\\outputs\\apk\\androidTest\\app\\debug\\app-app-debug-androidTest.apk",
+      "path": "E:\\Idlefish6-Worktree-Yolo\\app\\build\\outputs\\apk\\androidTest\\app\\debug\\app-app-debug-androidTest.apk",
       "sha256": "e9b298626c6b4ce1e4b46d7f75de73d64758cfe5a0d5bcf49d2408a1c2fa9717",
       "signerSha256": "2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8",
       "modelFree": true
@@ -82,7 +82,7 @@
   },
   "instrumentation": {
     "runner": "androidx.test.runner.AndroidJUnitRunner",
-    "class": "org.autojs.autojs.core.plugin.yolo.YoloRealProviderR2AndroidTest",
+    "class": "com.taobao.idlefish.y.core.plugin.yolo.YoloRealProviderR2AndroidTest",
     "method": "productionHostUsesRemoteBinderOwnsPfdAndReopensAfterIdempotentClose",
     "singleMethodOnly": true,
     "passedTests": 1
@@ -90,10 +90,10 @@
   "test": {
     "schemaVersion": 1,
     "status": "PASS",
-    "hostPackage": "org.autojs.autojs6",
-    "providerPackage": "io.github.supermonster003.autojs6.plugin.yolo.ncnn",
-    "testPackage": "org.autojs.autojs6.test",
-    "component": "io.github.supermonster003.autojs6.plugin.yolo.ncnn/io.github.supermonster003.autojs6.plugin.yolo.ncnn.provider.YoloProviderService",
+    "hostPackage": "com.taobao.idlefish.y",
+    "providerPackage": "io.github.supermonster003.idlefish6.plugin.yolo.ncnn",
+    "testPackage": "com.taobao.idlefish.y.test",
+    "component": "io.github.supermonster003.idlefish6.plugin.yolo.ncnn/io.github.supermonster003.idlefish6.plugin.yolo.ncnn.provider.YoloProviderService",
     "hostUid": 14587,
     "providerUid": 14588,
     "testUid": 14589,

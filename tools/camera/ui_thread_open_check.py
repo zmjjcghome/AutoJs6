@@ -72,8 +72,8 @@ import subprocess
 import sys
 import time
 
-HOST = "org.autojs.autojs6"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
+HOST = "com.taobao.idlefish.y"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
 DEVICE_DIR = "/sdcard/Download/aj6-prism-check"
 REPRO_RESULT = "/sdcard/Download/q44-result.txt"
 ALL_PHASES = "discovery,starve,fps,repro,a5,uiopen,uifail,uiclose,thread"

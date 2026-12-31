@@ -85,7 +85,7 @@ EDIT = "gallery.editAsync(D + '/a.png', {output: D + '/out/edited.png', format: 
 
 LOG_LINES = re.compile(r"wm_(task_to_front|new_intent|create_activity|finish_activity|destroy_activity|task_created|task_removed|set_resumed_activity|on_create_called|on_resume_called)"
                        r"|START u0|Background activity|BackgroundActivity|\[ASM\]|ActivityTaskManager.*(Abort|blocked)|GalleryPluginHost|ANR in|FATAL EXCEPTION")
-LOG_SCOPE = re.compile(r"maple|autojs6|GalleryPluginHost|ANR in|FATAL EXCEPTION|\[ASM\]")
+LOG_SCOPE = re.compile(r"maple|idlefish6|GalleryPluginHost|ANR in|FATAL EXCEPTION|\[ASM\]")
 
 
 def table(rounds, left, delay):

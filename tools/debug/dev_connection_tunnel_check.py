@@ -5,7 +5,7 @@ way the VS Code extension will reach it (roadmap P2.4, T105, T106; protocol: doc
 Usage:
   py -3.12 -I tools/debug/dev_connection_tunnel_check.py SERIAL [--prepare-plugin] [--keep-server]
 
-Needs a debuggable AutoJs6 (run-as) with 3-Probe Debugger installed and authorized. `--prepare-plugin` opens the plugin
+Needs a debuggable Idlefish6 (run-as) with 3-Probe Debugger installed and authorized. `--prepare-plugin` opens the plugin
 once (activation) and enables it in Plugin Center for the run, then puts the enable choice back; without it the plugin
 has to be activated and enabled already.
 
@@ -33,9 +33,9 @@ import subprocess
 import sys
 import time
 
-PKG = 'org.autojs.autojs6'
-PLUGIN_PKG = 'io.github.supermonster003.autojs6.plugin.three.probe.debugger'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+PLUGIN_PKG = 'io.github.supermonster003.idlefish6.plugin.three.probe.debugger'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 SERVER_PORT = 7347
 HELPER_SCRIPT = 'files/probe-p24-helper.js'
 MARKER = 'AJ6P24'
@@ -45,15 +45,15 @@ HELPER = """
 let mode = '%MODE%';
 let marker = '%MARKER%';
 let plugin = '%PLUGIN%';
-let owner = org.autojs.autojs.app.tool.DebugAdapterOwner.Companion.get(context);
+let owner = com.taobao.idlefish.y.app.tool.DebugAdapterOwner.Companion.get(context);
 function debugState() {
     let status = owner.status();
     let state = status == null ? null : status.getString('statusState');
     return state == null ? 'stopped' : String(state);
 }
-// AutoJs.devPluginService is internal (its getter name carries the module suffix), so find it by prefix.
+// Idlefish.devPluginService is internal (its getter name carries the module suffix), so find it by prefix.
 function devService() {
-    let host = org.autojs.autojs.AutoJs.getInstance();
+    let host = com.taobao.idlefish.y.Idlefish.getInstance();
     let getters = host.getClass().getMethods();
     for (let i = 0; i < getters.length; i++) {
         if (String(getters[i].getName()).indexOf('getDevPluginService') === 0) return getters[i].invoke(host);
@@ -94,7 +94,7 @@ if (mode === 'status') {
     svc.setServerSocketNormallyClosed(mode.substring(12) === 'true');
     console.log(marker + ' server stopped listening=' + svc.isServerSocketConnected());
 } else if (mode === 'plugin-enable' || mode.indexOf('plugin-restore:') === 0) {
-    let store = org.autojs.autojs.core.plugin.center.PluginEnableStore.INSTANCE;
+    let store = com.taobao.idlefish.y.core.plugin.center.PluginEnableStore.INSTANCE;
     let prefs = context.getSharedPreferences('plugin_center_enable_state', 0);
     let key = 'key_$_enabled_plugin_$_' + plugin;
     if (mode === 'plugin-enable') {
@@ -330,7 +330,7 @@ def tunnel_round_trip(peer):
 
     peer.dap_frame({'kind': 'open', 'clientName': '3-probe P2.4 check'})
     dap = Dap(peer)
-    seq = dap.send('initialize', {'clientID': 'p24-check', 'clientName': '3-probe P2.4 check', 'adapterID': 'autojs6',
+    seq = dap.send('initialize', {'clientID': 'p24-check', 'clientName': '3-probe P2.4 check', 'adapterID': 'idlefish6',
                                   'linesStartAt1': True, 'columnsStartAt1': True, 'pathFormat': 'path',
                                   'supportsVariableType': True})
     response = dap.response(seq)

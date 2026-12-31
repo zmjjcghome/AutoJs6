@@ -2,7 +2,7 @@
 
 3-Paper PDF roadmap P1.5. The host answers the `pdf` module of the Node and Bun bridges with the method table, argument
 rules, outputs and per-script service of Rhino's `pdf` (P1.3, P1.4). This document records the host contract as of the
-P1.5 commit. The JavaScript facades (`autojs6:pdf`, `$autojs.pdf`, Bun `host.pdf`), their declarations and the device
+P1.5 commit. The JavaScript facades (`idlefish6:pdf`, `$idlefish.pdf`, Bun `host.pdf`), their declarations and the device
 acceptance belong to the Node / Bun Runtime repositories and the integration card; they are not part of this change.
 
 ## Pieces
@@ -37,7 +37,7 @@ The family uses the generic operation client of `RuntimeOperationClients`:
 
 Event types: `resolve` (the answer), `reject` (`{ code, message }`, the `PdfErrorCodes` of Rhino's `PdfError`),
 `progress` (`{ opId, percent, stage, current, total }`, the object of Rhino's `onProgress`; OCR pages have stage `ocr`)
-and, for `view`, `event`. A failure of the bridge call itself carries `ERR_AUTOJS6_PDF_<code>`. Progress events are
+and, for `view`, `event`. A failure of the bridge call itself carries `ERR_IDLEFISH6_PDF_<code>`. Progress events are
 dropped while 1024 events of the operation are undrained (`MAX_PENDING_EVENTS`); there is no default timeout (Q7). The
 Node and Bun facades turn `signal` and `timeoutMs` (3-Paper board Q93 C) into `cancel` on their side; the bridge never
 sees either option.

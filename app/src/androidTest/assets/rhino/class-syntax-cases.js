@@ -191,8 +191,8 @@ var rhinoClassCases = (function () {
     // array destructuring uses as well; an array-like object without Symbol.iterator is a TypeError there.
     // zh-CN: Rhino 路线图附录 C Q29: 宿主交给脚本的集合都走迭代器协议 (数组解构同样如此); 没有 Symbol.iterator 的类数组对象在这里报 TypeError.
     add('hostCollections', 'all iterable|TypeError|TypeError|1', function () {
-        var UiObjectCollection = Packages.org.autojs.autojs.core.automator.UiObjectCollection;
-        var MatchingResult = Packages.org.autojs.autojs.runtime.api.modules.images.MatchingResult;
+        var UiObjectCollection = Packages.com.taobao.idlefish.y.core.automator.UiObjectCollection;
+        var MatchingResult = Packages.com.taobao.idlefish.y.runtime.api.modules.images.MatchingResult;
         var nodes = new java.util.ArrayList(), javaSet = new java.util.LinkedHashSet(), javaMap = new java.util.LinkedHashMap();
         nodes.add(null);
         nodes.add(null);
@@ -262,7 +262,7 @@ var rhinoClassCases = (function () {
         var file = fixture(FIXTURE_DEX, '.dex');
         try {
             runtime.loadDex(file.getPath());
-            return greeter(Packages.org.autojs.rhino.fixture.RhinoClassDexFixture, 'dex');
+            return greeter(Packages.com.taobao.idlefish.y.rhino.fixture.RhinoClassDexFixture, 'dex');
         } finally {
             file.delete();
         }
@@ -270,7 +270,7 @@ var rhinoClassCases = (function () {
 
     // Without D8 (an app packaged without "Runtime DEX compilation") runtime.loadJar refuses a jar of class files with the
     // error that names it. zh-CN: 没有 D8 时 (未勾选 "运行时 DEX 编译" 的打包应用) runtime.loadJar 拒绝含 class 文件的 jar, 错误中给出该文件.
-    var D8 = Packages.org.autojs.autojs.rhino.ClassFileDexer.isD8Available();
+    var D8 = Packages.com.taobao.idlefish.y.rhino.ClassFileDexer.isD8Available();
     var REFUSED = 'refused: no runtime DEX compilation';
 
     function loadJarOrRefusal(file, base, name) {
@@ -278,7 +278,7 @@ var rhinoClassCases = (function () {
             runtime.loadJar(file.getPath());
         } catch (e) {
             var cause = e.javaException && e.javaException.getCause();
-            if (!D8 && cause instanceof Packages.org.autojs.autojs.rhino.RuntimeDexCompilationUnavailableException
+            if (!D8 && cause instanceof Packages.com.taobao.idlefish.y.rhino.RuntimeDexCompilationUnavailableException
                 && String(cause.getMessage()).indexOf(String(file.getPath())) >= 0) {
                 return REFUSED;
             }
@@ -290,7 +290,7 @@ var rhinoClassCases = (function () {
     add('extendsClassFromLoadJar', D8 ? '[hello jar!]|guarded jar|true|true' : REFUSED, function () {
         var file = fixture(FIXTURE_JAR, '.jar');
         try {
-            return loadJarOrRefusal(file, function () { return Packages.org.autojs.rhino.fixture.RhinoClassJarFixture; }, 'jar');
+            return loadJarOrRefusal(file, function () { return Packages.com.taobao.idlefish.y.rhino.fixture.RhinoClassJarFixture; }, 'jar');
         } finally {
             file.delete();
         }
@@ -299,7 +299,7 @@ var rhinoClassCases = (function () {
     add('extendsJava8ClassFromLoadJar', D8 ? '[hello java8!]|guarded java8|true|true' : REFUSED, function () {
         var file = fixture(FIXTURE_JAR_JAVA8, '.jar');
         try {
-            return loadJarOrRefusal(file, function () { return Packages.org.autojs.rhino.fixture.RhinoClassJava8Fixture; }, 'java8');
+            return loadJarOrRefusal(file, function () { return Packages.com.taobao.idlefish.y.rhino.fixture.RhinoClassJava8Fixture; }, 'java8');
         } finally {
             file.delete();
         }

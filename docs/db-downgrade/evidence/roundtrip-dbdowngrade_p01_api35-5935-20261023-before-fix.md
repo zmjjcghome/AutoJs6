@@ -4,7 +4,7 @@
 - 脚本: `tools/db-downgrade/roundtrip.py` (ROADMAP P0.3, T6); 代码版本 TimedTask 5 / IntentTask 4
 - 每节一次运行, 只记通过 / 失败与关键数值 (R4)
 
-## 18:49:31 make-future org.autojs.autojs6 PASS
+## 18:49:31 make-future com.taobao.idlefish.y PASS
 
 | 项 | 结果 | 数值 |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 | TimedTaskDatabase.db | PASS | user_version 5 -> 6, rows 3 (markers 3), future column True, future table True |
 | IntentTaskDatabase.db | PASS | user_version 4 -> 5, rows 2 (markers 2), future column True, future table True |
 
-## 18:50:41 check org.autojs.autojs6 FAIL
+## 18:50:41 check com.taobao.idlefish.y FAIL
 
 - 启动方式: launcher (monkey), 观察 60.0 s 后强停
 

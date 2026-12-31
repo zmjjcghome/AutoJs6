@@ -6,7 +6,7 @@ or a claim that Node/Bun implement every Rhino API.
 
 ## Delivered behavior
 
-- Node `autojs6:opencc` and Bun `host.opencc` are callable and provide `convert` plus
+- Node `idlefish6:opencc` and Bun `host.opencc` are callable and provide `convert` plus
   all 32 named conversions. Native conversions, aliases and composite chains use
   the installed OpenCC provider and the host's shared conversion plan. Empty text
   is valid, nullish text is rejected, and provider failures remain failures. The
@@ -39,7 +39,7 @@ or a claim that Node/Bun implement every Rhino API.
   Color detection offers diff/rgb/rgb+/hs/h/equal/oklab; searches use opaque pixels
   and per-channel RGB thresholds.
 
-Worker execution retains its documented `autojs6:bridge` parent-message route.
+Worker execution retains its documented `idlefish6:bridge` parent-message route.
 It does not automatically gain the main-thread high-level modules. Native Node CLI
 processes also do not automatically receive the script bootstrap.
 

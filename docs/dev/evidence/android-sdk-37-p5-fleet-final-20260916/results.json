@@ -18,9 +18,9 @@
       "head": "861e084c3aba178e94d6349804a1ab3fe4d486ab",
       "workspaceClean": true,
       "serial": "emulator-5568",
-      "debugApk": "app\\build\\outputs\\apk\\debug\\autojs6-plugin-nodejs-runtime-v1.5.3-universal.apk",
+      "debugApk": "app\\build\\outputs\\apk\\debug\\idlefish6-plugin-nodejs-runtime-v1.5.3-universal.apk",
       "debugApkSha256": "a053fb1f3ff6aaf15155e05bd63b89ec052bf3ab962fd61c5a86aedd37a17cbd",
-      "releaseApk": "app\\build\\outputs\\apk\\release\\autojs6-plugin-nodejs-runtime-v1.5.3-universal.apk",
+      "releaseApk": "app\\build\\outputs\\apk\\release\\idlefish6-plugin-nodejs-runtime-v1.5.3-universal.apk",
       "releaseApkSha256": "78da6daf7b507c8d1c9491bfe82ff0ae1790d48a9b024c4361f4bd08c467fc40",
       "buildLog": "NodeJs-Runtime-build.log",
       "releaseLog": "NodeJs-Runtime-head-release.log",
@@ -55,7 +55,7 @@
         "runnerCount": 19,
         "passed": 18,
         "conditionalSkips": [
-          "io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest#cachedPageSizeRefusalFollowsLocaleInPrewarmInfoAndRun"
+          "io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest#cachedPageSizeRefusalFollowsLocaleInPrewarmInfoAndRun"
         ],
         "excludedClassesOrMethods": []
       },
@@ -80,9 +80,9 @@
       "head": "808e716394f545e35e33aaf08dd0d62829390821",
       "workspaceClean": true,
       "serial": "emulator-5568",
-      "debugApk": "app\\build\\outputs\\apk\\debug\\autojs6-plugin-python-runtime-v0.5.4-universal.apk",
+      "debugApk": "app\\build\\outputs\\apk\\debug\\idlefish6-plugin-python-runtime-v0.5.4-universal.apk",
       "debugApkSha256": "bc378a3c857b3d23621494a306b248e5578d57eb4e82384fe7e4e4b6c860f218",
-      "releaseApk": "app\\build\\outputs\\apk\\release\\autojs6-plugin-python-runtime-v0.5.4-universal.apk",
+      "releaseApk": "app\\build\\outputs\\apk\\release\\idlefish6-plugin-python-runtime-v0.5.4-universal.apk",
       "releaseApkSha256": "572c303d3462fa1fa3bed2b0a75ae754332242c0928c3024d4a944ec15b2dc4d",
       "buildLog": "Python-Runtime-head-build.log",
       "releaseLog": "Python-Runtime-head-build.log",
@@ -106,9 +106,9 @@
       "head": "d4c37966b149f584f5a61f840b20ef2b270f5ee5",
       "workspaceClean": true,
       "serial": "emulator-5568",
-      "debugApk": "app\\build\\outputs\\apk\\debug\\autojs6-plugin-mcp-server-v1.0.2.apk",
+      "debugApk": "app\\build\\outputs\\apk\\debug\\idlefish6-plugin-mcp-server-v1.0.2.apk",
       "debugApkSha256": "5be662a94697ccb385e7165e61588d85cd29df51006f27dfb392eda08f38acf5",
-      "releaseApk": "app\\build\\outputs\\apk\\release\\autojs6-plugin-mcp-server-v1.0.2.apk",
+      "releaseApk": "app\\build\\outputs\\apk\\release\\idlefish6-plugin-mcp-server-v1.0.2.apk",
       "releaseApkSha256": "f275e024215371b24b8a076944fb4f7eb483fc286ff2a8400b9a7272d0ece928",
       "buildLog": "MCP-Server-build.log",
       "releaseLog": "MCP-Server-build.log",
@@ -117,7 +117,7 @@
         "runnerCount": 36,
         "passed": 35,
         "conditionalSkips": [
-          "io.github.supermonster003.autojs6.plugin.mcp.server.McpServerLifecycleTest#killListenerProcess"
+          "io.github.supermonster003.idlefish6.plugin.mcp.server.McpServerLifecycleTest#killListenerProcess"
         ],
         "excludedClassesOrMethods": []
       },
@@ -168,9 +168,9 @@
       "head": "5cabf8bbb790829dcfe814699fad2bffcacebae3",
       "workspaceClean": true,
       "serial": "emulator-5568",
-      "debugApk": "app\\build\\outputs\\apk\\debug\\autojs6-plugin-three-ember-player-v3.1.2.apk",
+      "debugApk": "app\\build\\outputs\\apk\\debug\\idlefish6-plugin-three-ember-player-v3.1.2.apk",
       "debugApkSha256": "a347ccb978af94fd94ba4152c1ecf95766c51ef3011a2d8f4065770a9c29ff90",
-      "releaseApk": "app\\build\\outputs\\apk\\release\\autojs6-plugin-three-ember-player-v3.1.2.apk",
+      "releaseApk": "app\\build\\outputs\\apk\\release\\idlefish6-plugin-three-ember-player-v3.1.2.apk",
       "releaseApkSha256": "86592fb8412b3d65a9e4f84ae062f0d3ca8de1955f04bc8e698363c91f219702",
       "buildLog": "Three-Ember-Player-build.log",
       "releaseLog": "Three-Ember-Player-head-release.log",
@@ -194,9 +194,9 @@
       "head": "cf1ed3d6489b9d38692fd6026b1a6f207f2f8093",
       "workspaceClean": true,
       "serial": "emulator-5568",
-      "debugApk": "app\\build\\outputs\\apk\\debug\\autojs6-plugin-three-terra-player-v1.6.2.apk",
+      "debugApk": "app\\build\\outputs\\apk\\debug\\idlefish6-plugin-three-terra-player-v1.6.2.apk",
       "debugApkSha256": "f1269d53d3b2dfffc73d3bb68811f2c9e848f4d3da5ef1561356faf0f6b853f4",
-      "releaseApk": "app\\build\\outputs\\apk\\release\\autojs6-plugin-three-terra-player-v1.6.2.apk",
+      "releaseApk": "app\\build\\outputs\\apk\\release\\idlefish6-plugin-three-terra-player-v1.6.2.apk",
       "releaseApkSha256": "04711968b9816df0c9e14ee335bc555b88f6f67e1960be48b943a7f4074954a8",
       "buildLog": "Three-Terra-Player-build.log",
       "releaseLog": "Three-Terra-Player-head-release.log",
@@ -220,9 +220,9 @@
       "head": "48a1b59d78056e7eaa3d3b8a2a333a3e2232365a",
       "workspaceClean": true,
       "serial": "emulator-5566",
-      "debugApk": "app\\build\\outputs\\apk\\debug\\autojs6-plugin-three-stone-ai-v1.1.4-x86_64.apk",
+      "debugApk": "app\\build\\outputs\\apk\\debug\\idlefish6-plugin-three-stone-ai-v1.1.4-x86_64.apk",
       "debugApkSha256": "023a2436fb598b23e16e76c6f672a8dfd5ee9129a7b2db96294e57817480b883",
-      "releaseApk": "app\\build\\outputs\\apk\\release\\autojs6-plugin-three-stone-ai-v1.1.4-universal.apk",
+      "releaseApk": "app\\build\\outputs\\apk\\release\\idlefish6-plugin-three-stone-ai-v1.1.4-universal.apk",
       "releaseApkSha256": "037bf22552334733766d6daf0424916f22e4c0c32f1e8c599ce7c3273c05eacd",
       "buildLog": "Three-Stone-AI-build.log",
       "releaseLog": "Three-Stone-AI-head-release.log",
@@ -278,10 +278,10 @@
       "runnerCount": 9,
       "passed": 5,
       "conditionalSkips": [
-        "io.github.supermonster003.autojs6.plugin.opencc.OpenccDocumentationScreenshotTest#capturePopulatedStandaloneScreen",
-        "io.github.supermonster003.autojs6.plugin.opencc.OpenccEntryResourceTest#firstEntryConversionUsesOnlyTheVerifiedEmbeddedResource",
-        "io.github.supermonster003.autojs6.plugin.opencc.OpenccPerformanceBenchmarkTest#measureSelectedEngineAndPhase",
-        "io.github.supermonster003.autojs6.plugin.opencc.OpenccResourceRestartTest#verifiedArchiveIsReusedAcrossARealProcessRestart"
+        "io.github.supermonster003.idlefish6.plugin.opencc.OpenccDocumentationScreenshotTest#capturePopulatedStandaloneScreen",
+        "io.github.supermonster003.idlefish6.plugin.opencc.OpenccEntryResourceTest#firstEntryConversionUsesOnlyTheVerifiedEmbeddedResource",
+        "io.github.supermonster003.idlefish6.plugin.opencc.OpenccPerformanceBenchmarkTest#measureSelectedEngineAndPhase",
+        "io.github.supermonster003.idlefish6.plugin.opencc.OpenccResourceRestartTest#verifiedArchiveIsReusedAcrossARealProcessRestart"
       ],
       "excludedClassesOrMethods": []
     },

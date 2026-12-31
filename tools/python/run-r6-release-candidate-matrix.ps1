@@ -52,30 +52,30 @@ $PSNativeCommandUseErrorActionPreference = $false
 # This is the single R6-P3 concentrated diagnostic runner. It deliberately emits only
 # PARTIAL_DIAGNOSTIC or BLOCKED. It cannot write the final release receipt: the independent final
 # verifier and declared-ABI coverage aggregation remain separate, explicit prerequisites.
-$hostPackage = 'org.autojs.autojs6'
-$hostTestPackage = 'org.autojs.autojs6.test'
-$pluginPackage = 'io.github.supermonster003.autojs6.plugin.python.runtime'
-$consumerPackage = 'org.autojs.plugin.python.runtime.consumer'
-$consumerTestPackage = 'org.autojs.plugin.python.runtime.consumer.test'
+$hostPackage = 'com.taobao.idlefish.y'
+$hostTestPackage = 'com.taobao.idlefish.y.test'
+$pluginPackage = 'io.github.supermonster003.idlefish6.plugin.python.runtime'
+$consumerPackage = 'com.taobao.idlefish.y.plugin.python.runtime.consumer'
+$consumerTestPackage = 'com.taobao.idlefish.y.plugin.python.runtime.consumer.test'
 $hostRunner = "$hostTestPackage/androidx.test.runner.AndroidJUnitRunner"
 $consumerRunner = "$consumerTestPackage/androidx.test.runner.AndroidJUnitRunner"
 $availabilityTest =
-    'org.autojs.autojs.core.plugin.python.PythonRuntimeR6ProviderAvailabilityInstrumentationTest#' +
+    'com.taobao.idlefish.y.core.plugin.python.PythonRuntimeR6ProviderAvailabilityInstrumentationTest#' +
     'productionClientMatchesExplicitProviderAvailabilityPhase'
 $relayTest =
-    'org.autojs.autojs.core.plugin.python.PythonRuntimeR6SessionRelayInstrumentationTest#' +
+    'com.taobao.idlefish.y.core.plugin.python.PythonRuntimeR6SessionRelayInstrumentationTest#' +
     'alternateUidCannotMutateRelayedSessionAndOwnerStillCompletesExactlyOnce'
 $cancelRebindTest =
-    'org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginCancelRebindDiagnosticTest#' +
+    'com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginCancelRebindDiagnosticTest#' +
     'cancelAfterStartedKillsOldBinderThenExactRebindRunsFiniteRequestOnce'
 $timeoutRebindTest =
-    'org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginTimeoutRebindDiagnosticTest#' +
+    'com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginTimeoutRebindDiagnosticTest#' +
     'providerTimeoutFailsBeforeOldBinderDeathThenExactRebindRunsFiniteRequest'
 $sameSignerTest =
-    'org.autojs.plugin.python.runtime.consumer.PythonRuntimeSameSignerDifferentUidAndroidTest#' +
+    'com.taobao.idlefish.y.plugin.python.runtime.consumer.PythonRuntimeSameSignerDifferentUidAndroidTest#' +
     'sameSignerDifferentUidIsRejectedAtEveryProviderEntry'
 $differentSignerTest =
-    'org.autojs.plugin.python.runtime.consumer.PythonRuntimeSameSignerDifferentUidAndroidTest#' +
+    'com.taobao.idlefish.y.plugin.python.runtime.consumer.PythonRuntimeSameSignerDifferentUidAndroidTest#' +
     'differentSignerCannotAcquirePluginPermissionOrBindProvider'
 
 if (-not $ConfirmDeviceMutation) {
@@ -492,7 +492,7 @@ function Invoke-OneInstrumentation {
 function Invoke-Availability {
     param([Parameter(Mandatory)] [ValidateSet('MISSING', 'DISABLED', 'AVAILABLE')] [string] $Expected)
     Invoke-OneInstrumentation -Runner $hostRunner -Test $availabilityTest -Extras @{
-        'autojs.python.r6.providerAvailability.expected' = $Expected
+        'idlefish.python.r6.providerAvailability.expected' = $Expected
     }
 }
 
@@ -526,13 +526,13 @@ $artifactInputs = @(
     [pscustomobject]@{ Label='different-signer consumer androidTest'; Path=(Resolve-ExactFile $DifferentSignerConsumerTestApk 'DifferentSignerConsumerTestApk'); Sha256=$DifferentSignerConsumerTestSha256; Package=$consumerTestPackage; Signer=$DifferentSignerSha256; AbiMode='NONE'; FileName='different-consumer-test.apk' }
 )
 
-$temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) ("autojs6-python-r6-p3-" + [Guid]::NewGuid().ToString('N'))
+$temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) ("idlefish6-python-r6-p3-" + [Guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $temporaryRoot -ErrorAction Stop
 $script:TemporaryRoot = (Resolve-Path -LiteralPath $temporaryRoot).ProviderPath
 $serialDigest = [Convert]::ToHexString(
     [Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($Serial))
 ).ToLowerInvariant()
-$mutex = [Threading.Mutex]::new($false, "Global\AutoJs6PythonR6P3_$serialDigest")
+$mutex = [Threading.Mutex]::new($false, "Global\Idlefish6PythonR6P3_$serialDigest")
 $mutexOwned = $false
 $initialAbsenceVerified = $false
 $runError = $null
@@ -606,13 +606,13 @@ try {
     Invoke-Availability -Expected 'AVAILABLE'
 
     Invoke-OneInstrumentation -Runner $hostRunner -Test $cancelRebindTest -Extras @{
-        'autojs.python.r2.cancelRebind.enabled' = 'true'
+        'idlefish.python.r2.cancelRebind.enabled' = 'true'
     }
     Invoke-OneInstrumentation -Runner $hostRunner -Test $timeoutRebindTest -Extras @{
-        'autojs.python.r2.timeoutRebind.enabled' = 'true'
+        'idlefish.python.r2.timeoutRebind.enabled' = 'true'
     }
     Invoke-OneInstrumentation -Runner $hostRunner -Test $relayTest -Extras @{
-        'autojs.python.r6.sessionRelay.enabled' = 'true'
+        'idlefish.python.r6.sessionRelay.enabled' = 'true'
     }
     Invoke-OneInstrumentation -Runner $consumerRunner -Test $sameSignerTest
 

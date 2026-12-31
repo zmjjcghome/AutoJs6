@@ -6,9 +6,9 @@
 
 ### 1.1 数据源与命令
 
-- 读 JSON: `script-modules.json`, 由 `./gradlew :app:kspAppDebugKotlin` 生成, 路径 `app/build/generated/ksp/appDebug/resources/autojs6/script-modules.json` (= `extract_exports.DEFAULT_METADATA`). 本机共享 checkout 耗时: 热缓存 UP-TO-DATE 15 s, 只强制重跑 KSP 任务 (`--rerun --max-workers=2`) 30 s, 495 个任务, 产物与重跑前逐字节相同; augment 隔离克隆热缓存 105 s; CI 冷缓存估 4-8 min.
+- 读 JSON: `script-modules.json`, 由 `./gradlew :app:kspAppDebugKotlin` 生成, 路径 `app/build/generated/ksp/appDebug/resources/idlefish6/script-modules.json` (= `extract_exports.DEFAULT_METADATA`). 本机共享 checkout 耗时: 热缓存 UP-TO-DATE 15 s, 只强制重跑 KSP 任务 (`--rerun --max-workers=2`) 30 s, 495 个任务, 产物与重跑前逐字节相同; augment 隔离克隆热缓存 105 s; CI 冷缓存估 4-8 min.
 - 读 Kotlin: `extract_exports.py` 的旧包注册解析器 (`runtime/api/augment` + `ScriptRuntime.kt`).
-- 门禁: `python tools/api-coverage/check.py [--source auto|ksp|kotlin] [--metadata <json>]` (`--source` 由本条目新增; 默认 auto, 文件存在时读 JSON; CI 用 `--source ksp`, 文件缺失即失败, 不再静默回退). Ace 检查用环境变量 `AUTOJS6_ACE_EDITOR_ROOT` 或同级 `AutoJs6-Plugin-Ace-Editor`. 本机全量含 Ace 约 26-30 s.
+- 门禁: `python tools/api-coverage/check.py [--source auto|ksp|kotlin] [--metadata <json>]` (`--source` 由本条目新增; 默认 auto, 文件存在时读 JSON; CI 用 `--source ksp`, 文件缺失即失败, 不再静默回退). Ace 检查用环境变量 `IDLEFISH6_ACE_EDITOR_ROOT` 或同级 `Idlefish6-Plugin-Ace-Editor`. 本机全量含 Ace 约 26-30 s.
 - 两条路径的差异: `python tools/api-coverage/extract_exports.py --compare-kotlin`.
 
 ### 1.2 基线数字
@@ -37,9 +37,9 @@
 
 ### 1.3 Ace 静态索引失败 9 条
 
-- 条目: `$memory`, `memory`, `memory.collect` / `dumpHeap` / `retained` / `snapshot` / `watch`, `settings.categories` / `export`. 声明解析与 Ace 语义补全 (默认组 / 全组) 都通过, 只有静态补全 (`autojs6_indices.js`) 缺.
-- 原因: Ace 插件捆绑的声明已有 memory 与 settings.export / categories (最近一次 2.43.0 be022c2, 2.44.0 1a4e029), 但没有重新生成静态索引, 宿主 `tools/ace-completion/autojs6_indices.source.json` 也随之过期 (`generate-editor-assets.mjs --check` 报 source stale).
-- 修法: 按 `tools/ace-completion/README.md` 运行 `node tools/ace-completion/generate-editor-assets.mjs` (设 `AUTOJS6_ACE_EDITOR_ROOT`), 之后 `--check` 通过. 改动: Ace `autojs6_indices.js` / `types/lib.autojs6.d.ts` (Ace 017d031), 宿主 `autojs6_indices.source.json` (fc4559089). Ace 不改版本 (D14).
+- 条目: `$memory`, `memory`, `memory.collect` / `dumpHeap` / `retained` / `snapshot` / `watch`, `settings.categories` / `export`. 声明解析与 Ace 语义补全 (默认组 / 全组) 都通过, 只有静态补全 (`idlefish6_indices.js`) 缺.
+- 原因: Ace 插件捆绑的声明已有 memory 与 settings.export / categories (最近一次 2.43.0 be022c2, 2.44.0 1a4e029), 但没有重新生成静态索引, 宿主 `tools/ace-completion/idlefish6_indices.source.json` 也随之过期 (`generate-editor-assets.mjs --check` 报 source stale).
+- 修法: 按 `tools/ace-completion/README.md` 运行 `node tools/ace-completion/generate-editor-assets.mjs` (设 `IDLEFISH6_ACE_EDITOR_ROOT`), 之后 `--check` 通过. 改动: Ace `idlefish6_indices.js` / `types/lib.idlefish6.d.ts` (Ace 017d031), 宿主 `idlefish6_indices.source.json` (fc4559089). Ace 不改版本 (D14).
 
 ### 1.4 未解析注册 2 条 (只在读 Kotlin 时出现)
 
@@ -52,7 +52,7 @@
 ### 1.5 CI 工作流 (augment Q111)
 
 - 核对: `.github/workflows/api-coverage.yml` 原本就运行含 Ace 的 `check.py` (未带 `--skip-ace`, 已 checkout Ace 仓库), 所以 9 条 Ace 失败在 CI 本就可见, 无需补 Ace 步骤. 原作业没有 Gradle 步骤, 只能走 Kotlin 回退.
-- 改动 (199d13444): check.py 之前加 JDK 21 (temurin) + Gradle 缓存 (照搬 android.yml, 缓存键限定宿主 checkout) 与 `run-gradle-ci.sh ./gradlew :app:kspAppDebugKotlin --no-daemon --build-cache` (1200 s 守护); `check.py --source ksp`; 作业 timeout 20 -> 30 min; 触发路径加 `app/src/main/java/org/autojs/autojs/runtime/api/modules/**` (KSP 模块源码, 与 `extract_exports.METADATA_INPUTS` 一致) 与 `build-logic/ksp-script-modules-*/**`; 上传产物加 `script-modules.json`. CI 有了 JSON 后, HostTransitionTests (JSON 须包含 Kotlin 注册的全部名称) 也会在 CI 运行, 之前因无 JSON 一直跳过.
+- 改动 (199d13444): check.py 之前加 JDK 21 (temurin) + Gradle 缓存 (照搬 android.yml, 缓存键限定宿主 checkout) 与 `run-gradle-ci.sh ./gradlew :app:kspAppDebugKotlin --no-daemon --build-cache` (1200 s 守护); `check.py --source ksp`; 作业 timeout 20 -> 30 min; 触发路径加 `app/src/main/java/com/taobao/idlefish/y/runtime/api/modules/**` (KSP 模块源码, 与 `extract_exports.METADATA_INPUTS` 一致) 与 `build-logic/ksp-script-modules-*/**`; 上传产物加 `script-modules.json`. CI 有了 JSON 后, HostTransitionTests (JSON 须包含 Kotlin 注册的全部名称) 也会在 CI 运行, 之前因无 JSON 一直跳过.
 - 校验: actionlint 1.7.12 通过; 本机 `:app:kspAppDebugKotlin` 产物路径与 check.py 读取路径一致 (1.1 节).
 - CI 改动未经远端验证, 待维护者推送后观察. 另: 该作业从 GitHub 默认分支 checkout 文档 / TS 声明 / Ace 等同级仓库; 本机 Ace / TS 声明 / 文档分别领先远端 53 / 54 / 4 个提交 (D6 不推送, 含本节的 Ace 017d031 与 memory / settings 声明), 推送前远端 CI 的 Ace 与文档检查结果会与本机不同.
 
@@ -60,8 +60,8 @@
 
 | 仓库 | 提交 | 内容 |
 |---|---|---|
-| Ace | 017d031 | 重新生成静态索引与 lib.autojs6.d.ts |
-| 宿主 | fc4559089 | 补全源 autojs6_indices.source.json |
+| Ace | 017d031 | 重新生成静态索引与 lib.idlefish6.d.ts |
+| 宿主 | fc4559089 | 补全源 idlefish6_indices.source.json |
 | 宿主 | 7c109f62f | 解析颜色表与 Compose 函数表, 清空 dynamicRegistrations, check.py --source, 单元测试 |
 | 宿主 | 199d13444 | CI 构建 script-modules.json (augment Q111) |
 | 宿主 | (本文件所在提交) | README 段落, 本基线文件, 总审计报告末行接管说明 |
@@ -230,7 +230,7 @@ no-dts 1 行: `WebSocket.()` (模块可调用, 实现 1-2; d.ts 的 WebSocket �
 
 ### 3.4 未纳入的返回类型与已知缺口
 
-- script-modules.json 里不在清单的宿主类 2 个: `MutableOkHttp` (http.__okhttp__, 内部导出) 与 `RootUtils.RootMode` (autojs.getRootMode, 枚举).
+- script-modules.json 里不在清单的宿主类 2 个: `MutableOkHttp` (http.__okhttp__, 内部导出) 与 `RootUtils.RootMode` (idlefish.getRootMode, 枚举).
 - 宿主外的类 16 个 (成员不枚举, 运行时列按 java-prototype 处理的候选): android NotificationChannel / Intent / ColorStateList / graphics.Point / Uri / View, androidx NotificationCompat.Builder, java File / Locale / ThreadPoolExecutor, okhttp3 OkHttpClient / Request, Rhino Synchronizer, OpenCV Point / Rect / Size.
 - 宿主外父类型的成员不计: UiObject (androidx AccessibilityNodeInfoCompat), Database (SQLiteOpenHelper), WebSocket (okhttp3.WebSocket), InjectableWebView / Client (WebView / WebViewClient), Mat (OpenCV Mat); RhinoPaint 不在清单 (3 个自有成员, 其余来自 android Paint, 没有导出的生产函数).
 - 嵌套句柄未列: MailClient.folder() 返回的文件夹对象 (`folderObject`), ai.agent (Augmentable 对象; 其 run() 返回的 AgentRun 已列). UiObjectCollection 与 AgentRun 没有导出行作为生产函数 (由 UiSelector / ai.agent 的成员产生).
@@ -251,7 +251,7 @@ no-dts 1 行: `WebSocket.()` (模块可调用, 实现 1-2; d.ts 的 WebSocket �
 
 ### 4.1 CI 工作流 (Q14 / Q16 (a), D16)
 
-- `.github/workflows/api-coverage.yml`: check.py 改为 `--source ksp --matrix --strict-arity`; 新增产物 `runtime-coverage-matrix` (runtime-matrix.json 与 summary.json, 整个报告目录仍在 `script-api-coverage`); 新增两步: "Check Ace runtime completion against the runtime matrix" (Ace 仓库 `generate-runtime-api-queries.mjs --check --host ../AutoJs6` 与 `verify-runtime-api-coverage.mjs --fresh`) 和 "Check runtime declaration digests" (TS 仓库 `sync-runtime-declarations.mjs --check --ace` 与 `verify-runtime-declarations.mjs <Ace 自带编译器> --ace`); 触发路径加 `docs/api-coverage/MATRIX.md`. actionlint 通过. 维护说明 (Node / Bun 改声明或宿主改导出后回宿主 `--write-matrix`, 覆盖入口变化时再在 Ace 重新生成查询清单) 写进 README "Runtime coverage matrix > In CI".
+- `.github/workflows/api-coverage.yml`: check.py 改为 `--source ksp --matrix --strict-arity`; 新增产物 `runtime-coverage-matrix` (runtime-matrix.json 与 summary.json, 整个报告目录仍在 `script-api-coverage`); 新增两步: "Check Ace runtime completion against the runtime matrix" (Ace 仓库 `generate-runtime-api-queries.mjs --check --host ../Idlefish6` 与 `verify-runtime-api-coverage.mjs --fresh`) 和 "Check runtime declaration digests" (TS 仓库 `sync-runtime-declarations.mjs --check --ace` 与 `verify-runtime-declarations.mjs <Ace 自带编译器> --ace`); 触发路径加 `docs/api-coverage/MATRIX.md`. actionlint 通过. 维护说明 (Node / Bun 改声明或宿主改导出后回宿主 `--write-matrix`, 覆盖入口变化时再在 Ace 重新生成查询清单) 写进 README "Runtime coverage matrix > In CI".
 - 本机按 CI 同参数验证 (宿主 HEAD 导出副本, 本机 KSP script-modules.json, 兄弟仓库本地 HEAD): check.py 退出码 0, failures 空, MATRIX.md current; arity match 1155 / fail 0 / wider 21 / narrower 39 / vararg 60 / no-dts 1 (`--strict-arity` 只拦 fail); Ace 清单 `--check` 通过, Ace 校验 3059 次查询 (其中矩阵 1887) 全部通过; TS `sync --check --ace` changed 0, `verify --ace` 79 份副本摘要一致. 宿主 Gradle 未运行 (沿用已有 KSP 输出).
 - 同日直接在工作区运行时 MATRIX.md 为 stale: selector 会话尚未提交的 `UiObjectActions.kt` 新增 performTooltipAction (UiObject / UiObjectCollection / UiSelector 各 +1, 返回对象成员 1356 -> 1359). 这类改动提交时要一并 `check.py --write-matrix` 提交 MATRIX.md, 本卡片未替它重生成.
 
@@ -265,13 +265,13 @@ no-dts 1 行: `WebSocket.()` (模块可调用, 实现 1-2; d.ts 的 WebSocket �
 
 ### 4.3 Ace 运行时查询 (D16)
 
-- `tools/ace-lsp/generate-runtime-api-queries.mjs` (Ace 仓库) 读宿主 `build/reports/api-coverage/runtime-matrix.json` (`--matrix` / `--host` / 环境变量 `AUTOJS6_RUNTIME_MATRIX`, 默认兄弟目录; 没有矩阵时说明生成方法并以退出码 2 结束), 写入库的 `tools/ace-lsp/runtime-api-queries.json`: Node main / Worker / Bun 列为 bridged / local-shim / capability-gated 的每一行都有查询, 入口取 Node 单元格的 module / member (另加 explicitGlobal 的 `$autojs.<module>` 入口) 与 Bun 单元格的 namespace / member, 别名行共用同一入口只查一次; `--check` 比对矩阵.
-- 数字: 矩阵 2724 行中覆盖行 759, 查询 1887 (Node main 676, Worker 502, `$autojs` 全局 186, Bun 523); `verify-runtime-api-coverage.mjs` 总查询 1172 -> 3059, 全部通过, 耗时约 21 s. P1.1 的 5d6c2aa91 (Bun 别名 getClip / setClip, notice.cancel, device 尺寸) 之后重新生成: Bun 529, 矩阵查询 1893, 总查询 3065, 全部通过 (Ace cfe50d2), 即 README "In CI" 所说的联动. 反例: 伪造 5 个不存在的入口 (各路线一个, 含错误命名空间与嵌套成员) 全部被列为失败. `--fresh` 把 LSP 声明生成到临时目录 (没有 Gradle 输出时自动使用), 宿主 CI 用它.
+- `tools/ace-lsp/generate-runtime-api-queries.mjs` (Ace 仓库) 读宿主 `build/reports/api-coverage/runtime-matrix.json` (`--matrix` / `--host` / 环境变量 `IDLEFISH6_RUNTIME_MATRIX`, 默认兄弟目录; 没有矩阵时说明生成方法并以退出码 2 结束), 写入库的 `tools/ace-lsp/runtime-api-queries.json`: Node main / Worker / Bun 列为 bridged / local-shim / capability-gated 的每一行都有查询, 入口取 Node 单元格的 module / member (另加 explicitGlobal 的 `$idlefish.<module>` 入口) 与 Bun 单元格的 namespace / member, 别名行共用同一入口只查一次; `--check` 比对矩阵.
+- 数字: 矩阵 2724 行中覆盖行 759, 查询 1887 (Node main 676, Worker 502, `$idlefish` 全局 186, Bun 523); `verify-runtime-api-coverage.mjs` 总查询 1172 -> 3059, 全部通过, 耗时约 21 s. P1.1 的 5d6c2aa91 (Bun 别名 getClip / setClip, notice.cancel, device 尺寸) 之后重新生成: Bun 529, 矩阵查询 1893, 总查询 3065, 全部通过 (Ace cfe50d2), 即 README "In CI" 所说的联动. 反例: 伪造 5 个不存在的入口 (各路线一个, 含错误命名空间与嵌套成员) 全部被列为失败. `--fresh` 把 LSP 声明生成到临时目录 (没有 Gradle 输出时自动使用), 宿主 CI 用它.
 
 ### 4.4 BUNDLED_DECLARATIONS.md
 
-- Ace `types/autojs6/BUNDLED_DECLARATIONS.md` 写的是 4.42.0, 实际捆绑的 82 个核心声明与 TS 仓库 4.83.0 (44f6825) 逐字一致 (ROADMAP 立项时记的 4.81.0 之后又发了 4.82.0 / 4.83.0), 改为 4.83.0, 来源一行写明导入脚本与同步脚本, 新增运行时声明来源一行. 漂移原因: `sync-runtime-declarations.mjs --ace` 复制 package.json 却不改该行; 现在同步时一并改写, `--check` 时报 stale. 宿主导入脚本 `tools/ace-completion/import-autojs6-dts.mjs` 的模板同步更新, 重新导入得到同样的文本.
-- 重新导入还会改写 Ace 的 `autojs6/index.d.ts` (改为字母序, 去掉 `aj6-main-app.d.ts` 引用), 与 Ace 现行版本不一致; 本卡片没有应用这部分 (恢复为 HEAD), 登记为待决 Q23.
+- Ace `types/idlefish6/BUNDLED_DECLARATIONS.md` 写的是 4.42.0, 实际捆绑的 82 个核心声明与 TS 仓库 4.83.0 (44f6825) 逐字一致 (ROADMAP 立项时记的 4.81.0 之后又发了 4.82.0 / 4.83.0), 改为 4.83.0, 来源一行写明导入脚本与同步脚本, 新增运行时声明来源一行. 漂移原因: `sync-runtime-declarations.mjs --ace` 复制 package.json 却不改该行; 现在同步时一并改写, `--check` 时报 stale. 宿主导入脚本 `tools/ace-completion/import-idlefish6-dts.mjs` 的模板同步更新, 重新导入得到同样的文本.
+- 重新导入还会改写 Ace 的 `idlefish6/index.d.ts` (改为字母序, 去掉 `aj6-main-app.d.ts` 引用), 与 Ace 现行版本不一致; 本卡片没有应用这部分 (恢复为 HEAD), 登记为待决 Q23.
 
 ### 4.5 `--skip-ace --matrix` 不再误报 stale
 
@@ -282,7 +282,7 @@ no-dts 1 行: `WebSocket.()` (模块可调用, 实现 1-2; d.ts 的 WebSocket �
 | 仓库 | 提交 | 内容 |
 |---|---|---|
 | 宿主 | 466f6f1a0 | runtime_matrix.py / check.py 的 skipped 修法, 单元测试 |
-| 宿主 | (本节所在提交) | api-coverage.yml, README "In CI", import-autojs6-dts.mjs 模板, 本节 |
+| 宿主 | (本节所在提交) | api-coverage.yml, README "In CI", import-idlefish6-dts.mjs 模板, 本节 |
 | Ace | 7d4f966 | generate-runtime-api-queries.mjs, runtime-api-queries.json, verify-runtime-api-coverage.mjs (矩阵查询, --fresh), BUNDLED_DECLARATIONS.md, 开发文档一节 |
 | Ace | cfe50d2 | 随宿主 5d6c2aa91 重新生成 runtime-api-queries.json (1893) |
 | TS 声明 | 9889606 | sync-runtime-declarations.mjs (Version 行), verify-runtime-declarations.mjs --ace, RUNTIME_APIS.md |
@@ -311,13 +311,13 @@ no-dts 1 行: `WebSocket.()` (模块可调用, 实现 1-2; d.ts 的 WebSocket �
 
 | 对象 | Node 类型 | Bun 类型 (能力) | 成员 | Node main 覆盖 / pending | Node Worker 覆盖 / pending | Bun 覆盖 / pending | pending 成员 |
 |---|---|---|---:|---|---|---|---|
-| Flow | `autojs6:flow` Flow<unknown> | RuntimeFlow.Flow<unknown> (flow.control) | 106 | 104 / 2 | 104 / 2 | 104 / 2 | await, sync |
-| MailClient | `autojs6:mail` Client | RuntimeMail.Client (mail.control) | 53 | 53 / 0 | 53 / 0 | 53 / 0 | - |
-| ShellProcess | `autojs6:shell` ShellProcess | RuntimeShell.ShellProcess (shell.control) | 25 | 15 / 10 | 15 / 10 | 15 / 10 | addListener, getErrorStream, getInputStream, getOutputStream, isAlive, listenerCount, prependListener, prependOnceListener, removeListener, toString |
-| AgentRun | `autojs6:ai` AgentRun | RuntimeAi.AgentRun (agent.control) | 14 | 14 / 0 | 14 / 0 | 14 / 0 | - |
-| EpubBook | `autojs6:epub` Book | RuntimeEpub.Book (epub.control) | 14 | 13 / 1 | 13 / 1 | 13 / 1 | toString |
+| Flow | `idlefish6:flow` Flow<unknown> | RuntimeFlow.Flow<unknown> (flow.control) | 106 | 104 / 2 | 104 / 2 | 104 / 2 | await, sync |
+| MailClient | `idlefish6:mail` Client | RuntimeMail.Client (mail.control) | 53 | 53 / 0 | 53 / 0 | 53 / 0 | - |
+| ShellProcess | `idlefish6:shell` ShellProcess | RuntimeShell.ShellProcess (shell.control) | 25 | 15 / 10 | 15 / 10 | 15 / 10 | addListener, getErrorStream, getInputStream, getOutputStream, isAlive, listenerCount, prependListener, prependOnceListener, removeListener, toString |
+| AgentRun | `idlefish6:ai` AgentRun | RuntimeAi.AgentRun (agent.control) | 14 | 14 / 0 | 14 / 0 | 14 / 0 | - |
+| EpubBook | `idlefish6:epub` Book | RuntimeEpub.Book (epub.control) | 14 | 13 / 1 | 13 / 1 | 13 / 1 | toString |
 | Storage | `storages` StorageStore | RuntimeStorage.StorageStore (storage.control) | 12 | 11 / 1 | 0 / 12 | 11 / 1 | size; Worker 全部 12 个 (storages 不是 Worker 宿主模块, REVIEW R8) |
-| AiSession | `autojs6:ai` Session | RuntimeAi.Session (ai.control) | 11 | 11 / 0 | 11 / 0 | 11 / 0 | - |
+| AiSession | `idlefish6:ai` Session | RuntimeAi.Session (ai.control) | 11 | 11 / 0 | 11 / 0 | 11 / 0 | - |
 | 合计 | | | 235 | 221 / 14 | 210 / 25 | 221 / 14 | |
 
 剩余 14 个成员 (Node main / Bun) 的归属登记为待决 Q31 (附录 C): Flow#await / sync 与 ShellProcess 的三个 Java 流 getter 可作附录 D 候选, EventEmitter 别名 (addListener 等 5 个), isAlive, toString (2), Storage#size 可由 P3 / P4 在运行时句柄补成员或写 memberAliases. 没有句柄类型的 augment-prototype 对象 (Color, Zip, VolatileDispose, YoloDetector) 仍全部 pending.
@@ -328,11 +328,11 @@ no-dts 1 行: `WebSocket.()` (模块可调用, 实现 1-2; d.ts 的 WebSocket �
 
 ### 5.5 Q28 Toolkit 别名
 
-`runtime-policy.json` node / bun memberAliases 把 automator 的 19 个 Toolkit 助手 (backToApp, backUntil, clickAny, clickBoundsAny, clickBoundsIfExists, clickIfExists, collectList, dismissPopups, findAny, launchAndWait, scrollUntil, smartClick, smartClickBounds, toggle, typeInto, waitForEvent, waitForIdle, waitForNotification, waitForToast) 与它们的全局放置 (共 38 行) 对到 `autojs6:flow` / Bun `flow` 的同名成员 (via member-alias): Node main 与 Worker 记 bridged, Bun 记 capability-gated (flow.control). 文档生成器给 member-alias 入口标 "经 <模块>" (文档仓库 241296c); automator 页尚未插入运行时支持表 (P2.5).
+`runtime-policy.json` node / bun memberAliases 把 automator 的 19 个 Toolkit 助手 (backToApp, backUntil, clickAny, clickBoundsAny, clickBoundsIfExists, clickIfExists, collectList, dismissPopups, findAny, launchAndWait, scrollUntil, smartClick, smartClickBounds, toggle, typeInto, waitForEvent, waitForIdle, waitForNotification, waitForToast) 与它们的全局放置 (共 38 行) 对到 `idlefish6:flow` / Bun `flow` 的同名成员 (via member-alias): Node main 与 Worker 记 bridged, Bun 记 capability-gated (flow.control). 文档生成器给 member-alias 入口标 "经 <模块>" (文档仓库 241296c); automator 页尚未插入运行时支持表 (P2.5).
 
 ### 5.6 Ace 运行时查询
 
-矩阵新增的句柄成员单元格带 `type`, Ace 生成器把它们放进 node_handle / bun_handle 两条路由, 校验脚本在该类型的值上补全 (`.cjs` 用 JSDoc 类型, `.bun.ts` 用 `declare const`); 拒绝入口不再查询. 覆盖行 759 -> 981, 矩阵查询 1893 -> 2291 (Node main 652, Worker 499, `$autojs` 全局 186, Bun 512, Node 句柄 221, Bun 句柄 221), 加手写查询共 3463, 全部通过; 伪造的两个句柄成员按预期报失败 (Ace 6e2bda0).
+矩阵新增的句柄成员单元格带 `type`, Ace 生成器把它们放进 node_handle / bun_handle 两条路由, 校验脚本在该类型的值上补全 (`.cjs` 用 JSDoc 类型, `.bun.ts` 用 `declare const`); 拒绝入口不再查询. 覆盖行 759 -> 981, 矩阵查询 1893 -> 2291 (Node main 652, Worker 499, `$idlefish` 全局 186, Bun 512, Node 句柄 221, Bun 句柄 221), 加手写查询共 3463, 全部通过; 伪造的两个句柄成员按预期报失败 (Ace 6e2bda0).
 
 ### 5.7 共享签出中的校验
 
@@ -358,7 +358,7 @@ no-dts 1 行: `WebSocket.()` (模块可调用, 实现 1-2; d.ts 的 WebSocket �
 ### 6.1 数据与命令
 
 - 宿主 HEAD 导出副本 (git archive ffd0b4a58, 副本内单独运行 `:app:kspAppDebugKotlin`; 之后的宿主提交只改 tools / docs 与 assets 样例, 用 git archive HEAD 覆盖副本的 tools / docs, 不含其他会话未提交的改动), Node 990f9e35, Bun 3056b94, Ace 9fce0de, TS 496aaf8, 文档 14714fa.
-- 生成: `check.py --write-matrix --write-pending-baseline --strict-arity --docs-support` (含 Ace); 验收: `check.py --matrix --strict-arity --docs-support` (含 Ace, `AUTOJS6_ACE_EDITOR_ROOT` 指向 Ace 仓库) 退出码 0, failures 空, MATRIX.md / pending-baseline.json / 文档三页 (images / files / flow) 均 current, 策略冲突 0.
+- 生成: `check.py --write-matrix --write-pending-baseline --strict-arity --docs-support` (含 Ace); 验收: `check.py --matrix --strict-arity --docs-support` (含 Ace, `IDLEFISH6_ACE_EDITOR_ROOT` 指向 Ace 仓库) 退出码 0, failures 空, MATRIX.md / pending-baseline.json / 文档三页 (images / files / flow) 均 current, 策略冲突 0.
 - 单元测试 `python -m unittest discover -p "test_*.py"` (tools/api-coverage, 共享签出): 68 项通过, 跳过 3 项 (augment 包已删除的 2 项与需要旧 augment 包的 1 项, 与本条目无关).
 
 ### 6.2 HEAD 门禁修复 (拍板前)
@@ -398,12 +398,12 @@ augment P5.2 (37b93d893) 删除 `runtime/api/augment` 后, `returned-objects.jso
 | 宿主 | 0529f59db | REVIEW "P1.4 白名单拍板材料" (题 1-12) |
 | 宿主 | 34de6958a | ROADMAP 附录 C (Q1 / Q5 / Q18 / Q20 / Q22 / Q23 / Q31 / Q34, Q40-Q42) 与附录 D 结论表 |
 | 宿主 | d52fd2072 | runtime-policy.json 按拍板, check.py `--write-pending-baseline` / `--allow-new-pending`, 门禁缺理由失败与基线比较, 单元测试, README |
-| 宿主 | 3c3764c4e | Ace 补全源 autojs6_indices.source.json (speech.speaker) |
+| 宿主 | 3c3764c4e | Ace 补全源 idlefish6_indices.source.json (speech.speaker) |
 | 宿主 | f461d9c1d | MATRIX.md 与 pending-baseline.json (HEAD 导出副本生成) |
 | 宿主 | (本节所在提交) | 本节, REVIEW 第 7 节定稿与第 9 节, ROADMAP 勾选 P1.4 |
 | 文档 | 14714fa | speech.md speaker 节, 错误码, features, progress.md, 全量生成 |
 | TS | 496aaf8 | aj6-int-speech.d.ts speech.speaker |
-| Ace | 9fce0de | aj6-int-speech.d.ts 副本, autojs6_indices.js, lib.autojs6.d.ts |
+| Ace | 9fce0de | aj6-int-speech.d.ts 副本, idlefish6_indices.js, lib.idlefish6.d.ts |
 
 ## 7. P2.2 参数个数不一致项修复 (2026-10-29, 子会话 api-cov-p2-2)
 
@@ -411,7 +411,7 @@ augment P5.2 (37b93d893) 删除 `runtime/api/augment` 后, `returned-objects.jso
 
 - 清单: 宿主 HEAD 导出副本 08f5eb2ea (script-modules.json 复用 P2.1 副本的 KSP 产物: 两副本 app/src/main 与 build-logic 逐字相同, 未再跑 Gradle), TS 496aaf8, 文档 ffd5c2c, Ace 9fce0de; `check.py --skip-ace` 得 match 1164, fail 0, wider 21, narrower 39, vararg 60, no-dts 1, 与 2.3 节同为 61 行.
 - crossCheck 为 0 行: augment P5.2 (37b93d893) 删除旧包后没有可比的 Kotlin 注册守卫, 2.6 节的 47 处在 7.4 逐项核对.
-- 判定依据: 新层 `runtime/api/modules/**` 的 `@ScriptFunction` 参数表与函数体检查, 文档 (`AutoJs6-Documentation/api`) 的签名与正文用法, 必要时对照 AutoJs4 (`modules/__http__.js`).
+- 判定依据: 新层 `runtime/api/modules/**` 的 `@ScriptFunction` 参数表与函数体检查, 文档 (`Idlefish6-Documentation/api`) 的签名与正文用法, 必要时对照 Idlefish4 (`modules/__http__.js`).
 
 ### 7.2 wider 21 行 (全部改 d.ts)
 
@@ -468,10 +468,10 @@ augment P5.2 (37b93d893) 删除 `runtime/api/augment` 后, `returned-objects.jso
 
 ### 7.6 Q23 与 Ace 重新导入
 
-- `import-autojs6-dts.mjs` (宿主 9fb6274a0): 不再按字母序生成 index.d.ts, 改为沿用 TS 仓库 `declarations/autojs6/index.d.ts` (Ace 现行版本与之逐行一致: 含 `aj6-main-app.d.ts`, mathx / numberx / arrayx 在末尾), 只追加源 index 未引用的核心文件, 引用的文件既不导入也不在 Ace 时告警. 探针文件验证: 只追加一行.
-- 重新导入 (宿主工具, TS f5e837a, Ace 9fce0de 都用 HEAD 导出副本): `import-autojs6-dts.mjs` + `generate-editor-assets.mjs` (indices-from-dts, indices, generate-dts, LSP generate-declarations, 四个 verify 与 Ace verify-api-coverage) 后 `--check` 通过. Ace 改动 10 个文件 (8 个 aj6-int 副本, autojs6_indices.js, lib.autojs6.d.ts), index.d.ts 不变; 宿主 autojs6_indices.source.json 只有这些签名变化.
+- `import-idlefish6-dts.mjs` (宿主 9fb6274a0): 不再按字母序生成 index.d.ts, 改为沿用 TS 仓库 `declarations/idlefish6/index.d.ts` (Ace 现行版本与之逐行一致: 含 `aj6-main-app.d.ts`, mathx / numberx / arrayx 在末尾), 只追加源 index 未引用的核心文件, 引用的文件既不导入也不在 Ace 时告警. 探针文件验证: 只追加一行.
+- 重新导入 (宿主工具, TS f5e837a, Ace 9fce0de 都用 HEAD 导出副本): `import-idlefish6-dts.mjs` + `generate-editor-assets.mjs` (indices-from-dts, indices, generate-dts, LSP generate-declarations, 四个 verify 与 Ace verify-api-coverage) 后 `--check` 通过. Ace 改动 10 个文件 (8 个 aj6-int 副本, idlefish6_indices.js, lib.idlefish6.d.ts), index.d.ts 不变; 宿主 idlefish6_indices.source.json 只有这些签名变化.
 - LSP 分组: 导入前后 generate-declarations 的 manifest 10 组 (core 79, android 5, runtime-node 77, libraries / resources / main-app / jsox 三组 / runtime-bun 各 1) 源文件清单相同, 只有 core 内容哈希变化 (6dcc836a5278 -> f5a9b71eb191).
-- Ace 自身校验: `verify-runtime-api-coverage`, `verify-runtime` (LSP 运行时, 与 Gradle verifyAutoJs6LspRuntime 同参数), `generate-language-indices --check`, `ace-builds-lock --check` 通过.
+- Ace 自身校验: `verify-runtime-api-coverage`, `verify-runtime` (LSP 运行时, 与 Gradle verifyIdlefish6LspRuntime 同参数), `generate-language-indices --check`, `ace-builds-lock --check` 通过.
 
 ### 7.7 验收
 
@@ -488,9 +488,9 @@ augment P5.2 (37b93d893) 删除 `runtime/api/augment` 后, `returned-objects.jso
 | TS | 3b62d65 | 8 个 aj6-int d.ts 的参数个数 (7.2 / 7.3) |
 | TS | f5e837a | docs/ROADMAP.md Phase 7 全局补全核对 |
 | 文档 | c579f54 | flow.md / global.md 的 clickWhenStableAfter / clickBoundsWhenStableAfter 签名, console.md trace 签名 |
-| 宿主 | 9fb6274a0 | Q23: import-autojs6-dts.mjs 沿用源 index.d.ts, README |
-| Ace | f4f0651 | 重新导入 8 个 d.ts, autojs6_indices.js, lib.autojs6.d.ts |
-| 宿主 | 3fd931ffb | Ace 补全源 autojs6_indices.source.json |
+| 宿主 | 9fb6274a0 | Q23: import-idlefish6-dts.mjs 沿用源 index.d.ts, README |
+| Ace | f4f0651 | 重新导入 8 个 d.ts, idlefish6_indices.js, lib.idlefish6.d.ts |
+| 宿主 | 3fd931ffb | Ace 补全源 idlefish6_indices.source.json |
 | 宿主 | (本节所在提交) | 本节, ROADMAP 勾选 P2.2, 附录 C Q23 已落地与 Q51 |
 
 ## 8. P1.6 Codex 结构检查脚本改读 exports.json (2026-10-29, 子会话 api-cov-p1-6)
@@ -499,7 +499,7 @@ Q42 (a). augment P5.2 (37b93d893) 删除旧 `augment` 包后, 7 个 Codex 结构
 
 ### 8.1 改法
 
-新增 `tools/api-coverage/host-exports.mjs`: 读同一次 `check.py` 运行写出的 `build/reports/api-coverage/exports.json` (`extract_exports.py` 读 KSP `script-modules.json`; 环境变量 `AUTOJS6_API_COVERAGE_EXPORTS` 可指定别的文件), 文件缺失, `dataSource.kind` 不是 ksp, 或比 `script-modules.json` 旧, 都直接失败并提示先运行 `check.py`. 7 个脚本只换宿主方法集的来源, 其余比对 (Node facade / Worker, `sync-*.mjs --check` 的 Bun host-client, Node d.ts, 文档, engine 路由集, 插件清单与打包权限) 不变, 不再读 Kotlin 注册.
+新增 `tools/api-coverage/host-exports.mjs`: 读同一次 `check.py` 运行写出的 `build/reports/api-coverage/exports.json` (`extract_exports.py` 读 KSP `script-modules.json`; 环境变量 `IDLEFISH6_API_COVERAGE_EXPORTS` 可指定别的文件), 文件缺失, `dataSource.kind` 不是 ksp, 或比 `script-modules.json` 旧, 都直接失败并提示先运行 `check.py`. 7 个脚本只换宿主方法集的来源, 其余比对 (Node facade / Worker, `sync-*.mjs --check` 的 Bun host-client, Node d.ts, 文档, engine 路由集, 插件清单与打包权限) 不变, 不再读 Kotlin 注册.
 
 | 脚本 | 旧来源 (augment 包) | 新来源 (exports.json) | 数量 |
 |---|---|---|---:|
@@ -526,9 +526,9 @@ Q42 (a). augment P5.2 (37b93d893) 删除旧 `augment` 包后, 7 个 Codex 结构
   - `python -m unittest discover -s tools/api-coverage -p 'test_*.py'`: 68 项通过 (跳过 3 项, 与 6.1 相同).
   - `python tools/api-coverage/check.py --source ksp --matrix --strict-arity`: 退出码 0, failures 空, MATRIX.md current, pending 643 / 832 / 791 与基线一致, 策略冲突 0.
   - `node tools/api-coverage/check-runtime-<java-callbacks|tts|speech|epub|mail|flow|ai|ai-agent>.mjs`: 8 个退出码 0.
-- 其后的 CI 步骤 (Ace 运行时查询 `generate-runtime-api-queries.mjs --check --host ../AutoJs6` 与 `verify-runtime-api-coverage.mjs --fresh`, TS `sync-runtime-declarations.mjs --check --ace`, `verify-runtime-declarations.mjs`, `verify-api-coverage.mjs`): 5 个退出码 0.
+- 其后的 CI 步骤 (Ace 运行时查询 `generate-runtime-api-queries.mjs --check --host ../Idlefish6` 与 `verify-runtime-api-coverage.mjs --fresh`, TS `sync-runtime-declarations.mjs --check --ace`, `verify-runtime-declarations.mjs`, `verify-api-coverage.mjs`): 5 个退出码 0.
 - 全部 Codex 静态脚本: `node tools/api-coverage/check-*.mjs` 22 个与 `test-web-display-stream.mjs` / `test-web-download-stream.mjs` 共 24 个退出码 0; 第 25 个 `verify-surfaces.mjs` 由 check.py 调用 (上条通过).
-- 验收: `AUTOJS6_ACE_EDITOR_ROOT=<副本>/AutoJs6-Plugin-Ace-Editor python tools/api-coverage/check.py --matrix --strict-arity --docs-support` 退出码 0 (含 Ace, 1377 个导出; 文档运行时表 3 页 current; Ace 指向副本而非共享签出, 因为共享 Ace 已有 P2.2 的新提交).
+- 验收: `IDLEFISH6_ACE_EDITOR_ROOT=<副本>/Idlefish6-Plugin-Ace-Editor python tools/api-coverage/check.py --matrix --strict-arity --docs-support` 退出码 0 (含 Ace, 1377 个导出; 文档运行时表 3 页 current; Ace 指向副本而非共享签出, 因为共享 Ace 已有 P2.2 的新提交).
 - 参考: 同命令改用文档 10424a2 (P2.1 给 mail 47 项加标题) 时唯一失败为 "MATRIX.md is stale" (doc 列 mention 231 -> 184 / heading 2174 -> 2221, mail 行 doc 9 -> 56), 属 P2.1 在途, 由其重生成.
 
 ### 8.4 本机导出的换行符
@@ -555,7 +555,7 @@ Q46 (`ai.agent` 的 9 个根不在 exports.json, 脚本保留清单) 已按推�
 - 清单与验收都在 HEAD 导出副本 `E:/.cache/aj6-p2-3-head` 中运行 (`git -c core.autocrlf=false archive HEAD`, 兄弟仓库按 CI 布局).
   - KSP `script-modules.json` 由该副本在宿主 5f2403c34 上构建; 之后 app/src/main 未变, 只变了 androidTest.
   - Node 990f9e35, Bun 3056b94.
-  - Ace 检查: `AUTOJS6_ACE_EDITOR_ROOT` 指向副本内的 Ace.
+  - Ace 检查: `IDLEFISH6_ACE_EDITOR_ROOT` 指向副本内的 Ace.
 - 命令:
   - `python tools/api-coverage/check.py --write-matrix --write-pending-baseline --strict-arity` 重写 MATRIX.md 与基线 (第 1 步加 `--allow-new-pending`, Q54).
   - 验收: `check.py --matrix --strict-arity --docs-support`.
@@ -612,7 +612,7 @@ Q46 (`ai.agent` 的 9 个根不在 exports.json, 脚本保留清单) 已按推�
 d.ts (TS fa26b8b / 8f8ec07):
 
 - 8 个原型模块的 Java 成员在模块类型上显式声明. 默认 Ace 库组不含生成的 Java 声明, 原型成员的 Ace 失败 62 个都源于此.
-- App 预设成员写在与空前向类合并的接口里. Ace 的声明生成器只改写空前向类; 若直接在类里加成员, 会使 `App.CHR` 补全丢失, 已由 verifyAutoJs6LspRuntime 发现.
+- App 预设成员写在与空前向类合并的接口里. Ace 的声明生成器只改写空前向类; 若直接在类里加成员, 会使 `App.CHR` 补全丢失, 已由 verifyIdlefish6LspRuntime 发现.
 - Color / ZipFileHandle 补 toStringReadable.
 
 探针调整:
@@ -657,7 +657,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 - TS 与 Ace 校验:
   - TS: `tools/verify-*.mjs` 全部通过 (TypeScript 5.1.3 与 Ace 的 6.0.3), `sync-runtime-declarations --ace --check` 在副本中通过.
   - Ace 宿主侧: `generate-editor-assets.mjs --check` 与 5 个 verify / test 通过.
-  - Ace 仓库: Gradle `verifyAutoJs6LspRuntime` / `verifyAutoJs6LanguageIndices` / `verifyAutoJs6ApiCoverage` 与 `ace-builds-lock --check` 通过.
+  - Ace 仓库: Gradle `verifyIdlefish6LspRuntime` / `verifyIdlefish6LanguageIndices` / `verifyIdlefish6ApiCoverage` 与 `ace-builds-lock --check` 通过.
 - 文档: `normalize-markdown.py --check` changed=0, `auto-generate.py --check` 通过. Offline Docs 同步 2 次 (68bd7d0 / ec87e8c), 版本与 VERSION_BUILD 不变.
 
 ### 9.6 提交
@@ -667,14 +667,14 @@ d.ts (TS fa26b8b / 8f8ec07):
 | 宿主 | b027777bc / d41ebd872 | Q18: prototypes 登记, 提取, 矩阵行, README |
 | 宿主 | 642e859b5 | MATRIX.md + pending-baseline.json (Q54), REVIEW 7.2 |
 | 宿主 | b693690b3 | Q57 排除, 名称级失败进 failures, 探针, page 字段, docs_support, P3.2a 要的带引号 Worker 键 |
-| 宿主 | 56e278420 | Ace 补全源 autojs6_indices.source.json |
+| 宿主 | 56e278420 | Ace 补全源 idlefish6_indices.source.json |
 | 宿主 | 885000bd2 | MATRIX.md (2830 行) |
 | 宿主 | 794229e48 | docs_support 问题页 |
 | 宿主 | (本节所在提交) | 本节, ROADMAP 勾选 P2.3, 附录 C Q18 / Q20 / Q22 / Q23 已落地, Q54 - Q58 |
 | 文档 | 95bf148 / d45c14b / 004b35c / 49cb020 | 成员条目, 生成器, 试点页表格与 changelog / progress |
 | 文档 | 4cd0f07 / e84af64 | 生成物 |
 | TS | fa26b8b / 8f8ec07 | 显式成员与 App 接口 |
-| Ace | aac52af | 重新导入, 索引与 lib.autojs6.d.ts |
+| Ace | aac52af | 重新导入, 索引与 lib.idlefish6.d.ts |
 | Offline Docs | 68bd7d0 / ec87e8c | 同步, 版本不变 |
 
 ## 10. P2.5 运行时支持表全量插入 + `--docs-support` 进 CI (2026-10-29, 子会话 api-cov-p2-5)
@@ -694,7 +694,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 
 - 文档 49e36a2: `runtime-support.js --require-all` 另查返回对象: 对象的第一页既没有 `<对象>#` 根, 也没有模块根的标记块时记入 `uncoveredObjects` 并失败; 自测加一例 (10 项通过); generator/README 写明宿主以 `--check --require-all` 调用.
 - 宿主 6499e3976: `check.py --docs-support` 一律带 require-all (Q69, 已按推荐先行), `docs_support.py` 摘要加 `uncoveredObjects`, `test_docs_support.py` 两例覆盖 (单测总数仍 76), README 的文档表一节与 "In CI".
-- CI: `api-coverage.yml` 的 check.py 命令加 `--docs-support`. 工作流已把文档仓库检出到兄弟目录 `AutoJs6-Documentation` (默认分支, 手动运行可用 `documentation_ref`), check.py 默认读兄弟目录; 生成器只用 Node 内置模块, 不需 `npm ci`; Node 24 由 setup-node 提供. 宿主推送前文档仓库须已推送, 否则 CI 读到的默认分支没有这些表而失败 (与 TS / Ace / Node / Bun 的既有顺序约束相同, 供 P7.1).
+- CI: `api-coverage.yml` 的 check.py 命令加 `--docs-support`. 工作流已把文档仓库检出到兄弟目录 `Idlefish6-Documentation` (默认分支, 手动运行可用 `documentation_ref`), check.py 默认读兄弟目录; 生成器只用 Node 内置模块, 不需 `npm ci`; Node 24 由 setup-node 提供. 宿主推送前文档仓库须已推送, 否则 CI 读到的默认分支没有这些表而失败 (与 TS / Ace / Node / Bun 的既有顺序约束相同, 供 P7.1).
 
 ### 10.3 顺带的签名修正 (文档 38a1239)
 
@@ -735,8 +735,8 @@ d.ts (TS fa26b8b / 8f8ec07):
 
 ### 11.1 新增的 110 行
 
-- Q74 (a): `returned-objects.json` 加 `OcrResult` (kotlin-class `org.autojs.autojs.runtime.api.OcrResult`, 5 个成员 text / label / confidence / bounds / compareTo; producers ocr.detect 与 ocr.mlkit / paddle / rapid 的 detect) 与 `WrappedBarcode` (22 个成员 barcode / value 与 getFormat ... getWifi / getCornerPoints; producers barcode / qrcode 的 detect 与 detectAll). d.ts 探针新增数组元素语法 `.[]` (`ocr.detect.().[]`, `barcode.detectAll.().[]`). Node / Bun 按 java-prototype-objects (Q17 (a)) 记 not-portable; 两个运行时自己的 OcrResult / BarcodeSnapshot 是形态不同的快照, 与其他 Java 对象同样处理.
-- Q75 (a): 新来源 `tools/api-coverage/plugin_exports.py` (`policy.json` `pluginExports.compose`, 根目录可由 `AUTOJS6_COMPOSE_UI_API_ROOT` 覆盖), 静态读宿主 `plugin-api/compose-ui-api` 的组件目录 (ComposeUiVocabulary / V1Catalog / ComposeUiV2 / AndroidViewInteropV1): 55 个 NODE 组件记显式导出行 `compose.<Name>` (metadata plugin:compose; Snackbar 是会话命令, 不计), 20 个修饰符记 `ComposeModifier#<名>` (producer compose.modifier), 8 个快捷属性记 `ComposeNode#<名>` (producer 55 个组件工厂 + createElement). 契约源码缺失时来源记 skipped, MATRIX.md / 基线 / 文档表比对记 skipped 且不写入. 行 id 与来源见附录 C Q105.
+- Q74 (a): `returned-objects.json` 加 `OcrResult` (kotlin-class `com.taobao.idlefish.y.runtime.api.OcrResult`, 5 个成员 text / label / confidence / bounds / compareTo; producers ocr.detect 与 ocr.mlkit / paddle / rapid 的 detect) 与 `WrappedBarcode` (22 个成员 barcode / value 与 getFormat ... getWifi / getCornerPoints; producers barcode / qrcode 的 detect 与 detectAll). d.ts 探针新增数组元素语法 `.[]` (`ocr.detect.().[]`, `barcode.detectAll.().[]`). Node / Bun 按 java-prototype-objects (Q17 (a)) 记 not-portable; 两个运行时自己的 OcrResult / BarcodeSnapshot 是形态不同的快照, 与其他 Java 对象同样处理.
+- Q75 (a): 新来源 `tools/api-coverage/plugin_exports.py` (`policy.json` `pluginExports.compose`, 根目录可由 `IDLEFISH6_COMPOSE_UI_API_ROOT` 覆盖), 静态读宿主 `plugin-api/compose-ui-api` 的组件目录 (ComposeUiVocabulary / V1Catalog / ComposeUiV2 / AndroidViewInteropV1): 55 个 NODE 组件记显式导出行 `compose.<Name>` (metadata plugin:compose; Snackbar 是会话命令, 不计), 20 个修饰符记 `ComposeModifier#<名>` (producer compose.modifier), 8 个快捷属性记 `ComposeNode#<名>` (producer 55 个组件工厂 + createElement). 契约源码缺失时来源记 skipped, MATRIX.md / 基线 / 文档表比对记 skipped 且不写入. 行 id 与来源见附录 C Q105.
 - Node / Bun: `runtime-policy.json` returnedObjects 把 ComposeModifier 映射到 Node 的全局类型 `RuntimeCompose.Modifier` (`typeScope: "global"`, 宿主 552f2b489) 与 Bun 的 `RuntimeCompose.Modifier`, ComposeNode 映射到 Node compose 模块的 `Node` 与 Bun 的 `RuntimeCompose.Node`. 两个运行时的节点只在 props 中接受快捷名, 没有 `node.w` 这类访问器, 8 行在三列各记 pending (Q104 (a), 已按推荐先行, 交 P3.3 / P4.3).
 
 ### 11.2 前后数字
@@ -768,8 +768,8 @@ d.ts (TS fa26b8b / 8f8ec07):
 
 - HEAD 导出副本 `E:/.cache/aj6-p5-2c-head` (六个仓库按 CI 布局并排). 宿主 KSP 在 3fa1fc8ad 的副本内跑一次; 其后宿主提交只改 imgui (P5.2f1 并行纳入, 本条目的元数据去掉 imgui, 谁后提交 MATRIX 谁重生成) 与 Rhino 反射调用的异常解包, 不改其余模块的注册.
 - 快照 B (本条目的验收): 宿主 d4ca4333f, 文档 62af947, TS 6c93f5d, Ace 81e6fe6, Node a4309516, Bun 5e2f9e1. `check.py --matrix --strict-arity --docs-support` (含 Ace) 退出码 0, failures 空: MATRIX.md 与 pending-baseline.json current, 文档表 85 页 current, 未覆盖 0 / 0; tools/api-coverage 单元测试 92 项通过 (跳过 3).
-- 快照 A (共享 HEAD 全量, Node 1e69e422): 退出码 1, 12 项失败都来自并行条目 P3.1b 的 Node 提交 (系统信息族进主线程与 Worker) 尚未重生成的派生文件: MATRIX.md 过期, 基线有 167 格不再 pending, app / autojs / dialogs / engines / installer / memory / notice / plugins / settings / sysprops 十页的表过期. 按并行规则由 P3.1b 提交矩阵时重生成.
-- TS: verify-api-coverage / verify-runtime-declarations / verify-colors / verify-compose-declaration-body / verify-compose-tsx / verify-terminal 与 `sync-runtime-declarations.mjs --check --ace` 通过. Ace: `generate-runtime-api-queries.mjs --check` current, `verify-runtime-api-coverage.mjs --fresh` 3703 条通过; Gradle `verifyAutoJs6LspRuntime` / `verifyAutoJs6LanguageIndices` / `verifyAutoJs6ApiCoverage` (Ace 81e6fe6 的副本, `--max-workers=2 --no-daemon`) BUILD SUCCESSFUL.
+- 快照 A (共享 HEAD 全量, Node 1e69e422): 退出码 1, 12 项失败都来自并行条目 P3.1b 的 Node 提交 (系统信息族进主线程与 Worker) 尚未重生成的派生文件: MATRIX.md 过期, 基线有 167 格不再 pending, app / idlefish / dialogs / engines / installer / memory / notice / plugins / settings / sysprops 十页的表过期. 按并行规则由 P3.1b 提交矩阵时重生成.
+- TS: verify-api-coverage / verify-runtime-declarations / verify-colors / verify-compose-declaration-body / verify-compose-tsx / verify-terminal 与 `sync-runtime-declarations.mjs --check --ace` 通过. Ace: `generate-runtime-api-queries.mjs --check` current, `verify-runtime-api-coverage.mjs --fresh` 3703 条通过; Gradle `verifyIdlefish6LspRuntime` / `verifyIdlefish6LanguageIndices` / `verifyIdlefish6ApiCoverage` (Ace 81e6fe6 的副本, `--max-workers=2 --no-daemon`) BUILD SUCCESSFUL.
 - 文档: `normalize-markdown.py --check` changed=0 (174 个文件), `auto-generate.py --check` current, `runtime-support.js --check --require-all` 85 页 current, `test-runtime-support.js` 通过; Offline Docs `normalize_offline_docs.py --check` changed=0.
 
 ### 11.5 待决
@@ -825,9 +825,9 @@ d.ts (TS fa26b8b / 8f8ec07):
 
 ### 13.1 做了什么
 
-- 本族 121 行 (autojs 21 + autojs.version 7 + 全局 R, app.autojs (Q93 (2)), installer 16, notice 7 + notice.channel 6, workManager 11, engines 8 (D-14), plugins 4 + plugins.tools 4, memory 5, settings 4, sysprops 4, powerManager 2, dialogs.build 1, 全局系统函数 17, Worker 另 getClip / setClip) 在 Node main / Worker 两列全部有显式状态, pending 清零. device / sensors / media 拆到 P3.1c.
-- Node 插件: 共享工厂 `__autojs6_create_system` 供主线程与 Worker (CJS / ESM / 嵌套) 共用, 入口 autojs6:autojs / installer / memory / settings / sysprops / power_manager / system; notice 与 dialogs.build, engines (Q131 (a) 宿主视角), plugins.extend* / tools 补齐; d.ts, HOST-API, 能力目录与 9 个新能力 (Q133 (b), 非推荐).
-- 宿主: RuntimeSystemBridge 路由与 9 个能力, engines execAutoFile / stopAllAndToast; runtime-policy.json 加 moduleAliases (powerManager -> power_manager, workManager -> tasks), globalModules 加 autojs6:system, 新规则 native-memory-watch (memory.watch, Node 两列, Q134 (a), 附录 D D-22); 结构脚本 check-runtime-system.mjs 接入 CI "Script API coverage"; test_runtime_matrix.py 加 test_p3_1b.
+- 本族 121 行 (idlefish 21 + idlefish.version 7 + 全局 R, app.idlefish (Q93 (2)), installer 16, notice 7 + notice.channel 6, workManager 11, engines 8 (D-14), plugins 4 + plugins.tools 4, memory 5, settings 4, sysprops 4, powerManager 2, dialogs.build 1, 全局系统函数 17, Worker 另 getClip / setClip) 在 Node main / Worker 两列全部有显式状态, pending 清零. device / sensors / media 拆到 P3.1c.
+- Node 插件: 共享工厂 `__idlefish6_create_system` 供主线程与 Worker (CJS / ESM / 嵌套) 共用, 入口 idlefish6:idlefish / installer / memory / settings / sysprops / power_manager / system; notice 与 dialogs.build, engines (Q131 (a) 宿主视角), plugins.extend* / tools 补齐; d.ts, HOST-API, 能力目录与 9 个新能力 (Q133 (b), 非推荐).
+- 宿主: RuntimeSystemBridge 路由与 9 个能力, engines execAutoFile / stopAllAndToast; runtime-policy.json 加 moduleAliases (powerManager -> power_manager, workManager -> tasks), globalModules 加 idlefish6:system, 新规则 native-memory-watch (memory.watch, Node 两列, Q134 (a), 附录 D D-22); 结构脚本 check-runtime-system.mjs 接入 CI "Script API coverage"; test_runtime_matrix.py 加 test_p3_1b.
 - 运行时形态登记 Q135 (已按推荐先行待确认), 真机发现的 getClip 后台差异与 plugin_tools.user_granted 并入该题.
 
 ### 13.2 前后数字
@@ -848,7 +848,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 ### 13.3 验收
 
 - HEAD 导出副本 `E:/.cache/aj6-p3-1b-acc` (宿主 2c997b35d, KSP 取自 23fa91217 (其后 app/ 无改动), Node 08781cee, Bun 5e2f9e1, TS ba92f3a, Ace 345c39a, 文档 b67f671).
-- `check.py --matrix --strict-arity --docs-support` (含 Ace, AUTOJS6_ACE_EDITOR_ROOT) 退出码 0; MATRIX.md 与 pending-baseline.json current; 单元测试通过 (跳过 3).
+- `check.py --matrix --strict-arity --docs-support` (含 Ace, IDLEFISH6_ACE_EDITOR_ROOT) 退出码 0; MATRIX.md 与 pending-baseline.json current; 单元测试通过 (跳过 3).
 - check-runtime-system.mjs (`{"hostMembers":118,"globals":20,"workerSystem":true,"capabilities":9,"hostApi":true}`) 与 check-runtime-app-shell.mjs 通过; Node 插件 api 测试 42 / 42 (含 test-system-rhino.js 10 项); TS `npm test` 通过; Ace `verify-runtime-api-coverage.mjs --fresh` 通过 (3908 条).
 - 唯一失败: check-bun-app-shell.mjs 报 "Bun automation adapters differ from Node sources" (Node 08781cee 改了 Bun 客户端复制的无障碍段), 待 P4.1b 同步并重生成 host-client.mjs. 副本缺 speech / epub / mail / Bundled Libraries 兄弟仓库导致的跳过只与环境有关.
 - 真机 968e9f18 (23046RP50C, API 35, 宿主 debug 5935): Rhino 46 / 46, Node main / ESM / 嵌套 Worker 各 46 通过, 未声明能力 7 通过; 装回原包并核对 md5. 报告 [runtime-system-engines-2026-10-30](../dev/runtime-system-engines-2026-10-30.md).
@@ -859,8 +859,8 @@ d.ts (TS fa26b8b / 8f8ec07):
 |---|---|---|
 | Node 插件 | 1e69e422 | 共享工厂, notice / dialogs.build / engines / plugins 补齐, d.ts, HOST-API, 能力目录与 9 个能力, 桌面对照测试 |
 | Node 插件 | a1f09612 | 运行时套件钉住新目录摘要 |
-| Node 插件 | d6662d91 | 真机修正 (isAutoJs6 属性, extendAllBut, powerManager device.power, Worker engines 列表冻结, plugin_tools.user_granted), 真机对照脚本 |
-| Node 插件 | 08781cee | 无障碍坐标缩放经 __autojs6_accessibility_point_scale (Bun 客户端的副本没有本族时不缩放) |
+| Node 插件 | d6662d91 | 真机修正 (isIdlefish6 属性, extendAllBut, powerManager device.power, Worker engines 列表冻结, plugin_tools.user_granted), 真机对照脚本 |
+| Node 插件 | 08781cee | 无障碍坐标缩放经 __idlefish6_accessibility_point_scale (Bun 客户端的副本没有本族时不缩放) |
 | 宿主 | ea2e5bad4 | RuntimeSystemBridge, 9 个能力, engines execAutoFile / stopAllAndToast |
 | 宿主 | 405d47c33 | runtime-policy.json, check-runtime-system.mjs 与 CI, test_p3_1b |
 | 宿主 | 2c997b35d | MATRIX.md 与 pending-baseline.json |
@@ -910,7 +910,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 
 ### 13.6 Q135 改选 (b) (2026-10-30, 子会话 api-cov-p3-1b)
 
-- 维护者 2026-10-30 08:3x 对 Q135 选 (b) (非推荐): getRootMode 返回 Rhino 的 RootMode 对象 (setRootMode 接受), 全局系统函数与 R 同时装到 globalThis (主线程与 Worker 的访问器, 赋值即替换; autojs6:system 保留), notice.channel 省略 id 时用当前脚本全名 (项目为入口文件名, 如 main.js), plugin_tools 隐含 plugin_tools.user_granted. 其余 (a) 项保持.
+- 维护者 2026-10-30 08:3x 对 Q135 选 (b) (非推荐): getRootMode 返回 Rhino 的 RootMode 对象 (setRootMode 接受), 全局系统函数与 R 同时装到 globalThis (主线程与 Worker 的访问器, 赋值即替换; idlefish6:system 保留), notice.channel 省略 id 时用当前脚本全名 (项目为入口文件名, 如 main.js), plugin_tools 隐含 plugin_tools.user_granted. 其余 (a) 项保持.
 - 数字: 矩阵, pending 与文档 / d.ts / Ace 列不变 (Node main 825 / Worker 887); Ace 运行时查询表不变 (4012).
 - 验收: Node 桌面测试 12 / 12, CI 中的 Node api 测试 181 / 181; 宿主 check-runtime-system.mjs (新增全局安装检查) 与 check-runtime-app-shell.mjs 通过; TS `npm test` 与 Ace `verify-runtime-api-coverage.mjs --fresh` 通过. 真机 968e9f18 (宿主 debug 5935 = fde89093f 导出, Node debug 329 = 6c2fae29 导出): Rhino 51 / 51, Node main / ESM / 嵌套 Worker 各 51 通过, 未声明能力 7 通过; 装回原包并核对 md5.
 
@@ -946,7 +946,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 ### 14.1 做了什么
 
 - 本族 116 行 (device 86: 显式导出与 Device 原型成员, 含 manufacturers / brands / roms; sensors 21; media 9) 在 Node main / Worker 两列全部 bridged, pending 清零. 设计 Q146 - Q149 全选推荐; Q150 (getTimer) 已按推荐先行待确认.
-- Node 插件: 启动快照 NodeDeviceProfile (Build 字段, pageSize, 市场名, manufacturers / brands / roms 判断, 整屏宽高, 传感器表, Q148 (a)); 共享工厂 `__autojs6_create_device` / `__autojs6_create_sensors` 供主线程与 Worker (CJS / ESM / 嵌套) 共用, sensors 为 Rhino 事件发射器 (Q147 (a)), media 的 Rhino 名称进 autojs6:media, Worker 经主线程转发 (Q149 (a)); 插件清单与能力目录 device.identifiers (Q146 (a)); d.ts, HOST-API, 桌面对照 8 项.
+- Node 插件: 启动快照 NodeDeviceProfile (Build 字段, pageSize, 市场名, manufacturers / brands / roms 判断, 整屏宽高, 传感器表, Q148 (a)); 共享工厂 `__idlefish6_create_device` / `__idlefish6_create_sensors` 供主线程与 Worker (CJS / ESM / 嵌套) 共用, sensors 为 Rhino 事件发射器 (Q147 (a)), media 的 Rhino 名称进 idlefish6:media, Worker 经主线程转发 (Q149 (a)); 插件清单与能力目录 device.identifiers (Q146 (a)); d.ts, HOST-API, 桌面对照 8 项.
 - 宿主: RuntimeDeviceBridge 路由 Rhino 的设备查询, device.identifiers 能力 (不被 device 隐含), keepAwake / cancelVibration (deviceRhinoControls, 不进 Bun 的 device.control), keepScreenOn 超时可省, vibrate 时序数组, 传感器 Rhino 名称与 delay 档; 结构脚本 check-runtime-device-media.mjs 接入 CI "Script API coverage"; test_runtime_matrix.py 加 test_p3_1c. runtime-policy.json 无需改动.
 
 ### 14.2 前后数字
@@ -977,7 +977,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 |---|---|---|
 | 宿主 | bb01a8323 | RuntimeDeviceBridge, device.identifiers, keepAwake / cancelVibration, 传感器 Rhino 名称与 delay, RuntimeDeviceBridgeCapabilityTest |
 | Node 插件 | 3250fa46 | 启动快照, device / sensors / media 共享工厂与 Worker, 能力目录与套件钉住, d.ts, HOST-API, 桌面对照测试 |
-| Node 插件 | 38a6c666 | d.ts 的 autojs6:media 入口 |
+| Node 插件 | 38a6c666 | d.ts 的 idlefish6:media 入口 |
 | Node 插件 | 74f6dfa8 | register 先查 sensors 能力, 真机对照脚本 tools/nodejs/api/device-media |
 | 宿主 | 0908a44d2 | check-runtime-device-media.mjs 与 CI, test_p3_1c |
 | 宿主 | c20e7a36f | MATRIX.md 与 pending-baseline.json |
@@ -1032,7 +1032,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 
 - `script-modules.json` (KSP) 的参数, 返回值与访问器类型经 `tools/api-coverage/type-map.json` 映射为 TypeScript 类型, 由 `dts-types.mjs` 用 TypeScript 检查器与 d.ts 比对, 分级 match / refined / coerced (一致), narrow / wide / error (不一致), unmapped (不比: `kotlin.Any?`, 未声明的类, d.ts 为 any 或泛型). 比对范围: 函数 (含别名与全局位置), 访问器, invoke / construct; `@ScriptInstall` 名称 (626) 与 `@ScriptJavaClass` (4) 没有类型. 规则与映射见 README "Types" 和报告 [api-coverage-types-2026-10-30](../dev/api-coverage-types-2026-10-30.md).
 - 门禁: `check.py` 写 types.json 与 summary "types"; `--strict-types` 只拦不安全方向 (参数 error / wide, 返回 error / narrow), 已审例外写 type-map.json `reviewed` (fnmatch 模式, 过期也报失败), 已进 CI (Q187 (a)). 矩阵 dts 列对类型一致且参数个数相符的行记 typed, MATRIX.md 加类型比对汇总行与模块表 "类型 (ksp)" 列.
-- Node: 矩阵 Node main 列已覆盖的行按 module / member 比对 `docs/nodejs/types/autojs6-node`, 返回值与访问器取 Promise 解包, 只报告 (runtime-types.json, summary types.node; Q186 (a)). `node-types.gradle.kts` 不生成 d.ts (只校验 73 份手写声明存在与被引用), 不改, augment 附录 C Q3 第二项由宿主门禁承担.
+- Node: 矩阵 Node main 列已覆盖的行按 module / member 比对 `docs/nodejs/types/idlefish6-node`, 返回值与访问器取 Promise 解包, 只报告 (runtime-types.json, summary types.node; Q186 (a)). `node-types.gradle.kts` 不生成 d.ts (只校验 73 份手写声明存在与被引用), 不改, augment 附录 C Q3 第二项由宿主门禁承担.
 - d.ts 修复 (TS aa62341): 不安全方向 3 处 (engines.stopAllAndToast 返回 number, util.deprecate 不返回值, Flow 选择条件去掉 null), 参数窄 17 处补 null (Q189 (b)). 文档原本已与实现一致, 文档与离线文档不改. Q23 重导入 Ace (0a97709), aj6-int-speech.d.ts 保留捆绑版本 (TS d473c8e 属 3-Macaw, 未随本卡导入).
 - 决策: Q186 (a) / Q187 (a) / Q188 (a) (ByteArray 返回按 number[] 算一致) / Q189 (b) (非推荐), Q190 (a) 已按推荐先行待确认.
 
@@ -1048,7 +1048,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 | MATRIX 类型比对行 | - | typed 993 / differs 23 / unmapped 252 (invoke / construct 41 行不是矩阵行) |
 | Node d.ts (只报告, Node b77c28cb) | - | 覆盖 1744 行中类型行 1101: typed 735 / differs 70 / unmapped 296; 参数 narrow 35 / wide 4, 返回 narrow 12 / wide 3 / error 18 |
 
-- unmapped 原因: `kotlin.Any?` 1765 个位置, ProxyObject / ProxyJavaObject 39, d.ts any 或泛型 8, Set 1, Throwable 1. no-dts 4 行: toString, ui.__autojs6Tsx, ui.__autojs6TsxFragment, WebSocket.() (同 P2.2).
+- unmapped 原因: `kotlin.Any?` 1765 个位置, ProxyObject / ProxyJavaObject 39, d.ts any 或泛型 8, Set 1, Throwable 1. no-dts 4 行: toString, ui.__idlefish6Tsx, ui.__idlefish6TsxFragment, WebSocket.() (同 P2.2).
 - 已审 23 处 (type-map.json reviewed): tasks / timers / workManager 的 add*Task 选项 18 处 (null 会被当作空对象, 随后因缺 path / component 抛错, 保持必需, 同第 7 节; Q190 (a)); timers / workManager 的 queryTimedTasks / queryIntentTasks 选项 4 处 (Internal.WorkManager 共享段, 属第十批自动化卡或收尾批); auto.explain 目标 1 处 (wide: Automator.Target 经 Pickup.SingleSelector 收 null, 模块拒绝; 属 P3.4 / P4.4 或收尾批).
 - Node d.ts 差异多为 Node 形态 (images.toBytes / compressToBytes 解出 Uint8Array, 12 个设置页启动函数不返回是否启动, util.dpToPx 等也收字符串, 任务选项不收 null), 清单在 runtime-types.json, 供 Node 卡片处理.
 
@@ -1056,17 +1056,17 @@ d.ts (TS fa26b8b / 8f8ec07):
 
 - HEAD 导出副本 `E:/.cache/aj6-api-cov-p2-4-head` (宿主 9c46485a8 + 本卡工具, KSP 在副本内由 a5c55974a 生成 (其后 app/ 无脚本模块改动), TS bdaf3da, Ace bc80847, 文档 6e0936c, Node b77c28cb, Bun a33e26c (9b40a39 / b01dbe5 为 P4.4 在途, 宿主策略未跟上, 同 307655f10 的取法)).
 - `check.py --source ksp --matrix --strict-arity --strict-types --docs-support` (含 Ace) 退出码 0, failures 空; `--write-matrix` 后 MATRIX.md 与 HEAD 只差类型列与汇总行; arity match 1201 / fail 0 / narrower 29 / vararg 60, pending 基线 current (Node main 680 / Worker 681 / Bun 835), 文档运行时支持表 86 页 current. api-coverage 单测 115 通过 (跳过 3; 含 test_kotlin_types.py 12 项), test-dts-types.mjs 27 例通过 (TypeScript 6.0.3).
-- Ace: `generate-runtime-api-queries.mjs --check` (1755 行), `verify-runtime-api-coverage.mjs --fresh`, `verify-api-coverage.mjs` 与宿主 `generate-editor-assets.mjs --check` 通过 (副本内先跑 Ace 的 `:app:generateAutoJs6LspDeclarations`).
+- Ace: `generate-runtime-api-queries.mjs --check` (1755 行), `verify-runtime-api-coverage.mjs --fresh`, `verify-api-coverage.mjs` 与宿主 `generate-editor-assets.mjs --check` 通过 (副本内先跑 Ace 的 `:app:generateIdlefish6LspDeclarations`).
 - TS: `verify-api-coverage.mjs` (TypeScript 5.1.3 与 Ace 的 6.0.3), `verify-runtime-declarations.mjs --ace`, verify-colors / verify-terminal / verify-compose-tsx / verify-compose-declaration-body 通过. `sync-runtime-declarations.mjs --check --ace` 在 HEAD 报 Node / Bun 运行时声明过期 (Node automation.d.ts 等, 第十批 P3.4 / P4.4 在途同步), 与本卡改的 Rhino 声明无关.
-- 文档: `normalize-markdown.py --check` 与 `auto-generate.py --check` 通过 (175 个模块, 文档未改). Node 插件 HEAD 副本 `verifyAutoJs6NodeTypeDeclarations typeCheckNodeTypescriptSmoke` 通过.
+- 文档: `normalize-markdown.py --check` 与 `auto-generate.py --check` 通过 (175 个模块, 文档未改). Node 插件 HEAD 副本 `verifyIdlefish6NodeTypeDeclarations typeCheckNodeTypescriptSmoke` 通过.
 
 ### 15.4 提交
 
 | 仓库 | 提交 | 内容 |
 |---|---|---|
 | TS | aa62341 | 12 个 aj6-int d.ts 的参数 / 返回类型 |
-| Ace | 0a97709 | Q23 重导入 12 个 d.ts, autojs6_indices.js, lib.autojs6.d.ts |
-| 宿主 | 00d36fb4f | Ace 补全源 autojs6_indices.source.json |
+| Ace | 0a97709 | Q23 重导入 12 个 d.ts, idlefish6_indices.js, lib.idlefish6.d.ts |
+| 宿主 | 00d36fb4f | Ace 补全源 idlefish6_indices.source.json |
 | 宿主 | a5c55974a | 附录 C Q156 / Q157 已决, Q186 - Q190 |
 | 宿主 | 583ca1b94 | type-map.json, kotlin_types.py, dts-types.mjs, verify-runtime-types.mjs, 单测, check.py / runtime_matrix.py / verify-surfaces.mjs, README, CI, MATRIX.md, 报告 |
 | 宿主 | (本节所在提交) | 本节, ROADMAP P2.4 落点 |
@@ -1078,7 +1078,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 - 本族 384 行 (ui 40, console 56, toast 1, floaty 8, web 4, terminal 20, compose 71, 族内全局 26; 返回对象成员 158) 在 Node main / Worker 两列除 7 行 not-portable (内部名 6, ui.layoutInflater) 外全部 bridged, pending 清零. 设计 Q164 / Q165 / Q166 / Q168 维护者选 (a); Q167 (能力 terminal) 与 Q169 (ui.layoutInflater 排除) 已按推荐先行待确认; Q104 (ComposeNode# 快捷访问器) 与 Q106 (a) (compose 返回对象) 随本批实施.
 - 第 0 步 (开工前): imgui 插件 1.13.0 / 1.14.0 的 60 个新名字按 Q122 (a) 计入基线 (宿主 4427aad06, 全列 754 / 807 / 819 -> 814 / 867 / 879), imgui 页运行时表 (文档 cf1a50c / 674b4e7, Offline Docs c678904); 附录 C 落盘 Q150 / Q163 (7d384b19a), 登记 Q164 - Q169 (760879b55).
 - 宿主 77e94eb5b: ui 内容视图 (showLayout Activity 的 contentView, 生命周期与 back_pressed 事件, interceptBack), RuntimeUiWindowControls (windowControl, barHeight), RuntimeFloatyWindow (floatyWindow / floatyRawWindow / floatyControl / floatyCloseAll), RuntimeConsoleBridge (isShowing, 11 个窗口控制, configure, rawInput 经 ConsoleImpl.requestInput), ScriptToast.dismissAll 按执行, RuntimeTerminalBridge 与能力 terminal (宿主清单, 不被 shell / shell.root 隐含); 单测 RuntimeConsoleBridgeConfigureTest / RuntimeTerminalBridgeTest / RuntimeUiWindowControlsTest.
-- Node 插件 8fc9c801: 共享 UI 工厂 tools/nodejs/api/portable-ui-compose.js (sync-ui-compose.js 同步进 cpp, Bun 由 P4.3 同步) 供主线程与 Worker (CJS / ESM / 嵌套) 共用; autojs6:floaty / web / terminal (只认 autojs6: 名); ConsoleConfigurator 52 成员; 族内全局 15 个 (isUiThread, toastLog 等与小写形式, newWebSocket / newInjectableWebView / newInjectableWebClient, ComposeError); 插件清单 TERMINAL, 能力目录 542 个操作与套件钉住; d.ts (ui / console / toast / compose, 新增 floaty / web / terminal); HOST-API "UI 族的 Rhino 对照"; 桌面对照 test-ui-rhino.js 9 项进 build.yml. fc0ca86b: 真机对照脚本 tools/nodejs/api/ui-family (22 例, 未声明能力轮 7 例), HOST-API 注明 waitFor 先于异步 write 启动.
+- Node 插件 8fc9c801: 共享 UI 工厂 tools/nodejs/api/portable-ui-compose.js (sync-ui-compose.js 同步进 cpp, Bun 由 P4.3 同步) 供主线程与 Worker (CJS / ESM / 嵌套) 共用; idlefish6:floaty / web / terminal (只认 idlefish6: 名); ConsoleConfigurator 52 成员; 族内全局 15 个 (isUiThread, toastLog 等与小写形式, newWebSocket / newInjectableWebView / newInjectableWebClient, ComposeError); 插件清单 TERMINAL, 能力目录 542 个操作与套件钉住; d.ts (ui / console / toast / compose, 新增 floaty / web / terminal); HOST-API "UI 族的 Rhino 对照"; 桌面对照 test-ui-rhino.js 9 项进 build.yml. fc0ca86b: 真机对照脚本 tools/nodejs/api/ui-family (22 例, 未声明能力轮 7 例), HOST-API 注明 waitFor 先于异步 write 启动.
 - 宿主 398ab3930: returned-objects.json 加 ComposeSession 7 / ComposeFloatyWindow 18 / ComposeState 1 / ComposeRef 1 与 ComposeNode 自有 20 成员 (`members`, returned_objects.py 对插件来源合并), runtime-policy.json 的 Node 句柄类型 10 个 (ConsoleConfigurator, FloatyWindow / RawWindow, WebSocket, InjectableWebView / InjectableWebClient 与 compose 四个), 族内全局的成员别名, 单列规则 java-prototype-layout-inflater (Q169, 等价写法 ui.inflate / ui.createView); 结构脚本 check-runtime-ui.mjs 接入 CI "Script API coverage"; test_p3_3, test_p1_4 / test_p1_5 不再保留 ui.layout / console.input 的 pending.
 
 ### 16.2 前后数字
@@ -1097,7 +1097,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 | 文档运行时支持表 | - | - | 重生成 15 页 (ui, console, toast, floaty, web, terminal, global, compose, composeNodeType, 新增对象表的 composeSessionType / composeFloatyWindowType / composeStateType, webSocketType, injectableWebViewType / injectableWebClientType), 门禁 89 页 current |
 | Ace 运行时查询 | - | 4736 (Node main 1291, Worker 1287, Node 句柄 308, Bun 句柄 308) | 5079 (Node main 1376, Worker 1373, Node 句柄 466, Bun 句柄 322) |
 
-- 本族 158 行返回对象成员: ConsoleConfigurator 52, WebSocket 24, FloatyWindow / RawWindow 各 12, InjectableWebView 1, InjectableWebClient 2, ComposeNode 28, ComposeSession 7, ComposeFloatyWindow 18, ComposeState / ComposeRef 各 1. not-portable 7 行: ui.__autojs6Tsx / __autojs6TsxFragment / __inflate__ / __widgets__ 与全局 __autojs6Tsx / __autojs6TsxFragment (internal-exports), ui.layoutInflater. canvas 没有运行时模块, Canvas# 54 行维持 java-prototype-objects (D-11).
+- 本族 158 行返回对象成员: ConsoleConfigurator 52, WebSocket 24, FloatyWindow / RawWindow 各 12, InjectableWebView 1, InjectableWebClient 2, ComposeNode 28, ComposeSession 7, ComposeFloatyWindow 18, ComposeState / ComposeRef 各 1. not-portable 7 行: ui.__idlefish6Tsx / __idlefish6TsxFragment / __inflate__ / __widgets__ 与全局 __idlefish6Tsx / __idlefish6TsxFragment (internal-exports), ui.layoutInflater. canvas 没有运行时模块, Canvas# 54 行维持 java-prototype-objects (D-11).
 - 7bb11982c (P4.4) 以 Node 8fc9c801 重生成时先计入本族 92 / 92 格; 398ab3930 再减 11 / 12 (族内全局别名, Worker 的 ui.layout) 并写入 Q106 / Q166 / Q168 / Q169 的行.
 
 ### 16.3 验收
@@ -1119,7 +1119,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 | Offline Docs | c678904 | 第 0 步: 同步生成页, 版本不变 |
 | 宿主 | 7d384b19a / 760879b55 | 附录 C Q150 / Q163 落盘; Q164 - Q169 登记 |
 | 宿主 | 77e94eb5b | UI 族宿主路由, 能力 terminal, 3 个单测 |
-| Node 插件 | 8fc9c801 | 共享 UI 工厂与 Worker, autojs6:floaty / web / terminal, 能力目录与套件钉住, d.ts, HOST-API, 桌面对照与 build.yml |
+| Node 插件 | 8fc9c801 | 共享 UI 工厂与 Worker, idlefish6:floaty / web / terminal, 能力目录与套件钉住, d.ts, HOST-API, 桌面对照与 build.yml |
 | Node 插件 | fc0ca86b | 真机对照脚本 tools/nodejs/api/ui-family, HOST-API 的 waitFor 说明 |
 | 宿主 | 398ab3930 | returned-objects.json (Q106), runtime-policy.json, check-runtime-ui.mjs 与 CI, test_p3_3, MATRIX.md 与 pending-baseline.json |
 | TS | d1f4cad | 同步 Node 运行时声明 (ui / console / toast / compose / floaty / web / terminal) |
@@ -1177,7 +1177,7 @@ d.ts (TS fa26b8b / 8f8ec07):
 ### 17.1 做了什么
 
 - 本族 (automator / auto / keys / ocr / barcode / qrcode / yolo / YoloDetector#, threads / continuation / timers / VolatileDispose# / 全局 sleep / wait, selector 全局 / Flow#, events 的 Q18 原型行) 在 Node main / Worker 两列 pending 清零, 只剩 Flow#await / Flow#sync (Q31). 设计 Q175 - Q178 全选推荐; Q179 (Promise 形态) 已按推荐先行待确认; 真机发现的 threads.pool 差异登记 Q180.
-- Node 插件: 共享工厂 `__autojs6_create_automation` 供主线程与 Worker (CJS / ESM / 嵌套) 共用, 入口 autojs6:automator / auto / threads / continuation / timers / yolo / selector / qrcode, keys / ocr / autojs6:events / autojs6:system 补 Rhino 成员, 本族 Rhino 全局装到 globalThis (Q177 (a)); 能力目录 31 个操作与 4 个能力; d.ts (automation.d.ts 等), HOST-API, 桌面对照 18 项, 真机对照脚本 tools/nodejs/api/automation.
+- Node 插件: 共享工厂 `__idlefish6_create_automation` 供主线程与 Worker (CJS / ESM / 嵌套) 共用, 入口 idlefish6:automator / auto / threads / continuation / timers / yolo / selector / qrcode, keys / ocr / idlefish6:events / idlefish6:system 补 Rhino 成员, 本族 Rhino 全局装到 globalThis (Q177 (a)); 能力目录 31 个操作与 4 个能力; d.ts (automation.d.ts 等), HOST-API, 桌面对照 18 项, 真机对照脚本 tools/nodejs/api/automation.
 - 宿主: RuntimeAutomationBridge (automator / auto / yolo) 与 NodeAutomationObservers (events 新会话), 能力 accessibility.service / events.key.intercept / events.touch (不被父能力隐含, Q178 (a)) 与 yolo; runtime-policy.json 加 returnedObjects VolatileDispose / YoloDetector 与 wait.async 成员别名; 结构脚本 check-runtime-automation.mjs 接入 CI "Script API coverage"; test_runtime_matrix.py 加 test_p3_4, test_p1_4 去掉已覆盖的三行.
 
 ### 17.2 前后数字
@@ -1502,14 +1502,14 @@ pending 基线 583 / 583 / 583 -> 0 / 0 / 0, Node main, Worker 与 Bun 都没有
 实测结论:
 
 - 2.3 的第一点成立: Node 与 Bun 都能用 engines.execScript 启动 Rhino 脚本打开 imgui 窗口, 帧回调持续运行, 窗口关闭后 Rhino 脚本自行结束.
-- 第二点成立: Bun 走同一条路径, 启动的执行 spawnDepth 为 1, 可在 engines.all() 看到. arguments 含对象时两边都拒绝 (Node ERR_AUTOJS6_BRIDGE_PERMISSION_DENIED, Bun INVALID_REQUEST).
+- 第二点成立: Bun 走同一条路径, 启动的执行 spawnDepth 为 1, 可在 engines.all() 看到. arguments 含对象时两边都拒绝 (Node ERR_IDLEFISH6_BRIDGE_PERMISSION_DENIED, Bun INVALID_REQUEST).
 - 第三点: 主脚本到面板用 arguments, 之后两个方向都用 events.broadcast. 对象和数组不保持, 用 JSON 文本 (Q218).
 - timeoutMs 只限启动调用. 主脚本结束时窗口不关闭, 其他脚本发广播仍能关闭它.
 - `ready` 在 createWindow 返回前同步触发, 之后注册的 session.on("ready") 收不到 (Q219).
 
 ### 22.5 门禁
 
-HEAD 副本: `check.py --source ksp --matrix --strict-arity --strict-types --docs-support` 退出 0, failures 空; `tools/api-coverage` 单测 121 个通过 (3 个跳过); Ace `generate-runtime-api-queries.mjs --check --host ../AutoJs6` changed false; `generator/test-runtime-support.js` 11 项通过; `normalize-markdown.py --check` changed 0.
+HEAD 副本: `check.py --source ksp --matrix --strict-arity --strict-types --docs-support` 退出 0, failures 空; `tools/api-coverage` 单测 121 个通过 (3 个跳过); Ace `generate-runtime-api-queries.mjs --check --host ../Idlefish6` changed false; `generator/test-runtime-support.js` 11 项通过; `normalize-markdown.py --check` changed 0.
 
 ### 22.6 提交
 
@@ -1534,7 +1534,7 @@ Rhino 续体模式 (项目启动, `continuation` 特性) 下, promise.await(), f
 - 根因: `rhino/continuation/Continuation.kt` 的 `resume()` 经 `Result.handle` 取值后调 `resumeContinuation`, 失败分支返回 error 本身. 挂起后 Kotlin 栈已丢, `Creator.await` 里的 handle 执行不到. 上游恢复路径只有 `setCallResult`, 没有抛出通路; `ACallFrame.parentFrame` 是 final, 宿主拼不出帧, 所以根治要动 fork.
 - 历史: 原 JS 模块是 `throw result.error`, 6.3.4 Alpha2 (ee1fb8a6af, 2023-10-03) 改成 popException + return, 同版 changelog 修的是 "使用协程特性运行项目产生未捕获异常致使应用崩溃的问题".
 - fork (维护者 19:4x 选定 "fork 加 API, 换 jar"): 新 `Context.resumeContinuationWithError`, 由 `Interpreter.restartContinuationWithError` 与 `ContinuationJump.throwResult` 在挂起的调用处抛出; 新文件 `ContinuationError`, 新测试 `ContinuationResumeErrorTest`, 钩子登记 725 行. 补丁基于 fork 7b3ddf3c1, 入库见 23.6.
-- 宿主 956a09fa8: jar 3393229 -> 3394845 字节, sha256 `a5049a70ff381e171d795dcb311cbd41f7ad6244528378a058c739684e197385`. `Continuation.resume` 改走新 API, 删 `Result.handle`; `AutoJsContext` 同样从续体表移除; `Timer.runPosted` 让主 Looper 上恢复时抛出的错误走 exit, 不抛到 Looper; `ContinuationPrototype` 在 Promise 反应里恢复时, 脚本未捕获的错误经 setImmediate 抛出, 不再落入 `.catch(resumeError)` 二次恢复同一续体.
+- 宿主 956a09fa8: jar 3393229 -> 3394845 字节, sha256 `a5049a70ff381e171d795dcb311cbd41f7ad6244528378a058c739684e197385`. `Continuation.resume` 改走新 API, 删 `Result.handle`; `IdlefishContext` 同样从续体表移除; `Timer.runPosted` 让主 Looper 上恢复时抛出的错误走 exit, 不抛到 Looper; `ContinuationPrototype` 在 Promise 反应里恢复时, 脚本未捕获的错误经 setImmediate 抛出, 不再落入 `.catch(resumeError)` 二次恢复同一续体.
 
 ### 23.3 单测
 
@@ -1611,14 +1611,14 @@ imgui 的 d.ts 与 Ace 补齐: 589 条查询路径 (587 个公开名称 + `imgui
 | MATRIX ace none | 1002 | 415 |
 | MATRIX imgui 行 doc / d.ts / Ace | 0 / 0 / 0 | 332 / 587 / 587 (doc 为卡 B) |
 | Ace runtime-api-queries.json | 5482 | 5482 |
-| Ace 静态索引 autojs6_indices.js | 1852095 字节 | 2069806 字节 (+11.8 %) |
-| aj6-int-imgui.d.ts | - | 3243 行, 184 KB (LSP core 组 lib.autojs6.core.d.ts 现约 2.02 MB) |
+| Ace 静态索引 idlefish6_indices.js | 1852095 字节 | 2069806 字节 (+11.8 %) |
+| aj6-int-imgui.d.ts | - | 3243 行, 184 KB (LSP core 组 lib.idlefish6.core.d.ts 现约 2.02 MB) |
 
 13 个返回对象 (Session, DrawList, FloatingButton, DataTable, LogWindow, Toast, StatsOverlay, Component, Texture, SelectionStorage, MultiSelectIO, Dialog, DialogPromise) 的 821 条 "生产者 + 成员" 路径都能从调用表达式解析到显式类型 (例如 `imgui.createWindow.().setFps`, `imgui.alert.().controller.close`), 卡 D 的 probe 可以直接用. 每个 Promise 还有一条 `Symbol.toStringTag`, 是探针脚本的假象, 不计.
 
 ### 25.3 改写点
 
-由插件 `imgui.d.ts` 改写: `Session.capture` 返回宿主 `ImageWrapper` (去掉 `CapturedImage` 占位), 去掉内部的 `__pluginId` (Q123), `imgui` / `$imgui` 放进 `aj6-int-init.d.ts`. 注释里的 docs/ 路径在文件头说明属于插件仓库. autojs6-node / autojs6-bun 不加 (Q213 (b)).
+由插件 `imgui.d.ts` 改写: `Session.capture` 返回宿主 `ImageWrapper` (去掉 `CapturedImage` 占位), 去掉内部的 `__pluginId` (Q123), `imgui` / `$imgui` 放进 `aj6-int-init.d.ts`. 注释里的 docs/ 路径在文件头说明属于插件仓库. idlefish6-node / idlefish6-bun 不加 (Q213 (b)).
 
 `tsc --strict` 覆盖: TS `docs/smoke/imgui-smoke.ts` (随 `npm test`), 插件 10 个示例 (`npm run test:imgui`, 工具 `tools/verify-imgui-examples.mjs`, 零诊断; 把 createWindow 与 ui.text 改成错名后报 18 条, 证明检查生效).
 
@@ -1633,7 +1633,7 @@ imgui 的 d.ts 与 Ace 补齐: 589 条查询路径 (587 个公开名称 + `imgui
 ### 25.5 与方案的出入
 
 - IMGUI-PLAN 与卡片写 Ace 查询清单 "约 +588", 实际不变. `runtime-api-queries.json` 只收 Node / Bun 的 bridged, local-shim, capability-gated 格, imgui 三列都是 not-portable. 那 588 个名称由 check.py 的 `queriedPaths` 覆盖, 而这些路径之前就在查询里, 只是暂缓, 所以 queriedPaths 也不变.
-- 静态索引与 source 不是卡片列的 `:app:generateAutoJs6LspDeclarations` 生成的, 要跑宿主 `tools/ace-completion/generate-editor-assets.mjs`, 否则 aceStatic 失败. 两者都跑了.
+- 静态索引与 source 不是卡片列的 `:app:generateIdlefish6LspDeclarations` 生成的, 要跑宿主 `tools/ace-completion/generate-editor-assets.mjs`, 否则 aceStatic 失败. 两者都跑了.
 - 约束: 常量组的内层成员 (`imgui.Col.Text`) 没有进静态索引, 模型不展开 `Readonly<Record<K, number>>`, 语义补全有. 名称门禁只查到 `imgui.Col`, 不受影响.
 - Ace 的 `aj6-int-speech.d.ts` 留在捆绑版本: TS d830b2b 属于 3-Macaw P9.3, 不随本卡导入.
 
@@ -1830,7 +1830,7 @@ imgui 返回对象的成员进了矩阵分母 (Q217 (a)): 13 个对象 309 个�
 
 ### 28.4 门禁反例
 
-都在 HEAD 副本里跑, 用 `AUTOJS6_IMGUI_TYPES_ROOT` 指向临时目录, 没有改动任何仓库.
+都在 HEAD 副本里跑, 用 `IDLEFISH6_IMGUI_TYPES_ROOT` 指向临时目录, 没有改动任何仓库.
 
 | 情况 | 退出码 | 行数 | 结果 |
 |---|---:|---:|---|
@@ -1891,7 +1891,7 @@ P5 全部完成. 按 Q260 (a) 只 bump TS 声明与 Ace, Node / Bun / ImGui / �
 ### 29.3 做了什么
 
 - TS: `aj6-int-imgui.d.ts` 里 fontScale 的说明删掉不存在的 ui.getFontSize(), 与 ImGui 1.18.1 的 imgui.d.ts 同一行文字; 公开成员不变. changelog 两条: imgui 模块声明, fontScale 说明.
-- Ace: 用宿主 `tools/ace-completion/import-autojs6-dts.mjs` 从 TS 170b45b 导入, 在 HEAD 副本里运行, 再把 `aj6-int-imgui.d.ts`, `package.json`, `BUNDLED_DECLARATIONS.md` 三个文件放回共享签出. 静态索引与 lib.autojs6.d.ts 没有变化. VERSION_BUILD 按仓库 AGENTS.md 取可达提交数 + 1, 提交后 392 = 392. changelog 两条: imgui / $imgui 在 Rhino 脚本中的补全, 捆绑声明 4.87.0.
+- Ace: 用宿主 `tools/ace-completion/import-idlefish6-dts.mjs` 从 TS 170b45b 导入, 在 HEAD 副本里运行, 再把 `aj6-int-imgui.d.ts`, `package.json`, `BUNDLED_DECLARATIONS.md` 三个文件放回共享签出. 静态索引与 lib.idlefish6.d.ts 没有变化. VERSION_BUILD 按仓库 AGENTS.md 取可达提交数 + 1, 提交后 392 = 392. changelog 两条: imgui / $imgui 在 Rhino 脚本中的补全, 捆绑声明 4.87.0.
 - changelog 只写 zh-Hans, 用各仓库生成脚本的渲染函数跳过跨语言校验生成. Q136 的条目没有写.
 
 ### 29.4 验收

@@ -4,7 +4,7 @@ param(
     [ValidateNotNullOrEmpty()]
     [string] $DeviceSerial,
 
-    [string] $SiblingPath = "D:\idea-projects\AutoJs6-Plugin-Yolo-NCNN",
+    [string] $SiblingPath = "D:\idea-projects\Idlefish6-Plugin-Yolo-NCNN",
 
     [switch] $Qv710SoakConfirmedIdle
 )
@@ -12,12 +12,12 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$hostPackage = "org.autojs.autojs6"
-$providerPackage = "io.github.supermonster003.autojs6.plugin.yolo.ncnn"
+$hostPackage = "com.taobao.idlefish.y"
+$providerPackage = "io.github.supermonster003.idlefish6.plugin.yolo.ncnn"
 $testPackage = "$hostPackage.test"
 $providerComponent = "$providerPackage/$providerPackage.provider.YoloProviderService"
 $runner = "androidx.test.runner.AndroidJUnitRunner"
-$testClass = "org.autojs.autojs.core.plugin.yolo.YoloRealProviderR2AndroidTest"
+$testClass = "com.taobao.idlefish.y.core.plugin.yolo.YoloRealProviderR2AndroidTest"
 $testMethod = "productionHostUsesRemoteBinderOwnsPfdAndReopensAfterIdempotentClose"
 $protectedQv710 = "QV710AF65F"
 $fixturePrivateDirectory = "files/yolo-r2-fixture"
@@ -213,8 +213,8 @@ function Assert-YoloR2ApkClean {
         })
         Assert-YoloR2Condition ($forbidden.Count -eq 0) "$Label embeds local YOLO fixture/model bytes: $($forbidden -join ', ')"
         if ($RequireNative) {
-            $native = @($entries | Where-Object { $_ -eq 'lib/arm64-v8a/libautojs_yolo.so' })
-            Assert-YoloR2Condition ($native.Count -eq 1) "Provider APK must contain exactly one arm64 libautojs_yolo.so"
+            $native = @($entries | Where-Object { $_ -eq 'lib/arm64-v8a/libidlefish_yolo.so' })
+            Assert-YoloR2Condition ($native.Count -eq 1) "Provider APK must contain exactly one arm64 libidlefish_yolo.so"
         }
     } finally {
         $archive.Dispose()
@@ -307,8 +307,8 @@ $gradleDeterministicArguments = @(
     "--no-parallel",
     "--max-workers=2",
     "-Pkotlin.compiler.execution.strategy=in-process",
-    "-Pautojs.gradle.build.number.auto.increment.enabled=false",
-    "-Pautojs.gradle.build.time.update.enabled=false"
+    "-Pidlefish.gradle.build.number.auto.increment.enabled=false",
+    "-Pidlefish.gradle.build.time.update.enabled=false"
 )
 Invoke-YoloR2External -FilePath $providerGradle -Arguments @($gradleDeterministicArguments + ":app:assembleDebug") -WorkingDirectory $siblingRoot
 Invoke-YoloR2External -FilePath $mainGradle -Arguments @($gradleDeterministicArguments + ":app:assembleAppDebug") -WorkingDirectory $repositoryRoot
@@ -343,8 +343,8 @@ foreach ($packageName in @($hostPackage, $providerPackage, $testPackage)) {
 }
 
 $stagingToken = [Guid]::NewGuid().ToString("N")
-$deviceStaging = "/data/local/tmp/autojs6-yolo-r2-$stagingToken"
-Assert-YoloR2Condition ($deviceStaging -match '^/data/local/tmp/autojs6-yolo-r2-[0-9a-f]{32}$') "Unsafe device staging path"
+$deviceStaging = "/data/local/tmp/idlefish6-yolo-r2-$stagingToken"
+Assert-YoloR2Condition ($deviceStaging -match '^/data/local/tmp/idlefish6-yolo-r2-[0-9a-f]{32}$') "Unsafe device staging path"
 $hostInstalled = $false
 $providerInstalled = $false
 $testInstalled = $false

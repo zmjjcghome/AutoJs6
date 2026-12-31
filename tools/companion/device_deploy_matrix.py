@@ -1,8 +1,8 @@
-"""Device matrix of `autojs6-companion deploy` on phones and emulators (docs/companion/ROADMAP.md P8.1 / P8.2; companion-p8-accept).
+"""Device matrix of `idlefish6-companion deploy` on phones and emulators (docs/companion/ROADMAP.md P8.1 / P8.2; companion-p8-accept).
 
 Usage: py -3.12 -I -u tools/companion/device_deploy_matrix.py --work DIR -s SERIAL [-s SERIAL ...] COMMAND [options]
 
-The command line (D:/idea-projects/AutoJs6-Companion-CLI, `--cli`) deploys; this script prepares the devices, watches
+The command line (D:/idea-projects/Idlefish6-Companion-CLI, `--cli`) deploys; this script prepares the devices, watches
 them while it runs, checks them with adb afterwards and puts them back. Phones cannot be wiped, so every change a deploy
 makes is recorded first (snapshot) and undone at the end (restore): the host package (pulled, md5), the official
 plugins, the permission states the deploy grants (appops, pm, deviceidle, notification listeners, accessibility) and
@@ -14,19 +14,19 @@ of ColorOS) are answered by a person, and the script counts the windows that cam
             WORK/host-backup-<serial>.apk (md5 printed)
   deploy --cli DIR --pack P --label L [--host-apk A] [--password env|tty|none] [--expect-exit N] [-- deploy options]
             runs `node DIR/dist/cli.js deploy P --serial ... --json` on the devices of -s at once; --password env
-            passes WORK/password.txt through AUTOJS6_COMPANION_PASSWORD, tty types it into a hidden console window
+            passes WORK/password.txt through IDLEFISH6_COMPANION_PASSWORD, tty types it into a hidden console window
             (Windows) as a person would at the prompt of --password and checks that the console shows nothing of it.
             The focused window of each device is polled during the run (confirmations: windows of neither the
-            launcher nor AutoJs6). WORK/deploy-L.json (the report), WORK/deploy-L.err (progress), WORK/watch-L.json
+            launcher nor Idlefish6). WORK/deploy-L.json (the report), WORK/deploy-L.err (progress), WORK/watch-L.json
   check --pack P --label L [--again] [--categories IDS] [--expect SERIAL=STATUS ...]
-            per device (P8.1 second-phase list): status; AutoJs6 and plugin versions against the pack and the snapshot
+            per device (P8.1 second-phase list): status; Idlefish6 and plugin versions against the pack and the snapshot
             (installed or skipped, never lower than before, other plugins untouched); each permission grant against the
             device (二期-3: GRANTED must be granted, FAILED must not be) and against the host's own reading; the
             accessibility service again 10 s later (HyperOS takes some back); settings (categories within --categories,
             undo offered); files; both inboxes empty; no dialog left in front
   secrets --label L
             二期-4: the password of WORK/password.txt is in neither the logcat of the devices nor WORK/deploy-L.*
-  reject    二期-7: AutoJs6, an ordinary app, calls the entry and gets SecurityException (device/unattended_flow.js)
+  reject    二期-7: Idlefish6, an ordinary app, calls the entry and gets SecurityException (device/unattended_flow.js)
   states [--expect import|none]
             二期-8: the operation "Undo last import" would undo (IMPORT after a deploy, none after the undo)
   restore [--host-backup] [--pack P]
@@ -37,7 +37,7 @@ of ColorOS) are answered by a person, and the script counts the windows that cam
   diff      the differences between WORK/state-<serial>-before.json and the device now
 
 Each check prints PASS / FAIL with key numbers; the exit code is 1 when one failed. No password, setting value or
-token is printed (R4); package lists and accessibility lists are reduced to counts and the entries of AutoJs6.
+token is printed (R4); package lists and accessibility lists are reduced to counts and the entries of Idlefish6.
 zh-CN: deploy 的设备矩阵 (ROADMAP P8.1 / P8.2). 真机不能清除数据, 所以部署会改动的内容先记录 (snapshot), 测后还原 (restore): 宿主安装包 (拉取并记
 md5), 官方插件, 部署会授予的权限状态 (appops, pm, deviceidle, 通知使用权, 无障碍) 与测试目录. 从不代点界面: 系统确认 (MIUI / HyperOS 的 USB 安装,
 ColorOS 的安装验证) 由人点按, 脚本统计部署期间来到前台的窗口. 不打印口令, 设置值与令牌 (R4).
@@ -60,8 +60,8 @@ import device_unattended_check as u  # noqa: E402  (adb helpers, run_js, report)
 HOST = u.HOST
 PREFIX = u.PREFIX
 TEST_DIR = 'aj6-companion-p8'
-A11Y_SERVICE = HOST + '/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher'
-LISTENER = HOST + '/org.autojs.autojs.core.notification.NotificationListenerService'
+A11Y_SERVICE = HOST + '/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher'
+LISTENER = HOST + '/com.taobao.idlefish.y.core.notification.NotificationListenerService'
 APPOPS = {
     'all_files_access': 'MANAGE_EXTERNAL_STORAGE',
     'display_over_other_apps': 'SYSTEM_ALERT_WINDOW',
@@ -188,7 +188,7 @@ def actual_grant(state, gid):
 
 def describe(state):
     a11y = [s for s in state['a11y']['services'].split(':') if s and s != 'null']
-    return 'API %d %s, AutoJs6 %s (md5 %s), %d plugins, a11y %d services (AutoJs6 %s), appops %s, pm %s, deviceidle %s, listener %s, test dirs %s' % (
+    return 'API %d %s, Idlefish6 %s (md5 %s), %d plugins, a11y %d services (Idlefish6 %s), appops %s, pm %s, deviceidle %s, listener %s, test dirs %s' % (
         state['sdk'], state['rom'], state['host']['versionCode'], (state['host']['md5'] or '-')[:8], len(state['plugins']), len(a11y),
         A11Y_SERVICE in a11y, ','.join('%s=%s' % (k, v) for k, v in state['appops'].items()),
         ','.join(k for k, v in state['permissions'].items() if v) or 'none', state['deviceidle'], LISTENER in state['listeners'],
@@ -199,7 +199,7 @@ def differences(before, now):
     lines = []
     for key in ('host',):
         if before[key]['versionCode'] != now[key]['versionCode'] or before[key]['md5'] != now[key]['md5']:
-            lines.append('AutoJs6 %s (md5 %s) -> %s (md5 %s)' % (before[key]['versionCode'], (before[key]['md5'] or '-')[:8],
+            lines.append('Idlefish6 %s (md5 %s) -> %s (md5 %s)' % (before[key]['versionCode'], (before[key]['md5'] or '-')[:8],
                                                                now[key]['versionCode'], (now[key]['md5'] or '-')[:8]))
     for pkg in sorted(set(before['plugins']) | set(now['plugins'])):
         a, b = before['plugins'].get(pkg), now['plugins'].get(pkg)
@@ -212,10 +212,10 @@ def differences(before, now):
     if before['deviceidle'] != now['deviceidle']:
         lines.append('deviceidle whitelist %s -> %s' % (before['deviceidle'], now['deviceidle']))
     if before['listeners'] != now['listeners']:
-        lines.append('notification listeners changed (AutoJs6 %s -> %s)' % (LISTENER in before['listeners'], LISTENER in now['listeners']))
+        lines.append('notification listeners changed (Idlefish6 %s -> %s)' % (LISTENER in before['listeners'], LISTENER in now['listeners']))
     for k in ('services', 'enabled'):
         if before['a11y'][k] != now['a11y'][k]:
-            lines.append('accessibility %s changed (AutoJs6 %s -> %s)' % (k, A11Y_SERVICE in before['a11y']['services'], A11Y_SERVICE in now['a11y']['services']))
+            lines.append('accessibility %s changed (Idlefish6 %s -> %s)' % (k, A11Y_SERVICE in before['a11y']['services'], A11Y_SERVICE in now['a11y']['services']))
     if before['testDirs'] != now['testDirs']:
         lines.append('test dirs %s -> %s' % (before['testDirs'] or 'none', now['testDirs'] or 'none'))
     return lines
@@ -266,7 +266,7 @@ class Watcher(threading.Thread):
             self.stopped.wait(0.7)
 
     def confirmations(self):
-        """Windows that came to the front and belong to neither the launcher nor AutoJs6 (each needed a person)."""
+        """Windows that came to the front and belong to neither the launcher nor Idlefish6 (each needed a person)."""
         first = self.windows[0][1] if self.windows else ''
         return [(t, w) for t, w in self.windows if w != first and not w.startswith(HOST) and not any(h in w for h in HOME_HINTS)
                 and 'StatusBar' not in w and 'NotificationShade' not in w]
@@ -357,10 +357,10 @@ def cmd_deploy(args):
         command += ['--host-apk', str(args.host_apk)]
     command += args.extra
     env = dict(os.environ)
-    env.pop('AUTOJS6_COMPANION_PASSWORD', None)
+    env.pop('IDLEFISH6_COMPANION_PASSWORD', None)
     password = u.password(work) if args.password != 'none' else None
     if args.password == 'env':
-        env['AUTOJS6_COMPANION_PASSWORD'] = password
+        env['IDLEFISH6_COMPANION_PASSWORD'] = password
     out_path, err_path = work / ('deploy-%s.json' % args.label), work / ('deploy-%s.err' % args.label)
     watchers = [Watcher(s) for s in args.serial]
     for w in watchers:
@@ -396,7 +396,7 @@ def cmd_deploy(args):
                                           '/%s' % p['target']['abi'] if p.get('target') and p['target'].get('abi') and p['outcome'] == 'INSTALLED' else '')
                             for p in d['plugins'])
         grants = ', '.join('%s:%s' % (g['id'], g['outcome']) for g in d.get('grants') or [])
-        info_line('%s %s' % (d['serial'], args.label), '%s in %d s; AutoJs6 %s %s; plugins %s; grants %s; task %s; %d window(s) came to the front: %s%s' % (
+        info_line('%s %s' % (d['serial'], args.label), '%s in %d s; Idlefish6 %s %s; plugins %s; grants %s; task %s; %d window(s) came to the front: %s%s' % (
             d['status'], round(d['durationMs'] / 1000), (d.get('host') or {}).get('outcome'), (d.get('host') or {}).get('message') or '',
             plugins, grants or '-', (d.get('task') or {}).get('code'), len(c), ', '.join('%s@%ss' % (w, t) for t, w in c) or 'none',
             '; error %s: %s' % (d['error']['step'], d['error']['message'][:160]) if d.get('error') else ''))
@@ -461,7 +461,7 @@ def cmd_check(args):
         if a11y and a11y['outcome'] == 'GRANTED':
             time.sleep(10)
             later = sh(serial, 'settings get secure enabled_accessibility_services').strip()
-            info_line(tag + ' accessibility-10s-later', 'AutoJs6 service %s; host result %s' % (
+            info_line(tag + ' accessibility-10s-later', 'Idlefish6 service %s; host result %s' % (
                 'still on' if A11Y_SERVICE in later.split(':') else 'taken back', ((dev.get('result') or {}).get('permissions') or {}).get('accessibility')))
         perms = (dev.get('result') or {}).get('permissions') or {}
         info_line(tag + ' host-permissions', 'state %s, missing %s, unsupported %s, accessibility %s' % (

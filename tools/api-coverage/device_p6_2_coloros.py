@@ -61,17 +61,17 @@ base.PACKAGES = [HOST, HOST_TEST, NODE, BUN]
 base.DEVICE_DIR = "/sdcard/Download/aj6-p62"
 base.GRANTS_FILE = "p62-grants.json"
 NL = chr(10)
-PLUGIN = "io.github.supermonster003.autojs6.plugin."
+PLUGIN = "io.github.supermonster003.idlefish6.plugin."
 MAPLE, BATCH, MACAW, HANZI = PLUGIN + "three.maple.image", PLUGIN + "batch.rename", PLUGIN + "three.macaw.speech", PLUGIN + "three.hanzi.cc"
 OCR_PACKAGES = [PLUGIN + "paddleocr.v3", PLUGIN + "paddleocr.v5", PLUGIN + "paddleocr.v6.tiny"]
 TOOL_PACKAGES = [PLUGIN + "imagequant", PLUGIN + "three.stack.archive", PLUGIN + "yolo.ncnn"]
 SHIZUKU = "moe.shizuku.privileged.api"
-A11Y = "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
-LISTENER = "org.autojs.autojs6/org.autojs.autojs.core.notification.NotificationListenerService"
-MUSIC_SERVICE = "org.autojs.autojs.core.media.ScriptMusicService"
-APP_SERVICE = "org.autojs.autojs.external.foreground.AppForegroundService"
-CAPTURE_SERVICE = "org.autojs.autojs.core.image.capture.ScreenCapturerForegroundService"
-WAKE_TEST = "org.autojs.autojs.core.plugin.PluginAutoWakeDeviceTest"
+A11Y = "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
+LISTENER = "com.taobao.idlefish.y/com.taobao.idlefish.y.core.notification.NotificationListenerService"
+MUSIC_SERVICE = "com.taobao.idlefish.y.core.media.ScriptMusicService"
+APP_SERVICE = "com.taobao.idlefish.y.external.foreground.AppForegroundService"
+CAPTURE_SERVICE = "com.taobao.idlefish.y.core.image.capture.ScreenCapturerForegroundService"
+WAKE_TEST = "com.taobao.idlefish.y.core.plugin.PluginAutoWakeDeviceTest"
 FORMS = ["rhino", "node", "node-worker", "bun", "bun-worker"]
 SETTINGS = [("secure", "enabled_accessibility_services"), ("secure", "accessibility_enabled"), ("secure", "enabled_notification_listeners"),
             ("global", "stay_on_while_plugged_in")]
@@ -84,11 +84,11 @@ GRANTS = ["engines.control", "engines.exec", "files.control", "accessibility.con
           "notifications.post", "notifications.settings", "events.observe", "events.notification", "device.control", "device.power", "media.control",
           "settings.control", "settings.write", "shell.control", "shell.shizuku", "app.control", "clipboard.control", "installer.control", "image.process",
           "image.files", "screen.capture", "ocr.control", "text.opencc", "gallery.control", "batchrename.control", "speech.control", "plugintools.control"]
-NODE_MODULES = [("auto", "autojs6:auto"), ("automator", "autojs6:automator"), ("device", "autojs6:device"), ("engines", "autojs6:engines"),
-                ("events", "autojs6:events"), ("floaty", "autojs6:floaty"), ("media", "autojs6:media"), ("notice", "autojs6:notifications"),
-                ("powerManager", "autojs6:power_manager"), ("shizuku", "autojs6:shizuku"), ("app", "autojs6:app"), ("files", "autojs6:files"),
-                ("system", "autojs6:system"), ("installer", "autojs6:installer"), ("plugins", "autojs6:plugins"), ("gallery", "autojs6:gallery"),
-                ("speech", "autojs6:speech"), ("opencc", "autojs6:opencc"), ("images", "images"), ("ocr", "ocr"), ("fs", "node:fs")]
+NODE_MODULES = [("auto", "idlefish6:auto"), ("automator", "idlefish6:automator"), ("device", "idlefish6:device"), ("engines", "idlefish6:engines"),
+                ("events", "idlefish6:events"), ("floaty", "idlefish6:floaty"), ("media", "idlefish6:media"), ("notice", "idlefish6:notifications"),
+                ("powerManager", "idlefish6:power_manager"), ("shizuku", "idlefish6:shizuku"), ("app", "idlefish6:app"), ("files", "idlefish6:files"),
+                ("system", "idlefish6:system"), ("installer", "idlefish6:installer"), ("plugins", "idlefish6:plugins"), ("gallery", "idlefish6:gallery"),
+                ("speech", "idlefish6:speech"), ("opencc", "idlefish6:opencc"), ("images", "images"), ("ocr", "ocr"), ("fs", "node:fs")]
 NODE_ENV = "{" + ", ".join(f"{name}: require('{module}')" for name, module in NODE_MODULES) + "}"
 BUN_ENV = ("{auto: host.auto, automator: host.automator, device: host.device, engines: host.engines, events: host.events, floaty: host.floaty, media: host.media,"
            " notice: host.notifications, powerManager: host.powerManager, shizuku: host.shizuku, app: host.app, files: host.files, system: host.global,"
@@ -283,7 +283,7 @@ def script(form, run, table, ticks=0, timeout=45000):
                 + "worker.on('message', ([i, r]) => { if (i === -1) worker.terminate(); else if (i === -2) aj6Emit(AJ6_RUN, -2, {error: r}); else aj6Emit(AJ6_RUN, i, r); });" + NL
                 + "worker.on('error', e => aj6Emit(AJ6_RUN, -2, {error: String(e && e.stack || e)}));" + NL
                 + f"worker.on('exit', () => aj6Emit(AJ6_RUN, -1, {done}));" + NL)
-    client = "const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE); const host = await createHostClient();"
+    client = "const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE); const host = await createHostClient();"
     if form == "bun":
         return ('"bun";' + NL + head + base.EMIT_JS + RUNTIME_JS + "const mark = (i, v) => aj6Emit(AJ6_RUN, i, v);" + NL
                 + f"(async () => {{ try {{ {client} await aj6Run({BUN_ENV}, mark, mark); }} catch (e) {{ aj6Emit(AJ6_RUN, -2, {{error: String(e && e.stack || e)}}); }}" + NL
@@ -703,7 +703,7 @@ def phase_midrun(args):
 
 
 FGS_JS = """
-var service = new org.autojs.autojs.service.ForegroundService(context);
+var service = new com.taobao.idlefish.y.service.ForegroundService(context);
 if (AJ6_ON) service.start(); else service.stop();
 sleep(1000);
 aj6Emit(AJ6_RUN, 0, {running: service.isRunning()});

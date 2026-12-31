@@ -91,26 +91,26 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/memory-gate/plugins
-          # fetch REPOSITORY NAME TAG SHA256 [VARIANT]: the APK of a public release named autojs6-plugin-NAME-TAG-VARIANT*
+          # fetch REPOSITORY NAME TAG SHA256 [VARIANT]: the APK of a public release named idlefish6-plugin-NAME-TAG-VARIANT*
           # (VARIANT x86_64- by default, empty for a single APK), checked and saved as NAME.apk.
           fetch() {
             local dir
             dir="$(mktemp -d)"
-            gh release download "$3" --repo "SuperMonster003/$1" --pattern "autojs6-plugin-$2-$3-${5-x86_64-}*.apk" --dir "$dir"
+            gh release download "$3" --repo "SuperMonster003/$1" --pattern "idlefish6-plugin-$2-$3-${5-x86_64-}*.apk" --dir "$dir"
             echo "$4  $(ls "$dir"/*.apk)" | sha256sum --check
             mv "$dir"/*.apk "build/memory-gate/plugins/$2.apk"
           }
           if [ "$GATE_SUITE" = bridge ]; then
-            fetch AutoJs6-Plugin-NodeJs-Runtime nodejs-runtime "$NODEJS_PLUGIN_TAG" "$NODEJS_PLUGIN_SHA256"
-            fetch AutoJs6-Plugin-Bun-Runtime bun-runtime "$BUN_PLUGIN_TAG" "$BUN_PLUGIN_SHA256" universal-
-            fetch AutoJs6-Plugin-QuickJS-Runtime quickjs-runtime "$QUICKJS_PLUGIN_TAG" "$QUICKJS_PLUGIN_SHA256"
-            fetch AutoJs6-Plugin-Lua-Runtime lua-runtime "$LUA_PLUGIN_TAG" "$LUA_PLUGIN_SHA256"
-            fetch AutoJs6-Plugin-Python-Runtime python-runtime "$PYTHON_PLUGIN_TAG" "$PYTHON_PLUGIN_SHA256"
-            fetch AutoJs6-Plugin-Three-Block-Compose three-block-compose "$BLOCK_COMPOSE_PLUGIN_TAG" "$BLOCK_COMPOSE_PLUGIN_SHA256" ""
+            fetch Idlefish6-Plugin-NodeJs-Runtime nodejs-runtime "$NODEJS_PLUGIN_TAG" "$NODEJS_PLUGIN_SHA256"
+            fetch Idlefish6-Plugin-Bun-Runtime bun-runtime "$BUN_PLUGIN_TAG" "$BUN_PLUGIN_SHA256" universal-
+            fetch Idlefish6-Plugin-QuickJS-Runtime quickjs-runtime "$QUICKJS_PLUGIN_TAG" "$QUICKJS_PLUGIN_SHA256"
+            fetch Idlefish6-Plugin-Lua-Runtime lua-runtime "$LUA_PLUGIN_TAG" "$LUA_PLUGIN_SHA256"
+            fetch Idlefish6-Plugin-Python-Runtime python-runtime "$PYTHON_PLUGIN_TAG" "$PYTHON_PLUGIN_SHA256"
+            fetch Idlefish6-Plugin-Three-Block-Compose three-block-compose "$BLOCK_COMPOSE_PLUGIN_TAG" "$BLOCK_COMPOSE_PLUGIN_SHA256" ""
           else
-            fetch AutoJs6-Plugin-OpenCV opencv "$OPENCV_PLUGIN_TAG" "$OPENCV_PLUGIN_SHA256"
-            fetch AutoJs6-Plugin-MLKit-OCR mlkit-ocr "$MLKIT_OCR_PLUGIN_TAG" "$MLKIT_OCR_PLUGIN_SHA256"
-            fetch AutoJs6-Plugin-ImGui imgui "$IMGUI_PLUGIN_TAG" "$IMGUI_PLUGIN_SHA256"
+            fetch Idlefish6-Plugin-OpenCV opencv "$OPENCV_PLUGIN_TAG" "$OPENCV_PLUGIN_SHA256"
+            fetch Idlefish6-Plugin-MLKit-OCR mlkit-ocr "$MLKIT_OCR_PLUGIN_TAG" "$MLKIT_OCR_PLUGIN_SHA256"
+            fetch Idlefish6-Plugin-ImGui imgui "$IMGUI_PLUGIN_TAG" "$IMGUI_PLUGIN_SHA256"
           fi
 
       # The debug host and its test APK come from one build, so they share the debug key; ci_gate.py only installs them
@@ -143,7 +143,7 @@ jobs:
           profile: pixel_7
           ram-size: 4096M
           disk-size: 6000M
-          avd-name: AutoJs6_Memory_Gate_CI_35
+          avd-name: Idlefish6_Memory_Gate_CI_35
           emulator-options: ${{ env.EMULATOR_OPTIONS }}
           # ci_gate.py installs the x86_64 host with -g (its runtime permissions) and the downloaded plugins, allows the
           # overlay app-op so that S6 / ND9 run, and calls run_gate.py with --suite --mode normal --capture on --wake --hprof:
@@ -161,7 +161,7 @@ jobs:
           # server and then, if needed, the emulator with --relaunch (the runner's own command line). Each line of the
           # script runs on its own (sh -c), so the plugin list is built inline.
           script: |
-            python3 -I -u tools/memory/ci_gate.py -s emulator-5554 --adb "$(command -v adb)" --suite "$GATE_SUITE" $(printf ' --plugin %s' build/memory-gate/plugins/*.apk) --scenarios "$GATE_SCENARIOS" --allow-skip "$GATE_ALLOW_SKIP" --restart-adb-server --relaunch "${ANDROID_HOME:-/usr/local/lib/android/sdk}/emulator/emulator -port 5554 -avd AutoJs6_Memory_Gate_CI_35 ${{ env.EMULATOR_OPTIONS }}"
+            python3 -I -u tools/memory/ci_gate.py -s emulator-5554 --adb "$(command -v adb)" --suite "$GATE_SUITE" $(printf ' --plugin %s' build/memory-gate/plugins/*.apk) --scenarios "$GATE_SCENARIOS" --allow-skip "$GATE_ALLOW_SKIP" --restart-adb-server --relaunch "${ANDROID_HOME:-/usr/local/lib/android/sdk}/emulator/emulator -port 5554 -avd Idlefish6_Memory_Gate_CI_35 ${{ env.EMULATOR_OPTIONS }}"
 
       - name: Upload the gate report
         if: always()

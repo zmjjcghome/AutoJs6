@@ -3,7 +3,7 @@
 - 立项: 2026-11-22, 基线 `master@aea64a222` (`VERSION_NAME=6.8.1`, `VERSION_BUILD=6642`), 全部进 6.8.1, 宿主只本地提交.
 - 看板: `D:/idea-projects/.claude/boards/multi-column.md`; 笔记目录 `D:/idea-projects/.claude/boards/notes/multi-column/` (`brief.md` 是需求原话与选择题结果, `research-01` 至 `research-04` 是调研笔记, `batch-N-cards.md` 是卡片草稿).
 - 前序: 文件管理器的多列与列数选项见 `docs/explorer/ROADMAP.md` (D7, D13, T10, T17, 附录 B Q13 - Q19), 插件中心的多列见 `docs/plugin-center/ROADMAP.md` (D19, D25, T26 - T29, 第 9 节 Q200 - Q216). 本文件与它们冲突时以本文件为准 (冲突点在 2.1 列出).
-- 路径缩写: `M/` = `app/src/main/java/org/autojs/autojs/`, `A/` = `app/src/app/java/org/autojs/autojs/`, `MR/` = `app/src/main/res/`, `AR/` = `app/src/app/res/`. inrt-slim 在途的搬迁 (P6.14 - P6.16) 可能改变路径, 动手前先 Glob.
+- 路径缩写: `M/` = `app/src/main/java/com/taobao/idlefish/y/`, `A/` = `app/src/app/java/com/taobao/idlefish/y/`, `MR/` = `app/src/main/res/`, `AR/` = `app/src/app/res/`. inrt-slim 在途的搬迁 (P6.14 - P6.16) 可能改变路径, 动手前先 Glob.
 
 ## 1. 目标与范围
 
@@ -120,7 +120,7 @@
 - T104 (mc-dialog-widgets, P13.2): Q37 中未选中状态的颜色: 先按原来的算法 (1.9:1, 60% 不透明), 合成到背景上已有 3:1 的原样, 不足的再用按钮的算法 (向黑白混合) 补到 3:1. 结果仍比选中的淡或灰一档. `ThemeColorHelper.getThemeColorStateList` 本身不改 (编辑器的两个对话框还在用), 对话框自定义内容里用它的 3 个文件 ("多栏显示" 对话框, 插件中心的排序与筛选, "第 2 栏起的启动目录") 改用按对话框背景计算的同一套颜色.
 - T105 (mc-dialog-widgets, P13.2): 自定义内容里没有着色的控件用一个公共方法 `DialogWidgetColors.tint` (输入框, 复选框, 进度条, `TextInputLayout`), 背景取 `MaterialDialog.getDefaultBackgroundColor(context)`. `TextInputLayout` 的浮动标签是文字, 同样用 HSL 算法但到 4.5:1. 调色盘是 AlertDialog, 背景取实际绘制的颜色 (T94), 从预设切回自定义时输入框会重建, 用视图层级的回调重新着色.
 - T110 (mc-leftovers, P14.1): 申请 Shizuku 授权与说明拒绝的代码集中在共用源集的 `permission/ShizukuAccessRequest` (从 `ui/explorer` 搬来), 抽屉开关, 无障碍服务管理与受限设置引导都经 `ShizukuPermission.request()` / `requestOrOpenShizuku()` 使用它. 这里的申请是 "分离" 的: 发出询问之后不持有页面 (弱引用, 文案事先取好), 用户答复时页面已重建或关闭也会给出说明; 每次询问用各自的 requestCode, 收不到别处申请 (例如脚本的) 的答复; 页面经 `onAnswered` 更新自己的状态. 抽屉此前把 Sui 当作未安装, 现在也能从抽屉申请. 脚本自己的申请 (Q47) 与权限向导 (Q49) 不经过它.
-- T111 (mc-leftovers, P14.1): 说明里的应用名取当前应用的名称 (`applicationInfo.loadLabel`, 与 Shizuku 应用里列出的一致), 打包应用因此显示它自己的名字 (Q48); "请在 Shizuku 应用中授予 / 撤销 AutoJs6 授权" 两条原有文案同样改为占位. 没有新的句子, 键改为共用资源里的 `text_shizuku_access_denied*`.
+- T111 (mc-leftovers, P14.1): 说明里的应用名取当前应用的名称 (`applicationInfo.loadLabel`, 与 Shizuku 应用里列出的一致), 打包应用因此显示它自己的名字 (Q48); "请在 Shizuku 应用中授予 / 撤销 Idlefish6 授权" 两条原有文案同样改为占位. 没有新的句子, 键改为共用资源里的 `text_shizuku_access_denied*`.
 - T112 (mc-leftovers, P14.2): 怎么判断控件 "在对话框里": 内嵌库定下背景之后, 加入内容之前调用 `DefaultWidgetColorProvider.onDialogBackground` (有主题委托的, 即编辑器的对话框, 不调用), 宿主把背景色记在对话框的根视图上 (`R.id.dialog_content_background` 标记; 脚本的对话框与半透明背景不记), 控件着色时沿父视图查找. 主题色控件构造时还没有父视图, 加入窗口时再着色一次, 只在查到标记时. 不是 `MaterialDialog` 的 (密钥库的两个 `DialogFragment`) 用 `DialogWidgetColors.markContent` 标记. 不用主题或 Context 判断: 对话框的内容多半用 Activity 的 Context 构建, 与页面无从区分; 也不逐个改布局.
 - T113 (mc-leftovers, P14.2): 对话框里的取色: 选中的复选框与单选, 输入框, 滑块的圆点, 圆形进度条同 T100 / T101 (3:1, 只调亮度); 未选中的同 T104; 浮动标签 4.5:1 (同 T105); 滑块已走过的部分比圆点淡一档 (1.9:1) 但补足到 3:1; 开关的轨道只是底色, 不要求对比度. `applyProgressThemeColorTintLists` 在对话框背景上已有 3:1 的保持原色 (按进度条底色算出的), 不足的才改.
 - T114 (mc-leftovers, P14.2): 文件选择框的复选框按各行自己的背景色 3:1 (文件夹行与文件行的背景不同), 它只用在这个对话框里.
@@ -191,7 +191,7 @@
 
 - [x] P7.1 "添加收藏": 路径菜单第二排的按钮 (已收藏时为 "取消收藏", 压缩包内等不可收藏的页面禁用) 与 Fab 菜单项 (D5). 验收: `ExplorerNavigationLayoutTest` 更新 (第二排 5 个按钮的中心与第一排重合); 设备测试核对按钮与 Fab 项的收藏 / 取消, 收藏夹页同步, 11 种语言下第二排文字不重叠. 完成 (2026-11-26, mc-details): 证据 `docs/multi-column/evidence/P7-1-*`. 提交 `ea33e2609`.
 - [x] P7.2 收藏夹 / 最近访问 "每次询问" 对话框的 "不再询问" 复选框跟随主题色, 并排查文件管理器其他带复选框或多选的对话框 (research-04 第 2 节). 验收: 设备测试取复选框的着色核对. 完成 (2026-11-26, mc-details): 证据 `P7-2-*`. 提交 `c8d9a7d7b`.
-- [x] P7.3 文件 / 目录 "更多" 菜单里子菜单 (插件组, "AutoJs4", "更多") 的标题跟随主题色并保证对比度 (research-04 第 3 节). 验收: 设备测试或截图核对, 日间与夜间各一. 完成 (2026-11-26, mc-details): 证据 `P7-3-*`. 提交 `22caef8ce`.
+- [x] P7.3 文件 / 目录 "更多" 菜单里子菜单 (插件组, "Idlefish4", "更多") 的标题跟随主题色并保证对比度 (research-04 第 3 节). 验收: 设备测试或截图核对, 日间与夜间各一. 完成 (2026-11-26, mc-details): 证据 `P7-3-*`. 提交 `22caef8ce`.
 - [x] P7.4 日志页长按进入多选后: 顶栏背景保持当前主题色, 标题, 关闭箭头与文字按钮按亮度取对比色, 顶栏下不再有蓝色窄条; 排查其他使用 ActionMode 的宿主页面并列出 (research-04 第 4 节). 验收: 设备测试核对顶栏背景色与前景对比度 (浅色与深色主题色各一), 截图存证. 完成 (2026-11-26, mc-details): 证据 `P7-4-*`. 提交 `d8c15948d`.
 - [x] P7.5 changelog (按 T15 判断哪些成条) 与证据. 完成 (2026-11-26, mc-details). 提交 `8daa8bc70`.
 
@@ -226,7 +226,7 @@
 ### P12 对话框默认按钮色跟随主题色 (全应用; 卡 mc-dialog-buttons; 附录 A Q20, Q26 - Q34)
 
 - [x] P12.1 清点与规则确认. 验收: 可重跑的脚本按 "未指定颜色 / 显式 `dialog_button_default` / 其他颜色" 与按钮位置, 按钮数量, Negative 是否 "取消" 给出全部对话框按钮的数字与出处, 清点表写进证据; 边界情形与规则用选择题请维护者确认, 题目, 选项与结果写进附录 A. 完成 (2026-11-29, mc-dialog-buttons, 提交 `9a7bf5974`, 待决 Q34): `tools/multi-column/dialog_button_inventory.py` 清点 511 处构造 (191 个文件) 的 923 个按钮, 无法归属的调用 0; 未指定颜色的 203 个 (宿主 168, 编辑器 13, 脚本 5, 内嵌库自带的 17), 显式 `dialog_button_default` 315 个, 其他颜色 405 个; 清单在 `evidence/P12-dialog-buttons-inventory.md`. 边界情形用两轮 8 题请维护者确认 (Q26 - Q33, 全部选推荐项).
-- [x] P12.2 实现 (按 P12.1 确认的规则). 验收: 没有指定颜色的按钮的默认值集中在一处实现, 不逐处改; 主题色变化后新开的对话框立即生效; 明暗模式与各主题色下文字与对话框背景的对比度达标; 显式指定的颜色与对话框的其余部分 (标题, 正文, 输入框, 复选框, 进度条等) 不变; 宿主, modules 库与打包应用模板都覆盖, 插件是否受影响写进证据. 完成 (2026-11-30, mc-dialog-buttons, 提交 `79fd7de31`, 派生 T90 - T95): 默认值集中在内嵌库的 `DefaultActionColorProvider` 与宿主的 `M/theme/dialog/DialogActionColors.kt`, 宿主的 112 个按钮跟随主题色, 56 个多按钮对话框里 Negative 位置的 "取消" 保持蓝色; 显式指定的颜色, 脚本的对话框与编辑器对话框不变; 打包应用同样 (默认 #263238); 不用内嵌库的宿主对话框 6 处在显示后应用同一规则; 没有改 `ColumnsDialog.kt`; 插件不受影响 (只有 AutoJs4 Runtime 自带一份该库).
+- [x] P12.2 实现 (按 P12.1 确认的规则). 验收: 没有指定颜色的按钮的默认值集中在一处实现, 不逐处改; 主题色变化后新开的对话框立即生效; 明暗模式与各主题色下文字与对话框背景的对比度达标; 显式指定的颜色与对话框的其余部分 (标题, 正文, 输入框, 复选框, 进度条等) 不变; 宿主, modules 库与打包应用模板都覆盖, 插件是否受影响写进证据. 完成 (2026-11-30, mc-dialog-buttons, 提交 `79fd7de31`, 派生 T90 - T95): 默认值集中在内嵌库的 `DefaultActionColorProvider` 与宿主的 `M/theme/dialog/DialogActionColors.kt`, 宿主的 112 个按钮跟随主题色, 56 个多按钮对话框里 Negative 位置的 "取消" 保持蓝色; 显式指定的颜色, 脚本的对话框与编辑器对话框不变; 打包应用同样 (默认 #263238); 不用内嵌库的宿主对话框 6 处在显示后应用同一规则; 没有改 `ColumnsDialog.kt`; 插件不受影响 (只有 Idlefish4 Runtime 自带一份该库).
 - [x] P12.3 验证与文档. 验收: 单测覆盖颜色规则 (单按钮, 多按钮与 Negative 位置的取消, 显式颜色, 对比度修正, 边界情形); 模拟器设备测试在浅色与深色主题色, 明暗模式下取按钮文字颜色核对 "多栏显示" 对话框 (单按钮), 多按钮且 Negative 是取消的对话框与显式语义色的对话框, 截图存证, 已有的相关测试回归; v6.8.1 changelog (10 种语言); 证据 `docs/multi-column/evidence/P12-dialog-buttons.md`. 完成 (2026-11-30, mc-dialog-buttons): 单测 `DialogActionColorsTest` 7 例与 `DefaultActionColorTest` 1 例 (宿主与打包应用两个变体); 设备测试 `DialogActionColorsDeviceTest` 在只读 AVD_API_33 上 15 / 15, AVD_API_24 上 13 / 15 (2 例跳过), 打包应用模板的 `InrtStorageDialogDeviceTest` 2 / 2, 已有的相关测试回归通过 (明细与环境所致的失败见证据); 截图 2 张; v6.8.1 changelog "优化" 一条 (10 种语言); 证据 `docs/multi-column/evidence/P12-dialog-buttons.md` (含 "给 ui-theme 的说明"). 没有在真机上验证. 与本次勾选同一提交.
 
 ### P13 对话框其他默认蓝色控件跟随主题色 (全应用; 卡 mc-dialog-widgets; 附录 A Q33, Q34, Q36 - Q39)
@@ -275,7 +275,7 @@ P10 与 P13 的证据留下的范围外观察, 维护者 2026-11-30 20:36 在 Q4
 - [已决 (2026-11-30 10:5x, 维护者选: 表盘保持蓝色, 推荐项)] Q39 智能配色的系统时间选择器 (1 处) 的表盘与标题栏, 系统没有公开的着色接口 | 选项: 保持蓝色 (推荐) / 换成定时任务页用的 MaterialDateTimePicker | 影响: P13.2
 - [已决 (2026-11-30 20:36, 维护者选: 四项都做, 推荐项; 由 P14 实施)] Q46 multi-column 收口时留下的范围外观察怎么处理 (调度会话登记) | 四项: A 其余 Shizuku 入口被拒绝后的说明, B 对话框自定义内容里主题色控件的对比度, C 输入框着色串色, D 三个过时或偶发的设备测试 | 选项: 四项都做 (推荐) / 只做 A, C, D / 都不做, 主题收尾 | 影响: 新增 P14
 - [已决 (2026-11-30 21:2x, 维护者选: 只把结果交给脚本, 推荐项)] Q47 脚本自己申请 Shizuku 授权被拒绝时, 宿主要不要也给出说明 | 现状: Node / Bun 的申请等待结果并返回 false; Rhino 的 `shizuku.requestPermission()` 是没有写进文档的 Java 方法, 只发起申请, 返回 undefined | 选项: 只把结果交给脚本 (推荐) / 同样给出说明 | 影响: P14.1
-- [已决 (2026-11-30 21:2x, 维护者选: 相同, 名称换成应用名, 推荐项)] Q48 打包应用里的受限设置引导选择 Shizuku 被拒绝后 | 选项: 与宿主相同, 说明里的 "AutoJs6" 换成该应用的名称 (推荐) / 打包应用不提示 | 影响: P14.1 (文案与两条原有文案改为占位, 搬到共用资源)
+- [已决 (2026-11-30 21:2x, 维护者选: 相同, 名称换成应用名, 推荐项)] Q48 打包应用里的受限设置引导选择 Shizuku 被拒绝后 | 选项: 与宿主相同, 说明里的 "Idlefish6" 换成该应用的名称 (推荐) / 打包应用不提示 | 影响: P14.1 (文案与两条原有文案改为占位, 搬到共用资源)
 - [已决 (2026-11-30 21:2x, 维护者选: 保持现状, 推荐项)] Q49 权限向导里 Shizuku 一步被拒绝 | 现状: 等待结果, 结束时的对话框列出未授予的权限 | 选项: 保持现状 (推荐) / 也给出同样的说明 | 影响: P14.1
 - [已决 (2026-11-30 21:2x, 维护者选: 一起改, 推荐项)] Q50 对话框里用主题色的文字 (分组标题, 操作文字, 版本号) 与图标也按页面背景取色, 深色对话框 + #263238 时同样偏暗, 约 9 个文件 | 选项: 一起改, 文字 4.5:1, 图标 3:1, 本来够的不变 (推荐) / 只改控件, 文字与图标不动 | 影响: P14.2
 

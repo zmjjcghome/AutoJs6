@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.mail.api.** { *; }
--dontwarn org.autojs.plugin.mail.api.**
+-keep class com.taobao.idlefish.y.plugin.mail.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.mail.api.**

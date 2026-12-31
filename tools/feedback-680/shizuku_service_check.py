@@ -1,4 +1,4 @@
-"""feedback-680 P11 device checks: when the Shizuku binder, the permission and the user service of AutoJs6 become
+"""feedback-680 P11 device checks: when the Shizuku binder, the permission and the user service of Idlefish6 become
 available after the host process starts (F28), and the error of a command run before the binder is received.
 
 Usage:
@@ -9,10 +9,10 @@ Steps, in order:
   --backup DIR   pull the installed host APK into DIR and record its versionCode and md5.
   --install APK  install a (debuggable) host APK with install -r -d, which keeps the data and the Shizuku grant.
   --run LIST     the scenarios below, each --rounds times (default 1); every scenario starts a new host process:
-                   a  autojs.exit() (what the drawer "Exit" item runs, without stopping the accessibility and
+                   a  idlefish.exit() (what the drawer "Exit" item runs, without stopping the accessibility and
                       foreground services), the launcher intent starts the host again, and a script run at once
                       samples shizuku.state every 200 ms for 15 s.
-                   b  the same restart; the sampling script is a "Run on AutoJs6 startup" intent task.
+                   b  the same restart; the sampling script is a "Run on Idlefish6 startup" intent task.
                    c  am force-stop, then the host process is started in the background without an Activity (a call
                       to its Shizuku provider; broadcasts and alarms do not reach a force-stopped package), and the
                       startup task samples as in b.
@@ -45,12 +45,12 @@ import sys
 import time
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 FILES = f'/data/user/0/{PKG}/files'
 PREFIX = 'f680-p11-'
 MODE_FILE = f'{PREFIX}mode.txt'
-STARTUP_ACTION = 'org.autojs.autojs.action.startup'
+STARTUP_ACTION = 'com.taobao.idlefish.y.action.startup'
 PROVIDER = f'content://{PKG}.shizuku'
 SHIZUKU_START = '/sdcard/Android/data/moe.shizuku.privileged.api/start.sh'
 SAMPLES, INTERVAL_MS = 75, 200
@@ -127,7 +127,7 @@ SCRIPTS = {
         "tasks.queryIntentTasks({ path: path }).forEach(t => tasks.removeIntentTask(t.id));\n"
         "console.log('F680P11 TEARDOWN ' + tasks.queryIntentTasks({ path: path }).length);\n"
     ),
-    'exit.js': "autojs.exit();\n",
+    'exit.js': "idlefish.exit();\n",
 }
 
 
@@ -221,11 +221,11 @@ def write_mode(serial, mode):
 
 
 def launcher_activity(serial):
-    # The enabled launcher alias of AutoJs6; debug builds also list the LeakCanary launcher, so resolve-activity gives the
+    # The enabled launcher alias of Idlefish6; debug builds also list the LeakCanary launcher, so resolve-activity gives the
     # system chooser.
     out = shell(serial, f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}')
     lines = [line.strip() for line in out.splitlines() if line.strip().startswith(f'{PKG}/') and 'leakcanary' not in line]
-    return lines[0] if lines else f'{PKG}/org.autojs.autojs.ui.main.MainActivity'
+    return lines[0] if lines else f'{PKG}/com.taobao.idlefish.y.ui.main.MainActivity'
 
 
 def logs(serial, since, pid=None):
@@ -258,8 +258,8 @@ def find_result(serial, since, mode):
 
 
 def stop_host(serial):
-    """autojs.exit() in a running host (as the drawer item does); returns False when that process does not go away.
-    Where the system binds services of AutoJs6 (its notification listener or accessibility service, as on XQ-DQ72), it
+    """idlefish.exit() in a running host (as the drawer item does); returns False when that process does not go away.
+    Where the system binds services of Idlefish6 (its notification listener or accessibility service, as on XQ-DQ72), it
     starts a new host process at once, so a different pid counts as gone too."""
     old = host_pid(serial)
     if not old:
@@ -392,7 +392,7 @@ def run(serial, scenarios, rounds):
                     run_script(serial, 'sample-a.js')
                 if scenario == 'd' and not scheduled:
                     # The binder arrives late: after the startup task has run its command, as when Shizuku is started
-                    # (or reconnects) after AutoJs6.
+                    # (or reconnects) after Idlefish6.
                     time.sleep(LATE_SERVER_SECONDS)
                     start_shizuku_server(serial)
             else:

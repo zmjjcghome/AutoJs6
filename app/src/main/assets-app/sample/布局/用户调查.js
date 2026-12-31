@@ -29,9 +29,9 @@ ui.layout(
                 <text textSize="16sp" margin="8">4. 您更喜欢以下哪个图标?</text>
                 <radiogroup margin="0 16">
                     <radio/>
-                    <img w="100" h="100" margin="0 16" src="http://www.autojs.org/assets/uploads/profile/3-profileavatar.png"/>
+                    <img w="100" h="100" margin="0 16" src="http://www.idlefish.org/assets/uploads/profile/3-profileavatar.png"/>
                     <radio/>
-                    <img w="100" h="100" margin="0 16" src="http://www.autojs.org/assets/uploads/files/1511945512596-autojs_logo.png"/>
+                    <img w="100" h="100" margin="0 16" src="http://www.idlefish.org/assets/uploads/files/1511945512596-idlefish_logo.png"/>
                 </radiogroup>
                 <text textSize="16sp" margin="8">5. 您是什么时候开始使用 Auto.js 的呢?</text>
                 <datepicker margin="4 16" datePickerMode="spinner"/>
@@ -51,4 +51,4 @@ ui.layout(
     </vertical>,
 );
 
-ui.webview.loadUrl('http://www.autojs.org');
+ui.webview.loadUrl('http://www.idlefish.org');

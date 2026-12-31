@@ -2,7 +2,7 @@
 
 Usage: py -3.12 -I tools/settings/device_script_plugin_export_check.py -s SERIAL --plugin PACKAGE --out DIR [--wait SECONDS]
 
-device/script_plugin_export_check.js, run inside AutoJs6 as a script, lists the categories (the plugin items after the
+device/script_plugin_export_check.js, run inside Idlefish6 as a script, lists the categories (the plugin items after the
 host ones, sorted, of the shape of T28) and exports twice: without categories (no plugin, Q58), and with "appearance",
 the plugin PACKAGE (a plugin that takes part in the settings transfer protocol and is enabled in the plugin center),
 every plugin listed as sensitive or unavailable and a package that is not installed (all skipped with their reasons).

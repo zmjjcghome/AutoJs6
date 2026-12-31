@@ -53,25 +53,25 @@ events.on("exit", function () {
     auto.removeEvent("WINDOW_STATE_CHANGED");
 });
 
-// Go home, then bring AutoJs6 back so that every run starts from the same window transition.
+// Go home, then bring Idlefish6 back so that every run starts from the same window transition.
 // On API <= 28 the HOME key that home() injects starts the system's 5 s app-switch lock
 // ("Activity start request from <uid> stopped" in logcat), so a launch requested by a
 // background app inside that window is only executed once the lock expires: wait for the
 // package to actually come to the front instead of sleeping a fixed time.
-// zh-CN: 先回到桌面再拉起 AutoJs6, 使每次运行都从同一次窗口切换开始. API <= 28 上 home() 注入的 HOME 键
+// zh-CN: 先回到桌面再拉起 Idlefish6, 使每次运行都从同一次窗口切换开始. API <= 28 上 home() 注入的 HOME 键
 // 会开启系统 5 s 的应用切换锁 (logcat 中为 "Activity start request from <uid> stopped"), 后台应用在该窗口内
 // 发起的启动要等锁过期后才会执行, 因此这里等待包名真正前置, 而非固定时长的 sleep.
-function bringAutoJs6ToFront() {
+function bringIdlefish6ToFront() {
     home();
     sleep(1000);
-    app.launch(autojs.packageName);
-    const landed = wait(() => currentPackage() === autojs.packageName, 8000);
+    app.launch(idlefish.packageName);
+    const landed = wait(() => currentPackage() === idlefish.packageName, 8000);
     sleep(landed ? 1000 : 500);
     return landed;
 }
 
 device.wakeUpIfNeeded();
-bringAutoJs6ToFront();
+bringIdlefish6ToFront();
 
 /*
  * Environment snapshot. When the "finds something on screen" checks below fail, this is what
@@ -88,13 +88,13 @@ function safely(body) {
     }
 }
 
-// Guard mode (AutoJs6 settings > Script running > Guard mode) blacklists AutoJs6's own windows
-// for selectors and node actions. This script deliberately runs against AutoJs6's main screen,
+// Guard mode (Idlefish6 settings > Script running > Guard mode) blacklists Idlefish6's own windows
+// for selectors and node actions. This script deliberately runs against Idlefish6's main screen,
 // so with guard mode on every "finds something on screen" check fails by design.
-// zh-CN: 保护模式 (AutoJs6 设置 > 脚本运行 > 保护模式) 会让选择器与节点动作忽略 AutoJs6 自身的窗口.
-// 本脚本刻意以 AutoJs6 主界面为目标, 因此保护模式开启时所有 "屏幕上能找到内容" 的检查都会按设计失败.
+// zh-CN: 保护模式 (Idlefish6 设置 > 脚本运行 > 保护模式) 会让选择器与节点动作忽略 Idlefish6 自身的窗口.
+// 本脚本刻意以 Idlefish6 主界面为目标, 因此保护模式开启时所有 "屏幕上能找到内容" 的检查都会按设计失败.
 function isGuardModeEnabled() {
-    return Boolean(Packages.org.autojs.autojs.runtime.accessibility.AccessibilityConfig.isUnintendedGuardEnabled());
+    return Boolean(Packages.com.taobao.idlefish.y.runtime.accessibility.AccessibilityConfig.isUnintendedGuardEnabled());
 }
 
 // One entry per accessibility window: type, package of its root, active / focused flags.
@@ -133,8 +133,8 @@ console.log(`environment:\n  ${describeEnvironment()}`);
 check("auto.service is available after auto()", () => auto.service !== null);
 check("WINDOW_STATE_CHANGED events were delivered", () => windowEvents.length > 0);
 check("screen is on and unlocked", () => device.isScreenOn() && !context.getSystemService(context.KEYGUARD_SERVICE).isKeyguardLocked());
-if (!check("guard mode is off (it makes selectors ignore AutoJs6's own windows, which this script searches)", () => !isGuardModeEnabled())) {
-    console.warn("[HINT] disable guard mode in AutoJs6 settings (Script running > Guard mode) and rerun; the checks that search the screen are expected to fail below");
+if (!check("guard mode is off (it makes selectors ignore Idlefish6's own windows, which this script searches)", () => !isGuardModeEnabled())) {
+    console.warn("[HINT] disable guard mode in Idlefish6 settings (Script running > Guard mode) and rerun; the checks that search the screen are expected to fail below");
 }
 check("auto.rootInActiveWindow is available", () => auto.rootInActiveWindow !== null);
 check("auto.windowRoots is not empty", () => auto.windowRoots.length > 0);
@@ -171,11 +171,11 @@ check("auto.rootInActiveWindow ignores the window filter", () => {
 check("auto.windowRoots with a package window filter yields only that package", () => {
     auto.setWindowFilter((window) => {
         const root = window.getRoot();
-        return root !== null && String(root.getPackageName()) === autojs.packageName;
+        return root !== null && String(root.getPackageName()) === idlefish.packageName;
     });
     try {
         const roots = auto.windowRoots;
-        return roots.length > 0 && roots.every((root) => String(root.packageName()) === autojs.packageName);
+        return roots.length > 0 && roots.every((root) => String(root.packageName()) === idlefish.packageName);
     } finally {
         clearWindowFilter();
     }
@@ -235,7 +235,7 @@ windowEvents.forEach((event, index) => {
  * distinct 在窗口内丢弃重复的 (包名, 类名), debounce 在一串事件安静给定时长后只投递最后一个.
  */
 function transitionWindows() {
-    bringAutoJs6ToFront();
+    bringIdlefish6ToFront();
 }
 
 function recordWindowEvents(target) {
@@ -285,7 +285,7 @@ check("find(0) returns an empty collection", () => textMatches(/.+/).find(0).siz
 check("pickup(/.+/) finds something on screen", () => pickup(/.+/) !== null);
 check("pickup() returns null without throwing when nothing matches", () => pickup(/this text should never exist on screen/) === null);
 
-const anchor = pickup(/AutoJs6/) || pickup(/.+/);
+const anchor = pickup(/Idlefish6/) || pickup(/.+/);
 
 check("detect(w, 'p') does not throw", () => doesNotThrow(() => detect(anchor, "p")));
 check("detect(w, '%') passes the node through", () => detect(anchor, "%") === anchor);
@@ -326,13 +326,13 @@ check("scrollDown() does not throw", () => doesNotThrow(() => scrollDown()));
 /*
  * 7. Service restart (roadmap P1.1): selectors and auto.stateListener across a service restart.
  *
- * Only runs when the service can be restarted without user interaction, i.e. AutoJs6 is
+ * Only runs when the service can be restarted without user interaction, i.e. Idlefish6 is
  * configured to start the service with root or secure settings and that way is available.
  * Otherwise the checks are skipped (not failed), because bringing the service back would
  * require the user to toggle it in system settings.
  *
  * zh-CN: 服务重启 (路线图 P1.1): 服务重启前后的选择器与 auto.stateListener.
- * 仅当服务可以无人值守地重启 (AutoJs6 已配置以 root 或安全设置方式启动服务且该方式可用) 时运行,
+ * 仅当服务可以无人值守地重启 (Idlefish6 已配置以 root 或安全设置方式启动服务且该方式可用) 时运行,
  * 否则跳过 (不计失败), 因为恢复服务需要用户在系统设置中手动开关.
  */
 
@@ -344,17 +344,17 @@ auto.stateListener({
 });
 
 function canRestartServiceUnattended() {
-    const A11yKeys = Packages.org.autojs.autojs.core.pref.keys.A11yKeys;
-    const RootUtils = Packages.org.autojs.autojs.util.RootUtils;
-    const SecureSettings = Packages.org.autojs.autojs.util.SettingsUtils.SecureSettings;
-    const WrappedShizuku = Packages.org.autojs.autojs.runtime.api.WrappedShizuku.INSTANCE;
+    const A11yKeys = Packages.com.taobao.idlefish.y.core.pref.keys.A11yKeys;
+    const RootUtils = Packages.com.taobao.idlefish.y.util.RootUtils;
+    const SecureSettings = Packages.com.taobao.idlefish.y.util.SettingsUtils.SecureSettings;
+    const WrappedShizuku = Packages.com.taobao.idlefish.y.runtime.api.WrappedShizuku.INSTANCE;
     return Boolean(A11yKeys.ENABLE_A11Y_SERVICE_WITH_ROOT_ACCESS.get() && RootUtils.isRootAvailable()
         || A11yKeys.ENABLE_A11Y_SERVICE_WITH_SECURE_SETTINGS.get() && SecureSettings.isGranted(context)
         || A11yKeys.ENABLE_A11Y_SERVICE_WITH_SHIZUKU.get() && WrappedShizuku.isOperational());
 }
 
 if (canRestartServiceUnattended()) {
-    const tool = new Packages.org.autojs.autojs.core.accessibility.AccessibilityTool(context);
+    const tool = new Packages.com.taobao.idlefish.y.core.accessibility.AccessibilityTool(context);
     const serviceBefore = auto.service;
 
     // Stop and start are issued separately with the unbind observed in between. Re-enabling the
@@ -383,16 +383,16 @@ if (canRestartServiceUnattended()) {
     // (路线图 P1.4 决定兜底策略).
     if (!check("rootInActiveWindow is available again within 5 s", () => wait(() => auto.rootInActiveWindow !== null, 5000) === true)) {
         console.warn(`windows after restart: ${safely(describeWindows)}`);
-        app.launch(autojs.packageName);
+        app.launch(idlefish.packageName);
         const recovered = wait(() => auto.rootInActiveWindow !== null, 5000);
-        console.warn(`rootInActiveWindow after a window change (re-launching AutoJs6): ${recovered ? "available" : "still unavailable"}`);
+        console.warn(`rootInActiveWindow after a window change (re-launching Idlefish6): ${recovered ? "available" : "still unavailable"}`);
     }
     check("pickup(/.+/) still finds something after restart", () => wait(() => pickup(/.+/) !== null, 5000) === true);
     check("new UiSelector() still finds something after restart", () => new UiSelector().textMatches(/.+/).findOne(3000) !== null);
     check("text().findOne(timeout) still works after restart", () => textMatches(/.+/).findOne(3000) !== null);
     console.log(`stateListener log: ${JSON.stringify(stateLog)}`);
 } else {
-    console.warn("[SKIP] service restart checks: no unattended start strategy (enable root, secure-settings or Shizuku start in AutoJs6 settings)");
+    console.warn("[SKIP] service restart checks: no unattended start strategy (enable root, secure-settings or Shizuku start in Idlefish6 settings)");
 }
 
 /* Summary. */

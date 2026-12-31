@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <permission android:name="org.autojs.permission.AGENT_RUNTIME"
+    <permission android:name="com.taobao.idlefish.y.permission.AGENT_RUNTIME"
         android:protectionLevel="normal" android:label="@string/agent_runtime_access_title"
         android:description="@string/agent_runtime_description" />
     <!-- 3-Probe Debugger (3-Probe P2.3): only the app flavor drives the debug adapter (D14, Q78); packaged apps query nothing. -->
     <!-- zh-CN: 3-Probe Debugger (3-Probe P2.3): 只有 app 风味驱动调试适配器 (D14, Q78); 打包应用不做查询. -->
     <queries>
-        <package android:name="io.github.supermonster003.autojs6.plugin.three.probe.debugger" />
+        <package android:name="io.github.supermonster003.idlefish6.plugin.three.probe.debugger" />
         <intent>
-            <action android:name="org.autojs.plugin.DEBUG_ADAPTER" />
+            <action android:name="com.taobao.idlefish.y.plugin.DEBUG_ADAPTER" />
             <category android:name="debug-adapter" />
         </intent>
-        <!-- Python, Lua, QuickJS and AutoJs4 Runtime (inrt-slim P6.12, P6.23): their engines are in the app flavor only. -->
-        <!-- zh-CN: Python, Lua, QuickJS 与 AutoJs4 Runtime (inrt-slim P6.12, P6.23): 其引擎只在 app 风味中. -->
-        <package android:name="io.github.supermonster003.autojs6.plugin.python.runtime" />
+        <!-- Python, Lua, QuickJS and Idlefish4 Runtime (inrt-slim P6.12, P6.23): their engines are in the app flavor only. -->
+        <!-- zh-CN: Python, Lua, QuickJS 与 Idlefish4 Runtime (inrt-slim P6.12, P6.23): 其引擎只在 app 风味中. -->
+        <package android:name="io.github.supermonster003.idlefish6.plugin.python.runtime" />
         <intent>
-            <action android:name="org.autojs.plugin.lua.RUNTIME" />
+            <action android:name="com.taobao.idlefish.y.plugin.lua.RUNTIME" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.quickjs.RUNTIME" />
+            <action android:name="com.taobao.idlefish.y.plugin.quickjs.RUNTIME" />
             <category android:name="quickjs" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.autojs4.RUNTIME" />
-            <category android:name="autojs4-runtime" />
+            <action android:name="com.taobao.idlefish.y.plugin.idlefish4.RUNTIME" />
+            <category android:name="idlefish4-runtime" />
         </intent>
         <!-- TypeScript compiler, APK builder, DEX compiler and JVM source plugins (inrt-slim D59, P6.11, P6.13), the file manager's -->
         <!-- Explorer Action plugins (P6.14) and the plugin center that lists them all (P6.15): host-only clients (the JVM source -->
@@ -33,60 +33,60 @@
         <!-- zh-CN: (P6.14), 以及列出它们的插件中心 (P6.15): 宿主专用的客户端 (JVM 源码引擎随 P6.27 移到 app 风味, 此后打包应用运行 JVM 源码 -->
         <!-- zh-CN: 脚本得到 P6.10 的报错). -->
         <intent>
-            <action android:name="org.autojs.plugin.typescript.COMPILER" />
+            <action android:name="com.taobao.idlefish.y.plugin.typescript.COMPILER" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.EXPLORER_ACTION" />
+            <action android:name="com.taobao.idlefish.y.plugin.EXPLORER_ACTION" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.EXPLORER_ACTION_EXECUTE" />
+            <action android:name="com.taobao.idlefish.y.plugin.EXPLORER_ACTION_EXECUTE" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.APK_BUILDER" />
+            <action android:name="com.taobao.idlefish.y.plugin.APK_BUILDER" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.DEX_COMPILER" />
+            <action android:name="com.taobao.idlefish.y.plugin.DEX_COMPILER" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.JVM_SOURCE" />
+            <action android:name="com.taobao.idlefish.y.plugin.JVM_SOURCE" />
         </intent>
         <!-- MCP Server, Screen Color Picker and Offline Documentation plugin hosts (inrt-slim P6.22, D52): in the app flavor only; -->
         <!-- the package query of the MCP Server plugin stays in the shared manifest (the local network permission check needs it). -->
         <!-- zh-CN: MCP Server, Screen Color Picker 与离线文档插件宿主 (inrt-slim P6.22, D52): 只在 app 风味中; MCP Server 插件的包查询 -->
         <!-- zh-CN: 留在共用清单中 (本地网络权限检查需要它). -->
-        <package android:name="io.github.supermonster003.autojs6.plugin.three.color.picker" />
+        <package android:name="io.github.supermonster003.idlefish6.plugin.three.color.picker" />
         <intent>
-            <action android:name="org.autojs.plugin.SCREEN_COLOR_PICKER" />
+            <action android:name="com.taobao.idlefish.y.plugin.SCREEN_COLOR_PICKER" />
             <category android:name="screen-color-picker" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.MCP_SERVER" />
+            <action android:name="com.taobao.idlefish.y.plugin.MCP_SERVER" />
             <category android:name="mcp-server" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.OFFLINE_DOCS" />
+            <action android:name="com.taobao.idlefish.y.plugin.OFFLINE_DOCS" />
             <category android:name="offline-docs" />
         </intent>
     </queries>
     <application>
-        <provider android:name="org.autojs.autojs.engine.RuntimeAgentProvider"
+        <provider android:name="com.taobao.idlefish.y.engine.RuntimeAgentProvider"
             android:authorities="com.taobao.idlefish.y.agent.runtime" android:exported="true"
-            android:permission="org.autojs.permission.AGENT_RUNTIME" />
-        <activity android:name="org.autojs.autojs.engine.RuntimeAgentAccessActivity"
-            android:exported="true" android:permission="org.autojs.permission.AGENT_RUNTIME" />
-        <activity android:name="org.autojs.autojs.engine.RuntimeAgentAccessManagementActivity" android:exported="false" />
+            android:permission="com.taobao.idlefish.y.permission.AGENT_RUNTIME" />
+        <activity android:name="com.taobao.idlefish.y.engine.RuntimeAgentAccessActivity"
+            android:exported="true" android:permission="com.taobao.idlefish.y.permission.AGENT_RUNTIME" />
+        <activity android:name="com.taobao.idlefish.y.engine.RuntimeAgentAccessManagementActivity" android:exported="false" />
         <!-- Unattended apply of companion packs (docs/companion/ROADMAP.md P6, T13): adb calls it with "content call"; only the shell and root uids pass, -->
         <!-- the provider checks the calling uid itself (R2). The app flavor only: packaged apps have no such entry (T32). -->
         <!-- zh-CN: 伴生包的无人值守应用 (companion ROADMAP P6, T13): adb 以 "content call" 调用; 只放行 shell 与 root 的 uid, 由 provider 自行检查调用方 uid (R2). -->
         <!-- zh-CN: 只在 app 风味中声明: 打包应用没有该入口 (T32). -->
-        <provider android:name="org.autojs.autojs.external.companion.CompanionPackProvider"
+        <provider android:name="com.taobao.idlefish.y.external.companion.CompanionPackProvider"
             android:authorities="${applicationId}.companion" android:exported="true" />
 
         <!-- Host-only entries moved from the main manifest (docs/inrt-slim/ROADMAP.md P1.1, D15): launcher, widget, Tasker, open-with, tiles, plugin settings, companion pack opening. -->
         <!-- zh-CN: 从主清单移来的宿主专用入口 (docs/inrt-slim/ROADMAP.md P1.1, D15): 启动器, 桌面小组件, Tasker, 打开方式, 磁贴, 插件设置, 伴生包打开. -->
 
         <activity
-            android:name="org.autojs.autojs.ui.splash.SplashActivity"
+            android:name="com.taobao.idlefish.y.ui.splash.SplashActivity"
             android:exported="true"
             android:theme="@style/AppTheme.Splash">
 
@@ -96,11 +96,11 @@
         </activity>
 
         <activity-alias
-            android:name="org.autojs.autojs.launcher.AdaptiveIconAlias"
+            android:name="com.taobao.idlefish.y.launcher.AdaptiveIconAlias"
             android:enabled="true"
             android:exported="true"
             android:icon="${icon}"
-            android:targetActivity="org.autojs.autojs.ui.splash.SplashActivity">
+            android:targetActivity="com.taobao.idlefish.y.ui.splash.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -113,11 +113,11 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.autojs.autojs.launcher.TransparentBackgroundIconAlias"
+            android:name="com.taobao.idlefish.y.launcher.TransparentBackgroundIconAlias"
             android:enabled="false"
             android:exported="true"
-            android:icon="@drawable/autojs6_material"
-            android:targetActivity="org.autojs.autojs.ui.splash.SplashActivity">
+            android:icon="@drawable/idlefish6_material"
+            android:targetActivity="com.taobao.idlefish.y.ui.splash.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -130,20 +130,20 @@
         </activity-alias>
 
         <provider
-            android:name="org.autojs.autojs.core.plugin.settings.OfficialPluginSettingsProvider"
+            android:name="com.taobao.idlefish.y.core.plugin.settings.OfficialPluginSettingsProvider"
             android:authorities="${applicationId}.plugin.settings"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN" />
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN" />
 
         <activity
-            android:name="org.autojs.autojs.external.tasker.TaskerScriptEditActivity"
+            android:name="com.taobao.idlefish.y.external.tasker.TaskerScriptEditActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|locale" />
 
-        <!-- "Open with AutoJs6" for companion packs (P4.1, T11): zip and unknown binary files, and the suffix .aj6pack whatever the type; -->
+        <!-- "Open with Idlefish6" for companion packs (P4.1, T11): zip and unknown binary files, and the suffix .aj6pack whatever the type; -->
         <!-- the entry reads pack.json only, notes any other file and ends, and never applies anything (R1). -->
-        <!-- zh-CN: 伴生包的 "用 AutoJs6 打开" (P4.1, T11): 接 zip 与未知二进制文件, 以及任何类型的 .aj6pack 后缀; 入口只读 pack.json, 其他文件提示后结束, 从不自行应用 (R1). -->
+        <!-- zh-CN: 伴生包的 "用 Idlefish6 打开" (P4.1, T11): 接 zip 与未知二进制文件, 以及任何类型的 .aj6pack 后缀; 入口只读 pack.json, 其他文件提示后结束, 从不自行应用 (R1). -->
         <activity
-            android:name="org.autojs.autojs.ui.companion.apply.CompanionPackOpenActivity"
+            android:name="com.taobao.idlefish.y.ui.companion.apply.CompanionPackOpenActivity"
             android:exported="true"
             android:label="@string/companion_pack_apply_title"
             android:noHistory="true"
@@ -199,7 +199,7 @@
         </activity>
 
         <activity
-            android:name="org.autojs.autojs.external.widget.ScriptWidgetSettingsActivity"
+            android:name="com.taobao.idlefish.y.external.widget.ScriptWidgetSettingsActivity"
             android:exported="false">
 
             <intent-filter>
@@ -212,10 +212,10 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="org.autojs.autojs.external.tasker.TaskPrefEditActivity" />
+        <activity android:name="com.taobao.idlefish.y.external.tasker.TaskPrefEditActivity" />
 
         <service
-            android:name="org.autojs.autojs.external.tile.LayoutBoundsTile"
+            android:name="com.taobao.idlefish.y.external.tile.LayoutBoundsTile"
             android:exported="true"
             android:icon="@drawable/ic_circular_menu_bounds"
             android:label="@string/text_inspect_layout_bounds"
@@ -231,7 +231,7 @@
         </service>
 
         <service
-            android:name="org.autojs.autojs.external.tile.LayoutHierarchyTile"
+            android:name="com.taobao.idlefish.y.external.tile.LayoutHierarchyTile"
             android:exported="true"
             android:icon="@drawable/ic_circular_menu_hierarchy"
             android:label="@string/text_inspect_layout_hierarchy"
@@ -247,10 +247,10 @@
         </service>
 
         <activity-alias
-            android:name="org.autojs.autojs.external.tasker.PluginActivity"
+            android:name="com.taobao.idlefish.y.external.tasker.PluginActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:targetActivity="org.autojs.autojs.external.tasker.TaskPrefEditActivity"
+            android:targetActivity="com.taobao.idlefish.y.external.tasker.TaskPrefEditActivity"
             tools:ignore="ExportedActivity">
 
             <intent-filter>
@@ -259,7 +259,7 @@
         </activity-alias>
 
         <receiver
-            android:name="org.autojs.autojs.external.tasker.FireSettingReceiver"
+            android:name="com.taobao.idlefish.y.external.tasker.FireSettingReceiver"
             android:exported="true"
             android:process=":background"
             tools:ignore="ExportedReceiver">
@@ -272,7 +272,7 @@
         </receiver>
 
         <activity
-            android:name="org.autojs.autojs.external.open.EditIntentActivity"
+            android:name="com.taobao.idlefish.y.external.open.EditIntentActivity"
             android:exported="true"
             android:label="@string/text_edit_script">
 
@@ -291,10 +291,10 @@
         </activity>
 
         <activity
-            android:name="org.autojs.autojs.external.open.RunIntentActivity"
+            android:name="com.taobao.idlefish.y.external.open.RunIntentActivity"
             android:exported="true"
             android:label="@string/text_run_script"
-            android:taskAffinity="org.autojs.autojs.external.open.RunIntentActivity"
+            android:taskAffinity="com.taobao.idlefish.y.external.open.RunIntentActivity"
             android:theme="@style/AppTheme.Transparent">
 
             <intent-filter>
@@ -312,7 +312,7 @@
         </activity>
 
         <activity
-            android:name="org.autojs.autojs.external.open.ImportIntentActivity"
+            android:name="com.taobao.idlefish.y.external.open.ImportIntentActivity"
             android:exported="true"
             android:label="@string/text_import_script"
             android:theme="@style/AppTheme.Transparent">
@@ -334,40 +334,40 @@
         <!-- Project zips handed over by plugins (3-Block Compose folder projects): explicit intents only. -->
         <!-- zh-CN: 插件交来的工程 zip (3-Block Compose 文件夹工程), 只接受显式 Intent. -->
         <activity
-            android:name="org.autojs.autojs.external.open.RunProjectIntentActivity"
+            android:name="com.taobao.idlefish.y.external.open.RunProjectIntentActivity"
             android:exported="true"
             android:label="@string/text_run_script"
-            android:taskAffinity="org.autojs.autojs.external.open.RunIntentActivity"
+            android:taskAffinity="com.taobao.idlefish.y.external.open.RunIntentActivity"
             android:theme="@style/AppTheme.Transparent" />
 
         <activity
-            android:name="org.autojs.autojs.external.open.ImportProjectIntentActivity"
+            android:name="com.taobao.idlefish.y.external.open.ImportProjectIntentActivity"
             android:exported="true"
             android:label="@string/text_import_script"
             android:theme="@style/AppTheme.Transparent" />
 
-        <!-- "New script" entry for official plugins (3-Slate Studio D19, AutoJs6CreateScriptContract). -->
-        <!-- zh-CN: 官方插件的 "新建脚本" 入口 (3-Slate Studio D19, AutoJs6CreateScriptContract). -->
+        <!-- "New script" entry for official plugins (3-Slate Studio D19, Idlefish6CreateScriptContract). -->
+        <!-- zh-CN: 官方插件的 "新建脚本" 入口 (3-Slate Studio D19, Idlefish6CreateScriptContract). -->
         <!-- configChanges: the URI mode (P1.7) reads in the background, a recreation would drop the request. -->
         <!-- zh-CN: configChanges: URI 模式 (P1.7) 在后台读取, 重建会丢失请求. -->
         <activity
-            android:name="org.autojs.autojs.external.open.CreateScriptActivity"
+            android:name="com.taobao.idlefish.y.external.open.CreateScriptActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|locale|layoutDirection|uiMode|density"
             android:excludeFromRecents="true"
             android:exported="true"
             android:noHistory="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:theme="@style/AppTheme.Transparent">
 
             <intent-filter>
-                <action android:name="org.autojs.autojs.action.CREATE_SCRIPT" />
+                <action android:name="com.taobao.idlefish.y.action.CREATE_SCRIPT" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
         <receiver
-            android:name="org.autojs.autojs.external.widget.ScriptWidget"
+            android:name="com.taobao.idlefish.y.external.widget.ScriptWidget"
             android:exported="false">
 
             <intent-filter>
@@ -383,32 +383,32 @@
         <!-- zh-CN: 从主清单移来的宿主专用声明 (docs/inrt-slim/ROADMAP.md P1.3, P1.4, D15): 宿主页面, 宿主面向插件的入口, 打包应用中没有调用方的触发与接收器. 类暂留 main, 随 P4 / P6 移走. -->
 
         <activity
-            android:name="org.autojs.autojs.ui.main.MainActivity"
+            android:name="com.taobao.idlefish.y.ui.main.MainActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|locale"
             android:exported="true"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.FullScreen" />
 
         <activity
-            android:name="org.autojs.autojs.ui.main.scripts.DisplayManifestActivity"
+            android:name="com.taobao.idlefish.y.ui.main.scripts.DisplayManifestActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.main.scripts.DisplayMediaInfoActivity"
+            android:name="com.taobao.idlefish.y.ui.main.scripts.DisplayMediaInfoActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.main.scripts.DisplayExifInfoActivity"
+            android:name="com.taobao.idlefish.y.ui.main.scripts.DisplayExifInfoActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.settings.DisplayReleaseHistoryActivity"
+            android:name="com.taobao.idlefish.y.ui.settings.DisplayReleaseHistoryActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.external.shortcut.ShortcutActivity"
+            android:name="com.taobao.idlefish.y.external.shortcut.ShortcutActivity"
             android:exported="true"
-            android:taskAffinity="org.autojs.autojs.external.shortcut.ShortcutActivity"
+            android:taskAffinity="com.taobao.idlefish.y.external.shortcut.ShortcutActivity"
             android:theme="@android:style/Theme.NoDisplay">
 
             <intent-filter>
@@ -418,189 +418,189 @@
         </activity>
 
         <provider
-            android:name="org.autojs.autojs.core.plugin.explorer.output.ExplorerActionOutputProvider"
+            android:name="com.taobao.idlefish.y.core.plugin.explorer.output.ExplorerActionOutputProvider"
             android:authorities="${applicationId}.explorer_action_output"
             android:exported="false"
             android:grantUriPermissions="true" />
 
         <provider
-            android:name="org.autojs.autojs.model.explorer.PrivilegedEditProvider"
+            android:name="com.taobao.idlefish.y.model.explorer.PrivilegedEditProvider"
             android:authorities="${applicationId}.privileged-editor"
             android:exported="false"
             android:grantUriPermissions="false" />
 
         <provider
-            android:name="org.autojs.autojs.model.explorer.PrivilegedViewProvider"
+            android:name="com.taobao.idlefish.y.model.explorer.PrivilegedViewProvider"
             android:authorities="${applicationId}.privileged-view"
             android:exported="false"
             android:grantUriPermissions="true" />
 
         <activity
-            android:name="org.autojs.autojs.core.plugin.explorer.output.ExplorerActionOutputProxyActivity"
+            android:name="com.taobao.idlefish.y.core.plugin.explorer.output.ExplorerActionOutputProxyActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:theme="@style/AppTheme.Transparent" />
 
         <activity
-            android:name="org.autojs.autojs.ui.edit.EditActivity"
+            android:name="com.taobao.idlefish.y.ui.edit.EditActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|locale"
             android:launchMode="standard"
             android:multiprocess="true"
             android:windowSoftInputMode="stateHidden|adjustResize"
-            android:taskAffinity="org.autojs.autojs.edit"
+            android:taskAffinity="com.taobao.idlefish.y.edit"
             android:theme="@style/EditorTheme" />
 
         <activity
-            android:name="org.autojs.autojs.ui.edit.keyboard.SymbolsSettingsActivity"
+            android:name="com.taobao.idlefish.y.ui.edit.keyboard.SymbolsSettingsActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.settings.AboutActivity"
+            android:name="com.taobao.idlefish.y.ui.settings.AboutActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.autojs4.AutoJs4ComparisonActivity"
+            android:name="com.taobao.idlefish.y.ui.idlefish4.Idlefish4ComparisonActivity"
             android:exported="false"
-            android:label="@string/text_autojs4_comparison" />
+            android:label="@string/text_idlefish4_comparison" />
 
         <activity
-            android:name="org.autojs.autojs.ui.settings.PreferencesActivity"
+            android:name="com.taobao.idlefish.y.ui.settings.PreferencesActivity"
             android:exported="true"
             android:label="@string/text_app_shortcut_settings_long_label"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.settings.CodeEditorSettingsActivity"
+            android:name="com.taobao.idlefish.y.ui.settings.CodeEditorSettingsActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.settings.TrashAndVersionHistorySettingsActivity"
+            android:name="com.taobao.idlefish.y.ui.settings.TrashAndVersionHistorySettingsActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.settings.ExplorerMenuCustomizationActivity"
+            android:name="com.taobao.idlefish.y.ui.settings.ExplorerMenuCustomizationActivity"
             android:exported="false"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.settings.codegen.CodeGenModelsActivity"
+            android:name="com.taobao.idlefish.y.ui.settings.codegen.CodeGenModelsActivity"
             android:exported="false"
             android:label="@string/text_codegen_models"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.settings.DeveloperOptionsActivity"
+            android:name="com.taobao.idlefish.y.ui.settings.DeveloperOptionsActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.error.ProcessExitHistoryActivity"
+            android:name="com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity"
             android:exported="false" />
 
         <activity
-            android:name="org.autojs.autojs.ui.error.HangReportActivity"
+            android:name="com.taobao.idlefish.y.ui.error.HangReportActivity"
             android:exported="false" />
 
         <activity
-            android:name="org.autojs.autojs.ui.settings.memory.MemoryDiagnosticsActivity"
+            android:name="com.taobao.idlefish.y.ui.settings.memory.MemoryDiagnosticsActivity"
             android:exported="false"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.project.BuildActivity"
+            android:name="com.taobao.idlefish.y.ui.project.BuildActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|locale" />
 
         <activity
-            android:name="org.autojs.autojs.ui.qrcode.QrCodeScanActivity"
+            android:name="com.taobao.idlefish.y.ui.qrcode.QrCodeScanActivity"
             android:exported="false"
             android:theme="@style/AppTheme.Settings" />
 
-        <activity android:name="org.autojs.autojs.ui.project.ProjectConfigActivity" />
+        <activity android:name="com.taobao.idlefish.y.ui.project.ProjectConfigActivity" />
 
-        <activity android:name="org.autojs.autojs.ui.keystore.ManageKeyStoreActivity" />
+        <activity android:name="com.taobao.idlefish.y.ui.keystore.ManageKeyStoreActivity" />
 
         <activity
-            android:name="org.autojs.autojs.ui.storage.TrashActivity"
+            android:name="com.taobao.idlefish.y.ui.storage.TrashActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <!-- Opened by the Batch Rename plugin as well (BatchRenamePluginActions.RENAME_HISTORY). -->
         <!-- zh-CN: Batch Rename 插件也会打开此页面 (BatchRenamePluginActions.RENAME_HISTORY). -->
         <activity
-            android:name="org.autojs.autojs.ui.storage.BatchRenameHistoryActivity"
+            android:name="com.taobao.idlefish.y.ui.storage.BatchRenameHistoryActivity"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:theme="@style/AppTheme.Settings">
 
             <intent-filter>
-                <action android:name="org.autojs.autojs6.action.RENAME_HISTORY" />
+                <action android:name="com.taobao.idlefish.y.action.RENAME_HISTORY" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
         <activity
-            android:name="org.autojs.autojs.ui.storage.VersionHistoryActivity"
+            android:name="com.taobao.idlefish.y.ui.storage.VersionHistoryActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.storage.RevisionListActivity"
+            android:name="com.taobao.idlefish.y.ui.storage.RevisionListActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.storage.DiffActivity"
+            android:name="com.taobao.idlefish.y.ui.storage.DiffActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.log.LogActivity"
+            android:name="com.taobao.idlefish.y.ui.log.LogActivity"
             android:exported="true"
             android:label="@string/text_app_shortcut_log_long_label"
-            android:taskAffinity="org.autojs.autojs.ui.log.LogActivity"
+            android:taskAffinity="com.taobao.idlefish.y.ui.log.LogActivity"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/AppTheme.FullScreen" />
 
         <activity
-            android:name="org.autojs.autojs.ui.doc.DocumentationActivity"
+            android:name="com.taobao.idlefish.y.ui.doc.DocumentationActivity"
             android:exported="true"
             android:label="@string/text_app_shortcut_docs_long_label"
-            android:taskAffinity="org.autojs.autojs.ui.doc.DocumentationActivity"
+            android:taskAffinity="com.taobao.idlefish.y.ui.doc.DocumentationActivity"
             android:launchMode="singleTop"
             android:theme="@style/AppTheme.FullScreen" />
 
         <activity
-            android:name="org.autojs.autojs.theme.app.ColorSearchHelpActivity"
+            android:name="com.taobao.idlefish.y.theme.app.ColorSearchHelpActivity"
             android:theme="@style/AppTheme.FullScreen" />
 
-        <activity android:name="org.autojs.autojs.ui.shortcut.AppsIconSelectActivity" />
+        <activity android:name="com.taobao.idlefish.y.ui.shortcut.AppsIconSelectActivity" />
 
         <activity
-            android:name="org.autojs.autojs.ui.shortcut.ShortcutBackupActivity"
+            android:name="com.taobao.idlefish.y.ui.shortcut.ShortcutBackupActivity"
             android:label="@string/shortcut_backup_title"
             android:exported="false" />
 
         <activity
-            android:name="org.autojs.autojs.ui.settings.transfer.SettingsTransferActivity"
+            android:name="com.taobao.idlefish.y.ui.settings.transfer.SettingsTransferActivity"
             android:label="@string/settings_transfer_title"
             android:exported="false" />
 
         <!-- "Apply companion pack" (docs/companion/ROADMAP.md P3.1): the overview of a pack; opened by the entry below, the setup wizards and the settings page. -->
         <!-- zh-CN: "应用伴生包" (companion ROADMAP P3.1): 伴生包的概览; 由下方入口, 设置向导与设置页打开. -->
         <activity
-            android:name="org.autojs.autojs.ui.companion.apply.CompanionPackApplyActivity"
+            android:name="com.taobao.idlefish.y.ui.companion.apply.CompanionPackApplyActivity"
             android:exported="false"
             android:label="@string/companion_pack_apply_title" />
 
         <receiver
-            android:name="org.autojs.autojs.external.shortcut.ShortcutPinnedReceiver"
+            android:name="com.taobao.idlefish.y.external.shortcut.ShortcutPinnedReceiver"
             android:exported="false" />
 
-        <activity android:name="org.autojs.autojs.ui.timing.TimedTaskSettingActivity" />
+        <activity android:name="com.taobao.idlefish.y.ui.timing.TimedTaskSettingActivity" />
 
         <activity
-            android:name="org.autojs.autojs.ui.shortcut.ShortcutCreateActivity"
+            android:name="com.taobao.idlefish.y.ui.shortcut.ShortcutCreateActivity"
             android:theme="@style/AppTheme.Transparent" />
 
         <service
-            android:name="org.autojs.autojs.external.foreground.PythonLongRunningForegroundService"
+            android:name="com.taobao.idlefish.y.external.foreground.PythonLongRunningForegroundService"
             android:exported="false"
             android:foregroundServiceType="specialUse">
 
@@ -609,18 +609,18 @@
                 android:value="Runs a user-started Python automation project with a persistent stop action and a bounded heartbeat lease" />
         </service>
 
-        <service android:name="org.autojs.autojs.external.ScriptExecutionIntentService" />
+        <service android:name="com.taobao.idlefish.y.external.ScriptExecutionIntentService" />
 
         <!-- The mail plugin's background watches wake "mail arrived" tasks through this receiver (mail roadmap P8). -->
         <!-- Exported behind the host's signature permission: only a package signed like the host can send it. -->
         <!-- zh-CN: 邮件插件的后台守望经此接收器唤醒 "邮件到达" 任务 (邮件路线图 P8). 以宿主签名权限导出: 只有与宿主同签名的包能发送. -->
         <receiver
-            android:name="org.autojs.autojs.core.plugin.mail.MailTriggerReceiver"
+            android:name="com.taobao.idlefish.y.core.plugin.mail.MailTriggerReceiver"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN">
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN">
 
             <intent-filter>
-                <action android:name="org.autojs.autojs6.action.MAIL_TRIGGER" />
+                <action android:name="com.taobao.idlefish.y.action.MAIL_TRIGGER" />
             </intent-filter>
         </receiver>
 
@@ -630,12 +630,12 @@
         <!-- zh-CN: 闹钟插件经此接收器启动绑定到闹钟的脚本 (3-Chime Alarm 路线图 T11). 以宿主签名权限导出: 只有与宿主同签名的包能发送. -->
         <!-- zh-CN: 不做动态注册; 不支持直接启动模式, 收不到应答时由插件记为 "locked". -->
         <receiver
-            android:name="org.autojs.autojs.core.plugin.alarm.AlarmTriggerReceiver"
+            android:name="com.taobao.idlefish.y.core.plugin.alarm.AlarmTriggerReceiver"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN">
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN">
 
             <intent-filter>
-                <action android:name="org.autojs.autojs6.action.ALARM_TRIGGER" />
+                <action android:name="com.taobao.idlefish.y.action.ALARM_TRIGGER" />
             </intent-filter>
         </receiver>
 
@@ -643,128 +643,128 @@
         <!-- Exported behind the host's signature permission: only a package signed like the host can send it. -->
         <!-- zh-CN: 3-Macaw Speech 经此接收器运行常驻唤醒词的脚本 (其路线图 P11.3.2, D220). 以宿主签名权限导出: 只有与宿主同签名的包能发送. -->
         <receiver
-            android:name="org.autojs.autojs.core.plugin.speech.SpeechResidentRunReceiver"
+            android:name="com.taobao.idlefish.y.core.plugin.speech.SpeechResidentRunReceiver"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN">
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN">
 
             <intent-filter>
-                <action android:name="org.autojs.autojs6.action.SPEECH_RESIDENT_RUN" />
+                <action android:name="com.taobao.idlefish.y.action.SPEECH_RESIDENT_RUN" />
             </intent-filter>
         </receiver>
 
         <!-- Started by the alarm of the main thread watchdog to bring the process back (feedback-680 P14.3).
              zh-CN: 由主线程看门狗的闹钟启动, 用于重新拉起进程 (feedback-680 P14.3). -->
         <receiver
-            android:name="org.autojs.autojs.tool.hang.HangRelaunchReceiver"
+            android:name="com.taobao.idlefish.y.tool.hang.HangRelaunchReceiver"
             android:exported="false" />
 
         <!-- ui-mode layout preview for the 3-Block Compose designer (plugin roadmap P10.2): the host inflates a
              "ui" layout with its own inflater and embeds it (API 30+) or snapshots it for the designer canvas.
              zh-CN: 供 3-Block Compose 设计器使用的 ui 模式布局预览 (插件路线图 P10.2): 宿主用自己的布局器 inflate "ui" 布局并嵌入 (API 30+) 或快照到设计器画布. -->
         <service
-            android:name="org.autojs.autojs.core.ui.preview.UiPreviewService"
+            android:name="com.taobao.idlefish.y.core.ui.preview.UiPreviewService"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN">
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN">
             <intent-filter>
-                <action android:name="org.autojs.plugin.ui.PREVIEW" />
+                <action android:name="com.taobao.idlefish.y.plugin.ui.PREVIEW" />
             </intent-filter>
         </service>
 
         <receiver
-            android:name="org.autojs.autojs.core.plugin.agent.ThreeStoveAgentAttachRequestReceiver"
+            android:name="com.taobao.idlefish.y.core.plugin.agent.ThreeStoveAgentAttachRequestReceiver"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN">
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN">
             <intent-filter>
-                <action android:name="org.autojs.autojs6.action.THREE_STOVE_AGENT_ATTACH" />
+                <action android:name="com.taobao.idlefish.y.action.THREE_STOVE_AGENT_ATTACH" />
             </intent-filter>
             <!-- Answers ordered attach requests (ThreeStoveAgentActions.META_ATTACH_REPLY, feedback-680 P3.2). -->
             <meta-data
-                android:name="org.autojs.autojs6.meta.THREE_STOVE_AGENT_ATTACH_REPLY"
+                android:name="com.taobao.idlefish.y.meta.THREE_STOVE_AGENT_ATTACH_REPLY"
                 android:value="1" />
         </receiver>
 
         <activity
-            android:name="org.autojs.autojs.theme.app.ColorSelectActivity"
+            android:name="com.taobao.idlefish.y.theme.app.ColorSelectActivity"
             android:theme="@style/MtAppTheme.FullScreen" />
 
         <activity
-            android:name="org.autojs.autojs.theme.app.ColorLibrariesActivity"
+            android:name="com.taobao.idlefish.y.theme.app.ColorLibrariesActivity"
             android:theme="@style/MtAppTheme.FullScreen" />
 
         <activity
-            android:name="org.autojs.autojs.theme.app.ColorItemsActivity"
+            android:name="com.taobao.idlefish.y.theme.app.ColorItemsActivity"
             android:theme="@style/MtAppTheme.FullScreen" />
 
         <activity
-            android:name="org.autojs.autojs.theme.app.UserColorLibraryActivity"
+            android:name="com.taobao.idlefish.y.theme.app.UserColorLibraryActivity"
             android:theme="@style/MtAppTheme.FullScreen" />
 
         <activity
-            android:name="org.autojs.autojs.theme.app.VirtualColorLibraryActivity"
+            android:name="com.taobao.idlefish.y.theme.app.VirtualColorLibraryActivity"
             android:theme="@style/MtAppTheme.FullScreen" />
 
         <activity
-            android:name="org.autojs.autojs.theme.app.IntelligentLibrariesActivity"
+            android:name="com.taobao.idlefish.y.theme.app.IntelligentLibrariesActivity"
             android:theme="@style/MtAppTheme.FullScreen" />
 
         <activity
-            android:name="org.autojs.autojs.theme.app.IntelligentLibraryActivity"
+            android:name="com.taobao.idlefish.y.theme.app.IntelligentLibraryActivity"
             android:theme="@style/MtAppTheme.FullScreen" />
 
         <activity
-            android:name="org.autojs.autojs.theme.app.IntelligentLibraryEditorActivity"
+            android:name="com.taobao.idlefish.y.theme.app.IntelligentLibraryEditorActivity"
             android:theme="@style/MtAppTheme.FullScreen"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name="org.autojs.autojs.core.plugin.center.PluginCenterActivity"
+            android:name="com.taobao.idlefish.y.core.plugin.center.PluginCenterActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.core.plugin.center.PluginCenterSettingsActivity"
+            android:name="com.taobao.idlefish.y.core.plugin.center.PluginCenterSettingsActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.core.plugin.center.PluginSettingsActivity"
+            android:name="com.taobao.idlefish.y.core.plugin.center.PluginSettingsActivity"
             android:theme="@style/AppTheme.Settings" />
 
-        <!-- Exported entry of the plugin settings page for official plugins (plugin-center T58, AutoJs6PluginSettingsPageContract). -->
+        <!-- Exported entry of the plugin settings page for official plugins (plugin-center T58, Idlefish6PluginSettingsPageContract). -->
         <!-- Only a package that Plugin Center lists as an installed plugin is opened; PluginSettingsActivity stays private. -->
-        <!-- zh-CN: 官方插件打开插件通用设置页的导出入口 (plugin-center T58, AutoJs6PluginSettingsPageContract). -->
+        <!-- zh-CN: 官方插件打开插件通用设置页的导出入口 (plugin-center T58, Idlefish6PluginSettingsPageContract). -->
         <!-- zh-CN: 只打开插件中心列为已安装插件的包; PluginSettingsActivity 本身仍不导出. -->
         <activity
-            android:name="org.autojs.autojs.core.plugin.center.PluginSettingsBridgeActivity"
+            android:name="com.taobao.idlefish.y.core.plugin.center.PluginSettingsBridgeActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|locale|layoutDirection|uiMode|density"
             android:excludeFromRecents="true"
             android:exported="true"
             android:noHistory="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:theme="@style/AppTheme.Transparent">
 
             <intent-filter>
-                <action android:name="org.autojs.autojs6.action.PLUGIN_SETTINGS" />
+                <action android:name="com.taobao.idlefish.y.action.PLUGIN_SETTINGS" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
         <activity
-            android:name="org.autojs.autojs.core.plugin.center.PluginInstructionActivity"
+            android:name="com.taobao.idlefish.y.core.plugin.center.PluginInstructionActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.core.plugin.center.PluginAboutActivity"
+            android:name="com.taobao.idlefish.y.core.plugin.center.PluginAboutActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.core.plugin.center.PluginVariantPriorityActivity"
+            android:name="com.taobao.idlefish.y.core.plugin.center.PluginVariantPriorityActivity"
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.core.plugin.center.PluginStorageAccessActivity"
+            android:name="com.taobao.idlefish.y.core.plugin.center.PluginStorageAccessActivity"
             android:excludeFromRecents="true"
             android:exported="false"
-            android:taskAffinity="org.autojs.autojs.core.plugin.center.PluginStorageAccessActivity"
+            android:taskAffinity="com.taobao.idlefish.y.core.plugin.center.PluginStorageAccessActivity"
             android:theme="@style/ScriptTheme.Transparent" />
     </application>
 </manifest>

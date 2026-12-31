@@ -13,7 +13,7 @@ def main():
     parser.add_argument("--serial", required=True)
     parser.add_argument("--physical-device", action="store_true",
                         help="Use the selected lab phone; the probe and fixture are force-stopped, interrupting their work")
-    parser.add_argument("--package", choices=("org.autojs.autojs6", "org.autojs.autojs6.inrt"), default="org.autojs.autojs6")
+    parser.add_argument("--package", choices=("com.taobao.idlefish.y", "com.taobao.idlefish.y.inrt"), default="com.taobao.idlefish.y")
     parser.add_argument("--route", choices=("result", "sender", "sender-legacy", "pending", "broadcast", "script-launch", "script-start", "asm", "install"), required=True)
     parser.add_argument("--sender-mode", choices=("none", "visible", "denied"), default="visible")
     parser.add_argument("--background", action="store_true")
@@ -55,7 +55,7 @@ def main():
     (output / "appops.txt").write_text(adb("shell", "appops", "get", args.package), encoding="utf-8")
     if args.route == "asm":
         (output / "fixture-package-before.txt").write_text(
-            adb("shell", "dumpsys", "package", "org.autojs.sdk37.balfixture"), encoding="utf-8")
+            adb("shell", "dumpsys", "package", "com.taobao.idlefish.y.sdk37.balfixture"), encoding="utf-8")
     removed_tasks = []
     if args.reuse_process:
         stacks = adb("shell", "am", "stack", "list")
@@ -63,15 +63,15 @@ def main():
         for block in re.split(r"(?=^RootTask id=)", stacks, flags=re.MULTILINE):
             root = re.match(r"RootTask id=(\d+)", block)
             tasks = re.findall(r"taskId=\d+: (\S+)", block)
-            if root and tasks and all(name.startswith((args.package + "/", "org.autojs.sdk37.balfixture/")) for name in tasks):
+            if root and tasks and all(name.startswith((args.package + "/", "com.taobao.idlefish.y.sdk37.balfixture/")) for name in tasks):
                 adb("shell", "am", "stack", "remove", root.group(1))
                 removed_tasks.append(int(root.group(1)))
     # A previous direct send or ASM case may leave a different UID's Activity visible.
     # Stop the disposable fixture too, so background tests cannot reveal that old Activity.
-    adb("shell", "am", "force-stop", "org.autojs.sdk37.balfixture")
+    adb("shell", "am", "force-stop", "com.taobao.idlefish.y.sdk37.balfixture")
     if not args.reuse_process:
         adb("shell", "am", "force-stop", args.package)
-    launch = ["shell", "am", "start", "-n", f"{args.package}/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+    launch = ["shell", "am", "start", "-n", f"{args.package}/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
               "-f", "0x18000000", "--es", "case", case, "--es", "route", args.route,
               "--es", "senderMode", args.sender_mode, "--ez", "background", str(args.background).lower()]
     if args.allow_below is not None:
@@ -96,7 +96,7 @@ def main():
                 activities = adb("shell", "dumpsys", "activity", "activities")
                 (output / "activities-before-below.txt").write_text(activities, encoding="utf-8")
                 tops = re.findall(r"(?:topResumedActivity|mResumedActivity)\s*[:=]\s*ActivityRecord\{[^\n]*?\s"
-                                  r"org\.autojs\.sdk37\.balfixture/\.TargetActivity\s+t(\d+)\b", activities)
+                                  r"org\.idlefish\.sdk37\.balfixture/\.TargetActivity\s+t(\d+)\b", activities)
                 record["taskBeforeBelow"] = [int(task) for task in tops]
             if result.get("completed"):
                 break
@@ -146,7 +146,7 @@ def main():
             # diagnostic after this probe's launch, attributed to its actual PID.
             platform_log = (output / "logcat.txt").read_text(encoding="utf-8", errors="replace")
             launches = list(re.finditer(r"^.*START u\d+ .*cmp=" + re.escape(args.package)
-                + r"/org\.autojs\.autojs\.compat\.ActivityLaunchCompatibilityProbeActivity.*$", platform_log, re.MULTILINE))
+                + r"/org\.idlefish\.idlefish\.compat\.ActivityLaunchCompatibilityProbeActivity.*$", platform_log, re.MULTILINE))
             current_log = platform_log[launches[-1].end():] if launches else ""
             pid_pattern = re.compile(r"(?:realCallingPid|callingPid): " + str(result["pid"]) + r"[;\]]")
             record["platformBlockEvidence"] = [line for line in current_log.splitlines()

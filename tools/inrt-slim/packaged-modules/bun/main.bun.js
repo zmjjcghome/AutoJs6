@@ -10,7 +10,7 @@
 const ASYNC_TIMEOUT = 20000;
 const APK = '/sdcard/p625-missing.apk';
 const PNG = '/sdcard/p625-missing.png';
-const YOLO_COMPONENT = 'io.github.supermonster003.autojs6.plugin.yolo.ncnn/.provider.YoloProviderService';
+const YOLO_COMPONENT = 'io.github.supermonster003.idlefish6.plugin.yolo.ncnn/.provider.YoloProviderService';
 
 function text(value) {
   let s;
@@ -49,7 +49,7 @@ async function settle(value) {
 
 (async () => {
   console.log('P625 START bun');
-  const sdk = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+  const sdk = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
   const host = await sdk.createHostClient();
   const { camera, gallery, terminal, yolo, installer, plugins } = host;
 

@@ -2,9 +2,9 @@
 
 ## Purpose
 
-The Batch Rename plugin (`AutoJs6-Plugin-Batch-Rename`) renames many files and folders at once with
+The Batch Rename plugin (`Idlefish6-Plugin-Batch-Rename`) renames many files and folders at once with
 search and replace, ECMAScript regular expressions, counters, date and random variables and a few
-cleanup rules, modeled on PowerToys PowerRename. AutoJs6 offers it in two places:
+cleanup rules, modeled on PowerToys PowerRename. Idlefish6 offers it in two places:
 
 - the script API `files.batchRename` (plan, apply, undo, history);
 - the file manager: the selection toolbar, the folder menu and the "More" menu of the rename dialog.
@@ -23,12 +23,12 @@ path additionally uses Explorer Action protocol v25 (`explorer-action-protocol-v
 
 | Item | Value |
 | --- | --- |
-| Capability service | action `org.autojs.plugin.BATCH_RENAME`, category `batch-rename` |
-| Info service | action `org.autojs.plugin.INFO`, category `batch-rename` |
-| Permission | `org.autojs.permission.PLUGIN` (signature) on every exported entry |
+| Capability service | action `com.taobao.idlefish.y.plugin.BATCH_RENAME`, category `batch-rename` |
+| Info service | action `com.taobao.idlefish.y.plugin.INFO`, category `batch-rename` |
+| Permission | `com.taobao.idlefish.y.permission.PLUGIN` (signature) on every exported entry |
 | Identity | id / engine `batch-rename`, variant `default` |
-| Package | `io.github.supermonster003.autojs6.plugin.batch.rename` |
-| Host rename history page | activity action `org.autojs.autojs6.action.RENAME_HISTORY` in the host package, `org.autojs.permission.PLUGIN` |
+| Package | `io.github.supermonster003.idlefish6.plugin.batch.rename` |
+| Host rename history page | activity action `com.taobao.idlefish.y.action.RENAME_HISTORY` in the host package, `com.taobao.idlefish.y.permission.PLUGIN` |
 
 `PluginInfo.capabilities` carries `requiresHostVersion` (Long), `batchRenameContractVersion` (Int),
 `batchRenameFeatures` (String array, a subset of `counter`, `dateTime`, `random`, `cleanup`, `pinyin`, `presets`, `metadata`),
@@ -39,7 +39,7 @@ when the advertised contract version lies in its own supported range.
 
 ```java
 interface IBatchRenamePlugin {
-    org.autojs.plugin.common.api.PluginInfo getInfo();
+    com.taobao.idlefish.y.plugin.common.api.PluginInfo getInfo();
     Bundle plan(in Bundle request);
     Bundle presets(in Bundle request);        // feature `presets`, plugin 1.1.0
     Bundle importPresets(in Bundle request);  // feature `presets`, plugin 1.1.0
@@ -146,7 +146,7 @@ carry `contractVersion` and, on failure, `errorCode` and `errorMessage`.
 | `presets` | - | `presets`: ArrayList of Bundle (`name`, `options` with the complete options), in the plugin's order |
 | `importPresets` | `document`: String, `onConflict`: `skip` (default), `overwrite`, `rename` | `imported` and `skipped`: ArrayList of String; `rejected`: ArrayList of Bundle (`index`, `name` when readable, `reason`) |
 
-The document is the JSON the plugin exports: `{"format": "autojs6-batch-rename-presets", "version": 1, "presets":
+The document is the JSON the plugin exports: `{"format": "idlefish6-batch-rename-presets", "version": 1, "presets":
 [{"name": ..., "options": {...}}]}` with the option keys of the request (strings and booleans; missing keys take
 their defaults, unknown keys are dropped). A document that is not of this format, or is longer than 131072
 characters, fails as a whole with `INVALID_OPTIONS` or `LIMIT_EXCEEDED`; a single entry with a missing, blank,
@@ -275,7 +275,7 @@ opens its details (`old -> new (state)` per entry, at most 200 listed), from whi
 The page opens from the last entry of the "More" menu of the file manager's rename dialog, which plugin actions
 leave free (they get at most nine of the ten title options), and from the plugin through the exported activity
 action `BatchRenamePluginActions.RENAME_HISTORY` with the host package set; the action requires
-`org.autojs.permission.PLUGIN`. A plugin shows its entry only when the action resolves, so older hosts hide it.
+`com.taobao.idlefish.y.permission.PLUGIN`. A plugin shows its entry only when the action resolves, so older hosts hide it.
 - Failures reach the script as `files.batchRename.BatchRenameError` with `code`: no installed plugin is
   `PLUGIN_UNAVAILABLE` (with the host's localized "missing plugin" message), a disabled or unauthorized one
   `PLUGIN_DISABLED`, one that needs a newer host or speaks another contract version `PLUGIN_INCOMPATIBLE`; the

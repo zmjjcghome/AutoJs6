@@ -1,4 +1,4 @@
-// Java direct access pilot (core/plugin/javapackage): the classes of net.sourceforge.pinyin4j used as before AutoJs6 6.8.0.
+// Java direct access pilot (core/plugin/javapackage): the classes of net.sourceforge.pinyin4j used as before Idlefish6 6.8.0.
 // Run by tools/augment/device_java_packages_check.py with the plugin available. Prints "AJ6JP <item> <json>".
 
 function mark(item, value) {
@@ -50,7 +50,7 @@ attempt('checked-exception', function () {
 });
 attempt('class-loader', function () {
     var loader = String(new net.sourceforge.pinyin4j.format.HanyuPinyinOutputFormat().getClass().getClassLoader());
-    return [loader.indexOf('dalvik.system.PathClassLoader') === 0, loader.indexOf('io.github.supermonster003.autojs6.plugin.pinyin4j') >= 0];
+    return [loader.indexOf('dalvik.system.PathClassLoader') === 0, loader.indexOf('io.github.supermonster003.idlefish6.plugin.pinyin4j') >= 0];
 });
 attempt('module', function () {
     return String(pinyin4j.of(String.fromCharCode(HAN)));

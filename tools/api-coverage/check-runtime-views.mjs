@@ -5,12 +5,12 @@ import {fileURLToPath} from 'node:url';
 
 const host=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),root=path.dirname(host);
 const read=file=>fs.readFileSync(file,'utf8').replace(/\r\n?/g,'\n');
-const native=read(path.join(host,'app/src/main/java/org/autojs/autojs/engine/RuntimeViewAttributes.kt'));
-const widgets=read(path.join(host,'app/src/main/java/org/autojs/autojs/engine/RuntimeViewWidgets.kt'));
-const components=read(path.join(host,'app/src/main/java/org/autojs/autojs/engine/RuntimeViewComponents.kt'));
-const source=read(path.join(root,'AutoJs6-Plugin-NodeJs-Runtime/tools/nodejs/api/portable-ui-compose.js'));
-const nodeTypes=read(path.join(root,'AutoJs6-Plugin-NodeJs-Runtime/docs/nodejs/types/autojs6-node/ui.d.ts'));
-const bunTypes=read(path.join(root,'AutoJs6-Plugin-Bun-Runtime/app/src/main/assets/autojs6/host-client.d.mts'));
+const native=read(path.join(host,'app/src/main/java/com/taobao/idlefish/y/engine/RuntimeViewAttributes.kt'));
+const widgets=read(path.join(host,'app/src/main/java/com/taobao/idlefish/y/engine/RuntimeViewWidgets.kt'));
+const components=read(path.join(host,'app/src/main/java/com/taobao/idlefish/y/engine/RuntimeViewComponents.kt'));
+const source=read(path.join(root,'Idlefish6-Plugin-NodeJs-Runtime/tools/nodejs/api/portable-ui-compose.js'));
+const nodeTypes=read(path.join(root,'Idlefish6-Plugin-NodeJs-Runtime/docs/nodejs/types/idlefish6-node/ui.d.ts'));
+const bunTypes=read(path.join(root,'Idlefish6-Plugin-Bun-Runtime/app/src/main/assets/idlefish6/host-client.d.mts'));
 const strings=text=>[...text.matchAll(/"([^"\n]+)"/g)].map(match=>match[1]);
 const writable=strings(native.match(/val writable = setOf\(([\s\S]*?)\)\n/)[1]).sort();
 const declared=strings(source.match(/const writableViewProperties = \[([\s\S]*?)\];/)[1]).sort();
@@ -25,9 +25,9 @@ for(const type of additionalWidgets) {
   assert((widgets+components).includes('"'+type+'" ->'),type+' lacks a native factory');
   assert(nodeTypes.includes('"'+type+'"'),type+' lacks a declaration');
 }
-const createUi=new Function(source+';return __autojs6_create_ui;')();
+const createUi=new Function(source+';return __idlefish6_create_ui;')();
 let calls=0;const ui=createUi(()=>{calls++;throw Error('Unexpected bridge call');});
-const token={__autojs6ViewHandle:'coverage',id:'coverage',type:'TextView'};
+const token={__idlefish6ViewHandle:'coverage',id:'coverage',type:'TextView'};
 const view=ui.view(token);
 for(const key of writable) {
   const descriptor=Object.getOwnPropertyDescriptor(view,key);

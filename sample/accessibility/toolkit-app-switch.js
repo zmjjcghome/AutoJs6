@@ -5,12 +5,12 @@
  * backToApp presses back until a package is in front again; backUntil presses back until a
  * condition holds (a selector, a node or a function), checking before the first press and polling
  * after every press; findAny / clickAny take the first of several candidates. The system Settings
- * app and the About page of AutoJs6 are the two apps here, so the sample runs on any device.
+ * app and the About page of Idlefish6 are the two apps here, so the sample runs on any device.
  *
  * zh-CN: 工具集: 应用切换 (Roadmap P4.3).
  * launchAndWait 启动应用并等到它在前台 (或报告它本来就在前台); backToApp 反复按返回直到某个包回到前台; backUntil 反复按返回直到
  * 条件成立 (选择器, 节点或函数), 第一次按下前先检查, 每次按下后轮询; findAny / clickAny 取多个候选中最先出现的. 这里以系统设置
- * 与 AutoJs6 的关于页面为两个应用, 因此示例可在任何设备上运行.
+ * 与 Idlefish6 的关于页面为两个应用, 因此示例可在任何设备上运行.
  */
 
 "use strict";
@@ -24,7 +24,7 @@ const settingsList = scrollable().packageName(settingsPackage);
 
 /* Another activity in a task of its own on top of Settings: one back press uncovers Settings whatever else this app has open. zh-CN: 设置之上, 自成一个任务的另一个活动: 无论本应用还开着什么, 按一次返回即露出设置. */
 function coverSettings() {
-    app.startActivity({ packageName: selfPackage, className: "org.autojs.autojs.ui.settings.AboutActivity", flags: ["activity_new_task", "activity_multiple_task"] });
+    app.startActivity({ packageName: selfPackage, className: "com.taobao.idlefish.y.ui.settings.AboutActivity", flags: ["activity_new_task", "activity_multiple_task"] });
     waitAsync(() => currentPackage() === selfPackage, 6000).sync();
     sleep(1000);
 }

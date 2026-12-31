@@ -4,20 +4,20 @@ Status: contract version 2 (3-Tally Sheet 1.1.0, roadmap P6.1, decisions D234 an
 version 1; everything up to "Versioning" describes version 1 as published with 3-Tally Sheet 1.0.0, and "Contract
 Version 2" below lists what version 2 adds. Version 1 was frozen with the host contract module `plugin-api/xlsx-api`
 (3-Tally Sheet roadmap P1.1, decisions D29 to D35, D47, appendix C). The implementation is the 3-Tally Sheet plugin (package
-`io.github.supermonster003.autojs6.plugin.three.tally.sheet`, plugin id `three-tally-sheet`, repository
-`AutoJs6-Plugin-Three-Tally-Sheet`). The module carries seven AIDL interfaces and the constant tables `XlsxActions`,
+`io.github.supermonster003.idlefish6.plugin.three.tally.sheet`, plugin id `three-tally-sheet`, repository
+`Idlefish6-Plugin-Three-Tally-Sheet`). The module carries seven AIDL interfaces and the constant tables `XlsxActions`,
 `XlsxIds`, `XlsxContract`, `XlsxCapabilityKeys`, `XlsxErrorCodes` and `XlsxOps`; `XlsxAidlOrderTest` freezes the
 transaction order and the `oneway` markers, `XlsxContractTest` snapshots the literals. Transactions are numbered in
 declaration order, so a later contract version may only append methods and optional keys. The host side (discovery,
-binding, handles, row transport, viewer launch) is roadmap P1.2 and lives in `org.autojs.autojs.core.plugin.xlsx`; the
-script module `xlsx` (roadmap P1.3, P1.4) is documented in AutoJs6-Documentation, not here; the file manager entry
+binding, handles, row transport, viewer launch) is roadmap P1.2 and lives in `com.taobao.idlefish.y.core.plugin.xlsx`; the
+script module `xlsx` (roadmap P1.3, P1.4) is documented in Idlefish6-Documentation, not here; the file manager entry
 (roadmap P1.5) is described in "File Manager Previewer" below.
 
 ## Decision
 
 Reading, writing, converting, encrypting and viewing xlsx, xlsm, xls, csv and tsv files (Apache POI 5.5.1 relocated
 inside the plugin) stay in a separate plugin APK with its own UID and process; nothing of them is loaded into the
-AutoJs6 process (roadmap D1, D2). The host contributes discovery, a Binder client per workbook, writer and viewer
+Idlefish6 process (roadmap D1, D2). The host contributes discovery, a Binder client per workbook, writer and viewer
 session, the row transport between script values and JSON chunks, file transfer through descriptors, the two-step viewer
 launch and the script objects.
 
@@ -29,13 +29,13 @@ through shared memory or a descriptor as UTF-8 JSON chunks (D31), so no request 
 
 | Item | Value |
 | --- | --- |
-| Service action / category | `org.autojs.plugin.XLSX` / `xlsx` (`XlsxActions.SERVICE_ACTION`, `SERVICE_CATEGORY`) |
-| Permission | the signature permission `org.autojs.permission.PLUGIN`, declared by the service |
+| Service action / category | `com.taobao.idlefish.y.plugin.XLSX` / `xlsx` (`XlsxActions.SERVICE_ACTION`, `SERVICE_CATEGORY`) |
+| Permission | the signature permission `com.taobao.idlefish.y.permission.PLUGIN`, declared by the service |
 | `PluginInfo.engine` / `variant` | `xlsx` / `default` (`XlsxIds.ENGINE`, `VARIANT_DEFAULT`) |
-| Viewer Activity | exported, action `org.autojs.plugin.XLSX_VIEWER_OPEN`, extra `org.autojs.plugin.xlsx.extra.SESSION_TOKEN` |
+| Viewer Activity | exported, action `com.taobao.idlefish.y.plugin.XLSX_VIEWER_OPEN`, extra `com.taobao.idlefish.y.plugin.xlsx.extra.SESSION_TOKEN` |
 | Minimum host | `requiresHostVersion` of the plugin; the host refuses a plugin below its own `XlsxIds.REQUIRED_HOST_VERSION_CODE` floor (6641, the first local build after the 6.8.1 baseline 6640, confirmed at roadmap P1.5 together with the plugin `requiredHostVersion`, `ThreeTallySheetContract.REQUIRED_HOST_VERSION` and `.readme/common.json`; roadmap P5.4 writes the local build that carries every host item, D45) |
-| Bind flags | `BIND_AUTO_CREATE` as the EPUB host, plus `BIND_ALLOW_ACTIVITY_STARTS` on API 34+ so the plugin can show its storage authorization screen while AutoJs6 is in the background (D32, D58; the EPUB host does not set it) |
-| Packaged apps | separate entry appended to version 1 (roadmap Q20 (b), D60, as the EPUB contract): service action `org.autojs.plugin.XLSX_PACKAGED` with category `xlsx` (`XlsxActions.PACKAGED_SERVICE_ACTION`), viewer action `org.autojs.plugin.XLSX_PACKAGED_VIEWER_OPEN` (`PACKAGED_VIEWER_ACTIVITY_ACTION`), both protected by the normal permission `org.autojs.plugin.xlsx.permission.RUNTIME` (`PACKAGED_PERMISSION`) the plugin defines |
+| Bind flags | `BIND_AUTO_CREATE` as the EPUB host, plus `BIND_ALLOW_ACTIVITY_STARTS` on API 34+ so the plugin can show its storage authorization screen while Idlefish6 is in the background (D32, D58; the EPUB host does not set it) |
+| Packaged apps | separate entry appended to version 1 (roadmap Q20 (b), D60, as the EPUB contract): service action `com.taobao.idlefish.y.plugin.XLSX_PACKAGED` with category `xlsx` (`XlsxActions.PACKAGED_SERVICE_ACTION`), viewer action `com.taobao.idlefish.y.plugin.XLSX_PACKAGED_VIEWER_OPEN` (`PACKAGED_VIEWER_ACTIVITY_ACTION`), both protected by the normal permission `com.taobao.idlefish.y.plugin.xlsx.permission.RUNTIME` (`PACKAGED_PERMISSION`) the plugin defines |
 
 Before binding, the host requires an exported and enabled service in the candidate package that declares the plugin
 permission and answers the action plus category query of its own package. The plugin info must carry engine `xlsx`,
@@ -45,8 +45,8 @@ the official implementation and the missing plugin guide); the plugin center aut
 which installed implementation is used. A plugin turned off in the plugin center answers `PLUGIN_DISABLED` before any
 bind.
 
-AutoJs6 itself holding `org.autojs.permission.PLUGIN` binds the signed entry above. Every other application (a packaged
-app carrying the runtime, or AutoJs6 without that permission) binds the packaged entry instead: the host requires the
+Idlefish6 itself holding `com.taobao.idlefish.y.permission.PLUGIN` binds the signed entry above. Every other application (a packaged
+app carrying the runtime, or Idlefish6 without that permission) binds the packaged entry instead: the host requires the
 packaged service to declare `PACKAGED_PERMISSION` and answer `PACKAGED_SERVICE_ACTION` plus `xlsx`, and starts the viewer
 through the packaged viewer action (`XlsxEntry`, `XlsxViewerLauncher.action`). The host manifest requests
 `PACKAGED_PERMISSION` and lists both packaged intents in `<queries>`, so packaged apps built from it inherit them. In the
@@ -449,7 +449,7 @@ grants, the guidance dialog and the plugin center state on a device.
 | `READ_ONLY` | plugin | a write on a streamed workbook or one the format cannot store |
 | `FORMULA_ERROR` | plugin | evaluation failed; `errorRef` names the cell |
 | `SESSION_CLOSED` | both | the handle or viewer session is closed |
-| `UI_REQUIRES_FOREGROUND` | host | the viewer was requested while AutoJs6 is in the background |
+| `UI_REQUIRES_FOREGROUND` | host | the viewer was requested while Idlefish6 is in the background |
 | `STORAGE_PERMISSION_DENIED` | plugin screens only | never crosses the Binder contract |
 | `CANCELLED` | plugin | the operation was cancelled |
 | `TIMEOUT` | host | reserved for host-side waits (binding); no operation has a default timeout |
@@ -492,7 +492,7 @@ grants, the guidance dialog and the plugin center state on a device.
 
 ## Script Capability Declarations
 
-`org.autojs.autojs.core.plugin.xlsx.XlsxScriptCapabilities` maps every script method of the `xlsx` module to the
+`com.taobao.idlefish.y.core.plugin.xlsx.XlsxScriptCapabilities` maps every script method of the `xlsx` module to the
 capability names of `NodeBridgePermissionManifest`: every `xlsx.*` method (`xlsx.isAvailable` included, D32) and every
 method of `Workbook`, `Sheet` and `Writer` needs `files`; `xlsx.view`, `xlsx.viewAsync` and the methods of the
 `SheetViewSession` they return need `files` and `ui`. Rhino does not enforce declarations; the Node / Bun module mapping
@@ -512,7 +512,7 @@ string values of `selectable` (Q35 (a)), `header` of `planSplit` (Q30 (b)), `out
 viewer takeover (`replaceToken` with the feature `viewerReplace`, Q36 (b)). A plugin built before Q12 ignores the key and
 still writes the header row, so the host needs no new version for it; the takeover is gated by its feature, so a plugin
 without it keeps the ordinary viewer launch. A contract 1
-plugin must apply the layout keys: the host no longer turns them into `setStyles` / `setSheetProps` calls. The Maven library version (`autojs6-xlsx-api` 1.1.0 since contract version 2, 1.0.0 before) is independent of the contract version.
+plugin must apply the layout keys: the host no longer turns them into `setStyles` / `setSheetProps` calls. The Maven library version (`idlefish6-xlsx-api` 1.1.0 since contract version 2, 1.0.0 before) is independent of the contract version.
 
 ## Contract Version 2
 
@@ -520,7 +520,7 @@ Contract version 2 (3-Tally Sheet 1.1.0, roadmap D234, D243, appendix C.4) adds 
 template filling, rendering a sheet to an image and charts. It only appends: every constant of version 1 keeps its name
 and value (`XlsxContractV1Snapshot`, checked by `XlsxContractV1FreezeTest`), the AIDL methods of version 1 keep their
 transaction codes (`XlsxAidlOrderTest`), and every constant listed in the tables of this section is checked against the
-code by `XlsxContractDocTest`. The host changes ship in AutoJs6 6.8.1, the first public build carrying the xlsx contract
+code by `XlsxContractDocTest`. The host changes ship in Idlefish6 6.8.1, the first public build carrying the xlsx contract
 at all, so the pair that has users is the published plugin 1.0.0 (contract 1) on a contract 2 host.
 
 ### Negotiation And Downgrade

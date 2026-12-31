@@ -1,4 +1,4 @@
-package org.autojs.rhino.fixture;
+package com.taobao.idlefish.y.rhino.fixture;
 
 import java.util.function.Function;
 import java.util.function.Supplier;

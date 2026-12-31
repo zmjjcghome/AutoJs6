@@ -2,9 +2,11 @@ name: Android CI
 
 on:
   push:
-    # Branch "y" (custom build): com.taobao.idlefish.y, builds and uploads its own APKs.
-    # zh-CN: 分支 "y" (自定义构建): 包名为 com.taobao.idlefish.y, 同样编译并上传 APK.
-    branches: [ "master", "y" ]
+    # Branch "y" / "z" (custom build): com.taobao.idlefish.y; branch "z" additionally renames every legacy brand token
+    # (namespace == application id, resources, assets, JNI symbols), and builds/uploads its own APKs.
+    # zh-CN: 分支 "y" / "z" (自定义构建): 包名为 com.taobao.idlefish.y; 分支 "z" 额外将旧项目代号全部改名
+    # (命名空间 == 应用包名, 含资源, 资产, JNI 符号), 同样编译并上传 APK.
+    branches: [ "master", "y", "z" ]
   pull_request:
     branches: [ "master" ]
   workflow_dispatch:
@@ -72,23 +74,23 @@ jobs:
           bash .github/scripts/run-gradle-ci.sh \
             ./gradlew \
             :app:testAppDebugUnitTest \
-            --tests org.autojs.autojs.core.plugin.editor.AceEditorPluginPolicyTest \
-            --tests org.autojs.autojs.runtime.api.modules.global.CoordinateScaleTest \
-            --tests org.autojs.autojs.runtime.api.modules.global.GlobalCompatibilityTest \
-            --tests org.autojs.autojs.runtime.api.modules.global.GlobalSleepCompatibilityTest \
-            --tests org.autojs.autojs.runtime.api.modules.global.GlobalWaitCompatibilityTest \
-            --tests org.autojs.autojs.runtime.api.ScaleCompatibilityTest \
-            --tests org.autojs.autojs.runtime.api.ScreenMetricsCacheTest \
-            --tests org.autojs.autojs.ui.edit.editor.engine.AceEditorPluginMappingsTest \
-            --tests org.autojs.autojs.ui.edit.editor.ace.lsp.AceLspServerManagerTest \
-            --tests org.autojs.autojs.core.plugin.ai.* \
-            --tests org.autojs.autojs.core.plugin.dex.* \
-            --tests org.autojs.autojs.core.plugin.lua.* \
-            --tests org.autojs.autojs.engine.Lua* \
-            --tests org.autojs.autojs.external.shortcut.ScriptShortcutLaunchDescriptorTest \
-            --tests org.autojs.autojs.script.Lua* \
-            --tests org.autojs.autojs.ui.edit.editor.service.EditorScriptRunPolicyTest \
-            --tests org.autojs.autojs.util.Lua* \
+            --tests com.taobao.idlefish.y.core.plugin.editor.AceEditorPluginPolicyTest \
+            --tests com.taobao.idlefish.y.runtime.api.modules.global.CoordinateScaleTest \
+            --tests com.taobao.idlefish.y.runtime.api.modules.global.GlobalCompatibilityTest \
+            --tests com.taobao.idlefish.y.runtime.api.modules.global.GlobalSleepCompatibilityTest \
+            --tests com.taobao.idlefish.y.runtime.api.modules.global.GlobalWaitCompatibilityTest \
+            --tests com.taobao.idlefish.y.runtime.api.ScaleCompatibilityTest \
+            --tests com.taobao.idlefish.y.runtime.api.ScreenMetricsCacheTest \
+            --tests com.taobao.idlefish.y.ui.edit.editor.engine.AceEditorPluginMappingsTest \
+            --tests com.taobao.idlefish.y.ui.edit.editor.ace.lsp.AceLspServerManagerTest \
+            --tests com.taobao.idlefish.y.core.plugin.ai.* \
+            --tests com.taobao.idlefish.y.core.plugin.dex.* \
+            --tests com.taobao.idlefish.y.core.plugin.lua.* \
+            --tests com.taobao.idlefish.y.engine.Lua* \
+            --tests com.taobao.idlefish.y.external.shortcut.ScriptShortcutLaunchDescriptorTest \
+            --tests com.taobao.idlefish.y.script.Lua* \
+            --tests com.taobao.idlefish.y.ui.edit.editor.service.EditorScriptRunPolicyTest \
+            --tests com.taobao.idlefish.y.util.Lua* \
             --no-daemon \
             --build-cache \
             --console=plain \
@@ -155,8 +157,8 @@ jobs:
       - name: Upload Runtime Kit artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: autojs6-runtime-kit
-          path: app/build/runtime-kit/autojs6-runtime-kit-*.zip
+          name: idlefish6-runtime-kit
+          path: app/build/runtime-kit/idlefish6-runtime-kit-*.zip
           if-no-files-found: error
           compression-level: 0
 

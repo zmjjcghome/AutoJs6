@@ -1,4 +1,4 @@
-# AutoJs6 布局分析搜索与筛选架构 (Layout Inspector Search Architecture)
+# Idlefish6 布局分析搜索与筛选架构 (Layout Inspector Search Architecture)
 
 本文是布局分析 (Layout Inspector) 搜索与筛选子系统的架构说明, 与 [layout-inspector-search-roadmap.md](layout-inspector-search-roadmap.md) 配套:
 Roadmap 负责 "做什么, 做到哪了" (含固定决策 D1-D20 与证据), 本文负责 "现在长什么样, 为什么这样, 改动时要守住什么".
@@ -222,7 +222,7 @@ JVM 基准 `TreeMatchBenchmarkTest` (10,000 节点合成树: 4 层外壳 + 2,000
 
 ## 7. 可测性
 
-- 引擎包的单测 (`app/src/test/java/org/autojs/autojs/core/accessibility/inspector/`) 以既有 `FakeUiNode` 构树 (`FakeUiNode.root { child("a") { ... } }`, 深度与索引由构建器推导), 覆盖: `KeywordFilterTest`, `InspectorQueryTest`, `TreeMatchTest`, `TreeCandidatesTest`, `QueryHistoryTest`, `FilterProfileTest`, `FilterProfileCatalogTest`, `ClassPresetTest`, `SelectorExportTest`, `SelectorCallParserTest`, `TreeMatchBenchmarkTest`; 注册表变化由 `core/automator/selector/` 下的 `SelectorRegistryTest` (条目 / 重载计数) 与 `SelectorStringParserTest` 守护.
+- 引擎包的单测 (`app/src/test/java/com/taobao/idlefish/y/core/accessibility/inspector/`) 以既有 `FakeUiNode` 构树 (`FakeUiNode.root { child("a") { ... } }`, 深度与索引由构建器推导), 覆盖: `KeywordFilterTest`, `InspectorQueryTest`, `TreeMatchTest`, `TreeCandidatesTest`, `QueryHistoryTest`, `FilterProfileTest`, `FilterProfileCatalogTest`, `ClassPresetTest`, `SelectorExportTest`, `SelectorCallParserTest`, `TreeMatchBenchmarkTest`; 注册表变化由 `core/automator/selector/` 下的 `SelectorRegistryTest` (条目 / 重载计数) 与 `SelectorStringParserTest` 守护.
 - JVM 约束: 纯 JUnit4; org.json 为 stub, 编解码用 Gson; `NodeInfo` 构造器私有且含 `Rect` / `Point`, 不在 JVM 上构造 (所以 `InspectorSearchSession` 与视图类只能真机验证); 屏幕相关过滤器安装 `ScreenScale.Source.fixed`; `bounds(...)` 这类会触发 `GlobalAppContext` 的 `toString()` 在测试里改断言 `rendered()`.
 - 真机冒烟按 Roadmap 附录 B 的清单, 脚本在 `build/inspector-smoke/` (gitignored): `drive.py` (坐标 / 截图 / 运行脚本), `p2_*.sh` / `p3_*.sh` / `p4_*.sh` / `p5_*.sh` / `p6_bench.sh` 各覆盖一个阶段, 以 uiautomator dump 定位控件, 以 `InspectorSearchSession` / `SelectorClipboard` 的日志行读取结果, 以 `export_check.js` 把导出的选择器作为脚本重跑并比对计数.
 

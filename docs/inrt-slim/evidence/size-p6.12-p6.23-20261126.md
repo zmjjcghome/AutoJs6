@@ -25,12 +25,12 @@
 
 | 包 | 原始 MiB |
 | --- | ---: |
-| `org.autojs.autojs` | 11.92 |
+| `com.taobao.idlefish.y` | 11.92 |
 | `com.android.tools.r8` | 0.00 |
 | `androidx` | 3.91 |
 | `kotlin` | 2.37 |
 | `kotlin.reflect` | 1.45 |
-| `org.autojs.plugin` | 1.06 |
+| `com.taobao.idlefish.y.plugin` | 1.06 |
 | `org.mozilla` | 1.47 |
 | `com.google.android.material` | 0.99 |
 | `io.reactivex` | 0.86 |
@@ -128,21 +128,21 @@ resources.arsc 3,021,108 字节 (不压缩存储, zip 内 3,021,108 字节), 全
 | 包 | 定义方法 | 原始 MiB |
 | --- | ---: | ---: |
 | org | 158,471 | 15.70 |
-| org.autojs | 127,212 | 13.13 |
-| org.autojs.autojs | 116,321 | 11.92 |
-| org.autojs.autojs.core | 48,279 | 4.83 |
+| com.taobao.idlefish.y | 127,212 | 13.13 |
+| com.taobao.idlefish.y | 116,321 | 11.92 |
+| com.taobao.idlefish.y.core | 48,279 | 4.83 |
 | androidx | 40,779 | 3.91 |
-| org.autojs.autojs.runtime | 37,396 | 3.64 |
+| com.taobao.idlefish.y.runtime | 37,396 | 3.64 |
 | kotlin | 26,845 | 2.37 |
 | com | 24,445 | 2.21 |
-| org.autojs.autojs.engine | 11,864 | 1.59 |
+| com.taobao.idlefish.y.engine | 11,864 | 1.59 |
 | org.mozilla | 14,477 | 1.47 |
 | kotlin.reflect | 16,440 | 1.45 |
 | kotlin.reflect.jvm | 16,117 | 1.42 |
 | kotlin.reflect.jvm.internal | 16,085 | 1.42 |
 | org.mozilla.javascript | 13,923 | 1.28 |
 | com.google | 13,382 | 1.17 |
-| org.autojs.plugin | 10,355 | 1.06 |
+| com.taobao.idlefish.y.plugin | 10,355 | 1.06 |
 | com.google.android | 12,110 | 1.05 |
 | com.google.android.material | 11,597 | 0.99 |
 | io | 10,873 | 0.98 |
@@ -160,16 +160,16 @@ resources.arsc 3,021,108 字节 (不压缩存储, zip 内 3,021,108 字节), 全
 | androidx.appcompat | 4,545 | 0.39 |
 | androidx.collection | 3,335 | 0.36 |
 | androidx.constraintlayout.core | 2,787 | 0.36 |
-| org.autojs.autojs.ui | 3,797 | 0.35 |
+| com.taobao.idlefish.y.ui | 3,797 | 0.35 |
 | org.joda | 4,501 | 0.33 |
 | org.joda.time | 4,501 | 0.33 |
 | j$ | 3,321 | 0.32 |
 | org.opencv | 6,649 | 0.31 |
-| org.autojs.autojs.theme | 3,097 | 0.31 |
+| com.taobao.idlefish.y.theme | 3,097 | 0.31 |
 | com.bumptech | 3,672 | 0.30 |
 | com.bumptech.glide | 3,672 | 0.30 |
 | okhttp3 | 2,759 | 0.27 |
-| org.autojs.autojs.util | 2,162 | 0.27 |
+| com.taobao.idlefish.y.util | 2,162 | 0.27 |
 | androidx.work | 2,736 | 0.27 |
 | org.jsoup | 2,609 | 0.23 |
 | j$.time | 1,891 | 0.22 |
@@ -184,13 +184,13 @@ resources.arsc 3,021,108 字节 (不压缩存储, zip 内 3,021,108 字节), 全
 | androidx.core.view | 2,337 | 0.16 |
 | okio | 1,476 | 0.15 |
 | org.mozilla.universalchardet | 303 | 0.15 |
-| org.autojs.autojs6 | 536 | 0.14 |
+| com.taobao.idlefish.y | 536 | 0.14 |
 | androidx.fragment | 1,445 | 0.14 |
 | org.mozilla.universalchardet.prober | 240 | 0.14 |
 | kotlinx.coroutines.flow | 1,476 | 0.14 |
 | androidx.fragment.app | 1,438 | 0.14 |
 | androidx.constraintlayout.motion | 1,030 | 0.14 |
-| org.autojs.autojs.model | 1,178 | 0.14 |
+| com.taobao.idlefish.y.model | 1,178 | 0.14 |
 | androidx.constraintlayout.motion.widget | 910 | 0.13 |
 | org.eclipse | 1,369 | 0.12 |
 | org.eclipse.paho | 1,369 | 0.12 |
@@ -201,9 +201,9 @@ resources.arsc 3,021,108 字节 (不压缩存储, zip 内 3,021,108 字节), 全
 | kotlinx.serialization | 1,650 | 0.12 |
 | com.google.gson | 1,246 | 0.12 |
 | androidx.core.app | 1,409 | 0.11 |
-| org.autojs.plugin.ai | 961 | 0.11 |
-| org.autojs.plugin.jvmsource | 889 | 0.11 |
-| org.autojs.plugin.compose | 983 | 0.11 |
+| com.taobao.idlefish.y.plugin.ai | 961 | 0.11 |
+| com.taobao.idlefish.y.plugin.jvmsource | 889 | 0.11 |
+| com.taobao.idlefish.y.plugin.compose | 983 | 0.11 |
 | androidx.constraintlayout.core.widgets | 617 | 0.11 |
 | kotlin.text | 1,086 | 0.10 |
 | androidx.window.embedding | 1,155 | 0.10 |
@@ -212,28 +212,28 @@ resources.arsc 3,021,108 字节 (不压缩存储, zip 内 3,021,108 字节), 全
 | org.jsoup.parser | 816 | 0.10 |
 | org.eclipse.paho.client | 1,084 | 0.10 |
 | androidx.constraintlayout.core.motion | 649 | 0.10 |
-| org.autojs.autojs.pluginclient | 971 | 0.09 |
-| org.autojs.plugin.python | 831 | 0.09 |
+| com.taobao.idlefish.y.pluginclient | 971 | 0.09 |
+| com.taobao.idlefish.y.plugin.python | 831 | 0.09 |
 | net | 1,048 | 0.09 |
 | net.lingala | 1,048 | 0.09 |
 | net.lingala.zip4j | 1,048 | 0.09 |
-| org.autojs.autojs.storage | 888 | 0.09 |
+| com.taobao.idlefish.y.storage | 888 | 0.09 |
 | kotlinx.coroutines.channels | 900 | 0.09 |
 | kotlin.collections.unsigned | 827 | 0.09 |
 | androidx.lifecycle | 914 | 0.08 |
-| org.autojs.autojs.rhino | 741 | 0.08 |
+| com.taobao.idlefish.y.rhino | 741 | 0.08 |
 | androidx.transition | 971 | 0.08 |
 | com.afollestad | 814 | 0.08 |
 | com.afollestad.materialdialogs | 814 | 0.08 |
-| org.autojs.plugin.downloadkit | 730 | 0.08 |
-| org.autojs.autojs.app | 875 | 0.08 |
+| com.taobao.idlefish.y.plugin.downloadkit | 730 | 0.08 |
+| com.taobao.idlefish.y.app | 875 | 0.08 |
 | org.mozilla.javascript.interpreterv2 | 1,036 | 0.08 |
 | androidx.work.impl.model | 660 | 0.08 |
 | org.mozilla.javascript.tools | 721 | 0.08 |
 | androidx.emoji2 | 1,000 | 0.07 |
 | androidx.appcompat.app | 965 | 0.07 |
 | org.mozilla.javascript.ast | 1,048 | 0.07 |
-| org.autojs.autojs.network | 781 | 0.07 |
+| com.taobao.idlefish.y.network | 781 | 0.07 |
 | androidx.preference | 828 | 0.07 |
 | kotlinx.serialization.internal | 1,017 | 0.07 |
 | androidx.constraintlayout.core.state | 605 | 0.07 |
@@ -241,11 +241,11 @@ resources.arsc 3,021,108 字节 (不压缩存储, zip 内 3,021,108 字节), 全
 | androidx.webkit | 939 | 0.07 |
 | j$.nio | 1,095 | 0.07 |
 | j$.time.chrono | 606 | 0.07 |
-| org.autojs.autojs.script | 667 | 0.07 |
+| com.taobao.idlefish.y.script | 667 | 0.07 |
 | androidx.emoji2.text | 888 | 0.07 |
 | j$.time.format | 333 | 0.07 |
 | j$.nio.file | 1,032 | 0.07 |
-| org.autojs.plugin.alarm | 672 | 0.06 |
+| com.taobao.idlefish.y.plugin.alarm | 672 | 0.06 |
 | java | 19 | 0.06 |
 | com.evernote | 653 | 0.06 |
 | com.evernote.android | 653 | 0.06 |
@@ -253,7 +253,7 @@ resources.arsc 3,021,108 字节 (不压缩存储, zip 内 3,021,108 字节), 全
 | org.opencv.core | 1,103 | 0.06 |
 | androidx.activity | 860 | 0.06 |
 | org.mozilla.javascript.xmlimpl | 842 | 0.06 |
-| org.autojs.autojs.project | 546 | 0.06 |
+| com.taobao.idlefish.y.project | 546 | 0.06 |
 | ai | 706 | 0.06 |
 | ai.onnxruntime | 706 | 0.06 |
 | kotlin.io | 620 | 0.06 |

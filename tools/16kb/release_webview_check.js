@@ -1,8 +1,8 @@
 "ui";
 // Release device check (release_device_check.py, step "webview"): a script WebView loads the documentation site.
 // Run through RunIntentActivity; the result goes to webview-result.json next to this file, then the page closes.
-var out = '/sdcard/Download/autojs6-release-check/webview-result.json';
-var url = 'https://docs.autojs6.com/';
+var out = '/sdcard/Download/idlefish6-release-check/webview-result.json';
+var url = 'https://docs.idlefish6.com/';
 var started = Date.now();
 var r = { url: url, done: false };
 

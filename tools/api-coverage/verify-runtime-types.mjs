@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Compares the Node runtime declarations (docs/nodejs/types/autojs6-node) of the rows the matrix covers in Node main
+// Compares the Node runtime declarations (docs/nodejs/types/idlefish6-node) of the rows the matrix covers in Node main
 // with the Kotlin types of script-modules.json (api-coverage P2.4, Q186 (a)); kotlin_types.py runtime_report calls it
 // with the type rows and their Node module / member. Return values are compared awaited.
 // Classes of returned-objects.json and Java classes have no Node declaration and stay unmapped. Reported only.
@@ -21,7 +21,7 @@ const ts = createRequire(import.meta.url)(options.typescript);
 const rows = JSON.parse(fs.readFileSync(options.rows, "utf8")).rows
     .map(row => ({...row, query: `node:${row.node.module}|${row.node.member}`}));
 const texts = typeExpressions(rows);
-const root = path.join(options.node, "docs/nodejs/types/autojs6-node/index.d.ts");
+const root = path.join(options.node, "docs/nodejs/types/idlefish6-node/index.d.ts");
 const queryFile = path.join(path.dirname(options.output), "__runtime_types_query__.ts");
 const queryText = declarationText(texts);
 const compilerOptions = {noEmit: true, skipLibCheck: true, strict: true, target: ts.ScriptTarget.ES2022,

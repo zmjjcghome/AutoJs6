@@ -20,18 +20,18 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "sdk37"))
 import physical_device  # noqa: E402
 
-PACKAGE = "org.autojs.autojs.core.plugin.python."
-RUNNER = "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+PACKAGE = "com.taobao.idlefish.y.core.plugin.python."
+RUNNER = "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
 DIAGNOSTICS = {
-    "PythonRuntimeU1R1StartLeaseInstrumentationTest": ("autojs.python.u1r1.startLease.enabled", 1),
-    "PythonRuntimeU1R2BinderInstrumentationTest": ("autojs.python.u1r2.binder.enabled", 2),
-    "PythonRuntimeRealPluginDiagnosticTest": ("autojs.python.r2.real.enabled", 1),
-    "PythonRuntimeRealPluginCancelRebindDiagnosticTest": ("autojs.python.r2.cancelRebind.enabled", 1),
-    "PythonRuntimeRealPluginExecutionMatrixDiagnosticTest": ("autojs.python.r2.execution.matrix.enabled", 4),
-    "PythonRuntimeRealPluginTimeoutRebindDiagnosticTest": ("autojs.python.r2.timeoutRebind.enabled", 1),
-    "PythonRuntimeRealPluginReliablePipeDiagnosticTest": ("autojs.python.r2.reliablePipe.enabled", 1),
-    "PythonRuntimeRealPluginStagingTimeoutDiagnosticTest": ("autojs.python.r2.stagingTimeout.enabled", 1),
-    "PythonRuntimeRealPluginBlockingRetirementDiagnosticTest": ("autojs.python.r2.blockingRetirement.enabled", 2),
+    "PythonRuntimeU1R1StartLeaseInstrumentationTest": ("idlefish.python.u1r1.startLease.enabled", 1),
+    "PythonRuntimeU1R2BinderInstrumentationTest": ("idlefish.python.u1r2.binder.enabled", 2),
+    "PythonRuntimeRealPluginDiagnosticTest": ("idlefish.python.r2.real.enabled", 1),
+    "PythonRuntimeRealPluginCancelRebindDiagnosticTest": ("idlefish.python.r2.cancelRebind.enabled", 1),
+    "PythonRuntimeRealPluginExecutionMatrixDiagnosticTest": ("idlefish.python.r2.execution.matrix.enabled", 4),
+    "PythonRuntimeRealPluginTimeoutRebindDiagnosticTest": ("idlefish.python.r2.timeoutRebind.enabled", 1),
+    "PythonRuntimeRealPluginReliablePipeDiagnosticTest": ("idlefish.python.r2.reliablePipe.enabled", 1),
+    "PythonRuntimeRealPluginStagingTimeoutDiagnosticTest": ("idlefish.python.r2.stagingTimeout.enabled", 1),
+    "PythonRuntimeRealPluginBlockingRetirementDiagnosticTest": ("idlefish.python.r2.blockingRetirement.enabled", 2),
 }
 # A guard failure happens before any bind; anything slower than this did real work.
 FAST_FAIL_SECONDS = 10.0

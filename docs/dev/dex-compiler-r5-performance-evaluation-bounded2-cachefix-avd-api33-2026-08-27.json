@@ -1,10 +1,10 @@
 {
-  "schema": "autojs.dex-compiler.r5-performance-evaluation/v1",
+  "schema": "idlefish.dex-compiler.r5-performance-evaluation/v1",
   "evaluatedAtUtc": "2026-08-26T19:24:30.8036327+00:00",
   "decision": "NOT_PROMOTED",
   "sourceReport": {
-    "path": "D:\\idea-projects\\AutoJs6\\docs\\dev\\dex-compiler-r5-performance-baseline-bounded2-cachefix-avd-api33-2026-08-27.json",
-    "schema": "autojs.dex-compiler.r5-performance/v1",
+    "path": "D:\\idea-projects\\Idlefish6\\docs\\dev\\dex-compiler-r5-performance-baseline-bounded2-cachefix-avd-api33-2026-08-27.json",
+    "schema": "idlefish.dex-compiler.r5-performance/v1",
     "campaignId": "4acd2687-e372-4f9f-8428-265a2c34dd86",
     "benchmarkClassification": "R5_BASELINE",
     "sizeBytes": 465147,

@@ -100,7 +100,7 @@ accepted growth/shrink followed by ScrollTo in the same main-thread turn.
 
 ### Artifact and cleanup
 
-Final local release: `releases/autojs6-plugin-compose-ui-v1.0.0-a48bd1c6.apk`, version 1.0.0 / build14,
+Final local release: `releases/idlefish6-plugin-compose-ui-v1.0.0-a48bd1c6.apk`, version 1.0.0 / build14,
 2356066 bytes, CRC32 a48bd1c6, SHA-256
 15c2cf0e86a9fff0963fb2e2614ad4dfd3d8e9be8b51a6b4435e216a7d44c598.
 The preceding build12 preflight used identical renderer code; the final build updates only version
@@ -113,9 +113,9 @@ removed after validating its name and workspace-contained path. All four test-ow
 both physical devices. Device input-method identity remained unchanged. Clipboard and IME language
 were restored, and test-owned /data/local/tmp capture files were removed.
 
-During this session the original `D:/idea-projects/AutoJs6` worktree acquired unrelated Mail and
+During this session the original `D:/idea-projects/Idlefish6` worktree acquired unrelated Mail and
 code-generation work. Those changes were not touched or committed. Host implementation and its
-localized documentation remain committed in `D:/idea-projects/AutoJs6-ComposeUi-Spike` on
+localized documentation remain committed in `D:/idea-projects/Idlefish6-ComposeUi-Spike` on
 `spike/compose-ui-p0`; integration back into the active original worktree is deferred. Both task
 worktrees are clean after the final documentation commits. D7 remains in force: no push, official
 index entry or public release was performed.

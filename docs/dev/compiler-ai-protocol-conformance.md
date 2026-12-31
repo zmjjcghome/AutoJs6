@@ -5,10 +5,10 @@ that require an installed provider, multiple Android API levels, or a real
 production engine. A static pass is not a device-runtime claim.
 
 The current official AI product is 3-Stone AI
-(`io.github.supermonster003.autojs6.plugin.threestoneai`, provider
-`autojs6.three-stone-ai`). Its cross-process contract is the neutral
-`ai-provider-api` surface under `org.autojs.plugin.ai.provider.api`, discovered
-only through `org.autojs.plugin.AI_PROVIDER`. Only results produced from the
+(`io.github.supermonster003.idlefish6.plugin.threestoneai`, provider
+`idlefish6.three-stone-ai`). Its cross-process contract is the neutral
+`ai-provider-api` surface under `com.taobao.idlefish.y.plugin.ai.provider.api`, discovered
+only through `com.taobao.idlefish.y.plugin.AI_PROVIDER`. Only results produced from the
 current source and current artifacts count toward its first-release gate;
 dated device-smoke records below remain narrow observational evidence.
 
@@ -128,7 +128,7 @@ four opt-in arguments; a temporary transaction script is not a protocol or
 conformance entry point.
 
 ```powershell
-adb -s QV710AF65F shell am instrument -w -r -e autojs.aiProvider.publicAskSmoke.enabled true -e autojs.aiProvider.publicAskSmoke.serial QV710AF65F -e autojs.aiProvider.publicAskSmoke.modelId litertlm.ab7838cdfc8f77e54d8ca45eadceb204 -e autojs.aiProvider.publicAskSmoke.timeoutMillis 600000 -e class 'org.autojs.autojs.core.plugin.ai.AiPluginPublicAskSmokeTest#publicRhinoAiAskCompletesThroughExactRealPlugin' org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
+adb -s QV710AF65F shell am instrument -w -r -e idlefish.aiProvider.publicAskSmoke.enabled true -e idlefish.aiProvider.publicAskSmoke.serial QV710AF65F -e idlefish.aiProvider.publicAskSmoke.modelId litertlm.ab7838cdfc8f77e54d8ca45eadceb204 -e idlefish.aiProvider.publicAskSmoke.timeoutMillis 600000 -e class 'com.taobao.idlefish.y.core.plugin.ai.AiPluginPublicAskSmokeTest#publicRhinoAiAskCompletesThroughExactRealPlugin' com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 Future runs must retain the following fixed record field names so that a result
@@ -144,7 +144,7 @@ evidence_schema=ai-public-ask-smoke-v1
 tested_source_commit=ceb44b8ba272a958bad37ec4f1aae2fd4b29dcbd
 integration_commit=7ce26ceea3f5458e347cb46078005885d1e8f807
 tested_and_integration_app_tree_byte_identical=true
-test_class_method=org.autojs.autojs.core.plugin.ai.AiPluginPublicAskSmokeTest#publicRhinoAiAskCompletesThroughExactRealPlugin
+test_class_method=com.taobao.idlefish.y.core.plugin.ai.AiPluginPublicAskSmokeTest#publicRhinoAiAskCompletesThroughExactRealPlugin
 device_serial=QV710AF65F
 device_api=31
 device_abi=arm64-v8a
@@ -177,8 +177,8 @@ returned `OK (1 test)` in 1.645 seconds with instrumentation code `-1` on
 `QV710AF65F` (API 31, arm64-v8a, user 0). Source HEAD was
 `50b43d00cc634f8a220856bf68f936fc800442a4`. The method used the real
 `ScriptEngineService` and public Rhino `ai.stream` with the exact test-only
-package `org.autojs.plugin.ai.provider.fake`, service class
-`org.autojs.plugin.ai.provider.fake.service.FakeAiProviderService`, provider
+package `com.taobao.idlefish.y.plugin.ai.provider.fake`, service class
+`com.taobao.idlefish.y.plugin.ai.provider.fake.service.FakeAiProviderService`, provider
 `fake.local`, and model `fake.stream`.
 
 The UTF-8 prompt produced one `open` and more than eight `chunk` events, crossing
@@ -223,8 +223,8 @@ as `2d256b99f` / `c35f199b8`; those integration commits were not the artifact
 source.
 
 The method traversed the real `ScriptEngineService` and public Rhino `ai.chat`
-with the exact test-only package `org.autojs.plugin.ai.provider.fake`, service class
-`org.autojs.plugin.ai.provider.fake.service.FakeAiProviderService`, provider
+with the exact test-only package `com.taobao.idlefish.y.plugin.ai.provider.fake`, service class
+`com.taobao.idlefish.y.plugin.ai.provider.fake.service.FakeAiProviderService`, provider
 `fake.local`, and model `fake.echo`. One naturally completed Promise terminal
 returned the exact 12-key set `text`, `reasoning`, `toolCalls`, `usage`,
 `finishReason`, `message`, `error`, `raw`, `profile`, `route`, `provider`, and
@@ -379,8 +379,8 @@ published one terminal outcome, and retained the initial package identity at
 the final inspection.
 
 Preflight and post-cleanup both found zero installed-user rows for the three
-exact packages--`org.autojs.autojs6`, `org.autojs.autojs6.test`, and
-`io.github.supermonster003.autojs6.plugin.threestoneai`--and all nine reserved
+exact packages--`com.taobao.idlefish.y`, `com.taobao.idlefish.y.test`, and
+`io.github.supermonster003.idlefish6.plugin.threestoneai`--and all nine reserved
 external data/media/obb paths absent. The scoped cleanup receipt reported zero
 residuals.
 
@@ -429,7 +429,7 @@ remained unchanged.
 The durable method-level entry is:
 
 ```powershell
-adb -s QV710AF65F shell am instrument -w -r -e autojs.aiProvider.realModelSelection.conformance.enabled true -e autojs.aiProvider.realModelSelection.conformance.serial QV710AF65F -e autojs.aiProvider.realModelSelection.conformance.initialModelId litertlm.85515105bf0e6b25b0ed8ce1cc3801ab -e autojs.aiProvider.realModelSelection.conformance.targetModelId litertlm.808c1f662212f7efb70b16956fb784a7 -e autojs.aiProvider.realModelSelection.conformance.catalogGeneration litertlm-catalog-v2-08e6ec0aff29d234cbdf6acb07be8916 -e class 'org.autojs.autojs.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest#exactRealPluginSelectionPersistsAcrossManagerProcessRestartWithoutChangingBinderCatalog' org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
+adb -s QV710AF65F shell am instrument -w -r -e idlefish.aiProvider.realModelSelection.conformance.enabled true -e idlefish.aiProvider.realModelSelection.conformance.serial QV710AF65F -e idlefish.aiProvider.realModelSelection.conformance.initialModelId litertlm.85515105bf0e6b25b0ed8ce1cc3801ab -e idlefish.aiProvider.realModelSelection.conformance.targetModelId litertlm.808c1f662212f7efb70b16956fb784a7 -e idlefish.aiProvider.realModelSelection.conformance.catalogGeneration litertlm-catalog-v2-08e6ec0aff29d234cbdf6acb07be8916 -e class 'com.taobao.idlefish.y.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest#exactRealPluginSelectionPersistsAcrossManagerProcessRestartWithoutChangingBinderCatalog' com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 The final transaction strictly admitted exact `OK (1 test)`, instrumentation
@@ -440,8 +440,8 @@ and tested artifacts recorded `Time: 1.99` and `OK (1 test)` with code `-1`;
 that time is supporting context, not the final transaction's measured time.
 
 Preflight and post-cleanup both found the three exact packages--
-`org.autojs.autojs6`, `org.autojs.autojs6.test`, and
-`io.github.supermonster003.autojs6.plugin.threestoneai`--absent for users 0 and 10,
+`com.taobao.idlefish.y`, `com.taobao.idlefish.y.test`, and
+`io.github.supermonster003.idlefish6.plugin.threestoneai`--absent for users 0 and 10,
 and all nine reserved external data/media/obb paths absent.
 
 This is one narrow **PARTIAL** manager-selection and Binder-list cell. Both
@@ -461,7 +461,7 @@ D3#4 method `exactRealPluginSelectionPersistsAcrossManagerProcessRestartWithoutC
 therefore no longer matched the plugin and was replaced by
 `exactRealPluginDefaultTargetPersistsAcrossManagerProcessRestartAndOnlyMovesBinderDefault`
 with the arguments
-`autojs.aiProvider.realDefaultTarget.conformance.{enabled, serial, initialDefaultTargetId, chosenTargetId}`.
+`idlefish.aiProvider.realDefaultTarget.conformance.{enabled, serial, initialDefaultTargetId, chosenTargetId}`.
 The frozen generation argument is gone, and the IDs are target IDs
 (`local:<modelId>`) instead of model IDs. The method reads the initial default
 from the Binder catalog, opens the production manager Activity, chooses the
@@ -541,10 +541,10 @@ Their artifact and installed `base.apk` SHA-256 values matched exactly:
 The exact method-level entries were:
 
 ```text
-adb -s emulator-5962 shell am instrument -w -r -e autojs.aiProvider.realTargetListing.conformance.enabled true -e autojs.aiProvider.realTargetListing.conformance.serial EMULATOR37X2X13X0 -e autojs.aiProvider.realTargetListing.conformance.modelIds litertlm.262da7cd85da5620a24df1c666660541,litertlm.dabe6fde21d3d1581446295c01b6e01e,litertlm.ef0447e5515a106454956302ccaa6d6a -e class 'org.autojs.autojs.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest#exactRealPluginListsExternallyProvisionedThreeModelCatalogAcrossStablePages' org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
-adb -s emulator-5962 shell am instrument -w -r -e autojs.aiProvider.realDefaultTarget.conformance.enabled true -e autojs.aiProvider.realDefaultTarget.conformance.serial EMULATOR37X2X13X0 -e autojs.aiProvider.realDefaultTarget.conformance.initialDefaultTargetId local:litertlm.262da7cd85da5620a24df1c666660541 -e autojs.aiProvider.realDefaultTarget.conformance.chosenTargetId local:litertlm.ef0447e5515a106454956302ccaa6d6a -e class 'org.autojs.autojs.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest#exactRealPluginDefaultTargetPersistsAcrossManagerProcessRestartAndOnlyMovesBinderDefault' org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
-adb -s emulator-5962 shell am instrument -w -r -e class org.autojs.autojs.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
-adb -s emulator-5962 shell am instrument -w -r -e autojs.aiProvider.targetListing.conformance.enabled true -e class 'org.autojs.autojs.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest#exactComponentTargetListingRevalidatesAndCollectsAllFakeModels' org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5962 shell am instrument -w -r -e idlefish.aiProvider.realTargetListing.conformance.enabled true -e idlefish.aiProvider.realTargetListing.conformance.serial EMULATOR37X2X13X0 -e idlefish.aiProvider.realTargetListing.conformance.modelIds litertlm.262da7cd85da5620a24df1c666660541,litertlm.dabe6fde21d3d1581446295c01b6e01e,litertlm.ef0447e5515a106454956302ccaa6d6a -e class 'com.taobao.idlefish.y.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest#exactRealPluginListsExternallyProvisionedThreeModelCatalogAcrossStablePages' com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5962 shell am instrument -w -r -e idlefish.aiProvider.realDefaultTarget.conformance.enabled true -e idlefish.aiProvider.realDefaultTarget.conformance.serial EMULATOR37X2X13X0 -e idlefish.aiProvider.realDefaultTarget.conformance.initialDefaultTargetId local:litertlm.262da7cd85da5620a24df1c666660541 -e idlefish.aiProvider.realDefaultTarget.conformance.chosenTargetId local:litertlm.ef0447e5515a106454956302ccaa6d6a -e class 'com.taobao.idlefish.y.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest#exactRealPluginDefaultTargetPersistsAcrossManagerProcessRestartAndOnlyMovesBinderDefault' com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5962 shell am instrument -w -r -e class com.taobao.idlefish.y.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5962 shell am instrument -w -r -e idlefish.aiProvider.targetListing.conformance.enabled true -e class 'com.taobao.idlefish.y.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest#exactComponentTargetListingRevalidatesAndCollectsAllFakeModels' com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 In an earlier attempt with the same host, plugin, and fake artifacts, a
@@ -573,7 +573,7 @@ file-private class `ProcessAiPluginAskRunner` in `AndroidAiPluginAskRunner.kt`
 sessions, and the `AiProviderLimits` / `AiCommonLimits` bounds.
 
 Both classes talk only to the test-only fake provider
-(`org.autojs.plugin.ai.provider.fake`); 3-Stone AI is installed beside it but
+(`com.taobao.idlefish.y.plugin.ai.provider.fake`); 3-Stone AI is installed beside it but
 never contacted. Negotiation takes the minimum of each limit and the AND of
 each flag, so against the fake provider (32 messages, 64 parts, 16 tool
 definitions, 256 KiB context, 48 KiB output, 16 tool rounds, 8 outstanding
@@ -675,8 +675,8 @@ py -3.12 -I tools/ai-provider/real_plugin_target_gate.py -s emulator-5964 --case
 The class-level entries it adds are:
 
 ```text
-adb -s emulator-5964 shell am instrument -w -r -e autojs.aiProvider.conformance.enabled true -e class org.autojs.autojs.core.plugin.ai.AiProviderAndroidConformanceTest org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
-adb -s emulator-5964 shell am instrument -w -r -e autojs.aiProvider.session.conformance.enabled true -e class org.autojs.autojs.core.plugin.ai.AiProviderSessionAndroidConformanceTest org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5964 shell am instrument -w -r -e idlefish.aiProvider.conformance.enabled true -e class com.taobao.idlefish.y.core.plugin.ai.AiProviderAndroidConformanceTest com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5964 shell am instrument -w -r -e idlefish.aiProvider.session.conformance.enabled true -e class com.taobao.idlefish.y.core.plugin.ai.AiProviderSessionAndroidConformanceTest com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 Every opt-in method of the three classes ran; none needs a real model or an
@@ -718,8 +718,8 @@ Two separate exact `Class#method` instrumentation invocations returned
 The exact commands were:
 
 ```text
-adb -s QV710AF65F shell am instrument -w -r -e autojs.aiProvider.conformance.enabled true -e class 'org.autojs.autojs.core.plugin.ai.AiProviderAndroidConformanceTest#exactComponentHandshakeDecodesAndPinsFakeProviderMetadata' org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
-adb -s QV710AF65F shell am instrument -w -r -e autojs.aiProvider.targetListing.conformance.enabled true -e class 'org.autojs.autojs.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest#exactComponentTargetListingRevalidatesAndCollectsAllFakeModels' org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
+adb -s QV710AF65F shell am instrument -w -r -e idlefish.aiProvider.conformance.enabled true -e class 'com.taobao.idlefish.y.core.plugin.ai.AiProviderAndroidConformanceTest#exactComponentHandshakeDecodesAndPinsFakeProviderMetadata' com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
+adb -s QV710AF65F shell am instrument -w -r -e idlefish.aiProvider.targetListing.conformance.enabled true -e class 'com.taobao.idlefish.y.core.plugin.ai.AiProviderTargetListingAndroidConformanceTest#exactComponentTargetListingRevalidatesAndCollectsAllFakeModels' com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 The host, instrumentation, and fake-provider APKs all verified with APK
@@ -733,8 +733,8 @@ Their artifact SHA-256 values were:
 
 The SHA-256 of each installed device `base.apk` matched its corresponding
 artifact exactly. Before installation, all three packages --
-`org.autojs.autojs6`, `org.autojs.autojs6.test`, and
-`org.autojs.plugin.ai.provider.fake` -- were absent. The run uninstalled only those
+`com.taobao.idlefish.y`, `com.taobao.idlefish.y.test`, and
+`com.taobao.idlefish.y.plugin.ai.provider.fake` -- were absent. The run uninstalled only those
 temporary packages, and all three were confirmed absent again afterward.
 
 This earlier target-catalog run is positive-path PARTIAL evidence only. It covers
@@ -767,11 +767,11 @@ Two separate exact `Class#method` instrumentation invocations each returned
 The invocation shape was:
 
 ```text
-adb -s QV710AF65F shell am instrument -w -r -e autojs.aiProvider.session.conformance.enabled true -e class 'org.autojs.autojs.core.plugin.ai.AiProviderSessionAndroidConformanceTest#<method>' org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
+adb -s QV710AF65F shell am instrument -w -r -e idlefish.aiProvider.session.conformance.enabled true -e class 'com.taobao.idlefish.y.core.plugin.ai.AiProviderSessionAndroidConformanceTest#<method>' com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-Before installation, all three packages--`org.autojs.autojs6`,
-`org.autojs.autojs6.test`, and `org.autojs.plugin.ai.provider.fake`--were absent.
+Before installation, all three packages--`com.taobao.idlefish.y`,
+`com.taobao.idlefish.y.test`, and `com.taobao.idlefish.y.plugin.ai.provider.fake`--were absent.
 Only those temporary packages were installed for the run, and all three were
 confirmed absent again after cleanup.
 
@@ -815,8 +815,8 @@ keeping the callbacks after synchronous open commit rather than in the
 provisional callback-before-return window. Every method asserted one published
 terminal, off-main-thread delivery, stable package identity, rejected cancel
 after settlement, and reusable process ownership. Preflight found
-`org.autojs.autojs6`, `org.autojs.autojs6.test`, and
-`org.autojs.plugin.ai.provider.fake` absent; post-cleanup found the same three
+`com.taobao.idlefish.y`, `com.taobao.idlefish.y.test`, and
+`com.taobao.idlefish.y.plugin.ai.provider.fake` absent; post-cleanup found the same three
 packages absent again.
 
 This H1 result remains **PARTIAL**. The completion fixture deliberately used an
@@ -885,8 +885,8 @@ artifact. On `QV710AF65F` (API 31, `arm64-v8a`), two separate exact
 | `AiProviderSessionAndroidConformanceTest#callbackFromIsolatedProviderUidIsRejectedAndReleasesOwner` | 0.852 s | The isolated relay's distinct Binder caller UID was rejected as `CALLBACK_UID_MISMATCH` before any transcript event was published; exactly one terminal settled and the process owner was reusable. |
 | `AiProviderSessionAndroidConformanceTest#providerProcessDeathAfterStartedPublishesOneBinderDiedAndReleasesOwner` | 0.544 s | After one `Started`, the sequence-0 `hostile` chunk, and causal host credit replenishment, killing the fake provider process published exactly one `BinderDied` terminal and released the process owner. |
 
-Preflight found `org.autojs.autojs6`, `org.autojs.autojs6.test`, and
-`org.autojs.plugin.ai.provider.fake` absent. Post-cleanup found the same three
+Preflight found `com.taobao.idlefish.y`, `com.taobao.idlefish.y.test`, and
+`com.taobao.idlefish.y.plugin.ai.provider.fake` absent. Post-cleanup found the same three
 packages absent again.
 
 These are two narrow **PARTIAL** Android results, not a lifecycle exit gate.
@@ -928,7 +928,7 @@ observe a stale busy gate. Every invocation returned `OK (1 test)`:
 The exact invocation shape was:
 
 ```text
-adb -s emulator-5556 shell am instrument --user 0 -w -r -e class org.autojs.autojs.core.plugin.dex.DexCompilerAndroidConformanceTest#<method> -e autojs.dexCompiler.conformance.enabled true org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5556 shell am instrument --user 0 -w -r -e class com.taobao.idlefish.y.core.plugin.dex.DexCompilerAndroidConformanceTest#<method> -e idlefish.dexCompiler.conformance.enabled true com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 The host x86 APK, instrumentation APK, and fake APK were built together in an
@@ -944,7 +944,7 @@ digests:
 
 The emulator snapshot restored the pre-run host (`versionCode=3923`,
 `6.7.1 Alpha4`), removed the temporary instrumentation/fake installs, preserved
-the unrelated `org.autojs.autojs6.test_1` package, and was deleted only after
+the unrelated `com.taobao.idlefish.y.test_1` package, and was deleted only after
 that state was rechecked. No serial-directed command was sent to the
 `QV710AF65F` soak device.
 

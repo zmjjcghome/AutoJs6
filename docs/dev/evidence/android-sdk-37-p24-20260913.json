@@ -8,11 +8,11 @@
   },
   "sourceHashesEncoding": "UTF-8 text with LF newlines",
   "sourceSha256": {
-    "app/src/main/java/org/autojs/autojs/core/looper/Timer.kt": "b3098047115b2bea65f0733a169bfcd365dcaae24d68260b6914a02a6f0639f0",
-    "app/src/main/java/org/autojs/autojs/core/looper/TimerThread.kt": "51496073910cf4050d76cf93c4dfc9425788e8876bbe92f2934d847dbe791dbe",
-    "app/src/main/java/org/autojs/autojs/runtime/api/Timers.kt": "779e41ab5dd00fc8b822f3d3602a0de7c0e6997ea18b0e436d660edc38247d91",
-    "app/src/androidTest/java/org/autojs/autojs/core/looper/LooperPlatformCompatibilityDeviceTest.kt": "33783f27939eb23354823928d4fceebbefb81c6dc6de926c965a7ec2ec9a2773",
-    "app/src/androidTest/java/org/autojs/autojs/core/looper/ScriptLooperCompatibilityDeviceTest.kt": "ea90b2059883a6566043e090100b59e20cdac088d56b26aabed307b9061c8b14",
+    "app/src/main/java/com/taobao/idlefish/y/core/looper/Timer.kt": "b3098047115b2bea65f0733a169bfcd365dcaae24d68260b6914a02a6f0639f0",
+    "app/src/main/java/com/taobao/idlefish/y/core/looper/TimerThread.kt": "51496073910cf4050d76cf93c4dfc9425788e8876bbe92f2934d847dbe791dbe",
+    "app/src/main/java/com/taobao/idlefish/y/runtime/api/Timers.kt": "779e41ab5dd00fc8b822f3d3602a0de7c0e6997ea18b0e436d660edc38247d91",
+    "app/src/androidTest/java/com/taobao/idlefish/y/core/looper/LooperPlatformCompatibilityDeviceTest.kt": "33783f27939eb23354823928d4fceebbefb81c6dc6de926c965a7ec2ec9a2773",
+    "app/src/androidTest/java/com/taobao/idlefish/y/core/looper/ScriptLooperCompatibilityDeviceTest.kt": "ea90b2059883a6566043e090100b59e20cdac088d56b26aabed307b9061c8b14",
     "app/src/androidTest/assets/sdk37/looper/callback-lifecycle.js": "57906b85a777072ed9af7667c40db3a79088a2ff46e38edfa02d9287516598df",
     "app/src/androidTest/assets/sdk37/looper/cancelled-timers.js": "d57afb6accbe2b604eb9099868f5986d5b5df9af614e2a9ff3da9276b672b72c",
     "app/src/androidTest/assets/sdk37/looper/cross-thread-cancel.js": "30e79dc49790f9cae7544ca2594c6343ec21d6774808561db0fd654404b2a597",
@@ -31,23 +31,23 @@
   "apkArtifacts": {
     "fixed-normal": [
       {
-        "apk": "build\\sdk37-p24\\fixed-normal\\autojs6-v6.8.0-arm64-v8a.apk",
+        "apk": "build\\sdk37-p24\\fixed-normal\\idlefish6-v6.8.0-arm64-v8a.apk",
         "sha256": "db69a6235c0483618fcb50b179c141ab564c5495f194a61937be280f48dccf61"
       },
       {
-        "apk": "build\\sdk37-p24\\fixed-normal\\autojs6-v6.8.0-armeabi-v7a.apk",
+        "apk": "build\\sdk37-p24\\fixed-normal\\idlefish6-v6.8.0-armeabi-v7a.apk",
         "sha256": "b7a83fd18e13ce824c8d2a1cb31d6ea00a6d4532c82e6f7ca0f8ff4d220bea5d"
       },
       {
-        "apk": "build\\sdk37-p24\\fixed-normal\\autojs6-v6.8.0-universal.apk",
+        "apk": "build\\sdk37-p24\\fixed-normal\\idlefish6-v6.8.0-universal.apk",
         "sha256": "3a43117c1cbe2746408fd1acc6372c3a6537917547998f1e3eb1bf9915284b8a"
       },
       {
-        "apk": "build\\sdk37-p24\\fixed-normal\\autojs6-v6.8.0-x86.apk",
+        "apk": "build\\sdk37-p24\\fixed-normal\\idlefish6-v6.8.0-x86.apk",
         "sha256": "4d5e27c8d503e79e280bcd0e9177084f70d649245d1c1c0d714877f4c8026201"
       },
       {
-        "apk": "build\\sdk37-p24\\fixed-normal\\autojs6-v6.8.0-x86_64.apk",
+        "apk": "build\\sdk37-p24\\fixed-normal\\idlefish6-v6.8.0-x86_64.apk",
         "sha256": "d3f40f6876f042beeaf917e981ef14b77d0fa16f5e0709f691983bc7e0079ef6"
       },
       {
@@ -57,23 +57,23 @@
     ],
     "fixed-target37": [
       {
-        "apk": "build\\sdk37-p24\\fixed-target37\\autojs6-v6.8.0-arm64-v8a.apk",
+        "apk": "build\\sdk37-p24\\fixed-target37\\idlefish6-v6.8.0-arm64-v8a.apk",
         "sha256": "06781a14d56c0453ff3796d75007476128dcab769a6ac7201d9fc11f376f3fb4"
       },
       {
-        "apk": "build\\sdk37-p24\\fixed-target37\\autojs6-v6.8.0-armeabi-v7a.apk",
+        "apk": "build\\sdk37-p24\\fixed-target37\\idlefish6-v6.8.0-armeabi-v7a.apk",
         "sha256": "78b5312b5deaa7d5acf4af9613410701f9020e0c6f2ae71846da92f41e2cf610"
       },
       {
-        "apk": "build\\sdk37-p24\\fixed-target37\\autojs6-v6.8.0-universal.apk",
+        "apk": "build\\sdk37-p24\\fixed-target37\\idlefish6-v6.8.0-universal.apk",
         "sha256": "91581fb0a8da0a25ae2ddd87588446290f9c16b9079ba52a381ca875e9e9202b"
       },
       {
-        "apk": "build\\sdk37-p24\\fixed-target37\\autojs6-v6.8.0-x86.apk",
+        "apk": "build\\sdk37-p24\\fixed-target37\\idlefish6-v6.8.0-x86.apk",
         "sha256": "37fb03db9d16ebdb68e4b374ffcf947d65a9ad8d37fba32f34803ac9e109e6f8"
       },
       {
-        "apk": "build\\sdk37-p24\\fixed-target37\\autojs6-v6.8.0-x86_64.apk",
+        "apk": "build\\sdk37-p24\\fixed-target37\\idlefish6-v6.8.0-x86_64.apk",
         "sha256": "642a6269071b39c81d106b58f213e476d4dbb0b38677f29844cadec1e9aa5715"
       },
       {
@@ -83,12 +83,12 @@
     ]
   },
   "finalNormalManifest": [
-    "package: name='org.autojs.autojs6' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+    "package: name='com.taobao.idlefish.y' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
     "minSdkVersion:'24'",
     "targetSdkVersion:'36'"
   ],
   "inrtManifest": [
-    "package: name='org.autojs.autojs6.inrt' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+    "package: name='com.taobao.idlefish.y.inrt' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
     "minSdkVersion:'24'",
     "targetSdkVersion:'29'"
   ],
@@ -121,7 +121,7 @@
   ],
   "unitTests": [
     {
-      "name": "org.autojs.autojs.core.looper.LoopersWaitTokenTest",
+      "name": "com.taobao.idlefish.y.core.looper.LoopersWaitTokenTest",
       "tests": "3",
       "skipped": "0",
       "failures": "0",
@@ -131,7 +131,7 @@
       "time": "0.008"
     },
     {
-      "name": "org.autojs.autojs.core.looper.ServantLooperHolderTest",
+      "name": "com.taobao.idlefish.y.core.looper.ServantLooperHolderTest",
       "tests": "3",
       "skipped": "0",
       "failures": "0",
@@ -722,7 +722,7 @@
     "reason": "Forced OVERRIDDEN_THREAD_START_METHOD also bypasses start on target 36; expected value changed from 1 to 0 in the runner command only"
   },
   "debugger": {
-    "frameValues": "├─ + this = org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest@f91d831 {LooperPlatformCompatibilityDeviceTest@25279}\n├─ + ordinary = InterruptSnapshot(before=true, nativeAfter=false, after=false, afterExplicitClear=false) {LooperPlatformCompatibilityDeviceTest$InterruptSnapshot@25348}\n├─ + compat = InterruptSnapshot(before=true, nativeAfter=false, after=true, afterExplicitClear=false) {LooperPlatformCompatibilityDeviceTest$InterruptSnapshot@25349}\n└─ expectedClear = true\n",
+    "frameValues": "├─ + this = com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest@f91d831 {LooperPlatformCompatibilityDeviceTest@25279}\n├─ + ordinary = InterruptSnapshot(before=true, nativeAfter=false, after=false, afterExplicitClear=false) {LooperPlatformCompatibilityDeviceTest$InterruptSnapshot@25348}\n├─ + compat = InterruptSnapshot(before=true, nativeAfter=false, after=true, afterExplicitClear=false) {LooperPlatformCompatibilityDeviceTest$InterruptSnapshot@25349}\n└─ expectedClear = true\n",
     "events": [
       {
         "type": "TRACEPOINT_OUTPUT",
@@ -730,8 +730,8 @@
         "timestampIso": "2026-09-13T02:10:19.081Z",
         "sessionId": "SDK37 P2.4 temporary JDWP",
         "message": "dispatch: native=false, sticky=false, compat=false\n",
-        "breakpointId": "line|file://D:/idea-projects/AutoJs6/app/src/androidTest/java/org/autojs/autojs/core/looper/LooperPlatformCompatibilityDeviceTest.kt|106",
-        "filePath": "file://D:/idea-projects/AutoJs6/app/src/androidTest/java/org/autojs/autojs/core/looper/LooperPlatformCompatibilityDeviceTest.kt",
+        "breakpointId": "line|file://D:/idea-projects/Idlefish6/app/src/androidTest/java/com/taobao/idlefish/y/core/looper/LooperPlatformCompatibilityDeviceTest.kt|106",
+        "filePath": "file://D:/idea-projects/Idlefish6/app/src/androidTest/java/com/taobao/idlefish/y/core/looper/LooperPlatformCompatibilityDeviceTest.kt",
         "line": 107
       },
       {
@@ -740,8 +740,8 @@
         "timestampIso": "2026-09-13T02:10:19.227Z",
         "sessionId": "SDK37 P2.4 temporary JDWP",
         "message": "sdk37-compat-dispatch: native=true, sticky=true\n",
-        "breakpointId": "line|file://D:/idea-projects/AutoJs6/app/src/main/java/org/autojs/autojs/lang/ThreadCompat.java|55",
-        "filePath": "file://D:/idea-projects/AutoJs6/app/src/main/java/org/autojs/autojs/lang/ThreadCompat.java",
+        "breakpointId": "line|file://D:/idea-projects/Idlefish6/app/src/main/java/com/taobao/idlefish/y/lang/ThreadCompat.java|55",
+        "filePath": "file://D:/idea-projects/Idlefish6/app/src/main/java/com/taobao/idlefish/y/lang/ThreadCompat.java",
         "line": 56
       },
       {
@@ -750,8 +750,8 @@
         "timestampIso": "2026-09-13T02:10:19.280Z",
         "sessionId": "SDK37 P2.4 temporary JDWP",
         "message": "sdk37-compat-dispatch: native=false, sticky=true\n",
-        "breakpointId": "line|file://D:/idea-projects/AutoJs6/app/src/main/java/org/autojs/autojs/lang/ThreadCompat.java|55",
-        "filePath": "file://D:/idea-projects/AutoJs6/app/src/main/java/org/autojs/autojs/lang/ThreadCompat.java",
+        "breakpointId": "line|file://D:/idea-projects/Idlefish6/app/src/main/java/com/taobao/idlefish/y/lang/ThreadCompat.java|55",
+        "filePath": "file://D:/idea-projects/Idlefish6/app/src/main/java/com/taobao/idlefish/y/lang/ThreadCompat.java",
         "line": 56
       },
       {
@@ -760,8 +760,8 @@
         "timestampIso": "2026-09-13T02:10:19.333Z",
         "sessionId": "SDK37 P2.4 temporary JDWP",
         "message": "sdk37-compat-dispatch: native=false, sticky=true\n",
-        "breakpointId": "line|file://D:/idea-projects/AutoJs6/app/src/main/java/org/autojs/autojs/lang/ThreadCompat.java|55",
-        "filePath": "file://D:/idea-projects/AutoJs6/app/src/main/java/org/autojs/autojs/lang/ThreadCompat.java",
+        "breakpointId": "line|file://D:/idea-projects/Idlefish6/app/src/main/java/com/taobao/idlefish/y/lang/ThreadCompat.java|55",
+        "filePath": "file://D:/idea-projects/Idlefish6/app/src/main/java/com/taobao/idlefish/y/lang/ThreadCompat.java",
         "line": 56
       },
       {
@@ -770,8 +770,8 @@
         "timestampIso": "2026-09-13T02:10:19.382Z",
         "sessionId": "SDK37 P2.4 temporary JDWP",
         "message": "sdk37-compat-dispatch: native=false, sticky=true\n",
-        "breakpointId": "line|file://D:/idea-projects/AutoJs6/app/src/main/java/org/autojs/autojs/lang/ThreadCompat.java|55",
-        "filePath": "file://D:/idea-projects/AutoJs6/app/src/main/java/org/autojs/autojs/lang/ThreadCompat.java",
+        "breakpointId": "line|file://D:/idea-projects/Idlefish6/app/src/main/java/com/taobao/idlefish/y/lang/ThreadCompat.java|55",
+        "filePath": "file://D:/idea-projects/Idlefish6/app/src/main/java/com/taobao/idlefish/y/lang/ThreadCompat.java",
         "line": 56
       },
       {
@@ -780,8 +780,8 @@
         "timestampIso": "2026-09-13T02:10:19.428Z",
         "sessionId": "SDK37 P2.4 temporary JDWP",
         "message": "dispatch: native=false, sticky=true, compat=true\n",
-        "breakpointId": "line|file://D:/idea-projects/AutoJs6/app/src/androidTest/java/org/autojs/autojs/core/looper/LooperPlatformCompatibilityDeviceTest.kt|106",
-        "filePath": "file://D:/idea-projects/AutoJs6/app/src/androidTest/java/org/autojs/autojs/core/looper/LooperPlatformCompatibilityDeviceTest.kt",
+        "breakpointId": "line|file://D:/idea-projects/Idlefish6/app/src/androidTest/java/com/taobao/idlefish/y/core/looper/LooperPlatformCompatibilityDeviceTest.kt|106",
+        "filePath": "file://D:/idea-projects/Idlefish6/app/src/androidTest/java/com/taobao/idlefish/y/core/looper/LooperPlatformCompatibilityDeviceTest.kt",
         "line": 107
       }
     ]

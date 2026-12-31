@@ -52,12 +52,12 @@ $PSNativeCommandUseErrorActionPreference = $false
 
 # This runner is deliberately diagnostic-only. It exercises only the enumerated R1
 # instrumentation cases and never creates the named R1 device acceptance receipt.
-$hostPackage = 'org.autojs.autojs6'
-$testPackage = 'org.autojs.autojs6.test'
-$fakePackage = 'org.autojs.plugin.python.runtime.fake'
+$hostPackage = 'com.taobao.idlefish.y'
+$testPackage = 'com.taobao.idlefish.y.test'
+$fakePackage = 'com.taobao.idlefish.y.plugin.python.runtime.fake'
 $runnerComponent = "$testPackage/androidx.test.runner.AndroidJUnitRunner"
-$testClass = 'org.autojs.autojs.core.plugin.python.PythonRuntimeAndroidConformanceTest'
-$optInArgument = 'autojs.python.r1.conformance.enabled'
+$testClass = 'com.taobao.idlefish.y.core.plugin.python.PythonRuntimeAndroidConformanceTest'
+$optInArgument = 'idlefish.python.r1.conformance.enabled'
 $methods = @(
     'exactActionDiscoveryBindsWithNullActionAndReturnsValidatedMetadata',
     'realPfdNormalSessionEnforcesCreditsOutputResultAndCallbackUid',
@@ -469,7 +469,7 @@ $deviceFingerprint = Get-DeviceProperty -Property 'ro.build.fingerprint' -Label 
 
 $temporaryRoot = Join-Path `
     ([IO.Path]::GetTempPath()) `
-    ("autojs6-python-r1-diagnostic-" + [Guid]::NewGuid().ToString('N'))
+    ("idlefish6-python-r1-diagnostic-" + [Guid]::NewGuid().ToString('N'))
 [void] (New-Item -ItemType Directory -Path $temporaryRoot)
 
 $hostInstalledByThisRun = $false

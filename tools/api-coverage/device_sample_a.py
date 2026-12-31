@@ -29,21 +29,21 @@ import subprocess
 import sys
 import time
 
-HOST = "org.autojs.autojs6"
-HOST_TEST = "org.autojs.autojs6.test"
-NODE = "io.github.supermonster003.autojs6.plugin.nodejs"
-BUN = "io.github.supermonster003.autojs6.plugin.bun.runtime"
+HOST = "com.taobao.idlefish.y"
+HOST_TEST = "com.taobao.idlefish.y.test"
+NODE = "io.github.supermonster003.idlefish6.plugin.nodejs"
+BUN = "io.github.supermonster003.idlefish6.plugin.bun.runtime"
 RUNNER = f"{HOST_TEST}/androidx.test.runner.AndroidJUnitRunner"
-ENGINE = "org.autojs.autojs.engine."
+ENGINE = "com.taobao.idlefish.y.engine."
 EVIDENCE_DIR = f"/sdcard/Android/data/{HOST}/files"
 
 # Packages whose state is recorded; the first four are the ones sampling may replace.
 PACKAGES = [HOST, HOST_TEST, NODE, BUN,
-            "io.github.supermonster003.autojs6.plugin.opencv",
-            "io.github.supermonster003.autojs6.plugin.imagequant",
-            "io.github.supermonster003.autojs6.plugin.opencc",
-            "io.github.supermonster003.autojs6.plugin.pinyin",
-            "io.github.supermonster003.autojs6.plugin.pinyin4j",
+            "io.github.supermonster003.idlefish6.plugin.opencv",
+            "io.github.supermonster003.idlefish6.plugin.imagequant",
+            "io.github.supermonster003.idlefish6.plugin.opencc",
+            "io.github.supermonster003.idlefish6.plugin.pinyin",
+            "io.github.supermonster003.idlefish6.plugin.pinyin4j",
             "moe.shizuku.privileged.api"]
 
 # Device settings the suites touch (rotation is restored by the fixtures themselves).
@@ -155,10 +155,10 @@ CASES = [
          ["shell.getAccess", "shell.exec", "shell.execFile", "shell.spawn", "shell.open", "shizuku.requestPermission",
           "ShellProcess#write", "ShellProcess#writeLine", "ShellProcess#readLine", "ShellProcess#closeInput",
           "ShellProcess#waitFor", "ShellProcess#close"], ["main", "bun"], "runtime-shell-host.json",
-         needs=["Shizuku running (adb, uid 2000) and AutoJs6 authorized in Shizuku"]),
+         needs=["Shizuku running (adb, uid 2000) and Idlefish6 authorized in Shizuku"]),
     case("shell", "shell-workers", "RuntimeShellDeviceTest", "workersCjsEsmAndNestedReleaseShellsWithoutTouchingParents",
          ["shell.exec", "shell.spawn", "shell.open", "shizuku.requestPermission", "ShellProcess#close"], ["main", "worker"],
-         "runtime-shell-worker.json", needs=["Shizuku running (adb, uid 2000) and AutoJs6 authorized in Shizuku"]),
+         "runtime-shell-worker.json", needs=["Shizuku running (adb, uid 2000) and Idlefish6 authorized in Shizuku"]),
     # Events / notifications and device / dialogs (Codex runtime-events / runtime-device-dialogs).
     case("events", "ev-denials", "RuntimeEventsDeviceTest", "missingBunGrantsAndNodeSubGrantsRejectWithoutChangingAndroidSettings",
          ["events.observeBroadcasts", "events.observeNotification", "events.observeToast", "events.observeKey",
@@ -167,10 +167,10 @@ CASES = [
          ["events.observeNotification", "events.observeToast", "events.observeKey", "events.observeBroadcasts",
           "events.on", "events.once", "events.close", "notifications.notify", "notifications.cancel", "notifications.cancelAll",
           "notifications.getPermissionStatus", "notifications.openNotificationSettings"], ["main", "bun"],
-         "runtime-events-host.json", needs=["AutoJs6 notification access and accessibility enabled"]),
+         "runtime-events-host.json", needs=["Idlefish6 notification access and accessibility enabled"]),
     case("events", "ev-workers", "RuntimeEventsDeviceTest", "cjsEsmAndNestedWorkersReleaseOwnedObserversAndNotifications",
          ["events.observeBroadcasts", "notifications.notify", "notifications.cancelAll"], ["main", "worker"],
-         "runtime-events-worker.json", needs=["AutoJs6 notification access and accessibility enabled"]),
+         "runtime-events-worker.json", needs=["Idlefish6 notification access and accessibility enabled"]),
     case("events", "dd-node", "RuntimeDeviceDialogsDeviceTest", "nodeMainDeviceAndDialogs",
          ["device.getInfo", "device.keepScreenOn", "device.cancelKeepingAwake", "device.vibrate", "device.wakeUp",
           "dialogs.alert", "dialogs.confirm", "dialogs.input", "dialogs.rawInput", "dialogs.prompt", "dialogs.select",

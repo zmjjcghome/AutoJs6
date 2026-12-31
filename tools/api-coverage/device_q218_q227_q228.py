@@ -6,7 +6,7 @@
   terminal   a terminal waitFor followed at once by a write sees a fast echo: --rounds rounds (8 by default) in one session
   storage    shared storage of the plugin process, in three steps with the maintainer's hands between the second and the third:
              deny      remembers the appop of the plugin and takes the access away
-             prompt    --mode files | logged | uncaught: the script gets the refusal unchanged and AutoJs6 opens one prompt
+             prompt    --mode files | logged | uncaught: the script gets the refusal unchanged and Idlefish6 opens one prompt
                        (the start of the prompt is counted in logcat); it stays open for the maintainer unless --close
                        removes its task, which leaves the access as it is
              allowed   after the maintainer granted the access: the same write succeeds, without a prompt
@@ -49,13 +49,13 @@ PROMPT_SECONDS = 8
 HEAD = {
     "node": """"nodejs";
 let engines = require('engines');
-let events = require('autojs6:events');
-let terminal = require('autojs6:terminal');
-let files = require('autojs6:files');
+let events = require('idlefish6:events');
+let terminal = require('idlefish6:terminal');
+let files = require('idlefish6:files');
 let fs = require('node:fs');
 """,
     "bun": """"bun";
-let { createHostClient } = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+let { createHostClient } = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
 let { engines, events, terminal } = await createHostClient();
 let fs = await import('node:fs');
 """,

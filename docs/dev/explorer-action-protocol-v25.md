@@ -4,7 +4,7 @@
 
 Protocol v25 lets a read-only action rename the items it was opened with, and the items below a
 selected directory, in their own directories. Its consumer is the Batch Rename plugin
-(`AutoJs6-Plugin-Batch-Rename`, roadmap D22 / D23): the user selects files and folders, opens the
+(`Idlefish6-Plugin-Batch-Rename`, roadmap D22 / D23): the user selects files and folders, opens the
 plugin's PowerRename-style screen, previews the new names and applies them; the host performs every
 rename, records the call as an undoable batch and refreshes the file manager.
 

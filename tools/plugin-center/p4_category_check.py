@@ -22,13 +22,13 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-PKG = 'org.autojs.autojs6'
-RUNNER = 'org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner'
-CATEGORY_TEST = 'org.autojs.autojs.core.plugin.center.PluginCenterCategoryDeviceTest'
+PKG = 'com.taobao.idlefish.y'
+RUNNER = 'com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner'
+CATEGORY_TEST = 'com.taobao.idlefish.y.core.plugin.center.PluginCenterCategoryDeviceTest'
 TEST_CLASSES = [
     CATEGORY_TEST,
-    'org.autojs.autojs.core.plugin.center.PluginCenterActionPositionDeviceTest',
-    'org.autojs.autojs.core.plugin.center.PluginCenterPresentationDeviceTest',
+    'com.taobao.idlefish.y.core.plugin.center.PluginCenterActionPositionDeviceTest',
+    'com.taobao.idlefish.y.core.plugin.center.PluginCenterPresentationDeviceTest',
 ]
 DEVICE_SHOTS_NAME = 'pc-p4-shots'
 DEVICE_SHOTS = f'/sdcard/Android/data/{PKG}/files/{DEVICE_SHOTS_NAME}'
@@ -51,7 +51,7 @@ def install(serial, root):
     app_dir = root / 'app/build/outputs/apk/app/debug'
     test_apk = root / 'app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk'
     abi = shell(serial, 'getprop ro.product.cpu.abi').strip()
-    apks = sorted(app_dir.glob(f'autojs6-v*-{abi}.apk')) or sorted(app_dir.glob('autojs6-v*-universal.apk'))
+    apks = sorted(app_dir.glob(f'idlefish6-v*-{abi}.apk')) or sorted(app_dir.glob('idlefish6-v*-universal.apk'))
     if not apks:
         raise SystemExit(f'No host APK in {app_dir}')
     for label, apk in (('host', apks[-1]), ('test', test_apk)):

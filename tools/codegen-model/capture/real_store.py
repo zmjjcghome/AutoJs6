@@ -50,7 +50,7 @@ def inspect_snapshot(data, app):
         raise ValueError("布局文件超过 32 MiB, 请缩小采集页面范围。")
     value = parse_json(data.decode("utf-8-sig"))
     if not isinstance(value, dict) or not isinstance(value.get("root"), dict):
-        raise ValueError("文件缺少布局根节点, 请导入 AutoJs6 的 .layout.json 文件。")
+        raise ValueError("文件缺少布局根节点, 请导入 Idlefish6 的 .layout.json 文件。")
     root = value["root"]
     if root.get("packageName") != app:
         raise ValueError("布局所属应用与任务包名不同, 请返回目标应用后重试。")

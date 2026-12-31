@@ -1,11 +1,11 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
 }
 
 android {
-    namespace = "org.autojs.plugin.pdf.api"
+    namespace = "com.taobao.idlefish.y.plugin.pdf.api"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {
@@ -34,9 +34,9 @@ android {
     }
 }
 
-extra["mavenArtifactId"] = "autojs6-pdf-api"
-extra["mavenName"] = "AutoJs6 PDF API"
-extra["mavenDescription"] = "Contract of AutoJs6 PDF plugins that read, render, edit, generate and encrypt PDF files for the pdf script module."
+extra["mavenArtifactId"] = "idlefish6-pdf-api"
+extra["mavenName"] = "Idlefish6 PDF API"
+extra["mavenDescription"] = "Contract of Idlefish6 PDF plugins that read, render, edit, generate and encrypt PDF files for the pdf script module."
 extra["mavenVersion"] = "1.1.0"
 apply(from = "../maven-central.gradle.kts")
 

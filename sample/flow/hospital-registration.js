@@ -1,4 +1,4 @@
-// Requires the Flow extensions in AutoJs6 6.8.0 from this change.
+// Requires the Flow extensions in Idlefish6 6.8.0 from this change.
 // Keep the hospital's current accessibility layout consistent with the compass paths below.
 
 // let aimProfession = '修复专业';

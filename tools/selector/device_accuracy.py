@@ -3,7 +3,7 @@ the others on the home screen in a floaty window accuracy.js opens; prints one l
 values (no node text).
 
 Usage: py -3.12 -I tools/selector/device_accuracy.py -s SERIAL [--cases normalize refind prefer] [--new-modules on|off]
-Needs the accessibility service of AutoJs6 running; no taps. The new script module layer switch is restored afterwards.
+Needs the accessibility service of Idlefish6 running; no taps. The new script module layer switch is restored afterwards.
 """
 import argparse
 import os
@@ -56,7 +56,7 @@ def main():
     info = d.device_info(args.serial)
     print(f"device {info.get('model')} API {info.get('sdk')} versionCode {info.get('versionCode')}")
     if not d.a11y_enabled(args.serial):
-        sys.exit("the accessibility service of AutoJs6 is not enabled")
+        sys.exit("the accessibility service of Idlefish6 is not enabled")
 
     def body(state):
         print(f"new modules {state}")

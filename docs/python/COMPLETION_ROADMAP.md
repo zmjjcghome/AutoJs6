@@ -1,4 +1,4 @@
-# AutoJs6 Python 引擎交付路线图
+# Idlefish6 Python 引擎交付路线图
 
 最后更新：2026-08-12
 
@@ -9,7 +9,7 @@
 ## 交付目标
 
 1. **引擎 MVP**：独立 CPython 插件通过统一宿主引擎路径执行本地 `.py`，支持输出、结构化错误、超时、取消和恢复，且绝不回退到 Rhino。
-2. **预览版**：补齐 Python 项目、常用启动入口和最小 AutoJs6 能力桥。
+2. **预览版**：补齐 Python 项目、常用启动入口和最小 Idlefish6 能力桥。
 3. **稳定版**：完成安全、兼容、供应链、升级、回滚和发布验证。
 
 ## 推进与门禁原则
@@ -40,7 +40,7 @@
 | R2 | **已满足 R3 前置条件** | 独立 CPython 插件及 API 31/arm64 代表性真机纵向证据；不是稳定版验收 |
 | R3-P | **已完成（default-off 开发者预览）** | 单文件 Python 引擎纵向路径已通过代表性真机 smoke；公开入口仍关闭 |
 | R4 | **已完成（限定入口范围的开发者预览）** | Python 项目、编辑器及新建快捷方式/定时任务入口一致；content 项目树、Widget 与 Tasker 项目上下文明确延后 |
-| R5 | **已完成（default-off 能力预览）** | 不可变只读能力快照和最小 `autojs6` Python API 已通过构建及 API 31/arm64 代表性项目 smoke |
+| R5 | **已完成（default-off 能力预览）** | 不可变只读能力快照和最小 `idlefish6` Python API 已通过构建及 API 31/arm64 代表性项目 smoke |
 | R6 | **已完成（Plugin `0.1.0` 正式发布）** | Host `6.8.0`/`5275` producer 身份、Plugin GitHub Release、官方索引、代表性 P3 与 production receipt 均已闭环；Host APK 的公开发布不在本路线图内冒充完成 |
 
 ## R0：协议与隔离基线（已完成）
@@ -108,13 +108,13 @@ R2 已达到上述退出条件。不同 signer、跨 UID session-handle relay、
 - [R2 当前树部分证据说明](R2_CURRENT_TREE_PARTIAL_BUNDLE.md)
 - `build/reports/python/r2-partial-testsha-5bfe88f9/`
 - `build/reports/python/r2-identity-testsha-4d91301f/`
-- `D:\idea-projects\AutoJs6-Plugin-Python-Runtime\ROADMAP.md`
+- `D:\idea-projects\Idlefish6-Plugin-Python-Runtime\ROADMAP.md`
 
 ## R3-P：单文件 Python 引擎预览（已完成，默认关闭）
 
 目标：在显式开发者开关后，以统一宿主 `ScriptEngine` 路径执行本地普通 `.py`。
 
-本阶段不包含 Python 项目、content URI、在线 pip、workspace、UI 脚本或 AutoJs6 capability API。
+本阶段不包含 Python 项目、content URI、在线 pip、workspace、UI 脚本或 Idlefish6 capability API。
 
 ### R3-P1：默认关闭的单文件 Python Source 路由骨架（源码已部署）
 
@@ -145,7 +145,7 @@ R3-P1 退出条件：宿主能在显式 debug 开关下生成正确的 Python so
 - [x] 将 stdout/stderr 写入宿主控制台，并把远端失败映射为稳定异常。
 - [x] `forceStop()`、`destroy()` 覆盖 cancel/close/unbind/PFD 清理。
 - [x] 明确 `start()` 后不自动重试或重放。
-- [x] 在 `AbstractAutoJs` 中仅按 `DEBUG && flag` 注册 Python engine。
+- [x] 在 `AbstractIdlefish` 中仅按 `DEBUG && flag` 注册 Python engine。
 - [x] 提供插件缺失、禁用、不可信、不兼容、忙、death、超时和执行失败的稳定错误。
 
 R3-P2 退出条件：宿主具备默认关闭、可测试的 Python source/client/engine 纵向链路。
@@ -175,7 +175,7 @@ R3-P 总退出条件：
 
 ## R4：Python 项目与常用入口（已完成，限定开发者预览范围）
 
-目标：在不扩大运行时权限的前提下覆盖正常 AutoJs6 启动面。
+目标：在不扩大运行时权限的前提下覆盖正常 Idlefish6 启动面。
 
 ### R4-P1：严格项目准入（已完成）
 
@@ -223,7 +223,7 @@ Widget、Tasker 的项目上下文、content 项目树及公开 Python MIME choo
 
 ## R5：最小能力 API 与用户预览（已完成）
 
-目标：提供小而可审计的 `autojs6` Python API，不削弱独立进程隔离，也不让实时双向 broker 成为预览版前置条件。
+目标：提供小而可审计的 `idlefish6` Python API，不削弱独立进程隔离，也不让实时双向 broker 成为预览版前置条件。
 
 ### R5-P1：执行启动时的不可变只读能力（当前切片）
 
@@ -231,19 +231,19 @@ Widget、Tasker 的项目上下文、content 项目树及公开 Python MIME choo
 - [x] 宿主为每次 request 冻结 execution/app/device 文档，绑定 request ID、entry point、grant、精确长度和 SHA-256。
 - [x] snapshot 不含 serial、Android ID、IMEI、fingerprint、`Context`、Binder 或任意 Java 活对象。
 - [x] 插件在启动 CPython 前完成长度、EOF、摘要、严格 JSON schema 和 execution/project 关联校验。
-- [x] 新增 Python `autojs6.app/device/execution/project` 包；返回快照副本，项目文件只读访问当前插件私有 workspace。
+- [x] 新增 Python `idlefish6.app/device/execution/project` 包；返回快照副本，项目文件只读访问当前插件私有 workspace。
 - [x] 项目读取只接受安全相对路径，单次最多 1 MiB，文本只支持严格 UTF-8；单文件执行不获得 project grant。
 - [x] 没有能力 snapshot 时返回稳定 `CapabilityUnavailableError`，绝不从插件 Android Context 或 Java bridge 隐式补数据。
-- [x] 复用现有 `DEBUG && autojs.python.preview.enabled` 默认关闭开关，不再增加第二个容易漂移的用户开关。
+- [x] 复用现有 `DEBUG && idlefish.python.preview.enabled` 默认关闭开关，不再增加第二个容易漂移的用户开关。
 - [x] 更新最小项目示例和简体中文能力说明。
 - [x] 完成宿主/API 与插件的串行 Gradle 编译和聚焦单测，并由 current-tree 1.1 分发清单锁定插件使用的 release AAR。
 - [x] 用已有 R4 项目 smoke 顺带验证 R5 API，并确认设备恢复。
 
-当前轻量证据：协议/API 与宿主聚焦 JVM 测试共 `60/60` 通过，宿主 Debug 与 AndroidTest Kotlin 编译通过；插件 JVM 测试 `32/32`、纯 Python 测试 `38/38` 通过。`QV710AF65F`（API 31、arm64-v8a、用户 `[0,10]`）上的 exact project smoke 为 `1/1`、零失败/错误/跳过，验证 `autojs6.app/device/execution/project`、workspace import/相对读取和零 JavaScript fallback；runner 与独立复核均确认三包恢复为全用户/global absent。该证据仅关闭 default-off R5 预览切片，不生成正式发布 receipt。
+当前轻量证据：协议/API 与宿主聚焦 JVM 测试共 `60/60` 通过，宿主 Debug 与 AndroidTest Kotlin 编译通过；插件 JVM 测试 `32/32`、纯 Python 测试 `38/38` 通过。`QV710AF65F`（API 31、arm64-v8a、用户 `[0,10]`）上的 exact project smoke 为 `1/1`、零失败/错误/跳过，验证 `idlefish6.app/device/execution/project`、workspace import/相对读取和零 JavaScript fallback；runner 与独立复核均确认三包恢复为全用户/global absent。该证据仅关闭 default-off R5 预览切片，不生成正式发布 receipt。
 
 本次设备绑定产物：host `3c1afb6226f2ffcf312542ff5d4f0fcfe10afb004fe9b69d356c9c9c44d3276f`，plugin `5e8c1f8f855f004922d05c67114b2956613a1fb6a48a2b3efedea15e8cc0b63d`，androidTest `f0a7f2f99fd6fff20dbf8b3b586cc5a8babf6cb25167c6ada522cc3fa90ccc1c`，共同 signer `2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8`。
 
-协议说明见 [R5-P1 能力快照协议](R5_P1_CAPABILITY_SNAPSHOT_PROTOCOL.md)，用户 API 见 [`autojs6` 最小能力预览](R5_CAPABILITY_PREVIEW.md)。
+协议说明见 [R5-P1 能力快照协议](R5_P1_CAPABILITY_SNAPSHOT_PROTOCOL.md)，用户 API 见 [`idlefish6` 最小能力预览](R5_CAPABILITY_PREVIEW.md)。
 
 ### R5-P2：按真实需求增加实时能力
 
@@ -251,7 +251,7 @@ Widget、Tasker 的项目上下文、content 项目树及公开 Python MIME choo
 
 网络、图片、数据库、辅助功能、shell、UI 和 scheduler 均保持未开放；它们不阻断当前只读预览，也不会被一次性批量接入。
 
-R5 退出条件已满足：预览用户显式开启 Python 后，可通过最小项目使用只读 `autojs6` API；聚焦构建和一个代表性真机项目 smoke 均已通过。当前不新增聚合 gate 或正式 receipt。
+R5 退出条件已满足：预览用户显式开启 Python 后，可通过最小项目使用只读 `idlefish6` API；聚焦构建和一个代表性真机项目 smoke 均已通过。当前不新增聚合 gate 或正式 receipt。
 
 ## R6：稳定发布闭环（已完成）
 
@@ -259,7 +259,7 @@ R6 按可独立交付的四个小阶段推进。P1 建立准入与合规基线�
 
 ### R6-P1：普通 app 稳定 adapter、INRT 隔离与交互准入（当前源码已完成）
 
-- [x] 退休 Python preview/RC 构建开关。普通 AutoJs6 app 的 Debug/Release 均提供稳定 Host adapter；打包生成的 INRT app 继续关闭 Python Runtime，并以既有稳定错误码表示该 host flavor 不支持。
+- [x] 退休 Python preview/RC 构建开关。普通 Idlefish6 app 的 Debug/Release 均提供稳定 Host adapter；打包生成的 INRT app 继续关闭 Python Runtime，并以既有稳定错误码表示该 host flavor 不支持。
 - [x] 用同一份纯策略统一 source 准入、engine 注册、执行保护和 runtime client；普通 app 可以发现独立插件，但插件缺失、禁用、不兼容或身份变化时继续 fail-closed，绝不回退到 JavaScript。
 - [x] 将安装/启用提示严格限制在用户主动触发的前台入口：Explorer 文件运行、Editor Run、Explorer Python 项目工具栏和悬浮窗脚本列表。提示只处理 missing/disabled/incompatible，并将用户引向官方 Plugin Center。
 - [x] 保持后台和非交互入口零 UI：广播、调度、服务及直接 engine/`executeLaunch` 调用只返回稳定 `PythonRuntimeHostError`，不得显示对话框或启动 Activity。
@@ -295,8 +295,8 @@ P3 诊断 SHA-256 为 `517f8f1729d1fe494d480be915e673cb0e6396bfebdc81eff8bc14f6b
 - [x] 固化并在当前源码实现热插拔语义：Host 无需重启；安装或重新启用 Plugin 后，下一次新执行重新发现并 pin provider 身份；前台入口对缺失/禁用显示安装/启用提示，后台入口只返回稳定错误，二者都绝不 fallback；卸载、禁用或更新引起在途 Binder death 时终止该执行且不得重放，后续新执行再重新发现。
 - [x] 生成 `1.1.0`/`STABLE` 的本地三件 AAR distribution：`common-plugin-api-release.aar`、`protocol-wire-api-release.aar` 和 `python-runtime-api-release.aar`；sibling Plugin 已按 manifest/SHA-256 锁定三件 AAR 并完成聚焦 Debug/Release 编译与单测消费验证。
 - [x] 冻结 Host `6.8.0` 的版本身份与配对约束：`VERSION_NAME=6.8.0`、`VERSION_BUILD`/`versionCode=5275`，Plugin `0.1.0` 仅接受该正式 Host 基线及后续兼容版本。
-- [x] 完成官方 GitHub 身份：公开仓库 `SuperMonster003/AutoJs6-Plugin-Python-Runtime`、默认 `master` 分支、稳定 tag `v0.1.0` 与非 draft/非 prerelease Release 均已落地。
-- [x] 在 AutoJs6 官方插件索引登记 Python Runtime；索引实际承载包名、`0.1.0`/VC11、三件 APK、`supportedAbis`、`engine=python`、`variant=cpython-3.13` 与 `engineId=python-runtime`。Host 配对和 signer 由 provenance/receipt 固定，不虚构为索引字段。
+- [x] 完成官方 GitHub 身份：公开仓库 `SuperMonster003/Idlefish6-Plugin-Python-Runtime`、默认 `master` 分支、稳定 tag `v0.1.0` 与非 draft/非 prerelease Release 均已落地。
+- [x] 在 Idlefish6 官方插件索引登记 Python Runtime；索引实际承载包名、`0.1.0`/VC11、三件 APK、`supportedAbis`、`engine=python`、`variant=cpython-3.13` 与 `engineId=python-runtime`。Host 配对和 signer 由 provenance/receipt 固定，不虚构为索引字段。
 - [x] 冻结精确 Host/Plugin producer commit，重新生成三件 Host API AAR、Plugin `0.1.0` APK 与 provenance，并对这些精确稳定产物完成最小 P3 集中复验。后续 Roadmap 文档提交只是 docs-only closure，不改变或替代 producer identity。
 - [x] 推送精确插件源码、创建 `v0.1.0` tag 与 GitHub Release，独立下载并逐字节复核三件公开资产，再生成唯一 production receipt。
 
@@ -308,10 +308,10 @@ P4 最终 producer 与供应链证据：
 
 公开发布证据：
 
-- [GitHub Release `v0.1.0`](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime/releases/tag/v0.1.0) 的 ID 为 `368794229`，发布时间为 `2026-08-11T19:08:41Z`，tag 精确指向 Plugin producer commit。
-- `arm64-v8a` 资产 `autojs6-plugin-python-runtime-v0.1.0-arm64-v8a-afe2ffe6.apk`：22,567,808 bytes，SHA-256 `37e11baffac6076e25c70e1f2cd85a0c5032311fcf12dbf3a43c74264c1bdbcf`。
-- `x86_64` 资产 `autojs6-plugin-python-runtime-v0.1.0-x86_64-644671b6.apk`：22,584,168 bytes，SHA-256 `7e340a31988dcf8a24c824c525a70ba77e8c383b35c4ae1f0b239c05ba8e31a8`。
-- `universal` 资产 `autojs6-plugin-python-runtime-v0.1.0-universal-36cd892e.apk`：33,480,159 bytes，SHA-256 `18f1cb68c42a9f21acd3691bf6d798004b6a69ff5f881b39c2ff1fe670c980b6`。
+- [GitHub Release `v0.1.0`](https://github.com/SuperMonster003/Idlefish6-Plugin-Python-Runtime/releases/tag/v0.1.0) 的 ID 为 `368794229`，发布时间为 `2026-08-11T19:08:41Z`，tag 精确指向 Plugin producer commit。
+- `arm64-v8a` 资产 `idlefish6-plugin-python-runtime-v0.1.0-arm64-v8a-afe2ffe6.apk`：22,567,808 bytes，SHA-256 `37e11baffac6076e25c70e1f2cd85a0c5032311fcf12dbf3a43c74264c1bdbcf`。
+- `x86_64` 资产 `idlefish6-plugin-python-runtime-v0.1.0-x86_64-644671b6.apk`：22,584,168 bytes，SHA-256 `7e340a31988dcf8a24c824c525a70ba77e8c383b35c4ae1f0b239c05ba8e31a8`。
+- `universal` 资产 `idlefish6-plugin-python-runtime-v0.1.0-universal-36cd892e.apk`：33,480,159 bytes，SHA-256 `18f1cb68c42a9f21acd3691bf6d798004b6a69ff5f881b39c2ff1fe670c980b6`。
 - 官方插件索引 commit 为 `3d7a573c4500cf0589e5a3318038f0aeebc06eba`，生成索引 SHA-256 为 `5228a1715fee3af754088c7ae1cce8af51451d340b4825f1e33098185d30a938`，Python 条目唯一且三件资产摘要与 Release 一致。
 - production receipt SHA-256 为 `73138982b4e0d7979a24f67e84c806ca02db74e17bb75b5f78e59d9bfb2b9e98`，明确声明 `PRODUCTION_RELEASE`、`published=true`、`stableRelease=true` 与 `productionReleaseAuthorized=true`。
 

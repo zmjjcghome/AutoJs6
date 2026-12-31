@@ -2,8 +2,8 @@
 
 ## 结论
 
-M3.1 已完成。独立 Lua Provider 现在提供受控的 `require("autojs")`，其中只包含
-`console.log(string)` 与 `console.error(string)`。真实 AutoJs6 宿主经 production
+M3.1 已完成。独立 Lua Provider 现在提供受控的 `require("idlefish")`，其中只包含
+`console.log(string)` 与 `console.error(string)`。真实 Idlefish6 宿主经 production
 INFO/RUNTIME、只读 PFD、远端 session 和 Native Lua 5.4.8 执行脚本，观察到 stdout 与
 stderr 的正确级别，并取得标量结果。
 
@@ -12,7 +12,7 @@ capability grant，也没有提前开放参数、timer、文件、网络或 Andr
 
 ## 固定输入
 
-- AutoJs6 revision：`d4b6e41e9d8fb7456ef0cb7f5994a4df18672e69`。
+- Idlefish6 revision：`d4b6e41e9d8fb7456ef0cb7f5994a4df18672e69`。
 - 独立插件 revision：`cf79c461a2ff4117e0e733cdaf0fc652985418cf`，
   `VERSION_BUILD=16`。
 - 设备：`QV710AF65F`，Android API 31，`arm64-v8a`；fingerprint：
@@ -22,8 +22,8 @@ capability grant，也没有提前开放参数、timer、文件、网络或 Andr
 
 | APK | SHA-256 |
 | --- | --- |
-| AutoJs6 arm64-v8a debug | `d146349b194fa55b903347fbf0e7310bc71ce6c40230914ecf34559a65d1d53c` |
-| AutoJs6 androidTest clean rebuild | `c2a4c91285a90e4d0beb8d59c37ea3979c354fc979ba8be0864bf956a3efdfa7` |
+| Idlefish6 arm64-v8a debug | `d146349b194fa55b903347fbf0e7310bc71ce6c40230914ecf34559a65d1d53c` |
+| Idlefish6 androidTest clean rebuild | `c2a4c91285a90e4d0beb8d59c37ea3979c354fc979ba8be0864bf956a3efdfa7` |
 | Lua Provider arm64-v8a debug | `077a3ab34b0c6367c01969752d6d90b9f8715872d7130d163f0e003a4fe890af` |
 
 ## 构建与本地检查
@@ -43,15 +43,15 @@ capability grant，也没有提前开放参数、timer、文件、网络或 Andr
 精确 selector：
 
 ```text
-org.autojs.autojs.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions
+com.taobao.idlefish.y.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions
 ```
 
 脚本先执行 `return 7`，随后执行：
 
 ```lua
-local autojs = require("autojs")
-autojs.console.log("<unique-stdout-marker>")
-autojs.console.error("<unique-stderr-marker>")
+local idlefish = require("idlefish")
+idlefish.console.log("<unique-stdout-marker>")
+idlefish.console.error("<unique-stderr-marker>")
 return 8
 ```
 
@@ -62,7 +62,7 @@ Time: 1.974
 OK (1 test)
 INSTRUMENTATION_CODE: -1
 M3_OFFICIAL_PROVIDER_CONSOLE_SMOKE=PASS
-REMOTE_PROCESS=17321 io.github.supermonster003.autojs6.plugin.lua.runtime:lua_runtime
+REMOTE_PROCESS=17321 io.github.supermonster003.idlefish6.plugin.lua.runtime:lua_runtime
 ```
 
 测试断言 stdout marker 进入宿主 `GlobalConsole` 的 `Log.INFO`，stderr marker 进入
@@ -76,7 +76,7 @@ instrumentation。
 
 ## 边界
 
-本收据证明受控 autojs 模块、两类日志、既有输出配额链、标量结果和真实 production
+本收据证明受控 idlefish 模块、两类日志、既有输出配额链、标量结果和真实 production
 Provider happy path。它不证明参数映射、Host Capability Broker、通用模块加载、超过窗口的
 输出等待、签名 release、完整 API/ABI 或公开默认启用；这些继续按 Roadmap 的 M3.2、M3.3
 和 M5 推进。

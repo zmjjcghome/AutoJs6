@@ -1,8 +1,8 @@
 # Python-to-Kotlin catalog signature fixture
 
 These two files were produced on 2026-10-03 by the Shared-Assets P5 distribution CLIs,
-using the existing `autojs6.codegen.tiny-test/1` package. They belong only to JVM tests.
-The synthetic repository `example/AutoJs6-Codegen-Test` has not been published or queried.
+using the existing `idlefish6.codegen.tiny-test/1` package. They belong only to JVM tests.
+The synthetic repository `example/Idlefish6-Codegen-Test` has not been published or queried.
 
 - Public SPKI SHA-256: `0971601a168da7ee9db0f4e23499454a69b9925e39ec1ce8fa353ab8ab839fa7`.
 - Test key ID: `p256-0971601a168da7ee`.

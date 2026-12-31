@@ -2,8 +2,8 @@
 
 ## Purpose
 
-The camera plugin (`AutoJs6-Plugin-Three-Prism-Camera`, display name 3-Prism Camera) gives AutoJs6 still pictures,
-continuous frame analysis and a camera preview through CameraX. AutoJs6 offers it as the script module `camera`
+The camera plugin (`Idlefish6-Plugin-Three-Prism-Camera`, display name 3-Prism Camera) gives Idlefish6 still pictures,
+continuous frame analysis and a camera preview through CameraX. Idlefish6 offers it as the script module `camera`
 (plugin roadmap D4, D28; the script API is roadmap P1.4).
 
 Division of work (plugin roadmap D3, D9, D13, D17, D19, D26, D27, D45):
@@ -18,7 +18,7 @@ Division of work (plugin roadmap D3, D9, D13, D17, D19, D26, D27, D45):
   travel inside a Bundle: frames go through shared memory (API 27+) or a frame file descriptor (API 24 - 26), pictures
   through a read-only descriptor, the preview through a `Surface`.
 
-The contract lives in the host module `plugin-api/camera-api` (package `org.autojs.plugin.camera.api`); its literals are
+The contract lives in the host module `plugin-api/camera-api` (package `com.taobao.idlefish.y.plugin.camera.api`); its literals are
 frozen by `CameraContractTest`, its transaction order by `CameraAidlOrderTest`. The host client is `core/plugin/camera`
 (`CameraPluginHost`, `CameraSessionClient`, `CameraFrameTransport`, `CameraCaptureReceiver`, `CameraErrorMapper`).
 
@@ -26,11 +26,11 @@ frozen by `CameraContractTest`, its transaction order by `CameraAidlOrderTest`. 
 
 | Item | Value |
 | --- | --- |
-| Capability service | action `org.autojs.plugin.CAMERA`, category `camera` |
-| Info service | action `org.autojs.plugin.INFO`, category `three-prism-camera` |
-| Permission | `org.autojs.permission.PLUGIN` (signature) on the exported service |
+| Capability service | action `com.taobao.idlefish.y.plugin.CAMERA`, category `camera` |
+| Info service | action `com.taobao.idlefish.y.plugin.INFO`, category `three-prism-camera` |
+| Permission | `com.taobao.idlefish.y.permission.PLUGIN` (signature) on the exported service |
 | Identity | id `three-prism-camera`, engine `camera`, variant `default` |
-| Package | `io.github.supermonster003.autojs6.plugin.three.prism.camera` |
+| Package | `io.github.supermonster003.idlefish6.plugin.three.prism.camera` |
 | Binding flags | `BIND_AUTO_CREATE`, `BIND_INCLUDE_CAPABILITIES`, `BIND_IMPORTANT`, from API 34 `BIND_ALLOW_ACTIVITY_STARTS` (the same as the speech host, roadmap D10, D24) |
 
 Any package that answers the capability query with engine `camera` and variant `default` may be selected; the Plugin

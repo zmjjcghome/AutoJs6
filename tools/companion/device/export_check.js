@@ -1,5 +1,5 @@
 // Device checks of the export of a companion pack (docs/companion/ROADMAP.md P2.1 / P2.2 / P2.3 / P2.5), run inside
-// AutoJs6 by tools/companion/device_export_check.py, which prepends the configuration (PHASES, DEVICE_DIR, FIXTURE).
+// Idlefish6 by tools/companion/device_export_check.py, which prepends the configuration (PHASES, DEVICE_DIR, FIXTURE).
 //   plugins      P2.1: the plugins CompanionExportSources offers and leaves out, one line each, for the comparison with
 //                pm / dumpsys on the computer.
 //   permissions  P2.2: the 13 rows of the permission wizard as the export reads them, compared with the helpers of the
@@ -11,7 +11,7 @@
 //                for pack_inspect.py; then a write cancelled midway and one refused for space, each of which must leave
 //                no document; the settings archive in the cache is deleted.
 // Lines carry package names, ids and numbers only, never a setting value (R4).
-// zh-CN: 伴生包导出的设备检查 (ROADMAP P2.1 / P2.2 / P2.3 / P2.5), 由 tools/companion/device_export_check.py 在前面加上配置后在 AutoJs6 内运行.
+// zh-CN: 伴生包导出的设备检查 (ROADMAP P2.1 / P2.2 / P2.3 / P2.5), 由 tools/companion/device_export_check.py 在前面加上配置后在 Idlefish6 内运行.
 // plugins 输出导出提供与排除的插件; permissions 比较权限向导 13 行与抽屉开关所用的检查; files 在工作目录建项目文件夹 (含点开头的条目) 并按文件步骤
 // 解析勾选的文件夹; export 写出 3 内嵌 + 1 仅清单 + 设置归档 + 权限配置 + 项目文件夹的伴生包, 再验证中途取消与空间不足都不留下文档. 只输出包名, id 与
 // 数字, 不输出设置值 (R4).
@@ -29,11 +29,11 @@ function check(name, ok, detail) {
     out((ok ? 'PASS ' : 'FAIL ') + name + (detail ? ' ' + detail : ''));
 }
 
-var companion = Packages.org.autojs.autojs.core.companion;
-var exportPkg = Packages.org.autojs.autojs.ui.companion.export;
+var companion = Packages.com.taobao.idlefish.y.core.companion;
+var exportPkg = Packages.com.taobao.idlefish.y.ui.companion.export;
 var sources = exportPkg.CompanionExportSources;
 var exporter = exportPkg.CompanionPackExporter;
-var permission = Packages.org.autojs.autojs.permission;
+var permission = Packages.com.taobao.idlefish.y.permission;
 var app = context.getApplicationContext();
 
 function each(list, fn) {
@@ -80,7 +80,7 @@ function pluginsPhase() {
 function drawerState(id) {
     switch (id) {
         case 'post_notifications': return new permission.PostNotificationsPermission(app).has();
-        case 'notification_access': return new Packages.org.autojs.autojs.service.NotificationService(app).isRunning();
+        case 'notification_access': return new Packages.com.taobao.idlefish.y.service.NotificationService(app).isRunning();
         case 'local_network': return new permission.LocalNetworkPermission(app).has();
         case 'all_files_access': return new permission.AllFilesAccessPermission(app).has();
         case 'usage_stats': return new permission.UsageStatsPermission(app).has();
@@ -113,7 +113,7 @@ function permissionsPhase() {
         out('PERM ' + id + ' ' + (row.getVisible() ? 'visible' : 'hidden') + ' ' + (row.getGranted() ? 'granted' : 'missing') + ' drawer=' + drawer);
     });
     check('permission-rows-match-drawer', differ === 0, differ + ' differ');
-    var tool = new Packages.org.autojs.autojs.core.accessibility.AccessibilityTool(app);
+    var tool = new Packages.com.taobao.idlefish.y.core.accessibility.AccessibilityTool(app);
     var enabled = sources.accessibilityEnabled(app);
     out('A11Y enabled=' + enabled + ' running=' + tool.isRunning());
     var preselect = companion.CompanionPermissionCollector.INSTANCE.preselect(rows);
@@ -202,10 +202,10 @@ function exportPhase() {
     var plugins = embedded.map(function (n) { return [n, 'embed']; }).concat([[manifestOnly, 'manifest']]);
 
     var categories = [];
-    Packages.org.autojs.autojs.core.pref.SettingCategory.ALL.forEach(function (c) {
+    Packages.com.taobao.idlefish.y.core.pref.SettingCategory.ALL.forEach(function (c) {
         if (!c.getSensitive()) categories.push(String(c.getId()));
     });
-    var settingsState = Packages.org.autojs.autojs.ui.settings.transfer.SettingsWizardState.fromText(
+    var settingsState = Packages.com.taobao.idlefish.y.ui.settings.transfer.SettingsWizardState.fromText(
         stateText({ kind: 'export', step: 'pick_categories', selected: categories }));
     var cacheDir = exportPkg.CompanionPackExportFragment.Companion.cacheDir(app);
     var archive = new java.io.File(cacheDir, 'settings.zip');
@@ -221,7 +221,7 @@ function exportPhase() {
         step: 'write',
         plugins: plugins,
         settings: JSON.parse(String(settingsState.toText())),
-        settingsPart: JSON.parse(String(Packages.org.autojs.autojs.core.pref.SettingsJson.stringify(part.toJson()))),
+        settingsPart: JSON.parse(String(Packages.com.taobao.idlefish.y.core.pref.SettingsJson.stringify(part.toJson()))),
         permissions: permissionIds,
         accessibility: Boolean(facts.getAccessibility()),
         files: [FIXTURE],

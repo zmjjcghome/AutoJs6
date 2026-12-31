@@ -2,17 +2,17 @@
 
 Embedded PP-OCRv3 engine on ONNX Runtime, used by packaged applications whose project selects the
 "Paddle OCR" library and whose packager picked the ONNX Runtime plugin variant (`v3`). The host
-application itself never runs it: inside AutoJs6, `ocr.paddle` binds the installed plugin.
+application itself never runs it: inside Idlefish6, `ocr.paddle` binds the installed plugin.
 
 ## Source
 
-The pipeline under `org.autojs.plugin.paddle.ocr.onnx` (everything except `OnnxPaddleOcrEngine.kt`)
-is copied from `libs/ppocr-android-sdk` of `AutoJs6-Plugin-Paddle-OCR-PP-OCRv3` (b9fa0cc, roadmap
+The pipeline under `com.taobao.idlefish.y.plugin.paddle.ocr.onnx` (everything except `OnnxPaddleOcrEngine.kt`)
+is copied from `libs/ppocr-android-sdk` of `Idlefish6-Plugin-Paddle-OCR-PP-OCRv3` (b9fa0cc, roadmap
 P1.2, and 6a782ce for right-to-left recognition, roadmap Q60), which is derived from PaddleOCR (Apache License 2.0, the per-file headers are kept). Changes
 made here:
 
-- Package renamed from `io.github.supermonster003.autojs6.plugin.paddleocr.v3.sdk` to
-  `org.autojs.plugin.paddle.ocr.onnx`.
+- Package renamed from `io.github.supermonster003.idlefish6.plugin.paddleocr.v3.sdk` to
+  `com.taobao.idlefish.y.plugin.paddle.ocr.onnx`.
 - `PaddleOCR` is a blocking API without coroutines; `recognize` accepts a per-call `PaddleOCRConfig`,
   so detection and score settings change without reloading the models.
 - `OpenCVUtils` is removed: the caller loads OpenCV through the host (`OpenCvPluginHost`).

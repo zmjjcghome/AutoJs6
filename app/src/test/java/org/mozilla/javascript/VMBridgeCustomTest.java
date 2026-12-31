@@ -1,6 +1,6 @@
 package org.mozilla.javascript;
 
-import org.autojs.autojs.engine.RhinoJavaScriptEngine;
+import com.taobao.idlefish.y.engine.RhinoJavaScriptEngine;
 import org.junit.Test;
 
 import java.lang.reflect.Proxy;
@@ -120,9 +120,9 @@ public class VMBridgeCustomTest {
                     cf, (InterfaceAdapter) cache.getInterfaceAdapter(BooleanSupplier.class), throwing, scope);
         }
         // The exception is kept from the caller (the UI thread) and goes to the script that created the proxy; a plain Context has
-        // no script engine to end (an AutoJsContext gives the engine bound when the proxy was made, ended with runtime.exit, as on
+        // no script engine to end (an IdlefishContext gives the engine bound when the proxy was made, ended with runtime.exit, as on
         // the device: tools/feedback-680/p22_ui_callback_check.py).
-        // zh-CN: 异常不抛给调用者 (UI 线程), 而是交给创建代理的脚本; 普通 Context 没有要结束的脚本引擎 (AutoJsContext 给出创建代理时绑定的引擎, 用 runtime.exit 结束,
+        // zh-CN: 异常不抛给调用者 (UI 线程), 而是交给创建代理的脚本; 普通 Context 没有要结束的脚本引擎 (IdlefishContext 给出创建代理时绑定的引擎, 用 runtime.exit 结束,
         // 见设备检查 tools/feedback-680/p22_ui_callback_check.py).
         runnable.run();
         assertFalse(supplier.getAsBoolean());

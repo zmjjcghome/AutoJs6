@@ -1,0 +1,87 @@
+package com.taobao.idlefish.y.ui.error
+
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
+import com.taobao.idlefish.y.HostUi
+import com.taobao.idlefish.y.runtime.api.modules.util.VersionCodesInfo.briefOfCurrentVersionInt
+import com.taobao.idlefish.y.ui.BaseActivity
+import com.taobao.idlefish.y.util.ClipboardUtils
+import com.taobao.idlefish.y.util.IntentUtils.startSafely
+import com.taobao.idlefish.y.util.ViewUtils
+import com.taobao.idlefish.y.BuildConfig
+import com.taobao.idlefish.y.R
+import com.taobao.idlefish.y.databinding.ActivityErrorReportBinding
+
+/**
+ * Created by Stardust on Feb 2, 2017.
+ * Transformed by SuperMonster003 on Jan 20, 2026.
+ */
+class CrashReportActivity : BaseActivity() {
+
+    private val mOnBackPressedCallback = object : OnBackPressedCallback(true) {
+
+        // override fun onBackPressed() = exit()
+
+        override fun handleOnBackPressed() {
+            exit()
+        }
+    }
+
+    private lateinit var crashMessage: String
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val msg = buildString {
+            appendLine("${getString(R.string.app_name)} ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+            appendLine(briefOfCurrentVersionInt(true))
+            intent.getStringExtra("message")?.let { appendLine().appendLine(it.trimEnd()) }
+            intent.getStringExtra("error")?.let { appendLine().appendLine(it.trimEnd()) }
+        }.also { crashMessage = it }
+
+        val binding = ActivityErrorReportBinding.inflate(layoutInflater).also {
+            setContentView(it.root)
+            it.toolbar.apply {
+                title = getString(R.string.text_app_crashed)
+                setSupportActionBar(this)
+            }
+            supportActionBar?.setHomeButtonEnabled(false)
+        }
+
+        val textView = binding.errorMessage.apply { text = msg }
+
+        val textSizeScaleDetector = ViewUtils.TextSizeScaleDetector(this, textView)
+
+        binding.errorMessageContainer.setOnTouchListener { _, event ->
+            when (event.pointerCount) {
+                2 -> false.also { textSizeScaleDetector.onTouchEvent(event) }
+                else -> super.onTouchEvent(event)
+            }
+        }
+
+        binding.copy.setOnClickListener { copy() }
+        binding.restart.setOnClickListener { restart() }
+        binding.exit.setOnClickListener { exit() }
+
+        onBackPressedDispatcher.addCallback(this, mOnBackPressedCallback)
+    }
+
+    private fun copy() = ClipboardUtils.setClip(this, crashMessage)
+
+    private fun exit() = finishAffinity()
+
+    private fun restart() {
+        val intent = packageManager.getLaunchIntentForPackage(packageName)?.apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        } ?: Intent(this, HostUi.delegate.homeActivity).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        }
+        intent.startSafely(this)
+        exit()
+    }
+
+}
+

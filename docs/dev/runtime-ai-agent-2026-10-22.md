@@ -6,7 +6,7 @@ This batch extends the native `ai.agent` API to Node.js, Node.js Workers and Bun
 
 - The nine registered roots are `run`, `create`, `get`, `list`, `catalog`, `presets`, `status`, `context` and `result`.
 - `AgentRun` provides `on`, `once`, `off`, `respond`, `confirm`, `cancel` and asynchronous `join`, plus task metadata and a shared result Promise. `run` and `get` return Promises. A `join` timeout does not cancel its task.
-- `hasAccess`, `requestAccess` and `close` are portable runtime lifecycle helpers. Node uses `require('ai')`, `autojs6:ai` or explicit `$autojs.ai`; Bun uses `host.ai.agent`.
+- `hasAccess`, `requestAccess` and `close` are portable runtime lifecycle helpers. Node uses `require('ai')`, `idlefish6:ai` or explicit `$idlefish.ai`; Bun uses `host.ai.agent`.
 - Node requires `ai.agent`; the existing `ai` permission does not imply it. Bun requires the separate default-off `agent.control` grant, independent of `ai.control`.
 - Registered Node/Bun scripts and Node Workers use the actual execution context for `context` and `result`. They cannot report a result for an unrelated script execution. The last explicit report wins.
 
@@ -14,7 +14,7 @@ The bridge reuses the native Agent registry, argument validation, model loop, to
 
 ## Packaged applications
 
-Independently signed generated applications delegate Agent operations to the installed original AutoJs6 application. 3-Stove Agent retains its existing protected service and its dependency on the original host's model/device brokers.
+Independently signed generated applications delegate Agent operations to the installed original Idlefish6 application. 3-Stove Agent retains its existing protected service and its dependency on the original host's model/device brokers.
 
 The original host exposes a normal-permission entry point with explicit per-application consent. Identity includes package, UID, first-install time and current signers. Task access is scoped to the application's own persisted task IDs. The Plugin Center provides permission management. Revocation or an installation identity change cancels owned active tasks, including detached tasks. These installation-bound records are excluded from settings import/export.
 
@@ -61,17 +61,17 @@ All APK builds and the Runtime Kit export are complete. Each APK has an immutabl
 
 | Component | APK version | Source commit | SHA-256 prefix |
 | --- | --- | --- | --- |
-| AutoJs6 host | 6.8.0 / 5850 | `28d7849da2575b1e2e70509b939da723c7de7eca` | `bd47f56b5e095d9e` |
+| Idlefish6 host | 6.8.0 / 5850 | `28d7849da2575b1e2e70509b939da723c7de7eca` | `bd47f56b5e095d9e` |
 | Node Runtime (release) | 1.32.0 / 292 | `aebca6e33b87eda064df5f6b6e0fbb114a565d00` | `e8519798af0c78a5` |
 | Bun Runtime | 0.21.0 / 296 | `8bf0350cd60d5dbca75e8a0dacd9f328e7a9afb8` | `19b38b6998ce6744` |
 | 3-Stove Agent | 1.3.0 / 426 | `56f2a0bd25837d29e893617ae4b06864e271f467` | `af165761bac64d0a` |
 | Ace Editor | 2.42.0 / 328 | `0cbcb3cbaa0db4f248e862d600cd4b3e94b2bacc` | `b22c58a313c86940` |
 | Offline Docs | 6.8.40 / 203 | `be470badfd05afbeeb166ac20c53b492b84ea791` | `18ffd2ad052d7337` |
-| APK Builder Template | 1.2.26+autojs6-6.8.0 / 585001 | `46255752095efb717e699ee847213733e18634f1` | `f602a387af137dbb` |
+| APK Builder Template | 1.2.26+idlefish6-6.8.0 / 585001 | `46255752095efb717e699ee847213733e18634f1` | `f602a387af137dbb` |
 
 Builder's repository version is 1.2.26 / build 111, with per-host sequence 1 and Android versionCode 585001. Documentation revision 165 and its generated source provenance are committed at `6e32472102e7bab59f25f85685173f40e3920ec6`. This integrates the parallel committed class-loading and image-clone lifecycle notes; the original Agent documentation checkpoint was revision 164. Offline build 203 was regenerated from this clean merged source and passed both debug/release packaged-content verification. TypeScript Declarations 4.80.0 is committed at `c5995a3b47ba69263a55d4fa90f67a2e402d2ec0`.
 
-The retained arm64 Kit is `autojs6-runtime-v6.8.0+5850-28d7849da2575b1e2e70509b939da723c7de7eca-arm64-v8a`. It is stored in the Builder repository under `.bak/runtime-ai-agent-20261022/kit-5850`. Its template SHA-256 is `df0ce254b67fecdbc635841d835b9225676d2aafdbc27e18620a5bba09b0f0b4`. A first export with the default `local` source marker was rejected before packaging; the accepted export explicitly supplies its frozen source SHA.
+The retained arm64 Kit is `idlefish6-runtime-v6.8.0+5850-28d7849da2575b1e2e70509b939da723c7de7eca-arm64-v8a`. It is stored in the Builder repository under `.bak/runtime-ai-agent-20261022/kit-5850`. Its template SHA-256 is `df0ce254b67fecdbc635841d835b9225676d2aafdbc27e18620a5bba09b0f0b4`. A first export with the default `local` source marker was rejected before packaging; the accepted export explicitly supplies its frozen source SHA.
 
 The unchanged AI provider is 1.5.0 / build 299, source `687d52c3d7ffe1f28678ef4f8f746ed2cdce1510`, reused from the prior immutable AI core evidence.
 
@@ -105,7 +105,7 @@ All commits and artifacts are local. Nothing has been pushed, tagged or publishe
 
 The isolated host merges the parallel committed memory, settings and related host work. The static-reference conflict retains both Agent ownership entries and the newer existing UI-resource release explanations. The main-source build counter is recalibrated to 4,283 with the existing offset 1,652 (versionCode 5,935); this is integration metadata, not the version of the physically accepted APK. Device acceptance and the retained Builder Kit remain bound to production source `28d7849d`, host 5,850. A future APK rebuilt from the integrated main source is a different artifact.
 
-Primary working drafts are preserved independently from the Git index. Documentation integration preserves the existing `api/flow.md` working-file state. Detailed parent commits, scoped paths and preservation checks are recorded in `integration-AutoJs6.json` and `integration-AutoJs6-Documentation.json` under the evidence directory.
+Primary working drafts are preserved independently from the Git index. Documentation integration preserves the existing `api/flow.md` working-file state. Detailed parent commits, scoped paths and preservation checks are recorded in `integration-Idlefish6.json` and `integration-Idlefish6-Documentation.json` under the evidence directory.
 
 The merged host source `ec666d24ae7d886c680ad979c59665cd6ac86191` passes a focused JVM integration run: 145 cases across 27 classes, 144 passed and one skipped, zero failures/errors. It covers Agent, Node bridge and the static-reference guard. Main/test compilation and tests took 494.7 seconds with the two-processor/one-worker policy. The only working change during this build was this report; production and test inputs remained unchanged. The merged Agent API gate passes all nine roots, seven run methods and three helpers. These integration checks are reported separately from the complete frozen-source JVM totals and physical APK acceptance.
 

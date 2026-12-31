@@ -1,12 +1,12 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
     kotlin("plugin.parcelize")
 }
 
 android {
-    namespace = "org.autojs.plugin.mlkit.barcode.api"
+    namespace = "com.taobao.idlefish.y.plugin.mlkit.barcode.api"
 
     compileSdk = versions.sdkVersionCompile
 

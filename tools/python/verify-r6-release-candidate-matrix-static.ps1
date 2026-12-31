@@ -9,11 +9,11 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $files = [ordered]@{
     Runner = Join-Path $PSScriptRoot 'run-r6-release-candidate-matrix.ps1'
-    RelayService = Join-Path $repoRoot 'test-apps/python-runtime-api-consumer/src/main/java/org/autojs/plugin/python/runtime/consumer/SessionRelayProbeService.kt'
-    ConsumerTest = Join-Path $repoRoot 'test-apps/python-runtime-api-consumer/src/androidTest/java/org/autojs/plugin/python/runtime/consumer/PythonRuntimeSameSignerDifferentUidAndroidTest.kt'
+    RelayService = Join-Path $repoRoot 'test-apps/python-runtime-api-consumer/src/main/java/com/taobao/idlefish/y/plugin/python/runtime/consumer/SessionRelayProbeService.kt'
+    ConsumerTest = Join-Path $repoRoot 'test-apps/python-runtime-api-consumer/src/androidTest/java/com/taobao/idlefish/y/plugin/python/runtime/consumer/PythonRuntimeSameSignerDifferentUidAndroidTest.kt'
     ConsumerManifest = Join-Path $repoRoot 'test-apps/python-runtime-api-consumer/src/main/AndroidManifest.xml'
-    AvailabilityTest = Join-Path $repoRoot 'app/src/androidTest/java/org/autojs/autojs/core/plugin/python/PythonRuntimeR6ProviderAvailabilityInstrumentationTest.kt'
-    RelayTest = Join-Path $repoRoot 'app/src/androidTest/java/org/autojs/autojs/core/plugin/python/PythonRuntimeR6SessionRelayInstrumentationTest.kt'
+    AvailabilityTest = Join-Path $repoRoot 'app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/python/PythonRuntimeR6ProviderAvailabilityInstrumentationTest.kt'
+    RelayTest = Join-Path $repoRoot 'app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/python/PythonRuntimeR6SessionRelayInstrumentationTest.kt'
 }
 foreach ($entry in $files.GetEnumerator()) {
     if (-not (Test-Path -LiteralPath $entry.Value -PathType Leaf)) {
@@ -63,7 +63,7 @@ foreach ($contract in @(
     '[string] $BaselinePluginSha256',
     '[string] $CandidatePluginSha256',
     '[switch] $ConfirmDeviceMutation',
-    'Global\AutoJs6PythonR6P3_',
+    'Global\Idlefish6PythonR6P3_',
     ').IsReadOnly = $true',
     "'PARTIAL_DIAGNOSTIC'",
     "'BLOCKED'",
@@ -187,7 +187,7 @@ $relayServiceNode = $manifest.SelectSingleNode(
 if (
     $null -eq $relayServiceNode -or
     $relayServiceNode.GetAttribute('exported', $namespace.LookupNamespace('android')) -cne 'true' -or
-    $relayServiceNode.GetAttribute('permission', $namespace.LookupNamespace('android')) -cne 'org.autojs.permission.PLUGIN' -or
+    $relayServiceNode.GetAttribute('permission', $namespace.LookupNamespace('android')) -cne 'com.taobao.idlefish.y.permission.PLUGIN' -or
     $relayServiceNode.GetAttribute('process', $namespace.LookupNamespace('android')) -cne ':session_relay_probe'
 ) {
     $violations.Add('consumer manifest does not expose the exact signature-protected isolated relay fixture')

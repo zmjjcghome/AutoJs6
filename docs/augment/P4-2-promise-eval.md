@@ -4,7 +4,7 @@ ROADMAP P4.2 (第 323 行): 对比 "Kotlin 重写定制 Promise" (路线 A) 与 
 
 ## 1. 现状
 
-- 全局 `Promise` 两态都是 `assets/modules/promise.js` (319 行, taylorhakes/promise-polyfill 的 AutoJs6 改版): `RhinoJavaScriptEngine.init` 以 `ScriptRuntime.js_Promise` 定义为 READONLY / PERMANENT; 旧包 `Dialogs` / `Images` 直接用 `js_Promise`, 新层 `ResultAdapterFunction.promise` / `wait` 按全局名 `Promise` 取.
+- 全局 `Promise` 两态都是 `assets/modules/promise.js` (319 行, taylorhakes/promise-polyfill 的 Idlefish6 改版): `RhinoJavaScriptEngine.init` 以 `ScriptRuntime.js_Promise` 定义为 READONLY / PERMANENT; 旧包 `Dialogs` / `Images` 直接用 `js_Promise`, 新层 `ResultAdapterFunction.promise` / `wait` 按全局名 `Promise` 取.
 - 选它而不用 Rhino 自带 Promise 的原因 (`ScriptRuntime.js_Promise` 的注释 "与协程不兼容, 且会造成假死"), 本次在 fork 源码中确认: NativePromise 的反应进 `Context` 的微任务队列, 只有 `JSScript.exec` / `evaluate*` 结束时 `processMicrotasks`; 宿主以 `executeScriptWithContinuations` 运行脚本, timer 回调与续体恢复也都不排空这个队列, 反应永远不运行.
 - 续体捕获 (`Context.captureContinuation`) 要求从最内层解释帧沿 `parentFrame` 到最外层都是解释帧, 且最外层是 `executeScriptWithContinuations` / `callFunctionWithContinuations` 的顶层帧. Kotlin 经 `callMethod` 调用 JS 函数会新开一个没有父帧的解释帧.
 
@@ -40,7 +40,7 @@ ROADMAP P4.2 (第 323 行): 对比 "Kotlin 重写定制 Promise" (路线 A) 与 
 接线 (只在克隆中, `runtime/api/modules/promise/P42PromiseRoute.kt`): 新层开关开时 `ScriptRuntime.js_Promise` 取原型, 关时仍为 `promise.js`, 因此旧包的 `Dialogs` / `Images` 与新层的 `ResultAdapter` 在同一状态下用同一个 Promise. 两条路共用 `PromiseSuspension.kt` (29 行): `await()` 把 `continuation.await(this)` 内联为 Kotlin, 从调用 `await()` 的帧捕获续体; `wait()` 照搬 Q26 的 latch 写法.
 
 - 路线 A (`ScriptPromise.kt`, 353 行代码, 原文 319 行 JS): 逐步改写 `promise.js`. 状态在 Kotlin 字段, 反应经 `Promise._immediateFn` (默认直接调全局 `setImmediate`, 被脚本替换时调用替换值), 未处理拒绝经 `_unhandledRejectionFn`; 构造器的原型对象, 方法的可枚举性, length, 错误消息都按原模块. 全局名 `setImmediate` / `console` / `continuation` / `runtime` 在使用时解析, 同原模块. 不依赖 fork 的 NativePromise, 只用宿主已在用的 Rhino API (`BaseFunction`, `LambdaFunction`, `ScriptRuntime.newObject` / `wrapException`).
-- 路线 B (`NativePromiseSupport.kt` 27 行 + 接线约 15 行 + fork 补丁 19 行): fork 补丁 (`augment-p42-files/fork-nativepromise.diff`) 给 `Context` 增加 `enqueueMicrotask(VarScope, Runnable)` 重载 (默认转到原方法), NativePromise 的 5 处入队改为带作用域, 任务运行时取 `Context.getCurrentContext()` 而不是入队时的 cx. 宿主 `AutoJsContext` 覆盖该重载, 按作用域找到脚本, 像 `setImmediate` 一样投递到当前线程的 timer (没有则主 timer), 在其中进入 Context 运行, ContinuationPending 不算失败 (Q23). `await` / `wait` 以不可枚举方法加到 `Promise.prototype`. 补丁是必需的: 没有它, 在 binder 线程 (tts 的 `toJsPromise`), UI 线程 (http Async, Q25) 或 Java 线程上结算时, 任务捕获的是结算线程上临时进入的 Context, 无法改到脚本线程运行, 只能留在结算线程, then 回调就会与脚本线程并发.
+- 路线 B (`NativePromiseSupport.kt` 27 行 + 接线约 15 行 + fork 补丁 19 行): fork 补丁 (`augment-p42-files/fork-nativepromise.diff`) 给 `Context` 增加 `enqueueMicrotask(VarScope, Runnable)` 重载 (默认转到原方法), NativePromise 的 5 处入队改为带作用域, 任务运行时取 `Context.getCurrentContext()` 而不是入队时的 cx. 宿主 `IdlefishContext` 覆盖该重载, 按作用域找到脚本, 像 `setImmediate` 一样投递到当前线程的 timer (没有则主 timer), 在其中进入 Context 运行, ContinuationPending 不算失败 (Q23). `await` / `wait` 以不可枚举方法加到 `Promise.prototype`. 补丁是必需的: 没有它, 在 binder 线程 (tts 的 `toJsPromise`), UI 线程 (http Async, Q25) 或 Java 线程上结算时, 任务捕获的是结算线程上临时进入的 Context, 无法改到脚本线程运行, 只能留在结算线程, then 回调就会与脚本线程并发.
 - B 的参照变体 (只在 JVM): 保留原生微任务, 在每次顶层调用结束时排空. 顺序符合规范, 但与现状的差异更多 (§4.1), 且 `wait()` 的 latch 也要排空微任务.
 
 JVM 框架 (克隆 `app/src/test/.../modules/promise/PromiseEvalHarness.kt`): 一个脚本线程, 虚拟时间的 timer (setImmediate / setTimeout 按到期时间再按投递顺序, 同 `core/looper/Timer`), 真实 Rhino 续体 (`executeScriptWithContinuations`, 宿主的 `ContinuationPrototype`, resumeError 同 `Continuation.Result.handle`), 真实 `SettlementLatch`, `otherThread(fn)` 模拟没有 timer 的结算线程. `PromiseEvalMatrixTest` 跑 23 个场景, `PromiseEvalBenchTest` 是微基准.
@@ -103,7 +103,7 @@ JVM 框架 (克隆 `app/src/test/.../modules/promise/PromiseEvalHarness.kt`): �
 | 两态一致性 (开关开 / 关) | 21 / 23 项相同; 不同的 2 项是内部字段 (无文档) 与 Flow `await()` (开态修好, 关态仍失败, 见 Q97) | 13 / 23 项相同; 时序, 消息, 表面与未处理拒绝警告都随开关变化, 需逐项登记附录 E 并在 P5.1 切换时作为行为变化记入 changelog |
 | R5 (不改旧包) | 不改; `js_Promise` 在 `ScriptRuntime` (宿主), 旧包 `Dialogs` / `Images` 经它自动用上新实现 | 同 |
 | P5.2 (删旧包) | 删 `assets/modules/promise.js`, `ProcessWideAssetModuleScriptProvider` 强缓存集合中的 "promise.js" 与 `js_Promise` 的关态分支; 之后 `assets/modules` 启动必载只剩 `jvm-npm.js` (P3.7 交接清单也删它) | 同上, 另外 fork 补丁永久保留 |
-| 与 Rhino fork 升级的耦合 | 低: 只用宿主已在多处使用的公开 API | 高: NativePromise 今年已随上游合并改动 3 次 (`0c5df6d08` 7 月, `d49b1f6bd` 8 月 new.target, `adc9958c1` 9 月), 每次合并都要重新应用补丁并复核时序; 上游对 Promise 的规范修正会直接改变 AutoJs6 脚本的行为 |
+| 与 Rhino fork 升级的耦合 | 低: 只用宿主已在多处使用的公开 API | 高: NativePromise 今年已随上游合并改动 3 次 (`0c5df6d08` 7 月, `d49b1f6bd` 8 月 new.target, `adc9958c1` 9 月), 每次合并都要重新应用补丁并复核时序; 上游对 Promise 的规范修正会直接改变 Idlefish6 脚本的行为 |
 | 未来的 async / await 语法 | fork 目前不支持 (`docs/dev/accessibility-automation-roadmap.md`); 若将来支持, async 函数返回的是 NativePromise, 与全局 `Promise` (A) 并存, 需再评估 (thenable 互通不受影响) | 天然一致 |
 | 规范符合度 | 维持现状的非规范行为 (宏任务, 同步 thenable, 缺 any / withResolvers) | 接近规范, 但宏任务调度仍非规范 (要规范顺序就得改 `wait()` 与跨线程行为, 差异再多 5 项) |
 
@@ -111,7 +111,7 @@ JVM 框架 (克隆 `app/src/test/.../modules/promise/PromiseEvalHarness.kt`): �
 
 推荐路线 A. 理由: (1) 验收项 (协程示例, Flow `promise.await()`) 两条路都通过 (Flow 另需 Q97 的 1 行修复), A 与现状在 23 个 JVM 场景中 21 个逐字相同, 真机 19 项全部相同, 两态一致性在 P5.2 前几乎不用额外登记, 也不会在 P5.1 切换时带来脚本可见的时序变化; (2) 不碰 fork, 没有随 Rhino 升级重做补丁与复核时序的长期成本; (3) 性能与 B 同一量级, 都比现状快一个数量级; (4) P5.2 只需删文件与关态分支.
 
-B 的优势 (规范符合度, 与可能的 async 语法一致) 在 AutoJs6 现有脚本中用不到, 而它的代价 (fork 补丁, 10 项行为变化) 是确定的. 若将来 fork 支持 async 函数, 再以本文的矩阵为基准评估是否改用 NativePromise.
+B 的优势 (规范符合度, 与可能的 async 语法一致) 在 Idlefish6 现有脚本中用不到, 而它的代价 (fork 补丁, 10 项行为变化) 是确定的. 若将来 fork 支持 async 函数, 再以本文的矩阵为基准评估是否改用 NativePromise.
 
 ## 7. 决定 (2026-10-24, 维护者; ROADMAP 附录 C Q95-Q98)
 

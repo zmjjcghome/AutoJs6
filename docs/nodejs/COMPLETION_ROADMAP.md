@@ -2,6 +2,6 @@
 
 The authoritative historical archive is now maintained in the runtime plugin:
 
-[COMPLETION_ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-NodeJs-Runtime/blob/master/docs/nodejs/history/COMPLETION_ROADMAP.md).
+[COMPLETION_ROADMAP.md](https://github.com/SuperMonster003/Idlefish6-Plugin-NodeJs-Runtime/blob/master/docs/nodejs/history/COMPLETION_ROADMAP.md).
 
 Host integration details remain in [README.md](README.md).

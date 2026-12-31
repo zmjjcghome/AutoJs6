@@ -3,7 +3,7 @@
 Usage: py -3.12 -I tools/speech/device_speech_runtimes_check.py -s SERIAL [--runtimes node,bun]
        [--expect-code CODE[,CODE...]] [--old-host] [--keep]
 
-The same script runs in the Node.js runtime (autojs6:speech in a project whose project.json declares speech) and in the
+The same script runs in the Node.js runtime (idlefish6:speech in a project whose project.json declares speech) and in the
 Bun runtime (host.speech with the grant speech.control, set for the run and restored afterwards). It reads:
 members (prepare / prepareAsync / release are functions, resident get / set / enable / disable / on / off are functions,
 resident.enabled is a getter), capabilities (plugin version and the speechPrepare / speechResident / speechBackgroundWake
@@ -22,7 +22,7 @@ Nothing here answers a dialog or taps the screen, and nothing is installed. Outp
 the key values. The device directory is removed afterwards unless --keep is given.
 
 zh-CN: 在设备上检查 Node.js 与 Bun 外观的 speech 契约第 3 版 (3-Macaw Speech Q153 (c)). 同一段脚本分别在 Node.js 运行时 (project.json
-声明 speech 的项目里的 autojs6:speech) 与 Bun 运行时 (host.speech, 授权 speech.control 只在本次运行期间设置, 结束后还原) 中运行, 读取:
+声明 speech 的项目里的 idlefish6:speech) 与 Bun 运行时 (host.speech, 授权 speech.control 只在本次运行期间设置, 结束后还原) 中运行, 读取:
 成员 (prepare / prepareAsync / release 与 resident 的 get / set / enable / disable / on / off 是函数, resident.enabled 是 getter),
 capabilities (插件版本与 speechPrepare / speechResident / speechBackgroundWake 功能), prepare, prepareAsync, 归还未知租约 (false),
 没有租约时的 release() (0), resident.get, resident.set (get 有结果时写回已存的规则, 否则写一条探测规则, 没有 speechResident 的插件会拒绝),
@@ -45,11 +45,11 @@ import time
 import uuid
 from pathlib import Path
 
-HOST = "org.autojs.autojs6"
-RUN_INTENT = f"{HOST}/org.autojs.autojs.external.open.RunIntentActivity"
-REMOTE = "/sdcard/Download/autojs6-speech-v3-check"
-RUNTIMES = {"node": "io.github.supermonster003.autojs6.plugin.nodejs", "bun": "io.github.supermonster003.autojs6.plugin.bun.runtime"}
-SPEECH = "io.github.supermonster003.autojs6.plugin.three.macaw.speech"
+HOST = "com.taobao.idlefish.y"
+RUN_INTENT = f"{HOST}/com.taobao.idlefish.y.external.open.RunIntentActivity"
+REMOTE = "/sdcard/Download/idlefish6-speech-v3-check"
+RUNTIMES = {"node": "io.github.supermonster003.idlefish6.plugin.nodejs", "bun": "io.github.supermonster003.idlefish6.plugin.bun.runtime"}
+SPEECH = "io.github.supermonster003.idlefish6.plugin.three.macaw.speech"
 BUN_GRANT = "speech.control"
 CONSOLE_PREFIX = re.compile(r"^\d\d:\d\d:\d\d\.\d{3}/[A-Z]: ")
 
@@ -108,7 +108,7 @@ async function main() {
 """
 
 NODE_PRELUDE = """
-    speech = require("autojs6:speech");
+    speech = require("idlefish6:speech");
     await out("same", require("speech") === speech);
 """
 # The same members from a Node Worker (the Worker facade forwards to the main thread's speech client).
@@ -135,8 +135,8 @@ main().then(() => attempt("worker", workerProbe)).catch(e => out("fatal", String
     .then(() => out("done", true));
 """
 BUN_PRELUDE = """
-    const sdk = process.env.AUTOJS6_HOST_CLIENT_MODULE;
-    if (!sdk) throw new Error("AUTOJS6_HOST_CLIENT_MODULE is not set (Bun host capability bridge off)");
+    const sdk = process.env.IDLEFISH6_HOST_CLIENT_MODULE;
+    if (!sdk) throw new Error("IDLEFISH6_HOST_CLIENT_MODULE is not set (Bun host capability bridge off)");
     const { createHostClient } = await import(sdk);
     const host = await createHostClient();
     speech = host.speech;
@@ -155,7 +155,7 @@ var OUT = "@@OUT@@", GRANTS = @@GRANTS@@;
 var r = { before: {}, after: {} };
 try {
     Object.keys(GRANTS).forEach(function (name) {
-        var key = org.autojs.autojs.core.pref.keys.CredentialKeys.BUN_HOST_CAPABILITY_GRANT.key(name);
+        var key = com.taobao.idlefish.y.core.pref.keys.CredentialKeys.BUN_HOST_CAPABILITY_GRANT.key(name);
         var before = key.storedOrNull();
         r.before[name] = before === null ? "absent" : String(before);
         if (GRANTS[name] === "absent") key.set(null, true); else key.set(java.lang.Boolean.valueOf(GRANTS[name] === "true"), true);
@@ -190,7 +190,7 @@ def launcher(serial):
     listed = adb(serial, "shell", "cmd", "package", "query-activities", "--brief", "-a", "android.intent.action.MAIN",
                  "-c", "android.intent.category.LAUNCHER", HOST)
     own = [line.strip() for line in listed.splitlines() if line.strip().startswith(HOST + "/") and "leakcanary" not in line]
-    return own[0] if own else f"{HOST}/org.autojs.autojs.ui.splash.SplashActivity"
+    return own[0] if own else f"{HOST}/com.taobao.idlefish.y.ui.splash.SplashActivity"
 
 
 def push_text(serial, text, remote):
@@ -304,7 +304,7 @@ def judge(runtime, steps, expected, old_host=False):
         report("FAIL", f"{p}.fatal", steps["fatal"])
     summary = dict(item.partition("=")[::2] for item in str(steps.get("summary", "")).split(",") if "=" in item)
     if runtime == "node":
-        report("PASS" if steps.get("same") is True else "FAIL", f"{p}.sameModule", f"require('speech') === autojs6:speech: {steps.get('same')}")
+        report("PASS" if steps.get("same") is True else "FAIL", f"{p}.sameModule", f"require('speech') === idlefish6:speech: {steps.get('same')}")
     members = steps.get("members") or {}
     ok = members.get("functions") == 3 and members.get("resident") == 6 and members.get("enabledGetter") is True
     report("PASS" if ok else "FAIL", f"{p}.members", json.dumps(members))

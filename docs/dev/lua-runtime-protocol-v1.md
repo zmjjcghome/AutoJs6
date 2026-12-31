@@ -32,10 +32,10 @@ slots or language versions.
 | Initial plugin variant | `puc-lua54` | Independently released PUC Lua 5.4 provider variant |
 | Runtime provider ID | Provider-defined stable ID | Pinned implementation identity, never an Android trust authority |
 | Host engine | `lua` | `LuaScriptSource` engine key |
-| INFO action | `org.autojs.plugin.INFO` | Common plugin metadata service |
-| Runtime action | `org.autojs.plugin.lua.RUNTIME` | Runtime service discovery action |
+| INFO action | `com.taobao.idlefish.y.plugin.INFO` | Common plugin metadata service |
+| Runtime action | `com.taobao.idlefish.y.plugin.lua.RUNTIME` | Runtime service discovery action |
 | Runtime slot | `lua54` | PUC Lua 5.4 semantic/bytecode slot |
-| API package | `org.autojs.plugin.lua.runtime.api` | Public AIDL and wire API |
+| API package | `com.taobao.idlefish.y.plugin.lua.runtime.api` | Public AIDL and wire API |
 
 Discovery reads the common INFO service and the Lua runtime service. After a
 candidate is selected, binding uses an explicit component. A service must
@@ -241,7 +241,7 @@ the host never scans the entry's ordinary parent directory.
 
 The preview contract admits at most 64 directory entries, 16 modules, 64 KiB
 per module, and 256 KiB across all module sources. Names are case-sensitive
-ASCII identifiers matching `[A-Za-z_][A-Za-z0-9_]{0,63}`. `autojs` is reserved,
+ASCII identifiers matching `[A-Za-z_][A-Za-z0-9_]{0,63}`. `idlefish` is reserved,
 subdirectories are not admitted, symbolic-link/path escapes are rejected, and
 every source must be strict UTF-8 text. The host freezes bytes and SHA-256
 before session creation; later filesystem changes cannot alter that execution.
@@ -278,7 +278,7 @@ RootAutomator. A busy provider returns `BUSY`; V1 has no hidden execution queue.
 ## Native Provider Requirements
 
 The production provider belongs in the independent sibling repository
-`AutoJs6-Plugin-Lua-Runtime`. Its initial `lua54` provider uses a bounded custom
+`Idlefish6-Plugin-Lua-Runtime`. Its initial `lua54` provider uses a bounded custom
 allocator, periodic cancellation/deadline hooks, protected execution, a single
 serialized worker per `lua_State`, and an explicitly selected standard-library
 set. Unrestricted `io`, `os.execute`, `debug`, dynamic C modules, `loadlib`, and

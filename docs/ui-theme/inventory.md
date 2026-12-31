@@ -3,7 +3,7 @@
 - 盘点: 2026-11-21, 子会话 ui-theme-p0-inventory (local_88eab795-a435-476d-9f38-a4e6d2110ef3); 只读代码, 没有构建.
 - 基线: 宿主 `master@7214bacfb`, `VERSION_NAME=6.8.1`, `VERSION_BUILD=6642`; 源集布局是 inrt-slim P4.3 - P4.5 (2026-11-20) 之后的布局. inrt-slim 的 P6 还在搬文件, 路径以后会变, 以类名为准.
 - 口径: 宿主 appRelease 的合并清单 (直接读 `app/src/main`, `app/src/app` 两份源清单; `app/src/target37` 没有 Activity), debug 专用的探针页单列.
-- 路径缩写: 表格里的路径相对 `org/autojs/autojs/`, 源集一栏写 main (两个风味共用) / app (宿主专用) / appDebug / debug; `~.` = `org.autojs.autojs.`.
+- 路径缩写: 表格里的路径相对 `com/taobao/idlefish/y/`, 源集一栏写 main (两个风味共用) / app (宿主专用) / appDebug / debug; `~.` = `com.taobao.idlefish.y.`.
 - 用途: Q17 (核心集清单) 的依据; P3 / P7 的分组与范围; P3 / P7 每条验收时逐项核对的操作清单 (第 4.3 节).
 
 ## 1. 结论
@@ -22,7 +22,7 @@
 - 对话框调用点: 源码 (去掉注释) 里 `MaterialDialog.Builder(` 与其子类构造表达式的个数, 不计类声明与 `super` 调用. 子类 (2026-11-21 用 grep 核对): `AppLevelThemeDialogBuilder`, `CircularMenuOperationDialogBuilder`, `JsDialogBuilder`, `BlockedMaterialDialog.Builder`, `InspectorDialogBuilder`, `WindowSwitchingDialog`, `NotAskAgainDialog.Builder`, `ThemeColorMaterialDialog.Builder`, `FragmentHostMaterialDialog.Builder`, `CommonMarkdownView.DialogBuilder`, `ClassSearchDialogBuilder`, `CodeEvaluateDialogBuilder`, `FindOrReplaceDialogBuilder`, `TextSizeSettingDialogBuilder`, `FileChooserDialogBuilder`, `ScheduledRestartSettingsDialogBuilder`, `WorkingDirectoryDialogBuilder`, `ThemeColorMaterialDialogBuilder`, 以及 `UpdateChecker` 里的 `Pending` / `Prompt` / `Update`. 包装类 (例如 `EditorThresholdDialogBuilder`, `RetentionLimitDialogBuilder`) 不是子类, 它们内部的 `MaterialDialog.Builder(` 计在包装类所在文件.
 - 分组 (第 9 节): 每个源文件按路径规则归入唯一的组 (先匹配的优先), 所以各组文件互不重叠; 对话框数是组内文件的合计.
 - 页面归属: 在组内按类名引用 (含布局 XML 与 preference XML 里写的类) 做多源最短路, 每个文件归最近的页面; 与两个以上页面等距的记为 "组内共用", 页面引用图到不了的 (经反射, 登记表或清单接入) 记为 "不可达". 页面一栏的对话框数只计归属本页的文件; 组的合计以第 9 节的表为准.
-- 布局: 页面文件里的 `R.layout.*` 与 ViewBinding 类名对应的布局, 含 `<include>`; 自有控件是这些布局里 `org.autojs.*` 的控件 (不含 androidx 与 Material 控件).
+- 布局: 页面文件里的 `R.layout.*` 与 ViewBinding 类名对应的布局, 含 `<include>`; 自有控件是这些布局里 `com.taobao.idlefish.y.*` 的控件 (不含 androidx 与 Material 控件).
 - 设备测试: `app/src/androidTest` 与 `app/src/androidTestApp` 中引用该页类或其独占文件中的类 (全名, 或同包的简单类名) 的测试文件; 只表示 "改这一页时要跑", 不表示测试覆盖了该页的界面.
 - 统计脚本只在会话的临时目录里运行过, 没有入库; 数字可以按上述口径用 grep 复核. 盘点的时间点之后新增的页面与对话框, 由 P3 / P7 各条开工时补进本文件.
 
@@ -68,20 +68,20 @@
 
 #### P3.1 主页框架, 抽屉与首次启动向导
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.ui.main.MainActivity` | app | `ui/main/MainActivity.kt` (4 个文件, 947 行) | AppTheme.FullScreen | activity_main, item_floating_action_menu | 0 | - | menu_main | FloatingActionMenu, PluginFloatingActionMenu, ScrollControllableViewPager, ThemeColorFloatingActionButton, ThemeColorToolbar | DebugAdapterToolDeviceTest, BatchRenameNewerHostPluginDeviceTest, PluginCenterMultiSelectDeviceTest 等 25 个 |
 | `主页 > 抽屉 (DrawerFragment)` | app | `ui/main/drawer/DrawerFragment.kt` (49 个文件, 10108 行) | (主页标签页 / 抽屉, Fragment) | a11y_service_manager_entry_item, a11y_service_manager_switch_item, connection_manager_client_item, connection_manager_header_button 等 9 个 | 18 (cv 1) | - | - | PrefSwitch, ThemeColorScrollView | McpRemoteServerTest, DebugAdapterToolDeviceTest, DebugAdapterAndroidConformanceTest 等 6 个 |
 
 #### P3.2 文件管理器
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `主页 > 文件 (ExplorerFragment)` | app | `ui/main/scripts/ExplorerFragment.kt` (85 个文件, 21599 行) | (主页标签页 / 抽屉, Fragment) | dialog_explorer_pdf_searchable, dialog_script_loop, explorer_category, explorer_directory 等 10 个 | 72 (cv 6) | 7 | menu_dir_options, menu_script_options, menu_sort_options | ExplorerPathBar, ExplorerProjectToolbar, ExplorerRowLayout, ExplorerView, FirstCharView 等 7 个 | ArchiveEntryMaterializerAndroidTest, ExplorerArchiveInputSessionInstrumentationTest, ExplorerArchiveVolumeSourceDeviceTest 等 20 个 |
 
 #### P3.3 任务页与文档页
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.ui.doc.DocumentationActivity` | app | `ui/doc/DocumentationActivity.kt` (1 个文件, 119 行) | AppTheme.FullScreen | activity_documentation | 0 | - | - | EWebView, OfflineDocsUnavailableView | HostPagesSmokeDeviceTest, HostUiSmokeDeviceTest |
 | `主页 > 文档 (DocumentationFragment)` | app | `ui/doc/DocumentationFragment.kt` (1 个文件, 161 行) | (主页标签页 / 抽屉, Fragment) | fragment_online_docs | 0 | - | - | EWebView, OfflineDocsUnavailableView | - |
@@ -89,7 +89,7 @@
 
 #### P3.4 设置一族
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.ui.settings.DisplayReleaseHistoryActivity` | app | `ui/settings/DisplayReleaseHistoryActivity.kt` (5 个文件, 1076 行) | AppTheme.Settings | activity_display_release_history, item_release_history | 3 | - | menu_display_release_history | ThemeColorToolbar | PluginSettingsBridgeDeviceTest, HostUiSmokeDeviceTest, PluginReleaseHistoryDeviceTest |
 | `~.ui.settings.AboutActivity` | app | `ui/settings/AboutActivity.kt` (2 个文件, 255 行) | AppTheme.Settings | activity_about, activity_about_function_buttons | 2 | - | - | CopyrightTextView, ThemeColorToolbar | ComposeUiControlsTest, ComposeUiLoaderTest, EpubReaderRoundTripTest 等 7 个 |
@@ -103,13 +103,13 @@
 
 #### P3.5 日志页
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.ui.log.LogActivity` | app | `ui/log/LogActivity.kt` (16 个文件, 3923 行) | AppTheme.FullScreen | activity_log, console_view, console_view_item, dialog_console_settings | 6 (cv 1) | 1 | menu_console, menu_console_multi_select, menu_embedded_console_more | ConsoleView, ThemeColorFloatingActionButton, ThemeColorSeekBar, ThemeColorSwitch, ThemeColorToolbar | ParcelPluginRoundTripDeviceTest, ConsoleViewLayoutDeviceTest, ConsoleViewStackFrameLinkDeviceTest 等 45 个 |
 
 #### P3.6 插件中心一族
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.core.plugin.center.PluginCenterActivity` | app | `core/plugin/center/PluginCenterActivity.kt` (2 个文件, 334 行) | AppTheme.Settings | activity_plugin_center | 0 | - | menu_plugin_center | ThemeColorToolbar | PluginCenterActionPositionDeviceTest, PluginCenterCategoryDeviceTest, PluginCenterDeferredPageDeviceTest 等 19 个 |
 | `~.core.plugin.center.PluginCenterSettingsActivity` | app | `core/plugin/center/PluginCenterSettingsActivity.kt` (6 个文件, 716 行) | AppTheme.Settings | activity_plugin_center_settings | 5 | - | - | ThemeColorToolbar | PluginCenterUpdateEntriesDeviceTest, PluginCenterColumnsDeviceTest, HostPagesSmokeDeviceTest |
@@ -151,8 +151,8 @@
 - 排序菜单; 下拉刷新; 快捷页 (`ExplorerShortcutPageView`); 压缩包内浏览与解压 (`ExplorerArchiveCoordinator`); 特权模式 (Shizuku / Root) 的操作与备份 (`PrivilegedExplorerOperationsController`, `PrivilegedBackupUi`); 目录访问授权 (`ExplorerDirectoryAccessUi`); PDF 可搜索化 (`ExplorerPdfSearchableUi`).
 - `ScriptOperations` (21 处对话框): 新建文件 / 文件夹 / 项目, 导入, 重命名, 删除, 循环运行 (`ScriptLoopDialog`), 发送, 创建快捷方式等.
 - 文件详情对话框 (`EditableFileInfoDialogManager`, 媒体 / 图片 / APK 信息) 及其进入的三个详情页 (P7.6).
-- 菜单 `menu_dir_options`: 添加收藏 / 移动到 / 复制到 / 重命名 / 删除 / 复制路径 / 定时任务 / 使用 AutoJs4 运行 / 使用 AutoJs4 运行并对照 / 用作工作路径 / 打包应用 / 重置为初始内容 / 自定义菜单项
-- 菜单 `menu_script_options`: 信息 / 添加收藏 / 移动到 / 复制到 / 重命名 / 删除 / 复制路径 / 版本历史 / 定时任务 / 创建快捷方式 / 打包应用 / 重置为初始内容 / 发送 / 用其他应用打开 / 使用其他应用编辑 / 循环运行 / 悬浮运行 / 调试运行 / 使用 AutoJs4 运行 / 使用 AutoJs4 运行并对照 / 自定义菜单项
+- 菜单 `menu_dir_options`: 添加收藏 / 移动到 / 复制到 / 重命名 / 删除 / 复制路径 / 定时任务 / 使用 Idlefish4 运行 / 使用 Idlefish4 运行并对照 / 用作工作路径 / 打包应用 / 重置为初始内容 / 自定义菜单项
+- 菜单 `menu_script_options`: 信息 / 添加收藏 / 移动到 / 复制到 / 重命名 / 删除 / 复制路径 / 版本历史 / 定时任务 / 创建快捷方式 / 打包应用 / 重置为初始内容 / 发送 / 用其他应用打开 / 使用其他应用编辑 / 循环运行 / 悬浮运行 / 调试运行 / 使用 Idlefish4 运行 / 使用 Idlefish4 运行并对照 / 自定义菜单项
 - 菜单 `menu_sort_options`: 名称 / 日期 / 大小 / 类型
 
 #### 文档页 (`DocumentationFragment` / `DocumentationActivity`, P3.3)
@@ -171,7 +171,7 @@
 - 由 preference XML 驱动; 行内打开对话框的设置项 (工作目录, 启动器图标, 重启策略, 定时重启, 截图请求延迟, 保留上限等) 各自带对话框, 计入本页的对话框数.
 - 设置项 `fragment_preferences.xml` (53 项):
   - 外观: 语言 / 夜间模式 / 主题色 / 前台时保持屏幕常亮
-  - 配置: 文档源 / 重启策略 / 启动器图标 / 启动器快捷方式 / 快捷方式备份 / 管理 AutoJs6 设置 / 设置向导
+  - 配置: 文档源 / 重启策略 / 启动器图标 / 启动器快捷方式 / 快捷方式备份 / 管理 Idlefish6 设置 / 设置向导
   - 文件管理器: 工作路径 / 隐藏文件和文件夹 / 文件扩展名 / 列数 / 自定义菜单项 / 记录媒体播放进度 / 清除媒体播放历史 / 记录最近访问 / 记录文件夹 / 清除最近访问 / 收藏夹与最近访问的点击行为
   - 回收站与版本历史: 保留策略 / 彻底删除时同时清除版本历史
   - 代码编辑器: 编辑器引擎 / 运行后自动显示底部日志面板 / 编辑器日志按钮行为 / 全部设置
@@ -217,8 +217,8 @@
 #### 文件菜单自定义 (`ExplorerMenuCustomizationActivity`, P3.4)
 
 - 两份菜单 (目录 / 脚本) 的条目开关与拖动排序, 预览弹出菜单, 恢复默认 (确认对话框).
-- 菜单 `menu_dir_options`: 添加收藏 / 移动到 / 复制到 / 重命名 / 删除 / 复制路径 / 定时任务 / 使用 AutoJs4 运行 / 使用 AutoJs4 运行并对照 / 用作工作路径 / 打包应用 / 重置为初始内容 / 自定义菜单项
-- 菜单 `menu_script_options`: 信息 / 添加收藏 / 移动到 / 复制到 / 重命名 / 删除 / 复制路径 / 版本历史 / 定时任务 / 创建快捷方式 / 打包应用 / 重置为初始内容 / 发送 / 用其他应用打开 / 使用其他应用编辑 / 循环运行 / 悬浮运行 / 调试运行 / 使用 AutoJs4 运行 / 使用 AutoJs4 运行并对照 / 自定义菜单项
+- 菜单 `menu_dir_options`: 添加收藏 / 移动到 / 复制到 / 重命名 / 删除 / 复制路径 / 定时任务 / 使用 Idlefish4 运行 / 使用 Idlefish4 运行并对照 / 用作工作路径 / 打包应用 / 重置为初始内容 / 自定义菜单项
+- 菜单 `menu_script_options`: 信息 / 添加收藏 / 移动到 / 复制到 / 重命名 / 删除 / 复制路径 / 版本历史 / 定时任务 / 创建快捷方式 / 打包应用 / 重置为初始内容 / 发送 / 用其他应用打开 / 使用其他应用编辑 / 循环运行 / 悬浮运行 / 调试运行 / 使用 Idlefish4 运行 / 使用 Idlefish4 运行并对照 / 自定义菜单项
 
 #### 关于 (`AboutActivity`, P3.4)
 
@@ -278,7 +278,7 @@
   - 启动: 打开插件设置页 / 跳转到启动页
   - 显示: 显示启动器图标 / 显示插件
   - 变体优先级: 管理变体优先级顺序
-  - Bun 能力桥: 宿主信息快照 / Toast 消息 / 设备信息 / 拼音 / Pinyin4j / OpenCC 转换 / 图像处理 / 图像文件访问 / 屏幕截图 / Bun 文字识别 (OCR) / Bun 条码与二维码识别 / Bun YOLO 目标检测 / 屏幕视频录制 / 录屏麦克风音频 / 录屏应用播放音频 / 屏幕坐标 / 应用操作 / 无障碍控制 / 无障碍手势 / Bun 无障碍服务控制 / 剪贴板访问 / 宿主文件访问 / 持久化存储 / 宿主数据库 / 宿主传感器 / 宿主 Shell / 宿主 Shell Root / 宿主 Shell Shizuku / 监听系统事件 / 监听通知 / 监听 Toast 消息 / 监听按键事件 / 监听触摸事件 / 拦截按键事件 / 发送通知 / 打开通知设置 / 设备控制 / 屏幕电源控制 / 设备音量控制 / Bun 设备标识符 / 对话框 / Android 对象辅助接口 / Bun Flow 工具与事件等待 / Bun 邮件账户与消息 / Agent 任务 / Bun AI 请求与会话 / Bun EPUB 书籍与阅读器 / Bun 主题色 / Bun 相册 / Bun 批量重命名 / Bun 相机 / Bun 视频与音频 / Bun PDF 文档与查看器 / Bun 表格与查看器 / Bun 语音识别与模型 / Bun 文字转语音 / Bun 媒体元数据 / Bun 音乐播放 / Bun 媒体库扫描 / Java/Android 对象互操作 / 日历和广播任务 / AutoJs6 信息 / AutoJs6 重启与 Root 模式 / AutoJs6 设置 / AutoJs6 设置修改 / 系统属性 / 内存诊断 / 堆转储 / 安装器查询 / 应用安装 / 脚本引擎 / 脚本执行 / 插件工具 / 控制台控制 / UI 布局 / Compose 界面 / Bun 终端会话 / Bun 悬浮窗 / Bun 原始悬浮窗 / Bun 触摸穿透悬浮窗
+  - Bun 能力桥: 宿主信息快照 / Toast 消息 / 设备信息 / 拼音 / Pinyin4j / OpenCC 转换 / 图像处理 / 图像文件访问 / 屏幕截图 / Bun 文字识别 (OCR) / Bun 条码与二维码识别 / Bun YOLO 目标检测 / 屏幕视频录制 / 录屏麦克风音频 / 录屏应用播放音频 / 屏幕坐标 / 应用操作 / 无障碍控制 / 无障碍手势 / Bun 无障碍服务控制 / 剪贴板访问 / 宿主文件访问 / 持久化存储 / 宿主数据库 / 宿主传感器 / 宿主 Shell / 宿主 Shell Root / 宿主 Shell Shizuku / 监听系统事件 / 监听通知 / 监听 Toast 消息 / 监听按键事件 / 监听触摸事件 / 拦截按键事件 / 发送通知 / 打开通知设置 / 设备控制 / 屏幕电源控制 / 设备音量控制 / Bun 设备标识符 / 对话框 / Android 对象辅助接口 / Bun Flow 工具与事件等待 / Bun 邮件账户与消息 / Agent 任务 / Bun AI 请求与会话 / Bun EPUB 书籍与阅读器 / Bun 主题色 / Bun 相册 / Bun 批量重命名 / Bun 相机 / Bun 视频与音频 / Bun PDF 文档与查看器 / Bun 表格与查看器 / Bun 语音识别与模型 / Bun 文字转语音 / Bun 媒体元数据 / Bun 音乐播放 / Bun 媒体库扫描 / Java/Android 对象互操作 / 日历和广播任务 / Idlefish6 信息 / Idlefish6 重启与 Root 模式 / Idlefish6 设置 / Idlefish6 设置修改 / 系统属性 / 内存诊断 / 堆转储 / 安装器查询 / 应用安装 / 脚本引擎 / 脚本执行 / 插件工具 / 控制台控制 / UI 布局 / Compose 界面 / Bun 终端会话 / Bun 悬浮窗 / Bun 原始悬浮窗 / Bun 触摸穿透悬浮窗
   - 安全: 高级保护 (Android 17+)
   - 更新: 自动检查插件更新 / 管理已忽略更新 / 发行历史
   - 关于: 插件使用说明 / 关于插件与开发者
@@ -311,7 +311,7 @@
 
 #### P7.1 主题色页面
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.theme.app.ColorSearchHelpActivity` | app | `theme/app/ColorSearchHelpActivity.kt` (1 个文件, 49 行) | AppTheme.FullScreen | activity_color_search_help | 0 | - | - | CommonMarkdownView | - |
 | `~.theme.app.ColorSelectActivity` | app | `theme/app/ColorSelectActivity.kt` (2 个文件, 298 行) | MtAppTheme.FullScreen | mt_activity_color_select, mt_color_setting_recycler_view_item | 0 | - | menu_color_select | AdaptiveTitleToolbar, ColorSettingRecyclerView | RoomDowngradePagesDeviceTest, HostPagesSmokeDeviceTest |
@@ -325,7 +325,7 @@
 
 #### P7.2 存储
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.ui.storage.TrashActivity` | app | `ui/storage/TrashActivity.kt` (13 个文件, 2146 行) | AppTheme.Settings | activity_trash, item_trash | 15 | - | menu_trash | ThemeColorSwipeRefreshLayout, ThemeColorToolbar | ArchiveManagerPluginIntegrationInstrumentationTest, ExplorerActionHostSessionInstrumentationTest, ExplorerActionRenameV25InstrumentationTest 等 7 个 |
 | `~.ui.storage.BatchRenameHistoryActivity` | app | `ui/storage/BatchRenameHistoryActivity.kt` (2 个文件, 393 行) | AppTheme.Settings | activity_trash, item_trash | 4 | - | menu_batch_rename_history | ThemeColorSwipeRefreshLayout, ThemeColorToolbar | ExplorerRenameDialogMenuInstrumentationTest, BatchRenameHistoryActivityTest |
@@ -335,7 +335,7 @@
 
 #### P7.3 项目与打包
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.ui.project.BuildActivity` | app | `ui/project/BuildActivity.java` (5 个文件, 4677 行) | 默认 (AppTheme) | activity_build, dialog_build_progress, fragment_symbols_toolbar, simple_spinner_dropdown_item 等 5 个 | 17 (cv 2) | 1 | menu_build_profile_options | PackageNameEditTextView, ThemeColorCheckBox, ThemeColorFloatingActionButton, ThemeColorTextInputLayout, ThemeColorToolbar 等 7 个 | Issue594RequiredPermissionsDeviceTest, RemoteEmbeddedNodePackagingGateDeviceTest, HostPagesSmokeDeviceTest 等 6 个 |
 | `~.ui.project.ProjectConfigActivity` | app | `ui/project/ProjectConfigActivity.kt` (2 个文件, 1011 行) | 默认 (AppTheme) | activity_project_config | 5 (cv 1) | - | menu_project_config | PackageNameEditTextView, ThemeColorCheckBox, ThemeColorFloatingActionButton, ThemeColorTextInputLayout, ThemeColorToolbar | Issue598ProjectConfigPageDeviceTest |
@@ -343,7 +343,7 @@
 
 #### P7.4 定时任务, 快捷方式, 桌面小组件
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.external.widget.ScriptWidgetSettingsActivity` | app | `external/widget/ScriptWidgetSettingsActivity.java` (3 个文件, 213 行) | 默认 (AppTheme) | activity_script_widget_settings, widget_script_shortcut | 0 | - | script_widget_settings_menu | ExplorerView, ThemeColorToolbar | - |
 | `~.ui.shortcut.AppsIconSelectActivity` | app | `ui/shortcut/AppsIconSelectActivity.java` (1 个文件, 178 行) | 默认 (AppTheme) | activity_apps_icon_select, app_icon_list_item | 0 | - | menu_icon_select | ThemeColorToolbar | - |
@@ -352,7 +352,7 @@
 
 #### P7.5 错误与诊断
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.ui.error.CrashReportActivity` | main | `ui/error/CrashReportActivity.kt` (1 个文件, 84 行) | 默认 (AppTheme) | activity_error_report | 0 | - | - | SelectableTextView, ThemeColorToolbar | - |
 | `~.ui.error.ProcessExitHistoryActivity` | app | `ui/error/ProcessExitHistoryActivity.kt` (1 个文件, 95 行) | 默认 (AppTheme) | activity_process_exit_history | 0 | - | - | SelectableTextView, ThemeColorToolbar | - |
@@ -363,7 +363,7 @@
 
 #### P7.6 零散页面
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.engine.RuntimeAgentAccessActivity` | app | `engine/RuntimeAgentAccessActivity.kt` (1 个文件, 70 行) | 默认 (AppTheme) | - | 0, AlertDialog 3 | - | - | - | - |
 | `~.engine.RuntimeAgentAccessManagementActivity` | app | `engine/RuntimeAgentAccessActivity.kt` (1 个文件, 70 行) | 默认 (AppTheme) | - | 0, AlertDialog 3 | - | - | - | RuntimeAgentPackagedDeviceTest |
@@ -373,7 +373,7 @@
 | `~.ui.main.scripts.DisplayMediaInfoActivity` | app | `ui/main/scripts/DisplayMediaInfoActivity.kt` (1 个文件, 37 行) | AppTheme.Settings | - | 0 | - | menu_display_media_info_fab | - | MediaInfoDialogInstrumentationTest |
 | `~.ui.main.scripts.DisplayExifInfoActivity` | app | `ui/main/scripts/DisplayExifInfoActivity.kt` (1 个文件, 33 行) | AppTheme.Settings | - | 0 | - | menu_display_media_info_fab | - | - |
 | `~.ui.edit.keyboard.SymbolsSettingsActivity` | app | `ui/edit/keyboard/SymbolsSettingsActivity.kt` (1 个文件, 1513 行) | AppTheme.Settings | activity_symbols_settings, fragment_symbols_toolbar, item_symbol_config, simple_spinner_dropdown_item 等 5 个 | 9 | 1 | menu_symbols_config_settings_more, menu_symbols_options | ThemeColorCheckBox, ThemeColorToolbarEditor, ToolbarMenuItem | - |
-| `~.ui.autojs4.AutoJs4ComparisonActivity` | app | `ui/autojs4/AutoJs4ComparisonActivity.kt` (3 个文件, 475 行) | 默认 (AppTheme) | activity_autojs4_comparison | 2 | - | - | SelectableTextView, ThemeColorToolbar | - |
+| `~.ui.idlefish4.Idlefish4ComparisonActivity` | app | `ui/idlefish4/Idlefish4ComparisonActivity.kt` (3 个文件, 475 行) | 默认 (AppTheme) | activity_idlefish4_comparison | 2 | - | - | SelectableTextView, ThemeColorToolbar | - |
 | `~.ui.qrcode.QrCodeScanActivity` | app | `ui/qrcode/QrCodeScanActivity.kt` (1 个文件, 129 行) | AppTheme.Settings | activity_qr_code_scan | 0 | - | - | ThemeColorToolbar | - |
 | `~.ui.companion.apply.CompanionPackApplyActivity` | app | `ui/companion/apply/CompanionPackApplyActivity.kt` (10 个文件, 2558 行) | 默认 (AppTheme) | activity_companion_pack_apply | 0 | - | - | ThemeColorToolbar | CompanionPackDeviceTest |
 
@@ -381,7 +381,7 @@
 
 #### 透明跳板 (16)
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.ui.error.ErrorDialogActivity` | main | `ui/error/ErrorDialogActivity.java` (1 个文件, 84 行) | AppTheme.Transparent | - | 1 | - | - | - | - |
 | `~.core.permission.PermissionRequestActivity` | main | `core/permission/PermissionRequestActivity.java` (1 个文件, 126 行) | ScriptTheme.Transparent | - | 0 | - | - | - | - |
@@ -402,7 +402,7 @@
 
 #### 脚本界面 (6, D10)
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.engine.RuntimeComposeActivity` | main | `engine/RuntimeComposeBridge.kt` (2 个文件, 772 行) | ScriptTheme | - | 0 | - | - | - | RuntimeUiComposeDeviceTest, RuntimeUiInteropDeviceTest, ComposeInteropDeviceTest 等 4 个 |
 | `~.engine.RuntimeInteropActivity` | main | `engine/RuntimeUiInterop.kt` (55 个文件, 17280 行) | ScriptTheme | - | 0 | - | - | - | PdfPluginBindingDeviceTest, ArchivePluginToolRoundTripTest, ImageQuantPluginToolRoundTripTest 等 53 个 |
@@ -413,7 +413,7 @@
 
 #### 打包应用 (3, D7)
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.inrt.SplashActivity` | main | `inrt/SplashActivity.kt` (1 个文件, 109 行) | AppTheme.Splash | activity_splash_inrt | 0 | - | - | - | ComposePackagedAppDeviceTest |
 | `~.inrt.LogActivity` | main | `inrt/LogActivity.kt` (1 个文件, 58 行) | AppTheme.NoActionBarInrt | activity_main_inrt | 0 | - | menu_main_inrt | ConsoleView | - |
@@ -421,7 +421,7 @@
 
 #### 编辑器 (1, Q15)
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.ui.edit.EditActivity` | app | `ui/edit/EditActivity.kt` (111 个文件, 34860 行) | EditorTheme | activity_edit, code_editor, dialog_ace_editor_font_filter, dialog_ace_editor_font_item 等 22 个 | 63 (cv 4) | 1 | menu_editor | CodeCompletionBar, CodeEditText, EWebView, EditorDebugPanel, EditorView 等 13 个 | EditorPopupMenuThemeInstrumentationTest, ModelFontDownloadDeviceTest, PopupOverlayDisabledItemsDeviceTest 等 23 个 |
 
@@ -429,7 +429,7 @@
 
 #### 调试构建专用 (12, 单列)
 
-| 类 (`~.` = `org.autojs.autojs.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
+| 类 (`~.` = `com.taobao.idlefish.y.`) | 源集 | 逻辑所在文件 (本页独占的文件数与行数) | 主题 | 布局 (含本页独占文件用到的) | 对话框 (cv = customView) | 弹出菜单 | 菜单 XML | 自有控件 | 设备测试 |
 |---|---|---|---|---|---|---|---|---|---|
 | `~.ui.explorer.ExplorerPathMenuProbeActivity` | appDebug | `ui/explorer/ExplorerPathMenuProbeActivity.kt` (1 个文件, 32 行) | AppTheme | - | 0 | - | - | - | ExplorerPathMenuInstrumentationTest, PrivilegedBackupUiDeviceTest, PrivilegedExplorerOperationsUiTest 等 4 个 |
 | `~.ui.floating.codegen.CodeGenSmokeActivity` | appDebug | `ui/floating/codegen/CodeGenSmokeActivity.kt` (1 个文件, 89 行) | android:Theme.Material.Light.NoActionBar | - | 0 | - | - | - | CodeGenExecutionDeviceTest, CodeGenPreviewDeviceTest, CodeGenUiDeviceTest 等 4 个 |
@@ -474,7 +474,7 @@
 - P7.3 (24 处, 4 个文件): `ui/project/BuildActivity.java` 17 (cv 2); `ui/project/ProjectConfigFields.kt` 3; `ui/keystore/ManageKeyStoreActivity.kt` 2; `ui/project/ProjectConfigActivity.kt` 2 (cv 1)
 - P7.4 (8 处, 5 个文件): `ui/shortcut/ShortcutBackupActivity.kt` 4; `timing/ExactAlarmPermissionHelper.kt` 1; `ui/shortcut/ShortcutCreateActivity.java` 1 (cv 1); `ui/timing/TimedTaskSettingActivity.kt` 1; `util/ShortcutUtils.kt` 1
 - P7.5 (3 处, 3 个文件): `ui/error/ErrorDialogActivity.java` 1; `ui/error/HangNotice.kt` 1; `ui/error/HangReportActivity.kt` 1
-- P7.6 (14 处, 6 个文件): `ui/edit/keyboard/SymbolsSettingsActivity.kt` 9; `core/plugin/autojs4/AutoJs4Comparison.kt` 1; `external/open/ImportProjectIntentActivity.kt` 1; `ui/autojs4/AutoJs4RuntimePluginUi.kt` 1; `ui/companion/apply/CompanionPackDiscovery.kt` 1; `ui/companion/apply/CompanionPackOpenActivity.kt` 1
+- P7.6 (14 处, 6 个文件): `ui/edit/keyboard/SymbolsSettingsActivity.kt` 9; `core/plugin/idlefish4/Idlefish4Comparison.kt` 1; `external/open/ImportProjectIntentActivity.kt` 1; `ui/idlefish4/Idlefish4RuntimePluginUi.kt` 1; `ui/companion/apply/CompanionPackDiscovery.kt` 1; `ui/companion/apply/CompanionPackOpenActivity.kt` 1
 - P7.7 (21 处, 9 个文件): `ui/floating/CircularMenu.java` 5 (cv 1); `ui/floating/layoutinspector/search/FilterProfileDialog.kt` 5 (cv 2); `ui/floating/layoutinspector/NodeInfoDialog.kt` 3 (cv 1); `ui/floating/codegen/CodeGenerateDialog.kt` 2; `ui/floating/codegen/ModelDuplicateDialog.kt` 2 (cv 1); `core/record/GlobalActionRecorder.java` 1; `external/tile/LayoutInspectTileService.java` 1; `ui/floating/LayoutFloatyWindow.kt` 1; `ui/floating/layoutinspector/search/SearchResultsDialog.kt` 1 (cv 1)
 - P7.8 (7 处, 6 个文件): `core/plugin/python/PythonInteractiveInput.kt` 2; `core/debug/ui/DebugRun.kt` 1; `core/plugin/installer/InstallerPluginUi.kt` 1; `core/plugin/terminal/TerminalLauncher.kt` 1; `ui/jvm/JvmSourcePluginUi.kt` 1; `ui/python/PythonRuntimePluginUi.kt` 1
 - N2 (2 处, 1 个文件): `runtime/api/Dialogs.java` 2
@@ -485,7 +485,7 @@
 
 ### 9.1 分组 (各组文件互不重叠)
 
-| 组 | 范围 (相对 `org/autojs/autojs/`, 两个源集合计) | 文件 | 行数 | 对话框构造 | 其中 customView | 列表 / 输入 / 进度 | 弹出菜单 | AlertDialog | 布局 (只此组用 / 与他组共用) |
+| 组 | 范围 (相对 `com/taobao/idlefish/y/`, 两个源集合计) | 文件 | 行数 | 对话框构造 | 其中 customView | 列表 / 输入 / 进度 | 弹出菜单 | AlertDialog | 布局 (只此组用 / 与他组共用) |
 |---|---|---|---|---|---|---|---|---|---|
 | P3.1 主页框架, 抽屉与首次启动向导 | `ui/main/MainActivity`, `ui/main/FloatingActionMenu`, `ui/main/ViewPagerFragment`, `ui/main/QueryEvent`, `ui/main/ViewStatesManageable`, `ui/main/drawer/*`, `ui/wizard/*`, `ui/devplugin/*`, `app/tool/*`, `pluginclient/*` | 77 | 13046 | 25 | 2 | 2 / 2 / 2 | 0 | 0 | 8 / 7 |
 | P3.2 文件管理器 | `ui/explorer/*`, `ui/main/scripts/*`, `ui/common/ScriptOperations`, `ui/common/ScriptLoopDialog`, `core/plugin/explorer/*` | 122 | 30901 | 74 | 6 | 13 / 7 / 18 | 7 | 0 | 9 / 1 |
@@ -499,7 +499,7 @@
 | P7.3 项目与打包 | `ui/project/*`, `ui/keystore/*` | 11 | 6438 | 24 | 3 | 4 / 4 / 0 | 1 | 0 | 7 / 3 |
 | P7.4 定时任务, 快捷方式, 桌面小组件 | `ui/timing/*`, `ui/shortcut/*`, `external/widget/*`, `timing/ExactAlarmPermissionHelper`, `util/ShortcutUtils` | 10 | 2121 | 8 | 1 | 3 / 0 / 0 | 0 | 0 | 6 / 2 |
 | P7.5 错误与诊断 | `ui/error/*`, `ui/settings/memory/*` | 11 | 977 | 3 | 0 | 1 / 0 / 0 | 0 | 0 | 5 / 1 |
-| P7.6 零散页面 | `ui/edit/keyboard/SymbolsSettingsActivity`, `ui/main/scripts/DisplayManifestActivity`, `ui/main/scripts/DisplayMediaInfoActivity`, `ui/main/scripts/DisplayExifInfoActivity`, `ui/main/scripts/BaseDisplayContentActivity`, `ui/main/scripts/MarkupGrammarLocator`, `ui/main/scripts/MediaInfoGrammarLocator`, `external/tasker/*`, `external/open/*`, `external/shortcut/*`, `ui/companion/*`, `ui/qrcode/*`, `ui/autojs4/*`, `core/plugin/autojs4/AutoJs4Comparison`, `engine/RuntimeAgentAccessActivity` | 47 | 8201 | 14 | 0 | 5 / 3 / 1 | 1 | 3 | 8 / 3 |
+| P7.6 零散页面 | `ui/edit/keyboard/SymbolsSettingsActivity`, `ui/main/scripts/DisplayManifestActivity`, `ui/main/scripts/DisplayMediaInfoActivity`, `ui/main/scripts/DisplayExifInfoActivity`, `ui/main/scripts/BaseDisplayContentActivity`, `ui/main/scripts/MarkupGrammarLocator`, `ui/main/scripts/MediaInfoGrammarLocator`, `external/tasker/*`, `external/open/*`, `external/shortcut/*`, `ui/companion/*`, `ui/qrcode/*`, `ui/idlefish4/*`, `core/plugin/idlefish4/Idlefish4Comparison`, `engine/RuntimeAgentAccessActivity` | 47 | 8201 | 14 | 0 | 5 / 3 / 1 | 1 | 3 | 8 / 3 |
 | P7.7 宿主自有的悬浮窗 (Q15) | `ui/floating/*`, `ui/enhancedfloaty/*`, `core/console/ConsoleFloaty`, `external/tile/*`, `core/record/*` | 82 | 12508 | 21 | 7 | 3 / 1 / 1 | 1 | 0 | 17 / 1 |
 | P7.8 其余对话框 (插件客户端, 运行时插件的宿主界面等) | 上面各组之外含对话框的文件 (`core/plugin/*` 的运行时插件界面, `core/debug/ui/`, `ui/jvm/`, `ui/python/`; 只计这些文件) | 6 | 979 | 7 | 0 | 1 / 2 / 2 | 0 | 0 | 2 / 1 |
 | W 经典 View 公共控件 (Compose 页面不用; P4.3 token 化) | `ui/widget/*`, `theme/widget/*`, `ui/fragment/*`, `ui/pager/*`, `ui/viewmodel/*` | 58 | 4333 | 0 | 0 | 0 / 0 / 0 | 0 | 0 | 7 / 0 |
@@ -539,7 +539,7 @@
 编号 Q40 - Q46 (ROADMAP 附录 A 与看板待决区同步登记; 都不阻塞批次 1 与批次 2; Q17 的完整选项也在附录 A).
 
 - Q40 悬浮控制台随风格的程度 (D10 与 Q15 的交叉; P7.7 开工前出题). 悬浮控制台由脚本的 `console.show()` 打开, 脚本可以用 `console.setBackgroundColor`, `setTitleBackground`, `setContentTextColors` 等方法 (文档站 `console.md` 约 28 个 `console.set*`) 改它的外观. 选项: (a) 推荐: 只换默认外观, 脚本没有设置的项按风格取值, 脚本设置过的项照旧生效 (既有脚本的观感不变, 与红线 3 一致); (b) 视为脚本悬浮窗, 不随风格; (c) 风格优先, 覆盖脚本的设置 (会改变既有脚本的外观). 影响: P7.7. 改选返工: (b) 从 P7.7 去掉一项, 小; (c) 要改 D10 与红线 3 的措辞.
-- Q41 - Q45 是 Q19 B (D15: 玻璃的图片背景经契约 v2 以缩略图下发给插件) 派生的问题: 缩略图的尺寸与格式, 传输方式, 下发哪些来源, 隐私说明与开关, 第三方插件是否同样对待 (现状: 外观契约只对官方插件开放, 签名级权限 `org.autojs.permission.PLUGIN` 加官方校验). 选项见 ROADMAP 附录 A, P6.1 开工前出题.
+- Q41 - Q45 是 Q19 B (D15: 玻璃的图片背景经契约 v2 以缩略图下发给插件) 派生的问题: 缩略图的尺寸与格式, 传输方式, 下发哪些来源, 隐私说明与开关, 第三方插件是否同样对待 (现状: 外观契约只对官方插件开放, 签名级权限 `com.taobao.idlefish.y.permission.PLUGIN` 加官方校验). 选项见 ROADMAP 附录 A, P6.1 开工前出题.
 - Q46 编辑器里的对话框 (63 处, N4 组) 在非经典风格下怎样显示 (D6 与 D14 的交叉). 选项: (a) 推荐 改写为 Compose 对话框, 形状随风格, 颜色取编辑器主题 (沿用 `EditorMaterialDialogThemeDelegate` 的取色); (b) 保持现有的编辑器主题 MaterialDialog, 不改写; (c) 改写并完全按应用风格显示. 影响: P7.8. P7.8 开工前出题.
 
 ## 11. 未核对与局限

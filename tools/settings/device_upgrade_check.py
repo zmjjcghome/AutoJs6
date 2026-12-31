@@ -40,7 +40,7 @@ sys.path.insert(0, str(HERE))
 
 import device_store_check as base  # noqa: E402
 
-KEYS_DIR = HERE.parent.parent / "app" / "src" / "main" / "java" / "org" / "autojs" / "autojs" / "core" / "pref" / "keys"
+KEYS_DIR = HERE.parent.parent / "app" / "src" / "main" / "java" / "org" / "idlefish" / "idlefish" / "core" / "pref" / "keys"
 
 # Values a user could set on the old build: item 1 of appendix D (theme color, night mode, editor text size, plugin
 # center sort), the credential, and one key of each stored type; "res" names a key resource, "name" a literal key.
@@ -60,7 +60,7 @@ PLAN = [
      "valueRes": "key_keep_screen_on_when_in_foreground_all_pages"},
     {"store": "default", "res": "key_documentation_source", "type": "string", "valueRes": "key_documentation_source_online"},
     {"store": "default", "res": "key_history_max_total_bytes", "type": "long", "value": "123456789"},
-    {"store": "default", "name": "org.autojs.autojs.ui.floating.CircularMenuWindow.position.x_percent", "type": "float",
+    {"store": "default", "name": "com.taobao.idlefish.y.ui.floating.CircularMenuWindow.position.x_percent", "type": "float",
      "value": 0.25},
     {"store": "default", "res": "key_script_module_debug_print_disabled_modules", "type": "stringSet", "value": ["console"]},
     # An attention record written by org.json, a format that appendix C Q40 replaced. The file manager history, whose

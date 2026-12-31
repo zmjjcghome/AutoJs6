@@ -14,9 +14,9 @@ production or native-runtime claim.
 - Kernel page size: 4,096 bytes; this is not 16 KiB page-size evidence.
 - Fingerprint:
   `Sony/XQ-AT72_CN/XQ-AT72:12/58.2.A.10.44A/058002A0100044A0891821322:user/release-keys`
-- Before installation, `org.autojs.autojs6`,
-  `org.autojs.autojs6.test`, and
-  `org.autojs.plugin.lua.runtime.fake` were all absent. No instrumentation was
+- Before installation, `com.taobao.idlefish.y`,
+  `com.taobao.idlefish.y.test`, and
+  `com.taobao.idlefish.y.plugin.lua.runtime.fake` were all absent. No instrumentation was
   active and no Lua runtime service was discoverable.
 - Every Gradle invocation waited for the shared Gradle client slot. Every ADB
   mutation used the explicit serial and first rejected competing local
@@ -33,14 +33,14 @@ the same digest.
 
 | Role | Package / version | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| Host arm64 | `org.autojs.autojs6`, 5273, `6.8.0 Alpha7` | 42,033,624 | `d0b420c2a2bd38c68e2a9b7221e8e1098fbef11c94852bbd7a51c62b2332034e` |
-| Host androidTest | `org.autojs.autojs6.test`, 0 | 2,313,608 | `ad05178f3390a358533b216ea05e58d3b5da0229defbf8dfedd62d7d7a3777cc` |
-| Hostile fixture | `org.autojs.plugin.lua.runtime.fake`, 1, `1.0.0` | 1,034,673 | `47eba9655c427ae6c9a445d0be8d32119b4fa8b9584dc67c28a41a191ba77aa7` |
+| Host arm64 | `com.taobao.idlefish.y`, 5273, `6.8.0 Alpha7` | 42,033,624 | `d0b420c2a2bd38c68e2a9b7221e8e1098fbef11c94852bbd7a51c62b2332034e` |
+| Host androidTest | `com.taobao.idlefish.y.test`, 0 | 2,313,608 | `ad05178f3390a358533b216ea05e58d3b5da0229defbf8dfedd62d7d7a3777cc` |
+| Hostile fixture | `com.taobao.idlefish.y.plugin.lua.runtime.fake`, 1, `1.0.0` | 1,034,673 | `47eba9655c427ae6c9a445d0be8d32119b4fa8b9584dc67c28a41a191ba77aa7` |
 
 The installed UIDs were respectively 14442, 14444, and 14443. The registered
 instrumentation was exactly
-`org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner` targeting
-`org.autojs.autojs6`. The only enabled `org.autojs.plugin.lua.RUNTIME` service
+`com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner` targeting
+`com.taobao.idlefish.y`. The only enabled `com.taobao.idlefish.y.plugin.lua.RUNTIME` service
 was the selected fixture component.
 
 ## Instrumentation Results
@@ -48,7 +48,7 @@ was the selected fixture component.
 Each method ran alone with `-e class Class#method`, opt-in enabled, and its exact
 scenario. A pass required both `OK (1 test)` and `INSTRUMENTATION_CODE: -1`,
 with no failure, crash, short-message, or assumption result. The eight marked
-fresh cases also received `autojs.luaRuntime.conformance.freshProcess=true`.
+fresh cases also received `idlefish.luaRuntime.conformance.freshProcess=true`.
 All 19 methods passed against the same final host artifact.
 
 | # | Method | Scenario | Fresh | Result |

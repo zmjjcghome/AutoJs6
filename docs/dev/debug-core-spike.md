@@ -134,11 +134,11 @@
 - 引擎主 Context: `RhinoJavaScriptEngine` 构造时 `enterContext()` (`RhinoJavaScriptEngine.kt:80`), 之后 `init()` 与主脚本都在这个 Context 上跑.
 - `threads.start`: `ThreadsModule.start` 把函数包成 `Runnable { RhinoUtils.callFunction(...) }`, 线程是 `TimerThread`, 循环开始时 `engine.enterContext()` (`TimerThread.kt:77`), 循环结束才退出. 子线程里的 setTimeout 回调也在这个 Context 上.
 - 定时器, `ui.run` / `ui.post`, `events` 发射器与广播, 控件监听器: 回调都经 `RhinoUtils.callFunction` -> `withRhinoContext`, 当前线程已有 Context 就直接用, 没有才 `engine.enterContext()` (`RhinoUtils.kt` 约 1235 行, `ScriptBridges.useJsContext` 同理).
-- `engine.enterContext()` -> `setupContext()` -> `AutoJsContext.bind(engine) { installBinding(cx) }`; 引擎结束时 `release(engine)` 把共用的 Context 重新绑定到本线程最新的另一个引擎 (`installBinding` 再跑一次), 没有引擎时 `clearBinding()`.
+- `engine.enterContext()` -> `setupContext()` -> `IdlefishContext.bind(engine) { installBinding(cx) }`; 引擎结束时 `release(engine)` 把共用的 Context 重新绑定到本线程最新的另一个引擎 (`installBinding` 再跑一次), 没有引擎时 `clearBinding()`.
 - 结论: 在 `installBinding` 末尾按 "该引擎是否被调试" 设置或清除调试器, 就能覆盖经引擎进入的全部 Context, 也能在共用 Context 换绑时跟着换. 探针就挂在这里 (另在 `init()` 开头登记, `clearBinding()` 里清除).
 - 读码看出的两个缺口, 由下面的真机场景核实:
   - 主线程已有别的引擎的 Context 时 (例如另一个 ui 脚本正在运行), `withRhinoContext` 直接用它, 不经 `enterContext`, 回调跑在别的引擎的绑定 (和调试器) 下.
-  - 脚本自己 `new java.lang.Thread(...)` 并在里面回调 JS (JavaAdapter / InterfaceAdapter) 时, Rhino 经 `ContextFactory.call` 进入, 工厂 `makeContext()` 新建的 AutoJsContext 没有引擎绑定.
+  - 脚本自己 `new java.lang.Thread(...)` 并在里面回调 JS (JavaAdapter / InterfaceAdapter) 时, Rhino 经 `ContextFactory.call` 进入, 工厂 `makeContext()` 新建的 IdlefishContext 没有引擎绑定.
 
 ### 5.2 真机结果
 
@@ -168,7 +168,7 @@
    - 结果: `ctx-shared` 自己的记录里 `uiRunCb` / `uiPostCb` 为 0, 其余回调全部正常. `hold` 的记录里却出现了 `uiRunCb`, `uiPostCb` 和它们调用的 `threadBody`, 源名是 `ctx-shared.rec.js`.
    - 含义: 不只是丢失. 正在调试 B 的前端会收到 A 的帧, 可能在 A 的代码上停下; A 在界面回调里的断点不命中.
    - 原因: `withRhinoContext` 在主线程已有 Context 时直接用, Context 仍绑定着最近进入的引擎 B. 同一原因也让 A 的回调用 B 的 `WrapFactory` (包装 `View` 时用 B 的 runtime), 所以这是宿主已有的潜在问题, 不只关乎调试.
-4. **缺口 2 实测: 脚本自建 Java 线程里的回调没有调试器.** 两种写法的回调都运行了, 但没有任何帧. Rhino 经 `ContextFactory.call` 进入, `makeContext()` 新建的 AutoJsContext 没有引擎绑定, 所以也没有调试器 (`WrapFactory` 用的是工厂默认值).
+4. **缺口 2 实测: 脚本自建 Java 线程里的回调没有调试器.** 两种写法的回调都运行了, 但没有任何帧. Rhino 经 `ContextFactory.call` 进入, `makeContext()` 新建的 IdlefishContext 没有引擎绑定, 所以也没有调试器 (`WrapFactory` 用的是工厂默认值).
 
 两个缺口的共同挂点 (读码, 供 Q35 / Q36 参考):
 
@@ -216,10 +216,10 @@
 ## 附录 A: 复现方法
 
 ```bash
-# 在宿主仓库 (或隔离克隆) 根目录, 测试源码放回 app/src/test/java/org/autojs/autojs/rhino/debug/
+# 在宿主仓库 (或隔离克隆) 根目录, 测试源码放回 app/src/test/java/com/taobao/idlefish/y/rhino/debug/
 CP="spike-build;libs/org-mozilla-rhino-2_0_0-SNAPSHOT.jar;<junit-4.12.jar>;<hamcrest-core-1.3.jar>"
-javac -encoding UTF-8 -d spike-build -cp "$CP" app/src/test/java/org/autojs/autojs/rhino/debug/DebugCallbackSpikeTest.java
-java -cp "$CP" org.junit.runner.JUnitCore org.autojs.autojs.rhino.debug.DebugCallbackSpikeTest
+javac -encoding UTF-8 -d spike-build -cp "$CP" app/src/test/java/com/taobao/idlefish/y/rhino/debug/DebugCallbackSpikeTest.java
+java -cp "$CP" org.junit.runner.JUnitCore com.taobao.idlefish.y.rhino.debug.DebugCallbackSpikeTest
 ```
 
 - 在 Windows 的 Git Bash 下要先 `export MSYS_NO_PATHCONV=1`, 类路径用绝对路径, 否则会报 `NoClassDefFoundError: org/hamcrest/SelfDescribing`.
@@ -228,7 +228,7 @@ java -cp "$CP" org.junit.runner.JUnitCore org.autojs.autojs.rhino.debug.DebugCal
 ## 附录 B: 真机复现方法
 
 - 文件 (笔记目录 `debug-core-spike/device/`, 未入库):
-  - `SpikeProbe.java`: 临时探针, 放到克隆的 `app/src/main/java/org/autojs/autojs/rhino/debug/`. 只对路径含 `/probe-p0/` 的脚本生效: `.rec.js` 记录全部回调, `.m1.js` 挂调试器无断点, `.m2.js` 在 `/*@bp 条件*/` 所在行设条件断点, `.m3.js` 挂调试器但 `getFrame` 总返回 null (Q37 选项 b); `attach.js` 由脚本自己调 `attachNow`.
+  - `SpikeProbe.java`: 临时探针, 放到克隆的 `app/src/main/java/com/taobao/idlefish/y/rhino/debug/`. 只对路径含 `/probe-p0/` 的脚本生效: `.rec.js` 记录全部回调, `.m1.js` 挂调试器无断点, `.m2.js` 在 `/*@bp 条件*/` 所在行设条件断点, `.m3.js` 挂调试器但 `getFrame` 总返回 null (Q37 选项 b); `attach.js` 由脚本自己调 `attachNow`.
   - `host-hooks.diff`: 宿主里的 5 行挂点 (`init`, `doExecution`, `installBinding`, `destroy`, `clearBinding`).
   - `scenarios/`: `ctx.rec.js` (第 2 项, 非 ui 脚本), `ui.rec.js` (第 2 项, ui 脚本), `attach.js` (第 3 项), `hold.rec.js` (共用主线程 Context 场景的占用方).
   - `perf/`: P0.2 的三类脚本, 见 `debug-perf-baseline.md`.

@@ -58,7 +58,7 @@ import inrt_reach_report as reach  # noqa: E402
 
 ROOT = HERE.parent.parent
 PREFIX = reach.PREFIX
-PACKAGE_DIR = "java/org/autojs/autojs/"
+PACKAGE_DIR = "java/com/taobao/idlefish/y/"
 SOURCE_SETS = {"main": "app", "debug": "appDebug", "release": "appRelease"}
 APP_SETS = tuple(SOURCE_SETS.values())
 INRT_SETS = ("inrt", "inrtDebug", "inrtRelease")

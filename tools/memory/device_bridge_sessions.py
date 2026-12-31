@@ -41,16 +41,16 @@ import device_diagnostics_page as page  # noqa: E402
 sys.path.remove(HERE)
 
 DEVICE_DIR = "/sdcard/Download/aj6-bridge-sessions"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
-PACKAGE = "org.autojs.autojs6"
-PLUGIN_PREFIX = "io.github.supermonster003.autojs6.plugin."
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
+PACKAGE = "com.taobao.idlefish.y"
+PLUGIN_PREFIX = "io.github.supermonster003.idlefish6.plugin."
 STEM = "aj6_bs_"
 ENGINES = {
     # engine: (plugin package suffix, script file, script text)
     "node": ("nodejs", f"{STEM}node.js", '"nodejs";\nconsole.log("aj6 bridge sessions node");\n'),
     "bun": ("bun.runtime", f"{STEM}bun.js", '"bun";\nconsole.log("aj6 bridge sessions bun");\n'),
     "quickjs": ("quickjs.runtime", f"{STEM}quickjs.js", '"quickjs";\nconsole.log("aj6 bridge sessions quickjs");\n'),
-    "lua": ("lua.runtime", f"{STEM}lua.lua", 'local autojs = require("autojs")\nautojs.console.log("aj6 bridge sessions lua")\n'),
+    "lua": ("lua.runtime", f"{STEM}lua.lua", 'local idlefish = require("idlefish")\nidlefish.console.log("aj6 bridge sessions lua")\n'),
     "python": ("python.runtime", f"{STEM}python.py", 'print("aj6 bridge sessions python", flush=True)\n'),
 }
 
@@ -87,7 +87,7 @@ HELPERS = [
     "})();",
     "function save(phase) { result.phase = phase; files.write(RESULT, JSON.stringify(result)); }",
     "function sessions() {",
-    "    var list = org.autojs.autojs.runtime.memory.MemoryDiagnostics.INSTANCE.retainedBridgeSessions(), out = [];",
+    "    var list = com.taobao.idlefish.y.runtime.memory.MemoryDiagnostics.INSTANCE.retainedBridgeSessions(), out = [];",
     "    for (var i = 0; i < list.size(); i++) {",
     "        var b = list.get(i), objects = [];",
     "        for (var j = 0; j < b.getObjects().size(); j++) objects.push(String(b.getObjects().get(j)));",
@@ -116,7 +116,7 @@ def probe_lines(engine, script, result, hold_ms):
         "    return -1;",
         "}",
         "try {",
-        "    var observer = org.autojs.autojs.runtime.memory.BridgeExecutionObserver.INSTANCE;",
+        "    var observer = com.taobao.idlefish.y.runtime.memory.BridgeExecutionObserver.INSTANCE;",
         "    var created = new java.util.concurrent.atomic.AtomicInteger(0);",
         "    observer.setListener(function (engine, kind, id, instance) { if (String(engine) == ENGINE) created.incrementAndGet(); });",
         "    try { result.plainMs = runAndWait(60000); } finally { observer.setListener(null); }",

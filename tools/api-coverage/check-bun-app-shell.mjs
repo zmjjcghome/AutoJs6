@@ -13,18 +13,18 @@ import {resolve, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {hostExports} from './host-exports.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), workspace = resolve(root, '..');
-const bun = resolve(workspace, 'AutoJs6-Plugin-Bun-Runtime'), node = resolve(workspace, 'AutoJs6-Plugin-NodeJs-Runtime');
+const bun = resolve(workspace, 'Idlefish6-Plugin-Bun-Runtime'), node = resolve(workspace, 'Idlefish6-Plugin-NodeJs-Runtime');
 const read = path => readFileSync(path, 'utf8');
 for (const script of ['sync-automation.mjs', 'sync-shell.mjs']) {
   execFileSync(process.execPath, [resolve(bun, 'tools/host-client', script), '--check', '--node-root', node], {stdio: 'inherit'});
 }
-const sdk = await import(pathToFileURL(resolve(bun, 'app/src/main/assets/autojs6/host-client.mjs')));
-// app.autojs follows the autojs module (P3.1b / P4.1b, api-coverage Q93 (2)).
-const SKIPPED = new Set(['app.autojs']);
+const sdk = await import(pathToFileURL(resolve(bun, 'app/src/main/assets/idlefish6/host-client.mjs')));
+// app.idlefish follows the idlefish module (P3.1b / P4.1b, api-coverage Q93 (2)).
+const SKIPPED = new Set(['app.idlefish']);
 
 // A client with every grant of the family, whose host answers only the app identity: building the modules and
 // reading their members must not reach the host otherwise.
-const IDENTITY = {packageName: 'org.autojs.autojs6', versionName: '6.8.0', versionCode: 5935};
+const IDENTITY = {packageName: 'com.taobao.idlefish.y', versionName: '6.8.0', versionCode: 5935};
 async function client(capabilities, calls = []) {
   return sdk.createHostClient({socket: 'coverage', fetch: async (url, init) => {
     if (url.endsWith('/info')) return Response.json({ok: true, bridgeVersion: 1, capabilities, limits: {}});
@@ -36,7 +36,7 @@ async function client(capabilities, calls = []) {
 }
 const host = await client(['app.control', 'shell.control', 'shell.root', 'shell.shizuku']);
 const exported = hostExports();
-const declarations = read(resolve(bun, 'app/src/main/assets/autojs6/host-client.d.mts'));
+const declarations = read(resolve(bun, 'app/src/main/assets/idlefish6/host-client.d.mts'));
 const section = (begin, end) => {
   const first = declarations.indexOf(begin), last = declarations.indexOf(end, first);
   assert(first >= 0 && last > first, `host-client.d.mts section ${begin}`);
@@ -87,8 +87,8 @@ for (const member of shellProcess.members.filter(item => !item.excluded)) {
 }
 
 // Method tables: client == host white list, and every route is a Node provider route.
-const bridge = read(resolve(root, 'app/src/main/java/org/autojs/autojs/engine/BunAutomationBridge.kt'));
-const protocol = read(resolve(root, 'app/src/main/java/org/autojs/autojs/engine/NodeBridgeProtocol.kt'));
+const bridge = read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/engine/BunAutomationBridge.kt'));
+const protocol = read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/engine/NodeBridgeProtocol.kt'));
 const names = text => [...text.matchAll(/"(\w+)"/g)].map(match => match[1]).sort();
 for (const [capability, key, module] of [['app.control', 'APP_CONTROL', 'app'], ['shell.control', 'SHELL_CONTROL', 'shell']]) {
   const allowed = names(bridge.match(new RegExp(`Grants\\.${key} to setOf\\(([^)]*)\\)`))[1]);

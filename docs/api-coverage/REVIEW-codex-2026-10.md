@@ -5,7 +5,7 @@
 ## 0. 方法与数据
 
 - 矩阵: `python tools/api-coverage/check.py --matrix --write-matrix` (含 Ace, dataSource ksp), 宿主 2cad31444 起的 `docs/api-coverage/MATRIX.md` 与 `build/reports/api-coverage/runtime-matrix.json`; 2724 行 = 显式导出 1368 + 返回对象成员 1356. Q17 (a) 已落地: kotlin-class 返回对象成员 (1066) 三列记 not-portable / java-prototype.
-- 四处一致性: Node d.ts (`docs/nodejs/types/autojs6-node/*.d.ts`, 经矩阵 Node 列) / `docs/HOST-API.md` 状态表 (矩阵 `hostApi` 字段与 `parse_host_api`) / `node_bridge_sources.cpp` facade (Codex 的结构检查脚本 `tools/api-coverage/check-runtime-*.mjs` / `check-bun-*.mjs` 比对 facade 导出与宿主方法集) / Bun `host-client.d.mts` (矩阵 Bun 列, 能力名经 HOST_API_METHODS 与 `bun.memberCapabilities`).
+- 四处一致性: Node d.ts (`docs/nodejs/types/idlefish6-node/*.d.ts`, 经矩阵 Node 列) / `docs/HOST-API.md` 状态表 (矩阵 `hostApi` 字段与 `parse_host_api`) / `node_bridge_sources.cpp` facade (Codex 的结构检查脚本 `tools/api-coverage/check-runtime-*.mjs` / `check-bun-*.mjs` 比对 facade 导出与宿主方法集) / Bun `host-client.d.mts` (矩阵 Bun 列, 能力名经 HOST_API_METHODS 与 `bun.memberCapabilities`).
 - 文档 / d.ts / Ace: 矩阵 doc / dts / ace 列 (来自 check.py 的 documentation.json 与 surfaces.json).
 - 运行时仓库版本: Node 990f9e35, Bun 3056b94, 宿主 HEAD 见各节提交.
 - 报告只读与核对相关的段落 (交付 / 覆盖 / 剩余边界), 不复述.
@@ -65,7 +65,7 @@ Codex 的 25 个静态检查脚本在当前 HEAD 全部重跑 (2026-10-25): 24 �
 | 报告 | 宣称 | 矩阵 (行: Node main / Worker / Bun 覆盖) | 文档 / d.ts / Ace | 结论 |
 |---|---|---|---|---|
 | runtime-android-tasks-2026-10-19 | Paint / ColorStateList / 主题色 / URI 原生句柄 (10 条路由), TimedTask / IntentTask 持久任务 (10 条路由), Bun 拿到 Node 的纯颜色转换 facade, android.objects / tasks.control | tasks 20: 20 / 20 / 20 (tasks.control); colors 90: 62 / 62 / 62 (local-shim), 28 pending; TimedTask# / IntentTask# / ThemeColor# 按 Q17 记 java-prototype (运行时返回只读快照) | tasks 20 / 20 / 20 (d.ts arity 11, name 9); colors 90 / 90 / 90 | 有差异: R21 (colors 28 行, 宿主 2026-07-27 / 07-28 已有) |
-| runtime-java-interop-2026-10-20 | java / autojs6:java 与 Bun host.java (java.interop): 类描述, 构造, 静态 / 实例调用, 字段, 数组, Context, 引用释放 (28 条路由, 31 个共享成员) | 运行时 java 模块不对应宿主显式导出 (宿主 Java 访问是 Rhino 语言层); util.java 6: 0 / 0 / 0; isJavaObject / isJavaClass / isJavaPackage / unwrapJavaObject 已按附录 D 来源 2 排除 | util.java 6 / 6 / 6 | 有差异: R19 (util.java 6 行) |
+| runtime-java-interop-2026-10-20 | java / idlefish6:java 与 Bun host.java (java.interop): 类描述, 构造, 静态 / 实例调用, 字段, 数组, Context, 引用释放 (28 条路由, 31 个共享成员) | 运行时 java 模块不对应宿主显式导出 (宿主 Java 访问是 Rhino 语言层); util.java 6: 0 / 0 / 0; isJavaObject / isJavaClass / isJavaPackage / unwrapJavaObject 已按附录 D 来源 2 排除 | util.java 6 / 6 / 6 | 有差异: R19 (util.java 6 行) |
 | runtime-java-callbacks-2026-10-20 | proxy / wrap, 生成子类, callSuper, 回调参数保留, loadJar / loadDex | 无显式导出行 | - | 超出分母 |
 | runtime-tts-2026-10-20 | 31 个 TTS 方法名全部有对应 | tts 35 (31 函数 + QUEUE_ADD / QUEUE_FLUSH / maxInputLength / maxSynthesisFileSize): 35 / 35 / 35 (tts.control); TtsUtterance# 按 Q17 记 java-prototype | doc 标题 28 + 提及 7 (config, enqueueTask, speakTask, stopAll, synthesisTask, synthesizeTask, synthesizeToFile, 已在 P2.1 的 tts 7 项); d.ts / Ace 35 | 一致; 静态检查脚本断言过期已修 (6260c9788) |
 | runtime-speech-2026-10-20 | speech / models 18 个方法名 | speech 11 (10 函数 + SpeechError) + speech.models 8 = 19 行: 19 / 19 / 19 (speech.control) | 19 / 19 / 19 | 一致 |
@@ -91,15 +91,15 @@ Codex 的 25 个静态检查脚本在当前 HEAD 全部重跑 (2026-10-25): 24 �
 | R1 | (门禁) | 17 个 Codex 结构检查脚本未进 CI | - | - | 本地全部通过 | - | - | P0.6 (api-coverage.yml 加步骤; 需 Node / Bun 仓库 checkout, 与 Q14 同一处) |
 | R2 | console | setAvoidStatusBar, setColorful, setInputVisible, setTimeFormat, setTimeVisible (宿主 2026-09-08 85dcf99e3a 已有, 早于 Codex 批次) | 无 | 无 | 无 | 无 (console.control 31 个方法不含) | 有 | P3 / P4 控制台批次 (随 console.control 补 5 个方法) |
 | R3 | pinyin | MODE_NORMAL, MODE_PLACENAME, MODE_PLACE_NAME, MODE_SURNAME, STYLE_FIRST_LETTER, STYLE_INITIALS, STYLE_NORMAL, STYLE_TO3NE, STYLE_TONE, STYLE_TONE2 | 有 (数值常量) | - | 有 | 无 (text.pinyin 只有 6 个方法) | 有 | P4 (Bun 本地常量, local-shim) |
-| R4 | console | assert, build, error, info, input, log, print, printAllStackTrace, rawInput, time, timeEnd, trace, verbose, warn (14 行) | 有 (autojs6:console) | 未列 | 有 | 无 (Bun 有原生全局 console) | 有 | 附录 D 候选: 输出类 runtime-native (等价: Bun 全局 console), input / rawInput / build sync-only (Node Worker 也显式失败); P1.4 拍板 |
+| R4 | console | assert, build, error, info, input, log, print, printAllStackTrace, rawInput, time, timeEnd, trace, verbose, warn (14 行) | 有 (idlefish6:console) | 未列 | 有 | 无 (Bun 有原生全局 console) | 有 | 附录 D 候选: 输出类 runtime-native (等价: Bun 全局 console), input / rawInput / build sync-only (Node Worker 也显式失败); P1.4 拍板 |
 | R5 | (19 个模块) | HOST-API 一至四节状态表未列: ai, android, bridge, compat, compose, console, epub, flow, host, mail, opencc, pinyin, pinyin4j, profile, screen_metrics, screen_recorder, speech, tasks, tts (Codex 各批只在文末追加英文小节) | 有 | 缺表格行 (矩阵按 "未列即 bridged" 推导) | 有 | - | - | P3.6 (HOST-API 与 COMPATIBILITY_PROFILE 同步时补状态行); 矩阵结论不受影响 |
 | R6 | compose | ComposeError (类导出) | 无 | 未列 | 无 | 无 | 有 | P3.3 / P4 UI 族 (Node / Bun 的 compose 错误类型; 也可记 local-shim 错误类) |
 | R7 | ui | 31 行: layout, layoutFile, setContentView, findById, findByStringId, run, post, isUiThread, finish, R, Widget, registerWidget, emitter, root, useAndroidLayout, keepScreenOn, backgroundColor, statusBar* / navigationBar* 颜色, 高度与图标 (14 行) | 无 (Codex 的可移植 ui 是 JSON 布局契约, 只同名 inflate / findView) | 未列 | 无 | 无 | 有 | 拆两类交 P1.4: 依赖 Rhino UI 线程与 Activity 内容视图的 (layout, layoutFile, setContentView, run, post, isUiThread, finish, R, Widget, registerWidget, emitter, root, useAndroidLayout, findById, findByStringId) 附录 D 候选 ui-thread; 只读系统栏高度 / 颜色与 keepScreenOn 等可桥接的归 P3.3 / P4 UI 族 |
 | R8 | app, files, storages, automator / accessibility, keys, clipboard | Node Worker 列: app 43, files 21, storages 5, automator 54 与对应全局 (click / back / home / getClip / setClip ...) 全部 pending | main 有 | - | Worker hostModuleMethods 无 accessibility / app / clipboard / files / storage(s) / keys | - | - | P3 (Worker 补缺批次, 随 P3.1 / P3.2 / P3.4 各族; Codex 两份 Bun 报告未宣称 Worker, 不算报告错误) |
 | R9 | auto, automator | auto 37 行 (服务管理 start / stop / state / windows / registerEvent ...) 三列 0 覆盖 (auto.waitFor 已 denied); automator 41 行 (clickAny / scrollUntil / waitForToast / smartClick / switchToInputMethod ...) Node / Bun pending | 无 (Node accessibility 名称不同: isEnabled / ensureEnabled) | 未列 | 无 | 无 | 有 | P3.4 / P4.4 自动化族; 能按语义对应的 (例如 auto.isRunning -> accessibility.isEnabled) 在 P3.4 前由 runtime-policy.json memberAliases 逐条核对, 不在本条目猜测; automator 41 行中 19 个名称 (clickAny, scrollUntil, waitForToast, smartClick, typeInto ...; 连同全局放置共 38 行) 与 flow 同名且共用 Toolkit 实现, 见 Q28 |
-| R10 | app | autojs, getApkInfo, getAppByAlias, getInstalledPackages, sendLocalBroadcastSync | 无 | 未列 | 无 | 无 (app.control 13 条路由不含) | 有 | P3.1 / P4.1 系统族 (sendLocalBroadcastSync 在 Bun tasks.control 有同名路由, P4 时核对能否别名) |
+| R10 | app | idlefish, getApkInfo, getAppByAlias, getInstalledPackages, sendLocalBroadcastSync | 无 | 未列 | 无 | 无 (app.control 13 条路由不含) | 有 | P3.1 / P4.1 系统族 (sendLocalBroadcastSync 在 Bun tasks.control 有同名路由, P4 时核对能否别名) |
 | R11 | files.batchRename | 17 行 (apply / plan / preview / undo / history / presets 及 Async 版本, BatchRenameError) | 无 | 未列 | 无 | 无 | 有 | P3.2 / P4.2 文件族 (依赖 Batch Rename 插件, 纳入方式参考 P5) |
-| R12 | (全局) | getClip, setClip: Bun 有 clipboard.getText / setText 但矩阵 pending (名称不同, 缺 memberAliases) | 经 autojs6:compat 覆盖 | - | - | 有同义入口 | 有 | 直接修: runtime-policy.json bun.memberAliases (见第 3 节) |
+| R12 | (全局) | getClip, setClip: Bun 有 clipboard.getText / setText 但矩阵 pending (名称不同, 缺 memberAliases) | 经 idlefish6:compat 覆盖 | - | - | 有同义入口 | 有 | 直接修: runtime-policy.json bun.memberAliases (见第 3 节) |
 | R13 | app, files, storages, console, s13n | 声明只返回 never / Promise<never> 的显式拒绝入口被矩阵记为覆盖: Node main 约 37 行 (app 13 个 Dual / kill 系列及全局放置, console.input / rawInput / build, files.open / toFile, s13n.color / point / throwable / time, storages.names / all), Bun 约 27 行 (app Dual 系列, files.open / toFile, storages.names / all) | 有 (返回 never) | 未列 | 有 (抛错) | 有 (返回 never) | 有 | 待决 Q26 (生成器识别 never 返回, 记为待排除而非覆盖); 涉及行在 P1.4 归入白名单分组 |
 | R14 | shell, shizuku | shell: currentActivity, currentComponent, currentPackage, execCommand, fromIntent, getCommand, isRootAvailable, kill, setDefaultOptions; shizuku: currentActivity, currentComponent, currentPackage, execCommand, getCommand, kill, state (宿主均早于 Codex 批次, setDefaultOptions 为 2026-10-19) | 无 | 未列 | 无 | 无 | 有 | P3.1 / P4.1 (shell 族): isRootAvailable / setDefaultOptions / state / current* 可桥接; fromIntent 参数是 Java Intent, 附录 D 候选 java-prototype |
 | R15 | notice | Bun 有 notifications 命名空间 (notify / cancel / cancelAll ...), runtime-policy.json bun.namespaceAliases 缺 notice -> notifications (Node 已有 moduleAliases), notice.cancel 记 pending | 有 | - | - | 有同名入口 | 有 | 直接修: bun.namespaceAliases (见第 3 节) |
@@ -123,7 +123,7 @@ Codex 的 25 个静态检查脚本在当前 HEAD 全部重跑 (2026-10-25): 24 �
 
 运行时插件提供而宿主没有对应显式导出的入口, 矩阵无法也不需要为其设行 (分母是宿主导出, D1); 文档在 `runtimeApis.md` 与插件文档. 如需纳入 (例如 @ScriptPrototype 的 media / recorder) 见 Q18.
 
-- 录屏: Node `screen_recorder` / `autojs6:screen_recorder` (start / stop / cancel / getStatus, main + Worker), Bun `screenRecorder` (screen.record), Worker `media_projection` / `recorder` (runtime-node-recording, runtime-video-worker).
+- 录屏: Node `screen_recorder` / `idlefish6:screen_recorder` (start / stop / cancel / getStatus, main + Worker), Bun `screenRecorder` (screen.record), Worker `media_projection` / `recorder` (runtime-node-recording, runtime-video-worker).
 - UI 扩展: ui.context / createView / view / bind / state / showLayout, compose.AndroidView / attach, 12 个 XML 控件与 58 + 11 个 View 属性契约, WebView / Drawer / Toolbar / ViewPager 组件命令, 40 个 WebView 回调 (runtime-ui-interop, runtime-xml-views, runtime-view-components, runtime-webview-callbacks).
 - 录屏音频: Bun screen.record.microphone / screen.record.playback (runtime-audio-capture).
 
@@ -153,7 +153,7 @@ Codex 的 25 个静态检查脚本在当前 HEAD 全部重跑 (2026-10-25): 24 �
 | runtime-mail | 已保存账户只在原签名入口, 打包应用只用内联凭据 | 无 | 不是排除项 (运行条件) |
 | runtime-view-components, runtime-webview-callbacks | 自定义同步 WebViewClient / WebChromeClient 回调与任意 Java 子类化, 原始 View / Bitmap 返回值, 自动 Activity ActionBar 集成, 已弃用的 database / quota 钩子 | 无 | 补进草案: 同步 WebView 客户端子类化 sync-only / java-prototype; ActionBar 自动集成 ui-thread; 弃用钩子不进矩阵 (宿主无导出) |
 - WebView 媒体与文件: 相机全尺寸, SAF 保存 / 目录, blob / data 下载, 系统录像 / 前台录音, getUserMedia / MediaRecorder, getDisplayMedia 适配, Camera2 后台录像 (runtime-webview-files / media / streams / display).
-- Java 互操作: Node java / autojs6:java 与 Bun host.java 的类描述, 构造, 调用, 字段, 数组, proxy / wrap, 子类生成, loadJar / loadDex (runtime-java-interop, runtime-java-callbacks); 宿主侧是 Rhino 语言层的 Java 访问, 没有显式导出.
+- Java 互操作: Node java / idlefish6:java 与 Bun host.java 的类描述, 构造, 调用, 字段, 数组, proxy / wrap, 子类生成, loadJar / loadDex (runtime-java-interop, runtime-java-callbacks); 宿主侧是 Rhino 语言层的 Java 访问, 没有显式导出.
 
 ## 6. 附录 D 草案核对版 (按理由分类, 供 P1.4 整理成选择题; 不代替维护者拍板, D12 / Q1)
 
@@ -175,7 +175,7 @@ Codex 的 25 个静态检查脚本在当前 HEAD 全部重跑 (2026-10-25): 24 �
 | D-12 Java 句柄与构造器 | java-prototype | files.open / toFile / 全局 open (3, 声明返回 never), s13n.color / point / throwable / time (4, 声明返回 never), dialogs.build, notice.builder / getBuilder, shell.fromIntent, util.java.mapToObject / objectToMap (6) | 13 | files / s13n 在 Node 记 local-shim 覆盖, 其余 pending | 候选, Codex 报告来源 (bun-storage, runtime-device-dialogs, runtime-events, runtime-shell); Q26 |
 | D-13 JSOX 扩展 | rhino-only | Arrayx / Mathx / Numberx / jsox.* | 54 (Worker / Bun) | 已在规则 jsox-extensions (Node main 有显式 jsox 函数, shadowed 54) | 来源 2 |
 | D-14 Rhino 引擎操作 | rhino-only | engines.execScript / execScriptFile / execAutoFile, plugins.load | 4 | 已在规则 rhino-engine (Node main 1, shadowed 3) | 来源 3 |
-| D-15 内部 / 标准导出 | rhino-only | __autojs6Tsx, ui.__inflate__, http.__okhttp__, toString 等 | 9 | 已在规则 internal-exports (Q13 (a) 已拍板) | policy.json |
+| D-15 内部 / 标准导出 | rhino-only | __idlefish6Tsx, ui.__inflate__, http.__okhttp__, toString 等 | 9 | 已在规则 internal-exports (Q13 (a) 已拍板) | policy.json |
 | D-16 Rhino 语言层 | rhino-only | E4X 语法, Rhino 包全局 (Packages) 与函数自动转接口, Rhino EventEmitter 扩展 | 0 (宿主无显式导出, 说明项) | - | 候选说明项, Codex 报告来源 (runtime-ui-interop, runtime-java-interop / callbacks, runtime-events) |
 | D-17 UI 线程与 Activity 内容视图 | ui-thread | ui.layout / layoutFile / setContentView / run / post / isUiThread / finish / R / Widget / registerWidget / emitter / root / useAndroidLayout / findById / findByStringId | 15 | 三列 pending | 候选 (本次核对, R7) |
 | D-18 完整 Rhino XML 与表达式绑定, 悬浮窗调整外框, ActionBar 自动集成, 同步 WebView 客户端子类化 | ui-thread / sync-only | 宿主无显式导出行, 说明项; 可移植契约现为 12 控件 + 58 可写 / 11 只读属性 + 12 组件命令 + 40 个 WebView 回调 | 0 | - | 来源 2 + 候选说明项, Codex 报告来源 (runtime-ui-*, runtime-xml-views, runtime-view-components, runtime-webview-callbacks) |
@@ -193,7 +193,7 @@ Codex 的 25 个静态检查脚本在当前 HEAD 全部重跑 (2026-10-25): 24 �
 | 族 (条目) | 模块 | Node main | Node Worker | Bun | 说明 |
 |---|---|---:|---:|---:|---|
 | 系统与设备 (P3.1 / P4.1) | app | 31 | 71 | 31 | D-4 特权与双开 25 行 (Root / Shizuku 真机); Worker 缺 app 模块 (R8) |
-| | autojs (+ autojs.version) | 29 | 29 | 29 | |
+| | idlefish (+ idlefish.version) | 29 | 29 | 29 | |
 | | shell | 28 | 28 | 28 | R14; D-12 shell.fromIntent |
 | | device | 21 | 21 | 21 | R18; D-2 getSharedDeviceId |
 | | 全局 (currentPackage / currentActivity / currentComponent, exit / stop / isRunning 等, requiresApi, waitForActivity / waitForPackage, setScreenMetrics, WIDTH / HEIGHT, Worker 的 getClip / setClip) | 17 | 19 | 17 | |
@@ -243,7 +243,7 @@ ROADMAP 约定每批 3 ~ 5 个模块, 1 个子会话 (宿主桥接 + facade + d.
 | P3.2a / P4.2a 纯 JS 工具 | util, species, cvt, fmt, s13n, jsox (Mathx / Arrayx / Numberx), 全局数据函数, pinyin (Bun) | 119 / 188 / 199 | 无宿主桥接依赖, 可最先启动; local-shim 须与 Rhino 行为一致且有对照测试 (Q5 (a)); util.java.* / s13n.* 句柄入口 (D-12) 需先定句柄形式 |
 | P3.2b / P4.2b 文件与数据 | colors / Color#, files, zip / Zip#, storages / Storage#, gallery, mediainfo, EpubBook# | 121 / 141 / 125 | Worker 补 storages 模块 (R8); EpubBook# 的设备验证依赖 Q42 (check-runtime-epub 失效) |
 | P3.1a / P4.1a 应用与 shell | app (D-4 特权), shell / shizuku, ShellProcess# | 76 / 116 / 76 | Root / Shizuku 真机; D-4 的授权方式 (复用 shell.root / shell.shizuku 或新授权) 可能需新待决 |
-| P3.1b / P4.1b 系统信息与引擎 | autojs, device, installer, notice, workManager, engines (D-14), plugins, memory, settings, sysprops, powerManager, dialogs, 全局系统函数 | 132 / 139 / 137 | engines.execScript* 的跨运行时语义需设计; 与 P3.1a 共用宿主 host-client 文件时串行 |
+| P3.1b / P4.1b 系统信息与引擎 | idlefish, device, installer, notice, workManager, engines (D-14), plugins, memory, settings, sysprops, powerManager, dialogs, 全局系统函数 | 132 / 139 / 137 | engines.execScript* 的跨运行时语义需设计; 与 P3.1a 共用宿主 host-client 文件时串行 |
 | P3.3 / P4.3 UI | ui, console, terminal, floaty, web, compose, toast | 87 / 88 / 108 | D-17 Activity 内容视图桥接与 D-7 异步 console.input 先出设计 (可能登记待决); D-10 只在 P4.3 |
 | P3.4 / P4.4 自动化 | automator, auto, keys, ocr / barcode / qrcode / yolo, threads / continuation / timers, selector / Flow# | 99 / 151 / 137 | D-1 / D-6 / D-8 的异步替代入口先出设计; selector 路线图 (P4) 与本批改同一批文件时先协调 |
 | P3.5 / P4.5 收口 | speech.speaker, 全局 TODO, 以及前几批遗留 | 9 / 9 / 9 | speech.speaker 等 3-Macaw Speech 1.3.0 插件实现 (P8.3 暂停中); 设备验证依赖 Q42 (check-runtime-speech) |
@@ -287,7 +287,7 @@ P3.1a 落点 (2026-10-29, api-cov-p3-1a; 矩阵随 P4.1a 的宿主 2780f3e3c 写
 
 | 行 | Node main | Node Worker | 待决 |
 |---|---|---|---|
-| app.autojs | pending | pending | P3.1a 遗留 (Q93 (2), 随 P3.1b 的 autojs 模块) |
+| app.idlefish | pending | pending | P3.1a 遗留 (Q93 (2), 随 P3.1b 的 idlefish 模块) |
 
 另: D-4 按 Q89-Q92 (a) 复用 shell / shell.root / shell.shizuku 与 app 子能力, 新增宿主只读路由 6 个, 未加新能力; Q93 的其余形态 (fromIntent 只收 JSON 意图, 快照返回值, execCommand 结果对象, 状态查询返回 Promise) 已拍板 (a), 写进 HOST-API 与 d.ts. 真机在 Shizuku 未运行与运行并授权两种状态下对照 Rhino 全部一致; shizuku.hasService 反映宿主是否已绑定 Shizuku 用户服务 (首次经 Shizuku 执行命令时绑定), 与调用顺序有关, 不是运行时差异.
 
@@ -306,38 +306,38 @@ P4.1a 落点 (2026-10-29, api-cov-p4-1a; 矩阵与基线宿主 2780f3e3c): 本�
 
 | 行 | Bun | 待决 |
 |---|---|---|
-| app.autojs | pending | P4.1a 遗留 (Q93 (2), 随 P4.1b 的 autojs 模块) |
+| app.idlefish | pending | P4.1a 遗留 (Q93 (2), 随 P4.1b 的 idlefish 模块) |
 
 另: Bun 经 sync-automation / sync-shell 同步 Node 共享工厂 (Node 5afd8b02 / 30f05398), Node 能力名映射为 Bun 授权 (shell -> shell.control, app.* -> app.control, shell.root / shell.shizuku 同名), 不新增授权 (Q89); 授权关闭时在访问宿主前 reject NOT_GRANTED 并带 missingCapabilities (Q90); runtime-policy.json bun.memberCapabilities 新增 27 条 shell.* 映射. 宿主 Java 异常在 Bun 中为 HostCallError (例如 app.uninstallDual 不存在的包), 与其他 Bun 族一致, 未登记新待决. 真机 (Redmi 22120RN86C, Shizuku 运行并授权, 无 Root, 无双开用户) Rhino 对 Bun main / Worker 51 / 51 两轮, 授权关闭 14 / 14 (docs/dev/bun-app-shell-2026-10-29.md).
 
-P3.1b 落点 (2026-10-30, api-cov-p3-1b; 矩阵与基线宿主 2c997b35d): 本族 Node main 112 -> 0, Worker 119 -> 0 (全列 937 / 1006 -> 825 / 887, 差额全部来自本族; Bun 列见 P4.1b). 本族 121 行 (autojs 21 + autojs.version 7 + 全局 R, app.autojs (P3.1a 遗留, Q93 (2)), installer 16, notice 7 + notice.channel 6, workManager 11, engines 8, plugins 4 + plugins.tools 4, memory 5, settings 4, sysprops 4, powerManager 2, dialogs.build 1, 全局系统函数 17, Worker 另 getClip / setClip): Node main bridged 112, local-shim 8 (plugins 与 plugins.tools, HOST-API 第四节), not-portable 1 (memory.watch, Q134 (a), 附录 D D-22); Worker bridged 112, local-shim 7, not-portable 2 (另 plugins.load, D-14). 本族无 pending 遗留:
+P3.1b 落点 (2026-10-30, api-cov-p3-1b; 矩阵与基线宿主 2c997b35d): 本族 Node main 112 -> 0, Worker 119 -> 0 (全列 937 / 1006 -> 825 / 887, 差额全部来自本族; Bun 列见 P4.1b). 本族 121 行 (idlefish 21 + idlefish.version 7 + 全局 R, app.idlefish (P3.1a 遗留, Q93 (2)), installer 16, notice 7 + notice.channel 6, workManager 11, engines 8, plugins 4 + plugins.tools 4, memory 5, settings 4, sysprops 4, powerManager 2, dialogs.build 1, 全局系统函数 17, Worker 另 getClip / setClip): Node main bridged 112, local-shim 8 (plugins 与 plugins.tools, HOST-API 第四节), not-portable 1 (memory.watch, Q134 (a), 附录 D D-22); Worker bridged 112, local-shim 7, not-portable 2 (另 plugins.load, D-14). 本族无 pending 遗留:
 
 | 行 | Node main | Node Worker | 待决 |
 |---|---|---|---|
 | memory.watch | not-portable | not-portable | runtime-native (Q134 (a), D-22), 等价写法 FinalizationRegistry / node:v8 |
-| app.autojs | bridged | bridged | P3.1a 遗留已解决 (Q93 (2), 与 autojs6:autojs 同一对象) |
+| app.idlefish | bridged | bridged | P3.1a 遗留已解决 (Q93 (2), 与 idlefish6:idlefish 同一对象) |
 
-另: engines 按 Q131 (a) 取宿主视角 (all / getEngines / stopAll 覆盖宿主全部执行, execAutoFile / stopAllAndToast 为新宿主路由); dialogs.build 为本地句柄, notice.builder / getBuilder 经 Java 门面 (Q132 (a)); 授权按 Q133 (b) (非推荐) 新增 9 个能力, 带点的 autojs.control / settings.write / memory.dump / installer.mutate 不被父能力隐含, 真机核对时另把宿主 plugins.tools 的 plugin_tools / plugin_tools.user_granted 补进插件清单 (后者不被隐含, USER_GRANTED 提供者的工具只在声明时列出, Rhino 总是列出). 其余运行时形态 (Promise 返回值, getRootMode 返回枚举名, 全局函数在 autojs6:system 不装到 globalThis, getClip 后台读取为空等) 登记为 Q135, 已按推荐先行, 写进 HOST-API 与 d.ts. 真机 (23046RP50C, API 35) Rhino 46 例与 Node main / ESM / 嵌套 Worker 全部一致, 报告 [runtime-system-engines-2026-10-30](../dev/runtime-system-engines-2026-10-30.md). Node 08781cee 把无障碍坐标缩放收进 __autojs6_accessibility_point_scale, Bun 客户端复制的无障碍段需 P4.1b 重新同步, 在此之前宿主 check-bun-app-shell.mjs 报 "Bun automation adapters differ from Node sources".
+另: engines 按 Q131 (a) 取宿主视角 (all / getEngines / stopAll 覆盖宿主全部执行, execAutoFile / stopAllAndToast 为新宿主路由); dialogs.build 为本地句柄, notice.builder / getBuilder 经 Java 门面 (Q132 (a)); 授权按 Q133 (b) (非推荐) 新增 9 个能力, 带点的 idlefish.control / settings.write / memory.dump / installer.mutate 不被父能力隐含, 真机核对时另把宿主 plugins.tools 的 plugin_tools / plugin_tools.user_granted 补进插件清单 (后者不被隐含, USER_GRANTED 提供者的工具只在声明时列出, Rhino 总是列出). 其余运行时形态 (Promise 返回值, getRootMode 返回枚举名, 全局函数在 idlefish6:system 不装到 globalThis, getClip 后台读取为空等) 登记为 Q135, 已按推荐先行, 写进 HOST-API 与 d.ts. 真机 (23046RP50C, API 35) Rhino 46 例与 Node main / ESM / 嵌套 Worker 全部一致, 报告 [runtime-system-engines-2026-10-30](../dev/runtime-system-engines-2026-10-30.md). Node 08781cee 把无障碍坐标缩放收进 __idlefish6_accessibility_point_scale, Bun 客户端复制的无障碍段需 P4.1b 重新同步, 在此之前宿主 check-bun-app-shell.mjs 报 "Bun automation adapters differ from Node sources".
 
-Q135 后改选 (b) (2026-10-30 08:3x, 维护者, Node 6c2fae29 / a4d11a16): getRootMode 返回 Rhino 的 RootMode 对象, 全局系统函数与 R 同时装到 globalThis, notice.channel 省略 id 时用当前脚本全名, plugin_tools 隐含 plugin_tools.user_granted (同 Rhino 列出 USER_GRANTED 提供者的工具); 矩阵状态不变 (globalModules 仍为 autojs6:system). 真机复测 51 例 (新增全局名称 / 取值 / currentPackage / R 与默认渠道 4 例) Rhino 与 Node main / ESM / 嵌套 Worker 全部一致.
+Q135 后改选 (b) (2026-10-30 08:3x, 维护者, Node 6c2fae29 / a4d11a16): getRootMode 返回 Rhino 的 RootMode 对象, 全局系统函数与 R 同时装到 globalThis, notice.channel 省略 id 时用当前脚本全名, plugin_tools 隐含 plugin_tools.user_granted (同 Rhino 列出 USER_GRANTED 提供者的工具); 矩阵状态不变 (globalModules 仍为 idlefish6:system). 真机复测 51 例 (新增全局名称 / 取值 / currentPackage / R 与默认渠道 4 例) Rhino 与 Node main / ESM / 嵌套 Worker 全部一致.
 
-P4.1b 落点 (2026-10-30, api-cov-p4-1b; 矩阵与基线宿主 1bef4d983): 本族 Bun 117 -> 0 (全列 1026 -> 909, 差额全部来自本族; Node 825 / 887 不变). 本族 Bun 列 120 行 (autojs 21 + autojs.version 7 + 全局 R, app.autojs (P4.1a 遗留, Q93 (2)), installer 16, notice 7 + notice.channel 6, workManager 11, engines 8, plugins 4 + plugins.tools 4, memory 5, settings 4, sysprops 4, powerManager 2, dialogs.build 1, 全局系统函数 17): capability-gated 103 (按 Q136 (a) / Q137 (a) 的 13 个新授权, notice 沿用 notifications.post / notifications.settings, powerManager 沿用 device.control / device.power, workManager 对到 tasks, 全局 current* / waitFor* 的无障碍路线为 accessibility.control), local-shim 15 (版本常量与比较, plugins.extend*, dialogs.build 本地句柄, isAutoJs6 / WIDTH / HEIGHT 等), not-portable 2. 本族无 pending 遗留:
+P4.1b 落点 (2026-10-30, api-cov-p4-1b; 矩阵与基线宿主 1bef4d983): 本族 Bun 117 -> 0 (全列 1026 -> 909, 差额全部来自本族; Node 825 / 887 不变). 本族 Bun 列 120 行 (idlefish 21 + idlefish.version 7 + 全局 R, app.idlefish (P4.1a 遗留, Q93 (2)), installer 16, notice 7 + notice.channel 6, workManager 11, engines 8, plugins 4 + plugins.tools 4, memory 5, settings 4, sysprops 4, powerManager 2, dialogs.build 1, 全局系统函数 17): capability-gated 103 (按 Q136 (a) / Q137 (a) 的 13 个新授权, notice 沿用 notifications.post / notifications.settings, powerManager 沿用 device.control / device.power, workManager 对到 tasks, 全局 current* / waitFor* 的无障碍路线为 accessibility.control), local-shim 15 (版本常量与比较, plugins.extend*, dialogs.build 本地句柄, isIdlefish6 / WIDTH / HEIGHT 等), not-portable 2. 本族无 pending 遗留:
 
 | 行 | Bun | 待决 |
 |---|---|---|
 | memory.watch | not-portable | runtime-native (Q140 (a), D-22 加 bun 列), 等价写法 FinalizationRegistry / bun:jsc |
 | plugins.load | not-portable | rhino-only (D-14) |
-| app.autojs | capability-gated | P4.1a 遗留已解决 (Q93 (2), 与 host.autojs 同一对象) |
+| app.idlefish | capability-gated | P4.1a 遗留已解决 (Q93 (2), 与 host.idlefish 同一对象) |
 
 另: Bun 经 sync-system.mjs 同步 Node 共享工厂 (Node 1e69e422 - 08781cee), Node 能力名映射为 Bun 授权, 授权关闭时访问宿主前 reject NOT_GRANTED 并带 missingCapabilities. 插件工具授权 ID 为 plugintools.control / plugintools.usergranted: Bun 插件的请求解析只接受不含下划线的能力 ID, 最初的 plugin_tools.* 使每个 Bun 脚本在授权打开时失败 ("mismatched execution ID"), 宿主 a268b1526 改名并加单测. 引擎记录 (Q138 (a)) 与 memory.watch (Q140 (a)) 维护者已确认; Worker 中的 exit / stop 改选 Q139 (b): 经宿主 execution.control 结束整个执行 (宿主 b2c78ccc5, Bun 0207cd7). 随 Q135 (b) 跟随 Node: RootMode 对象, notice.channel 默认取脚本文件名, plugintools.control 同 Rhino 列出 USER_GRANTED 提供者 (Q162 (a), 删 plugintools.usergranted, 授权 13 -> 12), 全局系统函数经 host.global.install() 显式装到 globalThis (Q161 (a), Bun 插件仍不自动注入全局). WIDTH / HEIGHT 改用整屏真实尺寸 (Bun e6b4296); Node 取同一服务窗口尺寸, 在导航栏不计入窗口的设备上会少导航栏高度, 交 P3.1c. 真机 (Redmi 22120RN86C, API 33) Rhino 49 例与 Bun main / Worker 全部一致, 拒绝轮 16 / 16; 返工后 54 例全部一致, 拒绝轮 16 / 16, Worker exit / stop 结束整个执行, 报告 [bun-system-engines-2026-10-30](../dev/bun-system-engines-2026-10-30.md).
 
-P3.1c 落点 (2026-10-30, api-cov-p3-1c; 矩阵与基线宿主 c20e7a36f): 本族 Node main 71 -> 0, Worker 80 -> 0 (全列 825 / 887 -> 754 / 807, 差额全部来自本族; Bun 列见 P4.1c). 本族 116 行 (device 86: 显式导出与 Device 原型成员, 含 manufacturers / brands / roms; sensors 21; media 9), Node main 与 Worker 全部 bridged (入口 autojs6:device / autojs6:sensors / autojs6:media). 遗留:
+P3.1c 落点 (2026-10-30, api-cov-p3-1c; 矩阵与基线宿主 c20e7a36f): 本族 Node main 71 -> 0, Worker 80 -> 0 (全列 825 / 887 -> 754 / 807, 差额全部来自本族; Bun 列见 P4.1c). 本族 116 行 (device 86: 显式导出与 Device 原型成员, 含 manufacturers / brands / roms; sensors 21; media 9), Node main 与 Worker 全部 bridged (入口 idlefish6:device / idlefish6:sensors / idlefish6:media). 遗留:
 
 | 行 | Node main | Node Worker | 待决 |
 |---|---|---|---|
 | sensors.getTimer | bridged (本线程的 Timer) | bridged (本线程的 Timer) | Q150 (Rhino 返回 null; 推荐保持现状, 已实施) |
 
-另: 授权按 Q146 (a) 新增 device.identifiers (7 个硬件标识符成员, 不被 device 隐含), keepAwake / keepScreenDim / 指针位置用 device + device.power, 播放用 media.playback, scanFile 用 media.library; device 的 Build 字段, pageSize, 判断与传感器表来自插件进程启动快照 (Q148 (a)), 其余查询经宿主 RuntimeDeviceBridge 返回 Promise; sensors 为 Rhino 事件发射器, register 同步, fastest 夹到 20 ms, 宿主同时订阅上限 4 不变 (Q147 (a)); media 的 9 个 Rhino 名称进 autojs6:media, Worker 经主线程转发 (Q149 (a)). 与 Rhino 的其余差异 (查询返回 Promise, imei / serial 每次读取都问宿主, playMusic / scanFile 有返回值, getSensor 为属性快照) 写进 HOST-API 与 d.ts. 真机 (Sony G8441, API 28) 28 例 Rhino 与 Node main / ESM / 嵌套 Worker 全部一致.
+另: 授权按 Q146 (a) 新增 device.identifiers (7 个硬件标识符成员, 不被 device 隐含), keepAwake / keepScreenDim / 指针位置用 device + device.power, 播放用 media.playback, scanFile 用 media.library; device 的 Build 字段, pageSize, 判断与传感器表来自插件进程启动快照 (Q148 (a)), 其余查询经宿主 RuntimeDeviceBridge 返回 Promise; sensors 为 Rhino 事件发射器, register 同步, fastest 夹到 20 ms, 宿主同时订阅上限 4 不变 (Q147 (a)); media 的 9 个 Rhino 名称进 idlefish6:media, Worker 经主线程转发 (Q149 (a)). 与 Rhino 的其余差异 (查询返回 Promise, imei / serial 每次读取都问宿主, playMusic / scanFile 有返回值, getSensor 为属性快照) 写进 HOST-API 与 d.ts. 真机 (Sony G8441, API 28) 28 例 Rhino 与 Node main / ESM / 嵌套 Worker 全部一致.
 
 P4.1c 落点 (2026-10-30, api-cov-p4-1c; 基线宿主 5249ee3cc, MATRIX 的 Bun 列随 P3.1c 的 c20e7a36f 写入): 本族 Bun 90 -> 0 (全列 909 -> 819, 差额全部来自本族; Node 754 / 807 不变). 本族 116 行 (device 86, sensors 21, media 9) 的 Bun 列全部 capability-gated: device.control 48 (查询, getter, Rhino 控制类; 标识符与指针 / 常亮另需 device.identifiers / device.power, 每次调用检查), device.info 27 (同步快照成员, Q151 (a) / Q154 (a)), device.audio 9, device.identifiers 2 (imei / serial getter, Q153 (a)), sensors.control 21, media.control 8 / media.library 1 (Q152 (a)). 遗留:
 
@@ -349,12 +349,12 @@ P4.1c 落点 (2026-10-30, api-cov-p4-1c; 基线宿主 5249ee3cc, MATRIX 的 Bun 
 
 另: Bun 经 sync-device-dialogs.mjs / sync-sensors.mjs 同步 Node 共享工厂 (3250fa46 / 186fcade / 74f6dfa8), Node 能力名映射为 Bun 授权, 授权关闭时访问宿主前 reject NOT_GRANTED 并带 missingCapabilities. 同步快照由插件每次执行写进 device-info.json (BunDeviceProfile, 与 Node 的 NodeDeviceProfile 同值), device.info 关闭时快照成员不存在, roms 只剩宿主路由 isBackgroundStartGranted, getSensor 返回 null; register 在 sensors.control 关闭时先于传感器列表抛 NOT_GRANTED (随 Node 74f6dfa8, P4.1c 建议). device.info 授权的存储键是 device_info (早于点号命名), 真机脚本按此映射. device.width / height / density 由 getWidth 等的 Promise 别名改为同步快照值, 3 条别名与随之无用的 bun.memberCapabilities 已删 (宿主 8760e52ef / be312cd9d). 真机 (Redmi 22120RN86C, API 33) 28 例 Rhino 与 Bun main / Worker 全部一致, 只开 device.control 的拒绝轮 13 / 13, 报告 [bun-device-media-2026-10-30](../dev/bun-device-media-2026-10-30.md).
 
-P3.3 落点 (2026-10-30, api-cov-p3-3; 矩阵与基线宿主 398ab3930): 本族 Node main 103 -> 0, Worker 104 -> 0 (全列 680 / 681 -> 577 / 577; 其中 92 / 92 已由 P4.4 的 7bb11982c 以 Node 8fc9c801 重生成时计入, 398ab3930 再减 11 / 12: 族内全局别名与 Worker 的 ui.layout; Bun 列见 P4.3). 本族 384 行 (ui 40, console 56, toast 1, floaty 8, web 4, terminal 20, compose 71, 族内全局 26; 返回对象成员 158: ConsoleConfigurator 52, WebSocket 24, FloatyWindow / RawWindow 各 12, InjectableWebView 1, InjectableWebClient 2, ComposeNode 28, ComposeSession 7, ComposeFloatyWindow 18, ComposeState / ComposeRef 各 1) 的 Node main 与 Worker 除 7 行外全部 bridged (入口 autojs6:ui / console / toast / floaty / web / terminal / compose 与族内全局). 遗留:
+P3.3 落点 (2026-10-30, api-cov-p3-3; 矩阵与基线宿主 398ab3930): 本族 Node main 103 -> 0, Worker 104 -> 0 (全列 680 / 681 -> 577 / 577; 其中 92 / 92 已由 P4.4 的 7bb11982c 以 Node 8fc9c801 重生成时计入, 398ab3930 再减 11 / 12: 族内全局别名与 Worker 的 ui.layout; Bun 列见 P4.3). 本族 384 行 (ui 40, console 56, toast 1, floaty 8, web 4, terminal 20, compose 71, 族内全局 26; 返回对象成员 158: ConsoleConfigurator 52, WebSocket 24, FloatyWindow / RawWindow 各 12, InjectableWebView 1, InjectableWebClient 2, ComposeNode 28, ComposeSession 7, ComposeFloatyWindow 18, ComposeState / ComposeRef 各 1) 的 Node main 与 Worker 除 7 行外全部 bridged (入口 idlefish6:ui / console / toast / floaty / web / terminal / compose 与族内全局). 遗留:
 
 | 行 | Node main | Node Worker | 待决 |
 |---|---|---|---|
 | ui.layoutInflater | not-portable (java-prototype-layout-inflater) | not-portable | Q169 (推荐, 已先行待确认; 等价写法 ui.inflate / ui.createView) |
-| ui.__autojs6Tsx / __autojs6TsxFragment / __inflate__ / __widgets__, 全局 __autojs6Tsx / __autojs6TsxFragment | not-portable (internal-exports) | not-portable | 无 (既有规则) |
+| ui.__idlefish6Tsx / __idlefish6TsxFragment / __inflate__ / __widgets__, 全局 __idlefish6Tsx / __idlefish6TsxFragment | not-portable (internal-exports) | not-portable | 无 (既有规则) |
 | Canvas# 54 行 | not-portable (java-prototype-objects) | not-portable | 无 (D-11; 运行时没有 canvas 模块) |
 | 策略冲突 | java-prototype-objects shadowed 103 格 | 同 | 无; Q166 / Q168 的 6 个句柄类型先覆盖这些行, 规则的 `*#*` 仍匹配它们, 矩阵报告为 shadowed (Bun 列随 P4.3 同样 103 格), 门禁不拦 |
 
@@ -365,7 +365,7 @@ P4.3 落点 (2026-10-30, api-cov-p4-3; 矩阵与基线宿主 cc3a55f97): 本族 
 | 行 | Bun | 待决 |
 |---|---|---|
 | ui.layoutInflater | not-portable (java-prototype) | Q169 (随 Node, 2026-10-30 17:4x 维护者选 (a); 等价写法 ui.inflate / ui.createView) |
-| ui 内部名 4 与全局 __autojs6Tsx / __autojs6TsxFragment | not-portable (rhino-only) | 无 (既有规则) |
+| ui 内部名 4 与全局 __idlefish6Tsx / __idlefish6TsxFragment | not-portable (rhino-only) | 无 (既有规则) |
 | Canvas# 54 行 | not-portable (java-prototype) | 无 (D-11) |
 | 策略冲突 | java-prototype-objects shadowed 103 格 | 无; 同 P3.3, 句柄类型先覆盖这些行, 门禁不拦 |
 | Bun 授权总数 | 全开时 72 个授权 + execution.control = 73, 上限 128 (Q170 (a)); 本批新增 terminal.control / floaty.control / floaty.raw / floaty.touch | 无; 旧插件 (未声明上限) 仍按 64 截断, 先保留 execution.control |
@@ -374,14 +374,14 @@ P4.3 落点 (2026-10-30, api-cov-p4-3; 矩阵与基线宿主 cc3a55f97): 本族 
 
 另: Bun 经 sync-ui-compose.js (Node 侧, 4895ff4d 修了 Bun 段落边界) 与 sync-ui-family.mjs 同步 Node 8fc9c801 的共享 UI 工厂, uiCall 把 Node 能力名映射为 Bun 授权, 授权关闭时访问宿主前 reject NOT_GRANTED 并带 missingCapabilities (terminal 的 TerminalError 不包装这类错误, 随 Node 370f4088). terminal.control 不被 shell.control 隐含 (Q3 (a)), 经 BunAutomationBridge 的长任务 (超时夹到 905 s). host.console 的输出函数在 console.control 关闭时写 Bun stdout / stderr (Q171 (a)), console.control 的输出调用不计每次执行的调用上限. ui.toast 授权的存储键是 ui_toast (早于点号命名), 真机脚本按此映射. 首轮真机合并运行时 Worker 全部缺失: 共享 facade 的 WebSocket cancel 在已失败的连接上递归 (1307 次监听调用后 RangeError 未捕获, Bun 进程退出), P3.3 在 Node 4ed3a670 修复, Bun 22a2035 同步后同一次执行 main / Worker 各 22 / 22. 顺带: Bun 37a5f5c 同步 Node 0e1e6d14 (node-26 M25.3) 的 shell closeInput, 宿主 7e559a409 修 check-bun-js-tools.mjs (本族与 P4.4 的全局) 与 check-runtime-system.mjs (P3.4 的 createAutomation 参数) 两个过期的结构脚本期望. 真机 (Xiaomi 23046RP50C, API 35) 22 例 Rhino 与 Bun main / Worker 全部一致, 拒绝轮 13 / 13, 报告 [bun-ui-2026-10-30](../dev/bun-ui-2026-10-30.md).
 
-P3.4 落点 (2026-10-30, api-cov-p3-4; 矩阵与基线宿主 307655f10): 本族 Node main 134 -> 0, Worker 186 -> 0 (全列 814 / 867 -> 680 / 681, 差额全部来自本族; Bun 列见 P4.4). 本族 automator / auto / keys / ocr / barcode / qrcode / yolo / YoloDetector#, threads / continuation / timers / VolatileDispose# / 全局 sleep / wait, selector 全局 / Flow#, events (Q18 原型行) 的 Node main 与 Worker 两列: 宿主路由为 bridged, 本地实现 (threads / continuation / timers 的 keepAlive / setIntervalExt, VolatileDispose#) 为 local-shim, wait.async 经 member-alias 对到 autojs6:system 的 wait. 遗留:
+P3.4 落点 (2026-10-30, api-cov-p3-4; 矩阵与基线宿主 307655f10): 本族 Node main 134 -> 0, Worker 186 -> 0 (全列 814 / 867 -> 680 / 681, 差额全部来自本族; Bun 列见 P4.4). 本族 automator / auto / keys / ocr / barcode / qrcode / yolo / YoloDetector#, threads / continuation / timers / VolatileDispose# / 全局 sleep / wait, selector 全局 / Flow#, events (Q18 原型行) 的 Node main 与 Worker 两列: 宿主路由为 bridged, 本地实现 (threads / continuation / timers 的 keepAlive / setIntervalExt, VolatileDispose#) 为 local-shim, wait.async 经 member-alias 对到 idlefish6:system 的 wait. 遗留:
 
 | 行 | Node main | Node Worker | 待决 |
 |---|---|---|---|
 | Flow#await, Flow#sync | pending | pending | Q31 (Flow 的同步等待形态) |
 | threads.pool (缺 maxPoolSize 时) | local-shim (视为不限) | local-shim (视为不限) | 已决 Q180 (a): 宿主 29537a241 修复, Rhino 也视为不限 |
 
-另: 授权按 Q178 (a) 新增 accessibility.service (auto.start / stop / launchSettings / clearCache), events.key.intercept, events.touch (三者不被父能力隐含) 与 yolo; press / swipe / gesture* 需 accessibility.gesture, back / home / recents 之外的全局动作需 keys. threads.start 为同线程异步任务 (Q175 (a)), atomic / lock 经 SharedArrayBuffer 跨 Worker (Q176 (a)), 本族 Rhino 全局装到 globalThis (Q177 (a)), waitFor 超时以 ERR_AUTOJS6_TIMEOUT 拒绝等 Promise 形态按 Q179 (a) 先行. 真机 BH900ASK9E (Sony G8441, Android 9 / API 28, 宿主 debug 5935 = e2d824545, Node debug 340 = 8fc9c801 + 079579ec 的 node_bridge_sources.cpp): Rhino 44 / 44, Node main / ESM / 嵌套 Worker 各 53 通过, 未声明能力 8 通过; 装回原包并核对 md5; 对照时发现 auto.setFlags 的 useUsageStats 在 Rhino 中要求使用情况访问权限 (缺时抛 SecurityException 并打开设置页), Node 的标志只记在线程内 (只有模式与 appWindowsFallback 传给宿主), 写进 HOST-API 的差异; threads.pool 的 corePoolSize 大于 maxPoolSize 改为同 Rhino 抛 RangeError (Node 079579ec). 报告 [runtime-automation-2026-10-30](../dev/runtime-automation-2026-10-30.md).
+另: 授权按 Q178 (a) 新增 accessibility.service (auto.start / stop / launchSettings / clearCache), events.key.intercept, events.touch (三者不被父能力隐含) 与 yolo; press / swipe / gesture* 需 accessibility.gesture, back / home / recents 之外的全局动作需 keys. threads.start 为同线程异步任务 (Q175 (a)), atomic / lock 经 SharedArrayBuffer 跨 Worker (Q176 (a)), 本族 Rhino 全局装到 globalThis (Q177 (a)), waitFor 超时以 ERR_IDLEFISH6_TIMEOUT 拒绝等 Promise 形态按 Q179 (a) 先行. 真机 BH900ASK9E (Sony G8441, Android 9 / API 28, 宿主 debug 5935 = e2d824545, Node debug 340 = 8fc9c801 + 079579ec 的 node_bridge_sources.cpp): Rhino 44 / 44, Node main / ESM / 嵌套 Worker 各 53 通过, 未声明能力 8 通过; 装回原包并核对 md5; 对照时发现 auto.setFlags 的 useUsageStats 在 Rhino 中要求使用情况访问权限 (缺时抛 SecurityException 并打开设置页), Node 的标志只记在线程内 (只有模式与 appWindowsFallback 传给宿主), 写进 HOST-API 的差异; threads.pool 的 corePoolSize 大于 maxPoolSize 改为同 Rhino 抛 RangeError (Node 079579ec). 报告 [runtime-automation-2026-10-30](../dev/runtime-automation-2026-10-30.md).
 
 P4.4 落点 (2026-10-30, api-cov-p4-4; 矩阵与基线宿主 7bb11982c, selector 授权更正 b23220775): 本族 Bun 168 -> 2 (全列 835 -> 656; 同一次重生成另含 P4.3 的 console 13 格, 本族 166 格; Node 不变, 见 P3.4). 本族 249 行的 Bun 列: automator / auto 经 accessibility.control (Q183 (a), Toolkit 助手 38 行经 Q28 的 flow.control), ocr / barcode / qrcode / yolo / YoloDetector# 经 ocr.control / barcode.control / yolo.control (Q181 (a)), events 的 Rhino 成员经 events.observe / key / notification / toast / touch / key.intercept (Q182 (a)), selector 全局经 accessibility.control (flow 的单次探测读节点), keys / threads / continuation / timers 的 keepAlive / loop / setIntervalExt / VolatileDispose# / 全局 sleep / wait 为 local-shim, Rhino 的 timers.setTimeout 等 6 个为 not-portable (native-timers), 定时任务成员经 namespaceAliases 对到 host.tasks. 遗留:
 
@@ -392,7 +392,7 @@ P4.4 落点 (2026-10-30, api-cov-p4-4; 矩阵与基线宿主 7bb11982c, selector
 | 矩阵中的第二授权 | press / swipe / gesture* (accessibility.gesture), auto.start 等服务管理 (accessibility.service), automator.captureScreen (screen.capture), events.observeKey / observeTouch 等 (各自的 events.* 授权) 记一个授权 | 无; 矩阵按方法表归属记一个授权, 第二授权在访问宿主前按次检查, 写在 host-api.md, 拒绝轮真机覆盖 |
 | flow 命名空间行 | flow.control | 无 (flow 族, Q28); flow 的等待读节点同样走 accessibility.control, 本批只更正了 selector 的 4 行 |
 
-另: Bun 经 sync-automation-family.mjs 同步 Node 的 __autojs6_create_automation (automator / auto / keys / threads / continuation / timers / yolo / selector / ocr 的 Rhino 层 / 全局), sync-events.mjs / sync-system.mjs 同步其依赖的 events / system 工厂, 三者 --check 在 Bun CI 与宿主 check-bun-automation-family.mjs 中运行. Node 能力名映射为 Bun 授权, 授权关闭时访问宿主前 reject NOT_GRANTED 并带 missingCapabilities; selector 经 flow 的调用层 reject, 只带 error.capability. 宿主 BunAutomationBridge 路由 295 -> 314 个方法, accessibility.control 只多开 Rhino 用到的 captureScreenImage / dump / explain (Q185 (a)). 真机 (Redmi 22120RN86C, API 33) 首轮发现两处 Node 共享工厂问题: threads.pool 的 corePoolSize > maxPoolSize 不抛错 (Node 079579ec), broadcast 首次 on() 打开会话时立即 emit 会丢 (Node c54d4592, 本批复测即其真机验证); 复测 53 例 Rhino 与 Bun main / Worker 全部一致, 拒绝轮 19 / 19, 报告 [bun-automation-2026-10-30](../dev/bun-automation-2026-10-30.md).
+另: Bun 经 sync-automation-family.mjs 同步 Node 的 __idlefish6_create_automation (automator / auto / keys / threads / continuation / timers / yolo / selector / ocr 的 Rhino 层 / 全局), sync-events.mjs / sync-system.mjs 同步其依赖的 events / system 工厂, 三者 --check 在 Bun CI 与宿主 check-bun-automation-family.mjs 中运行. Node 能力名映射为 Bun 授权, 授权关闭时访问宿主前 reject NOT_GRANTED 并带 missingCapabilities; selector 经 flow 的调用层 reject, 只带 error.capability. 宿主 BunAutomationBridge 路由 295 -> 314 个方法, accessibility.control 只多开 Rhino 用到的 captureScreenImage / dump / explain (Q185 (a)). 真机 (Redmi 22120RN86C, API 33) 首轮发现两处 Node 共享工厂问题: threads.pool 的 corePoolSize > maxPoolSize 不抛错 (Node 079579ec), broadcast 首次 on() 打开会话时立即 emit 会丢 (Node c54d4592, 本批复测即其真机验证); 复测 53 例 Rhino 与 Bun main / Worker 全部一致, 拒绝轮 19 / 19, 报告 [bun-automation-2026-10-30](../dev/bun-automation-2026-10-30.md).
 
 Q179 (b) / Q180 (a) 落实 (2026-10-30, 维护者 17:4x 拍板, api-cov-p4-4): auto.waitFor / automator.waitForService 超时结束整个执行, keepAlive / timers.keepAlive 返回数字 id, continuation.enabled 为 false (Node 共享工厂 d656265f, Bun 7f25ae7; 矩阵的状态与入口不变, MATRIX 与基线不改); 宿主 Threads.internalPool 与实际上限比较 (29537a241), threads.pool 缺 maxPoolSize 时 Rhino / Node / Bun 一致. Node 真机复测已由 P3.5 收口 B 完成 (BASELINE 第 20 节).
 
@@ -407,7 +407,7 @@ P3.5 / P4.5 补缺 A 落点 (2026-10-31, api-cov-p45-bridges; 矩阵与基线宿
 | 打包应用的 gallery / files.batchRename | 调不到插件 (同 Rhino) | 同左 | Q196 |
 | 同步形态 | Rhino 的 x 与 xAsync 都返回 Promise, 差异只在 view / viewAsync 的兑现时机 | 同左 | 无 |
 
-另: 共享工厂 __autojs6_create_plugin_family 经 sync-plugin-family.mjs 进 Bun, 与 P3.3 / P3.4 同一做法; GalleryViewSession 的声明列出自己用到的 EventEmitter 成员, 因为 TS 仓库的校验环境没有 Node 类型.
+另: 共享工厂 __idlefish6_create_plugin_family 经 sync-plugin-family.mjs 进 Bun, 与 P3.3 / P3.4 同一做法; GalleryViewSession 的声明列出自己用到的 EventEmitter 成员, 因为 TS 仓库的校验环境没有 Node 类型.
 
 P3.5 / P4.5 收口 B 落点 (2026-10-31, api-cov-p35-closeout; 矩阵与基线不变, 仍是宿主 5c9f86933): 三列只剩下表的 pending 行, 结论与理由见 BASELINE 第 20 节, 真机见 docs/dev/runtime-closeout-2026-10-31.md. P4.4 的 54 例全量与 Bun Worker 超时轮已重跑 (Q194 (a)).
 
@@ -487,14 +487,14 @@ P2.3 第 1 步把 22 个 `@ScriptPrototype` 模块的原型成员纳入分母 (Q
 
 | 包 | 抽样前 (2026-10-25 15:2x 记录) | 抽样使用 | 来源 |
 |---|---|---|---|
-| org.autojs.autojs6 | 5935 (6.8.0) md5 c8207da2f01c5f1bf9c112b5738d0fec (selector P0 10:28 安装的 debug 包) | 5935 (6.8.0) md5 5c28c473251579b38441f9e422e0deb0 | 主工作区 HEAD 98f03b1f7 的 :app:assembleAppDebug; 构建时工作区另有他人未提交的 5 个文件 (.changelog/lang_zh-Hans.json, README.md, .readme/README-zh-Hans.md, assets-app/doc/CHANGELOG*.md), 无代码改动 |
-| org.autojs.autojs6.test | md5 ce520c9dc09990b44baf42e049e749d4 | md5 aaed28a1d82c9754926fdf63b1133383 | 同一次构建的 :app:assembleAppDebugAndroidTest |
+| com.taobao.idlefish.y | 5935 (6.8.0) md5 c8207da2f01c5f1bf9c112b5738d0fec (selector P0 10:28 安装的 debug 包) | 5935 (6.8.0) md5 5c28c473251579b38441f9e422e0deb0 | 主工作区 HEAD 98f03b1f7 的 :app:assembleAppDebug; 构建时工作区另有他人未提交的 5 个文件 (.changelog/lang_zh-Hans.json, README.md, .readme/README-zh-Hans.md, assets-app/doc/CHANGELOG*.md), 无代码改动 |
+| com.taobao.idlefish.y.test | md5 ce520c9dc09990b44baf42e049e749d4 | md5 aaed28a1d82c9754926fdf63b1133383 | 同一次构建的 :app:assembleAppDebugAndroidTest |
 | ...plugin.nodejs | 291 (1.31.0) md5 a8811d17a2d96bd7cb2c4bb0a103e9a1 | 292 (1.32.0) md5 c240d6cd49d72363fbbdd9cdda790cdf | Node 仓库 HEAD 990f9e35 (APK 由 133812df 构建, 其后只有 docs/nodejs/history 一个文档提交, 工作区干净) |
 | ...plugin.bun.runtime | 293 (0.20.0) md5 bbfca1f67936a60a0700ec1a12e216eb | 296 (0.21.0) md5 900edd665ecf82c35db76d25dc603b27 | Bun 仓库 HEAD 3056b94 (APK 构建晚于该提交, 工作区干净) |
 | ...plugin.opencv / imagequant / opencc / pinyin / pinyin4j | 23 (1.1.4) 113bf168... / 25 (1.0.3) 91f06810... / 107 (1.5.0) 9538b79a... / 19 (1.0.3) 8ef7f61b... / 26 (1.3.2) b016924d... | 未替换 | 设备原有 |
 | moe.shizuku.privileged.api | 1049 (13.5.4) md5 d2db6e7df106b8fd119646374fe9b42c | 未替换 | 设备原有 |
 
-四个包签名证书相同 (SHA-256 31a681fc...), 本地 Node 292 为 debuggable, 恢复时可降级回 291. 记录的设置项: 旋转 (user_rotation 0 / accelerometer_rotation 1), screen_off_timeout, stay_on_while_plugged_in, 亮度与亮度模式, 无障碍服务列表 (含 AutoJs6), 通知使用权列表 (不含 AutoJs6), appops PROJECT_MEDIA (ignore) / SYSTEM_ALERT_WINDOW (allow) / POST_NOTIFICATION (allow), RECORD_AUDIO / CAMERA / POST_NOTIFICATIONS 已授予.
+四个包签名证书相同 (SHA-256 31a681fc...), 本地 Node 292 为 debuggable, 恢复时可降级回 291. 记录的设置项: 旋转 (user_rotation 0 / accelerometer_rotation 1), screen_off_timeout, stay_on_while_plugged_in, 亮度与亮度模式, 无障碍服务列表 (含 Idlefish6), 通知使用权列表 (不含 Idlefish6), appops PROJECT_MEDIA (ignore) / SYSTEM_ALERT_WINDOW (allow) / POST_NOTIFICATION (allow), RECORD_AUDIO / CAMERA / POST_NOTIFICATIONS 已授予.
 
 ### 图像 (images 含截图)
 
@@ -553,7 +553,7 @@ P2.3 第 1 步把 22 个 `@ScriptPrototype` 模块的原型成员纳入分母 (Q
 
 ### shell + Shizuku
 
-Shizuku 抽样前未运行: 维护者同意后由本会话经 adb 运行设备上已有的 start.sh (shizuku_server 以 shell 身份运行), 维护者在 Shizuku 中确认 AutoJs6 已授权 (测试的授权框监视器因此无需点击). 抽样后停止服务.
+Shizuku 抽样前未运行: 维护者同意后由本会话经 adb 运行设备上已有的 start.sh (shizuku_server 以 shell 身份运行), 维护者在 Shizuku 中确认 Idlefish6 已授权 (测试的授权框监视器因此无需点击). 抽样后停止服务.
 
 | 用例 | 列 | 结果 | 秒 | 关键数值 |
 |---|---|---|---:|---|
@@ -565,7 +565,7 @@ Shizuku 抽样前未运行: 维护者同意后由本会话经 adb 运行设备�
 
 ### 事件 / 通知 (含 device / dialogs)
 
-AutoJs6 的通知使用权抽样前未开启: 维护者在手机上开启, 抽样后关闭. 测试在宿主进程被 instrumentation 重启后重绑已授权的 AutoJs6 无障碍服务与通知监听 (只针对已授权组件), F8 按键经 uinput 测试工具的临时虚拟键盘注入.
+Idlefish6 的通知使用权抽样前未开启: 维护者在手机上开启, 抽样后关闭. 测试在宿主进程被 instrumentation 重启后重绑已授权的 Idlefish6 无障碍服务与通知监听 (只针对已授权组件), F8 按键经 uinput 测试工具的临时虚拟键盘注入.
 
 | 用例 | 列 | 结果 | 秒 | 关键数值 |
 |---|---|---|---:|---|
@@ -595,13 +595,13 @@ AutoJs6 的通知使用权抽样前未开启: 维护者在手机上开启, 抽�
 
 未抽 (原因): 打包应用用例 (D11); Codex 各批的 Node / Bun 插件自身测试 APK (nodejs.test / bun.runtime.test, 非宿主族用例); WebView 的 SAF 与相机用例, WebMedia 批 (测试自动操作系统文档选择器 / 相机 / 麦克风权限界面, 见 Q34); 录屏与音频 (CaptureWorker 录屏 4 个方法, RecordingAudio, 不在本族清单); 矩阵 pending 行 (运行时无入口, 无从抽样).
 
-授权与人工操作: Shizuku 由本会话经 adb 启动, 维护者确认 AutoJs6 已授权; 通知使用权由维护者开启并在结束后关闭; Node main 截图由维护者点 Start now; Worker / Bun 及 asyncCapture 的 3 个截图用例由测试代码自动点击 MediaProjection, 维护者对本轮一次性允许 (Q34). 测试在宿主重启后重绑已授权的无障碍服务与通知监听, 只针对已授权组件.
+授权与人工操作: Shizuku 由本会话经 adb 启动, 维护者确认 Idlefish6 已授权; 通知使用权由维护者开启并在结束后关闭; Node main 截图由维护者点 Start now; Worker / Bun 及 asyncCapture 的 3 个截图用例由测试代码自动点击 MediaProjection, 维护者对本轮一次性允许 (Q34). 测试在宿主重启后重绑已授权的无障碍服务与通知监听, 只针对已授权组件.
 
-恢复与核对 (`device_sample_a.py restore` / `verify`): 宿主, 宿主测试包, Node, Bun 四个包装回抽样前 APK, 十个记录包的 versionCode 与 md5 全部与抽样前一致; 旋转, 熄屏时间, 充电常亮, 亮度与亮度模式, 无障碍服务列表 (集合), 通知使用权列表, appops PROJECT_MEDIA / SYSTEM_ALERT_WINDOW / POST_NOTIFICATION 模式, RECORD_AUDIO / CAMERA / POST_NOTIFICATIONS 授予状态均一致 (verify 退出码 0); 亮度, 无障碍与通知监听三项的抽样前值是首次安装前用 adb 读取后补入记录的. Shizuku 服务已停止 (管理器界面进程由维护者打开, 保留). 维护者在结束后重开了 AutoJs6 无障碍服务; dumpsys 的已绑定服务仍只有系统 Mi AI, 另 3 个插件的已启用服务同样未绑定, 抽样前未记录绑定状态. 证据 JSON 每条用例后即从设备删除; Shizuku 启动器自身在 /data/local/tmp 写入的 shizuku / shizuku_starter 保留 (启动器每次运行都会重写).
+恢复与核对 (`device_sample_a.py restore` / `verify`): 宿主, 宿主测试包, Node, Bun 四个包装回抽样前 APK, 十个记录包的 versionCode 与 md5 全部与抽样前一致; 旋转, 熄屏时间, 充电常亮, 亮度与亮度模式, 无障碍服务列表 (集合), 通知使用权列表, appops PROJECT_MEDIA / SYSTEM_ALERT_WINDOW / POST_NOTIFICATION 模式, RECORD_AUDIO / CAMERA / POST_NOTIFICATIONS 授予状态均一致 (verify 退出码 0); 亮度, 无障碍与通知监听三项的抽样前值是首次安装前用 adb 读取后补入记录的. Shizuku 服务已停止 (管理器界面进程由维护者打开, 保留). 维护者在结束后重开了 Idlefish6 无障碍服务; dumpsys 的已绑定服务仍只有系统 Mi AI, 另 3 个插件的已启用服务同样未绑定, 抽样前未记录绑定状态. 证据 JSON 每条用例后即从设备删除; Shizuku 启动器自身在 /data/local/tmp 写入的 shizuku / shizuku_starter 保留 (启动器每次运行都会重写).
 
 ## P1.5 拒绝入口分组 (供 P1.4 出选择题; 不代替维护者拍板, D12 / Q1)
 
-P1.5 (Q26 (a), 宿主 a1873159b) 起, 运行时声明只返回 `never` / `Promise<never>` 的入口不再算覆盖: 该行记 `pending`, 单元格带 `rejects: true` 并保留入口 (MATRIX.md 写 `pending (rejects)`); 同一行若另有不拒绝的入口 (例如 `autojs6:compat`) 则取后者. 要变 not-portable / denied, 必须在 `runtime-policy.json` 写排除规则并给理由 (缺理由计入 missingReasons). 拒绝入口单元格: Node main 37, Node Worker 3, Bun 30, 涉及 40 个显式导出行, 按第 6 节分组如下. 三列写 "rejects" 的是拒绝入口, 写 "pending" 的是该列本无入口.
+P1.5 (Q26 (a), 宿主 a1873159b) 起, 运行时声明只返回 `never` / `Promise<never>` 的入口不再算覆盖: 该行记 `pending`, 单元格带 `rejects: true` 并保留入口 (MATRIX.md 写 `pending (rejects)`); 同一行若另有不拒绝的入口 (例如 `idlefish6:compat`) 则取后者. 要变 not-portable / denied, 必须在 `runtime-policy.json` 写排除规则并给理由 (缺理由计入 missingReasons). 拒绝入口单元格: Node main 37, Node Worker 3, Bun 30, 涉及 40 个显式导出行, 按第 6 节分组如下. 三列写 "rejects" 的是拒绝入口, 写 "pending" 的是该列本无入口.
 
 | 分组 | 草案理由 | 行 (显式导出) | 行数 | Node main | Node Worker | Bun | 运行时声明 |
 |---|---|---|---:|---|---|---|---|
@@ -616,20 +616,20 @@ P1.5 (Q26 (a), 宿主 a1873159b) 起, 运行时声明只返回 `never` / `Promis
 - 每组可选: 按草案理由写排除规则 (三列都会由 pending 变 not-portable / denied, 包括本无入口的列), 或保持 pending 由 P3 / P4 补真正的入口.
 - 五组全部按草案排除时, 三列 pending 各 -37 (Node main 37 个拒绝入口; Worker 3 个拒绝入口 + 34 个无入口; Bun 30 个拒绝入口 + 7 个无入口).
 - D-4 若补入口, 需要特权授权模型 (Codex bun-automation 报告把双开 / kill 归为 Root / Shizuku 特权); D-5 的理由 (security 或 not-portable) 在出题时一并定; D-7 Worker 也显式失败 (runtime-video-worker), 与主线程同组; D-12 其余 6 行 (dialogs.build, notice.builder / getBuilder, shell.fromIntent, util.java.mapToObject / objectToMap) 运行时没有同名声明, 不是拒绝入口, 仍按第 6 节与本组同题.
-- `autojs6:compat` 兼容门面里同名的拒绝入口 (compat.app.*, compat.files.open 等) 同样返回 never, 不会让这些行变为覆盖.
+- `idlefish6:compat` 兼容门面里同名的拒绝入口 (compat.app.*, compat.files.open 等) 同样返回 never, 不会让这些行变为覆盖.
 
 ## P1.3 真机抽样 B (Xiaomi)
 
 日期: 2026-10-25 / 26. 会话: api-cov-p1-3 (local_a6954132). 设备: Xiaomi 23046RP50C (968e9f18), Android 15 / API 35, arm64-v8a, 4096 字节页. 不重跑打包应用 (D11).
 
-方法: `tools/api-coverage/device_sample_b.py` (record / backup / install / prepare / run / cleanup / restore / verify; `list` 打印抽样清单, 通用函数取自 `device_sample_a.py`) 逐个运行 Codex 宿主设备套件 (`app/src/androidTest/.../engine/`) 里的单个测试方法, 每行输出通过 / 失败, 耗时与证据文件中的关键数值. 列与 "项" 的含义同 P1.2 节, 另加 bridge = 不经 JavaScript 程序, 直接调用宿主原生桥接的用例 (三列共用). 选择依据: 第 9 节归 P3 / P4 的不一致所在模块 (R19 util.java) 与 R20 / Q27 的句柄 (Flow# / MailClient# / AiSession# / AgentRun#, P1.5 后按句柄类型比对), 以及各族 bridged 行数最多的模块 (mail 56, flow 55, speech + speech.models 19, ai 6). 本族 7 个 Codex 静态检查脚本 (`check-runtime-java-interop / java-callbacks / flow / mail / speech / ai / ai-agent.mjs`) 在抽样前重跑, 7 / 7 通过. 维护者 2026-10-25 23:5x 选择题: flow 套件夹具经 UiAutomation shell 临时移除并重新加入已授权的 AutoJs6 无障碍服务 (结束写回), 允许; mail 装本地 3-Stamp Mail 与其测试包写入合成别名账户, 结束后卸载, 同意.
+方法: `tools/api-coverage/device_sample_b.py` (record / backup / install / prepare / run / cleanup / restore / verify; `list` 打印抽样清单, 通用函数取自 `device_sample_a.py`) 逐个运行 Codex 宿主设备套件 (`app/src/androidTest/.../engine/`) 里的单个测试方法, 每行输出通过 / 失败, 耗时与证据文件中的关键数值. 列与 "项" 的含义同 P1.2 节, 另加 bridge = 不经 JavaScript 程序, 直接调用宿主原生桥接的用例 (三列共用). 选择依据: 第 9 节归 P3 / P4 的不一致所在模块 (R19 util.java) 与 R20 / Q27 的句柄 (Flow# / MailClient# / AiSession# / AgentRun#, P1.5 后按句柄类型比对), 以及各族 bridged 行数最多的模块 (mail 56, flow 55, speech + speech.models 19, ai 6). 本族 7 个 Codex 静态检查脚本 (`check-runtime-java-interop / java-callbacks / flow / mail / speech / ai / ai-agent.mjs`) 在抽样前重跑, 7 / 7 通过. 维护者 2026-10-25 23:5x 选择题: flow 套件夹具经 UiAutomation shell 临时移除并重新加入已授权的 Idlefish6 无障碍服务 (结束写回), 允许; mail 装本地 3-Stamp Mail 与其测试包写入合成别名账户, 结束后卸载, 同意.
 
 ### 版本与安装包
 
 | 包 | 抽样前 (2026-10-25 23:4x 记录) | 抽样使用 | 来源 |
 |---|---|---|---|
-| org.autojs.autojs6 | 5935 (6.8.0) md5 c8cd5a710095314bb85e24b2ea6cd621, debuggable | 5935 (6.8.0) md5 7654596c2766bcf1ab3d700c51aacc3c | 主工作区 635c6c420 的 :app:assembleAppDebug (构建期间落地的 bcd3a2fa9 / 05cfae5df 只改 docs / tools, app 代码与 05cfae5df 相同); 工作区另有他人未提交的 changelog / README / docs / tools/selector 文件, 无 app 代码改动 |
-| org.autojs.autojs6.test | md5 a45fbf5b21dc20f3fcef2c057b24588f | md5 d46ff56d8b5a4cad9b67e4d85b8777e2 | 同一次构建的 :app:assembleAppDebugAndroidTest |
+| com.taobao.idlefish.y | 5935 (6.8.0) md5 c8cd5a710095314bb85e24b2ea6cd621, debuggable | 5935 (6.8.0) md5 7654596c2766bcf1ab3d700c51aacc3c | 主工作区 635c6c420 的 :app:assembleAppDebug (构建期间落地的 bcd3a2fa9 / 05cfae5df 只改 docs / tools, app 代码与 05cfae5df 相同); 工作区另有他人未提交的 changelog / README / docs / tools/selector 文件, 无 app 代码改动 |
+| com.taobao.idlefish.y.test | md5 a45fbf5b21dc20f3fcef2c057b24588f | md5 d46ff56d8b5a4cad9b67e4d85b8777e2 | 同一次构建的 :app:assembleAppDebugAndroidTest |
 | ...plugin.nodejs | 292 (1.32.0) md5 399e7a359fea55557a2415801b3b6b3d, debuggable | 292 (1.32.0) md5 c240d6cd49d72363fbbdd9cdda790cdf | Node 仓库 HEAD 990f9e35, 与 P1.2 所用 APK 相同 |
 | ...plugin.bun.runtime | 118 (0.2.5) md5 555d45afcde4c611cb7665909313152b | 296 (0.21.0) md5 900edd665ecf82c35db76d25dc603b27 | Bun 仓库 HEAD 3056b94, 与 P1.2 所用 APK 相同 |
 | ...plugin.three.macaw.speech | 81 (1.1.0) md5 76954b4bc439c05e1980789abb6940ba | 未替换 | 设备原有 (release, run-as 不可用) |
@@ -637,7 +637,7 @@ P1.5 (Q26 (a), 宿主 a1873159b) 起, 运行时声明只返回 `never` / `Promis
 | ...plugin.three.stove.agent | 422 (1.3.0) md5 cf01262bfcb25a3d7f853ae3646fe45d, debuggable | 未替换 | 设备原有 |
 | ...plugin.three.stamp.mail / .test | 未安装 | 见 mail 族 | |
 
-记录的设置项: 旋转, 熄屏时间 120000, 充电常亮, 亮度与亮度模式, 无障碍服务列表 (含 AutoJs6 / AutoJs4 Runtime / 3-Macaw), 通知使用权列表, 语音交互与识别服务 (3-Macaw 为数字助理), appops PROJECT_MEDIA / SYSTEM_ALERT_WINDOW / RECORD_AUDIO (宿主与 3-Macaw), RECORD_AUDIO / POST_NOTIFICATIONS 授予状态, 四个音量流 (音乐 0, 铃声 0, 闹钟 12, 通知 0), 宿主 / 3-Stone AI / 3-Stove Agent 私有文件 md5 (3-Stone AI 与 3-Stove Agent 另以 run-as 备份 64 MiB 以下的私有文件, 模型文件只比对 md5).
+记录的设置项: 旋转, 熄屏时间 120000, 充电常亮, 亮度与亮度模式, 无障碍服务列表 (含 Idlefish6 / Idlefish4 Runtime / 3-Macaw), 通知使用权列表, 语音交互与识别服务 (3-Macaw 为数字助理), appops PROJECT_MEDIA / SYSTEM_ALERT_WINDOW / RECORD_AUDIO (宿主与 3-Macaw), RECORD_AUDIO / POST_NOTIFICATIONS 授予状态, 四个音量流 (音乐 0, 铃声 0, 闹钟 12, 通知 0), 宿主 / 3-Stone AI / 3-Stove Agent 私有文件 md5 (3-Stone AI 与 3-Stove Agent 另以 run-as 备份 64 MiB 以下的私有文件, 模型文件只比对 md5).
 
 ### Java 互操作与回调
 
@@ -662,7 +662,7 @@ JAR / DEX 输入由 `build-java-callback-fixtures.py` 现场构建 (callback.jar
 
 ### flow
 
-套件夹具 (Codex 原样) 在每个用例前经 UiAutomation shell 先移除再重新加入已授权的 AutoJs6 无障碍服务, 等服务可用后在宿主测试页上运行, 用例结束写回原值 (维护者同意, 见本节开头); 抽样后 enabled_accessibility_services 与抽样前逐字相同.
+套件夹具 (Codex 原样) 在每个用例前经 UiAutomation shell 先移除再重新加入已授权的 Idlefish6 无障碍服务, 等服务可用后在宿主测试页上运行, 用例结束写回原值 (维护者同意, 见本节开头); 抽样后 enabled_accessibility_services 与抽样前逐字相同.
 
 | 用例 | 列 | 结果 | 秒 | 关键数值 |
 |---|---|---|---:|---|
@@ -754,7 +754,7 @@ JAR / DEX 输入由 `build-java-callback-fixtures.py` 现场构建 (callback.jar
 
 未抽 (原因): 打包应用用例 (D11; 各族的 *PackagedDeviceTest); Codex 各批的 Node / Bun 插件自身测试 APK (nodejs.test / bun.runtime.test) 与 Ace 弹窗用例 (非宿主族用例); 3-Stamp Mail 插件自身的 provider / TLS / mail-core 设备套件 (插件内部, 非运行时列); Agent 的已注册脚本上下文用例 (registeredNodeBunAndWorkerScriptsShareOnlyTheirExecutionContext, 本轮按每族 10-20 项的规模未选); 矩阵 pending 行 (util.java 6 行等, 运行时无入口).
 
-授权与人工操作: 维护者选择题同意 flow 夹具临时重绑已授权的 AutoJs6 无障碍服务 (经 UiAutomation shell 写 secure 设置并写回) 与 mail 合成别名账户的写入及卸载删除; 本轮无系统授权对话框, 测试代码未自动点击任何系统界面.
+授权与人工操作: 维护者选择题同意 flow 夹具临时重绑已授权的 Idlefish6 无障碍服务 (经 UiAutomation shell 写 secure 设置并写回) 与 mail 合成别名账户的写入及卸载删除; 本轮无系统授权对话框, 测试代码未自动点击任何系统界面.
 
 恢复与核对 (`device_sample_b.py cleanup` / `restore` / `verify`): 宿主, 宿主测试包, Node, Bun 装回抽样前 APK (Bun 由 296 降回 118), 3-Stamp Mail 与其测试包卸载, 九个记录包 (含未安装的两个) 的 versionCode 与 md5 全部与抽样前一致; 旋转, 熄屏时间, 充电常亮, 亮度与亮度模式, 无障碍服务列表, 通知使用权, 语音交互与识别服务, 数字助理, appops 四项模式, 四个音量流均一致; 3-Stone AI 私有文件 (含两个模型文件 md5) 未变, 3-Stove Agent 私有数据用抽样前的 run-as 备份还原 (11 条批次任务记录移除) 后与抽样前一致; 宿主外部目录中本次创建的文件 (证据 JSON, JAR / DEX fixture, 邮件 fixture JSON, 语音清单) 全部删除, 自建的 3 条 adb reverse 映射移除, 合成邮件服务器已停止. 唯一差异: 宿主私有文件 files/profileInstalled (24 字节, androidx.profileinstaller 记录的安装时间戳, 重装 APK 后应用启动即重写, 不是用户数据, 无法还原到原字节).
 
@@ -782,7 +782,7 @@ JAR / DEX 输入由 `build-java-callback-fixtures.py` 现场构建 (callback.jar
 
 ### 题 1 Q5: pending 项可否用 local-shim (运行时侧纯 JS 实现) 满足
 
-- 现状 local-shim 格 Node main 136 / Worker 62 / Bun 62: colors 62 (三列, 经 `autojs6:colors`), 只在 Node main 的 jsox / Arrayx / Mathx / Numberx 56, cvt.bytes / fmt.bytes 12, base64 2, files 2, plugins 1, s13n 1.
+- 现状 local-shim 格 Node main 136 / Worker 62 / Bun 62: colors 62 (三列, 经 `idlefish6:colors`), 只在 Node main 的 jsox / Arrayx / Mathx / Numberx 56, cvt.bytes / fmt.bytes 12, base64 2, files 2, plugins 1, s13n 1.
 - 后续 P3 / P4 可走 local-shim 的 pending: species 37, util 约 45 (ensure* / is* / 字符串与单位助手), colors 19 个纯颜色函数 (R21) 与 Color# 29, Bun pinyin 常量 10 (R3), cvt.bytes / fmt.bytes 在 Worker / Bun 各 6, util.morseCode / util.version* 等.
 - 真机: P1.2 / P1.3 未专门抽 local-shim 行.
 - (a) 允许, 须与 Rhino 行为一致且有对照测试, 矩阵标 local-shim (推荐): 现状不变; 纯 JS 行在 P3 / P4 不经桥接.
@@ -792,7 +792,7 @@ JAR / DEX 输入由 `build-java-callback-fixtures.py` 现场构建 (callback.jar
 
 - 行 30: http 20 (get / post / postJson / postMultipart / put / del / delete / head / request 及其 Async, client, buildRequest; http.__okhttp__ 属 D-15), crypto.Key / KeyPair, base64.encode / decode, 全局 setTimeout / setInterval / setImmediate 及三个 clear. 现状: Node main 排除 28 (规则 native-http 18, http.get / request 与 6 个定时器由 `runtime-policy.json` node.nativeModules 自动判定为 node:http / node:timers), base64 2 行 Node main 为 local-shim; Worker / Bun 排除 30. 自动判定还有 util.format (Node main / Worker; Bun pending, 归 util 批次).
 - 代表: http.get, http.postJsonAsync, crypto.Key, setTimeout. 真机: 未触及.
-- (a) 保持排除 runtime-native (推荐): 等价写法 全局 fetch (Node / Bun), Node `autojs6:fetch` (宿主 OkHttp, 代理 / 证书 / 网络策略随宿主, 只有 GET / POST), node:crypto / WebCrypto, Buffer / atob / btoa, 全局定时器; http.client / http.buildRequest 返回 OkHttp 对象, 理由改记 java-prototype (状态不变). pending 0.
+- (a) 保持排除 runtime-native (推荐): 等价写法 全局 fetch (Node / Bun), Node `idlefish6:fetch` (宿主 OkHttp, 代理 / 证书 / 网络策略随宿主, 只有 GET / POST), node:crypto / WebCrypto, Buffer / atob / btoa, 全局定时器; http.client / http.buildRequest 返回 OkHttp 对象, 理由改记 java-prototype (状态不变). pending 0.
 - (b) http 补入口: Node / Bun 按 Rhino 函数名桥接宿主 OkHttp: pending +20 / +20 / +20, P3.2 / P4.2 新增网络批次 (宿主 provider 要支持 PUT / DELETE / HEAD 与 multipart).
 
 ### 题 3 D-4 特权与双开应用操作 (security)
@@ -855,7 +855,7 @@ JAR / DEX 输入由 `build-java-callback-fixtures.py` 现场构建 (callback.jar
 
 ### 题 10 D-8 + D-10 运行时自带 sleep 与 console 输出 (runtime-native)
 
-- D-8 sleep / keepAlive / loop / timers.keepAlive (已在规则; Node main 的 sleep 经 `autojs6:compat` 已覆盖, 规则被遮蔽).
+- D-8 sleep / keepAlive / loop / timers.keepAlive (已在规则; Node main 的 sleep 经 `idlefish6:compat` 已覆盖, 规则被遮蔽).
 - D-10 Bun 的 console.assert / error / info / log / print / printAllStackTrace / time / timeEnd / trace / verbose / warn 11 行 (Node main / Worker 已桥接, Bun pending; Bun 文档写明原生 console 与 host-client 分开使用). 真机: 未触及.
 - (a) D-8 保持, D-10 Bun 11 行排除 runtime-native (推荐), 等价写法: Bun 全局 console (print 用 log, verbose 用 debug, printAllStackTrace 用 error(err.stack)): 0 / 0 / -11.
 - (b) D-8 保持, D-10 保持 pending, P4 在 console.control 补 11 个输出函数 (写入本执行的控制台窗口): 0.

@@ -4,7 +4,7 @@
 - 脚本: `tools/db-downgrade/roundtrip.py` (ROADMAP P0.3, T6); 代码版本 TimedTask 5 / IntentTask 4
 - 每节一次运行, 只记通过 / 失败与关键数值 (R4)
 
-## 18:45:59 forensics org.autojs.autojs6 INFO
+## 18:45:59 forensics com.taobao.idlefish.y INFO
 
 - 只读取证: dumpsys package / dropbox / activity processes / jobscheduler / alarm, logcat -b events; 未装包, 未改设置
 
@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | package | - | versionCode 5835, versionName 6.8.0, installer -, flags [DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA LARGE_HEAP] |
 | install times | - | first 2026-09-01 19:15:53, last update 2026-10-23 17:06:52 |
-| provider authorities | - | org.autojs.autojs6.androidx-startup, org.autojs.autojs6.com.twofortyfouram.spackle.internal.default, org.autojs.autojs6.context-probe, org.autojs.autojs6.deviceid.provider, org.autojs.autojs6.explorer_action_output, org.autojs.autojs6.fileprovider, org.autojs.autojs6.installer-process-probe, org.autojs.autojs6.leakcanary-installer, org.autojs.autojs6.plugin.settings, org.autojs.autojs6.plumber-installer, org.autojs.autojs6.privileged-editor, org.autojs.autojs6.privileged-view, org.autojs.autojs6.shizuku |
+| provider authorities | - | com.taobao.idlefish.y.androidx-startup, com.taobao.idlefish.y.com.twofortyfouram.spackle.internal.default, com.taobao.idlefish.y.context-probe, com.taobao.idlefish.y.deviceid.provider, com.taobao.idlefish.y.explorer_action_output, com.taobao.idlefish.y.fileprovider, com.taobao.idlefish.y.installer-process-probe, com.taobao.idlefish.y.leakcanary-installer, com.taobao.idlefish.y.plugin.settings, com.taobao.idlefish.y.plumber-installer, com.taobao.idlefish.y.privileged-editor, com.taobao.idlefish.y.privileged-view, com.taobao.idlefish.y.shizuku |
 | resolver entries | - | receiver 49, service 5 |
 | dropbox data_app_crash | - | 30 entries, 2026-10-22 23:17:13 - 2026-10-22 23:29:16, versionCode 3274 |
 | dropbox root cause | - | 30 x android.database.sqlite.SQLiteException: Can't downgrade database from version 5 to 3 |

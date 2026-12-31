@@ -32,12 +32,12 @@ import sys
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-PACKAGE = "org.autojs.autojs6"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
+PACKAGE = "com.taobao.idlefish.y"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
 DEVICE_DIR = "/sdcard/Download/aj6-companion-check"
 MARK = "AJ6CMP"
 RESULT_FILE = "aj6cmp-result.txt"
-OFFICIAL_PREFIX = "io.github.supermonster003.autojs6.plugin."
+OFFICIAL_PREFIX = "io.github.supermonster003.idlefish6.plugin."
 CHECKS = ("plugins", "permissions", "files", "export")
 
 

@@ -4,7 +4,7 @@ Mail is implemented for Node.js main threads, CommonJS/ESM/nested Workers and Bu
 
 ## Public behavior
 
-- All 52 registered root method names and five providers/accounts names have portable counterparts. Node uses `mail` / `autojs6:mail` and explicit `$autojs.mail`; Bun uses `host.mail` with the independent default-off `mail.control` grant.
+- All 52 registered root method names and five providers/accounts names have portable counterparts. Node uses `mail` / `idlefish6:mail` and explicit `$idlefish.mail`; Bun uses `host.mail` with the independent default-off `mail.control` grant.
 - Network operations return Promises; Async names are aliases. The local `folder()` helper binds a path and offers asynchronous operations. Messages retain Date/address values and non-enumerable load/download helpers. Search keeps its fallback marker.
 - Default-account close and facade disposal have separate scopes. Worker exit and late creation cleanup release only the owning accounts/watches. Token providers run on their JS thread, may return Promises and participate in the whole-operation deadline. Late replies after close are discarded.
 - The bridge reuses the mail session, argument normalization, descriptor transfers and watch recovery. Incoming JSON is fragmented without splitting decoded Unicode; large attachment and RFC822 files travel through descriptors and atomic sinks. Whole message arguments are reduced to UID/folder references before transport.
@@ -14,7 +14,7 @@ Mail is implemented for Node.js main threads, CommonJS/ESM/nested Workers and Bu
 
 ## Packaged account boundary
 
-3-Stamp Mail has a separate normal-permission entry, `org.autojs.plugin.mail.permission.RUNTIME`, for independently signed applications. It accepts the caller's explicit credentials and checks the creating UID on session/watch handles. The original signature-protected service and CallerPolicy remain intact. Saved account enumeration/aliases and background watches stay behind that original entry. Packaged attempts are rejected with PLUGIN_UNAVAILABLE. No microphone permission is requested.
+3-Stamp Mail has a separate normal-permission entry, `com.taobao.idlefish.y.plugin.mail.permission.RUNTIME`, for independently signed applications. It accepts the caller's explicit credentials and checks the creating UID on session/watch handles. The original signature-protected service and CallerPolicy remain intact. Saved account enumeration/aliases and background watches stay behind that original entry. Packaged attempts are rejected with PLUGIN_UNAVAILABLE. No microphone permission is requested.
 
 The two protocol AARs were built together from host `8be99cba4fa2dfc888d76eaa0e8ebb13b9ece751` and are pinned in the provider lock and notices. No AIDL transaction order changed. The Node bridge library was rebuilt; Node/Bun engine versions and the Bun Android/ABI compatibility matrix were not expanded.
 
@@ -22,7 +22,7 @@ The two protocol AARs were built together from host `8be99cba4fa2dfc888d76eaa0e8
 
 | Component | Version | Tested implementation / source |
 |---|---|---|
-| AutoJs6 and Runtime Kit | 6.8.0 / build 5702 | `42a10f3d4e472647299160bc3a5380de644500bb` |
+| Idlefish6 and Runtime Kit | 6.8.0 / build 5702 | `42a10f3d4e472647299160bc3a5380de644500bb` |
 | Final host test APK | build 5702 target | `42a10f3d4e472647299160bc3a5380de644500bb` |
 | Node Runtime | 1.27.0 / build 278 | `52a57074245544e0e9a7b215914e858753b79434` |
 | Bun Runtime | 0.16.0 / build 278 | `ac11e9a4b8c95bb03b640d5516470eb4f33b2582` |
@@ -33,7 +33,7 @@ The two protocol AARs were built together from host `8be99cba4fa2dfc888d76eaa0e8
 | Offline Docs | 6.8.34 / build 193 | `0487a64182e41748d7849dd5ebdd6653a33a8558` |
 | APK Builder Template | 1.2.21 / repository build 98; Android 570201 | `08c73439107091f5a4237072f4f3a7293d5ea398` |
 
-The arm64 Runtime Kit is `autojs6-runtime-v6.8.0+5702-42a10f3d4e472647299160bc3a5380de644500bb-arm64-v8a`, preserved in the Builder repository at `.bak/runtime-mail-20261021/kit-5702`. Its template SHA-256 is `36e23164059c62a811eea9264c486e3bcdbac616b97b189b978646e2e1507d93`. Generated apps have identical Runtime Kit DEX hashes and signing certificates different from the host. The main workspace was integrated at `d30c0c4f039060b09025ca25c5820e8b076abab7` while preserving its concurrent index and working changes. Later main-workspace commits/build numbers are not the identities of these accepted APKs.
+The arm64 Runtime Kit is `idlefish6-runtime-v6.8.0+5702-42a10f3d4e472647299160bc3a5380de644500bb-arm64-v8a`, preserved in the Builder repository at `.bak/runtime-mail-20261021/kit-5702`. Its template SHA-256 is `36e23164059c62a811eea9264c486e3bcdbac616b97b189b978646e2e1507d93`. Generated apps have identical Runtime Kit DEX hashes and signing certificates different from the host. The main workspace was integrated at `d30c0c4f039060b09025ca25c5820e8b076abab7` while preserving its concurrent index and working changes. Later main-workspace commits/build numbers are not the identities of these accepted APKs.
 
 ## Local validation
 

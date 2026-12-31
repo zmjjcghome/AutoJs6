@@ -1,4 +1,4 @@
-# AutoJs6 YOLO 独立插件部署 Roadmap
+# Idlefish6 YOLO 独立插件部署 Roadmap
 
 本文是 `work-yolo` 的可执行状态表。它以 2026-08-11 的本地代码快照为起点，
 并更新至 2026-08-13 的 R5 证据；不以公开仓库中较旧的 Paddle OCR 结构为准。
@@ -24,8 +24,8 @@ Provider 公开发布的硬性前置条件。
 
 ## 固定架构决定
 
-1. NCNN、JNI、模型和 decoder 位于独立 `AutoJs6-Plugin-Yolo-NCNN`
-   APK；AutoJs6 主进程不加载插件 native 库。
+1. NCNN、JNI、模型和 decoder 位于独立 `Idlefish6-Plugin-Yolo-NCNN`
+   APK；Idlefish6 主进程不加载插件 native 库。
 2. 使用 `IYoloProvider -> IYoloSession` Binder session，不把 native
    pointer 或可跨进程复用的裸 `long sessionId` 暴露给 Host/JS。
 3. 协议元数据和结果使用有界 TaggedWire `byte[]`，大模型与图像只通过
@@ -125,15 +125,15 @@ R0 提升到 `ANDROID_BUILD`，不覆盖 sibling APK、Binder/PFD、NCNN 或设�
 
 目标：先消除项目最大的未知量——Android/NCNN/model/decode 是否真实工作。
 
-- [x] 创建独立 sibling `AutoJs6-Plugin-Yolo-NCNN`，生产实现不放进 `test-apps`。
+- [x] 创建独立 sibling `Idlefish6-Plugin-Yolo-NCNN`，生产实现不放进 `test-apps`。
 - [x] 在 APK build 前交付 `common-plugin-api.aar`、`protocol-wire-api.aar`、
   `yolo-api.aar`，记录三者来源 commit 与 SHA-256；这不阻塞 sibling 源码搭建。
 - [x] 固定 NCNN 版本、来源、hash、许可证、NDK、STL 和 ABI。
 - [x] 首版只支持 CPU、`arm64-v8a`、detect 和一个已知模型 fixture。
 - [x] 固定 manifest v1 的 NCNN graph/weights、input/output node 和一个 decoder。
 - [x] 实现 `:provider` Service、session Binder、单 worker/零队列和 native handle 回收。
-- [x] Service 使用 `org.autojs.permission.PLUGIN`；actionless exact-component bind 也返回 Binder。
-- [x] 提供现有插件中心可识别的 `org.autojs.plugin.INFO` metadata service。
+- [x] Service 使用 `com.taobao.idlefish.y.permission.PLUGIN`；actionless exact-component bind 也返回 Binder。
+- [x] 提供现有插件中心可识别的 `com.taobao.idlefish.y.plugin.INFO` metadata service。
 - [x] session 对 Host-owned callback Binder 执行 `linkToDeath`；Host death、open 失败和
   显式 close 走同一 native-handle/descriptor 回收路径。
 - [x] 模型 artifact 严格验证 length/SHA-256/EOF 后才进入 NCNN。
@@ -175,7 +175,7 @@ canonical receipt 必须包含命令、commit/source snapshot、输入 artifact 
 | R5 | `tools/yolo/verify-yolo-r5.ps1` | `docs/dev/yolo-evidence/r5-summary.json` |
 | R6 | `tools/yolo/verify-yolo-r6.ps1` | `docs/dev/yolo-evidence/r6-summary.json` |
 
-## R2：默认关闭的 AutoJs6 Host/Binder/PFD 接入
+## R2：默认关闭的 Idlefish6 Host/Binder/PFD 接入
 
 目标：连接真实 provider，但仍不暴露脚本 API。
 
@@ -334,7 +334,7 @@ R5 exit（2026-08-13）：
   first detect wall/provider inference `780.309/580 ms`；200 measured 的 wall/provider
   p50 为 `391.427/269 ms`、p95 为 `426.258/300 ms`，没有性能 PASS/FAIL 阈值。
 - [x] Provider RC APK 为 `0.1.0-rc-test-signed`、non-debuggable、CPU/arm64-v8a、无模型；
-  设备真实推理证明 4 KiB page 环境的 arm64 native load。`libautojs_yolo.so` 三个 LOAD
+  设备真实推理证明 4 KiB page 环境的 arm64 native load。`libidlefish_yolo.so` 三个 LOAD
   segment 均为 16 KiB alignment 且 `zipalign -P 16` 通过，MPL-2.0、NCNN BSD-3-Clause
   与 provenance assets 均逐字节校验；这只声明静态 `ELF_16K_COMPATIBLE`，没有 16 KiB
   page 设备 load 证据。
@@ -421,7 +421,7 @@ attestation，且设备、索引和发布未完成前不生成 canonical `r6-sum
 - [ ] 许可证与最终产物证据刷新后，才允许创建精确 `v0.1.0` tag 和 private Draft
   Release；草稿资产仅保留 Provider APK、脱敏证据摘要和索引准入候选，不上传 Host/
   AndroidTest APK、原始 receipt、设备 serial 或本地绝对路径。
-- [x] 2026-09-18 产品决定：Provider 仓库已转为 public；AutoJs6 `6.8.0 / 5275` 正式版
+- [x] 2026-09-18 产品决定：Provider 仓库已转为 public；Idlefish6 `6.8.0 / 5275` 正式版
   公开不再是 Provider 公开发布的硬性前置条件（宿主发布暂无计划）。
 - [ ] 公开 Release 与 YOLO 官方索引条目仍以 R6-B 生产签名 APK 与 R6-D 设备终验为前置，
   不得由私有归档证据绕过。

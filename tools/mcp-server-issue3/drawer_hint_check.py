@@ -43,8 +43,8 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-HOST = 'org.autojs.autojs6'
-PLUGIN = 'io.github.supermonster003.autojs6.plugin.mcp.server'
+HOST = 'com.taobao.idlefish.y'
+PLUGIN = 'io.github.supermonster003.idlefish6.plugin.mcp.server'
 DUMP = '/data/local/tmp/mcp3-ui.xml'
 ANIMATION_SCALES = ('window_animation_scale', 'transition_animation_scale', 'animator_duration_scale')
 IFW = '/data/system/ifw/mcp3-check.xml'
@@ -286,7 +286,7 @@ class Drawer:
         return None
 
     def close(self):
-        if self.menu(dump(self.serial)) is not None:  # BACK on the bare home page would leave AutoJs6
+        if self.menu(dump(self.serial)) is not None:  # BACK on the bare home page would leave Idlefish6
             shell(self.serial, 'input keyevent KEYCODE_BACK')
             time.sleep(1)
 

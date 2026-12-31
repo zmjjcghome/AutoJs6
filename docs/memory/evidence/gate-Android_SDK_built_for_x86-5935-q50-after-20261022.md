@@ -1,7 +1,7 @@
 # Memory gate Android SDK built for x86 (5935) 20261022
 
 - Device: Google Android SDK built for x86, API 24, serial emulator-5640
-- Host: org.autojs.autojs6 versionCode 5935 (6.8.0), debuggable
+- Host: com.taobao.idlefish.y versionCode 5935 (6.8.0), debuggable
 - Run: Android_SDK_built_for_x86-5935-20261022194456, label q50-after, 2026-10-22T11:35:58.861594+00:00 -> 2026-10-22T11:48:38.656498+00:00
 - Device state at start: {'batteryLevel': 100, 'powered': ['AC'], 'wakefulness': 'Awake'}
 - Merged runs: Android_SDK_built_for_x86-5935-20261022193558 (all); Android_SDK_built_for_x86-5935-20261022194456 (S5, S9)

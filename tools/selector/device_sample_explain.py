@@ -6,13 +6,13 @@ each key, the key order, the compass step k and the forms); for the release gate
 accessibility automation roadmap P6.4 ("流程 (Flow) 异步等待与链式动作", "工具集 表单填写与弹窗关闭", "工具集 列表滚动与采集",
 "字符串选择器与惰性迭代", "事件驱动等待") and the developer smoke test sample/accessibility/smoke-legacy-api.js (its own
 "N/N checks passed" summary). Prints PASS / FAIL per check (no node text: the samples work on floaty windows of their own
-with synthetic texts, and only the check names are printed; the smoke test works on the main screen of AutoJs6).
+with synthetic texts, and only the check names are printed; the smoke test works on the main screen of Idlefish6).
 
 Usage: py -3.12 -I tools/selector/device_sample_explain.py -s SERIAL [--samples explain normalize flow form list string
     events smoke] [--show-lines]
-Needs the accessibility service of AutoJs6 running and the floaty permission; no taps (the samples go home first). The
-smoke test clicks a node and scrolls on the main screen of AutoJs6, and restarts the accessibility service only when
-AutoJs6 can do it unattended (root, secure settings or Shizuku), otherwise it skips those checks.
+Needs the accessibility service of Idlefish6 running and the floaty permission; no taps (the samples go home first). The
+smoke test clicks a node and scrolls on the main screen of Idlefish6, and restarts the accessibility service only when
+Idlefish6 can do it unattended (root, secure settings or Shizuku), otherwise it skips those checks.
 """
 import argparse
 import os
@@ -122,7 +122,7 @@ STRING_CHECKS = [
     ("!password", ["1. 输入框 2 个, 其中非密码框 1 个"]),
     ("append and ~=", ["2. 确定, 取消"]),
     ("quoted values", ["3. true false"]),
-    # e.message carries the Java class name in front (org.autojs...SelectorStringException: Invalid selector string ...).
+    # e.message carries the Java class name in front (com.taobao.idlefish.y...SelectorStringException: Invalid selector string ...).
     ("syntax error", ["4. ", "Invalid selector string at 8 in ", "unknown property", "did you mean clickable?"]),
     ("findIterator stop", ["5. 找到并停止于: 取消"]),
     ("findIterator counts", ["5. 已访问节点 ", "; 已关闭: "]),
@@ -135,7 +135,7 @@ STRING_CHECKS = [
 
 EVENTS_CHECKS = [
     ("waitForIdle", ["1. 安静了 "]),
-    ("waitForEvent flow", ["2. 事件: TYPE_WINDOW", " 来自 org.autojs.autojs6 "]),
+    ("waitForEvent flow", ["2. 事件: TYPE_WINDOW", " 来自 com.taobao.idlefish.y "]),
     ("waitForEvent sync", ["3. 点击事件的类名: android.widget.Button"]),
     ("waitForToast timeout", ["4. FlowError TIMEOUT "]),
     ("waitForNotification", ["5. 通知: 示例通知 - 事件驱动等待"]),
@@ -206,7 +206,7 @@ def main():
     info = d.device_info(args.serial)
     print(f"device {info.get('model')} API {info.get('sdk')} versionCode {info.get('versionCode')}")
     if not d.a11y_enabled(args.serial):
-        sys.exit("the accessibility service of AutoJs6 is not enabled")
+        sys.exit("the accessibility service of Idlefish6 is not enabled")
     ok = True
     for key in args.samples:
         ok = run_sample(args.serial, key, args.show_lines) and ok

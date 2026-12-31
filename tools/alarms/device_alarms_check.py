@@ -49,9 +49,9 @@ import sys
 import time
 
 DEVICE_DIR = "/sdcard/Download/aj6-alarms-check"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
-PACKAGE = "org.autojs.autojs6"
-CHIME_PACKAGE = "io.github.supermonster003.autojs6.plugin.three.chime.alarm"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
+PACKAGE = "com.taobao.idlefish.y"
+CHIME_PACKAGE = "io.github.supermonster003.idlefish6.plugin.three.chime.alarm"
 MARK = "AJ6ALARMS"
 LOG_TAIL = 50000
 SAMPLES = pathlib.Path(__file__).resolve().parents[2] / "app" / "src" / "main" / "assets-app" / "sample" / "3-Chime Alarm"
@@ -183,7 +183,7 @@ if (!SYSTEM) {
     check('systemOptions', function () {
         expectError('INVALID_OPTIONS', 'repeat', function () { alarms.system.setAlarm({ hour: 7, minute: 0, repeat: 'FREQ=DAILY' }); });
         expectError('INVALID_OPTIONS', 'days', function () { alarms.system.setAlarm({ hour: 7, minute: 0, days: [7] }); });
-        expectError('NO_HANDLER', '', function () { alarms.system.setAlarm({ hour: 7, minute: 0, package: 'org.autojs.autojs6' }); });
+        expectError('NO_HANDLER', '', function () { alarms.system.setAlarm({ hour: 7, minute: 0, package: 'com.taobao.idlefish.y' }); });
         return 'INVALID_OPTIONS x2, NO_HANDLER';
     });
     var handlers = [];

@@ -6,7 +6,7 @@
 
 ## 1. 探针编译 (compileSdk 36 -> 37, targetSdk 保持 36)
 
-方法: 临时把 `version.properties` 的 `COMPILE_SDK_VERSION` 改为 `37`, 以 `--offline --continue` 运行 `:app:compileAppDebugKotlin :app:compileAppDebugJavaWithJavac compileDebugKotlin compileDebugJavaWithJavac` (覆盖 app 的 app flavor 与全部 modules / plugin-api / test-apps / plugins 子项目), 结束后 `git checkout -- version.properties` 还原并以相同任务重新编译 36 作为告警基线. 工具链: Gradle 9.7.1, AGP 9.4.0, Kotlin 2.4.0, KSP 2.3.12 (由 `autojs6-platform-versions` 1.8.0 选定, 未改动), 平台 `platforms;android-37.0` rev 2.
+方法: 临时把 `version.properties` 的 `COMPILE_SDK_VERSION` 改为 `37`, 以 `--offline --continue` 运行 `:app:compileAppDebugKotlin :app:compileAppDebugJavaWithJavac compileDebugKotlin compileDebugJavaWithJavac` (覆盖 app 的 app flavor 与全部 modules / plugin-api / test-apps / plugins 子项目), 结束后 `git checkout -- version.properties` 还原并以相同任务重新编译 36 作为告警基线. 工具链: Gradle 9.7.1, AGP 9.4.0, Kotlin 2.4.0, KSP 2.3.12 (由 `idlefish6-platform-versions` 1.8.0 选定, 未改动), 平台 `platforms;android-37.0` rev 2.
 
 后续执行约束: 上段保留原操作记录, 不是建议再次整文件 checkout. 依当前 `AGENTS.md`, 恢复临时配置时只恢复本次修改的 SDK 键, 保留构建自增与维护者对其它键的修改.
 
@@ -16,7 +16,7 @@
 | Kotlin 编译错误 | 0 | 0 |
 | javac 告警 | 0 | 0 |
 | Kotlin 告警 (去重) | 28 | 29 |
-| 仅出现于 37 的告警 | - | `app/src/main/java/org/autojs/autojs/ui/edit/keyboard/SymbolsSettingsActivity.kt:1110` `'static field SHOW_IMPLICIT: Int' is deprecated` (`InputMethodManager.SHOW_IMPLICIT` 于 API 37 弃用) |
+| 仅出现于 37 的告警 | - | `app/src/main/java/com/taobao/idlefish/y/ui/edit/keyboard/SymbolsSettingsActivity.kt:1110` `'static field SHOW_IMPLICIT: Int' is deprecated` (`InputMethodManager.SHOW_IMPLICIT` 于 API 37 弃用) |
 | 仅出现于 36 的告警 | 无 | - |
 
 结论: compileSdk 37 不引入编译错误; android.jar 37 相对 36 对本仓库只新增 1 处弃用告警. 未运行 lint 与单元测试 (留给 P1). inrt flavor 未单独编译 (与 app flavor 共用源码集, 仅 BuildConfig / manifest 占位符不同).
@@ -34,6 +34,6 @@
 
 - 本机 SDK (`E:\.android\sdk`): `platforms/android-37.0` (Platform.Version=17, rev 2, ExtensionLevel 22, 非预览), `android-36.1`, `android-36`; `build-tools/37.0.0`; 系统镜像 `android-37.0;google_apis_ps16k` (x86_64, rev 6) 与 `android-CinnamonBun;google_apis_ps16k`; AVD `AVD_API_37`, `aj6-ps16k-37-x86_64` (均为 `android-37.0` 16 KB 镜像), `AVD_API_36.1`, `AVD_API_36.0_16K`.
 - 接入真机 (`adb devices`): Xiaomi 23046RP50C (API 35), Sony G8441 (API 28), Sony XQ-AT72 (API 31), Sony XQ-DQ72 (API 33), Redmi 22120RN86C (API 33). 无 Android 17 真机.
-- `autojs6-platform-versions` 数据表 `android-api-agp-compat.properties`: `37.0=9.1.1` (1.8.0 与 1.8.1 相同), 当前 AGP 9.4.0 满足.
-- 先例: `AutoJs6-Plugin-Archive-Manager` 自 2026-08-23 (`bd329c4`) 起 `COMPILE_SDK_VERSION=37` / `TARGET_SDK_VERSION=36`, 2026-09-12 的 release APK `aapt2 dump badging` 显示 `compileSdkVersion='37' compileSdkVersionCodename='17' targetSdkVersion:'36'`.
+- `idlefish6-platform-versions` 数据表 `android-api-agp-compat.properties`: `37.0=9.1.1` (1.8.0 与 1.8.1 相同), 当前 AGP 9.4.0 满足.
+- 先例: `Idlefish6-Plugin-Archive-Manager` 自 2026-08-23 (`bd329c4`) 起 `COMPILE_SDK_VERSION=37` / `TARGET_SDK_VERSION=36`, 2026-09-12 的 release APK `aapt2 dump badging` 显示 `compileSdkVersion='37' compileSdkVersionCodename='17' targetSdkVersion:'36'`.
 - 宿主上一次 SDK 升级提交 `2ab13f3c7` (2025-09-26, 35 -> 36): 24 个文件, 主要是 android.jar 删除 / 弃用 API 的编译修正 (`Thread.stop` 系列, `Locale(String)` 构造器, `@Suppress("DEPRECATION")`), 版本目录迁移, changelog `dependency` 一条 "升级 Android SDK 版本 35 -> 36".

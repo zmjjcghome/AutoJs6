@@ -1,10 +1,10 @@
 """Device check of the working directory rebuild on a test device whose app data is kept (docs/explorer/ROADMAP.md P5.2,
 D1 a / c, D12).
 
-    py -3.12 -I tools/explorer/device_explorer_check.py SERIAL [--package org.autojs.autojs6] [--shots DIR]
+    py -3.12 -I tools/explorer/device_explorer_check.py SERIAL [--package com.taobao.idlefish.y] [--shots DIR]
         [--prefix p5-oneplus] [--timeout 30]
 
-Preconditions: a debug build of AutoJs6 installed (run-as reads the working directory from the preferences), all files
+Preconditions: a debug build of Idlefish6 installed (run-as reads the working directory from the preferences), all files
 access granted, the screen unlocked and no system dialog pending. The app data is not cleared.
 
 The working directory is never deleted: it is moved aside with everything it holds (renamed to <name>.p5bak-<time> in
@@ -13,8 +13,8 @@ scripts. tools/explorer/device_fresh_install_check.py covers the fresh install o
 
 Steps (each prints PASS / FAIL with the key values only):
   1. setup: the working directory from the preferences lies in the shared storage, all files access is allowed (appops),
-     its entry count; launch AutoJs6 and go home through the path menu: the list shows;
-  2. away: press Home, move the working directory aside, bring AutoJs6 back; printed only, not checked: whether the
+     its entry count; launch Idlefish6 and go home through the path menu: the list shows;
+  2. away: press Home, move the working directory aside, bring Idlefish6 back; printed only, not checked: whether the
      directory is back already (the Files page reads its directory when it refreshes or navigates, not when the app
      returns to the front);
   3. refresh: the path menu's "Refresh" reads the missing working directory, which is created again silently (D1 c): the
@@ -80,7 +80,7 @@ def watch_list(serial, package, path, timeout):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("serial")
-    parser.add_argument("--package", default="org.autojs.autojs6")
+    parser.add_argument("--package", default="com.taobao.idlefish.y")
     parser.add_argument("--shots")
     parser.add_argument("--prefix", default="p5")
     parser.add_argument("--timeout", type=int, default=30)
@@ -121,7 +121,7 @@ def main():
 
     moved = False
     try:
-        # 2. Away: the directory goes missing while AutoJs6 is in the background.
+        # 2. Away: the directory goes missing while Idlefish6 is in the background.
         base.key(serial, "KEYCODE_HOME")
         base.shell(serial, f"mv '{root}' '{aside}'")
         moved = exists(serial, aside) and not exists(serial, root)

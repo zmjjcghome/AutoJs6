@@ -7,7 +7,7 @@
 var MARK = 'AJ6P25L';
 ui.layout(
     <frame id="area" bg="#4fc3f7">
-        <text text="AutoJs6 listener smoke" textSize="18sp" textColor="white" layout_gravity="center"/>
+        <text text="Idlefish6 listener smoke" textSize="18sp" textColor="white" layout_gravity="center"/>
     </frame>,
 );
 var log = function (s) {
@@ -29,7 +29,7 @@ ui.area.on('click', () => {
     });
     log('click await ' + later.await());
     // The show event of a dialog is dispatched by the main looper once it is shown; the listener dismisses it itself.
-    dialogs.build({ title: 'AutoJs6 listener smoke' }).on('show', function (dialog) {
+    dialogs.build({ title: 'Idlefish6 listener smoke' }).on('show', function (dialog) {
         continuation.delay(100);
         log('dialog delay ' + (dialog != null));
         dialog.dismiss();

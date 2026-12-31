@@ -5,7 +5,7 @@ ROADMAP P7.1 的设计 (子会话 augment-p7-1, 2026-10-29). 第 1 - 5 节是现
 ## 1. 现状
 
 - P5.2 阶段 5 (`67ef4c1a5`) 从 `src/main/assets/modules` 删除了 Bundled Libraries 收纳的 13 个库 (32 个文件, 原始 860422 字节). 打包应用的模板由 inrt 变体构建, 同用 `src/main/assets`, 所以也不再带这些文件 (附录 C Q181 选 (3): 两处都删, 另立项即本条).
-- 打包应用在没有安装插件的设备上 `require` 这些库, 或读取全局 `axios` / `cheerio` / `dayjs` / `i18n` / `pangu` (`ScriptRuntime.js_mod_*` 也走 `require`), 抛出 `Error` (`code` 为 `MODULE_NOT_FOUND`, `reason` 为 `not-installed`). 消息来自 `ScriptModulePluginMessages.unavailable`, 5 种原因的文案都让用户去 "AutoJs6 > 插件中心", 不适合打包应用.
+- 打包应用在没有安装插件的设备上 `require` 这些库, 或读取全局 `axios` / `cheerio` / `dayjs` / `i18n` / `pangu` (`ScriptRuntime.js_mod_*` 也走 `require`), 抛出 `Error` (`code` 为 `MODULE_NOT_FOUND`, `reason` 为 `not-installed`). 消息来自 `ScriptModulePluginMessages.unavailable`, 5 种原因的文案都让用户去 "Idlefish6 > 插件中心", 不适合打包应用.
 - 打包流程: `RemoteApkBuildRequestPreparer` 在宿主侧准备项目归档与 "构建输入" 归档 (原生库, 插件资产); APK Builder Template 插件解开模板 APK 后, 把构建输入归档按原路径解到构建目录 (`RemoteZipExtractor.validateBuildInputEntry` 接受 `lib/...` 与 `assets/<目录>/...`). 构建输入归档目前只在有原生库且有 ABI 时才生成.
 - 运行时: Rhino `require` 的模块提供者依次是 APK 资产 `assets/modules` (`ProcessWideAssetModuleScriptProvider`), Bundled Libraries 插件 (`PluginModuleScriptProvider`), 绝对路径. 应用自带的文件优先.
 
@@ -71,7 +71,7 @@ ROADMAP P7.1 的设计 (子会话 augment-p7-1, 2026-10-29). 第 1 - 5 节是现
 
 读取路径: 应用资产中没有时, 走 `PluginModuleScriptProvider` -> `ScriptModulePlugins.access(打包应用的 Context)`.
 
-- 可见性: 打包应用与宿主同用 `src/main/AndroidManifest.xml`, 其中 `<queries>` 有 `<intent><action android:name="org.autojs.plugin.INFO" /></intent>`, 而插件的 `BundledLibrariesInfoService` 声明了该 action. 所以 Android 11+ 上插件对打包应用可见, 不依赖 `QUERY_ALL_PACKAGES` (APK Builder Template 插件会去掉项目没选的权限).
+- 可见性: 打包应用与宿主同用 `src/main/AndroidManifest.xml`, 其中 `<queries>` 有 `<intent><action android:name="com.taobao.idlefish.y.plugin.INFO" /></intent>`, 而插件的 `BundledLibrariesInfoService` 声明了该 action. 所以 Android 11+ 上插件对打包应用可见, 不依赖 `QUERY_ALL_PACKAGES` (APK Builder Template 插件会去掉项目没选的权限).
 - 授权: 按插件的签名判断 (官方 SHA-256), 与宿主无关.
 - 开关: 插件开关存在打包应用自己的偏好中, 默认开启 (打包应用没有插件中心); 库开关是插件中的组件启用状态, 对设备上所有应用生效.
 
@@ -92,8 +92,8 @@ ROADMAP P7.1 的设计 (子会话 augment-p7-1, 2026-10-29). 第 1 - 5 节是现
 - Q186 = 推荐: 照常构建, 成功对话框列出未复制的库与原因, 指向宿主插件中心.
 - Q187 = 推荐: 保留回退, 打包应用先读自带的, 缺的再读设备上已装的官方插件 (不改提供者链).
 - Q188 = 非推荐: 两条面向开发者的消息, 第一条另加 "或在本设备安装插件". 原因与消息的对应:
-  - `library-disabled` (设备上的插件装着, 但该库已关闭): "此应用打包时没有带上库 X, 本设备上插件中的该库已关闭; 用 AutoJs6 重新打包, 或在插件中开启该库".
-  - 其余原因 (`not-installed`, `unauthorized`, `plugin-disabled`, `incompatible`): "此应用打包时没有带上库 X; 用 AutoJs6 重新打包 (动态加载时勾选 Bundled Libraries), 或在本设备安装插件 Bundled Libraries".
+  - `library-disabled` (设备上的插件装着, 但该库已关闭): "此应用打包时没有带上库 X, 本设备上插件中的该库已关闭; 用 Idlefish6 重新打包, 或在插件中开启该库".
+  - 其余原因 (`not-installed`, `unauthorized`, `plugin-disabled`, `incompatible`): "此应用打包时没有带上库 X; 用 Idlefish6 重新打包 (动态加载时勾选 Bundled Libraries), 或在本设备安装插件 Bundled Libraries".
 
 ## 8. 实施结果
 

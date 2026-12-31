@@ -53,7 +53,7 @@ class InheritParentAclTest(unittest.TestCase):
 
     def setUp(self):
         # A plain mkdir under the temporary root inherits like an output directory in a checkout does.
-        self.parent = Path(tempfile.gettempdir()) / ("autojs6-codegen-acl-" + uuid.uuid4().hex)
+        self.parent = Path(tempfile.gettempdir()) / ("idlefish6-codegen-acl-" + uuid.uuid4().hex)
         self.parent.mkdir()
         self.addCleanup(shutil.rmtree, self.parent)
         self.reference = self.parent / "plain"

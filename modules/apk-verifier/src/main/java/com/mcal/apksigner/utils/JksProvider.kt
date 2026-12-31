@@ -11,6 +11,6 @@ import java.security.Provider
  * JKS 读取器是直接实例化的, 因此该 provider 只是元数据. `(String, double, String)` 构造器是所有受支持 API 级别都有的那个.
  */
 @Suppress("DEPRECATION")
-internal object JksProvider : Provider("AutoJs6JKS", 1.0, "Pure Java JKS keystore reader") {
+internal object JksProvider : Provider("Idlefish6JKS", 1.0, "Pure Java JKS keystore reader") {
     private fun readResolve(): Any = JksProvider
 }

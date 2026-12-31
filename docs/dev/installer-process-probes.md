@@ -1,12 +1,12 @@
 # 安装器正式宿主 UID 调试探针
 
-日期: 2026-10-01. 首个提供本探针的宿主为 AutoJs6 6.8.0 / build 5303. 所有入口只在 `app/src/debug` 中声明和编译, 不进入宿主 Release, 不改变公共 JS API 或 Installer V1 契约.
+日期: 2026-10-01. 首个提供本探针的宿主为 Idlefish6 6.8.0 / build 5303. 所有入口只在 `app/src/debug` 中声明和编译, 不进入宿主 Release, 不改变公共 JS API 或 Installer V1 契约.
 
 ## 身份与操作边界
 
-`org.autojs.autojs.core.plugin.installer.InstallerProcessProbeActivity` 受 `android.permission.DUMP` 保护, 在独立 `:installer_process_probe` 进程中运行, 使用真实 AutoJs6 UID. 插件发现/选择, 已启用状态, 签名信任, 正式 `HostCallerGuard`, 来源只读 PFD 与 session lease 均经过生产代码. 不替换调用 UID 或使用插件内部测试 Binder 入口. 固定选中的插件 id 必须为 `three-setup-installer`.
+`com.taobao.idlefish.y.core.plugin.installer.InstallerProcessProbeActivity` 受 `android.permission.DUMP` 保护, 在独立 `:installer_process_probe` 进程中运行, 使用真实 Idlefish6 UID. 插件发现/选择, 已启用状态, 签名信任, 正式 `HostCallerGuard`, 来源只读 PFD 与 session lease 均经过生产代码. 不替换调用 UID 或使用插件内部测试 Binder 入口. 固定选中的插件 id 必须为 `three-setup-installer`.
 
-`InstallerProcessProbeProvider` 不导出, 在另一个 `:installer_process_source` 进程中提供专用只读 pipe. 来源固定在宿主私有 `files/p6-installer-probe/<caseId>/fixture.apk`, `<caseId>` 只接受 1-64 位小写字母/数字/连字符. 探针只接受 `io.github.supermonster003.autojs6.installer.performance.fixture` v1, 约 100 MiB, 无代码, 无声明权限, 无组件. 桌面驱动在开始前必须核对所有用户均无该包或保留数据; 探针再次核对当前用户和 APK 内容.
+`InstallerProcessProbeProvider` 不导出, 在另一个 `:installer_process_source` 进程中提供专用只读 pipe. 来源固定在宿主私有 `files/p6-installer-probe/<caseId>/fixture.apk`, `<caseId>` 只接受 1-64 位小写字母/数字/连字符. 探针只接受 `io.github.supermonster003.idlefish6.installer.performance.fixture` v1, 约 100 MiB, 无代码, 无声明权限, 无组件. 桌面驱动在开始前必须核对所有用户均无该包或保留数据; 探针再次核对当前用户和 APK 内容.
 
 `host-death` 模式通过正式 `InstallerPluginHost.openSession` 打开来源. 独立 provider 送出 512 KiB 后保持写端, 插件证明实际私有暂存及源前缀摘要后, 桌面驱动仅终止专用宿主调用进程. Provider 不随调用进程同时退出, 所以 EOF 不会替代实际 Binder 死亡的取消路径. 此模式不提交或安装包, 不终止用户的宿主主进程. 插件主进程死亡的另一个探针及完整证据位于插件仓库, 不能与此模式混称.
 
@@ -32,7 +32,7 @@
 
 ## 使用命令
 
-优先使用插件仓库中的守卫驱动, 不手工拼接安装或进程终止命令. 先安装本宿主的 Debug APK, 并根据模式安装插件 Debug 或签名 Release APK. 下列命令从 `AutoJs6-Plugin-Three-Setup-Installer` 根目录执行, `$serial` 必须替换为明确的目标设备序列号.
+优先使用插件仓库中的守卫驱动, 不手工拼接安装或进程终止命令. 先安装本宿主的 Debug APK, 并根据模式安装插件 Debug 或签名 Release APK. 下列命令从 `Idlefish6-Plugin-Three-Setup-Installer` 根目录执行, `$serial` 必须替换为明确的目标设备序列号.
 
 ```powershell
 $serial = 'DEVICE_SERIAL'
@@ -54,9 +54,9 @@ pwsh -File tools/run-release-performance.ps1 -Serial $serial -Authorizer shizuku
 
 ```powershell
 $caseId = 'ORIGINAL_CASE_ID'
-$component = 'org.autojs.autojs6/org.autojs.autojs.core.plugin.installer.InstallerProcessProbeActivity'
+$component = 'com.taobao.idlefish.y/com.taobao.idlefish.y.core.plugin.installer.InstallerProcessProbeActivity'
 & 'E:\.android\sdk\platform-tools\adb.exe' -s $serial shell am start -W -f 0x18000000 -n $component --es caseId $caseId --es mode restore
-& 'E:\.android\sdk\platform-tools\adb.exe' -s $serial shell run-as org.autojs.autojs6 cat "files/p6-installer-probe/$caseId/enable-restore.json"
+& 'E:\.android\sdk\platform-tools\adb.exe' -s $serial shell run-as com.taobao.idlefish.y cat "files/p6-installer-probe/$caseId/enable-restore.json"
 ```
 
 本轮 API 35 的正式宿主死亡验收使用实际 UID 10890, 调用 PID 516, 独立来源 PID 2608, 插件 PID 31933. 源送出 524,288 字节, 私有暂存 262,144 字节且摘要匹配; 死亡后为 CANCELLED, 暂存立即删除, 原启用 key 的存在/false 准确恢复. 驱动结果为 `build/process-death-acceptance/20261001-195224-9be594506a0942f99a1bdefa6479abfc/result.json`, `passed=true`, 路径相对插件仓库. 它验证官方宿主 UID 的实际调用进程, 不代替宿主三处用户界面的安装/退化矩阵.

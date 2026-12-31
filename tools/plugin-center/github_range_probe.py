@@ -21,7 +21,7 @@ import json
 import sys
 import urllib.parse
 
-UA = 'AutoJs6-plugin-center-range-probe'
+UA = 'Idlefish6-plugin-center-range-probe'
 READ_LIMIT = 64 * 1024
 
 

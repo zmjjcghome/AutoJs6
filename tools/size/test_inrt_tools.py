@@ -56,7 +56,7 @@ import inrt_size_baseline as baseline  # noqa: E402
 import inrt_size_gate as size_gate  # noqa: E402
 import inrt_string_owner as strings  # noqa: E402
 
-P = "org.autojs.autojs."
+P = "com.taobao.idlefish.y."
 
 
 def quiet(function, *args):
@@ -75,10 +75,10 @@ class ReachReportTest(unittest.TestCase):
         # zh-CN: 保留代码, 带内部类的名单内界面包, 名单内逻辑包与一个 ViewBinding 类.
         for name, size in (("runtime/Kept", 100), ("ui/main/Screen", 40), ("ui/main/Screen$Inner", 10),
                            ("ui/main/Lonely", 7), ("core/plugin/center/Store", 30)):
-            path = self.classes / ("org/autojs/autojs/%s.class" % name)
+            path = self.classes / ("com/taobao/idlefish/y/%s.class" % name)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b"\0" * size)
-        binding = self.classes / "org/autojs/autojs6/databinding/ScreenBinding.class"
+        binding = self.classes / "com/taobao/idlefish/y/databinding/ScreenBinding.class"
         binding.parent.mkdir(parents=True, exist_ok=True)
         binding.write_bytes(b"\0" * 5)
         self.deps = self.root / "deps.txt"
@@ -87,7 +87,7 @@ class ReachReportTest(unittest.TestCase):
             "   %sruntime.Kept -> %score.plugin.center.Store  classes" % (P, P),
             "   %score.plugin.center.Store -> %sui.main.Screen$Inner  classes" % (P, P),
             "   %sui.main.Screen -> %sruntime.Kept  classes" % (P, P),
-            "   org.autojs.autojs6.databinding.ScreenBinding -> %sui.main.Screen  classes" % P,
+            "   com.taobao.idlefish.y.databinding.ScreenBinding -> %sui.main.Screen  classes" % P,
         ]) + "\n", encoding="utf-8")
         self.list = self.root / "list.txt"
         self.list.write_text("[ui]\nui.main\n[logic]  # comment\ncore.plugin.center\n[later] optional\nruntime\n", encoding="utf-8")
@@ -132,11 +132,11 @@ class ReachReportTest(unittest.TestCase):
         self.assertEqual(status, 1, out)  # runtime.Kept -> core.plugin.center.Store
 
     def test_package_gate(self):
-        """P6.9: references into excluded packages of any name, from a saved jdeps output that is not limited to org.autojs.
-        zh-CN: P6.9: 对排除包 (任意包名) 的引用, 读取不限于 org.autojs 的 jdeps 输出."""
+        """P6.9: references into excluded packages of any name, from a saved jdeps output that is not limited to com.taobao.idlefish.y.
+        zh-CN: P6.9: 对排除包 (任意包名) 的引用, 读取不限于 com.taobao.idlefish.y 的 jdeps 输出."""
         packages = self.root / "excluded.txt"
-        packages.write_text("# stubs\norg.autojs.plugin.offlinedocs  # constants only\n\ncom.google.zxing\n", encoding="utf-8")
-        self.assertEqual(reach.load_full_packages(packages), ["org.autojs.plugin.offlinedocs", "com.google.zxing"])
+        packages.write_text("# stubs\ncom.taobao.idlefish.y.plugin.offlinedocs  # constants only\n\ncom.google.zxing\n", encoding="utf-8")
+        self.assertEqual(reach.load_full_packages(packages), ["com.taobao.idlefish.y.plugin.offlinedocs", "com.google.zxing"])
         clean = self.root / "clean.txt"
         clean.write_text("classes -> not found\n   %sruntime.Kept -> java.lang.String  java.base\n"
                          "   com.google.zxingx.Other -> com.google.zxing.BarcodeFormat  not found\n" % P, encoding="utf-8")
@@ -145,14 +145,14 @@ class ReachReportTest(unittest.TestCase):
         dirty = self.root / "dirty.txt"
         dirty.write_text("   %sui.main.Screen$Inner -> com.google.zxing.qrcode.QRCodeWriter$1  not found\n"
                          "   com.google.zxing.common.BitMatrix -> com.google.zxing.BarcodeFormat  not found\n"
-                         "   %sruntime.Kept -> org.autojs.plugin.offlinedocs.api.OfflineDocsPluginContract  not found\n" % (P, P), encoding="utf-8")
+                         "   %sruntime.Kept -> com.taobao.idlefish.y.plugin.offlinedocs.api.OfflineDocsPluginContract  not found\n" % (P, P), encoding="utf-8")
         refs = reach.package_refs(dirty.read_text(encoding="utf-8"), reach.load_full_packages(packages))
         self.assertEqual(dict(refs), {P + "ui.main.Screen": {"com.google.zxing.qrcode.QRCodeWriter"},
-                                      P + "runtime.Kept": {"org.autojs.plugin.offlinedocs.api.OfflineDocsPluginContract"}})
+                                      P + "runtime.Kept": {"com.taobao.idlefish.y.plugin.offlinedocs.api.OfflineDocsPluginContract"}})
         common = ["--classes", str(self.classes), "--deps", str(self.deps), "--packages", str(self.list), "--assert-no-package-refs", str(packages)]
         status, out = quiet(reach.main, common + ["--package-deps", str(dirty)])
         self.assertEqual(status, 1, out)
-        self.assertIn("~.runtime.Kept -> org.autojs.plugin.offlinedocs.api.OfflineDocsPluginContract", out)
+        self.assertIn("~.runtime.Kept -> com.taobao.idlefish.y.plugin.offlinedocs.api.OfflineDocsPluginContract", out)
         only_other = self.root / "other.txt"
         only_other.write_text("   %sruntime.Kept -> java.lang.String  java.base\n" % P, encoding="utf-8")
         status, out = quiet(reach.main, common + ["--package-deps", str(only_other)])
@@ -196,10 +196,10 @@ class ReachEndToEndTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             sources = {
-                "org/autojs/autojs/runtime/Kept.java": "package org.autojs.autojs.runtime; public class Kept { "
-                                                       "public Object open() { return new org.autojs.autojs.ui.main.Screen(); } }",
-                "org/autojs/autojs/ui/main/Screen.java": "package org.autojs.autojs.ui.main; public class Screen { "
-                                                         "class Inner {} Object kept = new org.autojs.autojs.runtime.Kept(); }",
+                "com/taobao/idlefish/y/runtime/Kept.java": "package com.taobao.idlefish.y.runtime; public class Kept { "
+                                                       "public Object open() { return new com.taobao.idlefish.y.ui.main.Screen(); } }",
+                "com/taobao/idlefish/y/ui/main/Screen.java": "package com.taobao.idlefish.y.ui.main; public class Screen { "
+                                                         "class Inner {} Object kept = new com.taobao.idlefish.y.runtime.Kept(); }",
             }
             for name, text in sources.items():
                 path = root / "src" / name
@@ -217,35 +217,35 @@ class ReachEndToEndTest(unittest.TestCase):
             self.assertEqual(quiet(reach.main, args + ["--assert-no-refs", str(listed)])[0], 0)
 
 
-MANIFEST = """<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.autojs.autojs6.inrt">
+MANIFEST = """<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.taobao.idlefish.y.inrt">
   <uses-permission android:name="android.permission.INTERNET"/>
   <application android:label="x">
-    <activity android:name="org.autojs.autojs.inrt.SplashActivity" android:exported="true">
+    <activity android:name="com.taobao.idlefish.y.inrt.SplashActivity" android:exported="true">
       <intent-filter><action android:name="android.intent.action.MAIN"/></intent-filter>
     </activity>
-    <service android:name="org.autojs.autojs.core.accessibility.AccessibilityServiceUsher" android:exported="true">
+    <service android:name="com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher" android:exported="true">
       <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
     </service>
-    <receiver android:name="org.autojs.autojs.external.widget.ScriptWidget" android:exported="false">
+    <receiver android:name="com.taobao.idlefish.y.external.widget.ScriptWidget" android:exported="false">
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
     </receiver>
     <activity android:name=".ui.Unknown"/>
-    <receiver android:name="org.autojs.autojs.timing.TaskReceiver">
-      <intent-filter><action android:name="org.autojs.autojs.action.task"/><action android:name="x.NEW"/></intent-filter>
+    <receiver android:name="com.taobao.idlefish.y.timing.TaskReceiver">
+      <intent-filter><action android:name="com.taobao.idlefish.y.action.task"/><action android:name="x.NEW"/></intent-filter>
     </receiver>
   </application>
 </manifest>"""
 
 ALLOWLIST = """[keep]
-activity org.autojs.autojs.inrt.SplashActivity actions=android.intent.action.MAIN
-receiver org.autojs.autojs.timing.TaskReceiver actions=org.autojs.autojs.action.task
-activity org.autojs.autojs.inrt.LogActivity
+activity com.taobao.idlefish.y.inrt.SplashActivity actions=android.intent.action.MAIN
+receiver com.taobao.idlefish.y.timing.TaskReceiver actions=com.taobao.idlefish.y.action.task
+activity com.taobao.idlefish.y.inrt.LogActivity
 [conditional]
-service org.autojs.autojs.core.accessibility.AccessibilityServiceUsher actions=android.accessibilityservice.AccessibilityService if=accessibility
-service org.autojs.autojs.core.notification.NotificationListenerService if=notification-listener
+service com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher actions=android.accessibilityservice.AccessibilityService if=accessibility
+service com.taobao.idlefish.y.core.notification.NotificationListenerService if=notification-listener
 [extra: labels]
-receiver org.autojs.autojs.external.widget.ScriptWidget ref=A1
-activity org.autojs.autojs.external.tile.Gone ref=A3
+receiver com.taobao.idlefish.y.external.widget.ScriptWidget ref=A1
+activity com.taobao.idlefish.y.external.tile.Gone ref=A3
 """
 
 
@@ -263,9 +263,9 @@ class ManifestAuditTest(unittest.TestCase):
     def test_audit(self):
         report = audit.audit(ET.fromstring(MANIFEST), audit.load_allowlist(self.allowlist))
         names = {row["name"]: row for row in report["extras"]}
-        self.assertEqual(set(names), {"org.autojs.autojs.external.widget.ScriptWidget", "org.autojs.autojs6.inrt.ui.Unknown"})
-        self.assertEqual(names["org.autojs.autojs.external.widget.ScriptWidget"]["ref"], "A1")
-        self.assertEqual(names["org.autojs.autojs6.inrt.ui.Unknown"]["exported"], "implicit-false")
+        self.assertEqual(set(names), {"com.taobao.idlefish.y.external.widget.ScriptWidget", "com.taobao.idlefish.y.inrt.ui.Unknown"})
+        self.assertEqual(names["com.taobao.idlefish.y.external.widget.ScriptWidget"]["ref"], "A1")
+        self.assertEqual(names["com.taobao.idlefish.y.inrt.ui.Unknown"]["exported"], "implicit-false")
         self.assertEqual([r["unexpectedActions"] for r in report["unexpectedActions"]], [["x.NEW"]])
         self.assertEqual(report["goneLabels"], ["~.external.tile.Gone"])
         self.assertEqual(report["missingAllowed"], ["~.inrt.LogActivity"])
@@ -291,9 +291,9 @@ class ManifestAuditTest(unittest.TestCase):
         status, out = quiet(audit.main, [str(after), "--compare", str(before)])
         self.assertEqual(status, 1, out)
         diff = audit.compare(ET.fromstring(after.read_text(encoding="utf-8")), ET.fromstring(MANIFEST))
-        self.assertEqual(list(diff["changedComponents"]), ["receiver org.autojs.autojs.external.widget.ScriptWidget"])
-        reordered = MANIFEST.replace('<action android:name="org.autojs.autojs.action.task"/><action android:name="x.NEW"/>',
-                                     '<action android:name="x.NEW"/><action android:name="org.autojs.autojs.action.task"/>')
+        self.assertEqual(list(diff["changedComponents"]), ["receiver com.taobao.idlefish.y.external.widget.ScriptWidget"])
+        reordered = MANIFEST.replace('<action android:name="com.taobao.idlefish.y.action.task"/><action android:name="x.NEW"/>',
+                                     '<action android:name="x.NEW"/><action android:name="com.taobao.idlefish.y.action.task"/>')
         self.assertTrue(audit.compare(ET.fromstring(reordered), ET.fromstring(MANIFEST))["equal"])
 
 
@@ -358,22 +358,22 @@ class MoveListTest(unittest.TestCase):
         files = {
             # A listed file with a file-private class and a top-level function.
             # zh-CN: 名单内的文件, 带文件私有类与顶层函数.
-            "main/java/org/autojs/autojs/ui/main/Screen.kt":
-                "package org.autojs.autojs.ui.main\n\nclass Screen\n\nprivate data class Stamp(val time: Long)\n\n"
+            "main/java/com/taobao/idlefish/y/ui/main/Screen.kt":
+                "package com.taobao.idlefish.y.ui.main\n\nclass Screen\n\nprivate data class Stamp(val time: Long)\n\n"
                 "fun screenTitle() = \"class NotADeclaration\"\n",
-            "main/java/org/autojs/autojs/ui/main/Kept.kt": "package org.autojs.autojs.ui.main\n\nobject Kept\n",
-            "main/java/org/autojs/autojs/runtime/Engine.java": "package org.autojs.autojs.runtime;\n\npublic class Engine {}\n",
-            "debug/java/org/autojs/autojs/ui/main/Probe.kt": "package org.autojs.autojs.ui.main\n\nclass Probe\n",
-            "debug/AndroidManifest.xml": "<manifest><application><activity android:name=\"org.autojs.autojs.ui.main.Probe\" />"
+            "main/java/com/taobao/idlefish/y/ui/main/Kept.kt": "package com.taobao.idlefish.y.ui.main\n\nobject Kept\n",
+            "main/java/com/taobao/idlefish/y/runtime/Engine.java": "package com.taobao.idlefish.y.runtime;\n\npublic class Engine {}\n",
+            "debug/java/com/taobao/idlefish/y/ui/main/Probe.kt": "package com.taobao.idlefish.y.ui.main\n\nclass Probe\n",
+            "debug/AndroidManifest.xml": "<manifest><application><activity android:name=\"com.taobao.idlefish.y.ui.main.Probe\" />"
                                          "</application></manifest>\n",
-            "test/java/org/autojs/autojs/ui/main/ScreenTest.kt": "package org.autojs.autojs.ui.main\n\nclass ScreenTest { val s = Screen() }\n",
-            "test/java/org/autojs/autojs/other/TitleTest.kt":
-                "package org.autojs.autojs.other\n\nimport org.autojs.autojs.ui.main.screenTitle\n\nclass TitleTest { val t = screenTitle() }\n",
-            "test/java/org/autojs/autojs/other/StringOnlyTest.kt":
-                "package org.autojs.autojs.other\n\n// Screen\nclass StringOnlyTest { val n = \"org.autojs.autojs.ui.main.Screen\" }\n",
-            "test/java/org/autojs/autojs/ui/main/KeptTest.kt": "package org.autojs.autojs.ui.main\n\nclass KeptTest { val k = Kept }\n",
-            "testDebug/java/org/autojs/autojs/other/ProbeTest.kt":
-                "package org.autojs.autojs.other\n\nimport org.autojs.autojs.ui.main.*\n\nclass ProbeTest { val p = Probe() }\n",
+            "test/java/com/taobao/idlefish/y/ui/main/ScreenTest.kt": "package com.taobao.idlefish.y.ui.main\n\nclass ScreenTest { val s = Screen() }\n",
+            "test/java/com/taobao/idlefish/y/other/TitleTest.kt":
+                "package com.taobao.idlefish.y.other\n\nimport com.taobao.idlefish.y.ui.main.screenTitle\n\nclass TitleTest { val t = screenTitle() }\n",
+            "test/java/com/taobao/idlefish/y/other/StringOnlyTest.kt":
+                "package com.taobao.idlefish.y.other\n\n// Screen\nclass StringOnlyTest { val n = \"com.taobao.idlefish.y.ui.main.Screen\" }\n",
+            "test/java/com/taobao/idlefish/y/ui/main/KeptTest.kt": "package com.taobao.idlefish.y.ui.main\n\nclass KeptTest { val k = Kept }\n",
+            "testDebug/java/com/taobao/idlefish/y/other/ProbeTest.kt":
+                "package com.taobao.idlefish.y.other\n\nimport com.taobao.idlefish.y.ui.main.*\n\nclass ProbeTest { val p = Probe() }\n",
         }
         for name, text in files.items():
             path = self.src / name
@@ -408,17 +408,17 @@ class MoveListTest(unittest.TestCase):
         self.assertEqual(status, 0, out)
         status, out = self.generate("--check", str(listed))
         self.assertEqual(status, 0, out)
-        (self.src / "main/java/org/autojs/autojs/ui/main/Kept.kt").write_text(
-            "package org.autojs.autojs.ui.main\n\nobject Kept\n\nclass Moved\n", encoding="utf-8")
+        (self.src / "main/java/com/taobao/idlefish/y/ui/main/Kept.kt").write_text(
+            "package com.taobao.idlefish.y.ui.main\n\nobject Kept\n\nclass Moved\n", encoding="utf-8")
         with contextlib.redirect_stderr(io.StringIO()) as err:
             status, _ = self.generate("--check", str(listed))
         self.assertEqual(status, 2)
         self.assertIn("Kept.kt", err.getvalue())
-        (self.src / "main/java/org/autojs/autojs/ui/main/Kept.kt").unlink()
+        (self.src / "main/java/com/taobao/idlefish/y/ui/main/Kept.kt").unlink()
         status, out = self.generate("--check", str(listed))
         self.assertEqual(status, 0, out)
-        (self.src / "test/java/org/autojs/autojs/ui/main/KeptTest.kt").write_text(
-            "package org.autojs.autojs.ui.main\n\nclass KeptTest { val s = Screen() }\n", encoding="utf-8")
+        (self.src / "test/java/com/taobao/idlefish/y/ui/main/KeptTest.kt").write_text(
+            "package com.taobao.idlefish.y.ui.main\n\nclass KeptTest { val s = Screen() }\n", encoding="utf-8")
         status, out = self.generate("--check", str(listed))
         self.assertEqual(status, 1, out)
         self.assertIn("+ ", out)
@@ -435,7 +435,7 @@ class MoveListTest(unittest.TestCase):
         self.assertEqual(status, 1, out)
         self.assertIn("gate: 2 sources of the list in the shared source sets, 3 shared tests to move to the app flavor test sets, "
                       "0 mixed", out)
-        package = "java/org/autojs/autojs/"
+        package = "java/com/taobao/idlefish/y/"
         for source, target in (("main", "app"), ("debug", "appDebug")):
             for name in ("ui/main/Screen.kt", "ui/main/Probe.kt"):
                 if (self.src / source / package / name).exists():
@@ -451,56 +451,56 @@ class MoveListTest(unittest.TestCase):
         # zh-CN: 名单之外的宿主专用类同样算数: 用到它的共用测试应放在 testApp.
         (self.src / "app" / package / "external").mkdir(parents=True)
         (self.src / "app" / package / "external/Launcher.kt").write_text(
-            "package org.autojs.autojs.external\n\nclass Launcher\n", encoding="utf-8")
+            "package com.taobao.idlefish.y.external\n\nclass Launcher\n", encoding="utf-8")
         (self.src / "androidTest" / package / "other").mkdir(parents=True)
         (self.src / "androidTest" / package / "other/LaunchTest.kt").write_text(
-            "package org.autojs.autojs.other\n\nimport org.autojs.autojs.external.Launcher\n\nclass LaunchTest { val l = Launcher() }\n",
+            "package com.taobao.idlefish.y.other\n\nimport com.taobao.idlefish.y.external.Launcher\n\nclass LaunchTest { val l = Launcher() }\n",
             encoding="utf-8")
         status, out = self.generate("--gate")
         self.assertEqual(status, 1, out)
         self.assertIn("LaunchTest.kt -> app/src/androidTestApp/java  # external.Launcher", out)
         # Cluster code written back into main is reported, and a file mixing both sides wins with status 2.
         # zh-CN: 写回 main 的簇内代码会报出; 声明分属两边的文件优先, 退出码为 2.
-        (self.src / "main" / package / "ui/main/Back.kt").write_text("package org.autojs.autojs.ui.main\n\nclass Back\n",
+        (self.src / "main" / package / "ui/main/Back.kt").write_text("package com.taobao.idlefish.y.ui.main\n\nclass Back\n",
                                                                        encoding="utf-8")
         status, out = self.generate("--gate")
         self.assertEqual(status, 1, out)
         self.assertIn("shared source of the list: ", out)
         self.assertIn("Back.kt -> app/src/app/java", out)
         (self.src / "main" / package / "ui/main/Kept.kt").write_text(
-            "package org.autojs.autojs.ui.main\n\nobject Kept\n\nclass Moved\n", encoding="utf-8")
+            "package com.taobao.idlefish.y.ui.main\n\nobject Kept\n\nclass Moved\n", encoding="utf-8")
         status, out = self.generate("--gate")
         self.assertEqual(status, 2, out)
         self.assertIn("mixed: ", out)
 
     def test_existing_app_sets_and_test_helpers(self):
-        package = "java/org/autojs/autojs/"
+        package = "java/com/taobao/idlefish/y/"
         files = {
             # Host-only code outside the list, already in the app flavor: a shared test naming it moves as well.
             # zh-CN: 名单之外, 已在 app 风味中的宿主专用代码: 用到它的共用测试同样搬迁.
-            "app/%sexternal/Launcher.kt": "package org.autojs.autojs.external\n\nclass Launcher\n",
+            "app/%sexternal/Launcher.kt": "package com.taobao.idlefish.y.external\n\nclass Launcher\n",
             "androidTest/%sother/LaunchTest.kt":
-                "package org.autojs.autojs.other\n\nimport org.autojs.autojs.external.Launcher\n\nclass LaunchTest { val l = Launcher() }\n",
+                "package com.taobao.idlefish.y.other\n\nimport com.taobao.idlefish.y.external.Launcher\n\nclass LaunchTest { val l = Launcher() }\n",
             # The inrt flavor declares the same name (an S2 registration): a shared test naming it stays.
             # zh-CN: inrt 风味声明了同名对象 (S2 登记): 用到它的共用测试留下.
-            "app/%sFlavorRegistrations.kt": "package org.autojs.autojs\n\nobject FlavorRegistrations\n",
-            "inrt/%sFlavorRegistrations.kt": "package org.autojs.autojs\n\nobject FlavorRegistrations\n",
+            "app/%sFlavorRegistrations.kt": "package com.taobao.idlefish.y\n\nobject FlavorRegistrations\n",
+            "inrt/%sFlavorRegistrations.kt": "package com.taobao.idlefish.y\n\nobject FlavorRegistrations\n",
             "test/%sother/RegistrationsTest.kt":
-                "package org.autojs.autojs.other\n\nimport org.autojs.autojs.FlavorRegistrations\n\n"
+                "package com.taobao.idlefish.y.other\n\nimport com.taobao.idlefish.y.FlavorRegistrations\n\n"
                 "class RegistrationsTest { val r = FlavorRegistrations }\n",
             # A declaration of an app flavor test source set.
             # zh-CN: app 风味测试源集中的声明.
-            "testApp/%sother/HostFixture.kt": "package org.autojs.autojs.other\n\nobject HostFixture\n",
-            "test/%sother/HostFixtureTest.kt": "package org.autojs.autojs.other\n\nclass HostFixtureTest { val f = HostFixture }\n",
+            "testApp/%sother/HostFixture.kt": "package com.taobao.idlefish.y.other\n\nobject HostFixture\n",
+            "test/%sother/HostFixtureTest.kt": "package com.taobao.idlefish.y.other\n\nclass HostFixtureTest { val f = HostFixture }\n",
             # A unit test helper naming the list moves, and so does its user; the device test helper of the same name stays.
             # zh-CN: 用到名单的单测辅助类搬迁, 用到它的测试也搬迁; 设备测试中的同名辅助类留下.
             "test/%sother/ScreenFixture.kt":
-                "package org.autojs.autojs.other\n\nimport org.autojs.autojs.ui.main.Screen\n\n"
+                "package com.taobao.idlefish.y.other\n\nimport com.taobao.idlefish.y.ui.main.Screen\n\n"
                 "object ScreenFixture { fun screen() = Screen() }\n",
             "test/%sother/FixtureUserTest.kt":
-                "package org.autojs.autojs.other\n\nclass FixtureUserTest { val s = ScreenFixture.screen() }\n",
-            "androidTest/%sother/ScreenFixture.kt": "package org.autojs.autojs.other\n\nobject ScreenFixture\n",
-            "androidTest/%sother/DeviceUserTest.kt": "package org.autojs.autojs.other\n\nclass DeviceUserTest { val f = ScreenFixture }\n",
+                "package com.taobao.idlefish.y.other\n\nclass FixtureUserTest { val s = ScreenFixture.screen() }\n",
+            "androidTest/%sother/ScreenFixture.kt": "package com.taobao.idlefish.y.other\n\nobject ScreenFixture\n",
+            "androidTest/%sother/DeviceUserTest.kt": "package com.taobao.idlefish.y.other\n\nclass DeviceUserTest { val f = ScreenFixture }\n",
         }
         for name, text in files.items():
             path = self.src / (name % package)
@@ -543,7 +543,7 @@ class MoveListTest(unittest.TestCase):
         # `fun interface Name` declares Name and no member called "interface", which every test of the same package that
         # says `interface` would name (P6.23).
         # zh-CN: `fun interface Name` 声明的是 Name, 不是名为 "interface" 的成员; 否则同包中写了 `interface` 的测试都算用到它 (P6.23).
-        source = "package org.autojs.autojs.engine\n\nfun interface Callback {\n    fun call()\n}\n\nfun helper() = 1\n"
+        source = "package com.taobao.idlefish.y.engine\n\nfun interface Callback {\n    fun call()\n}\n\nfun helper() = 1\n"
         _, decls = moves.declarations(Path("Callback.kt"), source)
         self.assertEqual(sorted(name for name, _, _ in decls), ["Callback", "helper"])
 
@@ -556,7 +556,7 @@ class ResOwnerTest(unittest.TestCase):
         self.src = self.root / "app" / "src"
         self.keep = self.root / "keep.txt"
         self.keep.write_text("# icon set\ndrawable/*_black_*dp  # Material icon set\n", encoding="utf-8")
-        pkg = "java/org/autojs/autojs/"
+        pkg = "java/com/taobao/idlefish/y/"
         files = {
             # Reached from the app side only: the layout (by its ViewBinding class), what it includes and names, the night
             # variant of a drawable; a tools: attribute and a comment name nothing.
@@ -591,19 +591,19 @@ class ResOwnerTest(unittest.TestCase):
             "debug/res/raw/debug_key.der": "key",
             "app/res/layout/app_page.xml": "<ImageView android:src=\"@drawable/app_only_icon\" />\n",
             "app/" + pkg + "ui/HostActivity.kt":
-                "package org.autojs.autojs.ui\n\nimport org.autojs.autojs6.R\nimport org.autojs.autojs6.databinding.ScreenHostBinding\n\n"
+                "package com.taobao.idlefish.y.ui\n\nimport com.taobao.idlefish.y.R\nimport com.taobao.idlefish.y.databinding.ScreenHostBinding\n\n"
                 "class HostActivity { val b: ScreenHostBinding? = null\n"
                 "    val ids = listOf(R.menu.menu_host, R.layout.id_holder, R.raw.sample_clip, R.layout.app_page, R.drawable.comment_code,\n"
                 "        R.drawable.reflected, R.menu.menu_shared_test, R.layout.shared_screen) }\n",
-            "app/" + pkg + "ui/Prefs.kt": "package org.autojs.autojs.ui\n\nimport org.autojs.autojs6.R.xml.host_prefs\n\nval prefs = host_prefs\n",
-            "appDebug/" + pkg + "ui/DebugKey.kt": "package org.autojs.autojs.ui\n\nval key = org.autojs.autojs6.R.raw.debug_key\n",
+            "app/" + pkg + "ui/Prefs.kt": "package com.taobao.idlefish.y.ui\n\nimport com.taobao.idlefish.y.R.xml.host_prefs\n\nval prefs = host_prefs\n",
+            "appDebug/" + pkg + "ui/DebugKey.kt": "package com.taobao.idlefish.y.ui\n\nval key = com.taobao.idlefish.y.R.raw.debug_key\n",
             "main/" + pkg + "core/Shared.kt":
-                "package org.autojs.autojs.core\n\nimport org.autojs.autojs6.R\nimport org.autojs.autojs6.databinding.SharedScreenBinding\n\n"
+                "package com.taobao.idlefish.y.core\n\nimport com.taobao.idlefish.y.R\nimport com.taobao.idlefish.y.databinding.SharedScreenBinding\n\n"
                 "// R.drawable.comment_code\nclass Shared { val b: SharedScreenBinding? = null; val id = R.id.shared_id\n"
                 "    val framework = android.R.drawable.host_badge }\n",
-            "androidTest/" + pkg + "core/MenuTest.kt": "package org.autojs.autojs.core\n\nclass MenuTest { val m = R.menu.menu_shared_test }\n",
+            "androidTest/" + pkg + "core/MenuTest.kt": "package com.taobao.idlefish.y.core\n\nclass MenuTest { val m = R.menu.menu_shared_test }\n",
             "test/" + pkg + "core/ReflectTest.kt":
-                "package org.autojs.autojs.core\n\nclass ReflectTest { val f = R.drawable::class.java.getDeclaredField(\"reflected\") }\n",
+                "package com.taobao.idlefish.y.core\n\nclass ReflectTest { val f = R.drawable::class.java.getDeclaredField(\"reflected\") }\n",
         }
         for name, text in files.items():
             path = self.src / name
@@ -684,7 +684,7 @@ class ResOwnerTest(unittest.TestCase):
         self.assertIn("gate: 0 references to app-only resources from the shared side, 0 movable candidates", out)
         # Shared code naming a resource that only the app flavor declares now: the inrt flavor would not compile.
         # zh-CN: 共用代码用到现在只在 app 风味声明的资源: inrt 风味编译不过.
-        shared = self.src / "main/java/org/autojs/autojs/core/Shared.kt"
+        shared = self.src / "main/java/com/taobao/idlefish/y/core/Shared.kt"
         shared.write_text(shared.read_text(encoding="utf-8").replace("R.id.shared_id", "R.drawable.host_badge"), encoding="utf-8")
         status, out = self.generate("--gate")
         self.assertEqual(status, 1, out)
@@ -730,7 +730,7 @@ class StringOwnerTest(unittest.TestCase):
         self.src = self.root / "app" / "src"
         self.keep = self.root / "keep.txt"
         self.keep.write_text("string/key_*  # setting keys\nstring/text_doc  # documentation\n", encoding="utf-8")
-        pkg = "java/org/autojs/autojs/"
+        pkg = "java/com/taobao/idlefish/y/"
         files = {
             # Moves: named by the app flavor only, directly or through another string (an alias, a string array); the
             # comment line right above an element goes with it. Stays: the keep list, shared code, a sample, a use by name,
@@ -771,16 +771,16 @@ class StringOwnerTest(unittest.TestCase):
             "app/res/values/strings.xml": self.HEAD +
                 "    <string name=\"text_aaa\">A</string>\n    <string name=\"text_zzz\">Z</string>\n</resources>\n",
             "app/" + pkg + "ui/HostActivity.kt":
-                "package org.autojs.autojs.ui\n\nimport org.autojs.autojs6.R\n\nclass HostActivity {\n"
+                "package com.taobao.idlefish.y.ui\n\nimport com.taobao.idlefish.y.R\n\nclass HostActivity {\n"
                 "    val ids = listOf(R.string.text_host, R.string.text_host_alias, R.string.key_host_setting, R.string.text_doc,\n"
                 "        R.string.text_needed, R.string.text_stand_in, R.plurals.host_count, R.array.app_entries, R.string.text_aaa)\n"
-                "    fun byName(r: android.content.res.Resources) = r.getIdentifier(\"text_by_name\", \"string\", \"org.autojs.autojs6\")\n}\n",
-            "appDebug/" + pkg + "ui/DebugLabel.kt": "package org.autojs.autojs.ui\n\nval label = org.autojs.autojs6.R.string.debug_label\n",
+                "    fun byName(r: android.content.res.Resources) = r.getIdentifier(\"text_by_name\", \"string\", \"com.taobao.idlefish.y\")\n}\n",
+            "appDebug/" + pkg + "ui/DebugLabel.kt": "package com.taobao.idlefish.y.ui\n\nval label = com.taobao.idlefish.y.R.string.debug_label\n",
             "main/" + pkg + "core/Shared.kt":
-                "package org.autojs.autojs.core\n\nimport org.autojs.autojs6.R\n\n// R.string.text_unused\n"
+                "package com.taobao.idlefish.y.core\n\nimport com.taobao.idlefish.y.R\n\n// R.string.text_unused\n"
                 "val ids = listOf(R.string.text_shared, R.string.text_shared_alias, R.plurals.shared_count, R.layout.shared)\n",
             "test/" + pkg + "core/StringsTest.kt":
-                "package org.autojs.autojs.core\n\nclass StringsTest {\n    val t = R.string.text_test_only\n"
+                "package com.taobao.idlefish.y.core\n\nclass StringsTest {\n    val t = R.string.text_test_only\n"
                 "    val s = value(\"string\", \"text_stand_in\")\n}\n",
         }
         for name, text in files.items():
@@ -895,7 +895,7 @@ class StringOwnerTest(unittest.TestCase):
         self.assertIn("check: 0 string resources to move, 0 references to app-only resources from the shared side", out)
         # Shared code naming a string that only the app flavor declares now: the inrt flavor would not compile.
         # zh-CN: 共用代码用到现在只在 app 风味声明的字符串: inrt 风味编译不过.
-        shared = self.src / "main/java/org/autojs/autojs/core/Shared.kt"
+        shared = self.src / "main/java/com/taobao/idlefish/y/core/Shared.kt"
         shared.write_text(shared.read_text(encoding="utf-8").replace("R.string.text_shared,", "R.string.text_host,"), encoding="utf-8")
         status, out = self.generate("--check")
         self.assertEqual(status, 1, out)
@@ -920,7 +920,7 @@ class SharedSourceNamingTest(unittest.TestCase):
     """P7.1: shared code naming a declaration only the app flavor declares (the inrt flavor would not compile).
     zh-CN: P7.1: 共用代码用到只有 app 风味声明的类或函数 (inrt 风味编译不过)."""
 
-    PACKAGE = "java/org/autojs/autojs/"
+    PACKAGE = "java/com/taobao/idlefish/y/"
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -928,10 +928,10 @@ class SharedSourceNamingTest(unittest.TestCase):
         self.src = self.root / "src"
         self.list = self.root / "list.txt"
         self.list.write_text("[ui]\nui.main\n", encoding="utf-8")
-        self.write("app/%score/HostCore.kt", "package org.autojs.autojs.core\n\nclass HostCore\n\nfun hostHelper() = 1\n")
-        self.write("app/%sFlavorRegistrations.kt", "package org.autojs.autojs\n\nobject FlavorRegistrations\n")
-        self.write("inrt/%sFlavorRegistrations.kt", "package org.autojs.autojs\n\nobject FlavorRegistrations\n")
-        self.write("main/%sruntime/Clean.kt", "package org.autojs.autojs.runtime\n\nimport org.autojs.autojs.FlavorRegistrations\n\n"
+        self.write("app/%score/HostCore.kt", "package com.taobao.idlefish.y.core\n\nclass HostCore\n\nfun hostHelper() = 1\n")
+        self.write("app/%sFlavorRegistrations.kt", "package com.taobao.idlefish.y\n\nobject FlavorRegistrations\n")
+        self.write("inrt/%sFlavorRegistrations.kt", "package com.taobao.idlefish.y\n\nobject FlavorRegistrations\n")
+        self.write("main/%sruntime/Clean.kt", "package com.taobao.idlefish.y.runtime\n\nimport com.taobao.idlefish.y.FlavorRegistrations\n\n"
                                               "object Clean { val r = FlavorRegistrations }\n")
 
     def tearDown(self):
@@ -951,11 +951,11 @@ class SharedSourceNamingTest(unittest.TestCase):
         self.assertIn("0 shared sources naming the app flavor", out)
         self.assertNotIn("how to fix", out)
         cases = {
-            "main/%sruntime/ByImport.kt": "package org.autojs.autojs.runtime\n\nimport org.autojs.autojs.core.HostCore\n\n"
+            "main/%sruntime/ByImport.kt": "package com.taobao.idlefish.y.runtime\n\nimport com.taobao.idlefish.y.core.HostCore\n\n"
                                           "object ByImport { val c = HostCore() }\n",
-            "debug/%sruntime/ByName.kt": "package org.autojs.autojs.runtime\n\nobject ByName { val c = org.autojs.autojs.core.HostCore() }\n",
-            "main/%score/SamePackage.kt": "package org.autojs.autojs.core\n\nobject SamePackage { val v = hostHelper() }\n",
-            "inrt/%score/InrtSide.java": "package org.autojs.autojs.core;\n\npublic class InrtSide { HostCore core; }\n",
+            "debug/%sruntime/ByName.kt": "package com.taobao.idlefish.y.runtime\n\nobject ByName { val c = com.taobao.idlefish.y.core.HostCore() }\n",
+            "main/%score/SamePackage.kt": "package com.taobao.idlefish.y.core\n\nobject SamePackage { val v = hostHelper() }\n",
+            "inrt/%score/InrtSide.java": "package com.taobao.idlefish.y.core;\n\npublic class InrtSide { HostCore core; }\n",
         }
         for name, text in cases.items():
             self.write(name, text)
@@ -975,11 +975,11 @@ class SharedSourceNamingTest(unittest.TestCase):
             # Another class of that name imported, a nested declaration of the file itself, qualified use only, a string
             # and a comment, a Java file with a Kotlin top-level function name.
             # zh-CN: import 了另一个同名类, 文件自己的嵌套声明, 只带限定的用法, 字符串与注释, Java 文件里与 Kotlin 顶层函数同名.
-            "main/%score/Imported.kt": "package org.autojs.autojs.core\n\nimport android.other.HostCore\n\nobject Imported { val c = HostCore() }\n",
-            "main/%score/Nested.java": "package org.autojs.autojs.core;\n\npublic class Nested {\n    interface HostCore {}\n    HostCore c;\n}\n",
-            "main/%score/Qualified.kt": "package org.autojs.autojs.core\n\nobject Qualified { val c = Outer.HostCore }\n",
-            "main/%score/Text.kt": "package org.autojs.autojs.core\n\n// HostCore\nobject Text { val s = \"HostCore\" }\n",
-            "main/%score/JavaHelper.java": "package org.autojs.autojs.core;\n\npublic class JavaHelper { int hostHelper() { return 0; } }\n",
+            "main/%score/Imported.kt": "package com.taobao.idlefish.y.core\n\nimport android.other.HostCore\n\nobject Imported { val c = HostCore() }\n",
+            "main/%score/Nested.java": "package com.taobao.idlefish.y.core;\n\npublic class Nested {\n    interface HostCore {}\n    HostCore c;\n}\n",
+            "main/%score/Qualified.kt": "package com.taobao.idlefish.y.core\n\nobject Qualified { val c = Outer.HostCore }\n",
+            "main/%score/Text.kt": "package com.taobao.idlefish.y.core\n\n// HostCore\nobject Text { val s = \"HostCore\" }\n",
+            "main/%score/JavaHelper.java": "package com.taobao.idlefish.y.core;\n\npublic class JavaHelper { int hostHelper() { return 0; } }\n",
         }
         for name, text in cases.items():
             self.write(name, text)

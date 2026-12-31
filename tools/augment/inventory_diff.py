@@ -43,7 +43,7 @@ def js_names(source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', type=pathlib.Path, default=HOST)
-    parser.add_argument('--dts', type=pathlib.Path, default=HOST.parent / 'AutoJs6-TypeScript-Declarations' / 'declarations' / 'autojs6')
+    parser.add_argument('--dts', type=pathlib.Path, default=HOST.parent / 'Idlefish6-TypeScript-Declarations' / 'declarations' / 'idlefish6')
     parser.add_argument('--output', type=pathlib.Path)
     args = parser.parse_args()
 

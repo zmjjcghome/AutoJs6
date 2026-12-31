@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "category": "3-Block Compose",
   "hostSamplePath": "sample/3-Block Compose",
-  "pluginPackage": "io.github.supermonster003.autojs6.plugin.three.block.compose",
+  "pluginPackage": "io.github.supermonster003.idlefish6.plugin.three.block.compose",
   "minHostVersionCode": 5316,
   "examples": [
     {

@@ -11,7 +11,7 @@ Worker and Bun APKs. Only numeric media evidence is retained. Preserve original
 APKs, permission flags, volume and rotation before running these device suites.
 
 `extract_exports.py` reads `script-modules.json`, the metadata the KSP processor
-of the script module layer writes (`app/build/generated/ksp/appDebug/resources/autojs6/`,
+of the script module layer writes (`app/build/generated/ksp/appDebug/resources/idlefish6/`,
 built by `gradlew :app:kspAppDebugKotlin`; `--metadata` picks another file):
 modules and their aliases, functions with aliases and placement, getters,
 properties and Java classes. Names defined by `@ScriptInstall` hooks come from the
@@ -33,7 +33,7 @@ entry fails as stale once its root has no gap left, or no exports.
 
 The structural checks `check-runtime-ai`, `-ai-agent`, `-bridges`, `-epub`, `-mail`,
 `-speech` and `-tts` (`.mjs`) take the host's registered names from the `exports.json`
-of the same `check.py` run (`host-exports.mjs`; `AUTOJS6_API_COVERAGE_EXPORTS` selects
+of the same `check.py` run (`host-exports.mjs`; `IDLEFISH6_API_COVERAGE_EXPORTS` selects
 another file), not from Kotlin sources: run `check.py` first. They fail when the file
 is missing, was not read from `script-modules.json` or is older than it. CI runs them
 after `check.py` in the same step. The `ai.agent` roots are not in the metadata (the
@@ -53,7 +53,7 @@ Run the Node wrapper regression, Bun client tests and the host's
 `OpenccImageBridgeDeviceTest` additionally covers real CJS/ESM/Bun conversions,
 ARGB pixels and alpha, transforms, encoded and PFD byte round trips, bounded JSON
 results, revoked grants and execution-owned handles. Workers use their documented
-`autojs6:bridge` entry in that baseline suite. `CaptureWorkerBridgeDeviceTest`
+`idlefish6:bridge` entry in that baseline suite. `CaptureWorkerBridgeDeviceTest`
 adds the real CJS/ESM/nested Worker facades, large byte transfers, Bun consent
 and actual pixels across rotation, fixed dimensions, denial, timeout, cancellation
 and grant checks. The screen tests use an owned color fixture and real Android UI.
@@ -119,9 +119,9 @@ another, or supply their locations explicitly:
 
 ```powershell
 python tools/api-coverage/check.py `
-  --documentation ../AutoJs6-Documentation `
-  --declarations ../AutoJs6-TypeScript-Declarations `
-  --ace ../AutoJs6-Plugin-Ace-Editor
+  --documentation ../Idlefish6-Documentation `
+  --declarations ../Idlefish6-TypeScript-Declarations `
+  --ace ../Idlefish6-Plugin-Ace-Editor
 ```
 
 The check uses Ace's bundled TypeScript compiler. `--typescript` can select a
@@ -226,8 +226,8 @@ The `Script API coverage` workflow runs `check.py --source ksp --matrix
 documentation repository the job checks out (its default branch unless
 `documentation_ref` says otherwise). It then checks, against the same
 matrix, the Ace plugin's runtime completion (`generate-runtime-api-queries.mjs
---check --host ../AutoJs6` and `verify-runtime-api-coverage.mjs --fresh`: every
-covered Node main / Worker / `$autojs` global / Bun entry must complete, a
+--check --host ../Idlefish6` and `verify-runtime-api-coverage.mjs --fresh`: every
+covered Node main / Worker / `$idlefish` global / Bun entry must complete, a
 returned member on a value of its handle type) and the
 declarations repository's runtime digests (`sync-runtime-declarations.mjs --check
 --ace` and `verify-runtime-declarations.mjs --ace`; roadmap P0.6, D16).
@@ -252,8 +252,8 @@ behavior is reviewed in P1). The sources, all at the paths the roadmap names:
 
 - Node: `list-runtime-surfaces.mjs` lists, with the TypeScript checker (Ace's
   bundled compiler unless `--typescript`), the members of every ambient module of
-  `docs/nodejs/types/autojs6-node/index.d.ts` (one nested level as dotted names,
-  `converter.bytes.toBytes`) and the `$autojs.<module>` entries. `autojs6:<name>`
+  `docs/nodejs/types/idlefish6-node/index.d.ts` (one nested level as dotted names,
+  `converter.bytes.toBytes`) and the `$idlefish.<module>` entries. `idlefish6:<name>`
   is tried before the bare name. Module statuses come from `docs/HOST-API.md`:
   the tables of sections 1-3 are bridged (detail kept as `hostApi`), the list in
   section 4 is local-shim; modules it does not list are bridged. An entry in a
@@ -264,7 +264,7 @@ behavior is reviewed in P1). The sources, all at the paths the roadmap names:
 - Node Worker: the `hostModuleMethods` table of `app/src/main/cpp/node_bridge_sources.cpp`
   is the set of modules a Worker resolves (`Object.keys(...)` of the main-thread
   facade, or an explicit member list such as `database: ["open"]`); Node's
-  native modules are available as well. Other modules (local shims, `autojs6:compat`)
+  native modules are available as well. Other modules (local shims, `idlefish6:compat`)
   are pending in Workers.
 - Bun: members of the `HostClient` namespaces of `host-client.d.mts`, plus client
   methods (`toast`). Every entry is `capability-gated`; the capability is the
@@ -285,7 +285,7 @@ A row is looked up in its placement module, then through `runtime-policy.json`
 module aliases (`automator` -> `accessibility`; a dotted Bun alias names an object
 nested in a namespace, `Mathx` -> `jsox.mathx`), a global-object row through its
 owner module, then through the other placements of the same function, then the
-`globalModules` / `globalNamespaces` and the opt-in `autojs6:compat` facade. Only
+`globalModules` / `globalNamespaces` and the opt-in `idlefish6:compat` facade. Only
 cells still pending take an exclusion rule; a rule matching a covered cell is
 reported as shadowed, a rule matching nothing as unused (`override: true` forces
 a rule). A rule with `memberSource` matches only returned-member rows of that
@@ -309,7 +309,7 @@ handle type its runtime producers return (roadmap Q27 (a)), and the members are
 compared one by one: a member the type declares is covered, others stay pending.
 
 ```jsonc
-"Flow": {"node": {"module": "autojs6:flow", "type": "Flow<unknown>"},     // type in the module's namespace
+"Flow": {"node": {"module": "idlefish6:flow", "type": "Flow<unknown>"},     // type in the module's namespace
          "bun": {"namespace": "flow", "type": "RuntimeFlow.Flow<unknown>",  // type exported by host-client.d.mts
                  "capability": "flow.control"}}                             // grant of the producing call
 ```
@@ -342,11 +342,11 @@ the Ace runtime queries join on them.
 - A member of a returned object (P0.4) has the id `<Object>#<member>`
   (`UiObject#click`, `ImageWrapper#getWidth`). `#` never occurs in export ids.
 
-### runtime-matrix.json (schema `autojs6-runtime-matrix-v1`)
+### runtime-matrix.json (schema `idlefish6-runtime-matrix-v1`)
 
 ```jsonc
 {
-  "schema": "autojs6-runtime-matrix-v1",
+  "schema": "idlefish6-runtime-matrix-v1",
   "generatedBy": "tools/api-coverage/runtime_matrix.py",
   "dataSource": {"kind": "ksp", "file": "app/build/.../script-modules.json"}, // exports.json dataSource
   "sources": {"node": {"root": "...", "commit": "...", "files": []}, "bun": {...}, "typescript": "6.0.3", "documentation": true, "surfaces": true},
@@ -391,11 +391,11 @@ the Ace runtime queries join on them.
 
 ```jsonc
 // CELL: status is bridged / local-shim / capability-gated / not-portable / denied / pending
-{"status": "bridged", "module": "autojs6:images", "member": "read", "async": true, "via": "same-name", "hostApi": "bridged"} // Node
+{"status": "bridged", "module": "idlefish6:images", "member": "read", "async": true, "via": "same-name", "hostApi": "bridged"} // Node
 {"status": "capability-gated", "namespace": "images", "member": "getSize", "capability": "image.process", "async": false, "via": "same-name"} // Bun
 {"status": "not-portable", "reason": "runtime-native", "equivalent": "node:timers.setTimeout", "module": "timers", "member": "setTimeout", "via": "owner-module"}
 {"status": "not-portable", "reason": "sync-only", "equivalent": "Node worker_threads / Bun Worker with message passing", "rule": "sync-threads"}
-{"status": "bridged", "module": "autojs6:flow", "type": "Flow<unknown>", "member": "then", "async": true, "via": "handle-type"} // returned member
+{"status": "bridged", "module": "idlefish6:flow", "type": "Flow<unknown>", "member": "then", "async": true, "via": "handle-type"} // returned member
 {"status": "pending", "rejects": true, "module": "app", "member": "launchDual", "via": "same-name"} // entry only rejects
 {"status": "pending"}
 ```
@@ -405,7 +405,7 @@ true when every declared signature of the entry returns a thenable (Promise, Flo
 chain). `via` tells how the entry was found: `same-name`, `owner-module` (a
 global-object row in its owner module), `alias` (another placement of the same
 function), `module-alias` / `member-alias` (a `runtime-policy.json` mapping),
-`global-module`, `compat` (`autojs6:compat`), `client-member` (Bun), `handle-type`
+`global-module`, `compat` (`idlefish6:compat`), `client-member` (Bun), `handle-type`
 (a returned member through `returnedObjects`). Cells set by an
 exclusion rule carry `rule` (and `note` when the rule has one) instead.
 `reason` is one of `security`, `sync-only`, `java-prototype`, `runtime-native`,
@@ -433,7 +433,7 @@ lists the rules under "最低 API 标注". New rules come from device evidence
 
 ```jsonc
 "returnedObjects": [{
-  "object": "UiObject", "class": "org.autojs.autojs.core.automator.UiObject",
+  "object": "UiObject", "class": "com.taobao.idlefish.y.core.automator.UiObject",
   "producers": ["selector.findOne", "findOne"],   // row ids returning the object
   "memberSource": "kotlin-class",                 // or "augment-prototype" / "policy"
   "members": [{"name": "click", "kind": "Functions", "source": "...", "line": 42, "arity": null}]
@@ -449,7 +449,7 @@ lists the rules under "最低 API 标注". New rules come from device evidence
 Module pages of the documentation repository carry a generated "运行时支持" table
 at the top (roadmap D13), between `<!-- runtime-support:begin <roots> -->` and
 `<!-- runtime-support:end -->`. The renderer lives with the other documentation
-generators (`AutoJs6-Documentation/generator/runtime-support.js`, roadmap Q7 (a);
+generators (`Idlefish6-Documentation/generator/runtime-support.js`, roadmap Q7 (a);
 usage and the reader-facing wording in that repository's `generator/README.md`);
 the host only checks:
 
@@ -462,7 +462,7 @@ python tools/api-coverage/check.py --docs-support    # also with --matrix, --ski
 against it, cross-checks every block's row count with the matrix rows of its roots
 (`docs_support.py`) and writes the generator's report to `docs-support.json`
 (`summary.json` `docsSupport`). The documentation checkout is `--documentation`,
-else `AUTOJS6_DOCUMENTATION_ROOT`, else the sibling `AutoJs6-Documentation`.
+else `IDLEFISH6_DOCUMENTATION_ROOT`, else the sibling `Idlefish6-Documentation`.
 
 - A block names module roots, the root the documentation gate looks pages up by:
   the first segment of the placement module, the owner module for a member of the
@@ -594,7 +594,7 @@ the difference (`types.json` `reviewed`).
 With `--matrix` (or `--docs-support`) `check.py` also compares the Node runtime
 declarations (Q186 (a); `verify-runtime-types.mjs`): the rows the matrix covers in
 Node main (bridged / local-shim with a module and member) against the same Kotlin
-types in `docs/nodejs/types/autojs6-node`, return values and accessors awaited
+types in `docs/nodejs/types/idlefish6-node`, return values and accessors awaited
 (the bridge returns promises). Classes have no Node declaration and stay unmapped;
 the counts go to `summary.json` `types.node` and `runtime-types.json`, reported
 only; `type-map.json` `nodeReviewed` gives the reason of each intended difference
@@ -729,7 +729,7 @@ vocabulary constants they reference); the 3-Block Compose plugin only renders it
 
 `dts-interfaces` (P5.2f-2 card D, Q217 (a)) reads the TypeScript declarations a plugin ships, for
 objects its JavaScript builds, which no host source lists. `imgui` is the only source: `file` in
-`root`, the `AutoJs6-Plugin-ImGui` checkout next to the host (`AUTOJS6_IMGUI_TYPES_ROOT` overrides it;
+`root`, the `Idlefish6-Plugin-ImGui` checkout next to the host (`IDLEFISH6_IMGUI_TYPES_ROOT` overrides it;
 the API coverage workflow checks it out). Every interface of the file gets one list, with the members
 its `extends` clause brings in (`inheritedFrom`): a name the interface declares hides the inherited
 one, overloads are one member, and members of nested object types are not listed. A base outside the
@@ -748,7 +748,7 @@ reported as skipped instead of compared, and neither `MATRIX.md` nor the baselin
 Runtime cells follow `runtime-policy.json` as for other rows: the component functions are members of
 the Node / Bun `compose` facades; `ComposeModifier` and `ComposeNode` map to the handle types
 `RuntimeCompose.Modifier` / `RuntimeCompose.Node` (Bun) and `RuntimeCompose.Modifier` / `Node` (Node).
-Node's `RuntimeCompose` is a global namespace of the compose declarations that `autojs6:compose` does not
+Node's `RuntimeCompose` is a global namespace of the compose declarations that `idlefish6:compose` does not
 export: the mapping says `"typeScope": "global"`, the type is looked up among the global namespaces of the
 module's declaration file, and the cell keeps `typeScope` so the Ace queries name the type bare.
 
@@ -770,13 +770,13 @@ name or a local path; `--plugin NAME=PATH` overrides it), the registration sourc
 the documentation page and the name prefix used there. `language-runtimes.json` is the committed name list
 both checks compare with:
 
-- source: the names the checkout registers. `python-package`: `__all__` of `autojs6/__init__.py` and of
+- source: the names the checkout registers. `python-package`: `__all__` of `idlefish6/__init__.py` and of
   each submodule it lists (functions with their signatures, constants with their values, classes; a value is
   a literal or `+ - * //` of earlier constants, anything else is listed as `...`). `jvm-entry-aar`: the
   plugin's frozen `protocol/jvm-source-api.aar` (Java is at Entry API 4, Kotlin at Entry API 2, so the
   host's current `JvmEntryApi.kt` cannot stand for both), every public type and non-synthetic method
-  reachable from `AutoJsJvmEntry` through the parameter, return and thrown types of its package.
-  `lua-module`: the table `install_autojs_module` builds, by following its `lua_newtable` /
+  reachable from `IdlefishJvmEntry` through the parameter, return and thrown types of its package.
+  `lua-module`: the table `install_idlefish_module` builds, by following its `lua_newtable` /
   `lua_setfield` stack operations. A missing checkout prints `source skipped` and does not fail.
 - doc: every function needs a `### <prefix><name>(<parameters>)` heading; Python parameter names, `*`
   markers and which ones have defaults must match the signature, JVM parameter counts the descriptor.
@@ -787,13 +787,13 @@ both checks compare with:
   so the Java and Kotlin pages keep other tables (error codes) without that form.
 
 - stubs (roadmap P5.2e): each policy entry's `stubs` maps a surface to a path, `plugin` in the plugin
-  checkout and `ace` / `ace-index` in the Ace Editor checkout (`--ace`, else `AUTOJS6_ACE_EDITOR_ROOT`,
+  checkout and `ace` / `ace-index` in the Ace Editor checkout (`--ace`, else `IDLEFISH6_ACE_EDITOR_ROOT`,
   else the sibling directory). The stub must name exactly the listed API: Python
-  `docs/python/types/autojs6/*.pyi` and its Ace copy (public definitions of `__init__.pyi` and the
+  `docs/python/types/idlefish6/*.pyi` and its Ace copy (public definitions of `__init__.pyi` and the
   submodules it re-exports, signatures with defaults written as `...`, constants with the plugin's value as
-  `NAME: Final = 64`, appendix C Q142 (b)), Lua `docs/types/autojs.lua` and its
-  Ace copy (LuaLS `---@meta`: `function autojs.x(...)` and assigned values), the Java Entry API jar Ace gives
-  ECJ (read like the AAR) and the `AutoJsJvmEntry` / `Jvm*` modules and class globals of Ace's Java and
+  `NAME: Final = 64`, appendix C Q142 (b)), Lua `docs/types/idlefish.lua` and its
+  Ace copy (LuaLS `---@meta`: `function idlefish.x(...)` and assigned values), the Java Entry API jar Ace gives
+  ECJ (read like the AAR) and the `IdlefishJvmEntry` / `Jvm*` modules and class globals of Ace's Java and
   Kotlin indices (parameter counts). A missing checkout prints `stubs skipped`, a checkout without the stub fails.
 - host (appendix C Q109 (c)): `hostApi` names the host's `JvmEntryApi.kt`; every type and method of the
   plugin's frozen AAR must be declared there with the same parameter count (`host FAIL` otherwise). Host

@@ -4,7 +4,7 @@ param(
     [switch] $SourceOnly,
 
     [Parameter(ParameterSetName = "Source")]
-    [string] $SourceSiblingPath = "D:\idea-projects\AutoJs6-Plugin-Yolo-NCNN",
+    [string] $SourceSiblingPath = "D:\idea-projects\Idlefish6-Plugin-Yolo-NCNN",
 
     [Parameter(Mandatory = $true, ParameterSetName = "Artifact")]
     [ValidateNotNullOrEmpty()]
@@ -55,7 +55,7 @@ $repositoryRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."
 $reportDirectory = Join-Path $repositoryRoot "build\reports\yolo"
 $sourceReportPath = Join-Path $reportDirectory "r6-source.generated.json"
 $artifactReportPath = Join-Path $reportDirectory "r6-publishable.generated.json"
-$trustSourcePath = Join-Path $repositoryRoot "app\src\main\java\org\autojs\autojs\core\plugin\center\PluginTrustManager.kt"
+$trustSourcePath = Join-Path $repositoryRoot "app\src\main\java\org\idlefish\idlefish\core\plugin\center\PluginTrustManager.kt"
 $modelWeightsNotDistributedPattern = '(?is)model weights.*not\s+distributed'
 $providerAllowedAssets = @(
     "assets/THIRD_PARTY_NOTICES.md",
@@ -171,7 +171,7 @@ function Get-YoloR6ProviderZipPolicyEvidence {
     $requiredMetadata = @($providerRequiredMetadata)
     $requiredKotlinMetadata = @($providerRequiredKotlinMetadata)
     $requiredCore = @("classes.dex", "AndroidManifest.xml", "resources.arsc")
-    $expectedNative = "lib/arm64-v8a/libautojs_yolo.so"
+    $expectedNative = "lib/arm64-v8a/libidlefish_yolo.so"
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $archive = [System.IO.Compression.ZipFile]::OpenRead($ProviderApkPath)
     try {
@@ -314,7 +314,7 @@ function Get-YoloR6ProviderBuildReceiptEvidence {
     ) "Provider build receipt assets differ from the strict release allowlist"
     Assert-YoloR6Condition ([long]$receipt.identity.requiresHostVersion -eq $ExpectedHostVersionCode) "Provider build receipt Host boundary differs"
     $expectedProviderContract = [ordered]@{
-        runtimeComponent = "io.github.supermonster003.autojs6.plugin.yolo.ncnn/io.github.supermonster003.autojs6.plugin.yolo.ncnn.provider.YoloProviderService"
+        runtimeComponent = "io.github.supermonster003.idlefish6.plugin.yolo.ncnn/io.github.supermonster003.idlefish6.plugin.yolo.ncnn.provider.YoloProviderService"
         protocolApiMin = "1.0"
         protocolApiMax = "1.0"
         backend = "ncnn"
@@ -496,12 +496,12 @@ function Get-YoloR6ApkIdentityFromText {
         Assert-YoloR6Condition ($null -eq $badgingInstrumentation) "$Label ordinary APK badging must not claim instrumentation"
         $versionCode = $parsedVersionCode
     } else {
-        Assert-YoloR6Condition ($packageName -ceq "org.autojs.autojs6.test") "$Label instrumentation package differs"
+        Assert-YoloR6Condition ($packageName -ceq "com.taobao.idlefish.y.test") "$Label instrumentation package differs"
         Assert-YoloR6Condition ([string]::IsNullOrEmpty($rawVersionCode)) "$Label instrumentation versionCode must be empty"
         Assert-YoloR6Condition ([string]::IsNullOrEmpty($rawVersionName)) "$Label instrumentation versionName must be empty"
         Assert-YoloR6Condition ($nodes.Count -eq 1) "$Label must declare exactly one instrumentation node"
         Assert-YoloR6Condition ([string]$nodes[0].runner -ceq "androidx.test.runner.AndroidJUnitRunner") "$Label instrumentation runner differs"
-        Assert-YoloR6Condition ([string]$nodes[0].targetPackage -ceq "org.autojs.autojs6") "$Label instrumentation target package differs"
+        Assert-YoloR6Condition ([string]$nodes[0].targetPackage -ceq "com.taobao.idlefish.y") "$Label instrumentation target package differs"
         if ($null -ne $badgingInstrumentation) {
             Assert-YoloR6Condition (
                 [string]$badgingInstrumentation.runner -ceq [string]$nodes[0].runner -and
@@ -540,7 +540,7 @@ function Get-YoloR6InstrumentationMetadataIdentity {
     Assert-YoloR6Condition ($null -ne $metadata) "$Label is null"
     Assert-YoloR6Condition ([int]$metadata.version -eq 3) "$Label schema must be version 3"
     Assert-YoloR6Condition ([string]$metadata.artifactType.type -ceq "APK" -and [string]$metadata.artifactType.kind -ceq "Directory") "$Label artifactType differs"
-    Assert-YoloR6Condition ([string]$metadata.applicationId -ceq "org.autojs.autojs6.test") "$Label applicationId differs"
+    Assert-YoloR6Condition ([string]$metadata.applicationId -ceq "com.taobao.idlefish.y.test") "$Label applicationId differs"
     Assert-YoloR6Condition ([string]$metadata.variantName -ceq "appReleaseAndroidTest") "$Label variantName differs"
     $elements = @($metadata.elements)
     Assert-YoloR6Condition ($elements.Count -eq 1 -and $null -ne $elements[0]) "$Label must contain exactly one non-null element"
@@ -556,7 +556,7 @@ function Get-YoloR6InstrumentationMetadataIdentity {
     return [pscustomobject][ordered]@{
         schemaVersion = 3
         artifactType = [ordered]@{ type = "APK"; kind = "Directory" }
-        applicationId = "org.autojs.autojs6.test"
+        applicationId = "com.taobao.idlefish.y.test"
         variantName = "appReleaseAndroidTest"
         element = [ordered]@{ type = "SINGLE"; filters = @(); attributes = @(); versionCode = 0L; versionName = ""; outputFile = $outputFile }
     }
@@ -673,16 +673,16 @@ function Get-YoloR6ControlledBuildReceiptEvidence {
 
     $expectedProviderArguments = @(
         "--no-daemon",
-        "-Pautojs.gradle.build.number.auto.increment.enabled=false",
-        "-Pautojs.gradle.build.time.update.enabled=false",
+        "-Pidlefish.gradle.build.number.auto.increment.enabled=false",
+        "-Pidlefish.gradle.build.time.update.enabled=false",
         ":app:clean",
         ":app:testDebugUnitTest",
         ":app:assembleRelease"
     )
     $expectedHostArguments = @(
         "--no-daemon",
-        "-Pautojs.gradle.build.number.auto.increment.enabled=false",
-        "-Pautojs.gradle.build.time.update.enabled=false",
+        "-Pidlefish.gradle.build.number.auto.increment.enabled=false",
+        "-Pidlefish.gradle.build.time.update.enabled=false",
         "-PyoloR6ReleaseAndroidTest=true",
         ":app:clean",
         ":app:assembleAppRelease",
@@ -711,15 +711,15 @@ function Get-YoloR6ControlledBuildReceiptEvidence {
     Assert-YoloR6Condition ([long]$receipt.artifacts.provider.identity.versionCode -eq $ExpectedProviderVersionCode) "Controlled Provider version differs"
     Assert-YoloR6Condition ([bool]$receipt.artifacts.provider.minified -and [bool]$receipt.artifacts.provider.resourcesShrunk) "Controlled Provider lacks shrinker evidence"
     Assert-YoloR6Condition ([string]$receipt.artifacts.provider.abi -ceq "arm64-v8a") "Controlled Provider ABI differs"
-    Assert-YoloR6Condition ([string]$receipt.artifacts.instrumentation.identity.packageName -ceq "org.autojs.autojs6.test") "Controlled instrumentation package differs"
-    Assert-YoloR6Condition ([string]$receipt.artifacts.instrumentation.identity.instrumentation.targetPackage -ceq "org.autojs.autojs6") "Controlled instrumentation target differs"
+    Assert-YoloR6Condition ([string]$receipt.artifacts.instrumentation.identity.packageName -ceq "com.taobao.idlefish.y.test") "Controlled instrumentation package differs"
+    Assert-YoloR6Condition ([string]$receipt.artifacts.instrumentation.identity.instrumentation.targetPackage -ceq "com.taobao.idlefish.y") "Controlled instrumentation target differs"
     Assert-YoloR6Condition ([string]$receipt.artifacts.instrumentation.releaseVariantInvocation -ceq "SAME_CONTROLLED_INVOCATION_AS_HOST") "Instrumentation was not linked to the controlled Host release invocation"
     Assert-YoloR6Condition ([long]$receipt.artifacts.instrumentation.controlledInvocationHostVersionCode -eq $ExpectedHostVersionCode) "Controlled invocation Host version differs"
     Assert-YoloR6Condition ([string]$receipt.artifacts.instrumentation.controlledInvocationHostApkSha256 -ceq (Get-YoloR6Sha256 $HostApkPath)) "Controlled invocation Host hash differs"
     Assert-YoloR6Condition ([bool]$receipt.artifacts.instrumentation.targetVersionNotIndependentlyDerivedFromTestApk) "Instrumentation receipt overstates target-version derivation"
 
     $metadataReceipt = $receipt.artifacts.instrumentation.outputMetadata
-    $expectedMetadataPath = [System.IO.Path]::GetFullPath((Join-Path $reportDirectory "r6-signed-artifacts/AutoJs6-v6.8.0-5275-release-androidTest.output-metadata.json"))
+    $expectedMetadataPath = [System.IO.Path]::GetFullPath((Join-Path $reportDirectory "r6-signed-artifacts/Idlefish6-v6.8.0-5275-release-androidTest.output-metadata.json"))
     $metadataPath = Get-YoloR6RequiredFile -Path ([string]$metadataReceipt.file.path) -Label "controlled instrumentation output metadata"
     Assert-YoloR6Condition ($metadataPath -ceq $expectedMetadataPath) "Controlled instrumentation output metadata path differs"
     Assert-YoloR6Condition ([string]$metadataReceipt.file.sha256 -ceq (Get-YoloR6Sha256 $metadataPath)) "Controlled instrumentation output metadata SHA-256 is stale"
@@ -931,7 +931,7 @@ function Get-YoloR6HostSourceVersionCode {
 function Get-YoloR6ProviderHostBoundary {
     param([Parameter(Mandatory = $true)][string] $SiblingRoot)
     $path = Get-YoloR6RequiredFile -Path (
-        Join-Path $SiblingRoot "app\src\main\java\io\github\supermonster003\autojs6\plugin\yolo\ncnn\YoloPlugin.kt"
+        Join-Path $SiblingRoot "app\src\main\java\io\github\supermonster003\idlefish6\plugin\yolo\ncnn\YoloPlugin.kt"
     ) -Label "Provider YoloPlugin source"
     $text = Get-Content -Raw -LiteralPath $path
     $matches = [regex]::Matches($text, '(?m)^\s*const\s+val\s+REQUIRED_HOST_VERSION\s*=\s*([0-9_]+)L\s*$')
@@ -1010,7 +1010,7 @@ function Invoke-YoloR6SourcePreflight {
         'temporaryCopiesVerifiedAbsent',
         'yoloR6ReleaseAndroidTest=true'
     )
-    Assert-YoloR6SourceSentinel -RelativePath "app/src/androidTest/java/org/autojs/autojs/core/plugin/yolo/YoloRealProviderR6RecoveryAndroidTest.kt" -Patterns @(
+    Assert-YoloR6SourceSentinel -RelativePath "app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/yolo/YoloRealProviderR6RecoveryAndroidTest.kt" -Patterns @(
         'yoloR6RecoveryEnabled',
         'am force-stop',
         'explicitReopenSucceeded'
@@ -1034,53 +1034,53 @@ function Invoke-YoloR6SourcePreflight {
     Assert-YoloR6Rejects -Label "consumer duplicate signer-count claim" -Action {
         Get-YoloR6SingleSignerDigestFromText -Text "$signerText`nNumber of signers: 1" -Label "consumer duplicate signer-count self-test"
     }
-    $ordinaryBadging = "package: name='org.autojs.autojs6' versionCode='5275' versionName='6.8.0' platformBuildVersionName='16'"
+    $ordinaryBadging = "package: name='com.taobao.idlefish.y' versionCode='5275' versionName='6.8.0' platformBuildVersionName='16'"
     $ordinaryIdentity = Get-YoloR6ApkIdentityFromText -BadgingText $ordinaryBadging -XmlTreeText "  E: manifest" -Kind Ordinary -Label "consumer ordinary self-test"
     Assert-YoloR6Condition ($ordinaryIdentity.versionCode -eq 5275L -and $null -eq $ordinaryIdentity.instrumentation) "Consumer ordinary APK parser self-test failed"
     foreach ($invalidVersion in @("", "0", "9223372036854775808")) {
         Assert-YoloR6Rejects -Label "consumer invalid ordinary versionCode $invalidVersion" -Action {
-            Get-YoloR6ApkIdentityFromText -BadgingText "package: name='org.autojs.autojs6' versionCode='$invalidVersion' versionName='6.8.0'" -XmlTreeText "  E: manifest" -Kind Ordinary -Label "consumer invalid ordinary version"
+            Get-YoloR6ApkIdentityFromText -BadgingText "package: name='com.taobao.idlefish.y' versionCode='$invalidVersion' versionName='6.8.0'" -XmlTreeText "  E: manifest" -Kind Ordinary -Label "consumer invalid ordinary version"
         }
     }
-    $testBadging = "package: name='org.autojs.autojs6.test' versionCode='' versionName='' platformBuildVersionName='16'"
+    $testBadging = "package: name='com.taobao.idlefish.y.test' versionCode='' versionName='' platformBuildVersionName='16'"
     $testXml = @'
   E: manifest (line=2)
     E: instrumentation (line=9)
       A: http://schemas.android.com/apk/res/android:name(0x01010003)=0x7f010001 (Raw: "androidx.test.runner.AndroidJUnitRunner")
-      A: http://schemas.android.com/apk/res/android:targetPackage(0x01010021)="org.autojs.autojs6" (Raw: "org.autojs.autojs6")
+      A: http://schemas.android.com/apk/res/android:targetPackage(0x01010021)="com.taobao.idlefish.y" (Raw: "com.taobao.idlefish.y")
       E: meta-data (line=10)
         A: http://schemas.android.com/apk/res/android:name="nested.decoy" (Raw: "nested.decoy")
         A: http://schemas.android.com/apk/res/android:targetPackage="nested.target" (Raw: "nested.target")
     A: http://schemas.android.com/apk/res/android:name="wrong.scope" (Raw: "wrong.scope")
 '@
-    $testIdentity = Get-YoloR6ApkIdentityFromText -BadgingText "$testBadging`ninstrumentation: name='androidx.test.runner.AndroidJUnitRunner' targetPackage='org.autojs.autojs6'" -XmlTreeText $testXml -Kind Instrumentation -Label "consumer instrumentation self-test"
+    $testIdentity = Get-YoloR6ApkIdentityFromText -BadgingText "$testBadging`ninstrumentation: name='androidx.test.runner.AndroidJUnitRunner' targetPackage='com.taobao.idlefish.y'" -XmlTreeText $testXml -Kind Instrumentation -Label "consumer instrumentation self-test"
     Assert-YoloR6Condition (
         $testIdentity.versionCode -ceq "" -and $testIdentity.versionName -ceq "" -and
         [string]$testIdentity.instrumentation.runner -ceq "androidx.test.runner.AndroidJUnitRunner" -and
-        [string]$testIdentity.instrumentation.targetPackage -ceq "org.autojs.autojs6"
+        [string]$testIdentity.instrumentation.targetPackage -ceq "com.taobao.idlefish.y"
     ) "Consumer instrumentation APK parser self-test failed"
     $secondTestNode = @'
     E: instrumentation (line=40)
       A: http://schemas.android.com/apk/res/android:name="androidx.test.runner.AndroidJUnitRunner" (Raw: "androidx.test.runner.AndroidJUnitRunner")
-      A: http://schemas.android.com/apk/res/android:targetPackage="org.autojs.autojs6" (Raw: "org.autojs.autojs6")
+      A: http://schemas.android.com/apk/res/android:targetPackage="com.taobao.idlefish.y" (Raw: "com.taobao.idlefish.y")
 '@
     $nestedTestNode = @'
   E: manifest (line=2)
     E: application (line=8)
       E: instrumentation (line=9)
         A: http://schemas.android.com/apk/res/android:name="androidx.test.runner.AndroidJUnitRunner" (Raw: "androidx.test.runner.AndroidJUnitRunner")
-        A: http://schemas.android.com/apk/res/android:targetPackage="org.autojs.autojs6" (Raw: "org.autojs.autojs6")
+        A: http://schemas.android.com/apk/res/android:targetPackage="com.taobao.idlefish.y" (Raw: "com.taobao.idlefish.y")
 '@
     foreach ($sample in @(
         [pscustomobject]@{ label = "consumer missing instrumentation"; badging = $testBadging; xml = "  E: manifest" },
         [pscustomobject]@{ label = "consumer duplicate instrumentation"; badging = $testBadging; xml = "$testXml`n$secondTestNode" },
         [pscustomobject]@{ label = "consumer wrong runner"; badging = $testBadging; xml = $testXml.Replace('androidx.test.runner.AndroidJUnitRunner', 'wrong.runner') },
-        [pscustomobject]@{ label = "consumer wrong target"; badging = $testBadging; xml = $testXml.Replace('org.autojs.autojs6', 'wrong.target') },
+        [pscustomobject]@{ label = "consumer wrong target"; badging = $testBadging; xml = $testXml.Replace('com.taobao.idlefish.y', 'wrong.target') },
         [pscustomobject]@{ label = "consumer forged badging"; badging = "$testBadging`ninstrumentation: name='androidx.test.runner.AndroidJUnitRunner' targetPackage='forged.target'"; xml = $testXml },
         [pscustomobject]@{ label = "consumer duplicate package"; badging = "$testBadging`n$testBadging"; xml = $testXml },
         [pscustomobject]@{ label = "consumer compiled without raw"; badging = $testBadging; xml = $testXml.Replace('0x7f010001 (Raw: "androidx.test.runner.AndroidJUnitRunner")', '0x7f010001') },
         [pscustomobject]@{ label = "consumer missing direct runner"; badging = $testBadging; xml = $testXml.Replace('      A: http://schemas.android.com/apk/res/android:name(0x01010003)=0x7f010001 (Raw: "androidx.test.runner.AndroidJUnitRunner")' + "`n", '') },
-        [pscustomobject]@{ label = "consumer missing direct target"; badging = $testBadging; xml = $testXml.Replace('      A: http://schemas.android.com/apk/res/android:targetPackage(0x01010021)="org.autojs.autojs6" (Raw: "org.autojs.autojs6")' + "`n", '') },
+        [pscustomobject]@{ label = "consumer missing direct target"; badging = $testBadging; xml = $testXml.Replace('      A: http://schemas.android.com/apk/res/android:targetPackage(0x01010021)="com.taobao.idlefish.y" (Raw: "com.taobao.idlefish.y")' + "`n", '') },
         [pscustomobject]@{ label = "consumer nested instrumentation"; badging = $testBadging; xml = $nestedTestNode },
         [pscustomobject]@{ label = "consumer evil runner namespace"; badging = $testBadging; xml = $testXml.Replace('http://schemas.android.com/apk/res/android:name', 'evil:name') },
         [pscustomobject]@{ label = "consumer evil target namespace"; badging = $testBadging; xml = $testXml.Replace('http://schemas.android.com/apk/res/android:targetPackage', 'evil:targetPackage') }
@@ -1092,7 +1092,7 @@ function Invoke-YoloR6SourcePreflight {
     $validMetadata = [ordered]@{
         version = 3
         artifactType = [ordered]@{ type = "APK"; kind = "Directory" }
-        applicationId = "org.autojs.autojs6.test"
+        applicationId = "com.taobao.idlefish.y.test"
         variantName = "appReleaseAndroidTest"
         elements = @([ordered]@{ type = "SINGLE"; filters = @(); attributes = @(); versionCode = 0; versionName = ""; outputFile = "app-app-release-androidTest.apk" })
     }

@@ -179,7 +179,7 @@ def plugin_stopped(serial):
 def unstop(serial, drawer, s, shots=''):
     """Takes the plugin out of the stopped state that am force-stop leaves (the drawer would ask to activate it instead
     of binding it) by the drawer's "Activate", the host's own dialog: the plugin's wake activity needs
-    org.autojs.permission.PLUGIN, which the shell does not hold. The server it starts is turned off again."""
+    com.taobao.idlefish.y.permission.PLUGIN, which the shell does not hold. The server it starts is turned off again."""
     if not plugin_stopped(serial):
         return True
     back_to_host(serial)

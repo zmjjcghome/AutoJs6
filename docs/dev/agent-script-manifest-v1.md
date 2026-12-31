@@ -6,7 +6,7 @@ missing-value questions, confirmation, invocation and structured result channel
 are implemented. Public `ai.agent.result` and `ai.agent.context` are available
 from host build 5287; task creation/control requires build 5293.
 
-The current plugin requires AutoJs6 6.8.0 / build 5289 for its inspected screen
+The current plugin requires Idlefish6 6.8.0 / build 5289 for its inspected screen
 actions; the base V1 contract retains its historical 5286 floor. Use build 5293+
 for the complete task API. Registration is consumed through the attached, granted
 host capability broker, not a general plugin filesystem API. Connection and
@@ -234,6 +234,6 @@ The last accepted report wins until completion. Outside registered execution,
 Task creation and control are available through `ai.agent` from build 5293.
 See [execution tests](agent-script-execution-testing.md) for the invocation stop
 token, confirmed-manifest check and real-device commands, and the maintained
-[public API](https://github.com/SuperMonster003/AutoJs6-Documentation/blob/master/api/ai.md)
+[public API](https://github.com/SuperMonster003/Idlefish6-Documentation/blob/master/api/ai.md)
 for task handles and result semantics. A risk declaration describes a reviewed
 script; it does not sandbox JavaScript or grant extra host capabilities.

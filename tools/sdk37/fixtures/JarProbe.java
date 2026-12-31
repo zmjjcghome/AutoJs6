@@ -1,4 +1,4 @@
-package org.autojs.sdk37.fixture;
+package com.taobao.idlefish.y.sdk37.fixture;
 
 public final class JarProbe {
     public static String value() {

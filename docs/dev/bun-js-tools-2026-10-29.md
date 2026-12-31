@@ -26,7 +26,7 @@ Device: Xiaomi 23046RP50C, serial `968e9f18`, Android 15 / API 35, arm64-v8a, ti
 
 | Package | Before | During | After |
 |---|---|---|---|
-| org.autojs.autojs6 | 6.8.0 (5935) debug, base.apk md5 `1de778e01894e156b113dd3fbf1e7714` | unchanged | unchanged |
+| com.taobao.idlefish.y | 6.8.0 (5935) debug, base.apk md5 `1de778e01894e156b113dd3fbf1e7714` | unchanged | unchanged |
 | Bun runtime plugin | 0.2.5 (118), base.apk md5 `555d45afcde4c611cb7665909313152b` | 0.21.0 (296) debug arm64 built from the tree committed as 976312d (only `docs/host-api.md` changed after the build), APK md5 `3c4360ceebf1e4907009283d43d3a0b7` | 0.2.5 (118) reinstalled from the recorded copy, md5 `555d45afcde4c611cb7665909313152b` verified |
 
 Host Bun grants: `java.interop` and `text.pinyin` were not stored (defaults: off / on). The runs set them through a host script and the `grant --set restore` phase removed both stored values again. `device_bun_js_tools.py verify` reported both packages "same" as recorded; the pushed scripts (`/sdcard/Download/aj6-bun-js-tools`) were removed after each run. No dialog was answered and nothing was tapped.
@@ -44,7 +44,7 @@ The host logs Bun stdout as it reads it, so one console line can arrive as sever
 
 ```powershell
 py -3 -I tools/api-coverage/device_bun_js_tools.py record --serial <serial> --state <dir>
-py -3 -I tools/api-coverage/device_bun_js_tools.py install --serial <serial> --state <dir> --apk io.github.supermonster003.autojs6.plugin.bun.runtime=<debug apk>
+py -3 -I tools/api-coverage/device_bun_js_tools.py install --serial <serial> --state <dir> --apk io.github.supermonster003.idlefish6.plugin.bun.runtime=<debug apk>
 py -3 -I tools/api-coverage/device_bun_js_tools.py rhino --serial <serial> --state <dir>
 py -3 -I tools/api-coverage/device_bun_js_tools.py grant --serial <serial> --state <dir> --set on --only java.interop text.pinyin
 py -3 -I tools/api-coverage/device_bun_js_tools.py bun --serial <serial> --expected <dir>/rhino-<serial>.json --report granted.json

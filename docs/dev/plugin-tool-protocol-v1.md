@@ -3,7 +3,7 @@
 ## Purpose
 
 A plugin that implements this contract describes its own tools (name, description, parameter
-schema, risk), and AutoJs6 lists them and forwards every call. MCP Server, the 3-Stove Agent and
+schema, risk), and Idlefish6 lists them and forwards every call. MCP Server, the 3-Stove Agent and
 scripts reach the tools through the host, so a new tool only needs a new plugin release, not a new
 host bridge module. The design is fixed by MCP Server roadmap P12, decisions D29 - D37 and D41 / D43:
 
@@ -18,17 +18,17 @@ host bridge module. The design is fixed by MCP Server roadmap P12, decisions D29
 - the host enforces trust levels and risk switches (D34).
 
 The contract lives in the host module `plugin-api/plugin-tool-api` (package
-`org.autojs.plugin.tool.api`). `PluginToolContractTest` freezes its literals and naming rules,
+`com.taobao.idlefish.y.plugin.tool.api`). `PluginToolContractTest` freezes its literals and naming rules,
 `PluginToolAidlOrderTest` its transactions and oneway flags. Until the four pilots (OpenCC, YOLO,
-Image Quantization, Stack Archive) are stable the contract may still change; after AutoJs6 6.8.0 is
+Image Quantization, Stack Archive) are stable the contract may still change; after Idlefish6 6.8.0 is
 released it only grows by appended keys, values and transactions (D43).
 
 ## Discovery
 
 | Item | Value |
 | --- | --- |
-| Provider service | action `org.autojs.plugin.TOOL_PROVIDER` (`PluginToolContract.SERVICE_ACTION`), no category, exported and protected by `org.autojs.permission.PLUGIN` |
-| Info service | optional (MCP roadmap D60): a package that declares no other plugin service is listed, enabled and authorized in the plugin center through its provider (`getInfo()` of the provider, the string resource `plugin_description`), so a third-party plugin needs nothing but the provider service. A package with an `org.autojs.plugin.INFO` service or a family service keeps that endpoint in the plugin center, and `getInfo()` of its provider returns the same `PluginInfo` |
+| Provider service | action `com.taobao.idlefish.y.plugin.TOOL_PROVIDER` (`PluginToolContract.SERVICE_ACTION`), no category, exported and protected by `com.taobao.idlefish.y.permission.PLUGIN` |
+| Info service | optional (MCP roadmap D60): a package that declares no other plugin service is listed, enabled and authorized in the plugin center through its provider (`getInfo()` of the provider, the string resource `plugin_description`), so a third-party plugin needs nothing but the provider service. A package with an `com.taobao.idlefish.y.plugin.INFO` service or a family service keeps that endpoint in the plugin center, and `getInfo()` of its provider returns the same `PluginInfo` |
 | Capability | `PluginInfo.capabilities[pluginToolContractVersion]` (Int, `PluginToolCapabilityKeys.CONTRACT_VERSION`), the highest version the provider speaks |
 | Wake | the plugin's `WakeActivity`, as for every plugin (the host wakes a stopped package before binding) |
 
@@ -78,8 +78,8 @@ code.
 
 ### Libraries and the provider base class
 
-Plugins outside the host repository depend on `io.github.supermonster003:autojs6-plugin-tool-api`, which brings
-`io.github.supermonster003:autojs6-common-plugin-api` (MCP roadmap D58, [plugin-api-maven-central.md](plugin-api-maven-central.md)).
+Plugins outside the host repository depend on `io.github.supermonster003:idlefish6-plugin-tool-api`, which brings
+`io.github.supermonster003:idlefish6-common-plugin-api` (MCP roadmap D58, [plugin-api-maven-central.md](plugin-api-maven-central.md)).
 Both are built for Java 17 bytecode and the Kotlin 2.2 language and standard library, need `minSdk` 24 and
 `compileSdk` 36, and keep their classes through consumer R8 rules.
 
@@ -104,7 +104,7 @@ subclass implements `createPluginInfo()`, `createCatalogJson()` and `onCall(Plug
 - closes every input descriptor, directory output stream and output descriptor before the single report.
 
 The pilots implement the interface directly and do not need to migrate. The third-party sample repository
-`AutoJs6-Third-Party-Tool-Sample` (D57, D61 - D64) shows the base class in Kotlin and in Java.
+`Idlefish6-Third-Party-Tool-Sample` (D57, D61 - D64) shows the base class in Kotlin and in Java.
 
 ## Catalog
 
@@ -155,7 +155,7 @@ reduced from its 32 names):
 | `shortName` | `^[a-z][a-z0-9]{1,15}$`, unique among providers, not in `PluginToolNames.RESERVED_SHORT_NAMES` (MCP tool groups, the P11 plugin families, host names) |
 | `sharedFamily` | optional, reserved: a family short name on the host's allow list that several OFFICIAL plugins may share (D33); version 1 hosts only validate it and do not select providers |
 | `tools` | 1 to 64 entries |
-| `name` | `^[a-z][a-z0-9]*(_[a-z0-9]+)*$`, unique; `<shortName>_<name>` at most 50 characters so that `mcp__autojs6__` plus the name fits the 64 characters MCP clients allow |
+| `name` | `^[a-z][a-z0-9]*(_[a-z0-9]+)*$`, unique; `<shortName>_<name>` at most 50 characters so that `mcp__idlefish6__` plus the name fits the 64 characters MCP clients allow |
 | `title` | at most 128 characters |
 | `description` | English, at most 4096 characters; it reaches model context as written |
 | `inputSchema` | a closed object schema within the subset below |
@@ -209,13 +209,13 @@ need code around them.
 
 ### Images, files and directories
 
-A top-level string property may carry `"x-autojs6-type": "image"`, `"file"` or `"directory"` (only at
+A top-level string property may carry `"x-idlefish6-type": "image"`, `"file"` or `"directory"` (only at
 the top level, at most 8 per tool). The consumer passes:
 
 - image: `"screen"` (the host captures the screen as for the MCP screen tools; such calls count
   against the shared screenshot limit, MCP roadmap D39) or a path;
 - file: a path;
-- directory: a path (MCP roadmap D49). Beside the type, `"x-autojs6-files"` may list the plain file names
+- directory: a path (MCP roadmap D49). Beside the type, `"x-idlefish6-files"` may list the plain file names
   the tool needs (1 - 16 names, no directories); the host refuses a directory that lacks one of them and
   opens only those. Without the keyword the host opens every regular file directly inside the directory
   (at most 16, in name order, no subdirectories).
@@ -230,7 +230,7 @@ Files of file and directory parameters are opened read-only without a copy and m
 model, is one directory parameter:
 
 ```json
-"model": {"type": "string", "x-autojs6-type": "directory", "x-autojs6-files": ["model.json", "model.ncnn.param", "model.ncnn.bin"]}
+"model": {"type": "string", "x-idlefish6-type": "directory", "x-idlefish6-files": ["model.json", "model.ncnn.param", "model.ncnn.bin"]}
 ```
 
 ## Invocation
@@ -351,9 +351,9 @@ through the provider directly (MCP roadmap D29). Every method needs the token `p
 
 | Method | Arguments | Result (`schema`) |
 | --- | --- | --- |
-| `list()` | none | `autojs6-bridge-plugin-tools-list-v1`: `tools[]` with `name` (`<shortName>_<name>`), `tool`, `shortName`, `provider`, `trust`, `title`, `description`, `inputSchema`, `outputSchema`, `risk`, `timeoutMs`, `maxConcurrency`, `outputs`, `imageParameters`, `fileParameters`, `directoryParameters`; `providers[]` with `packageName`, `versionCode`, `trust`, `status`, `shortName`, `tools`, `diagnostics`, `detail` and `toolsHidden` |
-| `invoke(name, arguments, options)` | `options`: `invocationId` (`[A-Za-z0-9._:-]{1,128}`, generated when absent), `timeoutMs` (only shortens the tool's), `outputs` (output name to working-directory path), `overwrite` (default false) | `autojs6-bridge-plugin-tools-invoke-v1`: `tool`, `provider`, `invocationId`, `result`, `text`, `outputs[]` (`name`, `path`, `bytes`, `mimeType`; a directory output adds `kind: "directory"`, `files` and, when some were left alone, `conflicts` (at most 20 paths) and `conflictCount`), `missingOutputs`, `durationMs` |
-| `cancel(invocationId)` or `cancel({invocationId})` | | `autojs6-bridge-plugin-tools-cancel-v1`: `invocationId`, `cancelled` (false when the call already ended or never ran) |
+| `list()` | none | `idlefish6-bridge-plugin-tools-list-v1`: `tools[]` with `name` (`<shortName>_<name>`), `tool`, `shortName`, `provider`, `trust`, `title`, `description`, `inputSchema`, `outputSchema`, `risk`, `timeoutMs`, `maxConcurrency`, `outputs`, `imageParameters`, `fileParameters`, `directoryParameters`; `providers[]` with `packageName`, `versionCode`, `trust`, `status`, `shortName`, `tools`, `diagnostics`, `detail` and `toolsHidden` |
+| `invoke(name, arguments, options)` | `options`: `invocationId` (`[A-Za-z0-9._:-]{1,128}`, generated when absent), `timeoutMs` (only shortens the tool's), `outputs` (output name to working-directory path), `overwrite` (default false) | `idlefish6-bridge-plugin-tools-invoke-v1`: `tool`, `provider`, `invocationId`, `result`, `text`, `outputs[]` (`name`, `path`, `bytes`, `mimeType`; a directory output adds `kind: "directory"`, `files` and, when some were left alone, `conflicts` (at most 20 paths) and `conflictCount`), `missingOutputs`, `durationMs` |
+| `cancel(invocationId)` or `cancel({invocationId})` | | `idlefish6-bridge-plugin-tools-cancel-v1`: `invocationId`, `cancelled` (false when the call already ended or never ran) |
 
 Rules the bridge enforces before the provider sees a call:
 
@@ -428,4 +428,4 @@ the `plugins` module); there is no broker and no grant in between (MCP roadmap D
 | Provider base class | done (D59: `PluginToolProviderService` and its helpers, `@JvmStatic` contract helpers; in-process androidTests of the module, a Java subclass included) |
 | Plugin center lists provider-only plugins | done (D60: `InstalledPluginRepository` queries `TOOL_PROVIDER` for packages without another plugin service) |
 | Maven Central publishing | configuration done and verified with the local staging repository (D58); the release needs the maintainer's account and key |
-| Third-party sample | `AutoJs6-Third-Party-Tool-Sample` 1.0.0: `ktsample` / `javasample` with `hash`, `thumbnail` and `split`, own signing key (USER_GRANTED), APKs in Auto.js-SDK-Plugins-Garage (D57, D61 - D64) |
+| Third-party sample | `Idlefish6-Third-Party-Tool-Sample` 1.0.0: `ktsample` / `javasample` with `hash`, `thumbnail` and `split`, own signing key (USER_GRANTED), APKs in Auto.js-SDK-Plugins-Garage (D57, D61 - D64) |

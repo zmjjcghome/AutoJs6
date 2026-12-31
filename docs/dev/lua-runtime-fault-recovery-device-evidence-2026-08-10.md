@@ -3,7 +3,7 @@
 ## Scope
 
 This checkpoint validates the provider-disabled debug fault harness in the
-independent `AutoJs6-Plugin-Lua-Runtime` repository. It does not enable or bind
+independent `Idlefish6-Plugin-Lua-Runtime` repository. It does not enable or bind
 the production INFO/RUNTIME components.
 
 Both methods cross the Android Binder boundary into a dedicated
@@ -55,9 +55,9 @@ matched the reviewed local bytes exactly before instrumentation started.
 - Fingerprint:
   `Sony/XQ-AT72_CN/XQ-AT72:12/58.2.A.10.44A/058002A0100044A0891821322:user/release-keys`
 - Target package:
-  `io.github.supermonster003.autojs6.plugin.lua.runtime`
+  `io.github.supermonster003.idlefish6.plugin.lua.runtime`
 - Test package:
-  `io.github.supermonster003.autojs6.plugin.lua.runtime.test`
+  `io.github.supermonster003.idlefish6.plugin.lua.runtime.test`
 - Runner:
   `androidx.test.runner.AndroidJUnitRunner`
 
@@ -81,10 +81,10 @@ assumption outcomes, and zero-test output.
 
 1. `nativeCrashCausesBinderDeathAndRecoversInANewProcess`
    - Exact selector:
-     `io.github.supermonster003.autojs6.plugin.lua.runtime.LuaRuntimeFaultRecoveryInstrumentationTest#nativeCrashCausesBinderDeathAndRecoversInANewProcess`.
+     `io.github.supermonster003.idlefish6.plugin.lua.runtime.LuaRuntimeFaultRecoveryInstrumentationTest#nativeCrashCausesBinderDeathAndRecoversInANewProcess`.
    - Device log window: 2026-08-10 19:16:26.752 to 19:16:27.629 +08:00.
    - Fault process PID `27245` entered the dedicated `:lua_runtime` process and
-     its `autojs-lua-exec` thread terminated with SIGABRT.
+     its `idlefish-lua-exec` thread terminated with SIGABRT.
    - The test observed exactly one started callback and no terminal callback
      before Binder death.
    - Rebind started PID `27282`; the test required a different PID and process
@@ -94,7 +94,7 @@ assumption outcomes, and zero-test output.
 
 2. `nativeWedgeIsKilledByWatchdogAndRecoversInANewProcess`
    - Exact selector:
-     `io.github.supermonster003.autojs6.plugin.lua.runtime.LuaRuntimeFaultRecoveryInstrumentationTest#nativeWedgeIsKilledByWatchdogAndRecoversInANewProcess`.
+     `io.github.supermonster003.idlefish6.plugin.lua.runtime.LuaRuntimeFaultRecoveryInstrumentationTest#nativeWedgeIsKilledByWatchdogAndRecoversInANewProcess`.
    - Device log window: 2026-08-10 19:16:31.590 to 19:16:34.414 +08:00.
    - Wedged process PID `27430` ran in `:lua_runtime`; the same process-watchdog
      implementation used by the production provider sent SIGKILL after the

@@ -14,14 +14,14 @@ const ACE_ROOT = path.join(
   "editor",
   "ace-builds-1.4.12",
 );
-const HTML_PATH = path.join(ACE_ROOT, "autojs6_editor.html");
-const CSS_PATH = path.join(ACE_ROOT, "autojs6", "autojs6.css");
-const BRIDGE_PATH = path.join(ACE_ROOT, "autojs6", "autojs6_ace_bridge.js");
-const COMPLETER_PATH = path.join(ACE_ROOT, "autojs6", "autojs6_completer.js");
-const LSP_CLIENT_PATH = path.join(ACE_ROOT, "autojs6", "autojs6_lsp_client.js");
-const TS_SERVICE_PATH = path.join(ACE_ROOT, "autojs6", "autojs6_ts_language_service.js");
-const TOOLTIP_PATH = path.join(ACE_ROOT, "autojs6", "autojs6_tooltip.js");
-const SIGNATURE_HELP_PATH = path.join(ACE_ROOT, "autojs6", "autojs6_signature_help.js");
+const HTML_PATH = path.join(ACE_ROOT, "idlefish6_editor.html");
+const CSS_PATH = path.join(ACE_ROOT, "idlefish6", "idlefish6.css");
+const BRIDGE_PATH = path.join(ACE_ROOT, "idlefish6", "idlefish6_ace_bridge.js");
+const COMPLETER_PATH = path.join(ACE_ROOT, "idlefish6", "idlefish6_completer.js");
+const LSP_CLIENT_PATH = path.join(ACE_ROOT, "idlefish6", "idlefish6_lsp_client.js");
+const TS_SERVICE_PATH = path.join(ACE_ROOT, "idlefish6", "idlefish6_ts_language_service.js");
+const TOOLTIP_PATH = path.join(ACE_ROOT, "idlefish6", "idlefish6_tooltip.js");
+const SIGNATURE_HELP_PATH = path.join(ACE_ROOT, "idlefish6", "idlefish6_signature_help.js");
 const ACE_BRIDGE_KT_PATH = path.join(
   PROJECT_ROOT,
   "app",
@@ -29,8 +29,8 @@ const ACE_BRIDGE_KT_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "editor",
@@ -44,8 +44,8 @@ const ACE_CODE_EDITOR_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "editor",
@@ -59,8 +59,8 @@ const ACE_EDITOR_ASSETS_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "editor",
@@ -74,8 +74,8 @@ const ACE_FONT_MANAGER_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "editor",
@@ -89,8 +89,8 @@ const ACE_FONT_DIALOG_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "editor",
@@ -122,8 +122,8 @@ const ACE_LSP_PREFERENCES_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "editor",
@@ -137,8 +137,8 @@ const ACE_LSP_SERVER_MANAGER_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "editor",
@@ -153,8 +153,8 @@ const ACE_SCRIPT_EDITOR_ENGINE_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "editor",
@@ -168,8 +168,8 @@ const NATIVE_CODE_EDITOR_ENGINE_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "editor",
@@ -183,8 +183,8 @@ const CODE_EDIT_TEXT_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "editor",
@@ -197,8 +197,8 @@ const EDITOR_MENU_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "EditorMenu.java",
@@ -210,8 +210,8 @@ const EDITOR_VIEW_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "EditorView.kt",
@@ -223,8 +223,8 @@ const FIND_OR_REPLACE_DIALOG_BUILDER_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "FindOrReplaceDialogBuilder.kt",
@@ -236,8 +236,8 @@ const EDITOR_PINCH_TO_ZOOM_PREFERENCE_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "settings",
   "EditorPinchToZoomPreference.kt",
@@ -249,8 +249,8 @@ const MATERIAL_PREFERENCE_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "theme",
   "preference",
   "MaterialPreference.kt",
@@ -262,8 +262,8 @@ const CODE_COMPLETION_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "model",
   "autocomplete",
   "CodeCompletion.kt",
@@ -275,8 +275,8 @@ const CODE_COMPLETION_BAR_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "completion",
@@ -289,8 +289,8 @@ const ACE_SHORTCUT_PANEL_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "keyboard",
@@ -303,8 +303,8 @@ const ACE_ACTION_HISTORY_STORE_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "keyboard",
@@ -317,8 +317,8 @@ const ACE_ACTION_FAVORITES_DIALOG_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "keyboard",
@@ -331,8 +331,8 @@ const FUNCTIONS_KEYBOARD_HELPER_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "keyboard",
@@ -345,8 +345,8 @@ const SYMBOLS_CONFIG_STORE_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "keyboard",
@@ -359,8 +359,8 @@ const SYMBOLS_SETTINGS_ACTIVITY_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "keyboard",
@@ -373,8 +373,8 @@ const CODE_EDITOR_SETTINGS_DIALOG_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "settings",
   "CodeEditorSettingsDialog.kt",
@@ -386,8 +386,8 @@ const CODE_EDITOR_SETTINGS_FRAGMENT_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "settings",
   "CodeEditorSettingsFragment.kt",
@@ -399,8 +399,8 @@ const ACE_LSP_FILE_TYPES_PREFERENCE_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "settings",
   "AceLspFileTypesPreference.kt",
@@ -412,8 +412,8 @@ const EDITOR_SETTING_ACTION_REGISTRY_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "settings",
   "EditorSettingActionRegistry.kt",
@@ -443,8 +443,8 @@ const FRAGMENT_HOST_MATERIAL_DIALOG_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "settings",
   "FragmentHostMaterialDialog.kt",
@@ -479,8 +479,8 @@ const DIAGNOSTICS_PATH = path.join(
   "main",
   "java",
   "org",
-  "autojs",
-  "autojs",
+  "idlefish",
+  "idlefish",
   "ui",
   "edit",
   "editor",
@@ -572,20 +572,20 @@ const diagnostics = read(DIAGNOSTICS_PATH);
 assertOrder(
   html,
   [
-    '<link rel="stylesheet" href="./autojs6/autojs6.css">',
+    '<link rel="stylesheet" href="./idlefish6/idlefish6.css">',
     '<div id="editor"></div>',
     '<script src="./src-min-noconflict/ace.js"></script>',
-    '<script src="./autojs6/autojs6_completer.js"></script>',
-    '<script src="./autojs6/autojs6_lsp_client.js"></script>',
-    '<script src="./autojs6/autojs6_tooltip.js"></script>',
-    '<script src="./autojs6/autojs6_signature_help.js"></script>',
-    '<script src="./autojs6/autojs6_ace_bridge.js"></script>',
+    '<script src="./idlefish6/idlefish6_completer.js"></script>',
+    '<script src="./idlefish6/idlefish6_lsp_client.js"></script>',
+    '<script src="./idlefish6/idlefish6_tooltip.js"></script>',
+    '<script src="./idlefish6/idlefish6_signature_help.js"></script>',
+    '<script src="./idlefish6/idlefish6_ace_bridge.js"></script>',
   ],
   "ACE editor bootstrap order",
 );
 if (
-  html.includes('<script src="./autojs6/typescript/typescriptServices.js"></script>') ||
-  html.includes('<script src="./autojs6/autojs6_ts_language_service.js"></script>')
+  html.includes('<script src="./idlefish6/typescript/typescriptServices.js"></script>') ||
+  html.includes('<script src="./idlefish6/idlefish6_ts_language_service.js"></script>')
 ) {
   throw new Error("ACE TypeScript service must be loaded lazily after first paint");
 }
@@ -595,42 +595,42 @@ assertMatch(css, /#editor\s*\{[\s\S]*visibility:\s*hidden/, "hidden editor befor
 assertMatch(css, /body\.ace-ready #editor\s*\{[\s\S]*visibility:\s*visible/, "visible editor after first paint");
 assertMatch(css, /html\s*\{[\s\S]*background:\s*#f7f8fa/, "light first-paint background");
 assertMatch(css, /html\.ace-theme-dark,\s*body\.ace-theme-dark,\s*body\.ace-theme-dark #editor\s*\{[\s\S]*background:\s*#1e1e1e/, "dark first-paint background");
-assertIncludes(css, '--autojs6-editor-font-family: "Iosevka", monospace;', "stable bundled ACE font stack variable");
+assertIncludes(css, '--idlefish6-editor-font-family: "Iosevka", monospace;', "stable bundled ACE font stack variable");
 assertIncludes(css, 'src: url("../fonts/iosevka/Iosevka-Regular.woff2") format("woff2");', "bundled Iosevka font source");
 if ((css.match(/@font-face\s*\{/g) || []).length !== 1) {
   throw new Error("Only the bundled Iosevka font may have a static ACE @font-face declaration");
 }
-assertMatch(css, /#editor,\s*\.ace_editor\s*\{[\s\S]*font-family:\s*var\(--autojs6-editor-font-family\)/, "stable ACE font stack usage");
+assertMatch(css, /#editor,\s*\.ace_editor\s*\{[\s\S]*font-family:\s*var\(--idlefish6-editor-font-family\)/, "stable ACE font stack usage");
 assertMatch(css, /#editor,\s*\.ace_editor\s*\{[\s\S]*-webkit-user-select:\s*text/, "ACE text selection enabled");
 assertMatch(css, /\.ace_gutter-cell\.ace_breakpoint\s*\{[\s\S]*radial-gradient/, "breakpoint gutter marker");
 assertMatch(css, /\.ace_gutter-cell\.ace_breakpoint\s*\{[\s\S]*7px center/, "breakpoint gutter marker anchor");
-assertIncludes(css, "#editor.autojs6-hide-breakpoint-markers .ace_gutter-cell.ace_breakpoint", "breakpoint marker visibility class");
-assertIncludes(css, "#editor.autojs6-hide-fold-markers .ace_fold-widget", "fold marker visibility class");
-assertMatch(css, /\.autojs6_debug_line\s*\{[\s\S]*position:\s*absolute/, "debug line marker positioning");
-assertMatch(css, /\.autojs6_debug_line\s*\{[\s\S]*z-index:\s*5/, "debug line marker z-index");
+assertIncludes(css, "#editor.idlefish6-hide-breakpoint-markers .ace_gutter-cell.ace_breakpoint", "breakpoint marker visibility class");
+assertIncludes(css, "#editor.idlefish6-hide-fold-markers .ace_fold-widget", "fold marker visibility class");
+assertMatch(css, /\.idlefish6_debug_line\s*\{[\s\S]*position:\s*absolute/, "debug line marker positioning");
+assertMatch(css, /\.idlefish6_debug_line\s*\{[\s\S]*z-index:\s*5/, "debug line marker z-index");
 assertMatch(css, /\.ace_gutter,\s*\.ace_gutter-cell\s*\{[\s\S]*user-select:\s*none/, "gutter selection suppression");
 assertMatch(css, /\.ace_mobile-menu\s*\{[\s\S]*z-index:\s*20/, "mobile menu remains available");
-assertMatch(css, /body\.autojs6-native-action-mode \.ace_mobile-menu\s*\{[\s\S]*display:\s*none !important/, "native action-mode suppresses ACE mobile menu");
-assertMatch(css, /body\.autojs6-native-action-mode \.ace_mobile-menu\s*\{[\s\S]*pointer-events:\s*none !important/, "suppressed ACE mobile menu cannot steal touch input");
-assertMatch(css, /body\.autojs6-selection-menu-suppressed \.ace_mobile-menu\s*\{[\s\S]*display:\s*none !important/, "stale selection-menu suppression hides ACE mobile menu");
-assertMatch(css, /body\.autojs6-selection-menu-suppressed \.ace_mobile-menu\s*\{[\s\S]*pointer-events:\s*none !important/, "stale selection-menu suppression blocks ACE mobile menu touch input");
-assertMatch(css, /body\.autojs6-host-selection-action-mode \.ace_mobile-menu\s*\{[\s\S]*display:\s*none !important/, "host selection action-mode hides ACE mobile menu by default");
-assertMatch(css, /body\.autojs6-host-selection-action-mode \.ace_mobile-menu\s*\{[\s\S]*pointer-events:\s*none !important/, "host selection action-mode blocks ACE mobile menu touch input");
+assertMatch(css, /body\.idlefish6-native-action-mode \.ace_mobile-menu\s*\{[\s\S]*display:\s*none !important/, "native action-mode suppresses ACE mobile menu");
+assertMatch(css, /body\.idlefish6-native-action-mode \.ace_mobile-menu\s*\{[\s\S]*pointer-events:\s*none !important/, "suppressed ACE mobile menu cannot steal touch input");
+assertMatch(css, /body\.idlefish6-selection-menu-suppressed \.ace_mobile-menu\s*\{[\s\S]*display:\s*none !important/, "stale selection-menu suppression hides ACE mobile menu");
+assertMatch(css, /body\.idlefish6-selection-menu-suppressed \.ace_mobile-menu\s*\{[\s\S]*pointer-events:\s*none !important/, "stale selection-menu suppression blocks ACE mobile menu touch input");
+assertMatch(css, /body\.idlefish6-host-selection-action-mode \.ace_mobile-menu\s*\{[\s\S]*display:\s*none !important/, "host selection action-mode hides ACE mobile menu by default");
+assertMatch(css, /body\.idlefish6-host-selection-action-mode \.ace_mobile-menu\s*\{[\s\S]*pointer-events:\s*none !important/, "host selection action-mode blocks ACE mobile menu touch input");
 assertMatch(css, /body\.ace-theme-dark \.ace_marker-layer \.ace_selection\s*\{[\s\S]*rgba\(88,\s*166,\s*255,\s*0\.42\)/, "dark selection contrast");
 assertMatch(css, /\.ace_marker-layer \.ace_bracket\s*\{[\s\S]*background:\s*rgba\(20,\s*184,\s*166,\s*0\.22\)/, "bracket match contrast");
 assertMatch(css, /body\.ace-theme-dark \.ace_marker-layer \.ace_bracket\s*\{[\s\S]*rgba\(45,\s*212,\s*191,\s*0\.28\)/, "dark bracket match contrast");
-assertMatch(css, /\.autojs6_hover_tooltip\s*\{[\s\S]*pointer-events:\s*none/, "ACE hover tooltip must not steal touch input");
-assertMatch(css, /body\.ace-theme-dark \.autojs6_hover_tooltip\s*\{[\s\S]*background:\s*#20242b/, "ACE hover tooltip dark style");
-assertMatch(css, /\.autojs6_signature_tooltip\s*\{[\s\S]*pointer-events:\s*auto/, "ACE signature tooltip receives touch scrolling input");
-assertMatch(css, /\.autojs6_signature_tooltip\s*\{[\s\S]*touch-action:\s*pan-x pan-y/, "ACE signature tooltip supports two-axis touch scrolling");
-assertIncludes(css, ".autojs6_signature_tooltip_compact", "ACE signature tooltip compact fallback style");
-assertMatch(css, /body\.ace-theme-dark \.autojs6_signature_tooltip\s*\{[\s\S]*background:\s*#f7f7f7/, "ACE signature tooltip dark editor contrast");
+assertMatch(css, /\.idlefish6_hover_tooltip\s*\{[\s\S]*pointer-events:\s*none/, "ACE hover tooltip must not steal touch input");
+assertMatch(css, /body\.ace-theme-dark \.idlefish6_hover_tooltip\s*\{[\s\S]*background:\s*#20242b/, "ACE hover tooltip dark style");
+assertMatch(css, /\.idlefish6_signature_tooltip\s*\{[\s\S]*pointer-events:\s*auto/, "ACE signature tooltip receives touch scrolling input");
+assertMatch(css, /\.idlefish6_signature_tooltip\s*\{[\s\S]*touch-action:\s*pan-x pan-y/, "ACE signature tooltip supports two-axis touch scrolling");
+assertIncludes(css, ".idlefish6_signature_tooltip_compact", "ACE signature tooltip compact fallback style");
+assertMatch(css, /body\.ace-theme-dark \.idlefish6_signature_tooltip\s*\{[\s\S]*background:\s*#f7f7f7/, "ACE signature tooltip dark editor contrast");
 if (/^\.ace_mobile-menu\s*\{[^}]*display:\s*none/m.test(css)) {
   throw new Error("ACE mobile menu must not be globally hidden");
 }
 
 assertIncludes(bridge, "var firstPaintNotified = false;", "first-paint idempotency flag");
-assertIncludes(bridge, 'var INSTALLED_FONT_URL_PREFIX = "https://appassets.androidplatform.net/autojs6-fonts/";', "installed font virtual URL boundary");
+assertIncludes(bridge, 'var INSTALLED_FONT_URL_PREFIX = "https://appassets.androidplatform.net/idlefish6-fonts/";', "installed font virtual URL boundary");
 assertIncludes(bridge, "if (!/^[a-f0-9]{64}$/.test(normalized.sha256))", "installed font requires a SHA-256 identity");
 assertIncludes(bridge, "if (normalized.url !== expectedUrl)", "installed font URL must match id and SHA-256");
 assertIncludes(bridge, "var FONT_LOAD_TIMEOUT_MS = 30000;", "installed FontFace load timeout");
@@ -643,7 +643,7 @@ assertIncludes(bridge, "isFontFamilyMetricsRefreshReason(reason)", "font-family 
 assertIncludes(bridge, "fallbackWhilePendingFontLoadsForFirstPaint();", "first-paint deadline falls back without cancelling a pending font load");
 assertIncludes(bridge, "hasInitialFontDescriptor ? DEFAULT_FONT_FAMILY", "invalid initial descriptor falls back to bundled Iosevka");
 assertIncludes(bridge, "if (requestSerial !== fontDescriptorRequestSerial)", "stale installed font request guard");
-assertIncludes(bridge, "wrapped.autojs6InvalidateInstalledFontCache = true;", "only a definitive FontFace rejection invalidates the installed cache");
+assertIncludes(bridge, "wrapped.idlefish6InvalidateInstalledFontCache = true;", "only a definitive FontFace rejection invalidates the installed cache");
 assertIncludes(bridge, "invalidateInstalledCache: !!(", "font load errors carry an explicit cache invalidation recommendation");
 assertIncludes(bridge, "sha256: descriptor && descriptor.sha256", "font load errors identify the exact rejected digest");
 assertIncludes(bridge, "setFontDescriptor: setFontDescriptor", "dynamic font descriptor public API");
@@ -707,7 +707,7 @@ assertIncludes(bridge, "var ACTION_MODE_NOTIFY_THROTTLE_MS = 0;", "selection act
 assertIncludes(bridge, "var TEXT_MUTATION_SELECTION_MENU_SUPPRESS_MS = 1200;", "text mutation selection-menu suppression duration");
 assertIncludes(bridge, "var IME_TEXT_INPUT_SELECTION_MAX_DELTA = 64;", "IME hidden textarea selection max delta");
 assertIncludes(bridge, "function setNativeActionModeActive(active)", "native action-mode state class helper");
-assertIncludes(bridge, 'document.body.classList.toggle("autojs6-native-action-mode", active)', "native action-mode host class toggle");
+assertIncludes(bridge, 'document.body.classList.toggle("idlefish6-native-action-mode", active)', "native action-mode host class toggle");
 assertIncludes(bridge, "function suppressSelectionActionModeMenu(reason)", "stale selection menu suppression helper");
 assertIncludes(bridge, "function markTextMutationSelectionMenuSuppressed(reason)", "text mutation selection-menu suppression marker");
 assertIncludes(bridge, "function shouldSuppressSelectionActionModeAfterTextMutation()", "text mutation selection-menu suppression predicate");
@@ -749,7 +749,7 @@ assertIncludes(bridge, "function installDynamicWrapGutterWidthPatch()", "ACE dyn
 assertIncludes(bridge, 'gutterWidthMode === "dynamic" && sessionForGutter && sessionForGutter.$useWrapMode', "ACE dynamic gutter patch detects wrapped sessions");
 assertIncludes(bridge, "sessionForGutter.$useWrapMode = false", "ACE dynamic gutter patch bypasses wrap-mode fixed-width measurement");
 assertIncludes(bridge, "showGutter: hasVisibleGutterContent()", "ACE gutter hides when all gutter content is disabled");
-assertIncludes(bridge, 'setEditorContainerClass("autojs6-hide-gutter", !showGutter)', "ACE gutter hide class runtime sync");
+assertIncludes(bridge, 'setEditorContainerClass("idlefish6-hide-gutter", !showGutter)', "ACE gutter hide class runtime sync");
 assertIncludes(bridge, "indentedSoftWrap: normalizeWordWrapIndentStyle(wordWrapIndentStyle) !== \"classic\"", "ACE word wrap indentation init option");
 assertIncludes(bridge, "showFoldWidgets: foldMarkersEnabled", "ACE fold widget preference option");
 assertIncludes(bridge, "function expandFoldAt(row, column)", "fold placeholder expansion helper");
@@ -815,7 +815,7 @@ assertIncludes(bridge, "moveCompletionSelectionOrCursor: moveCompletionSelection
 assertIncludes(bridge, "handleEscapeKey: handleEscapeKey", "ACE shortcut ESC public API");
 assertIncludes(bridge, "var lspClient = null;", "ACE LSP client bridge slot");
 assertIncludes(bridge, "var lspCompletionCompleter = null;", "ACE LSP completion proxy slot");
-assertIncludes(bridge, "global.AutoJsAceLspClient.install", "ACE LSP client install");
+assertIncludes(bridge, "global.IdlefishAceLspClient.install", "ACE LSP client install");
 assertIncludes(bridge, "warmUpLspAfterFirstPaint", "ACE LSP first-paint warm-up hook");
 assertIncludes(bridge, "global.requestIdleCallback(run, { timeout: 1500 })", "ACE LSP idle first-paint warm-up");
 assertIncludes(bridge, 'global.addEventListener("pagehide", destroyLspClient, { once: true })', "ACE LSP page lifecycle disposal");
@@ -830,22 +830,22 @@ assertIncludes(bridge, "completion.replaceRange", "ACE TypeScript completion rep
 assertIncludes(bridge, 'global.ace.require("ace/snippets").snippetManager', "ACE TypeScript snippet insertion support");
 assertIncludes(bridge, "getLspState: function()", "ACE LSP state public API");
 assertIncludes(bridge, "getLspHover: function(row, column)", "ACE LSP hover public API");
-assertIncludes(bridge, "global.AutoJsAceTooltip.install", "ACE tooltip install");
+assertIncludes(bridge, "global.IdlefishAceTooltip.install", "ACE tooltip install");
 assertIncludes(bridge, "showLspTooltip: function(row, column)", "ACE tooltip public show API");
 assertIncludes(bridge, "getTooltipState: function()", "ACE tooltip state public API");
 assertIncludes(bridge, "var signatureHelpController = null;", "ACE signature help bridge slot");
-assertIncludes(bridge, "global.AutoJsAceSignatureHelp.install", "ACE signature help install");
+assertIncludes(bridge, "global.IdlefishAceSignatureHelp.install", "ACE signature help install");
 assertIncludes(bridge, "getSignatureHelp: function(row, column)", "ACE signature help public lookup API");
 assertIncludes(bridge, "showSignatureHelp: function(row, column)", "ACE signature help public show API");
 assertIncludes(bridge, "getSignatureHelpState: function()", "ACE signature help state public API");
 
-assertIncludes(lspClient, "global.AutoJsAceLspClient", "ACE LSP client global");
+assertIncludes(lspClient, "global.IdlefishAceLspClient", "ACE LSP client global");
 assertIncludes(lspClient, "COMPLETION_PROVIDER_TYPESCRIPT", "ACE LSP TypeScript completion provider");
 assertIncludes(lspClient, "DIAGNOSTIC_PROVIDER_TYPESCRIPT", "ACE LSP TypeScript diagnostic provider");
 assertIncludes(lspClient, "TS_RUNTIME_SCRIPT_SRC", "ACE LSP lazy TypeScript runtime script");
 assertIncludes(lspClient, "TS_SERVICE_SCRIPT_SRC", "ACE LSP lazy TypeScript service script");
 assertIncludes(lspClient, "ensureTsLanguageServiceLoaded", "ACE LSP lazy TypeScript loader");
-assertIncludes(lspClient, "global.AutoJsAceTsLanguageService.create", "ACE LSP TypeScript service creation");
+assertIncludes(lspClient, "global.IdlefishAceTsLanguageService.create", "ACE LSP TypeScript service creation");
 assertIncludes(lspClient, "documentUri: state.documentUri", "ACE LSP passes document URI into TypeScript service");
 assertIncludes(lspClient, "isJsonDocumentUri", "ACE LSP JSON document detection");
 assertIncludes(lspClient, "jsonSyntaxDiagnostics", "ACE LSP JSON syntax diagnostics");
@@ -873,10 +873,10 @@ if (lspClient.includes("WebSocket") || lspClient.includes("new Worker")) {
   throw new Error("Bundled LSP client must stay off WebSocket and worker transports");
 }
 
-assertIncludes(tsService, "global.AutoJsAceTsLanguageService", "ACE TypeScript service global");
+assertIncludes(tsService, "global.IdlefishAceTsLanguageService", "ACE TypeScript service global");
 assertIncludes(tsService, "typescriptServices.js unavailable", "ACE TypeScript service runtime guard");
 assertIncludes(tsService, "loadTextFromBridge", "ACE TypeScript service native asset loader");
-assertIncludes(tsService, "file:///autojs6/types/lib.autojs6.extra.d.ts", "ACE TypeScript service extra declaration lib");
+assertIncludes(tsService, "file:///idlefish6/types/lib.idlefish6.extra.d.ts", "ACE TypeScript service extra declaration lib");
 assertIncludes(tsService, "function scriptKindForFileName", "ACE TypeScript service script-kind selection");
 assertIncludes(tsService, "(?:ts|mts|cts)", "ACE TypeScript service recognizes compatible TypeScript script kinds");
 assertIncludes(tsService, "ts.ScriptKind.JSON", "ACE TypeScript service JSON script kind");
@@ -897,14 +897,14 @@ assertIncludes(tsService, "completion.replaceRange", "ACE TypeScript ACE replace
 assertIncludes(tsService, "dispose: dispose", "ACE TypeScript service disposal API");
 
 assertIncludes(aceEditorAssets, "internal val requiredAssetPaths = listOf(", "ACE required asset manifest");
-assertIncludes(aceEditorAssets, '"$EDITOR_ASSET_ROOT/autojs6/autojs6_lsp_client.js"', "ACE LSP client asset integrity check");
-assertIncludes(aceEditorAssets, '"$EDITOR_ASSET_ROOT/autojs6/typescript/typescriptServices.js"', "ACE TypeScript runtime asset integrity check");
-assertIncludes(aceEditorAssets, '"$EDITOR_ASSET_ROOT/autojs6/types/lib.autojs6.d.ts"', "ACE AutoJs6 declaration asset integrity check");
+assertIncludes(aceEditorAssets, '"$EDITOR_ASSET_ROOT/idlefish6/idlefish6_lsp_client.js"', "ACE LSP client asset integrity check");
+assertIncludes(aceEditorAssets, '"$EDITOR_ASSET_ROOT/idlefish6/typescript/typescriptServices.js"', "ACE TypeScript runtime asset integrity check");
+assertIncludes(aceEditorAssets, '"$EDITOR_ASSET_ROOT/idlefish6/types/lib.idlefish6.d.ts"', "ACE Idlefish6 declaration asset integrity check");
 assertIncludes(aceEditorAssets, "validateRequiredAssets", "ACE full asset validation");
 
 assertIncludes(aceBridgeKt, "fun read(uri: String?): String", "native ACE bridge asset read hook");
 assertIncludes(aceBridgeKt, "isAllowedReadAsset", "native ACE bridge read whitelist");
-assertIncludes(aceBridgeKt, '"autojs6/typescript/"', "native ACE bridge permits TypeScript declaration assets only");
+assertIncludes(aceBridgeKt, '"idlefish6/typescript/"', "native ACE bridge permits TypeScript declaration assets only");
 assertIncludes(aceBridgeKt, "fun write(uri: String?, text: String?): String", "native ACE bridge write remains explicit");
 assertIncludes(aceBridgeKt, "File access is not available from the ACE editor bridge", "native ACE bridge keeps write disabled");
 
@@ -936,7 +936,7 @@ assertIncludes(aceLspServerManager, "encodePathSegment", "ACE LSP manager escape
 assertIncludes(aceLspServerManager, "STATE_DISABLED_FILE_TYPE", "ACE LSP unsupported file type state");
 assertIncludes(aceLspServerManager, "REASON_DISABLED_FILE_TYPE", "ACE LSP unsupported file type reason");
 
-assertIncludes(tooltip, "global.AutoJsAceTooltip", "ACE tooltip global");
+assertIncludes(tooltip, "global.IdlefishAceTooltip", "ACE tooltip global");
 assertIncludes(tooltip, "loadMarkdownRenderer: function()", "ACE tooltip lazy markdown renderer");
 assertIncludes(tooltip, "escapeHtml", "ACE tooltip HTML escaping");
 assertIncludes(tooltip, "pointerType === \"touch\"", "ACE tooltip touch guard");
@@ -948,7 +948,7 @@ if (tooltip.includes("fetch(") || tooltip.includes("XMLHttpRequest") || tooltip.
 
 assertIncludes(signatureHelp, "Function.prototype.apply", "ECMAScript apply signature help");
 assertIncludes(signatureHelp, "findSignatureHelpFromText", "ACE signature help pure lookup");
-assertIncludes(signatureHelp, "global.AutoJsAceSignatureHelp", "ACE signature help global");
+assertIncludes(signatureHelp, "global.IdlefishAceSignatureHelp", "ACE signature help global");
 if (signatureHelp.includes("fetch(") || signatureHelp.includes("XMLHttpRequest") || signatureHelp.includes("eval(")) {
   throw new Error("Signature help must stay local and parser-only");
 }

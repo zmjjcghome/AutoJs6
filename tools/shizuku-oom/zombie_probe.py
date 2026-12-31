@@ -1,6 +1,6 @@
 """Shizuku user service residue probe (docs/shizuku-oom/ROADMAP.md P0.1, T1 / T2; issue #474).
 
-Each round starts the host through RunIntentActivity (`am start -n org.autojs.autojs6/...RunIntentActivity -e path
+Each round starts the host through RunIntentActivity (`am start -n com.taobao.idlefish.y/...RunIntentActivity -e path
 <script>`, the route the tools/memory device scripts use; run_gate.py itself drives `am instrument`, which ends with the
 host process and cannot outlive a force-stop) with a minimal script that calls `shizuku('id')`, writes a mark file and
 exits. Once the user service process `<package>:shizuku-service-for-<last segment>` has appeared, the host is ended as
@@ -61,7 +61,7 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
 DEVICE_DIR = "/sdcard/Download/aj6-shizuku-oom"
 SHIZUKU_PACKAGE = "moe.shizuku.privileged.api"
 SHIZUKU_PERMISSION = "moe.shizuku.manager.permission.API_V23"
@@ -620,12 +620,12 @@ class Probe:
         Values are KB from `dumpsys meminfo <pid>` (App Summary PSS, plus RSS where Android prints it), the thread count,
         the dex the runtime had to extract into anonymous memory (smaps, readable only when the service runs as shell),
         and how many `App attachBaseContext |` / `App onCreate |` lines this process logged (App.attachBaseContext and
-        WrappedShizuku.onCreate, which App.onCreate reaches through AutoJs.initInstance), which shows whether the host
+        WrappedShizuku.onCreate, which App.onCreate reaches through Idlefish.initInstance), which shows whether the host
         Application ran in the service process at all.
         zh-CN: 一个用户服务进程的内存画像 (P0.4 / P1.4 基线), 在结束宿主前采集. 数值单位 KB: `dumpsys meminfo <pid>` 的 App Summary
         PSS (Android 打印 RSS 时一并记录), 线程数, 运行时被迫解压到匿名内存的 dex (smaps, 仅服务以 shell 身份运行时可读),
         以及该进程打出的 `App attachBaseContext |` / `App onCreate |` 行数 (来自 App.attachBaseContext 与 App.onCreate 经
-        AutoJs.initInstance 调到的 WrappedShizuku.onCreate), 用于判断宿主 Application 是否在服务进程里运行过.
+        Idlefish.initInstance 调到的 WrappedShizuku.onCreate), 用于判断宿主 Application 是否在服务进程里运行过.
         """
         dump = self.dev.shell(f"dumpsys meminfo {pid}", timeout=120)
 
@@ -841,7 +841,7 @@ def main():
     parser.add_argument("--mode", type=mode_type, default="force-stop")
     parser.add_argument("--report-dir", default="docs/shizuku-oom/evidence", help="relative paths are resolved against the repository root")
     parser.add_argument("--label", help="suffix of the report name, e.g. v664")
-    parser.add_argument("--package", default="org.autojs.autojs6")
+    parser.add_argument("--package", default="com.taobao.idlefish.y")
     parser.add_argument("--settle", type=float, default=3.0, help="seconds between ending the host and counting (T2: 3)")
     parser.add_argument("--wait", type=float, default=45.0, help="seconds to wait for the user service and the script mark")
     parser.add_argument("--expect", choices=("none", "accumulate"), default="none",

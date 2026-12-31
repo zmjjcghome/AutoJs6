@@ -1,4 +1,4 @@
-# AutoJs6 Lua 独立运行时部署路线图
+# Idlefish6 Lua 独立运行时部署路线图
 
 最后更新：2026-08-14
 
@@ -30,7 +30,7 @@
 | M0 协议与宿主接入 | 已完成 | `.lua` 路由、协议、选择策略和 fail-closed 代理 |
 | M1 独立 Native 运行时 | 已完成 | Lua 5.4.8/JNI、独立进程、ABI/16 KiB 和故障恢复 |
 | M2 真实 Provider 闭环 | 已完成 | 宿主经 production INFO/RUNTIME 连续执行两次真实 Lua |
-| M3 最小 AutoJs 能力 | 已完成 | console、受限参数与首个 `device.info` broker 能力已闭环 |
+| M3 最小 Idlefish 能力 | 已完成 | console、受限参数与首个 `device.info` broker 能力已闭环 |
 | M4 产品预览 | 已完成 | 编辑器运行、错误提示、快捷方式描述符与受控模块快照 |
 | M5 发布候选 | 已完成 | 签名候选、兼容抽样和核心回归；尚未公开发布 |
 
@@ -50,7 +50,7 @@
 
 ## M2 — 真实 Provider 端到端闭环（已完成）
 
-目标：不经过 fake provider 或 fault service，由 AutoJs6 宿主调用 production
+目标：不经过 fake provider 或 fault service，由 Idlefish6 宿主调用 production
 INFO/RUNTIME 服务完成真正的 Lua 执行。
 
 - [x] 增加一个显式 opt-in 的官方 Provider smoke；仓库默认开关继续保持关闭。
@@ -63,16 +63,16 @@ INFO/RUNTIME 服务完成真正的 Lua 执行。
 Provider 恢复到审计前状态。Provider 仍不作为普通构建的默认可发现组件。
 
 本阶段不做：hostile PFD 全矩阵、Android OOM、并发 BUSY、全部 API/ABI、签名发布、
-AutoJs 能力模块。
+Idlefish 能力模块。
 
-## M3 — 最小 AutoJs 能力（已完成）
+## M3 — 最小 Idlefish 能力（已完成）
 
-- [x] M3.1 实现受控 `require("autojs")`，仅开放
+- [x] M3.1 实现受控 `require("idlefish")`，仅开放
   `console.log(string)` / `console.error(string)`；输出继续受 sequence、credits、chunk
   和总字节上限约束。
 - [x] 用真实 production Provider 运行示例脚本，验证 stdout、stderr 和标量结果返回。
 - [x] M3.2 从 `ExecutionConfig` 冻结宿主参数，并安全映射为受配额约束的标量、稠密数组和
-  字符串键 map；Lua 通过 `require("autojs").arguments` 读取该会话快照。
+  字符串键 map；Lua 通过 `require("idlefish").arguments` 读取该会话快照。
 - [x] M3.3 接入首个真正的宿主 broker 能力 `device.info`；Provider 声明、宿主按 pinned
   交集授予，未授权明确返回 `CAPABILITY_DENIED`，真实 production Provider smoke 已通过。
 

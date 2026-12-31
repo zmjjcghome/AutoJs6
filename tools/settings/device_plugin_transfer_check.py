@@ -3,7 +3,7 @@
 Usage: py -3.12 -I tools/settings/device_plugin_transfer_check.py -s SERIAL PHASE [options]
 
 The three pilots take part: 3-Macaw Speech, MCP Server and 3-Stove Agent (debug builds, so that run-as reads their
-files). device/plugin_transfer_check.js runs the code of the wizards inside AutoJs6 (SettingsExporter,
+files). device/plugin_transfer_check.js runs the code of the wizards inside Idlefish6 (SettingsExporter,
 SettingsImporter through SettingsOperations, the automatic backups) and the contract itself; this side keeps and
 restores the files of the pilots and checks the archives with archive_inspect.py. Nothing is tapped on the device: the
 steps a person has to confirm (the wizards, the plugin center, ColorOS restrictions) are left to the maintainer.
@@ -57,9 +57,9 @@ import archive_inspect  # noqa: E402
 import device_store_check as base  # noqa: E402
 
 REMOTE_DIR = "/sdcard/Download/aj6-plugin-transfer-check"
-MACAW = "io.github.supermonster003.autojs6.plugin.three.macaw.speech"
-MCP = "io.github.supermonster003.autojs6.plugin.mcp.server"
-STOVE = "io.github.supermonster003.autojs6.plugin.three.stove.agent"
+MACAW = "io.github.supermonster003.idlefish6.plugin.three.macaw.speech"
+MCP = "io.github.supermonster003.idlefish6.plugin.mcp.server"
+STOVE = "io.github.supermonster003.idlefish6.plugin.three.stove.agent"
 PILOTS = [MACAW, MCP, STOVE]
 SHORT = {MACAW: "macaw", MCP: "mcp", STOVE: "stove"}
 FILES = {
@@ -324,7 +324,7 @@ def timing(run, args):
 
 
 def backup_dir(run):
-    lines = base.run_script(run.serial, "var d = Packages.org.autojs.autojs.core.pref.archive.AndroidSettingsAutoBackup.directory();"
+    lines = base.run_script(run.serial, "var d = Packages.com.taobao.idlefish.y.core.pref.archive.AndroidSettingsAutoBackup.directory();"
                             "console.log('AJ6SET dir ' + d.getPath()); console.log('AJ6SET done');", 30)
     for line in lines:
         if line.startswith("dir "):
@@ -394,12 +394,12 @@ def bearer(run, args):
 def crash(run, args):
     since = args.since or base.device_epoch(run.serial)
     text = base.adb(run.serial, "logcat", "-d", "-v", "epoch", "-T", f"{since}.000", "-b", "crash,main,system").stdout
-    names = ["org.autojs.autojs6"] + PILOTS
+    names = ["com.taobao.idlefish.y"] + PILOTS
     fatal = [l for l in text.splitlines() if ("FATAL EXCEPTION" in l or "ANR in" in l or "Process: " in l) and any(n in l for n in names)]
     run.check("no crash or ANR", not [l for l in fatal if "FATAL" in l or "ANR in" in l], f"{len(fatal)} lines since {since}")
     for line in fatal[:5]:
         print(f"INFO crash-line {line[:160]}")
-    run.info("host-pid", run.shell("pidof", "org.autojs.autojs6").stdout.strip() or "-")
+    run.info("host-pid", run.shell("pidof", "com.taobao.idlefish.y").stdout.strip() or "-")
 
 
 def screen(run, args):

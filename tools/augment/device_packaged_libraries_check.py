@@ -5,7 +5,7 @@ docs/augment/P7-1-packaged-app-libraries-design.md).
         --template-apk TEMPLATE.apk --plugin-apk PLUGIN.apk --work DIR
 
 --template-apk is the APK Builder Template plugin built from a Runtime Kit of the same host (`:app:generateRuntimeKit`,
-then that repository with -Pautojs.apkBuilder.templatePlugin.runtimeKitDir); its debug build, so that the original can
+then that repository with -Pidlefish.apkBuilder.templatePlugin.runtimeKitDir); its debug build, so that the original can
 be installed back over it. --plugin-apk is a release (official) Bundled Libraries plugin. Steps:
 
     1. pull the installed host, test package and template plugin to --work, install the given ones
@@ -32,12 +32,12 @@ import device_bench as db  # noqa: E402
 
 HOST = db.PACKAGE
 TEST = f"{HOST}.test"
-TEMPLATE = "org.autojs.plugin.apkbuilder.template"
-PLUGIN = "io.github.supermonster003.autojs6.plugin.bundled.libraries"
+TEMPLATE = "com.taobao.idlefish.y.plugin.apkbuilder.template"
+PLUGIN = "io.github.supermonster003.idlefish6.plugin.bundled.libraries"
 APPS = {app: f"{HOST}.p71{app}" for app in "abc"}
 CATALOG = db.HERE.parent.parent / "app/src/test/resources/script-modules/bundled-libraries-1.0.0.json"
 RUNNER = f"{TEST}/androidx.test.runner.AndroidJUnitRunner"
-PRODUCER = "org.autojs.autojs.apkbuilder.template.PackagedScriptModulesProducerDeviceTest"
+PRODUCER = "com.taobao.idlefish.y.apkbuilder.template.PackagedScriptModulesProducerDeviceTest"
 OUTPUTS = f"/sdcard/Android/data/{HOST}/files"
 PRODUCER_RE = re.compile(r"P71_PRODUCER app=(\w) bytes=(\d+) modules=(\[.*?\]) notices=(\[.*\])$")
 SCAN_RE = re.compile(r"PackagedScriptModules: scan (\d+) ms(?:, plan (\d+) ms)?")
@@ -100,7 +100,7 @@ def backup(serial, work):
 
 def produce(serial, apps):
     db.clear_log(serial)
-    out = db.adb(serial, "shell", "am", "instrument", "-w", "-r", "-e", "class", PRODUCER, "-e", "autojs.p71.apps", ",".join(apps), RUNNER).stdout
+    out = db.adb(serial, "shell", "am", "instrument", "-w", "-r", "-e", "class", PRODUCER, "-e", "idlefish.p71.apps", ",".join(apps), RUNNER).stdout
     if "OK (1 test)" not in out:
         sys.exit(f"producer {apps}: {out.strip()[-800:]}")
     log = db.adb(serial, "logcat", "-d", "-t", str(db.LOG_TAIL)).stdout.splitlines()

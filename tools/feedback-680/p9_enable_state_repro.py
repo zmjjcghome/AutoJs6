@@ -36,16 +36,16 @@ import subprocess
 import sys
 import time
 
-HOST = "org.autojs.autojs6"
+HOST = "com.taobao.idlefish.y"
 STORE = "shared_prefs/plugin_center_enable_state.xml"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
-PINYIN = "io.github.supermonster003.autojs6.plugin.pinyin"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
+PINYIN = "io.github.supermonster003.idlefish6.plugin.pinyin"
 DEVICE_TMP = "/data/local/tmp/aj6-p9"
 PRIVATE_DIR = "files/p9-probe"
 RESULT = f"{PRIVATE_DIR}/result.txt"
 
 PROBE_SCRIPT = """
-var ctx = org.autojs.autojs.app.GlobalAppContext.get();
+var ctx = com.taobao.idlefish.y.app.GlobalAppContext.get();
 var out = new java.io.File(ctx.getFilesDir(), 'p9-probe/result.txt');
 var text;
 try {
@@ -57,18 +57,18 @@ files.write(out.getAbsolutePath(), text);
 """
 
 OPEN_SCRIPT = """
-var ctx = org.autojs.autojs.app.GlobalAppContext.get();
-var open = new android.content.Intent(ctx, ctx.getClassLoader().loadClass('org.autojs.autojs.core.plugin.center.PluginCenterActivity'));
+var ctx = com.taobao.idlefish.y.app.GlobalAppContext.get();
+var open = new android.content.Intent(ctx, ctx.getClassLoader().loadClass('com.taobao.idlefish.y.core.plugin.center.PluginCenterActivity'));
 open.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
 ctx.startActivity(open);
 """
 
 ENABLE_AND_DIE_SCRIPT = """
-var ctx = org.autojs.autojs.app.GlobalAppContext.get();
+var ctx = com.taobao.idlefish.y.app.GlobalAppContext.get();
 var out = new java.io.File(ctx.getFilesDir(), 'p9-probe/result.txt');
 var text;
 try {
-    var store = org.autojs.autojs.core.plugin.center.PluginEnableStore.INSTANCE;
+    var store = com.taobao.idlefish.y.core.plugin.center.PluginEnableStore.INSTANCE;
     store.setEnabled(ctx, '%(package)s', true);
     text = 'SET ' + store.isEnabled(ctx, '%(package)s', false);
 } catch (e) {

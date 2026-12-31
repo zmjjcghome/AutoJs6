@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.installer.api.** { *; }
--dontwarn org.autojs.plugin.installer.api.**
+-keep class com.taobao.idlefish.y.plugin.installer.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.installer.api.**

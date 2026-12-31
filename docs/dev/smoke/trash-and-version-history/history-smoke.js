@@ -1,5 +1,5 @@
 // Repository-level device smoke for the trash / version history subsystem (roadmap P4.5, appendix B items 4, 8, 9
-// plus P3.6 / P3.7 / P4.3 behaviour). Runs inside the AutoJs6 process through Rhino; results go to OUT.
+// plus P3.6 / P3.7 / P4.3 behaviour). Runs inside the Idlefish6 process through Rhino; results go to OUT.
 // Rhino rules: "var" only (no const in loops), Kotlin "isX" getters are called as methods, companions via .Companion.
 
 var OUT = "/sdcard/history-smoke-result.txt";
@@ -40,10 +40,10 @@ function javaClassName(e) {
     return String(e);
 }
 
-var P = Packages.org.autojs.autojs.storage.history;
-var OperationController = Packages.org.autojs.autojs.util.DialogUtils.OperationController;
-var Pref = Packages.org.autojs.autojs.core.pref.Pref;
-var R = Packages.org.autojs.autojs6.R;
+var P = Packages.com.taobao.idlefish.y.storage.history;
+var OperationController = Packages.com.taobao.idlefish.y.util.DialogUtils.OperationController;
+var Pref = Packages.com.taobao.idlefish.y.core.pref.Pref;
+var R = Packages.com.taobao.idlefish.y.R;
 var JFile = java.io.File;
 var Arrays = java.util.Arrays;
 
@@ -52,7 +52,7 @@ var hr = new P.HistoryRepository(ctx);
 var tr = new P.TrashRepository(ctx);
 var dao = P.HistoryDatabase.Companion.getInstance(ctx).historyDao();
 
-var root = files.getSdcardPath() + "/AutoJs6-smoke-history";
+var root = files.getSdcardPath() + "/Idlefish6-smoke-history";
 var maxVersionsKey = String(ctx.getString(R.string.key_history_max_versions));
 var originalMaxVersions = P.HistoryPrefs.INSTANCE.historyMaxVersions();
 

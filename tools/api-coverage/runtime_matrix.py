@@ -23,8 +23,8 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-SCHEMA = 'autojs6-runtime-matrix-v1'
-POLICY_SCHEMA = 'autojs6-runtime-policy-v1'
+SCHEMA = 'idlefish6-runtime-matrix-v1'
+POLICY_SCHEMA = 'idlefish6-runtime-policy-v1'
 COLUMNS = ['rhino', 'doc', 'dts', 'ace', 'node_main', 'node_worker', 'bun']
 RUNTIME_COLUMNS = ['node_main', 'node_worker', 'bun']
 STATUSES = ['bridged', 'local-shim', 'capability-gated', 'not-portable', 'denied', 'pending']
@@ -36,14 +36,14 @@ DTS_VALUES = ['none', 'name', 'arity', 'typed']
 ACE_VALUES = ['none', 'semantic', 'static']
 MARKDOWN = 'docs/api-coverage/MATRIX.md'
 PENDING_BASELINE = 'tools/api-coverage/pending-baseline.json'
-BASELINE_SCHEMA = 'autojs6-pending-baseline-v1'
+BASELINE_SCHEMA = 'idlefish6-pending-baseline-v1'
 REPORTS = 'build/reports/api-coverage'
-NODE_DECLARATIONS = 'docs/nodejs/types/autojs6-node'
+NODE_DECLARATIONS = 'docs/nodejs/types/idlefish6-node'
 NODE_HOST_API = 'docs/HOST-API.md'
 NODE_FACADE = 'app/src/main/cpp/node_bridge_sources.cpp'
 NODE_CATALOG = 'app/src/main/assets/nodejs/node-capability-catalog.json'
-BUN_DECLARATIONS = 'app/src/main/assets/autojs6/host-client.d.mts'
-CANONICAL = 'autojs6:'
+BUN_DECLARATIONS = 'app/src/main/assets/idlefish6/host-client.d.mts'
+CANONICAL = 'idlefish6:'
 COLUMN_TITLES = {'node_main': 'Node main', 'node_worker': 'Node Worker', 'bun': 'Bun'}
 
 
@@ -200,7 +200,7 @@ class NodeIndex:
         if capabilities:
             cell['capabilities'] = capabilities
         if bare(name) in self.explicit:
-            cell['explicitGlobal'] = '$autojs.' + bare(name)
+            cell['explicitGlobal'] = '$idlefish.' + bare(name)
         return cell
 
     def lookup(self, row, group, worker=False):
@@ -584,7 +584,7 @@ def render_markdown(matrix):
     kind = matrix['dataSource'].get('kind', 'kotlin')
     lines = [
         f"<!-- runtime-matrix: schema={SCHEMA} dataSource={kind} rows={summary['rows']} -->",
-        '# AutoJs6 脚本 API 运行时覆盖矩阵',
+        '# Idlefish6 脚本 API 运行时覆盖矩阵',
         '',
         '由 `tools/api-coverage/runtime_matrix.py` 生成 (`python tools/api-coverage/check.py --matrix`), 不要手改. '
         '定义见 `docs/api-coverage/ROADMAP.md` 第 4 节, 机读版本是 CI 产物 `build/reports/api-coverage/runtime-matrix.json`, '
@@ -722,7 +722,7 @@ def generate(host, node_root, bun_root, typescript, reports, exports=None, docum
     sources = {
         'node': {'root': Path(node_root).name, 'commit': git_commit(node_root),
                  'files': [NODE_DECLARATIONS, NODE_HOST_API, NODE_FACADE + ' (Worker hostModuleMethods)', NODE_CATALOG]},
-        'bun': {'root': Path(bun_root).name, 'commit': git_commit(bun_root), 'files': [BUN_DECLARATIONS, 'app/src/main/assets/autojs6/host-client.mjs (HOST_API_METHODS)']},
+        'bun': {'root': Path(bun_root).name, 'commit': git_commit(bun_root), 'files': [BUN_DECLARATIONS, 'app/src/main/assets/idlefish6/host-client.mjs (HOST_API_METHODS)']},
         'typescript': runtime['typescript'], 'documentation': documentation is not None, 'surfaces': surfaces is not None,
     }
     return build(exports, load_json(HERE / 'runtime-policy.json'), load_json(HERE / 'policy.json'), runtime['node'], runtime['bun'],
@@ -734,7 +734,7 @@ def generate(host, node_root, bun_root, typescript, reports, exports=None, docum
 
 def default_typescript(ace):
     lock = load_json(Path(ace) / 'tools/ace-lsp/ace-builds-lock.json')
-    return Path(ace) / lock['assetRoot'] / 'autojs6/typescript/typescript.js'
+    return Path(ace) / lock['assetRoot'] / 'idlefish6/typescript/typescript.js'
 
 
 def pending_cells(matrix):
@@ -841,8 +841,8 @@ def write(matrix, reports, markdown=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--host', type=Path, default=HERE.parents[1])
-    parser.add_argument('--node', type=Path, help='AutoJs6-Plugin-NodeJs-Runtime checkout (default: sibling of the host)')
-    parser.add_argument('--bun', type=Path, help='AutoJs6-Plugin-Bun-Runtime checkout (default: sibling of the host)')
+    parser.add_argument('--node', type=Path, help='Idlefish6-Plugin-NodeJs-Runtime checkout (default: sibling of the host)')
+    parser.add_argument('--bun', type=Path, help='Idlefish6-Plugin-Bun-Runtime checkout (default: sibling of the host)')
     parser.add_argument('--ace', type=Path, help='Ace plugin checkout providing the bundled TypeScript compiler')
     parser.add_argument('--typescript', type=Path, help='TypeScript compiler module (default: the Ace bundled compiler)')
     parser.add_argument('--reports', type=Path, help=f'check.py report directory (default: <host>/{REPORTS})')
@@ -850,9 +850,9 @@ def main():
     parser.add_argument('--check', action='store_true', help=f'Fail when {MARKDOWN} differs from the generated matrix')
     args = parser.parse_args()
     host = args.host.resolve()
-    node = (args.node or host.parent / 'AutoJs6-Plugin-NodeJs-Runtime').resolve()
-    bun = (args.bun or host.parent / 'AutoJs6-Plugin-Bun-Runtime').resolve()
-    typescript = (args.typescript or default_typescript((args.ace or host.parent / 'AutoJs6-Plugin-Ace-Editor').resolve())).resolve()
+    node = (args.node or host.parent / 'Idlefish6-Plugin-NodeJs-Runtime').resolve()
+    bun = (args.bun or host.parent / 'Idlefish6-Plugin-Bun-Runtime').resolve()
+    typescript = (args.typescript or default_typescript((args.ace or host.parent / 'Idlefish6-Plugin-Ace-Editor').resolve())).resolve()
     reports = (args.reports or host / REPORTS).resolve()
     matrix = generate(host, node, bun, typescript, reports)
     write(matrix, reports, host / MARKDOWN if args.write_markdown else None)

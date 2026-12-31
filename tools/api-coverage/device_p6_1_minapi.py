@@ -36,7 +36,7 @@ import device_bun_js_tools as base  # noqa: E402
 
 sample = base.sample
 base.PACKAGES = [base.HOST, sample.HOST_TEST, sample.NODE, sample.BUN]
-NODE_API = HERE.parents[2] / "AutoJs6-Plugin-NodeJs-Runtime" / "tools" / "nodejs" / "api"
+NODE_API = HERE.parents[2] / "Idlefish6-Plugin-NodeJs-Runtime" / "tools" / "nodejs" / "api"
 HARNESSES = {"app-shell": NODE_API / "app-shell" / "device_app_shell.py", "system": NODE_API / "system" / "device_system.py",
              "device-media": NODE_API / "device-media" / "device_device_media.py", "files-data": NODE_API / "files-data" / "device_files_data.py",
              "js-tools": NODE_API / "js-tools" / "device_js_tools.py", "ui-family": NODE_API / "ui-family" / "device_ui_family.py",
@@ -45,7 +45,7 @@ FILES_GROUPS = "zip,data"
 BUN_LIMIT = "LIMIT (API 33)"
 FORM_TITLES = {"main": "Node main", "worker": "Node Worker", "esm": "Node ESM"}
 PLUGIN_FORMS = {"main": "node", "worker": "node-worker"}
-ACCESSIBILITY_SERVICE = "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+ACCESSIBILITY_SERVICE = "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
 SETTINGS = [("secure", "enabled_accessibility_services"), ("secure", "accessibility_enabled"), ("global", "stay_on_while_plugged_in")]
 
 # [family, entry, roadmap item, harness, case id]: the families of P3.1 - P3.5 / P4.1 - P4.5. Each entry runs in Node

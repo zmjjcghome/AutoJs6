@@ -1,14 +1,14 @@
 param(
     [string]$Serial = "QV710AF65F",
-    [string]$HostApkPath = "E:\AutoJs6-Worktree-Python\app\build\outputs\apk\app\debug\autojs6-v6.8.0-alpha7-arm64-v8a.apk",
-    [string]$PluginApkPath = "D:\idea-projects\AutoJs6-Plugin-Python-Runtime\app\build\outputs\apk\debug\app-arm64-v8a-debug.apk",
-    [string]$AndroidTestApkPath = "E:\AutoJs6-Worktree-Python\app\build\outputs\apk\androidTest\app\debug\app-app-debug-androidTest.apk",
+    [string]$HostApkPath = "E:\Idlefish6-Worktree-Python\app\build\outputs\apk\app\debug\idlefish6-v6.8.0-alpha7-arm64-v8a.apk",
+    [string]$PluginApkPath = "D:\idea-projects\Idlefish6-Plugin-Python-Runtime\app\build\outputs\apk\debug\app-arm64-v8a-debug.apk",
+    [string]$AndroidTestApkPath = "E:\Idlefish6-Worktree-Python\app\build\outputs\apk\androidTest\app\debug\app-app-debug-androidTest.apk",
     [Parameter(Mandatory = $true)][string]$HostApkSha256,
     [Parameter(Mandatory = $true)][string]$PluginApkSha256,
     [Parameter(Mandatory = $true)][string]$AndroidTestApkSha256,
     [string]$ExpectedSignerSha256 = "2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8",
-    [string]$Selector = "org.autojs.autojs.engine.PythonR3PreviewSmokeInstrumentationTest#localPyUsesPythonEngineForOutputFailureForceStopAndRecoveryWithoutFallback",
-    [string]$EnableArgument = "autojs.python.r3p.smoke.enabled",
+    [string]$Selector = "com.taobao.idlefish.y.engine.PythonR3PreviewSmokeInstrumentationTest#localPyUsesPythonEngineForOutputFailureForceStopAndRecoveryWithoutFallback",
+    [string]$EnableArgument = "idlefish.python.r3p.smoke.enabled",
     [string]$EvidenceLevel = "R3_DEVELOPER_PREVIEW_EXACT_DEVICE_SMOKE",
     [Parameter(Mandatory = $true)][switch]$ConfirmDeviceMutation
 )
@@ -21,22 +21,22 @@ $sdkDir = "E:\.android\sdk"
 $adb = Join-Path $sdkDir "platform-tools\adb.exe"
 $aapt2 = Join-Path $sdkDir "build-tools\37.0.0\aapt2.exe"
 $apkSigner = Join-Path $sdkDir "build-tools\37.0.0\apksigner.bat"
-$runner = "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+$runner = "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
 $newLine = [Environment]::NewLine
-$temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) ("autojs6-python-r3p-" + [guid]::NewGuid().ToString("N"))
+$temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) ("idlefish6-python-r3p-" + [guid]::NewGuid().ToString("N"))
 $createdFiles = [System.Collections.Generic.List[string]]::new()
 $cleanupErrors = [System.Collections.Generic.List[string]]::new()
 $runError = $null
 $passRecord = $null
 $initialUsers = @()
-$deviceMutexName = "Global\AutoJs6-Codex-Device-$($Serial -replace '[^A-Za-z0-9_.-]', '_')"
+$deviceMutexName = "Global\Idlefish6-Codex-Device-$($Serial -replace '[^A-Za-z0-9_.-]', '_')"
 $deviceMutex = [System.Threading.Mutex]::new($false, $deviceMutexName)
 $deviceMutexOwned = $false
 
 $artifacts = @(
     [pscustomobject]@{
         Role = "host"
-        Package = "org.autojs.autojs6"
+        Package = "com.taobao.idlefish.y"
         Source = $HostApkPath
         SnapshotName = "host-arm64.apk"
         Sha256 = $HostApkSha256.ToLowerInvariant()
@@ -45,7 +45,7 @@ $artifacts = @(
     },
     [pscustomobject]@{
         Role = "plugin"
-        Package = "io.github.supermonster003.autojs6.plugin.python.runtime"
+        Package = "io.github.supermonster003.idlefish6.plugin.python.runtime"
         Source = $PluginApkPath
         SnapshotName = "plugin-arm64.apk"
         Sha256 = $PluginApkSha256.ToLowerInvariant()
@@ -54,7 +54,7 @@ $artifacts = @(
     },
     [pscustomobject]@{
         Role = "test"
-        Package = "org.autojs.autojs6.test"
+        Package = "com.taobao.idlefish.y.test"
         Source = $AndroidTestApkPath
         SnapshotName = "host-androidTest.apk"
         Sha256 = $AndroidTestApkSha256.ToLowerInvariant()
@@ -359,7 +359,7 @@ try {
             $resolvedBase = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
             $leaf = [IO.Path]::GetFileName($resolvedTemp)
             if (-not $resolvedTemp.StartsWith($resolvedBase, [StringComparison]::OrdinalIgnoreCase) -or
-                -not $leaf.StartsWith("autojs6-python-r3p-", [StringComparison]::Ordinal)) {
+                -not $leaf.StartsWith("idlefish6-python-r3p-", [StringComparison]::Ordinal)) {
                 throw "Refusing unsafe temp cleanup: $resolvedTemp"
             }
             Remove-Item -LiteralPath $resolvedTemp -Force

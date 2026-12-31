@@ -1,8 +1,8 @@
 # Installer Plugin Protocol V1
 
 Status: V1 contract module `plugin-api/installer-api` written on 2026-09-30 for plugin roadmap
-P1.2 of `AutoJs6-Plugin-Three-Setup-Installer` (3-Setup Installer, package
-`io.github.supermonster003.autojs6.plugin.three.setup.installer`). It freezes the four AIDL
+P1.2 of `Idlefish6-Plugin-Three-Setup-Installer` (3-Setup Installer, package
+`io.github.supermonster003.idlefish6.plugin.three.setup.installer`). It freezes the four AIDL
 interfaces, the Bundle keys, the JSON documents, the closed value sets, the error vocabulary and
 the ceilings listed here. Transaction numbers are frozen in declaration order
 (`InstallerAidlOrderTest`); a later contract version may only append methods and optional keys.
@@ -10,7 +10,7 @@ The host side (discovery, session client, install router and degradation, plugin
 and the removal of the host's own installer (P1.4) follow in the same host line; the delivering
 host build is recorded in `InstallerIds.REQUIRED_HOST_VERSION_CODE` (P1.5). The plugin side
 implements the operations in plugin roadmap P2 and the dialogs in P3. The script API `installer`
-(plugin roadmap P4) is delivered by AutoJs6 6.8.0, host build 5300, as described below. This script
+(plugin roadmap P4) is delivered by Idlefish6 6.8.0, host build 5300, as described below. This script
 layer keeps the V1 AIDL and contract version unchanged. The refreshed contract AAR adds the
 optional JSON field name `FIELD_BATCH` for preserving a one-item script array.
 The later installation-history integration adds optional `FIELD_SOURCE_ORIGIN` metadata to
@@ -34,10 +34,10 @@ D3, D4, D7, D21).
 The stable engine, variant and official plugin id are `installer` / `default` /
 `three-setup-installer`. The discovery actions are:
 
-- `org.autojs.plugin.INFO` (plugin info service, category `installer`)
-- `org.autojs.plugin.INSTALLER` with category `installer` (plugin service)
+- `com.taobao.idlefish.y.plugin.INFO` (plugin info service, category `installer`)
+- `com.taobao.idlefish.y.plugin.INSTALLER` with category `installer` (plugin service)
 
-Both services are protected by the signature permission `org.autojs.permission.PLUGIN`.
+Both services are protected by the signature permission `com.taobao.idlefish.y.permission.PLUGIN`.
 Discovery does not grant authority. Before binding, the host requires an exported and enabled
 service that declares the plugin permission and answers the action plus category query of its
 own package. The plugin info must carry engine `installer`, variant `default`, an
@@ -354,9 +354,9 @@ the original message in `systemMessage`; it is not an unavailable/retryable priv
 
 ## Security Boundary
 
-- Both plugin services are behind `org.autojs.permission.PLUGIN`. The plugin additionally
+- Both plugin services are behind `com.taobao.idlefish.y.permission.PLUGIN`. The plugin additionally
   verifies the caller of every asynchronous method: the calling UID must be the UID of the
-  installed AutoJs6 host package, that package must be at least the plugin's
+  installed Idlefish6 host package, that package must be at least the plugin's
   `requiresHostVersion`, and the SHA-256 signer sets of host and plugin must be equal and
   non-empty; otherwise it throws `SecurityException` and nothing reaches a callback.
 - Descriptors are read-only and owned by the host; the plugin never receives paths, never writes
@@ -370,10 +370,10 @@ the original message in `systemMessage`; it is not an unavailable/retryable priv
 
 ## Host Client (P1.3)
 
-Package `org.autojs.autojs.core.plugin.installer` of the host app (2026-09-30):
+Package `com.taobao.idlefish.y.core.plugin.installer` of the host app (2026-09-30):
 
 - `InstallerPluginHost`: the `AidlPluginHost<IInstallerPlugin>` wrapper (action
-  `org.autojs.plugin.INSTALLER`, category `installer`, enabled by default, pre-bind validation of
+  `com.taobao.idlefish.y.plugin.INSTALLER`, category `installer`, enabled by default, pre-bind validation of
   export / permission / action + category, `validatePluginInfo` requiring engine `installer`,
   variant `default`, a supported `installerContractVersion` and `requiresHostVersion >=
   InstallerIds.REQUIRED_HOST_VERSION_CODE`). Synchronous contract methods run on the pooled
@@ -415,14 +415,14 @@ and now read the shared parser module (`docs/dev/package-archive-parser-v1.md`).
 
 ## Script API (P4)
 
-AutoJs6 6.8.0, build 5300, exposes the global `installer` and its `$installer` alias. The script
+Idlefish6 6.8.0, build 5300, exposes the global `installer` and its `$installer` alias. The script
 surface is implemented in `runtime/api/installer` and `runtime/api/augment/installer`; each
 `ScriptRuntime` owns an `InstallerService` and closes it on exit. The original V1 host-client
 minimum remains `InstallerIds.REQUIRED_HOST_VERSION_CODE = 5299`; build 5300 adds the script
 surface and optional batch-shape metadata without changing V1 AIDL transactions or the contract
 version. Full signatures and examples are maintained in
-the [installer module reference](https://supermonster003.github.io/AutoJs6-Documentation/#/installer) and
-[installer TypeScript declarations](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/declarations/autojs6/aj6-int-installer.d.ts).
+the [installer module reference](https://supermonster003.github.io/Idlefish6-Documentation/#/installer) and
+[installer TypeScript declarations](https://github.com/SuperMonster003/Idlefish6-TypeScript-Declarations/blob/main/declarations/idlefish6/aj6-int-installer.d.ts).
 
 ### Public entry points
 

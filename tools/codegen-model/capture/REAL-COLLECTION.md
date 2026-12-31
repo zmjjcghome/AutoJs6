@@ -24,7 +24,7 @@ Windows 可直接双击 `tools/codegen-model/collect-real.cmd`。需要 Python 3
 
 ADB 默认从 PATH、`ANDROID_HOME`、`ANDROID_SDK_ROOT` 或本仓库的 `local.properties` 查找, 也可传入 `--adb E:\.android\sdk\platform-tools\adb.exe`。没有连接设备时, 仍可导入、标注和导出已有布局。
 
-手机需启用 USB 调试, 并允许这台电脑连接; AutoJs6 需具备无障碍服务及文件访问权限。采集使用现有 AutoJs6 的布局捕获实现, 无需重装本次开发后的 APK、Root、模型或训练依赖。
+手机需启用 USB 调试, 并允许这台电脑连接; Idlefish6 需具备无障碍服务及文件访问权限。采集使用现有 Idlefish6 的布局捕获实现, 无需重装本次开发后的 APK、Root、模型或训练依赖。
 
 ## 完成第一个任务
 
@@ -122,7 +122,7 @@ CODEGEN_PRIVATE_DIR/
 
 任务使用现有 `source: real` / `.cgtask.json` 契约, 可以由 `TaskGroup`、候选导出和 `RealGroupDiagnosticsTask` 直接读取。给后续工具指定 `CODEGEN_PRIVATE_DIR\collector\groups` 即可递归读取新任务; 原有任务目录可继续单独使用。助手不运行模型评估或训练, 也不打开预留留出集。导出数据集时, 真实任务按应用包名的固定哈希分到 `real-train` 或 `real-test` (路线图 D25), 同一应用只在一侧, `real-test` 的应用永不进入训练。后续离线诊断步骤见 [工具总说明](../README.md#diagnose-labelled-real-groups-offline)。
 
-电脑端临时文件也放在私有目录。手机端的启动脚本和配置短暂放在 `Download/autojs6-codegen-bootstrap/<本次编号>`; 它们让 AutoJs6 自己创建可访问的应用目录, 避免部分设备上 ADB 创建的目录被拒绝访问。原始布局临时保存在 AutoJs6 自身的 `Android/data/org.autojs.autojs6/files/codegen-real/<本次编号>` 内, 传回并校验后释放; 退出助手会等待工作脚本停止并清理本次协议文件。仍在运行的手机脚本在闲置 2 分钟后自行退出并删除待传输布局。强制杀死手机进程或设备断电会阻止退出清理, 此时可以在设备恢复后检查上述本次编号目录。所有清理仅限本次创建的文件。
+电脑端临时文件也放在私有目录。手机端的启动脚本和配置短暂放在 `Download/idlefish6-codegen-bootstrap/<本次编号>`; 它们让 Idlefish6 自己创建可访问的应用目录, 避免部分设备上 ADB 创建的目录被拒绝访问。原始布局临时保存在 Idlefish6 自身的 `Android/data/com.taobao.idlefish.y/files/codegen-real/<本次编号>` 内, 传回并校验后释放; 退出助手会等待工作脚本停止并清理本次协议文件。仍在运行的手机脚本在闲置 2 分钟后自行退出并删除待传输布局。强制杀死手机进程或设备断电会阻止退出清理, 此时可以在设备恢复后检查上述本次编号目录。所有清理仅限本次创建的文件。
 
 ## 常见问题
 
@@ -130,8 +130,8 @@ CODEGEN_PRIVATE_DIR/
 | --- | --- |
 | `unauthorized` / `offline` | 解锁手机, 确认 USB 调试授权, 检查连接后刷新设备 |
 | 找不到 ADB | 用 `--adb` 指定 Android SDK 的 `platform-tools/adb.exe` |
-| 采集脚本未就绪 | 查看 AutoJs6 提示和脚本日志, 检查文件访问权限 |
-| 页面应用与任务不同 / 无法读取当前窗口 | 返回任务指定的应用, 关闭遮挡, 检查 AutoJs6 无障碍服务 |
+| 采集脚本未就绪 | 查看 Idlefish6 提示和脚本日志, 检查文件访问权限 |
+| 页面应用与任务不同 / 无法读取当前窗口 | 返回任务指定的应用, 关闭遮挡, 检查 Idlefish6 无障碍服务 |
 | 布局完全相同 | 先改变页面内容或结构, 再采集; 重试不应凑作新状态 |
 | 推荐错位 | 按文字、ID 或描述搜索, 对照父级和邻近文字手动改选 |
 | 每个状态目标数量必须一致 | 重新核对集合, 或排除目标消失/数量变化的状态 |

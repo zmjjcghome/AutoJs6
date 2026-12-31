@@ -2,7 +2,7 @@
 
 Background (2026-11-20, Xiaomi Pad 968e9f18): with a dark editor theme and the system in day mode, a light rectangle showed in
 the code area for one slow frame (about 40 ms) on every opening of a file. The Ace editor plugin had been reinstalled while
-AutoJs6 was running; every editor opened afterwards took that old plugin change for a new one, dropped its fresh Ace session
+Idlefish6 was running; every editor opened afterwards took that old plugin change for a new one, dropped its fresh Ace session
 and attached a second one, whose view kept the colors of the plugin (light unless the system is in night mode) until the
 theme arrived one frame later. Devices in night mode reloaded as well and only hid it.
 
@@ -15,11 +15,11 @@ Usage:
                   the engine has the color of the editor theme, an editor opened after a plugin replacement keeps its
                   session, and a session reloaded in an open editor is themed from its first frame. The run ends the app
                   process, as every instrumentation run does.
---file NAME       records the screen while the row NAME of the file list on screen is tapped (the file manager of AutoJs6
+--file NAME       records the screen while the row NAME of the file list on screen is tapped (the file manager of Idlefish6
                   has to show it), and looks for frames of the code area that leave the final color after the editor
                   appeared. --tap X,Y taps a point instead. The editor is left with BACK afterwards.
 --replace-plugin  before the recording, installs the Ace editor plugin over itself (same APK), which is the state the flash
-                  needed: a plugin change while AutoJs6 is running. Not for devices that ask on screen before an install.
+                  needed: a plugin change while Idlefish6 is running. Not for devices that ask on screen before an install.
 --ffmpeg PATH     ffmpeg for the frame analysis (default: ffmpeg on PATH, or the environment variable FFMPEG).
 --seconds N       length of the recording (default 8).
 --keep DIR        keeps the recording in DIR.
@@ -38,10 +38,10 @@ import tempfile
 import time
 import xml.etree.ElementTree as ElementTree
 
-PKG = 'org.autojs.autojs6'
-ACE = 'io.github.supermonster003.autojs6.plugin.ace.editor'
+PKG = 'com.taobao.idlefish.y'
+ACE = 'io.github.supermonster003.idlefish6.plugin.ace.editor'
 RUNNER = f'{PKG}.test/androidx.test.runner.AndroidJUnitRunner'
-TEST_CLASS = 'org.autojs.autojs.ui.edit.EditorEnginePresentationDeviceTest'
+TEST_CLASS = 'com.taobao.idlefish.y.ui.edit.EditorEnginePresentationDeviceTest'
 REMOTE_VIDEO = '/data/local/tmp/aj6-editor-open-flash.mp4'
 REMOTE_APK = '/data/local/tmp/aj6-editor-open-flash-ace.apk'
 REMOTE_DUMP = '/data/local/tmp/aj6-editor-open-flash-window.xml'
@@ -119,14 +119,14 @@ def run_tests(serial):
 
 
 def replace_plugin(serial):
-    """Installs the Ace editor plugin over itself, as an update would, while AutoJs6 keeps running."""
+    """Installs the Ace editor plugin over itself, as an update would, while Idlefish6 keeps running."""
     paths = [line[len('package:'):] for line in shell(serial, f'pm path {ACE}').split() if line.startswith('package:')]
     if len(paths) != 1:
         print(f'FAIL the Ace editor plugin is not installed as one APK ({len(paths)} paths)')
         return False
     before = shell(serial, f'pidof {PKG}').strip()
     if not before:
-        print('FAIL AutoJs6 is not running: start it and show the file list first')
+        print('FAIL Idlefish6 is not running: start it and show the file list first')
         return False
     shell(serial, f'cp {paths[0]} {REMOTE_APK}')
     output = shell(serial, f'pm install -r {REMOTE_APK}', timeout=300)
@@ -136,7 +136,7 @@ def replace_plugin(serial):
         return False
     time.sleep(3)
     after = shell(serial, f'pidof {PKG}').strip()
-    print(f"INFO plugin installed over itself, AutoJs6 process {'kept' if after == before else 'restarted (' + before + ' -> ' + after + ')'}")
+    print(f"INFO plugin installed over itself, Idlefish6 process {'kept' if after == before else 'restarted (' + before + ' -> ' + after + ')'}")
     return after == before
 
 
@@ -215,8 +215,8 @@ def find_flashes(frames, seconds):
 
 def run_recording(serial, args):
     ffmpeg = args.ffmpeg or os.environ.get('FFMPEG') or 'ffmpeg'
-    if top_activity(serial) != f'{PKG}/org.autojs.autojs.ui.main.MainActivity':
-        print('FAIL the file list of AutoJs6 is not on screen: ' + (top_activity(serial) or 'unknown'))
+    if top_activity(serial) != f'{PKG}/com.taobao.idlefish.y.ui.main.MainActivity':
+        print('FAIL the file list of Idlefish6 is not on screen: ' + (top_activity(serial) or 'unknown'))
         return 1
     if args.replace_plugin and not replace_plugin(serial):
         return 1

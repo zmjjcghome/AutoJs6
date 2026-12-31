@@ -1,6 +1,6 @@
 """Checks that a packaged app reads `useFeatures` of its project.json (docs/issues/ROADMAP.md P5, D6).
 
-Steps: install the given host / test / template APKs, run the in-app control (the same project run inside AutoJs6 through
+Steps: install the given host / test / template APKs, run the in-app control (the same project run inside Idlefish6 through
 ProjectLauncher), build the packaged app with the opt-in producer (PackagedAppUseFeaturesDeviceTest, real APK Builder
 template plugin), check the project.json packed into it, then install and launch the app. The main body of the script
 records `continuation.enabled` and awaits `continuation.create()` resumed by a timer.
@@ -18,7 +18,7 @@ The control always expects the fixed behaviour; the packed project.json always c
 The template APK must carry the official signature (a release build, as in P2): the host does not trust a debug-signed
 template, and the producer then fails with status 100 (NOT_AVAILABLE, "signing certificate is not trusted" in logcat).
 To test a given Runtime Kit, build only the plugin with it, e.g. `:plugins:apk-builder-template:assembleRelease
--Pautojs.apkBuilder.templatePlugin.runtimeKitDir=<dir>` (the `assets/runtime-kit` directory taken out of another template).
+-Pidlefish.apkBuilder.templatePlugin.runtimeKitDir=<dir>` (the `assets/runtime-kit` directory taken out of another template).
 Only a template APK is replaced by uninstalling when its signature differs from the installed one (a release template
 over a debug one); the host is never uninstalled. The originals are backed up into --work once (see device_common.py) and
 are not put back by this script, so runs before and after a fix share one backup. Put them back with:
@@ -29,7 +29,7 @@ zh-CN:
 
 检查打包应用读取 project.json 的 `useFeatures` (docs/issues/ROADMAP.md P5, D6).
 
-步骤: 安装给定的宿主 / 测试 / 模板 APK, 运行应用内对照 (同一项目在 AutoJs6 内经 ProjectLauncher 运行), 用按需生产者
+步骤: 安装给定的宿主 / 测试 / 模板 APK, 运行应用内对照 (同一项目在 Idlefish6 内经 ProjectLauncher 运行), 用按需生产者
 (PackagedAppUseFeaturesDeviceTest, 真实的 APK Builder 模板插件) 打包应用, 核对打包进去的 project.json, 然后安装并启动应用.
 脚本主体记录 `continuation.enabled`, 并等待由定时器恢复的 `continuation.create()`. 每项检查输出一行 PASS / FAIL, 只含关键数值.
 
@@ -40,7 +40,7 @@ zh-CN:
 
 模板 APK 须为官方签名 (release 构建, 同 P2): 宿主不信任 debug 签名的模板, 生产者会以状态 100 (NOT_AVAILABLE, logcat 中为
 "signing certificate is not trusted") 失败. 要测某个 Runtime Kit 时只构建插件并指定它, 例如 `:plugins:apk-builder-template:assembleRelease
--Pautojs.apkBuilder.templatePlugin.runtimeKitDir=<目录>` (目录为从另一个模板中取出的 `assets/runtime-kit`).
+-Pidlefish.apkBuilder.templatePlugin.runtimeKitDir=<目录>` (目录为从另一个模板中取出的 `assets/runtime-kit`).
 只有模板 APK 在签名与已安装的不同时 (release 模板覆盖 debug 模板) 先卸载再安装; 宿主从不卸载. 原包只备份一次到 --work
 (见 device_common.py), 本脚本不装回, 修复前后的运行共用一份备份. 用上面的 restore 命令装回.
 """
@@ -56,10 +56,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from device_common import HOST_FILES, TEMPLATE, adb, backup, enable_template, install, installed, instrument  # noqa: E402
 
-TEST_CLASS = "org.autojs.autojs.apkbuilder.template.PackagedAppUseFeaturesDeviceTest"
+TEST_CLASS = "com.taobao.idlefish.y.apkbuilder.template.PackagedAppUseFeaturesDeviceTest"
 PRODUCER = f"{TEST_CLASS}#producesPackagedApp"
 CONTROL = f"{TEST_CLASS}#inAppProjectRunEnablesContinuation"
-APP_PACKAGE = "org.autojs.autojs6.issuesfeatures"
+APP_PACKAGE = "com.taobao.idlefish.y.issuesfeatures"
 APP_FILE = "issues-usefeatures"
 RESULT = "issues-usefeatures-result.json"
 FEATURE = "continuation"
@@ -105,7 +105,7 @@ def produce(serial, work):
     remote = [f"{HOST_FILES}/{APP_FILE}.apk", f"{HOST_FILES}/{APP_FILE}.json"]
     adb(serial, "shell", "rm", "-f", *remote)
     started = time.monotonic()
-    results, out = instrument(serial, PRODUCER, "-e", "autojs.issues.usefeatures.produce", "true")
+    results, out = instrument(serial, PRODUCER, "-e", "idlefish.issues.usefeatures.produce", "true")
     if list(results.values()) != ["pass"]:
         hint = " (status 100: the host does not trust the template, use an officially signed release template)" \
             if "but was:<100>" in out else ""

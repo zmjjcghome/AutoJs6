@@ -123,7 +123,7 @@ same script engine mounts the new APK with a new classloader, initializes its JN
 library and continues displaying the new page. Actual uninstall passed separately
 (3.147 s). These are real package operations, not a mocked inventory notification.
 
-Plugin build19 is autojs6-plugin-compose-ui-v1.0.0-5b2f63ce.apk, 2375069 bytes,
+Plugin build19 is idlefish6-plugin-compose-ui-v1.0.0-5b2f63ce.apk, 2375069 bytes,
 SHA-256 317316ff9ab160d4f235e667a219aac6496f9e431bc6b5a80c2977a250e62b4f.
 JVM63/63, debug/androidTest/release assembly, signing/native alignment and debug
 lint (zero issues) pass. The generated 36 documents match their sources.

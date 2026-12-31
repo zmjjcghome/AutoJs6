@@ -30,39 +30,39 @@ dependencies {
 gradlePlugin {
     plugins {
         register("utils") {
-            id = "org.autojs.build.utils"
-            implementationClass = "org.autojs.build.UtilsPlugin"
-            displayName = "AutoJs6 Build Utils Plugin"
+            id = "com.taobao.idlefish.y.build.utils"
+            implementationClass = "com.taobao.idlefish.y.build.UtilsPlugin"
+            displayName = "Idlefish6 Build Utils Plugin"
             description = "Provides utilities for downloading, extracting archives, and version helpers."
         }
         register("versions") {
-            id = "org.autojs.build.versions"
-            implementationClass = "org.autojs.build.VersionsPlugin"
-            displayName = "AutoJs6 Versions Plugin"
+            id = "com.taobao.idlefish.y.build.versions"
+            implementationClass = "com.taobao.idlefish.y.build.VersionsPlugin"
+            displayName = "Idlefish6 Versions Plugin"
             description = "Provides version helpers."
         }
         register("signs") {
-            id = "org.autojs.build.signs"
-            implementationClass = "org.autojs.build.SignsPlugin"
-            displayName = "AutoJs6 Signs Plugin"
+            id = "com.taobao.idlefish.y.build.signs"
+            implementationClass = "com.taobao.idlefish.y.build.SignsPlugin"
+            displayName = "Idlefish6 Signs Plugin"
             description = "Provides signing helpers."
         }
         register("properties") {
-            id = "org.autojs.build.properties"
-            implementationClass = "org.autojs.build.PropertiesPlugin"
-            displayName = "AutoJs6 Properties Plugin"
+            id = "com.taobao.idlefish.y.build.properties"
+            implementationClass = "com.taobao.idlefish.y.build.PropertiesPlugin"
+            displayName = "Idlefish6 Properties Plugin"
             description = "Provides properties helpers."
         }
         register("jvmConvention") {
-            id = "org.autojs.build.jvm-convention"
-            implementationClass = "org.autojs.build.JvmConventionPlugin"
-            displayName = "AutoJs6 JVM Convention Plugin"
+            id = "com.taobao.idlefish.y.build.jvm-convention"
+            implementationClass = "com.taobao.idlefish.y.build.JvmConventionPlugin"
+            displayName = "Idlefish6 JVM Convention Plugin"
             description = "Configures Java/Kotlin targets for Android modules using central Versions."
         }
         register("localAarRegisterConvention") {
-            id = "org.autojs.build.local-arr-register-convention"
-            implementationClass = "org.autojs.build.LocalAarRegisterConventionPlugin"
-            displayName = "AutoJs6 Local AAR Register Convention Plugin"
+            id = "com.taobao.idlefish.y.build.local-arr-register-convention"
+            implementationClass = "com.taobao.idlefish.y.build.LocalAarRegisterConventionPlugin"
+            displayName = "Idlefish6 Local AAR Register Convention Plugin"
             description = "Provides local AAR register helpers."
         }
     }

@@ -47,10 +47,10 @@ import threading
 import time
 import urllib.request
 
-HOST = 'org.autojs.autojs6'
-RUN_ACTIVITY = 'org.autojs.autojs.external.open.RunIntentActivity'
+HOST = 'com.taobao.idlefish.y'
+RUN_ACTIVITY = 'com.taobao.idlefish.y.external.open.RunIntentActivity'
 DEVICE_DIR = '/sdcard/Download/aj6-f680-p1'
-CACHE = 'files/plugin_center/autojs6_plugin_index_v12.json'
+CACHE = 'files/plugin_center/idlefish6_plugin_index_v12.json'
 BLOCK_FILE = 'files/plugin_center/debug_blocked_index_hosts.txt'
 TMP = '/data/local/tmp/aj6-f680-p1.tmp'
 APK_NAME = 'p1-test.apk'
@@ -58,8 +58,8 @@ CUT_TRANSFERS = 3
 TAG = 'PluginIndexRepository'
 
 OPEN_JS = """
-var ctx = org.autojs.autojs.app.GlobalAppContext.get();
-var Center = ctx.getClassLoader().loadClass('org.autojs.autojs.core.plugin.center.PluginCenterActivity');
+var ctx = com.taobao.idlefish.y.app.GlobalAppContext.get();
+var Center = ctx.getClassLoader().loadClass('com.taobao.idlefish.y.core.plugin.center.PluginCenterActivity');
 function center() {
     var a = runtime.app.getCurrentActivity();
     return a != null && a.getClass() == Center ? a : null;
@@ -76,7 +76,7 @@ if (act == null) throw new Error('Plugin Center did not come to the front');
 
 WIZARD_JS = OPEN_JS + """
 act.runOnUiThread(new java.lang.Runnable({ run: function () {
-    org.autojs.autojs.core.plugin.center.wizard.PluginInstallWizardDialog.INSTANCE.show(
+    com.taobao.idlefish.y.core.plugin.center.wizard.PluginInstallWizardDialog.INSTANCE.show(
         act, Packages.androidx.lifecycle.LifecycleOwnerKt.getLifecycleScope(act), false,
         new Packages.kotlin.jvm.functions.Function0({ invoke: function () { return Packages.kotlin.Unit.INSTANCE; } }));
 } }));
@@ -86,7 +86,7 @@ sleep(1500);
 INSTALL_JS = OPEN_JS + """
 var url = '%URL%';
 var block = new Packages.kotlin.jvm.functions.Function2({ invoke: function (scope, cont) {
-    return org.autojs.autojs.core.plugin.center.PluginInstaller.INSTANCE.installFromUrlWithPrompt(act, url, null, cont);
+    return com.taobao.idlefish.y.core.plugin.center.PluginInstaller.INSTANCE.installFromUrlWithPrompt(act, url, null, cont);
 } });
 Packages.kotlinx.coroutines.BuildersKt.launch(
     Packages.androidx.lifecycle.LifecycleOwnerKt.getLifecycleScope(act),

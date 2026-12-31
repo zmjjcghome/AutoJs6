@@ -1,5 +1,5 @@
 {
- "schema": "autojs.inrt-size-baseline/v1",
+ "schema": "idlefish.inrt-size-baseline/v1",
  "generatedAt": "2026-11-27T22:51:56",
  "source": "P6.19: a2b372243 (inrtRelease, 本机 BUILD_GATE_LOCAL=1; 变基后为 P6.19 切口提交, inrt 模板逐字节相同), compared with the d515574f3 copy",
  "templates": [
@@ -506,532 +506,532 @@
       "referenced": 129706,
       "bytes": 12803575
      },
-     "org.autojs": {
+     "com.taobao.idlefish.y": {
       "defined": 94583,
       "referenced": 96786,
       "bytes": 10176699
      },
-     "org.autojs.autojs": {
+     "com.taobao.idlefish.y": {
       "defined": 88081,
       "referenced": 89861,
       "bytes": 9401920
      },
-     "org.autojs.autojs.runtime": {
+     "com.taobao.idlefish.y.runtime": {
       "defined": 32420,
       "referenced": 32585,
       "bytes": 3334329
      },
-     "org.autojs.autojs.runtime.api": {
+     "com.taobao.idlefish.y.runtime.api": {
       "defined": 31546,
       "referenced": 31688,
       "bytes": 3255941
      },
-     "org.autojs.autojs.runtime.api.modules": {
+     "com.taobao.idlefish.y.runtime.api.modules": {
       "defined": 24956,
       "referenced": 25038,
       "bytes": 2454532
      },
-     "org.autojs.autojs.runtime.api.modules.generated": {
+     "com.taobao.idlefish.y.runtime.api.modules.generated": {
       "defined": 3109,
       "referenced": 3109,
       "bytes": 331698
      },
-     "org.autojs.autojs.runtime.api.modules.compose": {
+     "com.taobao.idlefish.y.runtime.api.modules.compose": {
       "defined": 1430,
       "referenced": 1445,
       "bytes": 157014
      },
-     "org.autojs.autojs.runtime.api.modules.speech": {
+     "com.taobao.idlefish.y.runtime.api.modules.speech": {
       "defined": 1299,
       "referenced": 1301,
       "bytes": 110515
      },
-     "org.autojs.autojs.runtime.api.modules.images": {
+     "com.taobao.idlefish.y.runtime.api.modules.images": {
       "defined": 1289,
       "referenced": 1289,
       "bytes": 138047
      },
-     "org.autojs.autojs.runtime.api.modules.util": {
+     "com.taobao.idlefish.y.runtime.api.modules.util": {
       "defined": 954,
       "referenced": 957,
       "bytes": 98086
      },
-     "org.autojs.autojs.runtime.api.modules.pdf": {
+     "com.taobao.idlefish.y.runtime.api.modules.pdf": {
       "defined": 940,
       "referenced": 943,
       "bytes": 73159
      },
-     "org.autojs.autojs.runtime.api.modules.colors": {
+     "com.taobao.idlefish.y.runtime.api.modules.colors": {
       "defined": 928,
       "referenced": 929,
       "bytes": 92294
      },
-     "org.autojs.autojs.runtime.api.modules.mail": {
+     "com.taobao.idlefish.y.runtime.api.modules.mail": {
       "defined": 863,
       "referenced": 866,
       "bytes": 76429
      },
-     "org.autojs.autojs.runtime.api.modules.global": {
+     "com.taobao.idlefish.y.runtime.api.modules.global": {
       "defined": 833,
       "referenced": 835,
       "bytes": 71891
      },
-     "org.autojs.autojs.runtime.api.modules.automator": {
+     "com.taobao.idlefish.y.runtime.api.modules.automator": {
       "defined": 823,
       "referenced": 824,
       "bytes": 81452
      },
-     "org.autojs.autojs.runtime.api.modules.epub": {
+     "com.taobao.idlefish.y.runtime.api.modules.epub": {
       "defined": 772,
       "referenced": 775,
       "bytes": 62995
      },
-     "org.autojs.autojs.runtime.api.modules.flow": {
+     "com.taobao.idlefish.y.runtime.api.modules.flow": {
       "defined": 752,
       "referenced": 759,
       "bytes": 86241
      },
-     "org.autojs.autojs.runtime.api.modules.mediastudio": {
+     "com.taobao.idlefish.y.runtime.api.modules.mediastudio": {
       "defined": 619,
       "referenced": 620,
       "bytes": 58589
      },
-     "org.autojs.autojs.runtime.api.modules.ui": {
+     "com.taobao.idlefish.y.runtime.api.modules.ui": {
       "defined": 575,
       "referenced": 577,
       "bytes": 55682
      },
-     "org.autojs.autojs.runtime.api.modules.http": {
+     "com.taobao.idlefish.y.runtime.api.modules.http": {
       "defined": 494,
       "referenced": 496,
       "bytes": 46236
      },
-     "org.autojs.autojs.runtime.api.modules.xlsx": {
+     "com.taobao.idlefish.y.runtime.api.modules.xlsx": {
       "defined": 451,
       "referenced": 457,
       "bytes": 40505
      },
-     "org.autojs.autojs.runtime.api.modules.ocr": {
+     "com.taobao.idlefish.y.runtime.api.modules.ocr": {
       "defined": 451,
       "referenced": 452,
       "bytes": 43419
      },
-     "org.autojs.autojs.runtime.api.modules.toolkit": {
+     "com.taobao.idlefish.y.runtime.api.modules.toolkit": {
       "defined": 451,
       "referenced": 451,
       "bytes": 51591
      },
-     "org.autojs.autojs.runtime.api.modules.shell": {
+     "com.taobao.idlefish.y.runtime.api.modules.shell": {
       "defined": 445,
       "referenced": 447,
       "bytes": 40061
      },
-     "org.autojs.autojs.runtime.api.modules.app": {
+     "com.taobao.idlefish.y.runtime.api.modules.app": {
       "defined": 395,
       "referenced": 396,
       "bytes": 38896
      },
-     "org.autojs.autojs.runtime.api.modules.console": {
+     "com.taobao.idlefish.y.runtime.api.modules.console": {
       "defined": 389,
       "referenced": 389,
       "bytes": 33561
      },
-     "org.autojs.autojs.runtime.api.modules.alarms": {
+     "com.taobao.idlefish.y.runtime.api.modules.alarms": {
       "defined": 385,
       "referenced": 386,
       "bytes": 41517
      },
-     "org.autojs.autojs.runtime.api.modules.jsox": {
+     "com.taobao.idlefish.y.runtime.api.modules.jsox": {
       "defined": 325,
       "referenced": 325,
       "bytes": 38858
      },
-     "org.autojs.autojs.runtime.api.modules.bootstrap": {
+     "com.taobao.idlefish.y.runtime.api.modules.bootstrap": {
       "defined": 316,
       "referenced": 321,
       "bytes": 34105
      },
-     "org.autojs.autojs.runtime.api.modules.dialogs": {
+     "com.taobao.idlefish.y.runtime.api.modules.dialogs": {
       "defined": 295,
       "referenced": 295,
       "bytes": 37169
      },
-     "org.autojs.autojs.runtime.api.xlsx": {
+     "com.taobao.idlefish.y.runtime.api.xlsx": {
       "defined": 1435,
       "referenced": 1450,
       "bytes": 194923
      },
-     "org.autojs.autojs.runtime.api.tts": {
+     "com.taobao.idlefish.y.runtime.api.tts": {
       "defined": 1224,
       "referenced": 1240,
       "bytes": 124331
      },
-     "org.autojs.autojs.runtime.api.pdf": {
+     "com.taobao.idlefish.y.runtime.api.pdf": {
       "defined": 854,
       "referenced": 856,
       "bytes": 125426
      },
-     "org.autojs.autojs.runtime.api.ai": {
+     "com.taobao.idlefish.y.runtime.api.ai": {
       "defined": 390,
       "referenced": 393,
       "bytes": 45991
      },
-     "org.autojs.autojs.core": {
+     "com.taobao.idlefish.y.core": {
       "defined": 29888,
       "referenced": 30763,
       "bytes": 2977624
      },
-     "org.autojs.autojs.core.plugin": {
+     "com.taobao.idlefish.y.core.plugin": {
       "defined": 10393,
       "referenced": 10546,
       "bytes": 1141361
      },
-     "org.autojs.autojs.core.plugin.ai": {
+     "com.taobao.idlefish.y.core.plugin.ai": {
       "defined": 2767,
       "referenced": 2817,
       "bytes": 274548
      },
-     "org.autojs.autojs.core.plugin.speech": {
+     "com.taobao.idlefish.y.core.plugin.speech": {
       "defined": 998,
       "referenced": 1004,
       "bytes": 107380
      },
-     "org.autojs.autojs.core.plugin.xlsx": {
+     "com.taobao.idlefish.y.core.plugin.xlsx": {
       "defined": 760,
       "referenced": 796,
       "bytes": 82940
      },
-     "org.autojs.autojs.core.plugin.center": {
+     "com.taobao.idlefish.y.core.plugin.center": {
       "defined": 594,
       "referenced": 604,
       "bytes": 68474
      },
-     "org.autojs.autojs.core.plugin.compose": {
+     "com.taobao.idlefish.y.core.plugin.compose": {
       "defined": 563,
       "referenced": 577,
       "bytes": 60062
      },
-     "org.autojs.autojs.core.plugin.pdf": {
+     "com.taobao.idlefish.y.core.plugin.pdf": {
       "defined": 566,
       "referenced": 569,
       "bytes": 67255
      },
-     "org.autojs.autojs.core.plugin.mail": {
+     "com.taobao.idlefish.y.core.plugin.mail": {
       "defined": 448,
       "referenced": 449,
       "bytes": 49817
      },
-     "org.autojs.autojs.core.plugin.epub": {
+     "com.taobao.idlefish.y.core.plugin.epub": {
       "defined": 412,
       "referenced": 413,
       "bytes": 43342
      },
-     "org.autojs.autojs.core.plugin.javapackage": {
+     "com.taobao.idlefish.y.core.plugin.javapackage": {
       "defined": 299,
       "referenced": 301,
       "bytes": 34584
      },
-     "org.autojs.autojs.core.plugin.ocr": {
+     "com.taobao.idlefish.y.core.plugin.ocr": {
       "defined": 276,
       "referenced": 276,
       "bytes": 39532
      },
-     "org.autojs.autojs.core.ui": {
+     "com.taobao.idlefish.y.core.ui": {
       "defined": 5578,
       "referenced": 5897,
       "bytes": 516913
      },
-     "org.autojs.autojs.core.ui.attribute": {
+     "com.taobao.idlefish.y.core.ui.attribute": {
       "defined": 2888,
       "referenced": 3022,
       "bytes": 245340
      },
-     "org.autojs.autojs.core.ui.inflater": {
+     "com.taobao.idlefish.y.core.ui.inflater": {
       "defined": 1628,
       "referenced": 1651,
       "bytes": 188983
      },
-     "org.autojs.autojs.core.ui.inflater.inflaters": {
+     "com.taobao.idlefish.y.core.ui.inflater.inflaters": {
       "defined": 580,
       "referenced": 586,
       "bytes": 51266
      },
-     "org.autojs.autojs.core.ui.widget": {
+     "com.taobao.idlefish.y.core.ui.widget": {
       "defined": 412,
       "referenced": 544,
       "bytes": 34241
      },
-     "org.autojs.autojs.core.automator": {
+     "com.taobao.idlefish.y.core.automator": {
       "defined": 4619,
       "referenced": 4711,
       "bytes": 421698
      },
-     "org.autojs.autojs.core.automator.filter": {
+     "com.taobao.idlefish.y.core.automator.filter": {
       "defined": 664,
       "referenced": 679,
       "bytes": 61271
      },
-     "org.autojs.autojs.core.automator.toolkit": {
+     "com.taobao.idlefish.y.core.automator.toolkit": {
       "defined": 654,
       "referenced": 662,
       "bytes": 58211
      },
-     "org.autojs.autojs.core.automator.flow": {
+     "com.taobao.idlefish.y.core.automator.flow": {
       "defined": 604,
       "referenced": 616,
       "bytes": 57823
      },
-     "org.autojs.autojs.core.automator.selector": {
+     "com.taobao.idlefish.y.core.automator.selector": {
       "defined": 582,
       "referenced": 585,
       "bytes": 50296
      },
-     "org.autojs.autojs.core.automator.diagnostics": {
+     "com.taobao.idlefish.y.core.automator.diagnostics": {
       "defined": 451,
       "referenced": 464,
       "bytes": 52185
      },
-     "org.autojs.autojs.core.automator.pick": {
+     "com.taobao.idlefish.y.core.automator.pick": {
       "defined": 440,
       "referenced": 444,
       "bytes": 46477
      },
-     "org.autojs.autojs.core.accessibility": {
+     "com.taobao.idlefish.y.core.accessibility": {
       "defined": 2543,
       "referenced": 2593,
       "bytes": 221258
      },
-     "org.autojs.autojs.core.accessibility.inspector": {
+     "com.taobao.idlefish.y.core.accessibility.inspector": {
       "defined": 528,
       "referenced": 544,
       "bytes": 52928
      },
-     "org.autojs.autojs.core.pref": {
+     "com.taobao.idlefish.y.core.pref": {
       "defined": 2186,
       "referenced": 2239,
       "bytes": 224665
      },
-     "org.autojs.autojs.core.pref.archive": {
+     "com.taobao.idlefish.y.core.pref.archive": {
       "defined": 467,
       "referenced": 469,
       "bytes": 50719
      },
-     "org.autojs.autojs.core.pref.keys": {
+     "com.taobao.idlefish.y.core.pref.keys": {
       "defined": 404,
       "referenced": 405,
       "bytes": 58483
      },
-     "org.autojs.autojs.core.console": {
+     "com.taobao.idlefish.y.core.console": {
       "defined": 1222,
       "referenced": 1290,
       "bytes": 104588
      },
-     "org.autojs.autojs.core.image": {
+     "com.taobao.idlefish.y.core.image": {
       "defined": 990,
       "referenced": 1031,
       "bytes": 128378
      },
-     "org.autojs.autojs.core.image.capture": {
+     "com.taobao.idlefish.y.core.image.capture": {
       "defined": 702,
       "referenced": 711,
       "bytes": 61869
      },
-     "org.autojs.autojs.core.record": {
+     "com.taobao.idlefish.y.core.record": {
       "defined": 690,
       "referenced": 705,
       "bytes": 69519
      },
-     "org.autojs.autojs.engine": {
+     "com.taobao.idlefish.y.engine": {
       "defined": 11060,
       "referenced": 11232,
       "bytes": 1529873
      },
-     "org.autojs.autojs.theme": {
+     "com.taobao.idlefish.y.theme": {
       "defined": 2660,
       "referenced": 2710,
       "bytes": 284919
      },
-     "org.autojs.autojs.theme.intelligent": {
+     "com.taobao.idlefish.y.theme.intelligent": {
       "defined": 948,
       "referenced": 958,
       "bytes": 104275
      },
-     "org.autojs.autojs.theme.library": {
+     "com.taobao.idlefish.y.theme.library": {
       "defined": 681,
       "referenced": 681,
       "bytes": 81080
      },
-     "org.autojs.autojs.theme.app": {
+     "com.taobao.idlefish.y.theme.app": {
       "defined": 408,
       "referenced": 412,
       "bytes": 41906
      },
-     "org.autojs.autojs.ui": {
+     "com.taobao.idlefish.y.ui": {
       "defined": 2174,
       "referenced": 2407,
       "bytes": 198841
      },
-     "org.autojs.autojs.ui.floating": {
+     "com.taobao.idlefish.y.ui.floating": {
       "defined": 875,
       "referenced": 991,
       "bytes": 91557
      },
-     "org.autojs.autojs.ui.floating.layoutinspector": {
+     "com.taobao.idlefish.y.ui.floating.layoutinspector": {
       "defined": 787,
       "referenced": 896,
       "bytes": 83155
      },
-     "org.autojs.autojs.ui.floating.layoutinspector.search": {
+     "com.taobao.idlefish.y.ui.floating.layoutinspector.search": {
       "defined": 392,
       "referenced": 412,
       "bytes": 41376
      },
-     "org.autojs.autojs.ui.edit": {
+     "com.taobao.idlefish.y.ui.edit": {
       "defined": 314,
       "referenced": 321,
       "bytes": 34971
      },
-     "org.autojs.autojs.ui.edit.editor": {
+     "com.taobao.idlefish.y.ui.edit.editor": {
       "defined": 314,
       "referenced": 321,
       "bytes": 34971
      },
-     "org.autojs.autojs.util": {
+     "com.taobao.idlefish.y.util": {
       "defined": 1909,
       "referenced": 1920,
       "bytes": 258244
      },
-     "org.autojs.autojs.pluginclient": {
+     "com.taobao.idlefish.y.pluginclient": {
       "defined": 947,
       "referenced": 981,
       "bytes": 97703
      },
-     "org.autojs.autojs.storage": {
+     "com.taobao.idlefish.y.storage": {
       "defined": 853,
       "referenced": 881,
       "bytes": 94120
      },
-     "org.autojs.autojs.storage.history": {
+     "com.taobao.idlefish.y.storage.history": {
       "defined": 610,
       "referenced": 615,
       "bytes": 64937
      },
-     "org.autojs.autojs.rhino": {
+     "com.taobao.idlefish.y.rhino": {
       "defined": 741,
       "referenced": 761,
       "bytes": 87059
      },
-     "org.autojs.autojs.script": {
+     "com.taobao.idlefish.y.script": {
       "defined": 686,
       "referenced": 739,
       "bytes": 73393
      },
-     "org.autojs.autojs.model": {
+     "com.taobao.idlefish.y.model": {
       "defined": 712,
       "referenced": 721,
       "bytes": 95628
      },
-     "org.autojs.autojs.model.explorer": {
+     "com.taobao.idlefish.y.model.explorer": {
       "defined": 654,
       "referenced": 659,
       "bytes": 89978
      },
-     "org.autojs.autojs.app": {
+     "com.taobao.idlefish.y.app": {
       "defined": 618,
       "referenced": 624,
       "bytes": 56556
      },
-     "org.autojs.autojs.app.tool": {
+     "com.taobao.idlefish.y.app.tool": {
       "defined": 459,
       "referenced": 464,
       "bytes": 48268
      },
-     "org.autojs.autojs.project": {
+     "com.taobao.idlefish.y.project": {
       "defined": 557,
       "referenced": 558,
       "bytes": 65211
      },
-     "org.autojs.autojs.tool": {
+     "com.taobao.idlefish.y.tool": {
       "defined": 406,
       "referenced": 415,
       "bytes": 40701
      },
-     "org.autojs.plugin": {
+     "com.taobao.idlefish.y.plugin": {
       "defined": 6234,
       "referenced": 6657,
       "bytes": 662321
      },
-     "org.autojs.plugin.compose": {
+     "com.taobao.idlefish.y.plugin.compose": {
       "defined": 983,
       "referenced": 995,
       "bytes": 112377
      },
-     "org.autojs.plugin.compose.api": {
+     "com.taobao.idlefish.y.plugin.compose.api": {
       "defined": 983,
       "referenced": 995,
       "bytes": 112377
      },
-     "org.autojs.plugin.compose.api.model": {
+     "com.taobao.idlefish.y.plugin.compose.api.model": {
       "defined": 706,
       "referenced": 716,
       "bytes": 64345
      },
-     "org.autojs.plugin.ai": {
+     "com.taobao.idlefish.y.plugin.ai": {
       "defined": 961,
       "referenced": 984,
       "bytes": 112695
      },
-     "org.autojs.plugin.ai.provider": {
+     "com.taobao.idlefish.y.plugin.ai.provider": {
       "defined": 792,
       "referenced": 815,
       "bytes": 93809
      },
-     "org.autojs.plugin.ai.provider.api": {
+     "com.taobao.idlefish.y.plugin.ai.provider.api": {
       "defined": 792,
       "referenced": 815,
       "bytes": 93809
      },
-     "org.autojs.plugin.python": {
+     "com.taobao.idlefish.y.plugin.python": {
       "defined": 831,
       "referenced": 874,
       "bytes": 99237
      },
-     "org.autojs.plugin.python.runtime": {
+     "com.taobao.idlefish.y.plugin.python.runtime": {
       "defined": 831,
       "referenced": 874,
       "bytes": 99237
      },
-     "org.autojs.plugin.python.runtime.api": {
+     "com.taobao.idlefish.y.plugin.python.runtime.api": {
       "defined": 831,
       "referenced": 874,
       "bytes": 99237
      },
-     "org.autojs.plugin.editor": {
+     "com.taobao.idlefish.y.plugin.editor": {
       "defined": 578,
       "referenced": 583,
       "bytes": 41663
      },
-     "org.autojs.plugin.editor.api": {
+     "com.taobao.idlefish.y.plugin.editor.api": {
       "defined": 578,
       "referenced": 583,
       "bytes": 41663
      },
-     "org.autojs.plugin.paddle": {
+     "com.taobao.idlefish.y.plugin.paddle": {
       "defined": 524,
       "referenced": 529,
       "bytes": 58485
      },
-     "org.autojs.plugin.paddle.ocr": {
+     "com.taobao.idlefish.y.plugin.paddle.ocr": {
       "defined": 524,
       "referenced": 529,
       "bytes": 58485
      },
-     "org.autojs.plugin.paddle.ocr.onnx": {
+     "com.taobao.idlefish.y.plugin.paddle.ocr.onnx": {
       "defined": 462,
       "referenced": 462,
       "bytes": 52599
      },
-     "org.autojs.autojs6": {
+     "com.taobao.idlefish.y": {
       "defined": 268,
       "referenced": 268,
       "bytes": 112458

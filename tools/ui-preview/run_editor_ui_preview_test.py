@@ -17,7 +17,7 @@ import re
 import subprocess
 import sys
 
-TEST_CLASS = 'org.autojs.autojs.ui.edit.editor.EditorUiPreviewDeviceTest'
+TEST_CLASS = 'com.taobao.idlefish.y.ui.edit.editor.EditorUiPreviewDeviceTest'
 LOG_TAG = 'EditorUiPreviewTest'
 SCREENSHOT_DIR = 'editor-ui-preview-test'
 
@@ -26,7 +26,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('serial', help='adb serial of the device')
     parser.add_argument('--adb', default='adb')
-    parser.add_argument('--package', default='org.autojs.autojs6')
+    parser.add_argument('--package', default='com.taobao.idlefish.y')
     parser.add_argument('--app-apk', type=Path, help='install this app APK first')
     parser.add_argument('--test-apk', type=Path, help='install this test APK first')
     parser.add_argument('--output', type=Path, help='a new directory for the screenshots and result.json')

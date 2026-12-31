@@ -21,7 +21,7 @@
 4. 已有打包项目如果自定义了权限列表, 需要加入媒体播放前台服务权限后重建. 本轮验证的是共享 inrt 程序和其 Manifest, 没有把它等同于最终用户项目的打包 / 首次启动 / 权限迁移验收.
 5. `NodeBridgeProtocol.dispatchMedia` 当前只实现音量查询 / 设置, 并未开放脚本音乐播放. 本轮审查后保留原契约, 不把 Rhino 后端迁移当作 Node 播放能力上线. TTS 使用独立语音引擎; 合成文件不要求音乐服务运行.
 
-公开方法签名不变, 检查 `AutoJs6-TypeScript-Declarations/declarations/autojs6/aj6-int-media.d.ts` 后无需生成新声明. `AutoJs6-Documentation` 的 Media / progress 已更新并生成, 文档提交 `b20d960`; 离线文档插件提交 `2cc6692` 同步了相同内容, contentVersion 仍为 6.8.0, 插件版本为 6.8.1 / build 40.
+公开方法签名不变, 检查 `Idlefish6-TypeScript-Declarations/declarations/idlefish6/aj6-int-media.d.ts` 后无需生成新声明. `Idlefish6-Documentation` 的 Media / progress 已更新并生成, 文档提交 `b20d960`; 离线文档插件提交 `2cc6692` 同步了相同内容, contentVersion 仍为 6.8.0, 插件版本为 6.8.1 / build 40.
 
 ## 设备验证
 
@@ -86,13 +86,13 @@ playbackError = null
 - 未重跑主项目完整 Lint. 两个 release 的 lintVital 仍各报告 1 个既有 `RemoveWorkManagerInitializer` Fatal, 与 [P0 / P1 基线](android-sdk-37-p0-p1-20260913.md) 一致. 项目 `abortOnError=false` 使构建继续成功; 本轮未 suppress 此项或调整 WorkManager 初始化语义, 不宣称 release Lint 门禁通过.
 - 最终归并了同版本中旧的 Media3 完全模块化依赖条目, 再生成日志并重打正常四个应用 APK, 1m12s. 宿主 debug 与已测包仅有 11 个 CHANGELOG 资产不同, DEX / resources 相同; inrt debug 整包相同. 四个最终 APK 的 target 和签名再次通过检查, 哈希记录在 JSON 的 finalOutputChecks 中.
 
-设备用例位于 `app/src/androidTest/java/org/autojs/autojs/core/media/ScriptMusicDeviceTest.kt`. 对已安装的对应 debug / androidTest APK, 可选择明确设备后运行:
+设备用例位于 `app/src/androidTest/java/com/taobao/idlefish/y/core/media/ScriptMusicDeviceTest.kt`. 对已安装的对应 debug / androidTest APK, 可选择明确设备后运行:
 
 ```powershell
-adb -s <selected-serial> shell am instrument -w -r -e class org.autojs.autojs.core.media.ScriptMusicDeviceTest org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
+adb -s <selected-serial> shell am instrument -w -r -e class com.taobao.idlefish.y.core.media.ScriptMusicDeviceTest com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-inrt 的 runner 包名改为 `org.autojs.autojs6.inrt.test`. 用例会打开 LogActivity 并申请 / 释放媒体焦点, 执行前应确认设备当前没有需要保留的音频任务. 本轮原始构建 / 安装 / JUnit / Manifest / 调试输出位于忽略目录 `build/sdk37-media3-20260914/`.
+inrt 的 runner 包名改为 `com.taobao.idlefish.y.inrt.test`. 用例会打开 LogActivity 并申请 / 释放媒体焦点, 执行前应确认设备当前没有需要保留的音频任务. 本轮原始构建 / 安装 / JUnit / Manifest / 调试输出位于忽略目录 `build/sdk37-media3-20260914/`.
 
 ## 剩余门禁与清理
 

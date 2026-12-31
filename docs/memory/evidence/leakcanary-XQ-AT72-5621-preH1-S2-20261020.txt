@@ -25,7 +25,7 @@ Signature: a039827e5d389ef7d8805d35cb51f7822947429d
 ├─ java.lang.Object[] array
 │    Leaking: NO (LooperHelper↓ is not leaking)
 │    ↓ Object[4104]
-├─ org.autojs.autojs.core.looper.LooperHelper class
+├─ com.taobao.idlefish.y.core.looper.LooperHelper class
 │    Leaking: NO (a class is never leaking)
 │    ↓ static LooperHelper.sLoopers
 │                          ~~~~~~~~
@@ -34,25 +34,25 @@ Signature: a039827e5d389ef7d8805d35cb51f7822947429d
 │    Retaining 11.4 MB in 414259 objects
 │    ↓ ConcurrentHashMap[key()]
 │                       ~~~~~~~
-├─ org.autojs.autojs.runtime.api.Threads$Companion$TimerThread instance
+├─ com.taobao.idlefish.y.runtime.api.Threads$Companion$TimerThread instance
 │    Leaking: UNKNOWN
 │    Retaining 1.0 kB in 32 objects
 │    Thread name: 'ScriptThread-6[/storage/emulated/0/Download/aj6-memory-probe/memory_probe_S2.js] (Spawn-5)'
 │    ↓ TimerThread.target
 │                  ~~~~~~
-├─ org.autojs.autojs.util.RhinoUtils$$ExternalSyntheticLambda18 instance
+├─ com.taobao.idlefish.y.util.RhinoUtils$$ExternalSyntheticLambda18 instance
 │    Leaking: UNKNOWN
 │    Retaining 327 B in 11 objects
 │    ↓ RhinoUtils$$ExternalSyntheticLambda18.f$0
 │                                            ~~~
-╰→ org.autojs.autojs.runtime.ScriptRuntime instance
+╰→ com.taobao.idlefish.y.runtime.ScriptRuntime instance
 ​     Leaking: YES (ObjectWatcher was watching this because ScriptRuntime of LoopBasedJavaScriptEngine #6
 ​     (/storage/emulated/0/Download/aj6-memory-probe/memory_probe_S2.js) exited)
 ​     Retaining 3.7 kB in 131 objects
 ​     key = 9e9b0916-0d5a-4e98-8eb3-aa410dbb270a
 ​     watchDurationMillis = 6330
 ​     retainedDurationMillis = 1314
-​     mUiHandlerAppContext instance of org.autojs.autojs.App
+​     mUiHandlerAppContext instance of com.taobao.idlefish.y.App
 ====================================
 0 LIBRARY LEAKS
 
@@ -71,7 +71,7 @@ Please include this in bug reports and Stack Overflow questions.
 Build.VERSION.SDK_INT: 31
 Build.MANUFACTURER: Sony
 LeakCanary version: 2.14
-App process name: org.autojs.autojs6
+App process name: com.taobao.idlefish.y
 Class count: 32760
 Instance count: 613788
 Primitive array count: 170039
@@ -82,14 +82,14 @@ Bitmap count: 0
 Bitmap total bytes: 0
 Large bitmap count: 0
 Large bitmap total bytes: 0
-Db 1: open /data/user/0/org.autojs.autojs6/no_backup/androidx.work.workdb
-Db 2: open /data/user/0/org.autojs.autojs6/databases/TimedTaskDatabase.db
-Db 3: open /data/user/0/org.autojs.autojs6/databases/IntentTaskDatabase.db
+Db 1: open /data/user/0/com.taobao.idlefish.y/no_backup/androidx.work.workdb
+Db 2: open /data/user/0/com.taobao.idlefish.y/databases/TimedTaskDatabase.db
+Db 3: open /data/user/0/com.taobao.idlefish.y/databases/IntentTaskDatabase.db
 Stats: LruCache[maxSize=3000,hits=250479,misses=682674,hitRate=26%]
 RandomAccess[bytes=30719879,reads=682674,travel=252806338153,range=57740007,size=66509861]
 Heap dump reason: 6 retained objects, app is visible
 Analysis duration: 304110 ms
-Heap dump file path: /storage/emulated/0/Download/leakcanary-org.autojs.autojs6/2026-10-20_21-58-41_856.hprof
+Heap dump file path: /storage/emulated/0/Download/leakcanary-com.taobao.idlefish.y/2026-10-20_21-58-41_856.hprof
 Heap dump timestamp: 1792505040240
 Heap dump duration: 3796 ms
 ====================================

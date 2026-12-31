@@ -1,12 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <queries>
-        <package android:name="org.autojs.autojs6" />
+        <package android:name="com.taobao.idlefish.y" />
     </queries>
 
     <application
         android:allowBackup="false"
-        android:label="AutoJs6 MCP Server Conformance"
+        android:label="Idlefish6 MCP Server Conformance"
         android:supportsRtl="true"
         android:testOnly="true"
         android:usesCleartextTraffic="false">
@@ -16,11 +16,11 @@
             android:name=".service.FakeMcpServerInfoService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":mcp_server">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.INFO" />
+                <action android:name="com.taobao.idlefish.y.plugin.INFO" />
                 <category android:name="mcp-server" />
             </intent-filter>
 
@@ -33,16 +33,16 @@
             android:name=".service.NormalMcpServerService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":mcp_server">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.MCP_SERVER" />
+                <action android:name="com.taobao.idlefish.y.plugin.MCP_SERVER" />
                 <category android:name="mcp-server" />
             </intent-filter>
 
             <meta-data
-                android:name="org.autojs.plugin.mcp.server.fake.SCENARIO"
+                android:name="com.taobao.idlefish.y.plugin.mcp.server.fake.SCENARIO"
                 android:value="normal" />
         </service>
 
@@ -50,16 +50,16 @@
             android:name=".service.WrongContractVersionMcpServerService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":mcp_server">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.MCP_SERVER" />
+                <action android:name="com.taobao.idlefish.y.plugin.MCP_SERVER" />
                 <category android:name="mcp-server" />
             </intent-filter>
 
             <meta-data
-                android:name="org.autojs.plugin.mcp.server.fake.SCENARIO"
+                android:name="com.taobao.idlefish.y.plugin.mcp.server.fake.SCENARIO"
                 android:value="wrong-contract-version" />
         </service>
 
@@ -67,16 +67,16 @@
             android:name=".service.OversizedBundleMcpServerService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":mcp_server">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.MCP_SERVER" />
+                <action android:name="com.taobao.idlefish.y.plugin.MCP_SERVER" />
                 <category android:name="mcp-server" />
             </intent-filter>
 
             <meta-data
-                android:name="org.autojs.plugin.mcp.server.fake.SCENARIO"
+                android:name="com.taobao.idlefish.y.plugin.mcp.server.fake.SCENARIO"
                 android:value="oversized-bundle" />
         </service>
 
@@ -84,16 +84,16 @@
             android:name=".service.DuplicateCallbackMcpServerService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":mcp_server">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.MCP_SERVER" />
+                <action android:name="com.taobao.idlefish.y.plugin.MCP_SERVER" />
                 <category android:name="mcp-server" />
             </intent-filter>
 
             <meta-data
-                android:name="org.autojs.plugin.mcp.server.fake.SCENARIO"
+                android:name="com.taobao.idlefish.y.plugin.mcp.server.fake.SCENARIO"
                 android:value="duplicate-callback" />
         </service>
 
@@ -102,16 +102,16 @@
             android:name=".service.DeathCallbackMcpServerService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":mcp_server_mortal">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.MCP_SERVER" />
+                <action android:name="com.taobao.idlefish.y.plugin.MCP_SERVER" />
                 <category android:name="mcp-server" />
             </intent-filter>
 
             <meta-data
-                android:name="org.autojs.plugin.mcp.server.fake.SCENARIO"
+                android:name="com.taobao.idlefish.y.plugin.mcp.server.fake.SCENARIO"
                 android:value="death-callback" />
         </service>
     </application>

@@ -43,7 +43,7 @@ Quantization implementations, without rhino.run, no-ops or fabricated results.
   match drawings require image.files; quantizeToFile also requires image.process.
   Raw calls cannot bypass these checks. File-only Bun grants can now recycle their
   own image/Mat handles without enabling processing.
-- The images/autojs6:images declarations now retain the image type namespace.
+- The images/idlefish6:images declarations now retain the image type namespace.
   Parameter types distinguish image, Mat and feature handles, preventing Mat or
   descriptor values from accidentally type-checking as bitmap pixel inputs.
 
@@ -117,7 +117,7 @@ microphone recordings or other personal media are used; fixture files are remove
   supervisor integrity checks pass without rebuilding their native payloads.
 - Host coverage remains 91 mounts, 1351 explicit exports and 1522 type/completion
   queries with zero failures; 8 extractor tests pass. These aggregate numbers do
-  not mean all AutoJs6 APIs are implemented in Node/Bun.
+  not mean all Idlefish6 APIs are implemented in Node/Bun.
 - Documentation generation checks all 163 modules. Offline normalization and its
   3 Python tests, Node's 2 Python tests, Bun's 38 Python tests and compatibility
   matrix freshness checks pass. New notes cover all ten languages. The host's

@@ -88,7 +88,7 @@ function commonChecks(next) {
     });
     check("load-dex", function () {
         runtime.loadDex(files.path("./sdk37-probe.dex"));
-        return String(Packages.org.autojs.sdk37.fixture.DexProbe.value()) === "SDK37_DEX_OK";
+        return String(Packages.com.taobao.idlefish.y.sdk37.fixture.DexProbe.value()) === "SDK37_DEX_OK";
     });
     // events.broadcast delivers through the script loop, so the round trip completes asynchronously.
     var delivered = null;

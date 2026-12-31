@@ -15,7 +15,7 @@ Last reviewed: 2026-08-26.
 - [ ] Compile main and androidTest Kotlin.
 - [ ] Assemble the universal debug/release-equivalent artifact under test.
 - [ ] Confirm no host Node runtime configuration task or BuildConfig flag exists.
-- [ ] Confirm the APK has no libnode.so or libautojs6-node.so.
+- [ ] Confirm the APK has no libnode.so or libidlefish6-node.so.
 - [ ] Confirm only normal host jniLibs are packaged.
 
 ## Device

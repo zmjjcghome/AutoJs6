@@ -1,6 +1,6 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
 }
 
@@ -9,7 +9,7 @@ plugins {
 // and error codes. Protocol document: docs/dev/terminal-plugin-protocol-v1.md (roadmap P1.4).
 // zh-CN: 宿主与终端插件 (3-Shell Terminal) 的 Binder 契约: AIDL, 发现与启动常量, 身份, 能力键, JSON 词汇, 上限与错误码.
 android {
-    namespace = "org.autojs.plugin.terminal.api"
+    namespace = "com.taobao.idlefish.y.plugin.terminal.api"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {

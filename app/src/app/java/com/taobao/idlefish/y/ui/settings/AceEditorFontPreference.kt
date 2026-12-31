@@ -1,0 +1,75 @@
+package com.taobao.idlefish.y.ui.settings
+
+import android.content.Context
+import android.util.AttributeSet
+import com.taobao.idlefish.y.theme.preference.MaterialPreference
+import com.taobao.idlefish.y.ui.edit.editor.ace.AceEditorFontDialog
+import com.taobao.idlefish.y.ui.edit.editor.ace.AceEditorFontManager
+import com.taobao.idlefish.y.ui.edit.editor.ace.AceEditorFontPreferences
+import com.taobao.idlefish.y.util.DialogUtils
+
+class AceEditorFontPreference : MaterialPreference {
+
+    private var fontPreviewHandler: ((String) -> Unit)? = null
+
+    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int, defStyleRes: Int) : super(context, attrs, defStyleAttr, defStyleRes) {
+        init()
+    }
+
+    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr) {
+        init()
+    }
+
+    constructor(context: Context, attrs: AttributeSet?) : super(context, attrs) {
+        init()
+    }
+
+    constructor(context: Context) : super(context) {
+        init()
+    }
+
+    private fun init() {
+        useCurrentFontSummaryProvider()
+    }
+
+    fun setAvailableForCurrentEngine(available: Boolean, unavailableSummary: CharSequence) {
+        if (available) {
+            useCurrentFontSummaryProvider()
+        } else {
+            summaryProvider = SummaryProvider<AceEditorFontPreference> {
+                unavailableSummary
+            }
+        }
+    }
+
+    private fun useCurrentFontSummaryProvider() {
+        summaryProvider = SummaryProvider<AceEditorFontPreference> {
+            val manager = AceEditorFontManager.get(prefContext)
+            manager.displayName(currentFontId(), prefContext)
+        }
+    }
+
+    override fun onClick() {
+        if (handleUnavailableClickIfNeeded()) {
+            return
+        }
+        DialogUtils.buildAndShowAdaptive {
+            AceEditorFontDialog.build(
+                context = prefContext,
+                currentFontId = currentFontId(),
+                onSelected = { fontId ->
+                    AceEditorFontPreferences.setId(fontId)
+                    notifyChanged()
+                },
+                onPreviewRequested = fontPreviewHandler,
+            )
+        }
+    }
+
+    fun setFontPreviewHandler(handler: ((String) -> Unit)?) {
+        fontPreviewHandler = handler
+    }
+
+    private fun currentFontId(): String = AceEditorFontPreferences.getId()
+
+}

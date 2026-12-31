@@ -137,7 +137,7 @@ fun readPythonGateTestSummary(
     return PythonGateTestSummary(task, tests, failures, errors, skipped)
 }
 
-val skipCiLintVital = providers.gradleProperty("autojs.ci.skipLintVital")
+val skipCiLintVital = providers.gradleProperty("idlefish.ci.skipLintVital")
     .map { value -> value.trim().lowercase() in setOf("true", "1", "yes", "on") }
     .orElse(false)
 
@@ -395,7 +395,7 @@ tasks {
                 manifest,
                 buildString {
                     appendLine("{")
-                    appendLine("  \"schema\": \"org.autojs6.python-runtime.release-api-distribution\",")
+                    appendLine("  \"schema\": \"com.taobao.idlefish.y.python-runtime.release-api-distribution\",")
                     appendLine("  \"schemaVersion\": 1,")
                     appendLine("  \"distributionVersion\": \"1.6.0\",")
                     appendLine("  \"releaseChannel\": \"STABLE\",")
@@ -526,13 +526,13 @@ tasks {
                     "inrt/**/AndroidManifest.xml",
                 )
             }.files.forEach { file ->
-                if ("org.autojs.plugin.python.RUNTIME" in file.readText()) {
+                if ("com.taobao.idlefish.y.plugin.python.RUNTIME" in file.readText()) {
                     violations += "production manifest uses broad Python runtime action visibility in ${file.relativeTo(rootDir)}"
                 }
             }
             val mainManifest = file("app/src/main/AndroidManifest.xml")
             val mainManifestText = if (mainManifest.isFile) mainManifest.readText() else ""
-            if ("<package android:name=\"io.github.supermonster003.autojs6.plugin.python.runtime\" />" !in mainManifestText) {
+            if ("<package android:name=\"io.github.supermonster003.idlefish6.plugin.python.runtime\" />" !in mainManifestText) {
                 violations += "main manifest is missing exact official Python Runtime package visibility"
             }
             fileTree("app/src") {
@@ -542,8 +542,8 @@ tasks {
                 .forEach { file -> violations += "embedded Python native library in ${file.relativeTo(rootDir)}" }
 
             listOf(
-                "autojs.python.preview.enabled",
-                "autojs.python.release.candidate.enabled",
+                "idlefish.python.preview.enabled",
+                "idlefish.python.release.candidate.enabled",
                 "PYTHON_RUNTIME_PREVIEW_ENABLED",
                 "PYTHON_RUNTIME_RELEASE_CANDIDATE_ENABLED",
             ).forEach { staleFlag ->
@@ -553,7 +553,7 @@ tasks {
             }
 
             val channelPolicy = file(
-                "app/src/main/java/org/autojs/autojs/script/PythonRuntimeChannelPolicy.kt",
+                "app/src/main/java/com/taobao/idlefish/y/script/PythonRuntimeChannelPolicy.kt",
             )
             val channelPolicyText = if (channelPolicy.isFile) channelPolicy.readText() else ""
             listOf(
@@ -565,7 +565,7 @@ tasks {
                 }
             }
             val previewFeature = file(
-                "app/src/main/java/org/autojs/autojs/script/PythonScriptSource.kt",
+                "app/src/main/java/com/taobao/idlefish/y/script/PythonScriptSource.kt",
             )
             if (
                 !previewFeature.isFile ||
@@ -575,7 +575,7 @@ tasks {
             }
 
             val transport = file(
-                "app/src/main/java/org/autojs/autojs/core/plugin/python/PythonRuntimeOfficialTransport.kt",
+                "app/src/main/java/com/taobao/idlefish/y/core/plugin/python/PythonRuntimeOfficialTransport.kt",
             )
             val transportText = if (transport.isFile) transport.readText() else ""
             listOf(
@@ -595,7 +595,7 @@ tasks {
             }
 
             val client = file(
-                "app/src/main/java/org/autojs/autojs/core/plugin/python/PythonRuntimeClient.kt",
+                "app/src/main/java/com/taobao/idlefish/y/core/plugin/python/PythonRuntimeClient.kt",
             )
             val clientText = if (client.isFile) client.readText() else ""
             listOf(
@@ -630,9 +630,9 @@ tasks {
             listOf(
                 "android:testOnly=\"true\"",
                 "android:exported=\"true\"",
-                "android:permission=\"org.autojs.permission.PLUGIN\"",
+                "android:permission=\"com.taobao.idlefish.y.permission.PLUGIN\"",
                 "android:process=\":python_runtime\"",
-                "org.autojs.plugin.python.RUNTIME",
+                "com.taobao.idlefish.y.plugin.python.RUNTIME",
             ).forEach { marker ->
                 if (marker !in fixtureManifestText) violations += "conformance manifest is missing $marker"
             }
@@ -722,7 +722,7 @@ tasks {
                         action.getAttributeNS(
                             "http://schemas.android.com/apk/res/android",
                             "name",
-                        ) == "org.autojs.plugin.python.RUNTIME"
+                        ) == "com.taobao.idlefish.y.plugin.python.RUNTIME"
                     }
                 }
             }
@@ -731,7 +731,7 @@ tasks {
             }
 
             val androidTestHarnessSource = file(
-                "app/src/androidTest/java/org/autojs/autojs/core/plugin/python/" +
+                "app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/python/" +
                     "AndroidPythonRuntimeConformanceTransport.kt",
             )
             check(androidTestHarnessSource.isFile) {
@@ -750,7 +750,7 @@ tasks {
             }
 
             val androidTestSource = file(
-                "app/src/androidTest/java/org/autojs/autojs/core/plugin/python/" +
+                "app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/python/" +
                     "PythonRuntimeAndroidConformanceTest.kt",
             )
             check(androidTestSource.isFile) {
@@ -761,7 +761,7 @@ tasks {
                 "@Test",
                 "Binder.getCallingUid",
                 "ParcelFileDescriptor",
-                "autojs.python.r1.conformance.enabled",
+                "idlefish.python.r1.conformance.enabled",
                 "exactActionDiscoveryBindsWithNullActionAndReturnsValidatedMetadata",
                 "realPfdNormalSessionEnforcesCreditsOutputResultAndCallbackUid",
             ).forEach { marker ->
@@ -771,7 +771,7 @@ tasks {
             }
 
             val fakeServiceSource = file(
-                "test-apps/python-runtime-conformance/src/main/java/org/autojs/plugin/python/" +
+                "test-apps/python-runtime-conformance/src/main/java/com/taobao/idlefish/y/plugin/python/" +
                     "runtime/fake/service/FakePythonRuntimeService.kt",
             )
             val fakeServiceText = if (fakeServiceSource.isFile) fakeServiceSource.readText() else ""
@@ -921,23 +921,23 @@ tasks {
             }
 
             val expectedHostPolicyResults = setOf(
-                "TEST-org.autojs.autojs.core.plugin.python.PythonProjectWorkspacePolicyTest.xml",
-                "TEST-org.autojs.autojs.core.plugin.python.PythonRuntimeProviderSelectionPolicyTest.xml",
-                "TEST-org.autojs.autojs.core.plugin.python.PythonRuntimeHostPlanningTest.xml",
-                "TEST-org.autojs.autojs.core.plugin.python.PythonRuntimePluginStateChangePolicyTest.xml",
+                "TEST-com.taobao.idlefish.y.core.plugin.python.PythonProjectWorkspacePolicyTest.xml",
+                "TEST-com.taobao.idlefish.y.core.plugin.python.PythonRuntimeProviderSelectionPolicyTest.xml",
+                "TEST-com.taobao.idlefish.y.core.plugin.python.PythonRuntimeHostPlanningTest.xml",
+                "TEST-com.taobao.idlefish.y.core.plugin.python.PythonRuntimePluginStateChangePolicyTest.xml",
             )
             val hostPolicyResultDirectory = file("app/build/test-results/testAppDebugUnitTest")
             requireExactSuites(
                 hostPolicyResultDirectory,
                 expectedHostPolicyResults,
-                "TEST-org.autojs.autojs.core.plugin.python.",
+                "TEST-com.taobao.idlefish.y.core.plugin.python.",
                 "Python host policy",
             )
 
             val expectedFakeProviderResults = setOf(
-                "TEST-org.autojs.plugin.python.runtime.fake.FakeOwnershipAndSnapshotTest.xml",
-                "TEST-org.autojs.plugin.python.runtime.fake.FakePythonFixtureAndCaseTest.xml",
-                "TEST-org.autojs.plugin.python.runtime.fake.FakePythonSessionMachineTest.xml",
+                "TEST-com.taobao.idlefish.y.plugin.python.runtime.fake.FakeOwnershipAndSnapshotTest.xml",
+                "TEST-com.taobao.idlefish.y.plugin.python.runtime.fake.FakePythonFixtureAndCaseTest.xml",
+                "TEST-com.taobao.idlefish.y.plugin.python.runtime.fake.FakePythonSessionMachineTest.xml",
             )
             val fakeProviderResultDirectory = file(
                 "test-apps/python-runtime-conformance/build/test-results/testDebugUnitTest",
@@ -945,12 +945,12 @@ tasks {
             requireExactSuites(
                 fakeProviderResultDirectory,
                 expectedFakeProviderResults,
-                "TEST-org.autojs.plugin.python.runtime.fake.",
+                "TEST-com.taobao.idlefish.y.plugin.python.runtime.fake.",
                 "Python fake provider",
             )
 
             val expectedConsumerResults = setOf(
-                "TEST-org.autojs.plugin.python.runtime.consumer.PythonRuntimeApiDistributionSmokeTest.xml",
+                "TEST-com.taobao.idlefish.y.plugin.python.runtime.consumer.PythonRuntimeApiDistributionSmokeTest.xml",
             )
             val consumerResultDirectory = file(
                 "test-apps/python-runtime-api-consumer/build/test-results/testDebugUnitTest",
@@ -958,7 +958,7 @@ tasks {
             requireExactSuites(
                 consumerResultDirectory,
                 expectedConsumerResults,
-                "TEST-org.autojs.plugin.python.runtime.consumer.",
+                "TEST-com.taobao.idlefish.y.plugin.python.runtime.consumer.",
                 "Python API consumer",
             )
 
@@ -1057,51 +1057,51 @@ tasks {
                 "Unable to remove stale Python R1 device receipt: $receipt"
             }
 
-            val serial = providers.gradleProperty("autojs.python.r1.deviceSerial")
+            val serial = providers.gradleProperty("idlefish.python.r1.deviceSerial")
                 .orNull
                 ?.trim()
                 ?.takeIf(String::isNotEmpty)
                 ?: error(
                     "Python R1 device conformance requires " +
-                        "-Pautojs.python.r1.deviceSerial=<exact-serial>",
+                        "-Pidlefish.python.r1.deviceSerial=<exact-serial>",
                 )
             check(!serial.startsWith("-") && serial.matches(Regex("[A-Za-z0-9._:-]+"))) {
                 "Invalid exact Python R1 device serial"
             }
 
-            val expectedApi = providers.gradleProperty("autojs.python.r1.expectedApi")
+            val expectedApi = providers.gradleProperty("idlefish.python.r1.expectedApi")
                 .orNull
                 ?.trim()
                 ?.toIntOrNull()
                 ?: error(
                     "Python R1 device conformance requires " +
-                        "-Pautojs.python.r1.expectedApi=<integer>",
+                        "-Pidlefish.python.r1.expectedApi=<integer>",
                 )
             check(expectedApi >= 24) { "Python R1 device API must be 24 or newer" }
 
-            val expectedAbi = providers.gradleProperty("autojs.python.r1.expectedAbi")
+            val expectedAbi = providers.gradleProperty("idlefish.python.r1.expectedAbi")
                 .orNull
                 ?.trim()
                 ?.takeIf(String::isNotEmpty)
                 ?: error(
                     "Python R1 device conformance requires " +
-                        "-Pautojs.python.r1.expectedAbi=<exact-abi>",
+                        "-Pidlefish.python.r1.expectedAbi=<exact-abi>",
                 )
             check(expectedAbi in setOf("arm64-v8a", "x86_64", "armeabi-v7a", "x86")) {
                 "Unsupported exact Python R1 device ABI: $expectedAbi"
             }
 
-            val mutationConfirmed = providers.gradleProperty("autojs.python.r1.confirmDeviceMutation")
+            val mutationConfirmed = providers.gradleProperty("idlefish.python.r1.confirmDeviceMutation")
                 .orNull
                 ?.trim()
             check(mutationConfirmed == "true") {
                 "Python R1 device conformance requires the exact opt-in " +
-                    "-Pautojs.python.r1.confirmDeviceMutation=true"
+                    "-Pidlefish.python.r1.confirmDeviceMutation=true"
             }
 
             System.getenv("ANDROID_SERIAL")?.trim()?.takeIf(String::isNotEmpty)?.let { environmentSerial ->
                 check(environmentSerial == serial) {
-                    "ANDROID_SERIAL differs from -Pautojs.python.r1.deviceSerial; refusing ambiguous device scope"
+                    "ANDROID_SERIAL differs from -Pidlefish.python.r1.deviceSerial; refusing ambiguous device scope"
                 }
             }
 

@@ -1,7 +1,7 @@
 // Selector result parity snapshot (ROADMAP selector P0.2; the "order and count unchanged" check of P2.1-P2.3 and P5.1):
 // driven by device_parity.py, which opens the screen first and writes the prelude `var AJ6SEL = {...};`.
 //
-// On a fixed screen (AutoJs6 main screen, home page of the system settings) the cases below run, and the result
+// On a fixed screen (Idlefish6 main screen, home page of the system settings) the cases below run, and the result
 // sequence of each is recorded as node fingerprints: [fingerprint(), depth(), indexInParent()] in result order.
 // The literal values some cases need (an id, a text, a class name) are derived from the screen by fixed rules over the
 // full DFS result, so a rerun derives the same selectors; the snapshot keeps only a hash of each literal (no screen
@@ -15,7 +15,7 @@
 
 var CFG = typeof AJ6SEL === 'object' ? AJ6SEL : {};
 var SCENARIO = CFG.scenario || 'main';
-var EXPECT = CFG.expectPackage || 'org.autojs.autojs6';
+var EXPECT = CFG.expectPackage || 'com.taobao.idlefish.y';
 var WIDTH = CFG.width || device.width;
 var HEIGHT = CFG.height || device.height;
 var OUT = CFG.out || '/sdcard/Download/aj6-selector/parity.out.json';
@@ -143,7 +143,7 @@ function waitService() {
 
 function run() {
     if (!waitService()) {
-        result.errors.push('the accessibility service of AutoJs6 is not running');
+        result.errors.push('the accessibility service of Idlefish6 is not running');
         return;
     }
     var pkg = null;

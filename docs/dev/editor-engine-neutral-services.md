@@ -30,7 +30,7 @@ Engine-neutral services and common UI must not depend on:
 - Android `Editable` or `Layout`.
 - `TextViewUndoRedo`.
 - `WebView` or `AceCodeEditor`.
-- ACE JavaScript globals such as `window.AutoJsAce`.
+- ACE JavaScript globals such as `window.IdlefishAce`.
 - Native IME workarounds such as `requestRectangleOnScreen`.
 
 ## Service Boundaries

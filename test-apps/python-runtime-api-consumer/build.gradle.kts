@@ -1,15 +1,15 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.application")
 }
 
 android {
-    namespace = "org.autojs.plugin.python.runtime.consumer"
+    namespace = "com.taobao.idlefish.y.plugin.python.runtime.consumer"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {
-        applicationId = "org.autojs.plugin.python.runtime.consumer"
+        applicationId = "com.taobao.idlefish.y.plugin.python.runtime.consumer"
         minSdk = versions.sdkVersionMin
         targetSdk = versions.sdkVersionTarget
         versionCode = 1

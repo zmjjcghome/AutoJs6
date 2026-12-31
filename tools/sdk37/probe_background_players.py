@@ -16,8 +16,8 @@ PLAYERS = {
     'amber': ('Three-Amber-Player', 'three.amber.player', 'three.amber.player'),
     'terra': ('Three-Terra-Player', 'audioplayer', 'threeterraplayer'),
 }
-PREFIX = 'io.github.supermonster003.autojs6.plugin.'
-FIXTURE = 'org.autojs.sdk37.fleetfixture'
+PREFIX = 'io.github.supermonster003.idlefish6.plugin.'
+FIXTURE = 'com.taobao.idlefish.y.sdk37.fleetfixture'
 
 
 def main():
@@ -87,7 +87,7 @@ def main():
         for name in args.player:
             repo_name, package_suffix, namespace_suffix = PLAYERS[name]
             package, namespace = PREFIX + package_suffix, PREFIX + namespace_suffix
-            directory = args.projects / ('AutoJs6-Plugin-' + repo_name) / 'app/build/outputs/apk/debug'
+            directory = args.projects / ('Idlefish6-Plugin-' + repo_name) / 'app/build/outputs/apk/debug'
             metadata = json.loads((directory / 'output-metadata.json').read_text(encoding='utf-8'))
             if metadata['applicationId'] != package:
                 raise RuntimeError('Unexpected APK application ID')

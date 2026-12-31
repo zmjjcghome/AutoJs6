@@ -6,7 +6,7 @@
 
 ## 0. 结论
 
-- 做了什么: 打包应用的 APK 由模板插件在宿主 `inrt` 风味的模板 (`template.apk`) 上改写而成, 模板原先与 AutoJs6 共用 `app/src/main` 的全部代码, 资源与清单. 本主题分两步把只有 AutoJs6 用的部分移出模板:
+- 做了什么: 打包应用的 APK 由模板插件在宿主 `inrt` 风味的模板 (`template.apk`) 上改写而成, 模板原先与 Idlefish6 共用 `app/src/main` 的全部代码, 资源与清单. 本主题分两步把只有 Idlefish6 用的部分移出模板:
   - 第一步 (P0 - P5, 11-14 - 11-20): 清单精简 (P1), R8 / D8 编译器改为打包选项 "运行时 DEX 编译" (P2), 打包选项 "保留语言" (P3), 宿主界面簇的代码, 资源与字符串移到 app 风味 (P4).
   - 第二步 (P6 - P7, 11-20 - 11-28): 宿主逻辑块逐块评估 (P6.1 - P6.8, P6.21) 与实施 (P6.9 - P6.27), 收口 (P6.20), 门禁常态化 (P7.1).
 - 省了多少 (第 1 节): universal 模板 40,481,800 -> 23,108,143 字节 (-17,373,657, -42.9%), arm64-v8a 39,262,046 -> 21,888,393 (-17,373,653, -44.3%). 第一步 -11,500,964, 第二步 -5,872,693 (universal). 用户拿到的打包样例 (XQ-AT72, minimal, 默认选项) 第二步又小 5,884,032 字节 (-21.0%).
@@ -55,7 +55,7 @@
 | P6.17c 设置导入与备份 | -33,188 | -49,326 | 67% |
 | P6.11 打包页与签名 | -321,658 | -288,544 | 111% |
 | P6.13 编译支持 | -607,104 | -697,981 | 87% (JVM 部分推迟到 P6.27, D58) |
-| P6.12 + P6.23 Python / Lua / QuickJS / AutoJs4 | -330,664 | 约 -317,000 | 104% |
+| P6.12 + P6.23 Python / Lua / QuickJS / Idlefish4 | -330,664 | 约 -317,000 | 104% |
 | P6.24 占位机制 (不搬类) | +24,572 | - | - |
 | P6.27 JVM 源码引擎 | -203,395 | -178,226 | 114% |
 | P6.15 + P6.16 + P6.22 插件中心, network, 离线文档等 | -1,579,398 | -1,421,152 | 111% |
@@ -83,7 +83,7 @@
 | zip 结构 (条目数, 文件头与目录) | 3801, 449,776 | 3465, 416,887 | 3260, 395,440 | -54,336 |
 | APK | 39,262,046 | 27,761,090 | 21,888,393 | -17,373,653 |
 
-- DEX 定义方法 405,861 -> 305,556 -> 245,841, 定义字节 41,668,218 -> 31,461,799 -> 24,591,256; `org.autojs.autojs` 的定义字节 16.52 -> 13.60 -> 8.97 原始 MiB; 官方插件 API 存根 `org.autojs.plugin` 1,604,888 -> 1,603,431 -> 662,321 (第二步把只被宿主用到的存根改成 `"appImplementation"`).
+- DEX 定义方法 405,861 -> 305,556 -> 245,841, 定义字节 41,668,218 -> 31,461,799 -> 24,591,256; `com.taobao.idlefish.y` 的定义字节 16.52 -> 13.60 -> 8.97 原始 MiB; 官方插件 API 存根 `com.taobao.idlefish.y.plugin` 1,604,888 -> 1,603,431 -> 662,321 (第二步把只被宿主用到的存根改成 `"appImplementation"`).
 - 模板里不再有 R8 (`com.android.tools.r8`) 与 `new_api_database.ser` (roadmap 第 1.2 节的基线里 R8 合计约 5.40 MiB, 占 arm64 模板的 14.4%).
 - resources.arsc: 宿主 10 种非默认语言合计可裁字节 3,475,267 -> 1,752,709 -> 1,121,486, 默认配置 710,372 (基线 897,238). P6.20 每种语言的可裁字节: ru 171,759, ar 139,286, ja 138,780, ko 130,232, es 125,484, fr 124,554, zh 88,554, zh-TW 80,401, zh-HK 75,025, en 47,411 (英文始终保留) ([size-p6.20-20261128.md](size-p6.20-20261128.md) "resources.arsc 按语言").
 
@@ -138,39 +138,39 @@ XQ-AT72, minimal 变体, 括号内为与同一时期默认选项之差 (size-sum
 
 ### 3.1 源集布局 (宿主 `25070be63`, 当场数)
 
-app 模块有两个风味: `app` 是 AutoJs6, `inrt` 是打包应用的模板. 共用源集同时进两个风味; 只有 AutoJs6 用的放 app 风味的源集, 包名不变.
+app 模块有两个风味: `app` 是 Idlefish6, `inrt` 是打包应用的模板. 共用源集同时进两个风味; 只有 Idlefish6 用的放 app 风味的源集, 包名不变.
 
 | 源集 | 进哪些变体 | 源文件 (.kt / .java) | 资源文件 (`res/`, 不含 `values*`) | `values*` 文件 | 默认语言 `values/` 的 `<string>` / `<plurals>` / `<string-array>` | 其他 |
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | `main` | 两个风味 | 1990 | 1590 | 236 | 2699 / 11 / 1 | 清单, `assets` 17, `assets-app` 300, `assets-inrt` 4, `jniLibs` 5, `cpp` 4, `aidl` 2 |
-| `app` | AutoJs6 | 1485 | 440 | 532 | 3502 / 18 / 50 | 清单 |
-| `appDebug` | AutoJs6 debug | 8 | 2 | 0 | - | 清单 (探针与冒烟活动) |
-| `appRelease` | AutoJs6 release | 2 | 0 | 0 | - | |
+| `app` | Idlefish6 | 1485 | 440 | 532 | 3502 / 18 / 50 | 清单 |
+| `appDebug` | Idlefish6 debug | 8 | 2 | 0 | - | 清单 (探针与冒烟活动) |
+| `appRelease` | Idlefish6 release | 2 | 0 | 0 | - | |
 | `inrt` | 打包应用 | 2 | 0 | 0 | - | `FlavorRegistrations.kt` (什么也不注册), `RemoteDebugEntry.kt` |
 | `inrtDebug` | 打包应用 debug | 1 | 0 | 0 | - | |
 | `debug` | 两个风味的 debug | 11 | 2 | 1 | - | 清单 |
 | `release` | 两个风味的 release | 1 | 0 | 0 | - | |
 | `target37` | 目标 SDK 37 时的 app 风味 | 0 | 0 | 0 | - | 清单 (经 `androidComponents` 的变体 API 加入) |
 | `test` (共用单测) | 两个风味 | 717 | - | - | - | `resources` 81 |
-| `testApp` / `testAppDebug` / `testAppRelease` | AutoJs6 | 673 / 3 / 2 | - | - | - | |
+| `testApp` / `testAppDebug` / `testAppRelease` | Idlefish6 | 673 / 3 / 2 | - | - | - | |
 | `testInrt` | 打包应用 | 7 | - | - | - | 打包应用行为的单测 (例如 `PackagedAppEnginesTest`, `DebugHooksPackagedAppTest`) |
 | `androidTest` (共用设备测试) | 两个风味 | 239 | 6 | 2 | - | 清单, `assets` 54, `aidl` 2 |
-| `androidTestApp` | AutoJs6 | 334 | - | - | - | |
+| `androidTestApp` | Idlefish6 | 334 | - | - | - | |
 
 - 字符串的 11 个语言目录在 `main` 与 `app` 两侧同步 (`app/src/app/res` 下 12 个 `values*` 目录 = 11 个语言目录 + `values-night`). 第一步 P4.5 搬走 2626 个资源 (11 个语言目录合计 27,897 个元素), 留下 3513 个 ([p4.5-string-move-20261120.md](p4.5-string-move-20261120.md) 结论); 第二步各卡用 `inrt_string_owner.py --apply` 随代码搬迁.
-- 非测试源文件共 3500 个 (上表 main, app, appDebug, appRelease, inrt, inrtDebug, debug, release 相加), 其中只进 AutoJs6 的 app 风味源集 (app + appDebug + appRelease) 1495 个, 约 43%.
+- 非测试源文件共 3500 个 (上表 main, app, appDebug, appRelease, inrt, inrtDebug, debug, release 相加), 其中只进 Idlefish6 的 app 风味源集 (app + appDebug + appRelease) 1495 个, 约 43%.
 
 ### 3.2 登记点
 
-共用代码不直接引用 app 风味的类 (那样 AutoJs6 照常构建, 模板却编译不过), 而是经登记点: main 定义登记点, 默认值就是打包应用的行为; app 风味在 `src/app/java/org/autojs/autojs/FlavorRegistrations.kt` 的 `install` 里注册宿主实现 (`App` 在每个进程最先调用它), 主进程的启动工作放 `initializeMainProcess`, 启动维护放 `scheduleMaintenance`; inrt 风味的同名对象什么也不注册. 与 [inrt-source-sets.md](../../dev/inrt-source-sets.md) 第 3 节一致:
+共用代码不直接引用 app 风味的类 (那样 Idlefish6 照常构建, 模板却编译不过), 而是经登记点: main 定义登记点, 默认值就是打包应用的行为; app 风味在 `src/app/java/com/taobao/idlefish/y/FlavorRegistrations.kt` 的 `install` 里注册宿主实现 (`App` 在每个进程最先调用它), 主进程的启动工作放 `initializeMainProcess`, 启动维护放 `scheduleMaintenance`; inrt 风味的同名对象什么也不注册. 与 [inrt-source-sets.md](../../dev/inrt-source-sets.md) 第 3 节一致:
 
 | 登记点 (main) | 管什么 | 宿主实现 | 来自 |
 | --- | --- | --- | --- |
 | `HostUi` | 打开宿主页面 (插件中心, 插件安装向导, 插件设置等) | `AppHostUi` | P4.2 (S2), P6.15 |
-| `engine.HostEngines` | 只在宿主登记的脚本引擎 (Python, Lua, QuickJS, AutoJs4, JVM 源码) | `AppHostEngines` | P6.12, P6.27 |
+| `engine.HostEngines` | 只在宿主登记的脚本引擎 (Python, Lua, QuickJS, Idlefish4, JVM 源码) | `AppHostEngines` | P6.12, P6.27 |
 | `engine.compile.CompileSupport` | 运行期编译: TypeScript 预处理, 远程 JVM 引擎, R8 加载, retrace | `HostCompileSupport` | P6.13 (D39) |
 | `ApkBuilder.registerRemoteBuildBackend` | ApkBuilder 的远程构建后端 | `RemoteApkBuildBackend` | P6.11 (D38) |
-| `engine.NodeBridgePluginModules` | Node / Bun 桥上 AutoJs6 专用插件的模块 (默认 `PACKAGED_APP`, 按模块应答带码错误) | `HostNodeBridgePluginModules` | P6.24 - P6.26 (D63, D65) |
+| `engine.NodeBridgePluginModules` | Node / Bun 桥上 Idlefish6 专用插件的模块 (默认 `PACKAGED_APP`, 按模块应答带码错误) | `HostNodeBridgePluginModules` | P6.24 - P6.26 (D63, D65) |
 | `engine.NodeBridgeOfflineDocs` | Node 桥用的离线文档插件 | `OfflineDocsNodeBridgeProvider` | P6.22 (D52) |
 | `runtime.ScriptRuntimeHostServices` | 每个脚本运行时创建并关闭的服务工厂 (installer, gallery, terminal; 空槽位即打包应用) | `InstallerService` 等 | P6.24 / P6.25 (D62) |
 | `runtime.api.modules.ScriptPluginBackends` | 部分可用模块的插件部分 (alarm, mediastudio, batchrename, agent) | `HostScriptPluginBackends` | P6.26 (D55) |
@@ -214,15 +214,15 @@ app 模块有两个风味: `app` 是 AutoJs6, `inrt` 是打包应用的模板. �
 | `core.plugin.typescript` | 1,323 | 1 KB | `CompileSupport` 与执行入口判断 TypeScript 源 (P6.13) |
 | `ui.settings` | 609 | 0.4 KB | 控制台与内存诊断 |
 
-名单之外按决定留下的: python 运行时存根 `org.autojs.plugin.python.runtime.api` 99,237 定义字节 (D57, 共用的 Python 启动策略在运行时用到它的枚举与校验类), `core.plugin.python` 2 个小类, `core.debug` 的登记点与三个空接口 3,926 字节 (D48).
+名单之外按决定留下的: python 运行时存根 `com.taobao.idlefish.y.plugin.python.runtime.api` 99,237 定义字节 (D57, 共用的 Python 启动策略在运行时用到它的枚举与校验类), `core.plugin.python` 2 个小类, `core.debug` 的登记点与三个空接口 3,926 字节 (D48).
 
 ## 4. 打包应用里不再提供的功能
 
 原则 (D9, D49): 除下面明示的变化外, 文档记载的脚本 API 在打包应用里行为不变; 不再提供的功能不允许静默失败. 脚本看到的有四种:
 
-1. `PackagedAppUnavailableException` (`runtime.exception.PackagedAppUnavailable`, P6.10): 消息为 "<功能>: 只在 AutoJs6 中可用, 打包应用不支持." (英文 "<feature>: only available in AutoJs6, not in packaged applications.") 加替代办法, 文案 11 个语言目录. 当前 7 项 (`PackagedAppFeature`): `APK_BUILDER`, `PYTHON`, `LUA`, `QUICKJS`, `JVM_SOURCE`, `TYPESCRIPT_COMPILATION`, `R8_COMPILER`.
+1. `PackagedAppUnavailableException` (`runtime.exception.PackagedAppUnavailable`, P6.10): 消息为 "<功能>: 只在 Idlefish6 中可用, 打包应用不支持." (英文 "<feature>: only available in Idlefish6, not in packaged applications.") 加替代办法, 文案 11 个语言目录. 当前 7 项 (`PackagedAppFeature`): `APK_BUILDER`, `PYTHON`, `LUA`, `QUICKJS`, `JVM_SOURCE`, `TYPESCRIPT_COMPILATION`, `R8_COMPILER`.
 2. 模块原有的错误类型加错误码 `PACKAGED_APP_UNAVAILABLE` (D56): 整个搬走的模块在 `ScriptModulePlaceholders` 里有占位 (D54: 状态查询返回固定值, 其余成员失败, `*Async` 以带码的错误拒绝); Node / Bun 一侧由 `NodeBridgePluginModules` 的默认值应答, 门面把状态查询映射成 `false` / `"unavailable"` / `[]` (D65). 装没装对应插件结果一致.
-3. Java 库的说明 (`PluginJavaPackageCatalog.HOST_ONLY`, D43 / D44): 脚本用到打包应用不含的库的类而出错时, 错误消息之后一行说明该库只在 AutoJs6 中可用 (ZXing 另附替代办法). 当前 16 个包前缀, 13 个库: ZXing, ZXing Android Embedded, LicensesDialog, JDeferred, ColorPicker, AnimatedSvgView, Material Date Time Picker, apksig, ApkSigner keystore reader, Markwon, Prism4j, CommonMark, Retrofit.
+3. Java 库的说明 (`PluginJavaPackageCatalog.HOST_ONLY`, D43 / D44): 脚本用到打包应用不含的库的类而出错时, 错误消息之后一行说明该库只在 Idlefish6 中可用 (ZXing 另附替代办法). 当前 16 个包前缀, 13 个库: ZXing, ZXing Android Embedded, LicensesDialog, JDeferred, ColorPicker, AnimatedSvgView, Material Date Time Picker, apksig, ApkSigner keystore reader, Markwon, Prism4j, CommonMark, Retrofit.
 4. 按文档返回 "不可用" 的状态值 (例如 `debugging.isAttached` 永远为 false).
 
 逐项 (第二步的 "实测" 与用例出自 [p6.20-20261128.md](p6.20-20261128.md) 第 4 节, 在只读 AVD_API_33 与 XQ-AT72 上全部通过; 冒烟项在 `tools/inrt-slim/smoke/project/main.js`, 探针在 `tools/inrt-slim/packaged-modules` 与 `tools/inrt-slim/plugin-clients`):
@@ -232,19 +232,19 @@ app 模块有两个风味: `app` 是 AutoJs6, `inrt` 是打包应用的模板. �
 | P1.2 (D6) | `app.startActivity` / `startDualActivity` / 通知 intent 的宿主页面简称 (homepage, documentation, about, build 等) | 含该简称的错误; settings / preferences / pref 打开打包应用自己的设置页, console / log 打开它的日志页 | - | 冒烟 `startActivityHostOnly` / `startActivitySettings` (`--packaged-short-forms`) |
 | P1.5 (D7) | 打包页取消 "系统服务" 时的无障碍 / 通知监听 | 自动化操作或通知事件给出明确的错误 | 打包时勾选 (默认) | 冒烟矩阵的 services-off 组合 (服务项换成 `accessibilityUndeclared`, `accessibilitySelectorUndeclared`, `notificationListenerUndeclared`) |
 | P2 (D3, D17) | 运行时才出现的 class jar (不带 D8 时) | 提示错误, 指向 "运行时 DEX 编译" 或把 jar 放进项目 | 勾选 "运行时 DEX 编译", 或把 jar / aar 放进项目 (打包时预编译, D18) | 冒烟 `loadJarRuntime`, `loadJarWithClasspath` |
-| P4.1 (D23) | 布局分析的 "生成代码" | 菜单里没有这一项, 布局分析的其余功能不变 | 在 AutoJs6 里生成 | P4.1 / P4.2 证据第 7 节 |
-| P4, P6 (D4) | 移出的宿主类 (`Packages.*` 按类名访问) | 得到 Java 包对象而不是类 (文档站 qa "打包应用中没有的 AutoJs6 页面与类") | - | 可达性门禁 |
+| P4.1 (D23) | 布局分析的 "生成代码" | 菜单里没有这一项, 布局分析的其余功能不变 | 在 Idlefish6 里生成 | P4.1 / P4.2 证据第 7 节 |
+| P4, P6 (D4) | 移出的宿主类 (`Packages.*` 按类名访问) | 得到 Java 包对象而不是类 (文档站 qa "打包应用中没有的 Idlefish6 页面与类") | - | 可达性门禁 |
 | P6.9 (D43, D44, D47) | ZXing, ZXing Android Embedded 与 4 个小库; `core.companion` (伴生包, 内部类) | HOST_ONLY 说明 (ZXing 附替代办法) | 项目自带 `com.google.zxing:core` 的 jar, `runtime.loadJar` 后照文档示例生成二维码 | 冒烟 `hostOnlyPackages`, `zxing` (`--zxing-jar`, D51); inrt 单测 `PackagedAppHostOnlyPackagesTest` |
-| P6.11 (D38) | `ApkBuilder` 的 prepare / build / sign / commitProjectConfigIfNeeded / cleanWorkspace; apksig | 每一步 `APK_BUILDER` (`finish()` 不抛); apksig 的 HOST_ONLY 说明 | 在 AutoJs6 里打包 | 冒烟 `apkBuilderUnavailable`, `hostOnlyPackages`; inrt 单测 `ApkBuilderPackagedAppTest` |
+| P6.11 (D38) | `ApkBuilder` 的 prepare / build / sign / commitProjectConfigIfNeeded / cleanWorkspace; apksig | 每一步 `APK_BUILDER` (`finish()` 不抛); apksig 的 HOST_ONLY 说明 | 在 Idlefish6 里打包 | 冒烟 `apkBuilderUnavailable`, `hostOnlyPackages`; inrt 单测 `ApkBuilderPackagedAppTest` |
 | P6.12 (D40) | `.py` 文件与 Python 项目 | 启动源上同步抛出 `PYTHON` | - | 冒烟 `pythonUnavailable`; inrt 单测 `PackagedAppEnginesTest` |
 | P6.13 (D39) | 运行时编译 TypeScript (`.ts` 文件); `runtime.loadJarWithR8` / `runtime.retraceR8Stack` | `TYPESCRIPT_COMPILATION` 加 "打包时编译"; `R8_COMPILER` 加 "把 jar 放进项目" | 项目内的 TypeScript 在打包时编译为 JavaScript; jar 放进项目由 `runtime.loadJar` 加载 | 冒烟 `typeScriptRuntimeUnavailable`, `r8Unavailable`, typescript 变体 (AVD_API_37.1_16K, D60); inrt 单测 `CompileSupportPackagedAppTest` |
 | P6.14, P6.17 (D36, D37, D45, D46) | 文件管理, 版本历史与回收站页面, 设置的导入与备份; Material Date Time Picker | 页面在打包应用里本来没有入口; wdullaer 的 HOST_ONLY 说明 | - | 冒烟 `hostOnlyPackages`; 宿主侧 `host_pages_check.py --suite host-files` |
 | P6.15, P6.16, P6.22 (D35, D52) | 插件中心页面, 版本更新检查, MCP Server / 3-Color Picker / Offline Docs 的接入, Markwon / Prism4j / CommonMark / Retrofit | 缺插件的错误照常抛出, 只是不再显示去插件中心的链接; 库的 HOST_ONLY 说明 | 运行时需要的插件照常使用 (例如 3-Paper PDF) | 冒烟 `hostOnlyPackages`; p621 / p625 探针; inrt 单测 `PackagedAppOfflineDocsTest` |
 | P6.18 (D41, D73) | 搬走的宿主内部类 | 找不到类 (不是脚本 API) | - | 可达性门禁 |
-| P6.19 (D48) | 调试 (`debugging` 模块的附加) | `isAttached` 为 false, `waitForAttach()` 立即返回 false, `waitForAttach(t)` 等满 t 后 false, `breakpoint` 无操作 | 在 AutoJs6 里调试 | 冒烟 `debuggingInert`; inrt 单测 `DebugHooksPackagedAppTest` |
-| P6.23 (D53) | `.lua` 文件, 带 `"quickjs";` 指令的脚本; AutoJs4 Runtime 的接入 (它本来只在 AutoJs6 的编辑器里运行, 文档写明不用于打包) | `LUA` / `QUICKJS` (`engines.on('exception')` 照常收到); 主脚本是 QuickJS 的项目打包时就被拒 | - | 冒烟 `luaUnavailable`, `quickjsUnavailable`; p621 `CONSOLE_EXPECT` |
-| P6.24, P6.25 (D54, D62 - D65) | camera, gallery, terminal, yolo, installer, plugins.tools 六个模块 | 状态查询 `isAvailable` 一类为 false, `terminal.state` 为 `"unavailable"`, `installer.status` 为 `{ available: false, reason }`, `installer.authorizer.available` 与 `plugins.tools.list` / `providers` 为 `[]`; 其余成员以模块原有的错误类型 + `PACKAGED_APP_UNAVAILABLE` 失败 (Node / Bun 同码) | 在 AutoJs6 里使用 | Rhino 探针 p625 61 / 61, Node 27 / 27, Bun 27 / 27; 单测 `ScriptModulePlaceholdersTest` |
-| P6.26 (D55, D66 - D72) | alarms, video / audio, `files.batchRename`, `ai.agent` 需要插件的部分 | 能用的部分照常 (`alarms.system`, `video.record` / `audio.record`, Node / Bun 的 Agent 委托); 状态查询答 false / null / 0 / detached 状态对象; batchRename 历史成员常量应答 (history `[]`, undo `UNDO_UNAVAILABLE`); 其余 `PACKAGED_APP_UNAVAILABLE` (Node / Bun 的 batchRename 为 `ERR_AUTOJS6_BATCH_RENAME_PACKAGED_APP_UNAVAILABLE`) | 在 AutoJs6 里使用 | Rhino 探针 p626 66 / 66, Node 23 / 23, Bun 23 / 23 |
+| P6.19 (D48) | 调试 (`debugging` 模块的附加) | `isAttached` 为 false, `waitForAttach()` 立即返回 false, `waitForAttach(t)` 等满 t 后 false, `breakpoint` 无操作 | 在 Idlefish6 里调试 | 冒烟 `debuggingInert`; inrt 单测 `DebugHooksPackagedAppTest` |
+| P6.23 (D53) | `.lua` 文件, 带 `"quickjs";` 指令的脚本; Idlefish4 Runtime 的接入 (它本来只在 Idlefish6 的编辑器里运行, 文档写明不用于打包) | `LUA` / `QUICKJS` (`engines.on('exception')` 照常收到); 主脚本是 QuickJS 的项目打包时就被拒 | - | 冒烟 `luaUnavailable`, `quickjsUnavailable`; p621 `CONSOLE_EXPECT` |
+| P6.24, P6.25 (D54, D62 - D65) | camera, gallery, terminal, yolo, installer, plugins.tools 六个模块 | 状态查询 `isAvailable` 一类为 false, `terminal.state` 为 `"unavailable"`, `installer.status` 为 `{ available: false, reason }`, `installer.authorizer.available` 与 `plugins.tools.list` / `providers` 为 `[]`; 其余成员以模块原有的错误类型 + `PACKAGED_APP_UNAVAILABLE` 失败 (Node / Bun 同码) | 在 Idlefish6 里使用 | Rhino 探针 p625 61 / 61, Node 27 / 27, Bun 27 / 27; 单测 `ScriptModulePlaceholdersTest` |
+| P6.26 (D55, D66 - D72) | alarms, video / audio, `files.batchRename`, `ai.agent` 需要插件的部分 | 能用的部分照常 (`alarms.system`, `video.record` / `audio.record`, Node / Bun 的 Agent 委托); 状态查询答 false / null / 0 / detached 状态对象; batchRename 历史成员常量应答 (history `[]`, undo `UNDO_UNAVAILABLE`); 其余 `PACKAGED_APP_UNAVAILABLE` (Node / Bun 的 batchRename 为 `ERR_IDLEFISH6_BATCH_RENAME_PACKAGED_APP_UNAVAILABLE`) | 在 Idlefish6 里使用 | Rhino 探针 p626 66 / 66, Node 23 / 23, Bun 23 / 23 |
 | P6.27 (D58) | `.java` / `.kt` 文件 (JVM 源码引擎) | `JVM_SOURCE` | - | 冒烟 `jvmSourceUnavailable` (`--jvm-source`) |
 
 - 覆盖的结论 (p6.20 第 4 节): 每个脚本可见的入口要么抛出带 feature 或错误码的错误, 要么按文档返回 "不可用" 的状态值, 没有静默失败. 不是脚本入口的 (内部类, 宿主页面的登记点, 只给 MCP Server 的桥方法) 在该表里注明.
@@ -256,7 +256,7 @@ app 模块有两个风味: `app` 是 AutoJs6, `inrt` 是打包应用的模板. �
 
 | 门禁 | 拦什么 | 前置 | 耗时 (本机) |
 | --- | --- | --- | --- |
-| `inrt_move_list.py --gate` | 名单内的文件在共用源集; 共用测试用到 app 风味的声明; 共用代码用到只有 app 风味声明的类或函数 (P7.1 新增: AutoJs6 能构建, 模板编译不过的那一类) | 无 | 4 - 7 秒 |
+| `inrt_move_list.py --gate` | 名单内的文件在共用源集; 共用测试用到 app 风味的声明; 共用代码用到只有 app 风味声明的类或函数 (P7.1 新增: Idlefish6 能构建, 模板编译不过的那一类) | 无 | 4 - 7 秒 |
 | `inrt_string_owner.py --check` | 只被 app 风味用到的字符串在 `src/main/res`; 共用侧用到只在 `src/app/res` 声明的字符串 | 无 | 13 - 16 秒 |
 | `inrt_res_owner.py --gate` | 同上, 对 layout / drawable / xml 等资源 | 无 | 9 秒 |
 | `inrt_reach_report.py --assert-no-refs` / `--assert-no-package-refs` | 编进模板的类引用宿主名单内的类 (含 ViewBinding), 或引用 `inrt-excluded-packages.txt` 的包 (release 不开 minify, 这类引用只会在运行时失败) | inrt release 的编译产物 (`BUILD_GATE_LOCAL=1`) | 两道合计 8 秒 |
@@ -368,7 +368,7 @@ R8 与 DEX:
 | D47 | `core.companion` 现在就搬, 并入 P6.9 |
 | D48 | `core.debug`: main 留不透明类型与钩子接口, 其余搬 (P6.19) |
 | D52 | 宿主专用的 mcp, screencolorpicker, docs 客户端并入 P6.15 |
-| D53 | Lua, QuickJS, AutoJs4 的引擎客户端与 Python 同法搬 |
+| D53 | Lua, QuickJS, Idlefish4 的引擎客户端与 Python 同法搬 |
 | D54 | camera 等六个脚本模块先加占位机制与桥登记点, 再整体搬 |
 | D55 | alarm, mediastudio, batchrename, agent 拆分后搬插件部分, 能用的部分行为不变 (非推荐项) |
 | D57 | python 存根留 main `implementation` |
@@ -406,7 +406,7 @@ R8 与 DEX:
 
 ## 7. 遗留与后续 (不属于本主题, 或在等外部条件)
 
-1. 6.8.1 发布候选与 Runtime Kit (D33, [apk-size-maintainer-checklist.md](../../dev/apk-size-maintainer-checklist.md) 第 5 节第 1, 2 条): 宿主还没有发布候选. 出来之后用它重新生成 Runtime Kit, 跑 `inrt_gates.py package` 与发版体积报告 (`--compare` 用 `size-p6.20-20261128.json`), 模板插件更新 `runtime-kit/` 并构建, 至少一台设备复跑冒烟与三语言检查, 然后发布 Runtime Kit 到 AutoJs6-Runtime-Kits, 模板插件发版, 宿主推送 (roadmap 附录 B "维护者待办"). 模板插件现在配对的还是第一步的 Runtime Kit (插件 `f42fd07`, 宿主 `e88e7bd79`), 第二步的模板要靠这一步才进插件.
+1. 6.8.1 发布候选与 Runtime Kit (D33, [apk-size-maintainer-checklist.md](../../dev/apk-size-maintainer-checklist.md) 第 5 节第 1, 2 条): 宿主还没有发布候选. 出来之后用它重新生成 Runtime Kit, 跑 `inrt_gates.py package` 与发版体积报告 (`--compare` 用 `size-p6.20-20261128.json`), 模板插件更新 `runtime-kit/` 并构建, 至少一台设备复跑冒烟与三语言检查, 然后发布 Runtime Kit 到 Idlefish6-Runtime-Kits, 模板插件发版, 宿主推送 (roadmap 附录 B "维护者待办"). 模板插件现在配对的还是第一步的 Runtime Kit (插件 `f42fd07`, 宿主 `e88e7bd79`), 第二步的模板要靠这一步才进插件.
 2. CI 的改动未在 GitHub 上实跑 (p7.1 第 6 节): `android.yml` 的作业 `inrt-source-gates` 与 `build` 作业的 package 一步只用本地等价命令与 WSL 验证过; 第一次 CI 运行的体积行会给出 CI 构建与本机构建的差值 (签名块已扣除, 其余预期相同).
 3. 宿主里还有 9 处写着 R8 编译组件的版本 8.13.17 ([p6.18-20261127.md](p6.18-20261127.md) 第 11 节), 由负责 R8 编译组件的卡核对是否随插件升级: `DexCompilerLocalD8Plan.COMPILER_IDENTITY` (`DexCompilerLocalD8Plan.kt:42`), `R8CompilerRealProviderLifecycleAndroidTest.kt:387`, `RemoteJvmSourceHostTest.kt:1815` / `1821` / `1837` / `1843`, `R8CompilerHostControlPlaneTest.kt:48`, `R8CompilerHostFixtures.kt:80`, `R8CompilerProtocolGateTest.kt:24`.
 4. 只读 AVD_API_33 的 Android System WebView 是 109, 低于 TypeScript 编译插件要求的 119, `DebugTypeScriptLaunchDeviceTest` 的 3 个用例与 3-Probe 的两项 TypeScript 往返在它上面失败 (环境, 起点同样; [p6.19-20261127.md](p6.19-20261127.md) 第 7 节). TypeScript 相关的设备测试按 D60 在 AVD_API_37.1_16K 上跑.
@@ -415,14 +415,14 @@ R8 与 DEX:
 
 | 仓库 | 提交 | 内容 |
 | --- | --- | --- |
-| 宿主 AutoJs6 | 提交说明含 inrt-slim 的 162 笔 (从 `f2bc2cea2` 2026-11-14 到本卡第一笔 `25070be63`; 本卡第二笔之后为 163), 宿主相对 `public/master` 共 1,024 笔未推送 | 全部条目 |
-| AutoJs6-Plugin-APK-Builder-Template | `1e27fab`, `781e68b`, `3650174`, `917294e`, `671ef51`, `e5cd956`, `f42fd07` | 1.3.0: 保留语言, 不声明服务, 运行时 DEX 编译附加件, 结构化结果字段, 预配对 |
-| AutoJs6-Plugin-NodeJs-Runtime | `f30f337f`, `7ad6dbfc` | 打包应用里六个模块与四个部分可用模块的门面 (D65) |
-| AutoJs6-Plugin-Bun-Runtime | `1c92726`, `c488cdc`, `af7145d` | 同上 |
-| AutoJs6-Documentation | 内容提交 `9a28a4d7`, `d7ba8cc5`, `860e7432`, `07665081`, `320bd527`, `bbf9f409`, `62575885`, `0581860e`, `bbb6fd43`, `2e81f4a5`, `343faf58`, `a3d1a317`, `9b7697e7`, `d696a4ef`, 每笔之后各有离线同步的重新生成与 versionCode 提交 (最后是 `63b242d9`, versionCode 279) | 打包应用的活动简称, 打包内容一节, 不包含的库, 各模块与运行时的 "打包应用" 说明, qa |
-| AutoJs6-Plugin-Offline-Docs | `7a6c7fd`, `6ab4901`, `7b71c65`, `e7e3aee`, `caa9e59`, `50cc2bc`, `bcf90be`, `51a0cee`, `7de8e1c`, `aa9444e`, `79d7dc8`, `2e89d6e` | 打包上面各次重新生成的页面 |
-| AutoJs6-TypeScript-Declarations | `6c2cc24`, `e177408` | `Intent.ShortForm.Activity` 的打包应用说明, `app.intentToShell` 示例 |
-| AutoJs6-Plugin-Ace-Editor | `6ca137e`, `33b8ce3` | 同上 (补全数据) |
+| 宿主 Idlefish6 | 提交说明含 inrt-slim 的 162 笔 (从 `f2bc2cea2` 2026-11-14 到本卡第一笔 `25070be63`; 本卡第二笔之后为 163), 宿主相对 `public/master` 共 1,024 笔未推送 | 全部条目 |
+| Idlefish6-Plugin-APK-Builder-Template | `1e27fab`, `781e68b`, `3650174`, `917294e`, `671ef51`, `e5cd956`, `f42fd07` | 1.3.0: 保留语言, 不声明服务, 运行时 DEX 编译附加件, 结构化结果字段, 预配对 |
+| Idlefish6-Plugin-NodeJs-Runtime | `f30f337f`, `7ad6dbfc` | 打包应用里六个模块与四个部分可用模块的门面 (D65) |
+| Idlefish6-Plugin-Bun-Runtime | `1c92726`, `c488cdc`, `af7145d` | 同上 |
+| Idlefish6-Documentation | 内容提交 `9a28a4d7`, `d7ba8cc5`, `860e7432`, `07665081`, `320bd527`, `bbf9f409`, `62575885`, `0581860e`, `bbb6fd43`, `2e81f4a5`, `343faf58`, `a3d1a317`, `9b7697e7`, `d696a4ef`, 每笔之后各有离线同步的重新生成与 versionCode 提交 (最后是 `63b242d9`, versionCode 279) | 打包应用的活动简称, 打包内容一节, 不包含的库, 各模块与运行时的 "打包应用" 说明, qa |
+| Idlefish6-Plugin-Offline-Docs | `7a6c7fd`, `6ab4901`, `7b71c65`, `e7e3aee`, `caa9e59`, `50cc2bc`, `bcf90be`, `51a0cee`, `7de8e1c`, `aa9444e`, `79d7dc8`, `2e89d6e` | 打包上面各次重新生成的页面 |
+| Idlefish6-TypeScript-Declarations | `6c2cc24`, `e177408` | `Intent.ShortForm.Activity` 的打包应用说明, `app.intentToShell` 示例 |
+| Idlefish6-Plugin-Ace-Editor | `6ca137e`, `33b8ce3` | 同上 (补全数据) |
 
 7. P6.20 没有覆盖的项 (p6.20 第 7 节): XQ-AT72 上没有跑 host-ui / host-center / host-files 三个宿主套件 (会改维护者真机上的宿主数据) 与 Node.js / Bun 探针; "装上模块插件" 的第二轮探针没有跑; P5.2 的其余 5 台设备没有重跑矩阵.
 8. 低于成本线, 没有计划做的: 留 main 的 ViewBinding 生成类 23 个 (10,617 字节) 可以用 `tools:viewBindingIgnore` 省掉 (p6.18 第 11 节); `storage.history` 约 44 KB (D75); python 存根 99,237 定义字节 (D57).
@@ -447,7 +447,7 @@ R8 与 DEX:
 | 模板插件 v1.3.0 (feature 3 / fix 2 / improvement 4 条) | feature[0] - [2], improvement[0], [2]; fix[0] | 保留语言, 不声明服务, 运行时 DEX 编译附加件 (约小 6 MiB), Runtime Kit 6642 的界面代码移出 (约小 5 MiB), 结构化结果字段 (D27), 共享存储对话框 |
 | Node.js Runtime v2.2.0 | improvement[2], [3] | 打包应用里六个模块不可用, video / audio 只能录制, `files.batchRename` 只保留历史成员 |
 | Bun Runtime v0.23.0 | improvement[4], [5] | 同上 (`host.*`) |
-| 文档站 v6.8.0 (201 条) | entries[55] - [65] | 活动简称, `sendBroadcast` 与布局分析, 打包内容一节与 locales, qa "打包应用中没有的 AutoJs6 页面与类", 各运行时与模块的 "打包应用" 说明, 不包含的库, `loadDex` / `loadJarWithR8` 等 |
+| 文档站 v6.8.0 (201 条) | entries[55] - [65] | 活动简称, `sendBroadcast` 与布局分析, 打包内容一节与 locales, qa "打包应用中没有的 Idlefish6 页面与类", 各运行时与模块的 "打包应用" 说明, 不包含的库, `loadDex` / `loadJarWithR8` 等 |
 | 离线文档插件 | - | changelog 不逐条记录同步的页面 (v6.8.42 只有图标一条), 不需要 |
 
 第二步各条目的 "约减小 X MB" 与实测 (第 1.2 节) 按 MiB 四舍五入一致 (例如 P6.15 + P6.16 + P6.22 -1,579,398 字节 = 1.51 MiB, 写作 "约 1.5 MB").
@@ -469,7 +469,7 @@ R8 与 DEX:
 - 源集计数 (第 3.1 节): `git ls-files app/src`, 按第三段 (源集名) 与第四段 (`java` / `res` / `assets*` 等) 分组; `.kt` / `.java` 计为源文件, `res/` 下 `values*` 目录之外的文件计为资源文件. 默认语言的条目: `cat app/src/<源集>/res/values/*.xml | grep -c '<string '` (`<plurals ` 与 `<string-array ` 同理).
 - 清单分类 (第 2 节): `tools/size/inrt-manifest-allowlist.txt` 按 `[段]` 统计非注释行.
 - 名单条目 (第 3.3 节): 各文件不含注释, 空行与 `[分组]` 行的行数; `inrt-host-ui-cluster.txt` 按分组统计, `grep -c '^!'` 数 `!` 条目.
-- 报错入口 (第 4 节): `app/src/main/java/org/autojs/autojs/runtime/exception/PackagedAppUnavailable.kt` 的 `PackagedAppFeature` 枚举项; `app/src/main/java/org/autojs/autojs/core/plugin/javapackage/PluginJavaPackageCatalog.kt` 的 `HostOnly(` 行数.
+- 报错入口 (第 4 节): `app/src/main/java/com/taobao/idlefish/y/runtime/exception/PackagedAppUnavailable.kt` 的 `PackagedAppFeature` 枚举项; `app/src/main/java/com/taobao/idlefish/y/core/plugin/javapackage/PluginJavaPackageCatalog.kt` 的 `HostOnly(` 行数.
 - 未推送的提交 (第 7 节): 宿主 `git log public/master..HEAD --oneline -i --grep=inrt-slim | wc -l`; 其他仓库 `git log origin/<分支>..HEAD` 并逐笔对照 roadmap 结果行里写的 hash (`git merge-base --is-ancestor <hash> origin/<分支>` 为假即只在本地).
 - changelog (第 8 节): 读各仓库 `.changelog/lang_<语言>.json` 的 `$data.<版本>`, 按分类比较条目数, 对本主题的条目取简体中文里的数字, 版本号与英文标识, 核对其余 9 种语言的同一下标都含有它们; 宿主再运行 `py -3.12 .python/generate_markdown.py --check`.
 - 体积与门禁的复现: size-summary-20261128 第 8 节, p7.1 第 4 - 6 节.

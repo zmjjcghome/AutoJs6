@@ -4,7 +4,7 @@
 - 脚本: `tools/db-downgrade/roundtrip.py` (ROADMAP P0.3, T6); 代码版本 TimedTask 5 / IntentTask 4
 - 每节一次运行, 只记通过 / 失败与关键数值 (R4)
 
-## 19:50:28 make-future org.autojs.autojs6 PASS
+## 19:50:28 make-future com.taobao.idlefish.y PASS
 
 | 项 | 结果 | 数值 |
 | --- | --- | --- |
@@ -12,9 +12,9 @@
 | TimedTaskDatabase.db | PASS | user_version 5 -> 6, rows 3 (markers 3), future column True, future table True |
 | IntentTaskDatabase.db | PASS | user_version 4 -> 5, rows 2 (markers 2), future column True, future table True |
 
-## 19:51:01 check org.autojs.autojs6 PASS
+## 19:51:01 check com.taobao.idlefish.y PASS
 
-- 启动方式: 桌面入口 (org.autojs.autojs6/org.autojs.autojs.launcher.AdaptiveIconAlias), 观察 30.0 s 后强停
+- 启动方式: 桌面入口 (com.taobao.idlefish.y/com.taobao.idlefish.y.launcher.AdaptiveIconAlias), 观察 30.0 s 后强停
 
 | 项 | 结果 | 数值 |
 | --- | --- | --- |
@@ -24,7 +24,7 @@
 | TimedTaskDatabase.db | PASS | user_version 5 (code 5), rows 3 (markers 3/3), future column True, future table True |
 | IntentTaskDatabase.db | PASS | user_version 4 (code 4), rows 2 (markers 2/2), future column True, future table True |
 
-## 19:51:38 inject-fail org.autojs.autojs6 PASS
+## 19:51:38 inject-fail com.taobao.idlefish.y PASS
 
 - 注入: databases/<库文件> 换成同名目录, 观察 30.0 s
 
@@ -40,7 +40,7 @@
 | notification | PASS | tags db-recovery:IntentTaskDatabase, db-recovery:TimedTaskDatabase |
 | kept files back | PASS | TimedTaskDatabase.db markers 3, IntentTaskDatabase.db markers 2 |
 
-## 19:53:53 restore-check org.autojs.autojs6 PASS
+## 19:53:53 restore-check com.taobao.idlefish.y PASS
 
 - APK: host-x86_64.apk; 每步观察 30.0 s
 
@@ -50,7 +50,7 @@
 | (b) reinstalled, version satisfied | PASS | alive True, am_crash 0; TimedTaskDatabase.db backups left 0, markers 3/3, user_version 5, IntentTaskDatabase.db backups left 0, markers 2/2, user_version 4 |
 | (c) reinstalled, backup newer than code | PASS | alive True, am_crash 0; TimedTaskDatabase.db backup kept True, markers 0, IntentTaskDatabase.db backup kept True, markers 0 |
 | data back | PASS | TimedTaskDatabase.db markers 3, IntentTaskDatabase.db markers 2 |
-## 20:06:59 make-future org.autojs.autojs6.inrt PASS
+## 20:06:59 make-future com.taobao.idlefish.y.inrt PASS
 
 | 项 | 结果 | 数值 |
 | --- | --- | --- |
@@ -58,7 +58,7 @@
 | TimedTaskDatabase.db | PASS | user_version 5 -> 6, rows 3 (markers 3), future column True, future table True |
 | IntentTaskDatabase.db | PASS | user_version 4 -> 5, rows 2 (markers 2), future column True, future table True |
 
-## 20:07:33 check org.autojs.autojs6.inrt PASS
+## 20:07:33 check com.taobao.idlefish.y.inrt PASS
 
 - 启动方式: 显式广播 (ProfileInstallReceiver, 只拉起进程), 观察 30.0 s 后强停
 
@@ -70,7 +70,7 @@
 | TimedTaskDatabase.db | PASS | user_version 5 (code 5), rows 3 (markers 3/3), future column True, future table True |
 | IntentTaskDatabase.db | PASS | user_version 4 (code 4), rows 2 (markers 2/2), future column True, future table True |
 
-## 20:08:10 inject-fail org.autojs.autojs6.inrt PASS
+## 20:08:10 inject-fail com.taobao.idlefish.y.inrt PASS
 
 - 注入: databases/<库文件> 换成同名目录; 启动方式: 显式广播 (ProfileInstallReceiver, 只拉起进程), 观察 30.0 s
 
@@ -85,7 +85,7 @@
 | IntentTaskDatabase.db recovered | PASS | new backups IntentTaskDatabase.db.bak-0-20261023200735; new database user_version 4, rows 0 |
 | kept files back | PASS | TimedTaskDatabase.db markers 3, IntentTaskDatabase.db markers 2 |
 
-## 20:10:21 restore-check org.autojs.autojs6.inrt PASS
+## 20:10:21 restore-check com.taobao.idlefish.y.inrt PASS
 
 - APK: inrt-universal.apk; 启动方式: 显式广播 (ProfileInstallReceiver, 只拉起进程), 每步观察 30.0 s
 

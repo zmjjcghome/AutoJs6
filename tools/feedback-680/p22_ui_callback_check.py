@@ -24,7 +24,7 @@ Steps, in order:
                  the host process keeps its pid, no FATAL EXCEPTION in the crash buffer, the heartbeat goes on, and the
                  console (logcat tag GlobalConsole) shows the exception. With --expect old: the process dies and the crash
                  buffer holds the exception.
-  --a11y         enable the accessibility service of AutoJs6 before every scenario (force-stop removes it) and check that
+  --a11y         enable the accessibility service of Idlefish6 before every scenario (force-stop removes it) and check that
                  it is still bound afterwards (the crash handler turns it off when the main thread crashes).
 The accessibility settings are put back and the test files removed at the end. Nothing on the device is tapped. Needs a
 debuggable host (run-as). Prints PASS / FAIL / INFO and key values only.
@@ -36,11 +36,11 @@ import sys
 import time
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 FILES = f'/data/user/0/{PKG}/files'
 PREFIX = 'f680-p22-'
-A11Y_SERVICE = f'{PKG}/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher'
+A11Y_SERVICE = f'{PKG}/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher'
 SETTINGS_KEYS = ('enabled_accessibility_services', 'accessibility_enabled')
 MESSAGE = 'f680-p22 thrown on the UI thread'
 
@@ -183,7 +183,7 @@ def put_settings(serial, values):
 
 
 def bound(serial):
-    return 'label=AutoJs6' in shell(serial, 'dumpsys accessibility | grep -i "Bound services"')
+    return 'label=Idlefish6' in shell(serial, 'dumpsys accessibility | grep -i "Bound services"')
 
 
 def service_on(serial):
@@ -200,7 +200,7 @@ def service_on(serial):
 def launcher_activity(serial):
     out = shell(serial, f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}')
     lines = [line.strip() for line in out.splitlines() if line.strip().startswith(f'{PKG}/') and 'leakcanary' not in line]
-    return lines[0] if lines else f'{PKG}/org.autojs.autojs.ui.main.MainActivity'
+    return lines[0] if lines else f'{PKG}/com.taobao.idlefish.y.ui.main.MainActivity'
 
 
 def pid(serial):

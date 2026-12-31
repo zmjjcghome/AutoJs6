@@ -1,7 +1,7 @@
 # Memory gate Android SDK built for x86 (5741) 20261021
 
 - Device: Google Android SDK built for x86, API 24, serial emulator-5580
-- Host: org.autojs.autojs6 versionCode 5741 (6.8.0), debuggable
+- Host: com.taobao.idlefish.y versionCode 5741 (6.8.0), debuggable
 - Run: Android_SDK_built_for_x86-5741-20261021153928, label p3-final, 2026-10-21T07:39:28.001665+00:00 -> 2026-10-21T08:24:33.015237+00:00
 - Device state at start: {'batteryLevel': 100, 'powered': ['AC'], 'wakefulness': 'Awake'}
 - PROJECT_MEDIA app-op (ROADMAP Q3): `allow` during S4a normal, S4a force, S4f normal, S4f force, before `default`, afterwards `default`
@@ -102,15 +102,15 @@
 THREAD_OBJECT
   jackpal.androidterm.emulatorview.TermSession$2 <local>
   android.os.Message.callback
-  org.autojs.autojs.core.looper.Timer$PendingCallback.callback
-  org.autojs.autojs.core.looper.Timer$$ExternalSyntheticLambda5.f$1
+  com.taobao.idlefish.y.core.looper.Timer$PendingCallback.callback
+  com.taobao.idlefish.y.core.looper.Timer$$ExternalSyntheticLambda5.f$1
   org.mozilla.javascript.JSFunction.declarationScope
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 

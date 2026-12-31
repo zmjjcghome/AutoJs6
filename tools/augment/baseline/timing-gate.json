@@ -63,7 +63,7 @@
    ],
    "values": {
     "calls/app: fail app.intent-type": 0.904,
-    "calls/app: fail autojs.setRootMode-type": 1.025,
+    "calls/app: fail idlefish.setRootMode-type": 1.025,
     "calls/app: fail device.vibrate-type": 0.95,
     "calls/app: fail files.open-arity": 0.932,
     "calls/app: fail startActivity-type": 0.883,
@@ -210,7 +210,7 @@
      0.876,
      0.934
     ],
-    "calls/app: fail autojs.setRootMode-type": [
+    "calls/app: fail idlefish.setRootMode-type": [
      1.013,
      1.088
     ],

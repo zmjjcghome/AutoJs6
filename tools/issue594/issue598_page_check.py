@@ -34,9 +34,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from device_common import HOST_FILES, TEMPLATE, adb, backup, enable_template, install, instrument  # noqa: E402
 
-TEST_CLASS = "org.autojs.autojs.apkbuilder.template.Issue598ProjectConfigPageDeviceTest"
+TEST_CLASS = "com.taobao.idlefish.y.apkbuilder.template.Issue598ProjectConfigPageDeviceTest"
 EVIDENCE = f"{HOST_FILES}/issue598-page"
-ARG_PACKAGE = "autojs.issue598.package"
+ARG_PACKAGE = "idlefish.issue598.package"
 ALWAYS = ("samplesReadLikeBefore", "pageOffersCanonicalKeysOnlyForAliasKeys", "pageRewritesProjectJsonWithCanonicalKeys")
 PACKAGING = "packagedAppsKeepLaunchConfig"
 

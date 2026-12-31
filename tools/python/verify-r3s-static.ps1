@@ -57,7 +57,7 @@ function Assert-ForbiddenMarkers {
     }
 }
 
-Assert-Markers 'app/src/main/java/org/autojs/autojs/script/PythonLaunchBoundaryPolicy.kt' @(
+Assert-Markers 'app/src/main/java/com/taobao/idlefish/y/script/PythonLaunchBoundaryPolicy.kt' @(
     'PYTHON_RUNTIME_NOT_ACTIVATED',
     'PYTHON_COMPILED_SOURCE_UNSUPPORTED',
     'PYTHON_URI_UNSUPPORTED',
@@ -66,7 +66,7 @@ Assert-Markers 'app/src/main/java/org/autojs/autojs/script/PythonLaunchBoundaryP
     'URLDecoder.decode'
 )
 
-Assert-Markers 'app/src/main/java/org/autojs/autojs/script/ScriptLaunchSourceFactory.kt' @(
+Assert-Markers 'app/src/main/java/com/taobao/idlefish/y/script/ScriptLaunchSourceFactory.kt' @(
     'fun enforcePythonLaunchBoundary(vararg locations: String?)',
     'fun enforcePythonMimeBoundary(mimeType: String?)',
     'fun enforcePythonExternalUriBoundary(',
@@ -79,7 +79,7 @@ Assert-Markers 'app/src/main/java/org/autojs/autojs/script/ScriptLaunchSourceFac
     'PythonLaunchBoundaryPolicy.enforceDefaultOff(fileSource.file.path)'
 )
 
-Assert-Markers 'app/src/main/java/org/autojs/autojs/script/PersistedScriptLaunchContext.kt' @(
+Assert-Markers 'app/src/main/java/com/taobao/idlefish/y/script/PersistedScriptLaunchContext.kt' @(
     'data class PersistedScriptLaunchContext(',
     'const val PYTHON_FILE_V1 = "python_file_v1"',
     'const val PYTHON_PROJECT_V1 = "python_project_v1"',
@@ -88,20 +88,20 @@ Assert-Markers 'app/src/main/java/org/autojs/autojs/script/PersistedScriptLaunch
 )
 
 # Legacy auto-file entry remains guarded before RootAutomator can see a Python path.
-Assert-Markers 'app/src/main/java/org/autojs/autojs/runtime/api/Engines.kt' @(
+Assert-Markers 'app/src/main/java/com/taobao/idlefish/y/runtime/api/Engines.kt' @(
     'val resolvedPath = mScriptRuntime.files.nonNullPath(path)',
     'ScriptLaunchSourceFactory.enforcePythonLaunchBoundary(resolvedPath)',
     'AutoFileSource(resolvedPath)'
 )
 
 # Content documents stay import-only; they cannot bypass the semantic Python boundary.
-Assert-Markers 'app/src/app/java/org/autojs/autojs/external/open/RunIntentActivity.java' @(
+Assert-Markers 'app/src/app/java/com/taobao/idlefish/y/external/open/RunIntentActivity.java' @(
     'ScriptIntents.enforceExternalUriRequestShape(intent)',
     'ScriptIntents.enforceContentPythonExecutionBoundary(',
     'getContentResolver().getType(uri)'
 )
 
-Assert-Markers 'app/src/main/java/org/autojs/autojs/external/ScriptIntents.kt' @(
+Assert-Markers 'app/src/main/java/com/taobao/idlefish/y/external/ScriptIntents.kt' @(
     'const val EXTRA_KEY_SOURCE_KIND = "source_kind"',
     'const val EXTRA_KEY_PROJECT_ROOT = "project_root"',
     'enforceDefaultOffPythonIntentBoundary(context, intent, path)',
@@ -110,31 +110,31 @@ Assert-Markers 'app/src/main/java/org/autojs/autojs/external/ScriptIntents.kt' @
     'fun enforceContentPythonExecutionBoundary('
 )
 
-Assert-Markers 'app/src/main/java/org/autojs/autojs/script/PythonRuntimeChannelPolicy.kt' @(
+Assert-Markers 'app/src/main/java/com/taobao/idlefish/y/script/PythonRuntimeChannelPolicy.kt' @(
     'fun isEnabled(isInrt: Boolean): Boolean = !isInrt',
     'isInrt = BuildConfig.isInrt'
 )
 
-Assert-Markers 'app/src/main/java/org/autojs/autojs/script/PythonScriptSource.kt' @(
+Assert-Markers 'app/src/main/java/com/taobao/idlefish/y/script/PythonScriptSource.kt' @(
     'final override val engineName: String',
     'const val ENGINE = "python"',
     'PythonRuntimeChannelPolicy.isEnabledForCurrentBuild'
 )
 
-Assert-Markers 'app/src/main/java/org/autojs/autojs/AbstractAutoJs.kt' @(
+Assert-Markers 'app/src/main/java/com/taobao/idlefish/y/AbstractIdlefish.kt' @(
     'if (PythonRuntimeChannelPolicy.isEnabledForCurrentBuild)',
     'scriptEngineManager.registerEngine(PythonScriptSource.ENGINE)',
     'PythonPluginScriptEngine(applicationContext, globalConsole)'
 )
 
-Assert-Markers 'app/src/main/java/org/autojs/autojs/engine/PythonPluginScriptEngine.kt' @(
+Assert-Markers 'app/src/main/java/com/taobao/idlefish/y/engine/PythonPluginScriptEngine.kt' @(
     'if (!PythonRuntimeChannelPolicy.isEnabledForCurrentBuild)',
     'PythonRuntimeHostError.PREVIEW_DISABLED',
     'private val client = PythonRuntimeClient(context, globalConsole)',
     'client.createExecution(fileSource)'
 )
 
-Assert-Markers 'app/src/main/java/org/autojs/autojs/core/plugin/python/PythonRuntimeClient.kt' @(
+Assert-Markers 'app/src/main/java/com/taobao/idlefish/y/core/plugin/python/PythonRuntimeClient.kt' @(
     'private val transport = PythonRuntimeOfficialTransport(applicationContext)',
     'requireRuntimeChannelEnabled()',
     'transport.bind(',
@@ -143,7 +143,7 @@ Assert-Markers 'app/src/main/java/org/autojs/autojs/core/plugin/python/PythonRun
     'retireRemoteSession'
 )
 
-Assert-Markers 'app/src/main/java/org/autojs/autojs/core/plugin/python/PythonRuntimeOfficialTransport.kt' @(
+Assert-Markers 'app/src/main/java/com/taobao/idlefish/y/core/plugin/python/PythonRuntimeOfficialTransport.kt' @(
     'Intent().setComponent(OFFICIAL_COMPONENT)',
     'applicationContext.bindService(',
     'PluginTrustManager.resolveTrustInfo(',
@@ -153,11 +153,11 @@ Assert-Markers 'app/src/main/java/org/autojs/autojs/core/plugin/python/PythonRun
 )
 
 Assert-Markers 'app/src/main/AndroidManifest.xml' @(
-    '<package android:name="io.github.supermonster003.autojs6.plugin.python.runtime" />'
+    '<package android:name="io.github.supermonster003.idlefish6.plugin.python.runtime" />'
 )
 
 # The Python engine and source must not redirect to a legacy engine when admission fails.
-Assert-ForbiddenMarkers 'app/src/main/java/org/autojs/autojs/engine/PythonPluginScriptEngine.kt' @(
+Assert-ForbiddenMarkers 'app/src/main/java/com/taobao/idlefish/y/engine/PythonPluginScriptEngine.kt' @(
     'RhinoJavaScriptEngine',
     'RootAutomatorEngine',
     'AutoFileSource',
@@ -165,7 +165,7 @@ Assert-ForbiddenMarkers 'app/src/main/java/org/autojs/autojs/engine/PythonPlugin
     'ENGINE_NODEJS'
 )
 
-Assert-ForbiddenMarkers 'app/src/main/java/org/autojs/autojs/script/PythonScriptSource.kt' @(
+Assert-ForbiddenMarkers 'app/src/main/java/com/taobao/idlefish/y/script/PythonScriptSource.kt' @(
     'RhinoJavaScriptEngine',
     'RootAutomatorEngine',
     'AutoFileSource',
@@ -175,8 +175,8 @@ Assert-ForbiddenMarkers 'app/src/main/java/org/autojs/autojs/script/PythonScript
 
 $appBuild = Read-RequiredText 'app/build.gradle.kts'
 Assert-ForbiddenMarkers 'app/build.gradle.kts' @(
-    'autojs.python.preview.enabled',
-    'autojs.python.release.candidate.enabled',
+    'idlefish.python.preview.enabled',
+    'idlefish.python.release.candidate.enabled',
     '"PYTHON_RUNTIME_PREVIEW_ENABLED"',
     '"PYTHON_RUNTIME_RELEASE_CANDIDATE_ENABLED"'
 )

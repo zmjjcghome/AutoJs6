@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string] $SiblingPath = "D:\idea-projects\AutoJs6-Plugin-Yolo-NCNN",
+    [string] $SiblingPath = "D:\idea-projects\Idlefish6-Plugin-Yolo-NCNN",
 
     [string] $DeviceSerial,
 
@@ -11,11 +11,11 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $protectedDeviceSerial = "QV710AF65F"
-$providerApplicationId = "io.github.supermonster003.autojs6.plugin.yolo.ncnn"
+$providerApplicationId = "io.github.supermonster003.idlefish6.plugin.yolo.ncnn"
 $testApplicationId = "$providerApplicationId.test"
 $testRunner = "androidx.test.runner.AndroidJUnitRunner"
 $smokeTestClass = "$providerApplicationId.provider.NativeYoloSmokeTest"
-$requiredNativeEntry = "lib/arm64-v8a/libautojs_yolo.so"
+$requiredNativeEntry = "lib/arm64-v8a/libidlefish_yolo.so"
 $forbiddenPackagedFiles = @("model.ncnn.bin", "model.ncnn.param", "bus.jpg")
 
 function Assert-YoloR1Condition {
@@ -301,10 +301,10 @@ function Assert-YoloR1ProviderApk {
             "Provider APK does not contain $requiredNativeEntry"
 
         $nativeEntries = @($entryNames | Where-Object {
-            $_ -match '^lib/[^/]+/libautojs_yolo\.so$'
+            $_ -match '^lib/[^/]+/libidlefish_yolo\.so$'
         })
         Assert-YoloR1Condition ($nativeEntries.Count -eq 1) `
-            "Provider APK must contain exactly one libautojs_yolo.so entry"
+            "Provider APK must contain exactly one libidlefish_yolo.so entry"
 
         $forbiddenEntries = @($entryNames | Where-Object {
             $leafName = [System.IO.Path]::GetFileName($_).ToLowerInvariant()

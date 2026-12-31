@@ -7,10 +7,10 @@ import { fileURLToPath } from "node:url";
 
 const HOST_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 // The editor assets live in the separately checked out Ace editor plugin; keep legacy host layouts usable.
-const PROJECT_ROOT = process.env.AUTOJS6_ACE_EDITOR_ROOT
-  ? path.resolve(process.env.AUTOJS6_ACE_EDITOR_ROOT)
+const PROJECT_ROOT = process.env.IDLEFISH6_ACE_EDITOR_ROOT
+  ? path.resolve(process.env.IDLEFISH6_ACE_EDITOR_ROOT)
   : HOST_ROOT;
-const ACE_AUTOJS6_ROOT = path.join(
+const ACE_IDLEFISH6_ROOT = path.join(
   PROJECT_ROOT,
   "app",
   "src",
@@ -18,14 +18,14 @@ const ACE_AUTOJS6_ROOT = path.join(
   "assets",
   "editor",
   "ace-builds-1.4.12",
-  "autojs6",
+  "idlefish6",
 );
-const GENERATED_INDEX_PATH = path.join(ACE_AUTOJS6_ROOT, "autojs6_indices.js");
-const COMPLETER_PATH = path.join(ACE_AUTOJS6_ROOT, "autojs6_completer.js");
-const LSP_CLIENT_PATH = path.join(ACE_AUTOJS6_ROOT, "autojs6_lsp_client.js");
-const TS_RUNTIME_PATH = path.join(ACE_AUTOJS6_ROOT, "typescript", "typescriptServices.js");
-const TS_SERVICE_PATH = path.join(ACE_AUTOJS6_ROOT, "autojs6_ts_language_service.js");
-const ACE_BUILD_ROOT = path.dirname(ACE_AUTOJS6_ROOT);
+const GENERATED_INDEX_PATH = path.join(ACE_IDLEFISH6_ROOT, "idlefish6_indices.js");
+const COMPLETER_PATH = path.join(ACE_IDLEFISH6_ROOT, "idlefish6_completer.js");
+const LSP_CLIENT_PATH = path.join(ACE_IDLEFISH6_ROOT, "idlefish6_lsp_client.js");
+const TS_RUNTIME_PATH = path.join(ACE_IDLEFISH6_ROOT, "typescript", "typescriptServices.js");
+const TS_SERVICE_PATH = path.join(ACE_IDLEFISH6_ROOT, "idlefish6_ts_language_service.js");
+const ACE_BUILD_ROOT = path.dirname(ACE_IDLEFISH6_ROOT);
 const DEFAULT_MAX_DOCUMENT_LENGTH = 512 * 1024;
 
 const LOCAL_SERVICE_OPTIONS = JSON.stringify({
@@ -34,9 +34,9 @@ const LOCAL_SERVICE_OPTIONS = JSON.stringify({
   state: "local-language-service",
   transport: "in-process",
   serverUri: null,
-  rootUri: "file:///autojs6/editor",
-  documentUri: "file:///autojs6/editor/current.js",
-  libraryUris: ["autojs6/types/lib.autojs6.d.ts"],
+  rootUri: "file:///idlefish6/editor",
+  documentUri: "file:///idlefish6/editor/current.js",
+  libraryUris: ["idlefish6/types/lib.idlefish6.d.ts"],
   fallback: "static-completion",
   startSupported: false,
   serverAvailable: false,
@@ -51,7 +51,7 @@ const LOCAL_SERVICE_OPTIONS = JSON.stringify({
 
 const JSON_SERVICE_OPTIONS = JSON.stringify({
   ...JSON.parse(LOCAL_SERVICE_OPTIONS),
-  documentUri: "file:///autojs6/editor/config.json",
+  documentUri: "file:///idlefish6/editor/config.json",
 });
 
 function resolveAceAsset(assetUrl) {
@@ -80,7 +80,7 @@ function createSandbox({ browserAssets = false } = {}) {
   if (browserAssets) {
     sandbox.setTimeout = setTimeout;
     sandbox.clearTimeout = clearTimeout;
-    sandbox.autojs = {
+    sandbox.idlefish = {
       read(assetUrl) {
         bridgeReads.push(String(assetUrl || ""));
         try {
@@ -158,7 +158,7 @@ function installStaticCompleter(sandbox) {
       throw new Error(`Unexpected ace.require(${id})`);
     },
   };
-  const completer = sandbox.window.AutoJsAceCompleter.install(ace);
+  const completer = sandbox.window.IdlefishAceCompleter.install(ace);
   if (languageTools.completers.length !== 1 || completer !== languageTools.completers[0]) {
     throw new Error("Expected one reusable static completer");
   }
@@ -217,7 +217,7 @@ function createClient(optionsJson, lines = [""], runtime = createRuntime()) {
   const { sandbox, staticCompleter } = runtime;
   const errors = [];
   const session = sessionFor(lines);
-  const client = sandbox.window.AutoJsAceLspClient.install({
+  const client = sandbox.window.IdlefishAceLspClient.install({
     editor: {},
     session,
     getOptions() {
@@ -327,7 +327,7 @@ assert(disabledState.hoverProvider === "static-fallback", "Disabled LSP should k
 assert(disabledState.diagnosticProvider === "disabled", "Disabled LSP should keep diagnostics disabled");
 assertIncludes(valuesFor(complete(disabled.client, "console.lo", "lo")), "log", "disabled console.lo");
 
-const localService = createClient(LOCAL_SERVICE_OPTIONS, ['app.launch("org.autojs.autojs6");']);
+const localService = createClient(LOCAL_SERVICE_OPTIONS, ['app.launch("com.taobao.idlefish.y");']);
 const localServiceState = localService.client.getState();
 assert(localServiceState.enabled === true, "Local LSP state should be enabled");
 assert(localServiceState.manager === "native-local", "Local LSP manager should be native-local");
@@ -354,9 +354,9 @@ assert(
   `local-service app.laun should insert call snippet; actual=${JSON.stringify(launchCompletion)}`,
 );
 assertIncludes(
-  valuesFor(complete(localService.client, "app.autojs.", "")),
+  valuesFor(complete(localService.client, "app.idlefish.", "")),
   "setRootMode",
-  "local-service app.autojs.",
+  "local-service app.idlefish.",
 );
 assertIncludes(valuesFor(complete(localService.client, "RootMod", "RootMod")), "RootMode", "local-service RootMode");
 
@@ -379,7 +379,7 @@ assertIncludes(valuesFor(complete(localService.client, "[].", ".")), "map", "loc
 assertIncludes(valuesFor(complete(localService.client, "(1).", ".")), "toFixed", "local-service (1).");
 assertIncludes(valuesFor(complete(localService.client, "({}).", ".")), "hasOwnProperty", "local-service ({}).");
 
-const hoverColumn = 'app.launch("org.autojs.autojs6");'.indexOf("launch") + 2;
+const hoverColumn = 'app.launch("com.taobao.idlefish.y");'.indexOf("launch") + 2;
 const hover = localService.client.getHover({ row: 0, column: hoverColumn });
 assert(hover, "Local LSP hover should return static hover data");
 assert(hover.caption === "app.launch", `Unexpected hover caption: ${hover.caption}`);
@@ -398,14 +398,14 @@ assert(
 );
 assert(signature.activeParameter === 0, `Unexpected signature active parameter: ${signature && signature.activeParameter}`);
 
-const secondParameterService = createClient(LOCAL_SERVICE_OPTIONS, ["app.autojs.setRootMode('root', "]);
+const secondParameterService = createClient(LOCAL_SERVICE_OPTIONS, ["app.idlefish.setRootMode('root', "]);
 const secondParameterSignature = secondParameterService.client.getSignatureHelp({
   row: 0,
-  column: "app.autojs.setRootMode('root', ".length,
+  column: "app.idlefish.setRootMode('root', ".length,
 });
 assert(secondParameterSignature, "Local LSP should return nested alias signature help");
 assert(
-  secondParameterSignature.caption === "app.autojs.setRootMode",
+  secondParameterSignature.caption === "app.idlefish.setRootMode",
   `Unexpected nested signature caption: ${secondParameterSignature && secondParameterSignature.caption}`,
 );
 assert(
@@ -416,7 +416,7 @@ assert(
 const diagnosticClient = createClient(LOCAL_SERVICE_OPTIONS, ["function bad("]);
 const diagnostics = diagnosticClient.client.validateNow();
 assert(diagnostics.length > 0, "Local LSP should report fallback diagnostics when JSHint is unavailable");
-assert(diagnostics[0].source === "autojs6-lsp", `Unexpected diagnostic source: ${diagnostics[0].source}`);
+assert(diagnostics[0].source === "idlefish6-lsp", `Unexpected diagnostic source: ${diagnostics[0].source}`);
 assert(diagnostics[0].severity === 1, `Unexpected diagnostic severity: ${diagnostics[0].severity}`);
 assert(
   diagnosticClient.client.getState().diagnosticsCount === diagnostics.length,
@@ -440,13 +440,13 @@ assert(
 assert(validJsonClient.client.getState().diagnosticsReady === true, "JSON diagnostics should be ready");
 assert(
   completeSession(validJsonClient.client, validJsonClient.session, { row: 1, column: 2 }, "").length === 0,
-  "JSON documents should not receive unrelated AutoJs static completions",
+  "JSON documents should not receive unrelated Idlefish static completions",
 );
 
 const invalidJsonClient = createClient(JSON_SERVICE_OPTIONS, ["{", '  "abis": [', "}"]);
 const invalidJsonDiagnostics = invalidJsonClient.client.validateNow();
 assert(invalidJsonDiagnostics.length === 1, "Invalid JSON should report one syntax diagnostic");
-assert(invalidJsonDiagnostics[0].source === "autojs6-lsp", `Unexpected JSON diagnostic source: ${invalidJsonDiagnostics[0].source}`);
+assert(invalidJsonDiagnostics[0].source === "idlefish6-lsp", `Unexpected JSON diagnostic source: ${invalidJsonDiagnostics[0].source}`);
 assert(invalidJsonDiagnostics[0].severity === 1, `Unexpected JSON diagnostic severity: ${invalidJsonDiagnostics[0].severity}`);
 
 const browserRuntime = createRuntime({ browserAssets: true });
@@ -455,7 +455,7 @@ const inferredText = [
   "localValue.",
 ].join("\n");
 const semanticFixture = createClient(
-  optionsFor("file:///autojs6/editor/inference.ts"),
+  optionsFor("file:///idlefish6/editor/inference.ts"),
   inferredText,
   browserRuntime,
 );
@@ -480,8 +480,8 @@ assert(
   "TS service should read the bundled default lib through the native-style bridge",
 );
 assert(
-  browserRuntime.bridgeReads.some((url) => url.endsWith("/types/lib.autojs6.d.ts")),
-  "TS service should read AutoJs6 declarations through the native-style bridge",
+  browserRuntime.bridgeReads.some((url) => url.endsWith("/types/lib.idlefish6.d.ts")),
+  "TS service should read Idlefish6 declarations through the native-style bridge",
 );
 
 const inferredCompletions = completeSession(
@@ -506,7 +506,7 @@ const signatureText = [
   'combine("value", ',
 ].join("\n");
 semanticFixture.session.setValue(signatureText, false);
-semanticFixture.setOptions(optionsFor("file:///autojs6/editor/signature.ts"));
+semanticFixture.setOptions(optionsFor("file:///idlefish6/editor/signature.ts"));
 semanticFixture.client.refresh();
 const customSignature = semanticFixture.client.getSignatureHelp(endPosition(signatureText));
 assert(customSignature, "TS should return signature help for a custom function");
@@ -518,12 +518,12 @@ assert(customSignature.activeParameter === 1, `Unexpected custom signature param
 
 const semanticErrorText = 'const count: number = "not-a-number";';
 semanticFixture.session.setValue(semanticErrorText, false);
-semanticFixture.setOptions(optionsFor("file:///autojs6/editor/semantic-error.ts"));
+semanticFixture.setOptions(optionsFor("file:///idlefish6/editor/semantic-error.ts"));
 semanticFixture.client.refresh();
 const semanticDiagnostics = semanticFixture.client.validateNow();
 assert(
   semanticDiagnostics.some((item) =>
-    item.source === "autojs6-ts" && /string.+not assignable.+number/i.test(item.message)),
+    item.source === "idlefish6-ts" && /string.+not assignable.+number/i.test(item.message)),
   `Expected a TypeScript semantic assignment diagnostic: ${JSON.stringify(semanticDiagnostics)}`,
 );
 
@@ -532,7 +532,7 @@ const relativeImportText = [
   "helper();",
 ].join("\n");
 semanticFixture.session.setValue(relativeImportText, false);
-semanticFixture.setOptions(optionsFor("file:///autojs6/editor/import.ts"));
+semanticFixture.setOptions(optionsFor("file:///idlefish6/editor/import.ts"));
 semanticFixture.client.refresh();
 const relativeImportDiagnostics = semanticFixture.client.validateNow();
 assert(
@@ -549,7 +549,7 @@ const jsDocText = [
   'greet("Ada");',
 ].join("\n");
 semanticFixture.session.setValue(jsDocText, false);
-semanticFixture.setOptions(optionsFor("file:///autojs6/editor/jsdoc.js", { checkJs: true }));
+semanticFixture.setOptions(optionsFor("file:///idlefish6/editor/jsdoc.js", { checkJs: true }));
 semanticFixture.client.refresh();
 const jsDocHover = semanticFixture.client.getHover(positionAt(jsDocText, "name) {", 2));
 assert(jsDocHover, "JSDoc parameter should have TypeScript hover information");
@@ -560,7 +560,7 @@ assert(
 
 const tsxText = "const view = <div>{1}</div>;";
 semanticFixture.session.setValue(tsxText, false);
-semanticFixture.setOptions(optionsFor("file:///autojs6/editor/component.tsx"));
+semanticFixture.setOptions(optionsFor("file:///idlefish6/editor/component.tsx"));
 semanticFixture.client.refresh();
 const tsxDiagnostics = semanticFixture.client.validateNow();
 assert(
@@ -574,7 +574,7 @@ for (const extension of ["mts", "cts"]) {
     "moduleCount.toF",
   ].join("\n");
   semanticFixture.session.setValue(moduleText, false);
-  semanticFixture.setOptions(optionsFor(`file:///autojs6/editor/module.${extension}`));
+  semanticFixture.setOptions(optionsFor(`file:///idlefish6/editor/module.${extension}`));
   semanticFixture.client.refresh();
   const moduleCompletions = completeSession(
     semanticFixture.client,
@@ -597,7 +597,7 @@ const shadowText = [
   "}",
 ].join("\n");
 semanticFixture.session.setValue(shadowText, false);
-semanticFixture.setOptions(optionsFor("file:///autojs6/editor/shadow.ts"));
+semanticFixture.setOptions(optionsFor("file:///idlefish6/editor/shadow.ts"));
 semanticFixture.client.refresh();
 const shadowCompletions = completeSession(
   semanticFixture.client,
@@ -622,7 +622,7 @@ assertIncludes(
 );
 
 semanticFixture.session.setValue(inferredText, false);
-semanticFixture.setOptions(optionsFor("file:///autojs6/editor/hot-enable.ts"));
+semanticFixture.setOptions(optionsFor("file:///idlefish6/editor/hot-enable.ts"));
 semanticFixture.client.refresh();
 hotState = warmUp(semanticFixture.client, "hot enable");
 assert(hotState.enabled === true && hotState.tsService.ready === true, "Hot enable should recreate a ready TS service");
@@ -640,7 +640,7 @@ assertIncludes(
 
 const largeDocumentText = `${"// padding\n".repeat(20)}files.re`;
 const largeFixture = createClient(
-  optionsFor("file:///autojs6/editor/large.js", { maxDocumentLength: 64 }),
+  optionsFor("file:///idlefish6/editor/large.js", { maxDocumentLength: 64 }),
   largeDocumentText,
   browserRuntime,
 );
@@ -661,7 +661,7 @@ assert(largeFixture.client.validateNow().length === 0, "Suppressed large documen
 largeFixture.client.destroy();
 
 const crlfLengthFixture = createClient(
-  optionsFor("file:///autojs6/editor/crlf.js", { maxDocumentLength: 6 }),
+  optionsFor("file:///idlefish6/editor/crlf.js", { maxDocumentLength: 6 }),
   "a\r\nb",
   browserRuntime,
 );

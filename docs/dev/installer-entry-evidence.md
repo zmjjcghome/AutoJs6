@@ -1,12 +1,12 @@
 # 安装器宿主三入口真机验收
 
-日期: 2026-10-01. 本文记录插件路线图 P1.4 / P2.6 的宿主文件管理器 APK, 文件管理器 XAPK, 插件中心 URL 三处实际界面, 分别在安装器插件未安装和已安装时的六个最终 case. 宿主为 AutoJs6 6.8.0 / build 5304 Debug, 安装器插件为 3-Setup Installer / build 41 Debug.
+日期: 2026-10-01. 本文记录插件路线图 P1.4 / P2.6 的宿主文件管理器 APK, 文件管理器 XAPK, 插件中心 URL 三处实际界面, 分别在安装器插件未安装和已安装时的六个最终 case. 宿主为 Idlefish6 6.8.0 / build 5304 Debug, 安装器插件为 3-Setup Installer / build 41 Debug.
 
-验收使用 Redmi 真机 `bek749scrwv4wo8h`, Android 13 / API 33, arm64. 正式宿主包为 `org.autojs.autojs6`, 实际 UID 为 `10778`. 每个 case 开始前枚举用户 `0` 和 `999`, 拒绝复用已安装或保留数据的测试包. 无插件阶段先执行, 当时安装器插件确实未安装; 随后才安装插件执行有插件阶段, 没有通过卸载用户原有安装器插件制造退化条件.
+验收使用 Redmi 真机 `bek749scrwv4wo8h`, Android 13 / API 33, arm64. 正式宿主包为 `com.taobao.idlefish.y`, 实际 UID 为 `10778`. 每个 case 开始前枚举用户 `0` 和 `999`, 拒绝复用已安装或保留数据的测试包. 无插件阶段先执行, 当时安装器插件确实未安装; 随后才安装插件执行有插件阶段, 没有通过卸载用户原有安装器插件制造退化条件.
 
 ## 实际界面与证据口径
 
-测试类为 `org.autojs.autojs.core.plugin.installer.InstallerHostEntryDeviceTest`, 位于宿主 `app/src/androidTest`. 测试可以把真实文件管理器导航到自有夹具目录, 安装动作则来自生产页面上的实际按钮. 它不直接调用 `PackageInstallRouter`, 不替换调用 UID, 不使用插件内部测试 Binder 入口.
+测试类为 `com.taobao.idlefish.y.core.plugin.installer.InstallerHostEntryDeviceTest`, 位于宿主 `app/src/androidTest`. 测试可以把真实文件管理器导航到自有夹具目录, 安装动作则来自生产页面上的实际按钮. 它不直接调用 `PackageInstallRouter`, 不替换调用 UID, 不使用插件内部测试 Binder 入口.
 
 | 入口 | 本轮最终使用的真实 UI 路径 | 无安装器插件 | 有安装器插件 |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ APK 来自宿主 `app/src/androidTest/assets/installer/fixture-v1.apk`, 对应�
 
 | 属性 | 实际值 |
 | --- | --- |
-| package | `io.github.supermonster003.autojs6.installer.spike.fixture` |
+| package | `io.github.supermonster003.idlefish6.installer.spike.fixture` |
 | versionCode | `1` |
 | label | `3-Setup Spike Fixture` |
 | APK 大小 | `8,536` 字节 |

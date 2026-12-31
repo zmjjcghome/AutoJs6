@@ -1,1 +1,1 @@
--keep class org.autojs.plugin.ui.preview.** { *; }
+-keep class com.taobao.idlefish.y.plugin.ui.preview.** { *; }

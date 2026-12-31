@@ -2,18 +2,18 @@
 
 This document records Phase 9 Gate 10 publishing cleanup findings. It is an
 audit, not the final cleanup commit. The ACE branch still uses a temporary app
-id and label so it can be installed next to other AutoJs6 test branches on the
+id and label so it can be installed next to other Idlefish6 test branches on the
 same device.
 
 ## Temporary Package And Label
 
 Current branch values:
 
-- Official application id constant: `org.autojs.autojs6`
-- Temporary application id constant: `org.autojs.autojs6.ace`
+- Official application id constant: `com.taobao.idlefish.y`
+- Temporary application id constant: `com.taobao.idlefish.y.ace`
 - `defaultConfig.applicationId`: `temporaryApplicationId`
-- Main app label: `AutoJs6 ACE`
-- Inrt label placeholder: `AutoJs6 ACE.$flavorNameInrt`
+- Main app label: `Idlefish6 ACE`
+- Inrt label placeholder: `Idlefish6 ACE.$flavorNameInrt`
 - File provider authorities use the temporary application id.
 
 Impact:
@@ -42,7 +42,7 @@ Current working-tree change:
 
 Source:
 
-- `build-logic/convention/src/main/kotlin/org/autojs/build/Versions.kt` updates
+- `build-logic/convention/src/main/kotlin/com/taobao/idlefish/y/build/Versions.kt` updates
   `BUILD_TIME` after assemble tasks.
 - The same code increments `VERSION_BUILD` when the build-time gap is greater
   than 0.75 hours and the requested task is not `assembleAppRelease` or

@@ -1,4 +1,4 @@
-// Run inside an installed AutoJs6 host on an owned disposable API 37 AVD.
+// Run inside an installed Idlefish6 host on an owned disposable API 37 AVD.
 // Uses a private cache directory; no runtime service or package downloads.
 "use strict";
 (function () {
@@ -6,7 +6,7 @@
     var resultFile = new File(context.getCacheDir(), "sdk37-node-host-cli-result.json");
     var result = { ok: false, hostUid: android.os.Process.myUid(), hostPackage: String(context.getPackageName()) };
     try {
-        var pkg = "io.github.supermonster003.autojs6.plugin.nodejs";
+        var pkg = "io.github.supermonster003.idlefish6.plugin.nodejs";
         var info = context.getPackageManager().getApplicationInfo(pkg, 0);
         result.pluginUid = info.uid;
         if (result.hostUid === result.pluginUid) throw Error("Expected different host and plugin UIDs");
@@ -42,7 +42,7 @@
             var outputFile = new File(root, name + "-output.txt");
             var builder = new java.lang.ProcessBuilder(argv).directory(root)
                 .redirectErrorStream(true).redirectOutput(outputFile);
-            builder.environment().put("AUTOJS6_NODE_CLI_ROOT", String(new File(root, "lib/node_modules").getAbsolutePath()));
+            builder.environment().put("IDLEFISH6_NODE_CLI_ROOT", String(new File(root, "lib/node_modules").getAbsolutePath()));
             builder.environment().put("COREPACK_ENABLE_NETWORK", "0");
             builder.environment().put("COREPACK_HOME", String(new File(root, ".corepack").getAbsolutePath()));
             builder.environment().put("npm_config_update_notifier", "false");

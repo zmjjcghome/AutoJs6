@@ -2,19 +2,19 @@
  * OpenCV ABI selection with injected device ABI orders (feedback-680 P27.4).
  *
  * Feeds device ABI lists in both orders (arm64-v8a first, as on some emulators, and x86_64 first, as on the
- * official AVD images) into the OpenCvProcessAbiPolicy of the running AutoJs6 build, lets the real
+ * official AVD images) into the OpenCvProcessAbiPolicy of the running Idlefish6 build, lets the real
  * OpenCvNativeLibraryStager stage the library it would load from the installed OpenCV plugin, and compares the
  * ELF machine of that library with the instruction set of this process. Works on 6.8.0 (old three-argument
  * policy) and on builds with the P27.2 fix. Reads no device identifiers. Result: p27-inject-result.txt next to
  * this script.
  *
- * zh-CN: 按注入的设备 ABI 顺序 (arm64-v8a 在前与 x86_64 在前) 调用当前 AutoJs6 的 OpenCvProcessAbiPolicy,
+ * zh-CN: 按注入的设备 ABI 顺序 (arm64-v8a 在前与 x86_64 在前) 调用当前 Idlefish6 的 OpenCvProcessAbiPolicy,
  * 由真实的 OpenCvNativeLibraryStager 从已安装的 OpenCV 插件暂存它会加载的库, 再比较该库的 ELF 机型与本进程的
  * 指令集. 6.8.0 (三参数的旧选择函数) 与含 P27.2 修复的构建都能运行. 不读取设备标识.
  */
 (function () {
     var RESULT_NAME = 'p27-inject-result.txt';
-    var OPENCV = 'io.github.supermonster003.autojs6.plugin.opencv';
+    var OPENCV = 'io.github.supermonster003.idlefish6.plugin.opencv';
     var LIBRARY = 'libopencv_java4.so';
     var MACHINES = { 3: 'x86', 40: 'arm', 62: 'x86_64', 183: 'arm64' };
     var lines = [];
@@ -67,8 +67,8 @@
         for (var s = 0; s < plugin.splitSourceDirs.length; s++) codePaths.push(String(plugin.splitSourceDirs[s]));
     }
 
-    var Policy = Packages.org.autojs.autojs.core.plugin.opencv.OpenCvProcessAbiPolicy.INSTANCE;
-    var Stager = Packages.org.autojs.autojs.core.plugin.opencv.OpenCvNativeLibraryStager.INSTANCE;
+    var Policy = Packages.com.taobao.idlefish.y.core.plugin.opencv.OpenCvProcessAbiPolicy.INSTANCE;
+    var Stager = Packages.com.taobao.idlefish.y.core.plugin.opencv.OpenCvNativeLibraryStager.INSTANCE;
     var root = new java.io.File(context.getCodeCacheDir(), 'p27-inject');
     var readOnly = new Packages.kotlin.jvm.functions.Function1({
         invoke: function (f) { return java.lang.Boolean.valueOf(f.setReadOnly()); },

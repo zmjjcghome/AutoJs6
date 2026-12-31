@@ -5,7 +5,7 @@ P2.1-P2.7 supply the reproducible data-production path for the dedicated ranker.
 ## Provenance and collection
 
 - Dataset: `cg-ds-2026.10-1`.
-- Device: Redmi 22120RN86C, Android API 33; fixture versionCode 1. The installed AutoJs6 host was checked as 6.8.0 (5317).
+- Device: Redmi 22120RN86C, Android API 33; fixture versionCode 1. The installed Idlefish6 host was checked as 6.8.0 (5317).
 - Capture source commit: `5a3f74d9a33df3037c55e196979ea4fdde8da76b`.
 - JVM exporter source commit: `5a3f74d9a33df3037c55e196979ea4fdde8da76b`.
 - Collection: 2026-10-03T08:18:44+00:00 to 2026-10-03T08:40:07+00:00.

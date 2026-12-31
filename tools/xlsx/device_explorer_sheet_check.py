@@ -1,9 +1,9 @@
 """Device check of the spreadsheet previewer of the file manager (3-Tally Sheet roadmap P1.5, D40 / D51).
 
-Usage: py -3.12 -I tools/xlsx/device_explorer_sheet_check.py SERIAL [--package org.autojs.autojs6]
+Usage: py -3.12 -I tools/xlsx/device_explorer_sheet_check.py SERIAL [--package com.taobao.idlefish.y]
        [--plugin-apk APK] [--values values] [--shots DIR] [--plugin-center [--requires-host 6641]] [--skip-explorer]
 
-Preconditions: a debug build of AutoJs6 (run-as reads the working directory) with all files access granted, the welcome
+Preconditions: a debug build of Idlefish6 (run-as reads the working directory) with all files access granted, the welcome
 prompt of a fresh install already closed and no system dialog pending; the 3-Tally Sheet plugin installed (or given with
 --plugin-apk) and signed with the official certificate (PluginTrustManager). The plugin must not be turned off in the
 plugin center: on a host older than the plugin's requiresHostVersion, opening the plugin center turns it off, and the
@@ -30,7 +30,7 @@ Steps (each prints PASS / FAIL with the key values only):
 Only the app's own views are tapped (located with read-only uiautomator dumps); no system dialog is answered. Removed
 at the end: p15check and the dump and screenshot files on the device. Exit code 0 when every step passes.
 
-zh-CN: 文件管理器表格预览的设备检查 (3-Tally Sheet 路线图 P1.5, D40 / D51). 前提: 已安装 AutoJs6 debug 构建 (run-as 读取工作目录), 已授全部文件访问,
+zh-CN: 文件管理器表格预览的设备检查 (3-Tally Sheet 路线图 P1.5, D40 / D51). 前提: 已安装 Idlefish6 debug 构建 (run-as 读取工作目录), 已授全部文件访问,
 新装后的欢迎提示已关闭, 无待处理的系统对话框; 3-Tally Sheet 插件已安装 (或经 --plugin-apk 给出), 使用官方证书签名. 插件不能在插件中心处于关闭状态: 宿主
 低于插件的 requiresHostVersion 时, 打开插件中心会关闭插件, 且该状态在重装后仍保留 (开头会输出已存的状态), 因此在这类宿主上带 --plugin-center 的检查是保留
 数据的设备上的最后一轮. --values 为应用语言对应的资源目录 (默认 values, 英语; 简体中文为 values-zh). 步骤 (每项输出 PASS / FAIL 与关键数值): 1. 准备:
@@ -58,7 +58,7 @@ import device_path_menu_check as base  # noqa: E402
 import device_plugin_menu_check as plugin_menu  # noqa: E402
 import device_wide_layout_check as wide  # noqa: E402
 
-PLUGIN = "io.github.supermonster003.autojs6.plugin.three.tally.sheet"
+PLUGIN = "io.github.supermonster003.idlefish6.plugin.three.tally.sheet"
 VIEWER = PLUGIN + "/.viewer.ThreeTallySheetViewerActivity"
 VIEWER_FULL = PLUGIN + "/" + PLUGIN + ".viewer.ThreeTallySheetViewerActivity"
 RES = base.REPO / "app" / "src" / "main" / "res"
@@ -343,7 +343,7 @@ def check_plugin_center(serial, package, values, shots, requires):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("serial")
-    parser.add_argument("--package", default="org.autojs.autojs6")
+    parser.add_argument("--package", default="com.taobao.idlefish.y")
     parser.add_argument("--plugin-apk")
     parser.add_argument("--values", default="values")
     parser.add_argument("--shots")

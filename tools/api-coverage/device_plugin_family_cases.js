@@ -128,7 +128,7 @@ var PLUGIN_FAMILY_CASES = [
 ];
 
 // Helpers shared by the runtimes; A is the runtime's own (a Rhino list is not always an array).
-var PRESET_DOCUMENT = {format: "autojs6-batch-rename-presets", version: 1, presets: [{name: "aj6-p45", options: {search: "IMG_", replace: "Shot_"}}]};
+var PRESET_DOCUMENT = {format: "idlefish6-batch-rename-presets", version: 1, presets: [{name: "aj6-p45", options: {search: "IMG_", replace: "Shot_"}}]};
 function sorted(value) {
     var out = {}, keys = Object.keys(value).sort();
     for (var i = 0; i < keys.length; i++) out[keys[i]] = value[keys[i]];

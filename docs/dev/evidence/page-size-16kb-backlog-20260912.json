@@ -4,13 +4,13 @@
   "kind": "appendix-b-backlog",
   "b1": {
     "status": "candidate-in-bun-repo",
-    "note": "AutoJs6-Plugin-Bun-Runtime 3ac84ca (2026-09-12) rebuilt JSC/WTF/bmalloc from pinned WebKit 0f966e81 with USE_64KB_PAGE_BLOCK=1 and explicit JIT/DFG/FTL/Wasm-JIT/external-mimalloc settings and relinked the nine-patch Bun (x86_64 SHA-256 704cc156...3963e38). The isolated test-only .api28binder.jsc16k APK passes the 8-test Binder suite twice on native x86_64 API 36 at 4 KiB and 16 KiB pages (docs/compatibility/2026-09-12-m5-x86-16k-jsc.md). The released Bun payload is unchanged (official 1.4.0+34cbb9a40), so the plugin's x86_64 16 KB block stands until the candidate becomes a release; tracked by the Bun repo ROADMAP M5."
+    "note": "Idlefish6-Plugin-Bun-Runtime 3ac84ca (2026-09-12) rebuilt JSC/WTF/bmalloc from pinned WebKit 0f966e81 with USE_64KB_PAGE_BLOCK=1 and explicit JIT/DFG/FTL/Wasm-JIT/external-mimalloc settings and relinked the nine-patch Bun (x86_64 SHA-256 704cc156...3963e38). The isolated test-only .api28binder.jsc16k APK passes the 8-test Binder suite twice on native x86_64 API 36 at 4 KiB and 16 KiB pages (docs/compatibility/2026-09-12-m5-x86-16k-jsc.md). The released Bun payload is unchanged (official 1.4.0+34cbb9a40), so the plugin's x86_64 16 KB block stands until the candidate becomes a release; tracked by the Bun repo ROADMAP M5."
   },
   "b2": {
     "decision": "not-warranted",
     "measurements": [
       {
-        "apk": "autojs6-v6.8.0-arm64-v8a.apk",
+        "apk": "idlefish6-v6.8.0-arm64-v8a.apk",
         "apkBytes": 36285310,
         "soCount": 3,
         "soUncompressedBytes": 1270224,
@@ -54,7 +54,7 @@
         ]
       },
       {
-        "apk": "autojs6-v6.8.0-universal.apk",
+        "apk": "idlefish6-v6.8.0-universal.apk",
         "apkBytes": 37482336,
         "soCount": 12,
         "soUncompressedBytes": 4535792,
@@ -82,98 +82,98 @@
     "scan": "tools/16kb/scan_alignment.py --max-apks 3 (2026-09-12 13:21)",
     "badRows": [
       {
-        "project": "AutoJs6",
+        "project": "Idlefish6",
         "source": "(repo files)",
         "abi": "armeabi-v7a",
         "entry": "app/src/main/jniLibs/armeabi-v7a/libc++_shared.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6",
+        "project": "Idlefish6",
         "source": "(repo files)",
         "abi": "x86",
         "entry": "app/src/main/jniLibs/x86/libc++_shared.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Ace-Editor",
-        "source": "autojs6-plugin-ace-editor-v1.1.25-universal.apk",
+        "project": "Idlefish6-Plugin-Ace-Editor",
+        "source": "idlefish6-plugin-ace-editor-v1.1.25-universal.apk",
         "abi": "armeabi-v7a",
-        "entry": "lib/armeabi-v7a/libautojs6_luals.so",
+        "entry": "lib/armeabi-v7a/libidlefish6_luals.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Ace-Editor",
+        "project": "Idlefish6-Plugin-Ace-Editor",
         "source": "(repo files)",
         "abi": "armeabi-v7a",
-        "entry": "app/src/main/jniLibs/armeabi-v7a/libautojs6_luals.so",
+        "entry": "app/src/main/jniLibs/armeabi-v7a/libidlefish6_luals.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv3",
+        "project": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv3",
         "source": "(repo files)",
         "abi": "armeabi-v7a",
         "entry": "libs/paddleocr/PaddleLite/cxx/libs/armeabi-v7a/libc++_shared.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv3",
+        "project": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv3",
         "source": "(repo files)",
         "abi": "armeabi-v7a",
         "entry": "libs/paddleocr/PaddleLite/cxx/libs/armeabi-v7a/libpaddle_light_api_shared.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv3",
+        "project": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv3",
         "source": "(repo files)",
         "abi": "armeabi-v7a",
         "entry": "libs/paddleocr/PaddleLite/java/libs/armeabi-v7a/libpaddle_lite_jni.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4",
-        "source": "autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-universal.apk",
+        "project": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4",
+        "source": "idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-universal.apk",
         "abi": "armeabi-v7a",
         "entry": "lib/armeabi-v7a/libc++_shared.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4",
-        "source": "autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-universal.apk",
+        "project": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4",
+        "source": "idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-universal.apk",
         "abi": "armeabi-v7a",
         "entry": "lib/armeabi-v7a/libonnxruntime4j_jni.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4",
-        "source": "autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-en-armeabi-v7a.apk",
+        "project": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4",
+        "source": "idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-en-armeabi-v7a.apk",
         "abi": "armeabi-v7a",
         "entry": "lib/armeabi-v7a/libc++_shared.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4",
-        "source": "autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-en-armeabi-v7a.apk",
+        "project": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4",
+        "source": "idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-en-armeabi-v7a.apk",
         "abi": "armeabi-v7a",
         "entry": "lib/armeabi-v7a/libonnxruntime4j_jni.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4",
+        "project": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4",
         "source": "(repo files)",
         "abi": "armeabi-v7a",
         "entry": "libs/ppocrv4-plugin-runtime/src/main/jniLibs/armeabi-v7a/libc++_shared.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv5",
+        "project": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv5",
         "source": "(repo files)",
         "abi": "armeabi-v7a",
         "entry": "libs/ppocrv5-plugin-runtime/src/main/jniLibs/armeabi-v7a/libc++_shared.so",
         "minLoadAlign": "0x1000"
       },
       {
-        "project": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv6",
+        "project": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv6",
         "source": "(repo files)",
         "abi": "armeabi-v7a",
         "entry": "libs/ppocrv6-plugin-runtime/src/main/jniLibs/armeabi-v7a/libc++_shared.so",
@@ -187,7 +187,7 @@
         8
       ],
       [
-        "libautojs6_luals.so",
+        "libidlefish6_luals.so",
         2
       ],
       [
@@ -203,18 +203,18 @@
         1
       ]
     ],
-    "note": "All misaligned entries are 32-bit (armeabi-v7a / x86): NDK r28.2 libc++_shared.so, ONNX Runtime libonnxruntime4j_jni.so, Paddle-Lite libpaddle_light_api_shared.so / libpaddle_lite_jni.so and the self-built libautojs6_luals.so of Ace Editor. Android 16 KB devices only run 64-bit code, so these rows have no runtime effect; they stay informational until upstreams ship 16 KB 32-bit builds (libautojs6_luals.so could be relinked with -z max-page-size=16384 if ever wanted)."
+    "note": "All misaligned entries are 32-bit (armeabi-v7a / x86): NDK r28.2 libc++_shared.so, ONNX Runtime libonnxruntime4j_jni.so, Paddle-Lite libpaddle_light_api_shared.so / libpaddle_lite_jni.so and the self-built libidlefish6_luals.so of Ace Editor. Android 16 KB devices only run 64-bit code, so these rows have no runtime effect; they stay informational until upstreams ship 16 KB 32-bit builds (libidlefish6_luals.so could be relinked with -z max-page-size=16384 if ever wanted)."
   },
   "b6": {
     "status": "implemented",
-    "repo": "AutoJs6-Plugin-APK-Inspector",
+    "repo": "Idlefish6-Plugin-APK-Inspector",
     "commit": "f9ff8f5",
     "version": "1.1.1 (build 7)",
     "note": "PageSizeReadinessInspector reads only the ELF header + program-header table (<= 64 KiB per entry, streamed) of every arm64-v8a / x86_64 / riscv64 library in a directly inspected APK or AAB, verifies PT_LOAD alignment >= 16 KB and, when the manifest declares extractNativeLibs=\"false\", the ZIP data offsets of stored libraries via the package's own central directory. Verdicts READY / NOT_READY / UNVERIFIED / NO_64BIT_LIBRARIES / NOT_EVALUATED (nested container APKs) are rendered in the native-library section, the host file-information summary and (NOT_READY) the findings section; 17 strings x 11 locales; PageSizeReadinessInspectorTest (11 tests) plus the existing archive / partition suites pass; ManifestSummary gained extractNativeLibs."
   },
   "b7": {
     "status": "fixed",
-    "repo": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv3",
+    "repo": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv3",
     "commit": "d48dac1",
     "version": "1.0.3 (build 39)",
     "rootCause": "The bundled Paddle-Lite crashes (SIGSEGV / SEGV_ACCERR in a conv worker thread, pc 0xc7a44 / 0xc7a40 / 0xc7930 / 0x11f2cc in libpaddle_light_api_shared.so) when the FIRST detector run of a process has a short input after DetResizeImg (1000x320 -> 256x960, 640x320 -> 320x640, 1000x300 -> 288x960 ...). Once a large shape (1000x640 -> 576x960, reference 608x928, or 960x960) has run first, every later shape passes. The earlier size sweep looked size-dependent only because crashed processes restarted and the passing sizes ran in a warmed process.",

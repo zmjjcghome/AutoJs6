@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.alarm.api.** { *; }
--dontwarn org.autojs.plugin.alarm.api.**
+-keep class com.taobao.idlefish.y.plugin.alarm.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.alarm.api.**

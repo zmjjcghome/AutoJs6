@@ -24,8 +24,8 @@ import android.net.Uri;
 import android.os.Binder;
 import android.provider.Settings;
 import android.util.Log;
-import org.autojs.autojs.util.IntentUtils;
-import org.autojs.autojs.util.RomUtils;
+import com.taobao.idlefish.y.util.IntentUtils;
+import com.taobao.idlefish.y.util.RomUtils;
 
 import java.lang.reflect.Method;
 

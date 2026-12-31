@@ -3,8 +3,8 @@ package com.baidu.paddle.lite.ocr
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import org.autojs.plugin.paddle.ocr.api.OcrOptions
-import org.autojs.plugin.paddle.ocr.api.OcrResult
+import com.taobao.idlefish.y.plugin.paddle.ocr.api.OcrOptions
+import com.taobao.idlefish.y.plugin.paddle.ocr.api.OcrResult
 import java.io.FileNotFoundException
 
 /**

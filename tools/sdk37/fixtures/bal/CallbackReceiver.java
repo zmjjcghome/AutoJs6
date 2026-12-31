@@ -1,4 +1,4 @@
-package org.autojs.sdk37.balfixture;
+package com.taobao.idlefish.y.sdk37.balfixture;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

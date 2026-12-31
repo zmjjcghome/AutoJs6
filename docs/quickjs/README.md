@@ -1,7 +1,7 @@
 # QuickJS Runtime plugin integration
 
-AutoJs6 host build 5279 introduces a distinct `quickjs` JavaScript engine backed by
-the separately installed `AutoJs6-Plugin-QuickJS-Runtime` application. User source is
+Idlefish6 host build 5279 introduces a distinct `quickjs` JavaScript engine backed by
+the separately installed `Idlefish6-Plugin-QuickJS-Runtime` application. User source is
 evaluated by the official QuickJS 2026-06-04 engine in the plugin's isolated
 `:quickjs_runtime` process. It is never reinterpreted by Rhino or forwarded to the
 Node.js or Bun runtime plugins.
@@ -40,20 +40,20 @@ The first contract deliberately supports a bounded single-source execution model
 - The default limits are 60 seconds of execution time, 64 MiB of runtime memory,
   and a 1 MiB stack. The protocol caps memory at 256 MiB.
 - Stop requests and runtime deadlines reach the QuickJS interrupt handler.
-- Encrypted AutoJs6 entries are decrypted only into a private temporary snapshot;
+- Encrypted Idlefish6 entries are decrypted only into a private temporary snapshot;
   the host unlinks the snapshot before dispatch and clears transient byte arrays.
 
 The plugin intentionally exposes only bounded `console` and `print` output helpers.
-It does not expose AutoJs6 globals, Java or Android objects, filesystem or network
+It does not expose Idlefish6 globals, Java or Android objects, filesystem or network
 APIs, `quickjs-libc`, `std`, `os`, native addons, timers, a project tree, relative
 module imports, or TypeScript parsing. QuickJS is also unsupported for
-`preExecuteScript`, AutoJs6 UI modes, Node projects, and packaged APK/inrt execution;
+`preExecuteScript`, Idlefish6 UI modes, Node projects, and packaged APK/inrt execution;
 those cases fail closed.
 
 ## Host/plugin trust boundary
 
 The contract source is mirrored in `plugin-api/quickjs-runtime-api`. Before binding,
-AutoJs6 requires the signature permission, normal plugin trust and enablement, a
+Idlefish6 requires the signature permission, normal plugin trust and enablement, a
 compatible ABI, and the exact plugin id, engine, variant, protocol, capability set,
 Binder descriptor, and minimum host build. The selected component, package UID,
 version, update time, and signer set are pinned across each call.
@@ -68,12 +68,12 @@ so final output chunks are drained before the callback is closed.
 ## Runtime and packaging
 
 The initial plugin supports Android 7.0 (API 24) or later and ships `arm64-v8a`,
-`armeabi-v7a`, `x86_64`, `x86`, and universal APKs. AutoJs6 build 5279 or newer is
+`armeabi-v7a`, `x86_64`, `x86`, and universal APKs. Idlefish6 build 5279 or newer is
 required. The plugin's native ELF and APK verifier enforces 16 KiB segment and ZIP
 alignment; its CI also contains an API 35 `google_apis_ps16k` runtime target.
 
-Packaged applications cannot depend on AutoJs6's signature-protected external
+Packaged applications cannot depend on Idlefish6's signature-protected external
 plugin, so the APK builder rejects QuickJS entries instead of silently compiling or
 rerouting them. Runtime source, release artifacts, provenance, and exact verification
 commands live in the
-[QuickJS Runtime plugin repository](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).
+[QuickJS Runtime plugin repository](https://github.com/SuperMonster003/Idlefish6-Plugin-QuickJS-Runtime).

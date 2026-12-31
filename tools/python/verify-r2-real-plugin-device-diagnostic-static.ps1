@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $runner = Join-Path $PSScriptRoot 'run-r2-real-plugin-device-diagnostic.ps1'
 $testSource = Join-Path `
     (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) `
-    'app/src/androidTest/java/org/autojs/autojs/core/plugin/python/PythonRuntimeRealPluginDiagnosticTest.kt'
+    'app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/python/PythonRuntimeRealPluginDiagnosticTest.kt'
 foreach ($requiredFile in @($runner, $testSource)) {
     if (-not (Test-Path -LiteralPath $requiredFile -PathType Leaf)) {
         throw "Missing R2 real-plugin diagnostic source: $requiredFile"
@@ -36,12 +36,12 @@ $requiredRunnerContracts = @(
     '$expectedSignerSha256 = ''2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8''',
     '[switch] $ConfirmDeviceMutation',
     '$PSNativeCommandUseErrorActionPreference = $false',
-    '''org.autojs.autojs6''',
-    '''org.autojs.autojs6.test''',
-    '''io.github.supermonster003.autojs6.plugin.python.runtime''',
-    '''org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginDiagnosticTest''',
+    '''com.taobao.idlefish.y''',
+    '''com.taobao.idlefish.y.test''',
+    '''io.github.supermonster003.idlefish6.plugin.python.runtime''',
+    '''com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginDiagnosticTest''',
     '''realPluginMetadataActionNullBindAndCpythonPfdExecution''',
-    '''autojs.python.r2.real.enabled''',
+    '''idlefish.python.r2.real.enabled''',
     '@(''-s'', $script:ExactSerial) + $AdbArguments',
     '@(''install'', ''--user'', ''0'', ''-t'', $Artifact.Path)',
     '@(''shell'', ''pm'', ''list'', ''users'')',
@@ -99,8 +99,8 @@ if ($missingRunnerContracts.Count -gt 0) {
 $requiredTestContracts = @(
     'class PythonRuntimeRealPluginDiagnosticTest',
     'fun realPluginMetadataActionNullBindAndCpythonPfdExecution()',
-    'REAL_PLUGIN_PACKAGE = "io.github.supermonster003.autojs6.plugin.python.runtime"',
-    'REAL_PROVIDER_ID = "org.autojs.python.runtime.cpython"',
+    'REAL_PLUGIN_PACKAGE = "io.github.supermonster003.idlefish6.plugin.python.runtime"',
+    'REAL_PROVIDER_ID = "com.taobao.idlefish.y.python.runtime.cpython"',
     'EXPECTED_PYTHON_VERSION = "3.13.9"',
     'assertNull("Exact real-plugin bind reused the discovery action"',
     'PythonImplementation.CPYTHON',
@@ -143,7 +143,7 @@ foreach ($entry in $forbiddenRunnerRegexes.GetEnumerator()) {
         $violations.Add($entry.Key)
     }
 }
-if ($test.Contains('org.autojs.plugin.python.runtime.fake', [StringComparison]::Ordinal)) {
+if ($test.Contains('com.taobao.idlefish.y.plugin.python.runtime.fake', [StringComparison]::Ordinal)) {
     $violations.Add('real-plugin instrumentation references the fake provider')
 }
 

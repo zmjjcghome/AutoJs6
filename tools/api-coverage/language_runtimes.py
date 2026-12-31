@@ -38,7 +38,7 @@ import sys
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-JVM_INDEX_NAME = re.compile(r"^(?:AutoJsJvmEntry|Jvm[A-Z]\w*)$")
+JVM_INDEX_NAME = re.compile(r"^(?:IdlefishJvmEntry|Jvm[A-Z]\w*)$")
 LIST = HERE / "language-runtimes.json"
 HEADING = re.compile(r"^### ([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+)(?:\((.*)\))?\s*$")
 ROW = re.compile(r"^\| `([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)` \|")
@@ -249,7 +249,7 @@ def read_python_stubs(package):
 
 
 def read_lua_meta(path, prefix):
-    """Functions (`function autojs.x.y(...)`) and assigned values that are not a table of functions."""
+    """Functions (`function idlefish.x.y(...)`) and assigned values that are not a table of functions."""
     text, module = path.read_text(encoding="utf-8"), re.escape(prefix)
     functions = {name: None for name in re.findall(rf"^function {module}([\w.]+)\(", text, re.M)}
     assigned = re.findall(rf"^{module}([\w.]+) = ", text, re.M)
@@ -337,17 +337,17 @@ def check_page(text, prefix, listed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--host", type=Path, default=HERE.parents[1])
-    parser.add_argument("--documentation", type=Path, help="AutoJs6-Documentation checkout (default: AUTOJS6_DOCUMENTATION_ROOT, else the sibling directory)")
+    parser.add_argument("--documentation", type=Path, help="Idlefish6-Documentation checkout (default: IDLEFISH6_DOCUMENTATION_ROOT, else the sibling directory)")
     parser.add_argument("--plugin", action="append", default=[], metavar="NAME=PATH", help="Checkout of one runtime plugin (default: policy.json)")
-    parser.add_argument("--ace", type=Path, help="AutoJs6-Plugin-Ace-Editor checkout (default: AUTOJS6_ACE_EDITOR_ROOT, else the sibling directory)")
+    parser.add_argument("--ace", type=Path, help="Idlefish6-Plugin-Ace-Editor checkout (default: IDLEFISH6_ACE_EDITOR_ROOT, else the sibling directory)")
     parser.add_argument("--write", action="store_true", help="Rewrite language-runtimes.json from the plugin checkouts that exist")
     args = parser.parse_args()
     host = args.host.resolve()
-    docs = (args.documentation or Path(os.environ.get("AUTOJS6_DOCUMENTATION_ROOT") or host.parent / "AutoJs6-Documentation")).resolve()
-    ace = (args.ace or Path(os.environ.get("AUTOJS6_ACE_EDITOR_ROOT") or host.parent / "AutoJs6-Plugin-Ace-Editor")).resolve()
+    docs = (args.documentation or Path(os.environ.get("IDLEFISH6_DOCUMENTATION_ROOT") or host.parent / "Idlefish6-Documentation")).resolve()
+    ace = (args.ace or Path(os.environ.get("IDLEFISH6_ACE_EDITOR_ROOT") or host.parent / "Idlefish6-Plugin-Ace-Editor")).resolve()
     runtimes = json.loads((HERE / "policy.json").read_text(encoding="utf-8"))["languageRuntimes"]
     roots = {name: host.parent / config["repository"] for name, config in runtimes.items()} | dict(item.split("=", 1) for item in args.plugin)
-    listed = json.loads(LIST.read_text(encoding="utf-8")) if LIST.is_file() else {"schema": "autojs6-language-runtimes-v1", "runtimes": {}}
+    listed = json.loads(LIST.read_text(encoding="utf-8")) if LIST.is_file() else {"schema": "idlefish6-language-runtimes-v1", "runtimes": {}}
     failed = False
     for name, config in runtimes.items():
         root, result = Path(roots[name]), []

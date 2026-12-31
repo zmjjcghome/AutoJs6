@@ -3,13 +3,13 @@
 try {
     for (let pass = 1; pass <= 2; pass++) {
         runtime.loadDex(files.path("./sdk37-probe.dex"));
-        if (String(Packages.org.autojs.sdk37.fixture.DexProbe.value()) !== "SDK37_DEX_OK") {
+        if (String(Packages.com.taobao.idlefish.y.sdk37.fixture.DexProbe.value()) !== "SDK37_DEX_OK") {
             throw new Error("DEX fixture returned an unexpected value");
         }
         console.log(`[SDK37-DCL] PASS: runtime.loadDex (pass ${pass})`);
 
         runtime.loadJar(files.path("./sdk37-probe.jar"));
-        if (String(Packages.org.autojs.sdk37.fixture.JarProbe.value()) !== "SDK37_JAR_OK") {
+        if (String(Packages.com.taobao.idlefish.y.sdk37.fixture.JarProbe.value()) !== "SDK37_JAR_OK") {
             throw new Error("JAR fixture returned an unexpected value");
         }
         console.log(`[SDK37-DCL] PASS: runtime.loadJar (pass ${pass})`);

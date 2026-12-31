@@ -1,5 +1,5 @@
 """Host-side device checks for the Paddle OCR PP-OCRv3 roadmap (plugin repository
-AutoJs6-Plugin-Paddle-OCR-PP-OCRv3, ROADMAP.md P2.2 and P3.5).
+Idlefish6-Plugin-Paddle-OCR-PP-OCRv3, ROADMAP.md P2.2 and P3.5).
 
     py -3 -I tools/paddle-ocr-v3/device_check.py coexistence -s SERIAL [--install APK ...] [--screenshot PNG]
     py -3 -I tools/paddle-ocr-v3/device_check.py packaging -s SERIAL --group GROUP [--install APK ...] [--uninstall PKG ...]
@@ -25,7 +25,7 @@ rtl-merge (Q60 (a)), with the arabic plugin and the Node.js and Bun plugins inst
 
 coexistence (P2.2), with Paddle Lite 1.1.0 and the ONNX Runtime 2.0.0 plugin installed side by side:
   installed   both packages and their versions
-  discovery   both answer the org.autojs.plugin.PADDLE_OCR action
+  discovery   both answer the com.taobao.idlefish.y.plugin.PADDLE_OCR action
   variant     ocr.paddle(img, { variant }) reaches the matching package (host log "OcrPluginHost: select:")
   default     ocr.paddle(img) without criteria picks the ONNX Runtime plugin (D22) while every other Paddle OCR
               plugin is switched off in the Plugin Center store for that run (restored afterwards); a stored
@@ -47,7 +47,7 @@ and compares its texts with the same runs in the host app. Groups:
              the right, with the same text as the plugin in the host app (roadmap Q60 (a))
 
 Prerequisites: the debug host and its test APK, and an APK Builder Template plugin built from a Runtime Kit of the
-same host (`:app:generateRuntimeKit`, then that repository with -Pautojs.apkBuilder.templatePlugin.runtimeKitDir).
+same host (`:app:generateRuntimeKit`, then that repository with -Pidlefish.apkBuilder.templatePlugin.runtimeKitDir).
 Prints one line per check with PASS / FAIL / INFO and key values; recognized text and full listings only go to
 the receipts under --out. Temporary files on the device are removed afterwards.
 """
@@ -67,20 +67,20 @@ import time
 import uuid
 import zipfile
 
-HOST = "org.autojs.autojs6"
-RUNNER = "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
-PRODUCER = "org.autojs.autojs.apkbuilder.template.PaddleOcrOnnxPackagingDeviceTest"
-SMOKE = "org.autojs.autojs6.paddleocrpackagingsmoke"
-TEMPLATE = "org.autojs.plugin.apkbuilder.template"
-PADDLE_PREFIX = "io.github.supermonster003.autojs6.plugin.paddleocr."
+HOST = "com.taobao.idlefish.y"
+RUNNER = "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
+PRODUCER = "com.taobao.idlefish.y.apkbuilder.template.PaddleOcrOnnxPackagingDeviceTest"
+SMOKE = "com.taobao.idlefish.y.paddleocrpackagingsmoke"
+TEMPLATE = "com.taobao.idlefish.y.plugin.apkbuilder.template"
+PADDLE_PREFIX = "io.github.supermonster003.idlefish6.plugin.paddleocr."
 ORT = PADDLE_PREFIX + "v3"
 LITE = ORT + ".paddlelite"
 ARABIC = ORT + ".arabic"
-RAPID_V3 = "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3"
-OPENCV = "io.github.supermonster003.autojs6.plugin.opencv"
-ACTION = "org.autojs.plugin.PADDLE_OCR"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
-PLUGIN_CENTER = "org.autojs.autojs.core.plugin.center.PluginCenterActivity"
+RAPID_V3 = "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3"
+OPENCV = "io.github.supermonster003.idlefish6.plugin.opencv"
+ACTION = "com.taobao.idlefish.y.plugin.PADDLE_OCR"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
+PLUGIN_CENTER = "com.taobao.idlefish.y.core.plugin.center.PluginCenterActivity"
 HOST_FILES = f"/sdcard/Android/data/{HOST}/files"
 WORK_DIR = f"{HOST_FILES}/paddle-ocr-v3"
 PACKAGING_DIR = f"{HOST_FILES}/paddle-ocr-packaging"
@@ -89,7 +89,7 @@ RESULT = "paddle-ocr-v3-runs.json"
 ROOT = Path(__file__).resolve().parents[2]
 RUNS_SCRIPT = Path(__file__).with_name("ocr_runs.js")
 RUNTIME_SCRIPT = Path(__file__).with_name("ocr_runs_runtime.js")
-SAMPLES = ROOT.parent / "AutoJs6-Plugin-Paddle-OCR-PP-OCRv3" / "app" / "src" / "androidTest" / "assets" / "samples"
+SAMPLES = ROOT.parent / "Idlefish6-Plugin-Paddle-OCR-PP-OCRv3" / "app" / "src" / "androidTest" / "assets" / "samples"
 
 SELECT = re.compile(r"^\s*(\d+)\.(\d+)\s.*select: (\S+) \(variant ([^)]*)\) for (.*)$", re.M)
 LOADING = re.compile(r"^\s*(\d+)\.(\d+)\s.*OnnxPaddleOcrEngine: Loading (\S+) \(threads \d+, nnapi (\w+), cls (on|off)\)", re.M)
@@ -639,7 +639,7 @@ def produce(device, args, group, name, source_files):
               ("libs", group.get("libs", "Paddle OCR")), ("enable", ",".join(group["enable"])),
               ("disable", ",".join(group.get("disable", []))), ("abi", args.abi or "")]
     command = f"am instrument -w -r -e class {PRODUCER}" + "".join(
-        f" -e autojs.paddleOcrPackaging.{key} {shlex.quote(value)}" for key, value in extras if value) + f" {RUNNER}"
+        f" -e idlefish.paddleOcrPackaging.{key} {shlex.quote(value)}" for key, value in extras if value) + f" {RUNNER}"
     output = device.shell(command, timeout=1800)
     if "OK (1 test)" not in output:
         return {"success": False, "exception": "instrumentation: " + output[-600:]}

@@ -1,12 +1,12 @@
 # Bridge gate sdk_gphone64_x86_64 (5935) 20261023
 
 - Device: Google sdk_gphone64_x86_64, API 35, serial emulator-5654
-- Host: org.autojs.autojs6 versionCode 5935 (6.8.0), debuggable
-- Plugin: io.github.supermonster003.autojs6.plugin.nodejs versionCode 292 (1.32.0), commit -
-- Plugin: io.github.supermonster003.autojs6.plugin.bun.runtime versionCode 296 (0.21.0), commit -
-- Plugin: io.github.supermonster003.autojs6.plugin.quickjs.runtime versionCode 42 (1.0.4), commit -
-- Plugin: io.github.supermonster003.autojs6.plugin.lua.runtime versionCode 78 (0.1.2-rc.2), commit -
-- Plugin: io.github.supermonster003.autojs6.plugin.python.runtime versionCode 135 (0.5.5), commit -
+- Host: com.taobao.idlefish.y versionCode 5935 (6.8.0), debuggable
+- Plugin: io.github.supermonster003.idlefish6.plugin.nodejs versionCode 292 (1.32.0), commit -
+- Plugin: io.github.supermonster003.idlefish6.plugin.bun.runtime versionCode 296 (0.21.0), commit -
+- Plugin: io.github.supermonster003.idlefish6.plugin.quickjs.runtime versionCode 42 (1.0.4), commit -
+- Plugin: io.github.supermonster003.idlefish6.plugin.lua.runtime versionCode 78 (0.1.2-rc.2), commit -
+- Plugin: io.github.supermonster003.idlefish6.plugin.python.runtime versionCode 135 (0.5.5), commit -
 - hidden_api_policy (ROADMAP D9): 1 during each run, before `None`, afterwards `None`
 - Run: sdk_gphone64_x86_64-5935-20261023212904, label mp2-ci-local, 2026-10-23T13:29:04.445698+00:00 -> 2026-10-23T13:58:49.084736+00:00
 - Device state at start: {'batteryLevel': 100, 'powered': ['AC'], 'wakefulness': 'Awake'}

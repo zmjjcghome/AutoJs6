@@ -20,8 +20,8 @@
 
 ```text
 :app:testAppDebugUnitTest
---tests org.autojs.autojs.external.shortcut.ScriptShortcutLaunchDescriptorTest
---tests org.autojs.autojs.script.LuaScriptSourceRoutingTest
+--tests com.taobao.idlefish.y.external.shortcut.ScriptShortcutLaunchDescriptorTest
+--tests com.taobao.idlefish.y.script.LuaScriptSourceRoutingTest
 ```
 
 结果：

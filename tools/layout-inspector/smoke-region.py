@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 SERIAL = sys.argv[1]
-PKG = 'org.autojs.autojs6'
+PKG = 'com.taobao.idlefish.y'
 OUT = Path('build/inspector-smoke') / ('region-' + SERIAL)
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -63,7 +63,7 @@ def tap(node, long=False, phone_insets=False):
         # TYPE_PHONE accessibility bounds can briefly omit the window's status-bar offset.
         windows = adb('shell', 'dumpsys', 'window', 'windows')
         for block in windows.split('  Window #')[1:]:
-            if not re.search(r'^[^\n]* u0 org\.autojs\.autojs6\}', block):
+            if not re.search(r'^[^\n]* u0 org\.idlefish\.idlefish6\}', block):
                 continue
             frame = re.search(r'm?[Ff]rame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]', block)
             if frame:
@@ -113,7 +113,7 @@ def screenshot(name):
 def run_script(path):
     # uiautomator briefly suppresses other services; do not capture in that interval.
     for _ in range(20):
-        if 'Service[label=AutoJs6,' in adb('shell', 'dumpsys', 'accessibility'):
+        if 'Service[label=Idlefish6,' in adb('shell', 'dumpsys', 'accessibility'):
             break
         time.sleep(0.5)
     else:
@@ -121,7 +121,7 @@ def run_script(path):
     time.sleep(2)
     remote = '/sdcard/' + path.name
     adb('push', str(path), remote)
-    adb('shell', 'am', 'start', '-n', PKG + '/org.autojs.autojs.external.open.RunIntentActivity', '--es', 'path', remote)
+    adb('shell', 'am', 'start', '-n', PKG + '/com.taobao.idlefish.y.external.open.RunIntentActivity', '--es', 'path', remote)
 
 
 def expand():
@@ -198,7 +198,7 @@ tap(wait_id('dataItemName'), long=True)
 tap(find('text', info['labels']['text_save_layout_to_file']))
 time.sleep(3)
 opener = OUT / 'inspector-open-region-layout.js'
-opener.write_text('''let storage = Packages.org.autojs.autojs.core.accessibility.LayoutSnapshotFiles.INSTANCE;
+opener.write_text('''let storage = Packages.com.taobao.idlefish.y.core.accessibility.LayoutSnapshotFiles.INSTANCE;
 let entries = storage.directory().listFiles();
 let newest = null;
 for (let i = 0; i < entries.length; i++) {
@@ -206,8 +206,8 @@ for (let i = 0; i < entries.length; i++) {
     if (storage.isLayoutFile(file.getName()) && (newest === null || file.lastModified() > newest.lastModified())) newest = file;
 }
 if (!newest) throw new Error('No saved layout');
-let themed = new android.view.ContextThemeWrapper(context, org.autojs.autojs6.R.style.AppTheme);
-Packages.org.autojs.autojs.ui.floating.layoutinspector.LayoutSnapshotViewer.INSTANCE.open(themed, newest.getPath());
+let themed = new android.view.ContextThemeWrapper(context, com.taobao.idlefish.y.R.style.AppTheme);
+Packages.com.taobao.idlefish.y.ui.floating.layoutinspector.LayoutSnapshotViewer.INSTANCE.open(themed, newest.getPath());
 ''', encoding='utf-8')
 run_script(opener)
 wait_id('pill')

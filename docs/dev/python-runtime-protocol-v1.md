@@ -8,22 +8,22 @@ output artifacts without changing AIDL: it uses the descriptor array already
 declared by `onResult`. Protocol 1.3 appended one method to each execution AIDL
 interface; existing declarations and transaction numbers otherwise remain
 unchanged.
-This protocol does not enable Python execution in the AutoJs6 host by itself.
+This protocol does not enable Python execution in the Idlefish6 host by itself.
 
 ## Decision
 
 Python is a separate script-engine family backed by an independent plugin APK,
 UID, and runtime process. CPython, its standard library, installed packages,
 native libraries, and native wheels stay in that plugin. They must not be
-loaded into the AutoJs6 process.
+loaded into the Idlefish6 process.
 
 The stable engine ID is `python`. The discovery and runtime actions are:
 
-- `org.autojs.plugin.INFO`
-- `org.autojs.plugin.python.RUNTIME`
+- `com.taobao.idlefish.y.plugin.INFO`
+- `com.taobao.idlefish.y.plugin.python.RUNTIME`
 
 The runtime service uses the signature permission
-`org.autojs.permission.PLUGIN`. Discovery does not grant authority: the host
+`com.taobao.idlefish.y.permission.PLUGIN`. Discovery does not grant authority: the host
 and plugin must pin the resolved component and validate package identity, UID,
 signer, version, and update identity. Every Binder entry point must validate
 the caller again. Those Android checks belong to R1/R2 and are not claimed by
@@ -704,7 +704,7 @@ and SHA-256. It never infers a result from stdout.
 None of this static/API evidence is Android Binder or device evidence.
 
 R0 does not provide a runtime APK, bind a service, route `.py`, register a
-script engine, change packaged APKs, or expose an AutoJs6 capability. It cannot
+script engine, change packaged APKs, or expose an Idlefish6 capability. It cannot
 be cited as Android Binder, CPython, ABI, 16 KiB page-size, native-wheel,
 performance, real timeout enforcement, cancellation effectiveness, or device
 evidence.

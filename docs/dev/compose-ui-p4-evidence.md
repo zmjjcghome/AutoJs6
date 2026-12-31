@@ -49,7 +49,7 @@ The Text child has ID start_label; the description child has no ID or action. Bo
 start_button. This differs from ComposeTestRule's default merged semantics. No production selector
 or renderer mapping change was needed; a raw-tag FilterTest regression was added.
 
-AutoJs6-Documentation api/compose.md now contains these rules, runnable two-script examples and
+Idlefish6-Documentation api/compose.md now contains these rules, runnable two-script examples and
 the limits of the verified tree. Navigation/progress and the local HTML/JSON/search artifacts are
 updated. Full generation and freshness checks pass for 145 modules, with 6300 search entries.
 The rest of the API reference, declarations and Offline Docs synchronization remain the planned P6
@@ -129,7 +129,7 @@ Implementation commits: plugin 168268f (examples); host c6ef588315 (mainline mer
 tests); documentation ac56189 (accessibility chapter and local generated site). Closing evidence
 is committed separately.
 
-Final plugin: releases/autojs6-plugin-compose-ui-v1.0.0-3fc65a76.apk, version1.0.0 / build18,
+Final plugin: releases/idlefish6-plugin-compose-ui-v1.0.0-3fc65a76.apk, version1.0.0 / build18,
 2373541 bytes, CRC32 3fc65a76, SHA-256
 9a5bf132177d48e2030848a1934f301ab0ab982aa9508c0578e0ae007e237396.
 Release DEX remains 7142 classes / 44715 method references; no renderer production source changed.

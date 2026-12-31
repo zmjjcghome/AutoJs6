@@ -1,12 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <queries>
-        <package android:name="org.autojs.autojs6" />
+        <package android:name="com.taobao.idlefish.y" />
     </queries>
 
     <application
         android:allowBackup="false"
-        android:label="AutoJs6 YOLO Conformance"
+        android:label="Idlefish6 YOLO Conformance"
         android:supportsRtl="true"
         android:testOnly="true"
         android:usesCleartextTraffic="false">
@@ -15,11 +15,11 @@
             android:name=".service.FakeYoloProviderService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":provider">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.YOLO" />
+                <action android:name="com.taobao.idlefish.y.plugin.YOLO" />
             </intent-filter>
         </service>
 

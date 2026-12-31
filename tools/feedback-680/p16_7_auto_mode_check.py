@@ -6,7 +6,7 @@ Usage:
 Steps, in order:
   --install APK  install a debuggable host APK with install -r -t -d (--fresh uninstalls the host first, which drops its
                  data; only for emulators, and storage access is granted again as a user does on the first launch).
-  --run LIST     off  the accessibility service of AutoJs6 is off (force-stop, the service removed from the enabled list).
+  --run LIST     off  the accessibility service of Idlefish6 is off (force-stop, the service removed from the enabled list).
                       Three scripts, each run from RunIntentActivity with the host in the foreground:
                         mode-plain  auto("fast") without try / catch
                         mode        auto("fast") in try / catch that records the error and throws it again
@@ -28,11 +28,11 @@ import sys
 import time
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 FILES = f'/data/user/0/{PKG}/files'
 PREFIX = 'f680-p167-'
-A11Y_SERVICE = f'{PKG}/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher'
+A11Y_SERVICE = f'{PKG}/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher'
 SETTINGS_KEYS = ('enabled_accessibility_services', 'accessibility_enabled')
 
 # %CALL% is the call under test, %CATCH% "1" to record the error before it is thrown again.
@@ -133,7 +133,7 @@ def put_settings(serial, values):
 
 
 def bound(serial):
-    return 'label=AutoJs6' in shell(serial, 'dumpsys accessibility | grep -i "Bound services"')
+    return 'label=Idlefish6' in shell(serial, 'dumpsys accessibility | grep -i "Bound services"')
 
 
 def service_off(serial, original):
@@ -157,7 +157,7 @@ def service_on(serial):
 def launcher_activity(serial):
     out = shell(serial, f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}')
     lines = [line.strip() for line in out.splitlines() if line.strip().startswith(f'{PKG}/') and 'leakcanary' not in line]
-    return lines[0] if lines else f'{PKG}/org.autojs.autojs.ui.main.MainActivity'
+    return lines[0] if lines else f'{PKG}/com.taobao.idlefish.y.ui.main.MainActivity'
 
 
 def resumed(serial):

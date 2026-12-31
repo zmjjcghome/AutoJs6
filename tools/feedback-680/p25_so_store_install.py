@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import p25_sign_timing as base  # noqa: E402
 
-PACKAGE = 'org.autojs.f680p25'
+PACKAGE = 'com.taobao.idlefish.y.f680p25'
 REMOTE_DIR = '/data/local/tmp'
 SDK = Path(os.environ.get('ANDROID_HOME') or os.environ.get('ANDROID_SDK_ROOT') or 'E:/.android/sdk')
 

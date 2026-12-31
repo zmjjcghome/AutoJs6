@@ -1,5 +1,5 @@
 {
- "schema": "autojs6.settings-inventory/v1",
+ "schema": "idlefish6.settings-inventory/v1",
  "date": "2026-10-21",
  "git": {
   "commit": "82a05c0c4",
@@ -4484,7 +4484,7 @@
    ],
    "sourceRefs": [
     {
-     "file": "AbstractAutoJs.kt",
+     "file": "AbstractIdlefish.kt",
      "line": 172
     },
     {
@@ -6417,7 +6417,7 @@
    ],
    "kind": "Setting",
    "category": "general",
-   "note": "\"变更后备份\" 开关, 默认关 (\"管理 AutoJs6 设置\" > 自动备份, T20); P9.3 声明为 GeneralKeys, 不触发变更后备份 (ownKeys)"
+   "note": "\"变更后备份\" 开关, 默认关 (\"管理 Idlefish6 设置\" > 自动备份, T20); P9.3 声明为 GeneralKeys, 不触发变更后备份 (ownKeys)"
   },
   {
    "name": "key_settings_auto_backup_operation",
@@ -9031,7 +9031,7 @@
    "store": "plugin_center_attention"
   },
   {
-   "name": "org.autojs.autojs.engine.RootAutomatorEngine.touch_device",
+   "name": "com.taobao.idlefish.y.engine.RootAutomatorEngine.touch_device",
    "refs": [
     {
      "file": "core/pref/keys/MiscStateKeys.kt",
@@ -9047,7 +9047,7 @@
    "store": "default"
   },
   {
-   "name": "org.autojs.autojs.theme.app.ColorSettingRecyclerView.COLOR_SETTING_CUSTOM_COLOR",
+   "name": "com.taobao.idlefish.y.theme.app.ColorSettingRecyclerView.COLOR_SETTING_CUSTOM_COLOR",
    "refs": [
     {
      "file": "core/pref/keys/MiscStateKeys.kt",
@@ -9064,7 +9064,7 @@
    "store": "default"
   },
   {
-   "name": "org.autojs.autojs.theme.app.ColorSettingRecyclerView.SELECTED_COLOR_INDEX",
+   "name": "com.taobao.idlefish.y.theme.app.ColorSettingRecyclerView.SELECTED_COLOR_INDEX",
    "refs": [
     {
      "file": "core/pref/keys/MiscStateKeys.kt",
@@ -9081,7 +9081,7 @@
    "store": "default"
   },
   {
-   "name": "org.autojs.autojs.ui.edit.debug.CodeEvaluateDialogBuilder.code",
+   "name": "com.taobao.idlefish.y.ui.edit.debug.CodeEvaluateDialogBuilder.code",
    "refs": [
     {
      "file": "core/pref/keys/MiscStateKeys.kt",
@@ -9098,7 +9098,7 @@
    "store": "default"
   },
   {
-   "name": "org.autojs.autojs.ui.floating.CircularMenuWindow.position.x_percent",
+   "name": "com.taobao.idlefish.y.ui.floating.CircularMenuWindow.position.x_percent",
    "refs": [
     {
      "file": "core/pref/keys/FloatingKeys.kt",
@@ -9115,7 +9115,7 @@
    "store": "default"
   },
   {
-   "name": "org.autojs.autojs.ui.floating.CircularMenuWindow.position.y_percent",
+   "name": "com.taobao.idlefish.y.ui.floating.CircularMenuWindow.position.y_percent",
    "refs": [
     {
      "file": "core/pref/keys/FloatingKeys.kt",
@@ -9132,7 +9132,7 @@
    "store": "default"
   },
   {
-   "name": "org.autojs.autojs.ui.floating.controller.FloatingControllerWindow.position.x_percent",
+   "name": "com.taobao.idlefish.y.ui.floating.controller.FloatingControllerWindow.position.x_percent",
    "refs": [
     {
      "file": "core/pref/keys/FloatingKeys.kt",
@@ -9149,7 +9149,7 @@
    "store": "default"
   },
   {
-   "name": "org.autojs.autojs.ui.floating.controller.FloatingControllerWindow.position.y_percent",
+   "name": "com.taobao.idlefish.y.ui.floating.controller.FloatingControllerWindow.position.y_percent",
    "refs": [
     {
      "file": "core/pref/keys/FloatingKeys.kt",
@@ -9166,7 +9166,7 @@
    "store": "default"
   },
   {
-   "name": "org.autojs.autojs.ui.viewmodel.ExplorerItemManager$SortConfig.dir_ascending",
+   "name": "com.taobao.idlefish.y.ui.viewmodel.ExplorerItemManager$SortConfig.dir_ascending",
    "refs": [
     {
      "file": "core/pref/keys/ExplorerKeys.kt",
@@ -9183,7 +9183,7 @@
    "store": "default"
   },
   {
-   "name": "org.autojs.autojs.ui.viewmodel.ExplorerItemManager$SortConfig.dir_sort_type",
+   "name": "com.taobao.idlefish.y.ui.viewmodel.ExplorerItemManager$SortConfig.dir_sort_type",
    "refs": [
     {
      "file": "core/pref/keys/ExplorerKeys.kt",
@@ -9200,7 +9200,7 @@
    "store": "default"
   },
   {
-   "name": "org.autojs.autojs.ui.viewmodel.ExplorerItemManager$SortConfig.file_ascending",
+   "name": "com.taobao.idlefish.y.ui.viewmodel.ExplorerItemManager$SortConfig.file_ascending",
    "refs": [
     {
      "file": "core/pref/keys/ExplorerKeys.kt",
@@ -9217,7 +9217,7 @@
    "store": "default"
   },
   {
-   "name": "org.autojs.autojs.ui.viewmodel.ExplorerItemManager$SortConfig.file_sort_type",
+   "name": "com.taobao.idlefish.y.ui.viewmodel.ExplorerItemManager$SortConfig.file_sort_type",
    "refs": [
     {
      "file": "core/pref/keys/ExplorerKeys.kt",
@@ -9534,7 +9534,7 @@
    "note": "Agent consent and run ownership bind the current package, UID, signer and installation; never import or export them as portable settings"
   },
   {
-   "name": "autojs.localstorage.*",
+   "name": "idlefish.localstorage.*",
    "calls": [
     {
      "file": "core/storage/LocalStorage.java",
@@ -9560,7 +9560,7 @@
     "runtime/api/augment/storages/Storages.kt"
    ],
    "declared": {
-    "name": "autojs.localstorage.*",
+    "name": "idlefish.localstorage.*",
     "const": "SCRIPT_LOCAL_STORAGES",
     "file": "core/pref/keys/NamedStores.kt",
     "line": 132,
@@ -9571,7 +9571,7 @@
    "note": "脚本自己的数据 (附录 A.2)"
   },
   {
-   "name": "autojs.node.storage.*.*.*",
+   "name": "idlefish.node.storage.*.*.*",
    "calls": [
     {
      "file": "engine/NodeBridgeProtocol.kt",
@@ -9584,7 +9584,7 @@
     "engine/NodeBridgeProtocol.kt"
    ],
    "declared": {
-    "name": "autojs.node.storage.*.*.*",
+    "name": "idlefish.node.storage.*.*.*",
     "const": "NODE_SCRIPT_STORAGES",
     "file": "core/pref/keys/NamedStores.kt",
     "line": 136,
@@ -9592,7 +9592,7 @@
     "refs": []
    },
    "kind": "Excluded",
-   "note": "Node.js 运行时 storage 桥的脚本数据, 理由同 `autojs.localstorage.*` (附录 A.2, Q13 (e) 已拍板)"
+   "note": "Node.js 运行时 storage 桥的脚本数据, 理由同 `idlefish.localstorage.*` (附录 A.2, Q13 (e) 已拍板)"
   },
   {
    "name": "build_apk_config_profiles",
@@ -10336,14 +10336,14 @@
    ],
    "jsonNames": [
     {
-     "name": "autojs6_installed_plugin_metadata_v1.json",
+     "name": "idlefish6_installed_plugin_metadata_v1.json",
      "line": 21
     }
    ],
    "kind": "Cache",
    "note": "已安装插件元数据缓存 (附录 A.2)",
    "stores": [
-    "plugin_center/autojs6_installed_plugin_metadata_v1.json"
+    "plugin_center/idlefish6_installed_plugin_metadata_v1.json"
    ]
   },
   {
@@ -10354,7 +10354,7 @@
    ],
    "jsonNames": [
     {
-     "name": "autojs6_plugin_index_v11.json",
+     "name": "idlefish6_plugin_index_v11.json",
      "line": 41
     },
     {
@@ -10373,7 +10373,7 @@
    "kind": "Cache",
    "note": "插件索引缓存; 另外三个 .json 是索引仓库内的路径",
    "stores": [
-    "plugin_center/autojs6_plugin_index_v11.json"
+    "plugin_center/idlefish6_plugin_index_v11.json"
    ],
    "otherJsonNames": [
     "compat-matrix.json",
@@ -10635,12 +10635,12 @@
    "line": 47
   },
   {
-   "name": "plugin_center/autojs6_installed_plugin_metadata_v1.json",
+   "name": "plugin_center/idlefish6_installed_plugin_metadata_v1.json",
    "const": "INSTALLED_PLUGIN_METADATA",
    "line": 51
   },
   {
-   "name": "plugin_center/autojs6_plugin_index_v11.json",
+   "name": "plugin_center/idlefish6_plugin_index_v11.json",
    "const": "PLUGIN_INDEX",
    "line": 55
   },
@@ -13720,7 +13720,7 @@
     "manual": true
    }
   ],
-  "org.autojs.autojs.ui.floating.CircularMenuWindow.position.x_percent": [
+  "com.taobao.idlefish.y.ui.floating.CircularMenuWindow.position.x_percent": [
    {
     "expr": "SettingDefault.of(0f)",
     "form": "调用处字面量",
@@ -13731,7 +13731,7 @@
     "type": "Float"
    }
   ],
-  "org.autojs.autojs.ui.floating.CircularMenuWindow.position.y_percent": [
+  "com.taobao.idlefish.y.ui.floating.CircularMenuWindow.position.y_percent": [
    {
     "expr": "SettingDefault.of(1 - 0.618f)",
     "form": "表达式",
@@ -13742,7 +13742,7 @@
     "type": "Float"
    }
   ],
-  "org.autojs.autojs.ui.floating.controller.FloatingControllerWindow.position.x_percent": [
+  "com.taobao.idlefish.y.ui.floating.controller.FloatingControllerWindow.position.x_percent": [
    {
     "expr": "SettingDefault.of(-1f)",
     "form": "调用处字面量",
@@ -13753,7 +13753,7 @@
     "type": "Float"
    }
   ],
-  "org.autojs.autojs.ui.floating.controller.FloatingControllerWindow.position.y_percent": [
+  "com.taobao.idlefish.y.ui.floating.controller.FloatingControllerWindow.position.y_percent": [
    {
     "expr": "SettingDefault.of(-1f)",
     "form": "调用处字面量",
@@ -13764,7 +13764,7 @@
     "type": "Float"
    }
   ],
-  "org.autojs.autojs.ui.viewmodel.ExplorerItemManager$SortConfig.dir_ascending": [
+  "com.taobao.idlefish.y.ui.viewmodel.ExplorerItemManager$SortConfig.dir_ascending": [
    {
     "expr": "SettingDefault.of(true)",
     "form": "调用处字面量",
@@ -13775,7 +13775,7 @@
     "type": "Boolean"
    }
   ],
-  "org.autojs.autojs.ui.viewmodel.ExplorerItemManager$SortConfig.dir_sort_type": [
+  "com.taobao.idlefish.y.ui.viewmodel.ExplorerItemManager$SortConfig.dir_sort_type": [
    {
     "expr": "SettingDefault.of(0x10)",
     "form": "表达式",
@@ -13786,7 +13786,7 @@
     "type": "Int"
    }
   ],
-  "org.autojs.autojs.ui.viewmodel.ExplorerItemManager$SortConfig.file_ascending": [
+  "com.taobao.idlefish.y.ui.viewmodel.ExplorerItemManager$SortConfig.file_ascending": [
    {
     "expr": "SettingDefault.of(true)",
     "form": "调用处字面量",
@@ -13797,7 +13797,7 @@
     "type": "Boolean"
    }
   ],
-  "org.autojs.autojs.ui.viewmodel.ExplorerItemManager$SortConfig.file_sort_type": [
+  "com.taobao.idlefish.y.ui.viewmodel.ExplorerItemManager$SortConfig.file_sort_type": [
    {
     "expr": "SettingDefault.of(0x10)",
     "form": "表达式",

@@ -1,1 +1,1 @@
--keep class org.autojs.plugin.editor.api.** { *; }
+-keep class com.taobao.idlefish.y.plugin.editor.api.** { *; }

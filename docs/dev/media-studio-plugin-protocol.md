@@ -2,9 +2,9 @@
 
 ## Purpose
 
-The media studio plugin (`AutoJs6-Plugin-Three-Slate-Studio`, display name 3-Slate Studio) processes video and audio
-for AutoJs6: trim, concatenation, speed, transforms, overlays, frames and GIF, audio extraction, transcoding, timeline
-composition, subtitles and the audio operations. AutoJs6 offers it as the script modules `video` and `audio`
+The media studio plugin (`Idlefish6-Plugin-Three-Slate-Studio`, display name 3-Slate Studio) processes video and audio
+for Idlefish6: trim, concatenation, speed, transforms, overlays, frames and GIF, audio extraction, transcoding, timeline
+composition, subtitles and the audio operations. Idlefish6 offers it as the script modules `video` and `audio`
 (`$video` / `$audio` are the same objects; plugin roadmap D6, D8).
 
 Division of work (plugin roadmap D6, D8, D14, D26 - D28):
@@ -17,7 +17,7 @@ Division of work (plugin roadmap D6, D8, D14, D26 - D28):
 - Requests and answers are `Bundle`s keyed by `MediaStudioRequestKeys` / `MediaStudioResultKeys` /
   `MediaStudioProgressKeys`. Media never travels inside a Bundle: both sides read and write files by absolute path.
 
-The contract lives in the host module `plugin-api/media-studio-api` (package `org.autojs.plugin.mediastudio.api`); its
+The contract lives in the host module `plugin-api/media-studio-api` (package `com.taobao.idlefish.y.plugin.mediastudio.api`); its
 literals are frozen by `MediaStudioContractTest`, its transaction order by `MediaStudioAidlOrderTest`. The host client
 is `core/plugin/mediastudio` in the app flavor (`MediaStudioPluginHost`, `MediaStudioRequests`, `MediaStudioOptionRules`,
 `MediaStudioBundles`, `MediaStudioScriptCapabilities`); the script layer is `runtime/api/modules/mediastudio`, whose
@@ -29,11 +29,11 @@ the app flavor (`Video`, `Audio`, `MediaStudioCalls`; docs/inrt-slim/ROADMAP.md 
 
 | Item | Value |
 | --- | --- |
-| Capability service | action `org.autojs.plugin.MEDIA_STUDIO`, category `media-studio` (`ThreeSlateStudioService`) |
-| Info service | action `org.autojs.plugin.INFO`, category `three-slate-studio` (`ThreeSlateStudioInfoService`) |
-| Permission | `org.autojs.permission.PLUGIN` (signature) on the exported capability service |
+| Capability service | action `com.taobao.idlefish.y.plugin.MEDIA_STUDIO`, category `media-studio` (`ThreeSlateStudioService`) |
+| Info service | action `com.taobao.idlefish.y.plugin.INFO`, category `three-slate-studio` (`ThreeSlateStudioInfoService`) |
+| Permission | `com.taobao.idlefish.y.permission.PLUGIN` (signature) on the exported capability service |
 | Identity | id `three-slate-studio`, engine `media-studio`, variant `default` |
-| Package | `io.github.supermonster003.autojs6.plugin.three.slate.studio` |
+| Package | `io.github.supermonster003.idlefish6.plugin.three.slate.studio` |
 | Binding flags | `BIND_AUTO_CREATE`, `BIND_INCLUDE_CAPABILITIES`, `BIND_IMPORTANT`, from API 34 `BIND_ALLOW_ACTIVITY_STARTS` (the same as the camera and speech hosts, roadmap D27) |
 | Plugin Center | enabled by default; the install wizard lists it under "Tools" (`official("three.slate.studio")`, fallback title `Three Slate Studio`, roadmap D38, appendix D Q4) once the official index lists it |
 
@@ -306,7 +306,7 @@ both together):
   operations (appendix D Q16) and `extractAudio`, `.gif` for `toGif` and `.mp4` for videos. A taken name (an
   existing file or folder, or the output of an unfinished task of this script) gets `-1`, `-2`, ... up to `-9999`,
   after the whole folder name for folders.
-- Recording: `Movies/AutoJs6/screen-<yyyyMMdd-HHmmss>.mp4` and `Music/AutoJs6/audio-<yyyyMMdd-HHmmss>.<ext>`.
+- Recording: `Movies/Idlefish6/screen-<yyyyMMdd-HHmmss>.mp4` and `Music/Idlefish6/audio-<yyyyMMdd-HHmmss>.<ext>`.
 - Default outputs need the plugin's "all files access"; without it `submit` fails with `STORAGE_PERMISSION_DENIED`, and
   an explicit output in a folder the plugin owns (`Android/data/<plugin package>/`) works without it (not registered in
   MediaStore).
@@ -342,12 +342,12 @@ same kernel with their options, messages and results unchanged (evidence `docs/d
   `{id, path, reason, ...}` with `reason` `stopped`, `cancelled`, `max-duration`, `max-size` or `recorder-error` (a
   recorder failure, the same reason for Rhino and the Node bridges).
 - Microphone permission (roadmap appendix D Q123 (b), Q130 (a)): `audio.record` (every source, playback included) and
-  `video.record` with sound need AutoJs6's `RECORD_AUDIO`. Without it the host asks Android before any part of the
+  `video.record` with sound need Idlefish6's `RECORD_AUDIO`. Without it the host asks Android before any part of the
   recording exists (`core/record/MicrophonePermissionGate.kt` through the transparent `PermissionRequestActivity`, shared
   by Rhino and the Node / Bun bridge): the request must open within 5 s (as the screen capture request), the answer has
   no time limit, and the end of the script or execution, or a cancelled Node / Bun operation, ends the wait. Granted,
   recording starts as usual; denied, not opened (no foreground window, or Android blocks starts from the background) or
-  awaited on the main thread, the call fails with `PERMISSION_DENIED` and a message that asks to grant AutoJs6 the
+  awaited on the main thread, the call fails with `PERMISSION_DENIED` and a message that asks to grant Idlefish6 the
   microphone permission in Android settings. The kernel itself never asks; the older Node / Bun `screen_recorder` /
   `recorder` bridges keep refusing at once, and the plugin's Studio recording page (D41) asks on its own page.
 - Kernel failures are `MediaStudioError`s: `INVALID_OPTIONS` (options), `IO_ERROR` (an existing output, a folder),
@@ -391,14 +391,14 @@ kernel copy (roadmap D41) copies the file unchanged.
 
 ## CREATE_SCRIPT entry
 
-Official plugins open generated code in the AutoJs6 editor (roadmap D19, P1.4; the 3-Slate Studio code generator in
-P4.4). The constants are in `org.autojs.plugin.common.api.AutoJs6CreateScriptContract` (`common-plugin-api`).
+Official plugins open generated code in the Idlefish6 editor (roadmap D19, P1.4; the 3-Slate Studio code generator in
+P4.4). The constants are in `com.taobao.idlefish.y.plugin.common.api.Idlefish6CreateScriptContract` (`common-plugin-api`).
 
 | Item | Value |
 | --- | --- |
-| Activity | `org.autojs.autojs.external.open.CreateScriptActivity` (exported, no history, transparent) |
-| Action | `org.autojs.autojs.action.CREATE_SCRIPT`, category `android.intent.category.DEFAULT` |
-| Permission | `org.autojs.permission.PLUGIN` (signature): callers without it are refused by the system (`SecurityException`) |
+| Activity | `com.taobao.idlefish.y.external.open.CreateScriptActivity` (exported, no history, transparent) |
+| Action | `com.taobao.idlefish.y.action.CREATE_SCRIPT`, category `android.intent.category.DEFAULT` |
+| Permission | `com.taobao.idlefish.y.permission.PLUGIN` (signature): callers without it are refused by the system (`SecurityException`) |
 | Extras | `code` (String, the source) or `codeUri` (`android.net.Uri`, see "URI mode"), `suggestedName` (String, optional), `source` (String, optional label shown to the user, e.g. "3-Slate Studio") |
 | Result | `RESULT_OK`, or `RESULT_CANCELED` with extra `error`: `CODE_TOO_LARGE`, `CODE_URI_DENIED`, `CODE_URI_UNREADABLE`, `INVALID_REQUEST` or `EDITOR_UNAVAILABLE` |
 
@@ -448,11 +448,11 @@ Code over the inline limits goes through a content URI (roadmap P1.7, board Q28 
   ```kotlin
   val file = File(cacheDir, "create-script/clip.js").apply { parentFile?.mkdirs(); writeText(code) }
   val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
-  val intent = Intent(AutoJs6CreateScriptContract.ACTION_CREATE_SCRIPT)
-      .setPackage(AutoJs6CreateScriptContract.HOST_PACKAGE_NAME)
-      .putExtra(AutoJs6CreateScriptContract.EXTRA_CODE_URI, uri)
-      .putExtra(AutoJs6CreateScriptContract.EXTRA_SUGGESTED_NAME, "clip.js")
-      .putExtra(AutoJs6CreateScriptContract.EXTRA_SOURCE, "3-Slate Studio")
+  val intent = Intent(Idlefish6CreateScriptContract.ACTION_CREATE_SCRIPT)
+      .setPackage(Idlefish6CreateScriptContract.HOST_PACKAGE_NAME)
+      .putExtra(Idlefish6CreateScriptContract.EXTRA_CODE_URI, uri)
+      .putExtra(Idlefish6CreateScriptContract.EXTRA_SUGGESTED_NAME, "clip.js")
+      .putExtra(Idlefish6CreateScriptContract.EXTRA_SOURCE, "3-Slate Studio")
       .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
   intent.clipData = ClipData.newRawUri(null, uri)
   startActivityForResult(intent, REQUEST_CREATE_SCRIPT) // or startActivity

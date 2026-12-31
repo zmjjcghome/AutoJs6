@@ -44,7 +44,7 @@ param(
     [ValidateNotNullOrEmpty()]
     [string] $ProviderBuildReceipt,
 
-    [string] $SiblingPath = "D:\idea-projects\AutoJs6-Plugin-Yolo-NCNN",
+    [string] $SiblingPath = "D:\idea-projects\Idlefish6-Plugin-Yolo-NCNN",
 
     [string] $FixtureRoot,
 
@@ -55,11 +55,11 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $protectedSerial = "QV710AF65F"
-$hostPackage = "org.autojs.autojs6"
-$providerPackage = "io.github.supermonster003.autojs6.plugin.yolo.ncnn"
+$hostPackage = "com.taobao.idlefish.y"
+$providerPackage = "io.github.supermonster003.idlefish6.plugin.yolo.ncnn"
 $testPackage = "$hostPackage.test"
 $runner = "androidx.test.runner.AndroidJUnitRunner"
-$testClass = "org.autojs.autojs.core.plugin.yolo.YoloRealProviderR6RecoveryAndroidTest"
+$testClass = "com.taobao.idlefish.y.core.plugin.yolo.YoloRealProviderR6RecoveryAndroidTest"
 $testMethod = "providerDeathFailsPinnedSessionWithoutRetryThenExplicitReopenSucceeds"
 $repositoryRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."))
 $reportDirectory = Join-Path $repositoryRoot "build\reports\yolo"
@@ -452,7 +452,7 @@ foreach ($packageName in @($testPackage, $providerPackage, $hostPackage)) {
     )
 }
 
-$staging = "/data/local/tmp/autojs6-yolo-r6-$([guid]::NewGuid().ToString('N'))"
+$staging = "/data/local/tmp/idlefish6-yolo-r6-$([guid]::NewGuid().ToString('N'))"
 $cleanupErrors = [System.Collections.Generic.List[string]]::new()
 $instrumentationText = ""
 $instrumentationTimeoutMillis = 0
@@ -485,7 +485,7 @@ try {
     Assert-YoloR6RecoveryCondition (-not [bool]$resultJson.dispatchRetryAfterDeath) "Host retried after Provider death"
     Assert-YoloR6RecoveryCondition ([bool]$resultJson.explicitReopenSucceeded) "Explicit reopen failed"
 } finally {
-    if ($staging -cmatch '^/data/local/tmp/autojs6-yolo-r6-[a-f0-9]{32}$') {
+    if ($staging -cmatch '^/data/local/tmp/idlefish6-yolo-r6-[a-f0-9]{32}$') {
         try { Invoke-YoloR6RecoveryAdb -Adb $tools.adb -Arguments @("shell", "rm", "-rf", $staging) -Quiet | Out-Null } catch { $cleanupErrors.Add($_.Exception.Message) }
         try { $stagingAbsentAfterCleanup = Test-YoloR6RecoveryRemotePathAbsent -Adb $tools.adb -RemotePath $staging }
         catch { $cleanupErrors.Add($_.Exception.Message) }

@@ -5,11 +5,11 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),host=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),root=path.dirname(host);
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
-const native=read('AutoJs6/app/src/main/java/org/autojs/autojs/engine/RuntimeWebCallbacks.kt');
-const source=read('AutoJs6-Plugin-NodeJs-Runtime/tools/nodejs/api/portable-ui-compose.js');
-const nodeTypes=read('AutoJs6-Plugin-NodeJs-Runtime/docs/nodejs/types/autojs6-node/ui.d.ts');
-const bunTypes=read('AutoJs6-Plugin-Bun-Runtime/app/src/main/assets/autojs6/host-client.d.mts');
-const docs=read('AutoJs6-Documentation/api/runtimeApis.md');
+const native=read('Idlefish6/app/src/main/java/com/taobao/idlefish/y/engine/RuntimeWebCallbacks.kt');
+const source=read('Idlefish6-Plugin-NodeJs-Runtime/tools/nodejs/api/portable-ui-compose.js');
+const nodeTypes=read('Idlefish6-Plugin-NodeJs-Runtime/docs/nodejs/types/idlefish6-node/ui.d.ts');
+const bunTypes=read('Idlefish6-Plugin-Bun-Runtime/app/src/main/assets/idlefish6/host-client.d.mts');
+const docs=read('Idlefish6-Documentation/api/runtimeApis.md');
 const strings=value=>[...value.matchAll(/"([^"\n]+)"/g)].map(match=>match[1]).sort();
 let callbacks=1;
 assert(native.includes('notify("download", "onDownloadStart"'), 'Missing Android download callback');
@@ -24,14 +24,14 @@ for(const [field,nativeField] of [['webViewClientCallbacks','clientNames'],['web
     for(const types of [nodeTypes,bunTypes])assert(types.includes(name+'?: WebCallback<'),name+' lacks typed callback data');
   }
 }
-const createUi=new Function(source+';return __autojs6_create_ui;')();
-const view=createUi(()=>{throw Error('Unexpected RPC');}).view({__autojs6ViewHandle:'test'});
+const createUi=new Function(source+';return __idlefish6_create_ui;')();
+const view=createUi(()=>{throw Error('Unexpected RPC');}).view({__idlefish6ViewHandle:'test'});
 const methods=['setWebViewClient','setWebChromeClient','setDownloadListener','chooseFiles','cancelFileChooser','exitFullscreen','download','getDownload','cancelDownload','readDownload','readDocument','evaluateJavascriptAsync','enableDisplayCapture','disableDisplayCapture','stopMediaCapture','startBackgroundRecording','stopBackgroundRecording','getBackgroundRecording','cancelBackgroundRecording'];
 for(const name of methods){assert.equal(typeof view[name],'function');assert(docs.includes(name+'('),name+' lacks runtime documentation');for(const types of [nodeTypes,bunTypes])assert(types.includes(name+'('),name);}
 assert(!Object.keys(view).includes('setWebViewClient'));
-const {createWebFixture,exercise}=require(path.join(root,'AutoJs6-Plugin-NodeJs-Runtime/tools/nodejs/api/test-webview.js'));
+const {createWebFixture,exercise}=require(path.join(root,'Idlefish6-Plugin-NodeJs-Runtime/tools/nodejs/api/test-webview.js'));
 const nodeFixture=createWebFixture();await exercise(createUi(nodeFixture.invoke),nodeFixture);
-const {createHostClient}=await import(pathToFileURL(path.join(root,'AutoJs6-Plugin-Bun-Runtime/app/src/main/assets/autojs6/host-client.mjs')));
+const {createHostClient}=await import(pathToFileURL(path.join(root,'Idlefish6-Plugin-Bun-Runtime/app/src/main/assets/idlefish6/host-client.mjs')));
 const bunFixture=createWebFixture();
 const bun=await createHostClient({socket:'/fixture',fetch:async(url,init)=>{
   const capability=url.split('/').at(-1);

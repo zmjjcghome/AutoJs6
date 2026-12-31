@@ -1,7 +1,7 @@
 MEDIA PROJECTION MANAGER (dumpsys media_projection)
 Media Projection:
 Projection:
-    packageName: io.github.supermonster003.autojs6.plugin.screencolorpicker
+    packageName: io.github.supermonster003.idlefish6.plugin.screencolorpicker
     uid: 10239
     userHandle: UserHandle{0}
     type: TYPE_SCREEN_CAPTURE

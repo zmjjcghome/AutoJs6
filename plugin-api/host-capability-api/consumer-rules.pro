@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.host.capability.api.** { *; }
--dontwarn org.autojs.plugin.host.capability.api.**
+-keep class com.taobao.idlefish.y.plugin.host.capability.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.host.capability.api.**

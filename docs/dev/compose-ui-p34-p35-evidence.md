@@ -2,7 +2,7 @@
 
 Date: 2026-10-03. Plugin baseline eec4889 (build15), host baseline 6fba451cae
 (6.8.0 / 5316). Host master 2fd0809e57 was merged into the dedicated
-AutoJs6-ComposeUi-Spike worktree as 8edfb7ac84 before implementation. The merge retained
+Idlefish6-ComposeUi-Spike worktree as 8edfb7ac84 before implementation. The merge retained
 both the existing Compose history and the new selector fix in generated Japanese/Korean
 history documents. Unrelated code-generation work in the original host worktree was not
 modified or staged. All task host work remains on spike/compose-ui-p0.
@@ -102,7 +102,7 @@ composition/commit, legacy closeAll, immediate closeAll before deferred attachme
 stop across pending callback deadlines. HyperOS uses its desktop hosting surface with
 requestFocus, matching the known D28 condition; this does not assert overlays above other apps.
 
-The isolated host package is org.autojs.autojs6.compose.spike. Host release is also assembled
+The isolated host package is com.taobao.idlefish.y.compose.spike. Host release is also assembled
 with its normal application ID but never installed over the user's host; host release is not
 minified. The device matrix uses the minified plugin. Frozen V1 wire/AAR and all 51 shared
 dependency entries remain unchanged. The 5316 contract floor cannot distinguish older local
@@ -115,8 +115,8 @@ Full host JVM/lint, inrt assembly/device execution and remote CI were not rerun 
 the reported counts describe the selected Compose/augmentation tests and app build variants only.
 
 Reproduction uses host tasks `:app:testAppDebugUnitTest` (filters
-`org.autojs.autojs.core.plugin.compose.*`, `org.autojs.autojs.runtime.api.augment.compose.*`,
-`org.autojs.autojs.runtime.api.augment.Augmentable*Test`),
+`com.taobao.idlefish.y.core.plugin.compose.*`, `com.taobao.idlefish.y.runtime.api.augment.compose.*`,
+`com.taobao.idlefish.y.runtime.api.augment.Augmentable*Test`),
 `:plugin-api:compose-ui-api:testDebugUnitTest`, `:app:assembleAppDebug`,
 `:app:assembleAppDebugAndroidTest`, `:app:assembleAppRelease` and
 `:app:verifyComposeUiSharedClasspath`. Set `-PcomposeUiSpike=true` and disable build-number/time
@@ -132,7 +132,7 @@ Host implementation commits: f7fcac31af (localized typed errors), 065c8148e8 (re
 delivery and recoverable teardown), 4d649bca96 (floating scripts, lifecycle guards, tests and user
 history), following mainline merge 8edfb7ac84. Protocol/evidence copies are committed separately.
 
-Final local plugin: `releases/autojs6-plugin-compose-ui-v1.0.0-f82f337c.apk`, version1.0.0 / build16,
+Final local plugin: `releases/idlefish6-plugin-compose-ui-v1.0.0-f82f337c.apk`, version1.0.0 / build16,
 2365090 bytes, CRC32 f82f337c, SHA-256
 d753581e4be209fc3474e137b2d3d1115217ca971829e48cb1105a0c3868f1e7.
 Its release DEX remains 7142 classes / 44715 method references. Plugin rendering code is unchanged;

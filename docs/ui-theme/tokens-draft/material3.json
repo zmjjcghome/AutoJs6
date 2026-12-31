@@ -2,7 +2,7 @@
   "style": "material3",
   "name": {"zh": "Material 3", "en": "Material 3"},
   "version": "draft-2026-11-21",
-  "note": "配色按 AUTOJS6_PLUGIN_STANDALONE_SETTINGS_AGENTS.md 第 6 节: 中性表面固定, 不混入主题色; 主题色只经 HCT 派生到控件. 列表默认平面 (与插件设置页一致), 分段卡片是可选调整 (design-spec.md 第 5.2 节, Q30).",
+  "note": "配色按 IDLEFISH6_PLUGIN_STANDALONE_SETTINGS_AGENTS.md 第 6 节: 中性表面固定, 不混入主题色; 主题色只经 HCT 派生到控件. 列表默认平面 (与插件设置页一致), 分段卡片是可选调整 (design-spec.md 第 5.2 节, Q30).",
   "palette": {
     "seed": "ThemeColor.colorAccent (派生开关关闭时等于 colorPrimary); 插件跟随宿主时用宿主的 accent 种子",
     "primary": "HCT(seed): chroma < 4 取 0, 否则 min(max(chroma, 48), 96); 亮 tone 40, 暗 tone 80",

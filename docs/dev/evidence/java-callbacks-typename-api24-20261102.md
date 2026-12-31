@@ -29,7 +29,7 @@
 | `NodeMethodRegistry`, `PluginMountValidator`, `OcrPluginHost`, `Dialogs` 的 `.parameterCount` | 不在回调桥范围; 上表显示 7.x 上能跑, 不是故障, 不动 |
 | apksig `Asn1BerParser.getElementType` 的 `Type.getTypeName` | 有 `SDK_INT >= P` 门控 |
 | 其他 `typeName` / `getTypeName` (FileUtils, 条码, 无障碍事件等) | 同名的自有属性, 与 `Class` 无关 |
-| `app/src/main/assets*`, fork `Rhino-For-AutoJs6` 主代码 | 没有 `getTypeName` 调用 |
+| `app/src/main/assets*`, fork `Rhino-For-Idlefish6` 主代码 | 没有 `getTypeName` 调用 |
 
 ## 测试
 
@@ -73,7 +73,7 @@ API 25 `google_apis` x86 上, 同一构建的 `RuntimeJavaCallbacksNativeTest` 7
 
 `RuntimeJavaCallbacksDeviceTest` 覆盖 Node 主线程, Worker, ESM 与嵌套 Worker, 快照与嵌套 `callSuper`. Bun 用例在 API 33 以下按 `bunRuntimeAvailable` 跳过, 之前没有这个判断, 跑到 Bun 就失败. `RuntimeJavaCallbacksPackagedDeviceTest` 不适用于这些 AVD: 打包 ABI 固定为 `arm64-v8a`, 模式里有 Bun.
 
-修前失败的两项报 `callStatic: java.lang.ClassNotFoundException: org.autojs.fixture.runtime.DexFixture`, 都停在 `java.loadDex('fixture.dex')` 之后. API 26 以下 `DexClassLoader` 的优化输出是 `<optimizedDirectory>/<文件名>.dex`, 而 `RuntimeJavaSession.loadFiles` 把 `code-N.dex` 放在优化目录本身, 输入和输出成了同一个文件. `AndroidClassLoader.loadDex` 早已用 `optimized` 子目录隔离 (a28d384eea), 桥接的这条路径漏了. 修法相同: 优化目录改为执行目录下的 `optimized`. API 26 起系统忽略这个参数. `RuntimeJavaCallbacksNativeTest.rawDexRunsAndItsStagedCopyStaysIntact` 在宿主层覆盖这一点, 需要夹具, 所以不在默认集.
+修前失败的两项报 `callStatic: java.lang.ClassNotFoundException: com.taobao.idlefish.y.fixture.runtime.DexFixture`, 都停在 `java.loadDex('fixture.dex')` 之后. API 26 以下 `DexClassLoader` 的优化输出是 `<optimizedDirectory>/<文件名>.dex`, 而 `RuntimeJavaSession.loadFiles` 把 `code-N.dex` 放在优化目录本身, 输入和输出成了同一个文件. `AndroidClassLoader.loadDex` 早已用 `optimized` 子目录隔离 (a28d384eea), 桥接的这条路径漏了. 修法相同: 优化目录改为执行目录下的 `optimized`. API 26 起系统忽略这个参数. `RuntimeJavaCallbacksNativeTest.rawDexRunsAndItsStagedCopyStaysIntact` 在宿主层覆盖这一点, 需要夹具, 所以不在默认集.
 
 未覆盖: 7.x 真机, `arm64-v8a` 与 `armeabi-v7a` 的 Node 包在 7.x 上的运行, 以及打包路径 (`RuntimeJavaCallbacksPackagedDeviceTest`).
 

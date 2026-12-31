@@ -1,9 +1,9 @@
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
-io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest:
+io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest:
 INSTRUMENTATION_STATUS: test=sigtermIgnoringCancellationAfterReadinessReapsTheChild
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: stream=
@@ -18,56 +18,56 @@ INSTRUMENTATION_STATUS: stream=
 BUN_LIFECYCLE error=CANCELLED childPid=7939 reaped=true exitCode=137 durationMillis=413 workspaceRemoved=true
 
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=sigtermIgnoringCancellationAfterReadinessReapsTheChild
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=localNetworkUsesThePluginGrant
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=localNetworkUsesThePluginGrant
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=discoveryMetadataPrewarmJavaScriptAndTypeScriptRoundTrip
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=discoveryMetadataPrewarmJavaScriptAndTypeScriptRoundTrip
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=installedNativeRuntimeMatchesTheLockedPayload
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=installedNativeRuntimeMatchesTheLockedPayload
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
@@ -78,14 +78,14 @@ INSTRUMENTATION_STATUS: stream=
 BUN_LIFECYCLE error=TIMEOUT childPid=8029 reaped=true exitCode=137 durationMillis=3305 workspaceRemoved=true
 
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=sigtermIgnoringTimeoutReapsTheChild
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
@@ -96,117 +96,117 @@ INSTRUMENTATION_STATUS: stream=
 BUN_LIFECYCLE error=OUTPUT_LIMIT childPid=8059 reaped=true exitCode=137 durationMillis=811 workspaceRemoved=true
 
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=sigtermIgnoringOutputLimitReapsTheChild
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=hostInfoSnapshotIsDeliveredOnlyWhenOffered
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=hostInfoSnapshotIsDeliveredOnlyWhenOffered
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=workspaceArchiveProjectRoundTrip
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=workspaceArchiveProjectRoundTrip
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=hostCapabilityBridgeRoundTrip
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=hostCapabilityBridgeRoundTrip
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=checkedInSamplesExecuteWithinPublishedBoundaries
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=checkedInSamplesExecuteWithinPublishedBoundaries
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=manifestPublishesWakeInfoAndRuntimeContracts
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=manifestPublishesWakeInfoAndRuntimeContracts
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=hostGlobalsAreAbsentAndFailLoudly
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=hostGlobalsAreAbsentAndFailLoudly
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=timeoutCancellationAndInvalidRequestAreBounded
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeInstrumentedTest
 INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=timeoutCancellationAndInvalidRequestAreBounded
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
 INSTRUMENTATION_STATUS: current=14
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
-io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest:
+io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest:
 INSTRUMENTATION_STATUS: test=tenLocalesRenderResourcesHelpAndBoundedDiagnostics
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: stream=
@@ -249,14 +249,14 @@ INSTRUMENTATION_STATUS: stream=
 BUN_MESSAGES resources locale=zh-TW keys=17 help=5 errorCodes=10 diagnosticBound=true
 
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
 INSTRUMENTATION_STATUS: current=14
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=tenLocalesRenderResourcesHelpAndBoundedDiagnostics
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
 INSTRUMENTATION_STATUS: current=15
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
@@ -307,55 +307,55 @@ INSTRUMENTATION_STATUS: stream=
 BUN_MESSAGES localeRestored=true
 
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
 INSTRUMENTATION_STATUS: current=15
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=binderErrorsFollowAppLocaleAndMatchFinishedEvents
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
 INSTRUMENTATION_STATUS: current=16
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=cachedPageSizeRefusalFollowsLocaleInPrewarmInfoAndRun
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest
 INSTRUMENTATION_STATUS: current=16
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
 	at org.junit.Assume.assumeThat(Assume.java:106)
 	at org.junit.Assume.assumeTrue(Assume.java:50)
-	at io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest.cachedPageSizeRefusalFollowsLocaleInPrewarmInfoAndRun$lambda$0(BunRuntimeMessagesInstrumentedTest.kt:118)
-	at io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
-	at io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest.withRuntime(BunRuntimeMessagesInstrumentedTest.kt:230)
-	at io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest.cachedPageSizeRefusalFollowsLocaleInPrewarmInfoAndRun(BunRuntimeMessagesInstrumentedTest.kt:115)
+	at io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest.cachedPageSizeRefusalFollowsLocaleInPrewarmInfoAndRun$lambda$0(BunRuntimeMessagesInstrumentedTest.kt:118)
+	at io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+	at io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest.withRuntime(BunRuntimeMessagesInstrumentedTest.kt:230)
+	at io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeMessagesInstrumentedTest.cachedPageSizeRefusalFollowsLocaleInPrewarmInfoAndRun(BunRuntimeMessagesInstrumentedTest.kt:115)
 
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=cachedPageSizeRefusalFollowsLocaleInPrewarmInfoAndRun
 INSTRUMENTATION_STATUS_CODE: -4
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
 INSTRUMENTATION_STATUS: current=17
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
-io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest:
+io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest:
 INSTRUMENTATION_STATUS: test=transientFailureRetriesOnceForConcurrentCallersAfterCooldown
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: stream=
 BUN_PROBE retry callers=8 commands=4 cooldownMillis=30000 recovered=true injectedStartFailure=true
 
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
 INSTRUMENTATION_STATUS: current=17
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=transientFailureRetriesOnceForConcurrentCallersAfterCooldown
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
 INSTRUMENTATION_STATUS: current=18
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
@@ -366,14 +366,14 @@ INSTRUMENTATION_STATUS: stream=
 BUN_PROBE permanent commands=1 elapsedMillis=3000000 cached=true newCacheReady=true injectedVersionMismatch=true
 
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
 INSTRUMENTATION_STATUS: current=18
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=permanentIdentityFailureRequiresANewCacheAndDoesNotRetry
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
 INSTRUMENTATION_STATUS: current=19
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19
@@ -384,7 +384,7 @@ INSTRUMENTATION_STATUS: stream=
 BUN_PROBE commands nonzero=159 syntheticExit=true outputStreams=2 capBytes=4096 timeoutExit=137 reaped=true readers=0 recovery=true
 
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=io.github.supermonster003.autojs6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
+INSTRUMENTATION_STATUS: class=io.github.supermonster003.idlefish6.plugin.bun.runtime.BunRuntimeProbeInstrumentedTest
 INSTRUMENTATION_STATUS: current=19
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=19

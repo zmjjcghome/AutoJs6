@@ -3,7 +3,7 @@ Command (per scenario): py -3.12 -I -u tools/memory/leakcanary_probe.py -s 968e9
 
 Each scenario starts the entry 6 times through RunIntentActivity (not inside instrumentation). LeakCanary's automatic dump stays off, so a retained
 bridge object would show as a retained count above 0 and, after the 5 s watch delay, as a heap analysis; neither happened. The first BN2 run used
-AUTOJS6_HOST_CLIENT_MODULE, which only Bun Runtime 0.3.0 (unreleased) provides; the installed 0.2.5 offers the raw AUTOJS6_HOST_BRIDGE_SOCKET, so the
+IDLEFISH6_HOST_CLIENT_MODULE, which only Bun Runtime 0.3.0 (unreleased) provides; the installed 0.2.5 offers the raw IDLEFISH6_HOST_BRIDGE_SOCKET, so the
 scenario was switched to fetch(url, { unix }) and run again (the broker was created and released in both runs). The final check reads
 memory.collect() after all scenarios: retainedRuntimes 0 and every engine's bridgeSessions 0, and the Memory diagnostics page lists no session.
 
@@ -14,7 +14,7 @@ run 3/6 started
 run 4/6 started
 run 5/6 started
 run 6/6 started
-watched 36 object(s): androidx.lifecycle.ReportFragment, org.autojs.autojs.engine.AndroidNodeBridgeCapabilityProvider, org.autojs.autojs.engine.NodeJsHostCapabilityBroker, org.autojs.autojs.engine.NodePluginJavaScriptEngine, org.autojs.autojs.external.open.RunIntentActivity, org.autojs.autojs.runtime.ScriptRuntime
+watched 36 object(s): androidx.lifecycle.ReportFragment, com.taobao.idlefish.y.engine.AndroidNodeBridgeCapabilityProvider, com.taobao.idlefish.y.engine.NodeJsHostCapabilityBroker, com.taobao.idlefish.y.engine.NodePluginJavaScriptEngine, com.taobao.idlefish.y.external.open.RunIntentActivity, com.taobao.idlefish.y.runtime.ScriptRuntime
 max retained reported: 0
 watched node bridge objects: 12 (AndroidNodeBridgeCapabilityProvider, NodeJsHostCapabilityBroker)
 script output lines: 6 / 6 runs, errors 0
@@ -28,7 +28,7 @@ run 3/6 started
 run 4/6 started
 run 5/6 started
 run 6/6 started
-watched 36 object(s): androidx.lifecycle.ReportFragment, org.autojs.autojs.engine.AndroidNodeBridgeCapabilityProvider, org.autojs.autojs.engine.NodeJsHostCapabilityBroker, org.autojs.autojs.engine.NodePluginJavaScriptEngine, org.autojs.autojs.external.open.RunIntentActivity, org.autojs.autojs.runtime.ScriptRuntime
+watched 36 object(s): androidx.lifecycle.ReportFragment, com.taobao.idlefish.y.engine.AndroidNodeBridgeCapabilityProvider, com.taobao.idlefish.y.engine.NodeJsHostCapabilityBroker, com.taobao.idlefish.y.engine.NodePluginJavaScriptEngine, com.taobao.idlefish.y.external.open.RunIntentActivity, com.taobao.idlefish.y.runtime.ScriptRuntime
 max retained reported: 0
 watched node bridge objects: 12 (AndroidNodeBridgeCapabilityProvider, NodeJsHostCapabilityBroker)
 script output lines: 6 / 6 runs, errors 0
@@ -42,7 +42,7 @@ run 3/6 started
 run 4/6 started
 run 5/6 started
 run 6/6 started
-watched 30 object(s): androidx.lifecycle.ReportFragment, org.autojs.autojs.engine.BunHostCapabilityBroker, org.autojs.autojs.engine.BunPluginScriptEngine, org.autojs.autojs.engine.BunPluginScriptEngine$OutputCallback, org.autojs.autojs.external.open.RunIntentActivity
+watched 30 object(s): androidx.lifecycle.ReportFragment, com.taobao.idlefish.y.engine.BunHostCapabilityBroker, com.taobao.idlefish.y.engine.BunPluginScriptEngine, com.taobao.idlefish.y.engine.BunPluginScriptEngine$OutputCallback, com.taobao.idlefish.y.external.open.RunIntentActivity
 max retained reported: 0
 watched bun bridge objects: 12 (BunHostCapabilityBroker, BunPluginScriptEngine$OutputCallback)
 script output lines: 6 / 6 runs, errors 0
@@ -56,24 +56,24 @@ run 3/6 started
 run 4/6 started
 run 5/6 started
 run 6/6 started
-watched 30 object(s): androidx.lifecycle.ReportFragment, org.autojs.autojs.engine.BunHostCapabilityBroker, org.autojs.autojs.engine.BunPluginScriptEngine, org.autojs.autojs.engine.BunPluginScriptEngine$OutputCallback, org.autojs.autojs.external.open.RunIntentActivity
+watched 30 object(s): androidx.lifecycle.ReportFragment, com.taobao.idlefish.y.engine.BunHostCapabilityBroker, com.taobao.idlefish.y.engine.BunPluginScriptEngine, com.taobao.idlefish.y.engine.BunPluginScriptEngine$OutputCallback, com.taobao.idlefish.y.external.open.RunIntentActivity
 max retained reported: 0
 watched bun bridge objects: 12 (BunHostCapabilityBroker, BunPluginScriptEngine$OutputCallback)
 script output lines: 0 / 6 runs, errors 6
-  error: mp2-p4 BN2 error Error: AUTOJS6_HOST_CLIENT_MODULE is not set
-  error: mp2-p4 BN2 error Error: AUTOJS6_HOST_CLIENT_MODULE is not set
-  error: mp2-p4 BN2 error Error: AUTOJS6_HOST_CLIENT_MODULE is not set
+  error: mp2-p4 BN2 error Error: IDLEFISH6_HOST_CLIENT_MODULE is not set
+  error: mp2-p4 BN2 error Error: IDLEFISH6_HOST_CLIENT_MODULE is not set
+  error: mp2-p4 BN2 error Error: IDLEFISH6_HOST_CLIENT_MODULE is not set
 analysis: none within 60 s
 FAIL
 exit 1
-== BN2 (rerun 22:03, scenario switched to AUTOJS6_HOST_BRIDGE_SOCKET)
+== BN2 (rerun 22:03, scenario switched to IDLEFISH6_HOST_BRIDGE_SOCKET)
 run 1/6 started
 run 2/6 started
 run 3/6 started
 run 4/6 started
 run 5/6 started
 run 6/6 started
-watched 30 object(s): androidx.lifecycle.ReportFragment, org.autojs.autojs.engine.BunHostCapabilityBroker, org.autojs.autojs.engine.BunPluginScriptEngine, org.autojs.autojs.engine.BunPluginScriptEngine$OutputCallback, org.autojs.autojs.external.open.RunIntentActivity
+watched 30 object(s): androidx.lifecycle.ReportFragment, com.taobao.idlefish.y.engine.BunHostCapabilityBroker, com.taobao.idlefish.y.engine.BunPluginScriptEngine, com.taobao.idlefish.y.engine.BunPluginScriptEngine$OutputCallback, com.taobao.idlefish.y.external.open.RunIntentActivity
 max retained reported: 0
 watched bun bridge objects: 12 (BunHostCapabilityBroker, BunPluginScriptEngine$OutputCallback)
 script output lines: 6 / 6 runs, errors 0
@@ -87,7 +87,7 @@ run 3/6 started
 run 4/6 started
 run 5/6 started
 run 6/6 started
-watched 24 object(s): androidx.lifecycle.ReportFragment, org.autojs.autojs.engine.QuickJsPluginScriptEngine, org.autojs.autojs.engine.QuickJsPluginScriptEngine$OutputCallback, org.autojs.autojs.external.open.RunIntentActivity
+watched 24 object(s): androidx.lifecycle.ReportFragment, com.taobao.idlefish.y.engine.QuickJsPluginScriptEngine, com.taobao.idlefish.y.engine.QuickJsPluginScriptEngine$OutputCallback, com.taobao.idlefish.y.external.open.RunIntentActivity
 max retained reported: 0
 watched quickjs bridge objects: 6 (QuickJsPluginScriptEngine$OutputCallback)
 script output lines: 6 / 6 runs, errors 0
@@ -101,7 +101,7 @@ run 3/6 started
 run 4/6 started
 run 5/6 started
 run 6/6 started
-watched 24 object(s): androidx.lifecycle.ReportFragment, org.autojs.autojs.engine.QuickJsPluginScriptEngine, org.autojs.autojs.engine.QuickJsPluginScriptEngine$OutputCallback, org.autojs.autojs.external.open.RunIntentActivity
+watched 24 object(s): androidx.lifecycle.ReportFragment, com.taobao.idlefish.y.engine.QuickJsPluginScriptEngine, com.taobao.idlefish.y.engine.QuickJsPluginScriptEngine$OutputCallback, com.taobao.idlefish.y.external.open.RunIntentActivity
 max retained reported: 0
 watched quickjs bridge objects: 6 (QuickJsPluginScriptEngine$OutputCallback)
 script output lines: 6 / 6 runs, errors 0
@@ -115,7 +115,7 @@ run 3/6 started
 run 4/6 started
 run 5/6 started
 run 6/6 started
-watched 36 object(s): androidx.lifecycle.ReportFragment, org.autojs.autojs.engine.BinderLuaEngineRuntimeBackend$BinderConnection$ExecutionCallback, org.autojs.autojs.engine.BinderLuaEngineRuntimeBackend$BinderConnection$SessionHostBroker, org.autojs.autojs.engine.BinderLuaEngineRuntimeBackend$BinderRemoteSession, org.autojs.autojs.engine.LuaPluginScriptEngine, org.autojs.autojs.external.open.RunIntentActivity
+watched 36 object(s): androidx.lifecycle.ReportFragment, com.taobao.idlefish.y.engine.BinderLuaEngineRuntimeBackend$BinderConnection$ExecutionCallback, com.taobao.idlefish.y.engine.BinderLuaEngineRuntimeBackend$BinderConnection$SessionHostBroker, com.taobao.idlefish.y.engine.BinderLuaEngineRuntimeBackend$BinderRemoteSession, com.taobao.idlefish.y.engine.LuaPluginScriptEngine, com.taobao.idlefish.y.external.open.RunIntentActivity
 max retained reported: 0
 watched lua bridge objects: 18 (BinderLuaEngineRuntimeBackend$BinderConnection$ExecutionCallback, BinderLuaEngineRuntimeBackend$BinderConnection$SessionHostBroker, BinderLuaEngineRuntimeBackend$BinderRemoteSession)
 script output lines: 6 / 6 runs, errors 0
@@ -129,7 +129,7 @@ run 3/6 started
 run 4/6 started
 run 5/6 started
 run 6/6 started
-watched 36 object(s): androidx.lifecycle.ReportFragment, org.autojs.autojs.engine.BinderLuaEngineRuntimeBackend$BinderConnection$ExecutionCallback, org.autojs.autojs.engine.BinderLuaEngineRuntimeBackend$BinderConnection$SessionHostBroker, org.autojs.autojs.engine.BinderLuaEngineRuntimeBackend$BinderRemoteSession, org.autojs.autojs.engine.LuaPluginScriptEngine, org.autojs.autojs.external.open.RunIntentActivity
+watched 36 object(s): androidx.lifecycle.ReportFragment, com.taobao.idlefish.y.engine.BinderLuaEngineRuntimeBackend$BinderConnection$ExecutionCallback, com.taobao.idlefish.y.engine.BinderLuaEngineRuntimeBackend$BinderConnection$SessionHostBroker, com.taobao.idlefish.y.engine.BinderLuaEngineRuntimeBackend$BinderRemoteSession, com.taobao.idlefish.y.engine.LuaPluginScriptEngine, com.taobao.idlefish.y.external.open.RunIntentActivity
 max retained reported: 0
 watched lua bridge objects: 18 (BinderLuaEngineRuntimeBackend$BinderConnection$ExecutionCallback, BinderLuaEngineRuntimeBackend$BinderConnection$SessionHostBroker, BinderLuaEngineRuntimeBackend$BinderRemoteSession)
 script output lines: 6 / 6 runs, errors 0
@@ -143,7 +143,7 @@ run 3/6 started
 run 4/6 started
 run 5/6 started
 run 6/6 started
-watched 36 object(s): androidx.lifecycle.ReportFragment, org.autojs.autojs.core.plugin.python.PythonHostCapabilityBroker, org.autojs.autojs.core.plugin.python.PythonRuntimeClient$Execution$openSession$admissionHandler$1, org.autojs.autojs.core.plugin.python.PythonRuntimeClient$Execution$openSession$executionHandler$1, org.autojs.autojs.engine.PythonPluginScriptEngine, org.autojs.autojs.external.open.RunIntentActivity
+watched 36 object(s): androidx.lifecycle.ReportFragment, com.taobao.idlefish.y.core.plugin.python.PythonHostCapabilityBroker, com.taobao.idlefish.y.core.plugin.python.PythonRuntimeClient$Execution$openSession$admissionHandler$1, com.taobao.idlefish.y.core.plugin.python.PythonRuntimeClient$Execution$openSession$executionHandler$1, com.taobao.idlefish.y.engine.PythonPluginScriptEngine, com.taobao.idlefish.y.external.open.RunIntentActivity
 max retained reported: 0
 watched python bridge objects: 18 (PythonHostCapabilityBroker, PythonRuntimeClient$Execution$openSession$admissionHandler$1, PythonRuntimeClient$Execution$openSession$executionHandler$1)
 script output lines: 6 / 6 runs, errors 0
@@ -157,7 +157,7 @@ run 3/6 started
 run 4/6 started
 run 5/6 started
 run 6/6 started
-watched 36 object(s): androidx.lifecycle.ReportFragment, org.autojs.autojs.core.plugin.python.PythonHostCapabilityBroker, org.autojs.autojs.core.plugin.python.PythonRuntimeClient$Execution$openSession$admissionHandler$1, org.autojs.autojs.core.plugin.python.PythonRuntimeClient$Execution$openSession$executionHandler$1, org.autojs.autojs.engine.PythonPluginScriptEngine, org.autojs.autojs.external.open.RunIntentActivity
+watched 36 object(s): androidx.lifecycle.ReportFragment, com.taobao.idlefish.y.core.plugin.python.PythonHostCapabilityBroker, com.taobao.idlefish.y.core.plugin.python.PythonRuntimeClient$Execution$openSession$admissionHandler$1, com.taobao.idlefish.y.core.plugin.python.PythonRuntimeClient$Execution$openSession$executionHandler$1, com.taobao.idlefish.y.engine.PythonPluginScriptEngine, com.taobao.idlefish.y.external.open.RunIntentActivity
 max retained reported: 0
 watched python bridge objects: 18 (PythonHostCapabilityBroker, PythonRuntimeClient$Execution$openSession$admissionHandler$1, PythonRuntimeClient$Execution$openSession$executionHandler$1)
 script output lines: 6 / 6 runs, errors 0

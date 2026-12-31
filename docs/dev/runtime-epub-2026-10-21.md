@@ -4,7 +4,7 @@ The EPUB batch supplies all 20 registered root method names, book operations and
 
 ## Public contract
 
-Node provides `epub` / `autojs6:epub` and the explicit main-thread `$autojs.epub` facade. Bun provides `host.epub` under the separate, default-off `epub.control` grant.
+Node provides `epub` / `idlefish6:epub` and the explicit main-thread `$idlefish.epub` facade. Bun provides `host.epub` under the separate, default-off `epub.control` grant.
 
 The ten root operations are `open`, `metadata`, `toc`, `readingOrder`, `text`, `cover`, `search`, `annotations`, `read` and `isAvailable`; each has its registered `Async` counterpart. All remote calls return Promises, and the `Async` names alias the same functions. `EpubError` retains structured error codes.
 
@@ -18,7 +18,7 @@ The host reuses `EpubScriptArguments`, `EpubBookOperations` and the existing pro
 
 ## Independently signed applications
 
-3-Folio EPUB adds a separate service and reader Activity alias protected by the normal `org.autojs.plugin.epub.permission.RUNTIME` permission. The actions are `org.autojs.plugin.EPUB_PACKAGED` and `org.autojs.plugin.EPUB_PACKAGED_READER_OPEN`. Original signature-protected host entries remain available.
+3-Folio EPUB adds a separate service and reader Activity alias protected by the normal `com.taobao.idlefish.y.plugin.epub.permission.RUNTIME` permission. The actions are `com.taobao.idlefish.y.plugin.EPUB_PACKAGED` and `com.taobao.idlefish.y.plugin.EPUB_PACKAGED_READER_OPEN`. Original signature-protected host entries remain available.
 
 Both routes share the implementation. Returned book and reader-control Binders check the creating UID, and service teardown closes only its own reader sessions. The host selects the route from the calling application context. Node/Bun package preparation derives the permission from declared EPUB capability; neither generated application requests microphone permission.
 
@@ -30,7 +30,7 @@ These versions identify the tested implementation, rather than an arbitrary late
 
 | Component | Version | Implementation commit |
 |---|---|---|
-| AutoJs6 host and Runtime Kit | 6.8.0 / Android build 5679 | `f58d824ad8fc310e6d631a14010d23699303acdb` |
+| Idlefish6 host and Runtime Kit | 6.8.0 / Android build 5679 | `f58d824ad8fc310e6d631a14010d23699303acdb` |
 | Node Runtime | 1.26.0 / 275 | `0d491413acabea0f2622ac72f45eb12967c90b6a` |
 | Bun Runtime | 0.15.0 / 275 | `a5d98cc16cab6305db4b72fa556815c5a3ee722f` |
 | 3-Folio EPUB | 2.1.0 / 178 | `12328cb492f18600fc86371ed2c47a2314ec957b` |
@@ -42,7 +42,7 @@ These versions identify the tested implementation, rather than an arbitrary late
 
 Host raw `VERSION_BUILD` is 4027 with `VERSION_CODE_OFFSET` 1652. The later host commits `5b6291bdd` and `ea59a84de` change only device fixtures, leaving the tested production code unchanged. `ce884c909` separately adapts the existing console device fixture to typed settings keys.
 
-The arm64 Runtime Kit is `autojs6-runtime-v6.8.0+5679-f58d824ad8fc310e6d631a14010d23699303acdb-arm64-v8a`, retained in the Builder repository at `.bak/runtime-epub-20261020/kit-5679`. Its template SHA-256 is `66448b3f51b90a2700bcd1632c60172853f82d6552e52486be7dcbb80bb2e71c`. Generated applications have matching Runtime Kit DEX hashes and certificates distinct from the host.
+The arm64 Runtime Kit is `idlefish6-runtime-v6.8.0+5679-f58d824ad8fc310e6d631a14010d23699303acdb-arm64-v8a`, retained in the Builder repository at `.bak/runtime-epub-20261020/kit-5679`. Its template SHA-256 is `66448b3f51b90a2700bcd1632c60172853f82d6552e52486be7dcbb80bb2e71c`. Generated applications have matching Runtime Kit DEX hashes and certificates distinct from the host.
 
 The sealed host APK SHA-256 starts `f0af21690f2a`; final host-test starts `703c648a0c7f`; Node starts `358dc9a4de7e`; Bun starts `078cfc6a9f38`; 3-Folio release starts `e275013df53f`; Ace starts `9d28fec87360`; Builder starts `643a56dc4db4`. Full SHA-256 values, certificates, source commits and immutable APK copies are in the evidence directory. Provider instrumentation uses its debug build; host and packaged EPUB checks use its signed release build.
 
@@ -98,7 +98,7 @@ All eight final EPUB completion screenshots were inspected: Node/Bun `open` disp
 
 Fresh backups were taken for this EPUB batch. Redmi's six original APKs and Xiaomi's eight original APKs are restored and matched by full SHA-256; initially absent task packages, generated applications and 3-Folio installs are removed. Settings, permission states, volume and recorded application operations are verified. The host's Bun grant map and plugin enable-state map are restored. Test book/export/result/SDK files and generated APKs on the devices are cleaned, and pre-existing Ace evidence files are restored.
 
-Redmi's originally enabled host accessibility service is rebound. Xiaomi retains its original AutoJs4/Speech accessibility configuration; the host was not originally enabled there. Original backup APKs remain under the ignored evidence directory for recovery. No old speech restoration script was rerun. Redmi's initial permission restoration mistakenly treated duplicate denied records from an uninstalled secondary-user section as primary-user state; the helper was corrected to retain the first primary-user record, and all original grant/flag lines then passed final verification.
+Redmi's originally enabled host accessibility service is rebound. Xiaomi retains its original Idlefish4/Speech accessibility configuration; the host was not originally enabled there. Original backup APKs remain under the ignored evidence directory for recovery. No old speech restoration script was rerun. Redmi's initial permission restoration mistakenly treated duplicate denied records from an uninstalled secondary-user section as primary-user state; the helper was corrected to retain the first primary-user record, and all original grant/flag lines then passed final verification.
 
 The primary host's five staged Chinese release-draft edits and concurrent settings/modules/memory changes were preserved. Other sessions' Speech changes are outside this batch. The EPUB feature was integrated using file-scoped source/index reconciliation; later reports use scoped commits. No push, tag or publication was performed.
 

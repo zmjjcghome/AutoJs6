@@ -1,4 +1,4 @@
-package org.autojs.sdk37.balfixture;
+package com.taobao.idlefish.y.sdk37.balfixture;
 
 import android.app.ActivityOptions;
 import android.app.PendingIntent;
@@ -20,7 +20,7 @@ public class TokenProvider extends ContentProvider {
 
     @Override public Bundle call(String method, String id, Bundle extras) {
         String caller = getCallingPackage();
-        if (!"org.autojs.autojs6".equals(caller) && !"org.autojs.autojs6.inrt".equals(caller)) {
+        if (!"com.taobao.idlefish.y".equals(caller) && !"com.taobao.idlefish.y.inrt".equals(caller)) {
             throw new SecurityException("Only the SDK37 host probes may call this fixture");
         }
         try {

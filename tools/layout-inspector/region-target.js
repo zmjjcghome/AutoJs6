@@ -22,8 +22,8 @@ for (let i = 0; i < candidates.size(); i++) {
 }
 if (!chosen) throw new Error('No visible node below the search bar');
 let b = chosen.bounds();
-let c = Packages.org.autojs.autojs.util.ContextUtils.withHostConfiguration(context);
-let R = Packages.org.autojs.autojs6.R;
+let c = Packages.com.taobao.idlefish.y.util.ContextUtils.withHostConfiguration(context);
+let R = Packages.com.taobao.idlefish.y.R;
 let names = ['text_show_layout_hierarchy', 'text_save_layout_to_file', 'text_switch_window',
     'text_inspector_select_region', 'text_inspector_clear_region'];
 let labels = {};

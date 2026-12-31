@@ -1,6 +1,6 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
 }
 
@@ -11,7 +11,7 @@ plugins {
 // libs/debug-adapter-api.aar 并写入 SHA-256 锁文件 (决策 T40).
 
 android {
-    namespace = "org.autojs.plugin.debug.adapter.api"
+    namespace = "com.taobao.idlefish.y.plugin.debug.adapter.api"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {

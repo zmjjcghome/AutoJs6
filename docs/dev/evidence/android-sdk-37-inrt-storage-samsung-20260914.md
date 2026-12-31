@@ -5,10 +5,10 @@
 ## 设备与产物
 
 - Samsung SM-F776B, Android 17 / API 37, ARM64, user / release-keys. 指纹 `samsung/b8sxeea/b8s:17/CP2A.260605.016/F776BXXU1AZGI_OXM1AZGI:user/release-keys`, `getconf PAGESIZE=4096`, 不属于真实 16 KB 内核.
-- 开测时只有 owner user 0, 英文 UI, 不存在 AutoJs6 宿主 / inrt / 插件或保留数据的包. runner 每组重新确认这组条件及设备指纹, 未通过条件时不安装或删除已有应用.
+- 开测时只有 owner user 0, 英文 UI, 不存在 Idlefish6 宿主 / inrt / 插件或保留数据的包. runner 每组重新确认这组条件及设备指纹, 未通过条件时不安装或删除已有应用.
 - 从上一轮 `normal-final-fixtures/private.apk` 和 `target37-fixtures/private.apk` 派生本轮三个夹具集. 仅改测试项目、versionCode, 声明缺失场景另移除存储权限; 12 个 APK 的 DEX / resources.arsc / native 库各 53 个条目均按 SHA-256 与对应来源逐项核对一致.
 - 全部测试项目显式设置 `runOnBoot=false`. 使用原短期测试证书 `b51cdbb230936f6374e8256d0ac90813c8cee4c108d45624b166a6e56b4d38f8`, 并以 aapt2 / apksigner 检查实际 target、版本和签名. 正常组版本 11000-11003, target 37 组 12000-12003, 升级组 13000-13003.
-- 普通 Activity 驱动真实 Rhino 脚本, 未使用 instrumentation 或 `no-isolated-storage`. 脚本仅读写自身私有文件及新建的专用 `Download/autojs6-sdk37-storage-samsung-*.txt`, 回执写入包私有 `files/storage-result.jsonl`.
+- 普通 Activity 驱动真实 Rhino 脚本, 未使用 instrumentation 或 `no-isolated-storage`. 脚本仅读写自身私有文件及新建的专用 `Download/idlefish6-sdk37-storage-samsung-*.txt`, 回执写入包私有 `files/storage-result.jsonl`.
 
 ## 结果
 
@@ -38,4 +38,4 @@ UI 矩阵覆盖私有脚本无共享授权启动、取消不执行、未授权�
 
 本轮仍属于冻结运行时的提前真机验证. 最终 Runtime Kit / 真实 APK Builder、独立用户 applicationId 的首装与卸载重装、历史 legacy 授权及 `preserveLegacyExternalStorage` 决策、其他 API / OEM、真实开机和无界面完整链继续开放. S01 / I02 / I03 / I05 仅补充已测子项, 不关闭 99 行完整实体机清单.
 
-结束时设备仍在线, AutoJs6 包清单 (含保留数据项) 为空, 两个专用共享文件均不存在, 四次运行的 APK / 文件 / UI XML 清理全部成功. 设备端安装 APK 哈希均与本轮清单匹配后才卸载. 未创建 ADB 转发或后台 PC 服务, 未重启共享 ADB server; 系统内存限制器结束时 disabled, Advanced Protection false. 命令审查确认没有 compat / 系统设置写入, 存储授权调整只作用于新测试包.
+结束时设备仍在线, Idlefish6 包清单 (含保留数据项) 为空, 两个专用共享文件均不存在, 四次运行的 APK / 文件 / UI XML 清理全部成功. 设备端安装 APK 哈希均与本轮清单匹配后才卸载. 未创建 ADB 转发或后台 PC 服务, 未重启共享 ADB server; 系统内存限制器结束时 disabled, Advanced Protection false. 命令审查确认没有 compat / 系统设置写入, 存储授权调整只作用于新测试包.

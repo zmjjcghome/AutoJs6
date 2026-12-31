@@ -1,16 +1,16 @@
 # 伴生包格式 v1 (pack-format-v1)
 
-本文是 [ROADMAP.md](ROADMAP.md) 附录 B 的正式版 (P1.1), 规定伴生包 (`format` 为 `autojs6-companion-pack`, `formatVersion` 为 1) 的文件与 zip 结构, `pack.json` 的字段, 大小限制, 读取与写出规则, 错误码, 计划器的判定规则, 以及校验工具 `tools/companion/pack_inspect.py` 与样本包. 与附录 B 草案不同之处以本文为准 (见附录).
+本文是 [ROADMAP.md](ROADMAP.md) 附录 B 的正式版 (P1.1), 规定伴生包 (`format` 为 `idlefish6-companion-pack`, `formatVersion` 为 1) 的文件与 zip 结构, `pack.json` 的字段, 大小限制, 读取与写出规则, 错误码, 计划器的判定规则, 以及校验工具 `tools/companion/pack_inspect.py` 与样本包. 与附录 B 草案不同之处以本文为准 (见附录).
 
 - 写入方: 导出向导 (P2.4 / P2.5) 与之后的命令行 `build` (P9.1), 经 `CompanionPackWriter` 或同样的规则写出. 读取方: 设备内的打开与应用 (P3), 无人值守入口 (P6), 命令行 `inspect` / `deploy` (P7), 经 `CompanionPackReader` 或同样的规则读取.
-- 源码路径相对 `app/src/main/java/org/autojs/autojs/`, 均在 `core/companion/`: `CompanionPack.kt` (结构, 条目名, 上限, 错误码), `CompanionPackManifest.kt` (`pack.json`), `CompanionPackReader.kt`, `CompanionPackWriter.kt`, `CompanionPackPlanner.kt` 与 `CompanionPlan.kt` (计划器). 决策与任务编号 (D / T / Q / P / R) 见 ROADMAP.
+- 源码路径相对 `app/src/main/java/com/taobao/idlefish/y/`, 均在 `core/companion/`: `CompanionPack.kt` (结构, 条目名, 上限, 错误码), `CompanionPackManifest.kt` (`pack.json`), `CompanionPackReader.kt`, `CompanionPackWriter.kt`, `CompanionPackPlanner.kt` 与 `CompanionPlan.kt` (计划器). 决策与任务编号 (D / T / Q / P / R) 见 ROADMAP.
 - "必填" 指读取方在缺少该字段或类型不对时拒绝整个包. "错误码" 指 `CompanionPackException.Reason` (第 6 节), 校验工具的 `FAIL` 行以同一错误码开头.
 - JSON 的写法与设置归档相同 (`docs/settings/archive-format-v1.md` 开头的约定): UTF-8 无 BOM, 由 `SettingsJson` 写出, 缩进 2 空格, 键后为 `": "`, LF 换行, 文件末尾没有换行, 空对象与空数组写作 `{}` 与 `[]`, 非 ASCII 字符写字面量, `/` 不转义. 读取同样经 `SettingsJson`: 重复的键, 非有限数与语法错误都拒绝. 与设置归档不同的是, 本格式的整数字段只接受不带小数点与指数的整数 (`393.0` 视为类型错误), 以便各语言的读取方结果一致.
 
 ## 1. 文件
 
-- 后缀 `.aj6pack` (D6). 导出向导的建议名为 `autojs6-companion-<yyyyMMdd-HHmmss>.aj6pack` (`CompanionPack.defaultFileName`, 时间按系统时区与 `Locale.ROOT` 格式化).
-- 文件是一个普通 zip, 可以用任何解压工具查看; 但只有符合本文的 zip 才是伴生包. "用 AutoJs6 打开" (T11) 按文件头与第一个条目 `pack.json` 识别, 不看后缀.
+- 后缀 `.aj6pack` (D6). 导出向导的建议名为 `idlefish6-companion-<yyyyMMdd-HHmmss>.aj6pack` (`CompanionPack.defaultFileName`, 时间按系统时区与 `Locale.ROOT` 格式化).
+- 文件是一个普通 zip, 可以用任何解压工具查看; 但只有符合本文的 zip 才是伴生包. "用 Idlefish6 打开" (T11) 按文件头与第一个条目 `pack.json` 识别, 不看后缀.
 - 一个伴生包只对应一次导出; 应用时不修改它.
 
 ## 2. zip 结构
@@ -21,7 +21,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | `pack.json` | 清单 (第 3 节) | DEFLATED (读取方也接受 STORED) | 必有, 且必须是第一个条目 |
 | 2 | `settings/archive.zip` | 内嵌设置归档, 原样的设置归档 v1 (T4) | STORED | `pack.json` 的 `settings` 不为 null 时 |
-| 3 | `host/<文件名>.apk` | AutoJs6 自身的安装包 (T18) | STORED | `host.apk` 不为 null 时 |
+| 3 | `host/<文件名>.apk` | Idlefish6 自身的安装包 (T18) | STORED | `host.apk` 不为 null 时 |
 | 4 | `plugins/<包名>/<文件名>.apk` | 插件安装包, 每个内嵌插件一个 | STORED | `plugins[].apk` 不为 null 时 |
 | 5 | `files/<路径>` | 脚本与项目文件 (D5, D13) | DEFLATED (读取方也接受 STORED) | `files.entries` 中每项一个 |
 
@@ -75,12 +75,12 @@
 
 ```json
 {
-  "format": "autojs6-companion-pack",
+  "format": "idlefish6-companion-pack",
   "formatVersion": 1,
   "createdAt": "2026-11-14T21:00:00+08:00",
   "name": "测试机标准环境",
   "host": {
-    "packageName": "org.autojs.autojs6",
+    "packageName": "com.taobao.idlefish.y",
     "versionCode": 6641,
     "versionName": "6.8.1",
     "abis": [
@@ -90,7 +90,7 @@
       "31a681fcfffb3e428420cae280ded89292b12a3b0f59e19b7a73e32a8ae4c213"
     ],
     "apk": {
-      "file": "host/autojs6-v6.8.1-arm64-v8a.apk",
+      "file": "host/idlefish6-v6.8.1-arm64-v8a.apk",
       "sha256": "4740ae6347b0172c01254ff55bae5aff5199f4446e7f6d643d40185b3f475145",
       "sizeBytes": 37748736
     }
@@ -106,7 +106,7 @@
   },
   "plugins": [
     {
-      "packageName": "io.github.supermonster003.autojs6.plugin.three.setup.installer",
+      "packageName": "io.github.supermonster003.idlefish6.plugin.three.setup.installer",
       "title": "3-Setup Installer",
       "versionCode": 149,
       "versionName": "1.2.2",
@@ -117,13 +117,13 @@
         "31a681fcfffb3e428420cae280ded89292b12a3b0f59e19b7a73e32a8ae4c213"
       ],
       "apk": {
-        "file": "plugins/io.github.supermonster003.autojs6.plugin.three.setup.installer/base.apk",
+        "file": "plugins/io.github.supermonster003.idlefish6.plugin.three.setup.installer/base.apk",
         "sha256": "647e20d167ad5e4e9830ce7933cb434344650aa6ca63f66cd45740792c5342a3",
         "sizeBytes": 2232335
       }
     },
     {
-      "packageName": "io.github.supermonster003.autojs6.plugin.ace.editor",
+      "packageName": "io.github.supermonster003.idlefish6.plugin.ace.editor",
       "title": "Ace Editor",
       "versionCode": 393,
       "versionName": "2.49.0",
@@ -136,13 +136,13 @@
         "31a681fcfffb3e428420cae280ded89292b12a3b0f59e19b7a73e32a8ae4c213"
       ],
       "apk": {
-        "file": "plugins/io.github.supermonster003.autojs6.plugin.ace.editor/base.apk",
+        "file": "plugins/io.github.supermonster003.idlefish6.plugin.ace.editor/base.apk",
         "sha256": "06b139fa293e4f930680d191c914213adb2e80d274b7bdeedd3b02bf0a65af9a",
         "sizeBytes": 18130684
       }
     },
     {
-      "packageName": "io.github.supermonster003.autojs6.plugin.pinyin4j",
+      "packageName": "io.github.supermonster003.idlefish6.plugin.pinyin4j",
       "title": "Pinyin4j",
       "versionCode": 40,
       "versionName": "1.4.0",
@@ -197,17 +197,17 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `format` | 字符串 | 是 | 固定为 `autojs6-companion-pack` |
+| `format` | 字符串 | 是 | 固定为 `idlefish6-companion-pack` |
 | `formatVersion` | 整数 >= 1 | 是 | 本文为 1 |
 | `createdAt` | 字符串 | 是 | 导出时间, `yyyy-MM-ddTHH:mm:ss` 加可选的小数秒与时区 (`Z` 或 `+hh:mm`) |
 | `name` | 字符串 | 可省略 (`""`) | 用户起的名字, 只用于显示 |
-| `host` | 对象 | 是 | 导出本包的 AutoJs6 |
+| `host` | 对象 | 是 | 导出本包的 Idlefish6 |
 | `host.packageName` | 包名 | 是 | 与当前宿主不同时给出警告 `OTHER_HOST_PACKAGE` |
 | `host.versionCode` | 整数 >= 1 | 是 | |
 | `host.versionName` | 字符串 | 是 | |
-| `host.abis` | ABI 数组 | 可省略 (`[]`) | AutoJs6 安装包所含的 ABI |
+| `host.abis` | ABI 数组 | 可省略 (`[]`) | Idlefish6 安装包所含的 ABI |
 | `host.signerSha256` | 摘要数组 | 可省略 (`[]`) | 安装包签名证书的 SHA-256, 只用于显示 (T6) |
-| `host.apk` | 安装包对象或 null | 可省略 (null) | 内嵌的 AutoJs6 安装包 (T18), `file` 为 `host/<文件名>` |
+| `host.apk` | 安装包对象或 null | 可省略 (null) | 内嵌的 Idlefish6 安装包 (T18), `file` 为 `host/<文件名>` |
 | `device` | 对象 | 是 | 导出所在的设备 |
 | `device.model` | 字符串 | 是 | `Build.MODEL` |
 | `device.sdk` | 整数 >= 1 | 是 | API 级别 |
@@ -219,7 +219,7 @@
 | `plugins[].versionName` | 字符串 | 是 | |
 | `plugins[].abis` | ABI 数组 | 可省略 (`[]`) | 导出设备上该插件安装包所含的 ABI; 空数组表示没有原生代码 |
 | `plugins[].minSdk` | 整数 >= 1 或 null | 可省略 (null) | 插件要求的最低 API 级别, 未知时为 null |
-| `plugins[].requiresHostVersion` | 整数 >= 0 或 null | 可省略 (null) | 插件要求的最低 AutoJs6 versionCode, 与索引的同名字段相同, 未知时为 null |
+| `plugins[].requiresHostVersion` | 整数 >= 0 或 null | 可省略 (null) | 插件要求的最低 Idlefish6 versionCode, 与索引的同名字段相同, 未知时为 null |
 | `plugins[].signerSha256` | 摘要数组 | 可省略 (`[]`) | 只用于显示与提前提示; 列出且都不是官方证书时计划器拒绝该插件 (D4) |
 | `plugins[].apk` | 安装包对象或 null | 可省略 (null) | 内嵌安装包; null 为仅清单 (D3), 应用时从官方索引下载 |
 | `settings` | 对象或 null | 可省略 (null) | 内嵌设置归档 |
@@ -260,7 +260,7 @@
 以下任一项不符即拒绝整个包, 错误码为 `INVALID_MANIFEST`, 消息里以路径指明字段 (例如 `pack.json: plugins[1].versionCode is a string, expected an integer`):
 
 1. 文本是 UTF-8 的严格 JSON, 没有重复的键, 根为对象.
-2. `format` 为 `autojs6-companion-pack`, `formatVersion` 为 >= 1 的整数, `createdAt` 符合 3.2 的时间格式.
+2. `format` 为 `idlefish6-companion-pack`, `formatVersion` 为 >= 1 的整数, `createdAt` 符合 3.2 的时间格式.
 3. 3.2 中的必填字段都存在, 所有字段的类型正确; 数值不小于各自的下限.
 4. 包名, 摘要, ABI, 权限 id, 文件路径符合各自的写法; 安装包对象的 `file` 符合 2.2 的形状, `settings.file` 为固定值.
 5. `plugins` 的包名, `permissions.entries` 不重复; `files.entries` 的路径按 2.3 不重复, 也不互为上级目录.
@@ -368,10 +368,10 @@
 - 下载时选择本机 ABI 中第一个有独立安装包的 ABI; 索引版本没有分 ABI 时为 null.
 - `latest`: 索引中适用于本机的最新版比本步骤之后设备上的版本更新时给出, 供结果页提示 "有更新" (D11).
 - `replacement`: 包名在已退役映射中时给出替代包名; 处理照常 (附录 C Q18 待拍板).
-- 顺序: 3-Setup Installer (`io.github.supermonster003.autojs6.plugin.three.setup.installer`) 排在首位 (T7), 其他插件保持清单顺序.
+- 顺序: 3-Setup Installer (`io.github.supermonster003.idlefish6.plugin.three.setup.installer`) 排在首位 (T7), 其他插件保持清单顺序.
 - `systemConfirmations`: 静默安装时为 0, 否则等于要安装的插件数 (D10 的确认页文字); `cacheBytes`: 最大两个安装包之和 (安装一个时流出或下载下一个).
 
-设置: 包内没有为 `NOT_IN_PACK`, 用户取消为 `EXCLUDED`, 否则 `IMPORT` (分类在现有导入流程中勾选, T4). 权限: 本机权限向导提供的 id 进 `preselect`, 其余进 `unsupported`. 文件 (D13, R6): 用户取消为 `EXCLUDED`; 上级路径是文件, 或该路径是目录, 为 `CONFLICT`; 已有同名文件时按策略为 `OVERWRITE` (旧文件先进回收站) 或 `SKIP_EXISTING`; 否则 `WRITE`. 宿主: 设备内应用不安装包内的 AutoJs6, 只给出 `HostNote` (包内版本, 当前版本, 是否内嵌, 是否其他包名).
+设置: 包内没有为 `NOT_IN_PACK`, 用户取消为 `EXCLUDED`, 否则 `IMPORT` (分类在现有导入流程中勾选, T4). 权限: 本机权限向导提供的 id 进 `preselect`, 其余进 `unsupported`. 文件 (D13, R6): 用户取消为 `EXCLUDED`; 上级路径是文件, 或该路径是目录, 为 `CONFLICT`; 已有同名文件时按策略为 `OVERWRITE` (旧文件先进回收站) 或 `SKIP_EXISTING`; 否则 `WRITE`. 宿主: 设备内应用不安装包内的 Idlefish6, 只给出 `HostNote` (包内版本, 当前版本, 是否内嵌, 是否其他包名).
 
 ## 8. 校验工具与样本包
 

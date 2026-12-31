@@ -3,7 +3,7 @@
 host.threads, host.continuation, host.timers, host.yolo, host.selector, host.ocr, host.qrcode, host.events and the
 family's globals on host.global against Rhino.
 
-The cases are those of the Node runtime (AutoJs6-Plugin-NodeJs-Runtime tools/nodejs/api/automation/cases.js, P3.4):
+The cases are those of the Node runtime (Idlefish6-Plugin-NodeJs-Runtime tools/nodejs/api/automation/cases.js, P3.4):
 [id, Rhino expression, runtime expression] or [id, null, runtime expression, expected]; the runtime expressions see
 automator, auto, threads, continuation, timers, yolo, selector, qrcode, keys, ocr, events and system (here the host client
 namespaces of the same names, system being host.global, which carries sleep / wait). Before the cases the Bun script
@@ -61,9 +61,9 @@ DENIED_CASES = [
     ["automator.captureScreen", "automator.captureScreen()", {"missing": ["accessibility.control", "screen.capture"]}],
     ["events.observeTouch", "events.observeTouch()", {"missing": ["events.touch"]}],
     ["events.setKeyInterceptionEnabled", "events.setKeyInterceptionEnabled('volume_up', true)", {"missing": ["events.key", "events.key.intercept"]}],
-    ["ocr.recognizeText", "ocr.recognizeText({id: 'p44', __autojs6ImageHandle: 'p44'})", {"missing": ["ocr.control"]}],
-    ["ocr.paddle.detect", "ocr.paddle.detect({id: 'p44', __autojs6ImageHandle: 'p44'})", {"missing": ["ocr.control"]}],
-    ["qrcode.recognizeText", "qrcode.recognizeText({id: 'p44', __autojs6ImageHandle: 'p44'})", {"missing": ["barcode.control"]}],
+    ["ocr.recognizeText", "ocr.recognizeText({id: 'p44', __idlefish6ImageHandle: 'p44'})", {"missing": ["ocr.control"]}],
+    ["ocr.paddle.detect", "ocr.paddle.detect({id: 'p44', __idlefish6ImageHandle: 'p44'})", {"missing": ["ocr.control"]}],
+    ["qrcode.recognizeText", "qrcode.recognizeText({id: 'p44', __idlefish6ImageHandle: 'p44'})", {"missing": ["barcode.control"]}],
     ["yolo.load", "yolo.load('/sdcard/Download/p44-none', {component: 'p44.none/p44.None'})", {"missing": ["yolo.control"]}],
     # The selector functions probe with flow's wait, which reads the nodes over accessibility.control (host b23220775).
     ["selector.pickup", "selector.pickup('p44_none_text')", {"notGranted": "accessibility.control"}],
@@ -153,7 +153,7 @@ aj6Emit(AJ6_RUN, -1, {done: 1});
 """
 TIMEOUT_BUN_JS = """
 (async () => {
-    const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+    const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
     const host = await createHostClient();
     aj6Emit(AJ6_RUN, 0, {ok: 'before'});
     setTimeout(() => { aj6Emit(AJ6_RUN, 2, {ok: 'timer'}); aj6Emit(AJ6_RUN, -1, {done: 1}); }, 6000);
@@ -168,7 +168,7 @@ setTimeout(() => { aj6Emit(AJ6_RUN, 2, {ok: 'timer'}); aj6Emit(AJ6_RUN, -1, {don
 const worker = new Worker(URL.createObjectURL(new Blob([`
 self.onmessage = async () => {
     try {
-        const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+        const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
         const host = await createHostClient();
         await host.AJ6_WAIT;
         postMessage({after: true});
@@ -210,7 +210,7 @@ def bun_script(args, sources, modes, run):
     worker = common + """
 self.onmessage = async () => {
     try {
-        const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+        const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
         await aj6Run(aj6Env(await createHostClient()), AJ6_CASES, (i, r) => postMessage([i, r]));
     } catch (e) {
         postMessage([-2, String(e && e.stack || e)]);
@@ -221,7 +221,7 @@ self.onmessage = async () => {
     return ('"bun";\n' + f"const AJ6_RUN = '{run}', AJ6_MODES = {json.dumps(modes)};\n" + common + """
 (async () => {
     try {
-        const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+        const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
         if (AJ6_MODES.includes('main')) await aj6Run(aj6Env(await createHostClient()), AJ6_CASES, (i, r) => aj6Emit(AJ6_RUN, i, r));
         if (AJ6_MODES.includes('worker')) {
             await new Promise(resolve => {
@@ -377,8 +377,8 @@ def main():
     parser.add_argument("phase", choices=["record", "install", "restore", "verify", "grant", "compare", "denied", "timeout"])
     parser.add_argument("--serial", required=True)
     parser.add_argument("--state", type=Path, help="private state directory (APK copies, recorded grants)")
-    parser.add_argument("--bun", type=Path, default=HERE.parents[2] / "AutoJs6-Plugin-Bun-Runtime", help="Bun runtime checkout")
-    parser.add_argument("--node", type=Path, default=HERE.parents[2] / "AutoJs6-Plugin-NodeJs-Runtime", help="Node runtime checkout (cases)")
+    parser.add_argument("--bun", type=Path, default=HERE.parents[2] / "Idlefish6-Plugin-Bun-Runtime", help="Bun runtime checkout")
+    parser.add_argument("--node", type=Path, default=HERE.parents[2] / "Idlefish6-Plugin-NodeJs-Runtime", help="Node runtime checkout (cases)")
     parser.add_argument("--modes", default="main,worker", help="compare / denied: main and / or worker")
     parser.add_argument("--report", type=Path, help="compare / denied: write the counts and failures as JSON")
     parser.add_argument("--show", type=int, default=40, help="failing cases printed per mode")

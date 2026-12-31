@@ -153,7 +153,7 @@ def main():
                              issue.locations[0] if issue.locations else "", issue.line, issue.message,
                              json.dumps(issue.locations, ensure_ascii=False)])
 
-    lines = ["# AutoJs6 lint 分类与对比", "", f"- 修复前: `{counts(before)}`", f"- 当前: `{counts(after)}`",
+    lines = ["# Idlefish6 lint 分类与对比", "", f"- 修复前: `{counts(before)}`", f"- 当前: `{counts(after)}`",
              f"- 新增 Error/Fatal: {new_errors}", f"- 按旧版兼容路径压制的诊断: {sum(suppressed.values())}", "",
              "按规则 ID、级别、消息及全部文件位置比较, 忽略行号变化并保留重复次数。",
              "非兼容范围内消失的诊断也可能来自经过核查的局部注解或其他并行任务, 不能全部视为运行时缺陷修复。",

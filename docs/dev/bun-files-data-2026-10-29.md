@@ -10,7 +10,7 @@ Date: 2026-10-29. Batch: api-coverage P4.2b (the Bun column of the files and dat
 - zip: every module function and Zip member returns a Promise, argument errors included (Rhino throws them synchronously). The core asks zip4j work without a time limit (2147483647 ms, Node); a Bun host call lasts at most 120 s, so the client holds longer Java timeouts to 120000 ms (Bun 91ab205; before that every zip call failed on the device with "Automation timeoutMs must be in 1..120000").
 - storages / storage: names / all from the per-scope registry of the shared Node facade (Q79 (a)), Storage#size is a method returning a Promise.
 - mediainfo (`mediainfo.control`, host 922673186 / Bun 622ea27): Node's module with Rhino's snapshot and the two schema constants.
-- The global libraries: axios 1.1.2 is embedded in the client (Q64 (b), Bun ddf607b; requests run on Bun's fetch); dayjs, pangu.js 10.1.0, cheerio and banana-i18n ship in the APK (`assets/autojs6/libraries`), are copied next to the client at the start of an execution and compiled on first read; i18n reads `./i18n` of the Bun working directory. Since host 67ef4c1a5 Rhino gets these libraries from the Bundled Libraries plugin; the Bun client does not need that plugin.
+- The global libraries: axios 1.1.2 is embedded in the client (Q64 (b), Bun ddf607b; requests run on Bun's fetch); dayjs, pangu.js 10.1.0, cheerio and banana-i18n ship in the APK (`assets/idlefish6/libraries`), are copied next to the client at the start of an execution and compiled on first read; i18n reads `./i18n` of the Bun working directory. Since host 67ef4c1a5 Rhino gets these libraries from the Bundled Libraries plugin; the Bun client does not need that plugin.
 - Known differences besides those of the Node runtime: a Color member whose Java call is refused (no `java.interop`) throws InvocationTargetException with the NOT_GRANTED HostCallError as its cause, as the core wraps Color member failures like Rhino's host does; host call failures are HostCallError where Rhino reports InternalError "Failed to call method ...".
 
 ## Rhino values and cases
@@ -29,7 +29,7 @@ Device: OnePlus OPD2413, serial `63751f63`, ColorOS, Android 15 / API 35, arm64-
 
 | Package | Before | During | After |
 |---|---|---|---|
-| org.autojs.autojs6 | 6.8.0 (5935) debug, base.apk md5 `853467b5b2e0c30a806a810c5919c154` | 6.8.0 (5935) debug arm64 built at the P4.2b host commits (922673186 / 3e87123fd), md5 `12501d918651e7bcbd8b146e5e1c3fa9`, installed over it with the same signature (data kept) | reinstalled from the recorded copy, md5 `853467b5b2e0c30a806a810c5919c154` verified |
+| com.taobao.idlefish.y | 6.8.0 (5935) debug, base.apk md5 `853467b5b2e0c30a806a810c5919c154` | 6.8.0 (5935) debug arm64 built at the P4.2b host commits (922673186 / 3e87123fd), md5 `12501d918651e7bcbd8b146e5e1c3fa9`, installed over it with the same signature (data kept) | reinstalled from the recorded copy, md5 `853467b5b2e0c30a806a810c5919c154` verified |
 | Bun runtime plugin | not installed | 0.21.0 (296) debug arm64: f40ecbe (md5 `4111519f5cae06b6a15ce4b6d694ad35`), then 91ab205 (md5 `db2b3e7d173b0214e3a3779f4ea85fa0`) | uninstalled, verified "not installed" |
 | MediaInfo plugin | 1.0.0 (8), md5 `a7be98b6e42d7dba288fb20769ca190f`, off in the Plugin Center | switched on by the maintainer for the run | md5 unchanged |
 
@@ -50,7 +50,7 @@ mediainfo: the MediaInfo plugin installed on this device answers "MediaInfo libr
 
 These are properties of the device, not case failures:
 
-- ColorOS freezes the host and the plugin processes (Bun runtime, MediaInfo, Node) once the host is in the background ("freezing ... org.autojs.autojs6" in the ActivityManager log), so a long Bun run stopped after 14 cases. `device_bun_js_tools.py --foreground` brings the host's launcher activity to the front first; with it every run finished.
+- ColorOS freezes the host and the plugin processes (Bun runtime, MediaInfo, Node) once the host is in the background ("freezing ... com.taobao.idlefish.y" in the ActivityManager log), so a long Bun run stopped after 14 cases. `device_bun_js_tools.py --foreground` brings the host's launcher activity to the front first; with it every run finished.
 - `adb install` waits for the ColorOS installation dialog (four installations, confirmed by the maintainer).
 - Bursts of console lines lose entries on the way to logcat more often than on the Xiaomi / Redmi devices; both runners now pause every 20 results and the lost results were completed by reruns.
 - One Rhino run of the MediaInfo report cases kept waiting on the plugin (Rhino has no timeout there); the host was force-stopped and the cases moved to the end of the file. The Bun runner reports a case that does not settle in 30 s as CaseTimeout.
@@ -59,11 +59,11 @@ These are properties of the device, not case failures:
 
 ```powershell
 py -3 -I tools/api-coverage/device_bun_js_tools.py record --serial <serial> --state <dir>
-py -3 -I tools/api-coverage/device_bun_js_tools.py install --serial <serial> --state <dir> --apk io.github.supermonster003.autojs6.plugin.bun.runtime=<debug apk>
+py -3 -I tools/api-coverage/device_bun_js_tools.py install --serial <serial> --state <dir> --apk io.github.supermonster003.idlefish6.plugin.bun.runtime=<debug apk>
 py -3 -I tools/api-coverage/device_bun_js_tools.py rhino --foreground --serial <serial> --state <dir> --cases tools/api-coverage/device_bun_files_data_cases.js --out <dir>/rhino-files-data.json
 py -3 -I tools/api-coverage/device_bun_js_tools.py grant --serial <serial> --state <dir> --set on --only files.control mediainfo.control java.interop storage.control text.pinyin
 py -3 -I tools/api-coverage/device_bun_js_tools.py bun --foreground --serial <serial> --state <dir> --cases tools/api-coverage/device_bun_files_data_cases.js --expected <dir>/rhino-files-data.json
-py -3 -I tools/api-coverage/device_bun_js_tools.py bun --foreground --serial <serial> --state <dir> --node-groups colors,mime,data --expected ../AutoJs6-Plugin-NodeJs-Runtime/tools/nodejs/api/files-data/rhino-expected.json
+py -3 -I tools/api-coverage/device_bun_js_tools.py bun --foreground --serial <serial> --state <dir> --node-groups colors,mime,data --expected ../Idlefish6-Plugin-NodeJs-Runtime/tools/nodejs/api/files-data/rhino-expected.json
 py -3 -I tools/api-coverage/device_bun_js_tools.py grant --serial <serial> --state <dir> --set off --only files.control mediainfo.control java.interop storage.control
 py -3 -I tools/api-coverage/device_bun_js_tools.py bun --foreground --serial <serial> --state <dir> --cases tools/api-coverage/device_bun_files_data_cases.js --expected <dir>/rhino-files-data.json --denied files.control mediainfo.control java.interop storage.control
 py -3 -I tools/api-coverage/device_bun_js_tools.py grant --serial <serial> --state <dir> --set restore --only files.control mediainfo.control java.interop storage.control text.pinyin

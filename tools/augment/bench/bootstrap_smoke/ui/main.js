@@ -7,7 +7,7 @@
 var MARK = 'AJ6P25U';
 ui.layout(
     <frame>
-        <text text="AutoJs6 P2.5 smoke" textSize="18sp" layout_gravity="center"/>
+        <text text="Idlefish6 P2.5 smoke" textSize="18sp" layout_gravity="center"/>
     </frame>,
 );
 console.log(MARK + ' enabled ' + continuation.enabled + ' ui ' + ui.isUiThread());
@@ -20,7 +20,7 @@ console.log(MARK + ' create.await ' + cont.await());
 var t = Date.now();
 continuation.delay(300);
 console.log(MARK + ' delay ' + (Date.now() - t >= 280));
-var answer = dialogs.confirm('AutoJs6 P2.5', 'Tap OK (or CANCEL) to finish the smoke test.').await();
+var answer = dialogs.confirm('Idlefish6 P2.5', 'Tap OK (or CANCEL) to finish the smoke test.').await();
 console.log(MARK + ' dialogs.confirm.await ' + answer);
 console.log(MARK + ' done');
 ui.finish();

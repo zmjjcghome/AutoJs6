@@ -6,7 +6,7 @@ Date: 2026-10-29 (Asia/Taipei). Batch: api-coverage P3.2a (util, species, global
 
 The Node.js Runtime plugin (748ba995) ports the host modules util (util.inspect / util.format from the host Inspector, util.java, util.morseCode, util.version, util.versionCodes), species, the global data functions, s13n, the bytes converters of cvt / fmt and jsox (Mathx / Arrayx / Numberx) into one self-contained section of `node_bridge_sources.cpp` ("Shared JS tools core"). The main thread and Workers (CJS, ESM, nested) use the same section; the Bun runtime syncs it (P4.2a). Argument counts follow `ScriptArgs.count` (trailing undefined beyond the required count is omitted), conversions and error classes follow the host modules.
 
-- Entries: `autojs6:util` (bare `util` stays `node:util`), `species` / `autojs6:species`, `autojs6:global` (the main thread also has the `axios` getter), `s13n`, `fmt` / `cvt`, `jsox` and `jsox.mathx` / `jsox.arrayx` / `jsox.numberx`; `$autojs.util` / `species` / `global` / `jsox` / `s13n` / `fmt` / `cvt` on the main thread.
+- Entries: `idlefish6:util` (bare `util` stays `node:util`), `species` / `idlefish6:species`, `idlefish6:global` (the main thread also has the `axios` getter), `s13n`, `fmt` / `cvt`, `jsox` and `jsox.mathx` / `jsox.arrayx` / `jsox.numberx`; `$idlefish.util` / `species` / `global` / `jsox` / `s13n` / `fmt` / `cvt` on the main thread.
 - The previous Node jsox / bytes implementations differed from Rhino in 49 of 146 cases (empty max / min, union / intersect, Numberx.check, padStart, parsePercent, strict units, error classes). They are replaced.
 - `jsox.extend` / `extendAll` install the members on the current thread's Math, Array.prototype, Number.prototype and Number, as Rhino does (Q59).
 - `util.dpToPx` / `spToPx` / `pxToDp` / `pxToSp` and `util.version.sdkInt` are synchronous and read the plugin process's display snapshot, which now carries `scaledDensity`; sp conversion is linear (Q60).
@@ -27,7 +27,7 @@ Device: Redmi 22120RN86C, serial `bek749scrwv4wo8h`, Android 13 / API 33, arm64-
 
 | Package | Before | During | After |
 |---|---|---|---|
-| org.autojs.autojs6 | 6.8.0 (5935), base.apk md5 `6624bd371b1b64c1d9189f4c8a5397c9` | unchanged | unchanged |
+| com.taobao.idlefish.y | 6.8.0 (5935), base.apk md5 `6624bd371b1b64c1d9189f4c8a5397c9` | unchanged | unchanged |
 | Node.js Runtime plugin | 1.31.0 (291), md5 `a8811d17a2d96bd7cb2c4bb0a103e9a1` | 1.32.0 (292) debug arm64 from 748ba995, APK md5 `63237573fd62ddd03f9438cee750f928` | 1.31.0 (291) reinstalled from `app/releases/1.31.0`, md5 `a8811d17a2d96bd7cb2c4bb0a103e9a1` verified |
 | Node.js Runtime test package | not installed | debug androidTest, md5 `2cd421490b860e465af4f41e0359ef00` | uninstalled |
 | Bun runtime plugin | 0.20.0 (293), md5 `bbfca1f67936a60a0700ec1a12e216eb` | unchanged | unchanged |

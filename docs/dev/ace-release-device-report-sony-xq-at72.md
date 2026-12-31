@@ -13,9 +13,9 @@ path has a recorded result.
 - Repository baseline commit: 4a4563e4
 - Installed app: 6.7.1 Alpha5, versionCode 3824, DEBUGGABLE TEST_ONLY
 - Installed app update time: 2026-06-16 01:32:18
-- Test package: org.autojs.autojs6.ace
-- Plugin permission declaration: `org.autojs.autojs6.ace.permission.PLUGIN`;
-  requested plugin permission remains `org.autojs.permission.PLUGIN`
+- Test package: com.taobao.idlefish.y.ace
+- Plugin permission declaration: `com.taobao.idlefish.y.ace.permission.PLUGIN`;
+  requested plugin permission remains `com.taobao.idlefish.y.permission.PLUGIN`
 - ACE enabled: yes, `key_$_editor_engine=ace`; static default is now ACE
 - LSP enabled: false, `key_$_ace_lsp_enabled=false`
 - Clean host enabled: yes
@@ -89,7 +89,7 @@ Record copied ACE diagnostics for every failure or ambiguous result.
 - Time: 2026-06-15 23:14-23:20 CST.
 - Test script: `/sdcard/Scripts/ace-release-gate.js`, 119 B, created for
   this gate and removed after the run.
-- Dark theme: 10 opens from the AutoJs6 file manager edit icon. Screenshots
+- Dark theme: 10 opens from the Idlefish6 file manager edit icon. Screenshots
   were sampled at about 350 ms and 1200 ms after each tap; `EditActivity`
   focus was observed in 10/10 rounds.
 - Light theme: temporarily set the test package prefs to
@@ -132,7 +132,7 @@ Record copied ACE diagnostics for every failure or ambiguous result.
     the IME after low-viewport taps.
 - Logcat during Gate 3 had no `AndroidRuntime FATAL EXCEPTION`, ACE fallback,
   renderer-gone, or fatal ACE signal.
-- Device cleanup left AutoJs6 ACE at `MainActivity` with `mInputShown=false`;
+- Device cleanup left Idlefish6 ACE at `MainActivity` with `mInputShown=false`;
   the temporary test script was removed.
 - This is an ADB screenshot-sampling smoke result. Keep any later
   human-observed tap-anchor mismatch or transition flash as a new Gate 3
@@ -174,8 +174,8 @@ Record copied ACE diagnostics for every failure or ambiguous result.
   - Runtime event history contained resize and heartbeat records, including
     heartbeat checks with `ok=true`, and no `bridge_event_storm`.
   - Broad logcat greps matched unrelated Google IME speech fallback messages.
-    A narrower AutoJs6/ACE scan found only Google IME start-input records for
-    `org.autojs.autojs6.ace`, with no `AndroidRuntime FATAL EXCEPTION`, ACE
+    A narrower Idlefish6/ACE scan found only Google IME start-input records for
+    `com.taobao.idlefish.y.ace`, with no `AndroidRuntime FATAL EXCEPTION`, ACE
     fallback, renderer-gone, heartbeat fallback, or app fatal signal.
 - Debug-only observation:
   - After hiding the IME inside `AceEditorDebugActivity`, repeated ADB taps on
@@ -204,7 +204,7 @@ Record copied ACE diagnostics for every failure or ambiguous result.
     renderer-gone, `JS_RUNTIME_ERROR`, or `bridge_event_storm` match.
 - Extended Gate 5 validation:
   - Time: 2026-06-16 01:34-01:48 CST, after reinstalling
-    `org.autojs.autojs6.ace` versionCode 3824 on Sony XQ-AT72.
+    `com.taobao.idlefish.y.ace` versionCode 3824 on Sony XQ-AT72.
   - Double-tapped `doubleTapTarget`, copied the selected text, and read the
     system clipboard through `/sdcard/Scripts/ace-gate5-readclip-probe.js`.
     The probe file contained `doubleTapTarget`.
@@ -212,7 +212,7 @@ Record copied ACE diagnostics for every failure or ambiguous result.
     toward the following token. The visible selection did not reliably expand,
     and copying afterward still returned `dragAlphaTarget`; selection-handle
     dragging remains unpassed and needs direct hand testing.
-  - Set the clipboard from a foreground AutoJs6 script to
+  - Set the clipboard from a foreground Idlefish6 script to
     `gate5MultiLineA`, `gate5MultiLineB`, and `gate5MultiLineC` separated by
     newlines, long-pressed `pasteMultiAnchor`, tapped ActionMode `粘贴`, saved,
     and read `/sdcard/Scripts/ace-gate5-selection.js` back. The saved
@@ -238,7 +238,7 @@ Record copied ACE diagnostics for every failure or ambiguous result.
     needs human hand testing.
 - Development-only finding fixed before the passing smoke:
   - A first implementation added a seventh `selectedText` argument to
-    `autojs.startActionMode(...)`; WebView's JavaScriptInterface reported
+    `idlefish.startActionMode(...)`; WebView's JavaScriptInterface reported
     `Error invoking startActionMode: Method not found`, and diagnostics showed
     `aceHealthState=FALLING_BACK` with `lastFailureType=JS_RUNTIME_ERROR`.
   - The final implementation restored the original six-argument bridge and
@@ -251,7 +251,7 @@ Record copied ACE diagnostics for every failure or ambiguous result.
 
 - Time: 2026-06-16 02:06-02:07 CST.
 - Command:
-  `.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=org.autojs.autojs.ui.edit.editor.ace.AceCodeEditorSmokeTest"`
+  `.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=com.taobao.idlefish.y.ui.edit.editor.ace.AceCodeEditorSmokeTest"`
 - Result: PASS on Sony XQ-AT72; 5 tests completed, 0 skipped, 0 failed.
 - Completion accept smoke:
   - The instrumentation test opened `AceEditorDebugActivity`, waited for ACE
@@ -264,10 +264,10 @@ Record copied ACE diagnostics for every failure or ambiguous result.
     `lastFailureType` and no runtime event history entry containing
     `fallback`.
 - Tooltip and LSP default-off smoke:
-  - With `key_$_ace_lsp_enabled=false`, `window.AutoJsAce.getLspState()`
+  - With `key_$_ace_lsp_enabled=false`, `window.IdlefishAce.getLspState()`
     reported `enabled=false`, `state=disabled`, `serverReady=false`, and
     `completionProvider=static-fallback` / `hoverProvider=static-fallback`.
-  - `window.AutoJsAce.showLspTooltip(0, 5)` for `app.launch(...)` returned
+  - `window.IdlefishAce.showLspTooltip(0, 5)` for `app.launch(...)` returned
     true. Tooltip state reported `domCreated=true`, `markdownLoaded=true`, and
     `markdownRenderer=safe-subset`.
   - Static source gates continue to reject tooltip `fetch`, XHR, and raw hover
@@ -275,7 +275,7 @@ Record copied ACE diagnostics for every failure or ambiguous result.
 - LSP alpha no-server fallback smoke:
   - The instrumentation test enabled `AceEditorLspPreferences` before launching
     a fresh ACE editor instance.
-  - `window.AutoJsAce.getLspState()` reported `enabled=true`,
+  - `window.IdlefishAce.getLspState()` reported `enabled=true`,
     `state=configured-no-server`, `transport=unavailable`,
     `fallback=static-completion`, `serverReady=false`, and
     `serverAvailable=false`.
@@ -286,7 +286,7 @@ Record copied ACE diagnostics for every failure or ambiguous result.
 
 - Time: 2026-06-16 08:36-08:37 CST.
 - Command:
-  `.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=org.autojs.autojs.ui.edit.editor.ace.AceCodeEditorSmokeTest"`
+  `.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=com.taobao.idlefish.y.ui.edit.editor.ace.AceCodeEditorSmokeTest"`
 - Result: PASS on Sony XQ-AT72; 6 tests completed, 0 skipped, 0 failed.
 - Rotation and restore smoke:
   - The instrumentation test opened a real `EditActivity` with ACE selected and
@@ -317,7 +317,7 @@ Record copied ACE diagnostics for every failure or ambiguous result.
 
 - Time: 2026-06-16 09:16-09:22 CST.
 - Command:
-  `.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=org.autojs.autojs.ui.edit.editor.ace.AceCodeEditorSmokeTest"`
+  `.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=com.taobao.idlefish.y.ui.edit.editor.ace.AceCodeEditorSmokeTest"`
 - Result: PASS on Sony XQ-AT72; 8 tests completed, 0 skipped, 0 failed.
 - Ready-timeout TextMirror smoke:
   - The instrumentation test opened a real `EditActivity` with ACE selected,
@@ -353,7 +353,7 @@ Record copied ACE diagnostics for every failure or ambiguous result.
 
 - Time: 2026-06-16 09:49 CST.
 - Command:
-  `.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=org.autojs.autojs.ui.edit.editor.NativeEditorRegressionSmokeTest"`
+  `.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=com.taobao.idlefish.y.ui.edit.editor.NativeEditorRegressionSmokeTest"`
 - Result: PASS on Sony XQ-AT72; 2 tests completed, 0 skipped, 0 failed.
 - Native core workflow smoke:
   - The instrumentation test selected the Native editor before launch and
@@ -381,7 +381,7 @@ Record copied ACE diagnostics for every failure or ambiguous result.
 
 - Time: 2026-06-16 09:53 CST.
 - Command:
-  `.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=org.autojs.autojs.ui.edit.editor.ace.AceCodeEditorSmokeTest"`
+  `.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=com.taobao.idlefish.y.ui.edit.editor.ace.AceCodeEditorSmokeTest"`
 - Result: PASS on Sony XQ-AT72; 11 tests completed, 0 skipped, 0 failed.
 - New UX smoke coverage verifies ACE display preferences at startup and runtime:
   word wrap on/off, line-number visibility on/off, and fixed-width gutter
@@ -428,8 +428,8 @@ Commands:
 
 ```powershell
 node tools/ace-ci/check-ace-release-gate.mjs
-.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=org.autojs.autojs.ui.edit.editor.ace.AceCodeEditorSmokeTest#lspDefaultsOnAndCanBeEnabledWithoutReloadingEditor" "-Pautojs.gradle.build.number.auto.increment.enabled=false" "-Pautojs.gradle.build.time.update.enabled=false"
-.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=org.autojs.autojs.ui.edit.editor.ace.AceCodeEditorSmokeTest#tooltipAndLspFallbackStayStaticAndLocal" "-Pautojs.gradle.build.number.auto.increment.enabled=false" "-Pautojs.gradle.build.time.update.enabled=false"
+.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=com.taobao.idlefish.y.ui.edit.editor.ace.AceCodeEditorSmokeTest#lspDefaultsOnAndCanBeEnabledWithoutReloadingEditor" "-Pidlefish.gradle.build.number.auto.increment.enabled=false" "-Pidlefish.gradle.build.time.update.enabled=false"
+.\gradlew.bat :app:connectedAppDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=com.taobao.idlefish.y.ui.edit.editor.ace.AceCodeEditorSmokeTest#tooltipAndLspFallbackStayStaticAndLocal" "-Pidlefish.gradle.build.number.auto.increment.enabled=false" "-Pidlefish.gradle.build.time.update.enabled=false"
 ```
 
 Both instrumentation commands completed one test on each device with zero

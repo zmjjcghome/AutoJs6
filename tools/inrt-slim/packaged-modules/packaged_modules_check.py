@@ -6,7 +6,7 @@ these modules with PACKAGED_APP_UNAVAILABLE (D65), and their facade maps the sta
 outcome must not depend on whether the plugins of the modules are installed (run once without them and once with them).
 
 The probe apps are made from the inrt template APK (`:app:assembleInrtRelease`) the way plugin-clients/plugin_clients_check.py
-makes the P6.21 probe (the template's definition of `org.autojs.permission.PLUGIN` renamed, the project in `assets/project/`,
+makes the P6.21 probe (the template's definition of `com.taobao.idlefish.y.permission.PLUGIN` renamed, the project in `assets/project/`,
 a throwaway key); one APK per project of this directory (rhino/, node/, bun/). Every case prints one logcat line
 `P625 {"id", "kind", "detail"}` and the run ends with `P625 DONE`. The Node.js and Bun projects need the runtime plugin
 installed before the probe app (the template uses the plugins' packaged runtime permissions).
@@ -14,7 +14,7 @@ installed before the probe app (the template uses the plugins' packaged runtime 
 `--set p626` (P6.26, D55) probes the modules a packaged app can partly use instead, from partial/rhino, partial/node and
 partial/bun: alarms.system, the recordings of video / audio and the batch rename journal keep their own answers, the
 members that need 3-Chime Alarm, 3-Slate Studio, Batch Rename or 3-Stove Agent fail with PACKAGED_APP_UNAVAILABLE (Rhino's
-ai.agent included), the Node.js / Bun ai.agent goes to the installed AutoJs6 and never answers it. Its lines start with
+ai.agent included), the Node.js / Bun ai.agent goes to the installed Idlefish6 and never answers it. Its lines start with
 `P626`, its APKs are p626-<kind>.apk and `instrument --set p626` runs the host's device tests of those four modules.
 
 Subcommands:
@@ -38,14 +38,14 @@ docs/inrt-slim/ROADMAP.md P6.25 的设备探针: 打包应用里的宿主专用�
 gallery, terminal, yolo, installer 与 plugins.tools 的客户端. Rhino 脚本得到 ScriptModulePlaceholders 的占位 (P6.24); Node.js
 与 Bun 脚本走到宿主桥, 宿主桥对这些模块的每个调用都以 PACKAGED_APP_UNAVAILABLE 应答 (D65), 门面把状态查询映射成占位的返回值.
 结果不应取决于设备上是否装了这些模块的插件 (不装与装各跑一轮). 探针应用按 plugin-clients/plugin_clients_check.py 制作 P6.21 探针的
-方式由 inrt 模板 APK 生成 (改名模板对 `org.autojs.permission.PLUGIN` 的定义, 工程放进 `assets/project/`, 一次性密钥签名), 本目录的
+方式由 inrt 模板 APK 生成 (改名模板对 `com.taobao.idlefish.y.permission.PLUGIN` 的定义, 工程放进 `assets/project/`, 一次性密钥签名), 本目录的
 每个工程 (rhino/, node/, bun/) 一个 APK. 每个用例输出一行 logcat `P625 {"id", "kind", "detail"}`, 以 `P625 DONE` 结束.
 Node.js 与 Bun 工程要求先装运行时插件再装探针应用 (模板使用插件的打包运行时权限). instrument 子命令安装 app debug 包与其
 androidTest 包, 运行六个模块在宿主里已有的设备测试 (或 --class 指定的类), 每个测试一行 PASS / FAIL / SKIP, 最后一行是总结.
 
 `--set p626` (P6.26, D55) 改为探测打包应用中能部分使用的模块, 工程在 partial/rhino, partial/node 与 partial/bun: alarms.system,
 video / audio 的录制与批量重命名日志照常应答, 需要 3-Chime Alarm, 3-Slate Studio, Batch Rename 或 3-Stove Agent 的成员以
-PACKAGED_APP_UNAVAILABLE 失败 (含 Rhino 的 ai.agent), Node.js / Bun 的 ai.agent 交给已安装的 AutoJs6, 不会以它应答. 输出行以 `P626`
+PACKAGED_APP_UNAVAILABLE 失败 (含 Rhino 的 ai.agent), Node.js / Bun 的 ai.agent 交给已安装的 Idlefish6, 不会以它应答. 输出行以 `P626`
 开头, APK 为 p626-<kind>.apk, `instrument --set p626` 运行这四个模块在宿主里已有的设备测试.
 """
 from __future__ import annotations
@@ -66,7 +66,7 @@ PACKAGE = p621.PACKAGE
 KINDS = ("rhino", "node", "bun")
 KEY_PASS = "p625pass"
 CODE = re.compile(r"(^|_)PACKAGED_APP_UNAVAILABLE$")
-MESSAGES = ("only available in AutoJs6", "只在 AutoJs6 中可用")
+MESSAGES = ("only available in Idlefish6", "只在 Idlefish6 中可用")
 
 # The status queries keep answering (Rhino's placeholder values, the Node.js / Bun facade); every other case fails.
 # zh-CN: 状态查询照常应答 (Rhino 占位的返回值, Node.js / Bun 的门面); 其余用例都失败.
@@ -85,8 +85,8 @@ VALUES = {
 }
 
 # P6.26: the parts a packaged app keeps answer with their values or their own errors; Rhino's ai.agent.status reports the
-# detached link; the Node.js / Bun ai.agent is AutoJs6's; every other case fails with PACKAGED_APP_UNAVAILABLE.
-# zh-CN: P6.26: 打包应用保留的部分以其返回值或自身的错误应答; Rhino 的 ai.agent.status 报告未连接; Node.js / Bun 的 ai.agent 属于 AutoJs6;
+# detached link; the Node.js / Bun ai.agent is Idlefish6's; every other case fails with PACKAGED_APP_UNAVAILABLE.
+# zh-CN: P6.26: 打包应用保留的部分以其返回值或自身的错误应答; Rhino 的 ai.agent.status 报告未连接; Node.js / Bun 的 ai.agent 属于 Idlefish6;
 # 其余用例都以 PACKAGED_APP_UNAVAILABLE 失败.
 P626 = {
     "alarms.isAvailable": ("value", False),
@@ -194,7 +194,7 @@ def judge(expect, item):
         if not is_packaged(detail):
             return False, "no PACKAGED_APP_UNAVAILABLE code"
         if not has_message(message):
-            return False, "no 'only available in AutoJs6' message"
+            return False, "no 'only available in Idlefish6' message"
     if "isClass" in detail and detail["isClass"] is not True:
         return False, "not an instance of the module's error class (%s)" % detail["isClass"]
     return True, ""
@@ -309,25 +309,25 @@ def run_probe(args):
 # The host's device tests of the six modules (androidTestApp); the ones that need a plugin skip without it.
 # zh-CN: 六个模块在宿主里已有的设备测试 (androidTestApp); 需要插件的用例在没装插件时跳过.
 HOST_TESTS = [
-    "org.autojs.autojs.core.plugin.camera." + n for n in (
+    "com.taobao.idlefish.y.core.plugin.camera." + n for n in (
         "CameraFrameCopyDeviceTest", "CameraFrameTransportInstrumentedTest", "CameraPluginSessionDeviceTest",
         "CameraRequestBundleDeviceTest")
-] + ["org.autojs.autojs.core.plugin.gallery.GalleryScriptApiTest"] + [
-    "org.autojs.autojs.core.plugin.installer." + n for n in (
+] + ["com.taobao.idlefish.y.core.plugin.gallery.GalleryScriptApiTest"] + [
+    "com.taobao.idlefish.y.core.plugin.installer." + n for n in (
         "InstallerHostEntryDeviceTest", "InstallerSessionHandleDeviceTest", "InstallerSourceDeviceTest")
-] + ["org.autojs.autojs.runtime.api.modules.installer.InstallerScriptSmokeDeviceTest"] + [
-    "org.autojs.autojs.runtime.api.modules.terminal." + n for n in (
+] + ["com.taobao.idlefish.y.runtime.api.modules.installer.InstallerScriptSmokeDeviceTest"] + [
+    "com.taobao.idlefish.y.runtime.api.modules.terminal." + n for n in (
         "TerminalReleaseMatrixDeviceTest", "TerminalSamplesDeviceTest", "TerminalSamplesMissingPluginDeviceTest",
         "TerminalScriptSmokeDeviceTest")
 ] + [
-    "org.autojs.autojs.core.plugin.yolo." + n for n in (
+    "com.taobao.idlefish.y.core.plugin.yolo." + n for n in (
         "YoloProviderR5ConformanceAndroidTest", "YoloRealProviderR2AndroidTest", "YoloRealProviderR5DescriptorAndroidTest",
         "YoloRealProviderR5ResourceAndroidTest", "YoloRealProviderR6RecoveryAndroidTest")
-] + ["org.autojs.autojs.runtime.api.modules.yolo." + n for n in ("YoloRhinoR3AndroidTest", "YoloRhinoR4AndroidTest")] + [
-    "org.autojs.autojs.core.plugin.tool." + n for n in (
+] + ["com.taobao.idlefish.y.runtime.api.modules.yolo." + n for n in ("YoloRhinoR3AndroidTest", "YoloRhinoR4AndroidTest")] + [
+    "com.taobao.idlefish.y.core.plugin.tool." + n for n in (
         "PluginToolRegistryAndroidTest", "PluginToolsScriptApiTest", "ArchivePluginToolRoundTripTest",
         "ImageQuantPluginToolRoundTripTest", "OpenccPluginToolRoundTripTest", "YoloPluginToolRoundTripTest")
-] + ["org.autojs.autojs.engine.NodeBridgePluginToolsBridgeAndroidTest"]
+] + ["com.taobao.idlefish.y.engine.NodeBridgePluginToolsBridgeAndroidTest"]
 
 # P6.26: the host's device tests of batch rename, 3-Stove Agent and the recordings (androidTestApp, androidTest); the alarm
 # and media studio ones run from their plugin repositories (3-Chime Alarm .python/device_smoke.py --contract, 3-Slate
@@ -335,20 +335,20 @@ HOST_TESTS = [
 # zh-CN: P6.26: 批量重命名, 3-Stove Agent 与录制在宿主里已有的设备测试 (androidTestApp, androidTest); 闹钟与媒体工作室的设备测试在各自的插件仓库里
 # (3-Chime Alarm 的 .python/device_smoke.py --contract, 3-Slate Studio 的 .python/device_regression.py) 对 app debug 包运行.
 HOST_TESTS_P626 = [
-    "org.autojs.autojs.core.plugin.batchrename." + n for n in (
+    "com.taobao.idlefish.y.core.plugin.batchrename." + n for n in (
         "BatchRenameScriptApiTest", "BatchRenamePluginRoundTripTest", "BatchRenameExplorerFlowTest",
         "BatchRenameNewerHostPluginDeviceTest", "BatchRenameMetadataReaderDeviceTest", "BatchRenameMetadataSamplesDeviceTest",
         "BatchRenameRemovableStorageDeviceTest")
-] + ["org.autojs.autojs.ui.storage.BatchRenameHistoryActivityTest"] + [
-    "org.autojs.autojs.core.plugin.agent." + n for n in (
+] + ["com.taobao.idlefish.y.ui.storage.BatchRenameHistoryActivityTest"] + [
+    "com.taobao.idlefish.y.core.plugin.agent." + n for n in (
         "ThreeStoveAgentConnectionOwnerTest", "ThreeStoveAgentEntryDeviceTest", "ThreeStoveAgentGrantConformanceTest",
         "ThreeStoveAgentLinkControllerTest", "ThreeStoveAgentModelBrokerAndroidTest", "ThreeStoveAgentNativeProviderRoundTripTest",
         "ThreeStoveAgentPeerConformanceTest", "ThreeStoveAgentPluginRoundTripTest", "ThreeStoveAgentPublicApiTest")
 ] + [
-    "org.autojs.autojs.engine." + n for n in (
+    "com.taobao.idlefish.y.engine." + n for n in (
         "RuntimeAgentDeviceTest", "RuntimeAgentPackagedDeviceTest", "AgentDynamicScriptExecutionTest",
         "AgentRegisteredScriptExecutionTest", "RecordingAudioDeviceTest")
-] + ["org.autojs.autojs.core.record.RecordingKernelDeviceTest"]
+] + ["com.taobao.idlefish.y.core.record.RecordingKernelDeviceTest"]
 STATUS = {0: "PASS", -2: "FAIL", -1: "ERROR", -3: "SKIP", -4: "SKIP"}
 
 
@@ -415,7 +415,7 @@ def main(argv=None):
     p.add_argument("--apk", required=True)
     p.add_argument("--test-apk", required=True)
     p.add_argument("--set", choices=sorted(SETS), default="p625")
-    p.add_argument("--runner", default="org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner")
+    p.add_argument("--runner", default="com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner")
     p.add_argument("--class", dest="classes", action="append")
     p.add_argument("-e", "--extra", action="append", metavar="KEY=VALUE", help="runner argument (repeatable)")
     p.add_argument("--log")

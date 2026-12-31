@@ -13,7 +13,7 @@ The script
 
 Example:
     python tools/opencv-ocr/verify_packaged_ocr.py 968e9f18 --name p02-v5 \
-        --libs "Paddle OCR" --enable io.github.supermonster003.autojs6.plugin.paddleocr.v5 --run
+        --libs "Paddle OCR" --enable io.github.supermonster003.idlefish6.plugin.paddleocr.v5 --run
 """
 import argparse
 import hashlib
@@ -26,11 +26,11 @@ import subprocess
 import time
 import zipfile
 
-HOST_PACKAGE = "org.autojs.autojs6"
-TEST_RUNNER = "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
-TEST_CLASS = "org.autojs.autojs.apkbuilder.template.OpenCvOcrPackagingDeviceTest"
-SMOKE_PACKAGE = "org.autojs.autojs6.ocrpackagingsmoke"
-OPENCV_PACKAGE = "io.github.supermonster003.autojs6.plugin.opencv"
+HOST_PACKAGE = "com.taobao.idlefish.y"
+TEST_RUNNER = "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
+TEST_CLASS = "com.taobao.idlefish.y.apkbuilder.template.OpenCvOcrPackagingDeviceTest"
+SMOKE_PACKAGE = "com.taobao.idlefish.y.ocrpackagingsmoke"
+OPENCV_PACKAGE = "io.github.supermonster003.idlefish6.plugin.opencv"
 DEVICE_OUTPUT_DIR = f"/sdcard/Android/data/{HOST_PACKAGE}/files/ocr-packaging"
 RESULT_PATH = f"/sdcard/Android/data/{SMOKE_PACKAGE}/files/ocr-packaging-result.json"
 CV_SYMBOL = re.compile(r"\b_ZN?K?2cv")
@@ -135,7 +135,7 @@ def main():
         if args.abi:
             extras.append(("abi", args.abi))
         command = "am instrument -w -r -e class " + TEST_CLASS + "".join(
-            f" -e autojs.ocrPackaging.{key} {shlex.quote(value)}" for key, value in extras if value) + " " + TEST_RUNNER
+            f" -e idlefish.ocrPackaging.{key} {shlex.quote(value)}" for key, value in extras if value) + " " + TEST_RUNNER
         producer = device.shell(command, timeout=1800)
         (out / "producer.log").write_text(producer, encoding="utf-8")
         if "OK (1 test)" not in producer:

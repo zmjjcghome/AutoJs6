@@ -3,7 +3,7 @@
 This records the F.4 contract V2 and wide-component host integration on the
 `spike/compose-ui-p0` worktree. The original host working tree was not used as an
 input or changed. The implementation starts from host `8cba2ce0e3` (build 5321);
-the integrated host is AutoJs6 6.8.0 / build 5322. Final commit and artifact
+the integrated host is Idlefish6 6.8.0 / build 5322. Final commit and artifact
 identities are recorded when the complete stage gate finishes.
 
 ## Implementation
@@ -124,7 +124,7 @@ no version escape hatch or dependency-lock change was introduced.
 
 ## Host gate and targeted fixture retests
 
-The earlier signed `autojs6-plugin-compose-ui-v1.1.0-d4f266d2.apk` completed the
+The earlier signed `idlefish6-plugin-compose-ui-v1.1.0-d4f266d2.apk` completed the
 original 27-case matrices on both owned AVDs: seven F.4 cases, six F.2 interop
 cases, six F.3 dialog cases and eight existing floaty cases. API 24 took 67.494 s
 and API 35 took 71.770 s. Adding the two legacy raw/resizable container cases
@@ -132,7 +132,7 @@ expanded the matrix to 29 scenarios. The first expanded API 35 run passed all 29
 in 84.812 s; the API 24 run exposed the IME fixture condition documented above.
 
 The subsequent host runs under AGP 9.4.1 used the signed renderer
-`autojs6-plugin-compose-ui-v1.1.0-02a4b368.apk`. They passed the stronger IME check
+`idlefish6-plugin-compose-ui-v1.1.0-02a4b368.apk`. They passed the stronger IME check
 on both APIs but exposed two other fixture issues: a legacy raw-window focus call
 on the script thread on API 35, and a single 100 ms size sample taken before native
 layout completed on API 24. The legacy focus request now runs inside the same

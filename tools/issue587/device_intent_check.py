@@ -32,8 +32,8 @@ import sys
 import tempfile
 import time
 
-PACKAGE = "org.autojs.autojs6"
-RUN_ACTIVITY = PACKAGE + "/org.autojs.autojs.external.open.RunIntentActivity"
+PACKAGE = "com.taobao.idlefish.y"
+RUN_ACTIVITY = PACKAGE + "/com.taobao.idlefish.y.external.open.RunIntentActivity"
 REMOTE_DIR = "/sdcard/Download/issue587"
 RECEIPT_DIR = f"/sdcard/Android/data/{PACKAGE}/files"
 UIN = 123456

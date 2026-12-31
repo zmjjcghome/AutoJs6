@@ -1,6 +1,6 @@
 # YOLO Plugin Protocol V1
 
-本文定义 AutoJs6 与独立 YOLO provider APK 之间的 detect-only V1 边界。
+本文定义 Idlefish6 与独立 YOLO provider APK 之间的 detect-only V1 边界。
 `plugin-api:yolo-api` 的 AIDL、codec 和 validation 源码是规范；本文用于解释生命周期、
 所有权和部署约束。R0 只部署协议源码，不声明 Android、Binder、NCNN 或设备可用。
 
@@ -11,8 +11,8 @@
 | `plugin-api:common-plugin-api` | 独立 INFO metadata service 使用的现有插件中心契约 |
 | `plugin-api:protocol-wire-api` | 有版本、有界、可演进的 TaggedWire envelope |
 | `plugin-api:yolo-api` | YOLO AIDL、消息、codec、validation 和 session lifecycle policy |
-| AutoJs6 Host（R2） | 授权、exact-component 选择、PFD、session lease、JS 结果转换 |
-| `AutoJs6-Plugin-Yolo-NCNN`（R1） | 模型验证、预处理、NCNN、decode/NMS、native resource |
+| Idlefish6 Host（R2） | 授权、exact-component 选择、PFD、session lease、JS 结果转换 |
+| `Idlefish6-Plugin-Yolo-NCNN`（R1） | 模型验证、预处理、NCNN、decode/NMS、native resource |
 
 主 APK 不包含 NCNN、模型或 provider native 库。Provider 不接收主程序文件路径，
 也不需要共享存储权限。
@@ -42,12 +42,12 @@ IYoloCallback
 
 YOLO runtime service 的 provider identity、执行能力、请求和回调全部使用 TaggedWire；
 不接收远端 `Bundle extras`、任意实现类 Parcelable 或 Binder 内大对象。独立的
-`org.autojs.plugin.INFO` service 继续使用现有插件中心 metadata 契约，但它不参与
+`com.taobao.idlefish.y.plugin.INFO` service 继续使用现有插件中心 metadata 契约，但它不参与
 YOLO session dispatch。
 
 Provider-info wire message 至少声明：
 
-- provider ID，例如 `autojs6-yolo-ncnn`；
+- provider ID，例如 `idlefish6-yolo-ncnn`；
 - display name、author、version name/code；
 - backend/provider variant，例如 `ncnn`，不表示模型版本；
 - 可选的 Host version 范围；
@@ -174,14 +174,14 @@ Provider 内部负责 resize、letterbox、decode、NMS 和逆变换。回调中
 - confidence 必须为有限的 `[0,1]` 数值；
 - detection 数量不得超过 request、provider 和协议三者的最小上限。
 
-这使脚本结果可直接用于 AutoJs6 的 click/swipe 坐标，无需了解 640x640 letterbox。
+这使脚本结果可直接用于 Idlefish6 的 click/swipe 坐标，无需了解 640x640 letterbox。
 
 ## 发现、授权与失败关闭
 
-- Discovery 使用 `org.autojs.plugin.YOLO` action。
+- Discovery 使用 `com.taobao.idlefish.y.plugin.YOLO` action。
 - 实际连接必须是 actionless exact-component bind；Service `onBind()` 不得因
   `intent.action == null` 返回 null。
-- Binder Service 必须使用 `org.autojs.permission.PLUGIN`，并运行在独立 provider
+- Binder Service 必须使用 `com.taobao.idlefish.y.permission.PLUGIN`，并运行在独立 provider
   进程。插件还应提供现有插件中心可见的 INFO service。
 - 安装不等于启用。R2 Host 运行时必须把 YOLO 选择默认设为关闭，并要求已授权 provider；
   唯一的自动启用来源是插件中心对宿主同证书 (OFFICIAL) provider 全新安装写入的显式
@@ -194,7 +194,7 @@ Provider 内部负责 resize、letterbox、decode、NMS 和逆变换。回调中
 ## R0 非目标
 
 - 没有 NCNN/JNI/CMake/model binary。
-- 没有 AutoJs6 Host、Rhino API、插件中心或 Manifest query 改动。
+- 没有 Idlefish6 Host、Rhino API、插件中心或 Manifest query 改动。
 - 没有 Binder、PFD、APK、native 或设备验收。
 - 没有 Segment/Pose/OBB/tracking、Vulkan、32 位 ABI、ring buffer 或 INRT。
 

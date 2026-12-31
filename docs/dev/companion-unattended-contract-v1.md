@@ -1,21 +1,21 @@
 # 伴生包无人值守契约 v1 (companion-unattended-contract-v1)
 
-本文是 [ROADMAP.md](../companion/ROADMAP.md) 附录 G 契约草案的正式版 (P6.2), 规定 PC 经 adb 在设备上应用伴生包 (`.aj6pack`, 格式见 [pack-format-v1.md](../companion/pack-format-v1.md)) 的入口: 授权名, 门控, 四个方法的参数与应答, 结果码, 文件进入 inbox 的两条路线, 任务记录与结果 JSON. 读取方是命令行 `autojs6-companion deploy` (P7.5) 与设备检查脚本 `tools/companion/device_unattended_check.py` (P6.5).
+本文是 [ROADMAP.md](../companion/ROADMAP.md) 附录 G 契约草案的正式版 (P6.2), 规定 PC 经 adb 在设备上应用伴生包 (`.aj6pack`, 格式见 [pack-format-v1.md](../companion/pack-format-v1.md)) 的入口: 授权名, 门控, 四个方法的参数与应答, 结果码, 文件进入 inbox 的两条路线, 任务记录与结果 JSON. 读取方是命令行 `idlefish6-companion deploy` (P7.5) 与设备检查脚本 `tools/companion/device_unattended_check.py` (P6.5).
 
-- 源码路径相对 `app/src/main/java/org/autojs/autojs/`: provider 在 `external/companion/CompanionPackProvider.kt`; 执行器在 `core/companion/unattended/`: `CompanionUnattendedContract.kt` (常量, 结果码, 参数校验, JSON 写法), `CompanionUnattended.kt` (四个方法与任务运行), `CompanionUnattendedSteps.kt` (应用引擎各步骤的无界面实现), `CompanionUnattendedTasks.kt` (任务记录), `CompanionUnattendedReport.kt` (结果 JSON). 单测在 `app/src/test/java/org/autojs/autojs/core/companion/unattended/`.
+- 源码路径相对 `app/src/main/java/com/taobao/idlefish/y/`: provider 在 `external/companion/CompanionPackProvider.kt`; 执行器在 `core/companion/unattended/`: `CompanionUnattendedContract.kt` (常量, 结果码, 参数校验, JSON 写法), `CompanionUnattended.kt` (四个方法与任务运行), `CompanionUnattendedSteps.kt` (应用引擎各步骤的无界面实现), `CompanionUnattendedTasks.kt` (任务记录), `CompanionUnattendedReport.kt` (结果 JSON). 单测在 `app/src/test/java/com/taobao/idlefish/y/core/companion/unattended/`.
 - 决策编号 (D / T / Q / R) 见 ROADMAP. 本文定稿 T13 (按 Q26 改为两条写入路线), T26, 以及派生决策 T32 - T35.
 - 版本规则: 契约版本 `contract` 为 1. v1 之内只增不改: 可以新增应答字段, 结果码与阶段名, 客户端忽略不认识的字段, 把不认识的结果码当作失败. 字段改名, 删除或含义改变时升到 v2. 新增的 extra 由 `info` 的 `features` 声明 (T44): 旧宿主会以 `BAD_ARGUMENT` 拒绝不认识的 extra, 客户端用之前先查 `features`.
 
 ## 1. 入口与门控 (R2, T32)
 
-- 授权名 `<宿主包名>.companion`, 官方宿主为 `org.autojs.autojs6.companion`. provider 只声明在 app 风味的清单 (`app/src/app/AndroidManifest.xml`, `app/src/appTarget37/AndroidManifest.xml`), 打包应用 (inrt) 没有这个入口 (T32).
+- 授权名 `<宿主包名>.companion`, 官方宿主为 `com.taobao.idlefish.y.companion`. provider 只声明在 app 风味的清单 (`app/src/app/AndroidManifest.xml`, `app/src/appTarget37/AndroidManifest.xml`), 打包应用 (inrt) 没有这个入口 (T32).
 - provider 导出且不设权限; 门控在代码里: `call()` 与 `openFile()` 只接受 `Binder.getCallingUid()` 为 2000 (shell) 或 0 (root) 的调用, 其他调用方 (包括宿主自己与任何应用) 一律抛 `SecurityException`. `query` / `insert` / `update` / `delete` / `getType` 什么都不做.
 - 宿主未运行, 被 `am force-stop` 停止, 或全新安装后从未启动 (`stopped=true`) 时, 一次 `content call` 就会把它拉起并清除 stopped 状态 (P6.1 (b), 模拟器 API 24 / 30 / 35 实测), 客户端不需要先启动宿主. 全新安装后的首次启动较慢: 负载高时可能超过系统等待 provider 发布的时限 (约 10 s, 系统日志 `timeout publishing content providers`, 宿主进程被结束, `content call` 输出异常文字); 客户端对 `info` 的这类失败重试 (推荐 3 次, 间隔 2 s), 第二次启动已不受影响.
 
 ## 2. 调用形式与应答 (T26)
 
 ```
-adb shell content call --uri content://org.autojs.autojs6.companion --method <方法> [--arg <值>] [--extra <键>:<类型>:<值> ...]
+adb shell content call --uri content://com.taobao.idlefish.y.companion --method <方法> [--arg <值>] [--extra <键>:<类型>:<值> ...]
 ```
 
 - 应答是只有一个键 `json` 的 Bundle, adb 打印为一行 `Result: Bundle[{json=<JSON>}]`. 客户端去掉前缀 `Result: Bundle[{json=` 与末尾的 `}]` 后整体按 JSON 解析, 不按 `, ` 拆分 Bundle.
@@ -39,7 +39,7 @@ adb shell content call --uri content://org.autojs.autojs6.companion --method <�
 | `PASSWORD_FILE_MISSING` | false | apply | `passwordFile` 指定的文件不在 inbox 中 |
 | `PASSWORD_EMPTY` | false | apply | 口令文件为空 (去掉末尾换行后) |
 | `PASSWORD_WRONG` | false | 任务的 `code` | 口令打不开归档中需要口令的加密部分; 任务在做任何修改之前结束 (T34) |
-| `INTERRUPTED` | false | 任务的 `code` | 任务运行中宿主进程结束 (被系统回收, force-stop, 崩溃); `detail` 为 `The process of AutoJs6 ended during <阶段>`. 已完成的部分保留, 客户端可以重新推送并 apply |
+| `INTERRUPTED` | false | 任务的 `code` | 任务运行中宿主进程结束 (被系统回收, force-stop, 崩溃); `detail` 为 `The process of Idlefish6 ended during <阶段>`. 已完成的部分保留, 客户端可以重新推送并 apply |
 | `CANCELLED` | false | 任务的 `code` | 任务因 `cancel` 停在两部分之间 (已完成的部分保留) |
 | `INTERNAL_ERROR` | false | 全部; 任务的 `code` | 宿主内部错误, `detail` 为阶段与异常类名 (不含消息文字, 以免带出路径之外的内容) |
 
@@ -172,7 +172,7 @@ adb shell content call --uri content://org.autojs.autojs6.companion --method <�
 
 ### 9.1 权限预授对照 (T17, P8.2 实测定稿)
 
-入口只读取权限 (5.2.2), 预授由客户端经 `adb shell` 完成. `<pkg>` 为宿主包名, 监听服务为 `org.autojs.autojs.core.notification.NotificationListenerService`, 无障碍服务为 `org.autojs.autojs.core.accessibility.AccessibilityServiceUsher`. 实测 (2026-11-16, 证据 `docs/companion/evidence/P8-devices-2026-11-16.md`): G = 授予后设备读数 (`appops get`, `dumpsys package`, `dumpsys deviceidle whitelist`, `settings get secure`) 与宿主自己的读取都为已授予; N = 该 API 级别不需要; D = 没有 adb 途径, 客户端列为 "需在设备上操作".
+入口只读取权限 (5.2.2), 预授由客户端经 `adb shell` 完成. `<pkg>` 为宿主包名, 监听服务为 `com.taobao.idlefish.y.core.notification.NotificationListenerService`, 无障碍服务为 `com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher`. 实测 (2026-11-16, 证据 `docs/companion/evidence/P8-devices-2026-11-16.md`): G = 授予后设备读数 (`appops get`, `dumpsys package`, `dumpsys deviceidle whitelist`, `settings get secure`) 与宿主自己的读取都为已授予; N = 该 API 级别不需要; D = 没有 adb 途径, 客户端列为 "需在设备上操作".
 
 | 条目 | 命令 | API 24 模拟器 | API 25 Sony | API 31 Sony | API 33 MIUI 14 | API 35 模拟器 | API 35 HyperOS 2 | API 35 ColorOS 15 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

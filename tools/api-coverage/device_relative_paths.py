@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Relative paths of the bridged file members on a device (AutoJs6 api-coverage Q120 (b)): files.toFile, files.open and zip
+"""Relative paths of the bridged file members on a device (Idlefish6 api-coverage Q120 (b)): files.toFile, files.open and zip
 run in the host process and take relative paths against the script's source directory, in a Node project and in a Bun
 script, main thread and Worker. Each run pushes a script next to data.txt in an empty directory on shared storage, so
 that the file exists only there: the private working directory of the runtime has no such path for the host. Bun also
@@ -86,15 +86,15 @@ const AJ6_RUN = 'RUN', D = 'DIR';
 EMIT
 BODY
 const {Worker} = require('node:worker_threads');
-const cwd = () => require('autojs6:engines').myEngine().hostCwd;
+const cwd = () => require('idlefish6:engines').myEngine().hostCwd;
 (async () => {
-    const [files, zip, java] = [require('autojs6:files'), require('autojs6:zip'), require('autojs6:java')];
+    const [files, zip, java] = [require('idlefish6:files'), require('idlefish6:zip'), require('idlefish6:java')];
     aj6Emit(AJ6_RUN, 0, await aj6Checks(files, zip, java, D, cwd));
     aj6Emit(AJ6_RUN, 1, await new Promise((resolve, reject) => {
         const worker = new Worker(`
 const {parentPort} = require('node:worker_threads');
 const aj6Checks = ${aj6Checks};
-aj6Checks(require('autojs6:files'), require('autojs6:zip'), require('autojs6:java'), ${JSON.stringify(D)}, ${cwd})
+aj6Checks(require('idlefish6:files'), require('idlefish6:zip'), require('idlefish6:java'), ${JSON.stringify(D)}, ${cwd})
     .then(value => parentPort.postMessage(value), e => parentPort.postMessage({error: String(e && e.stack || e)}));
 `, {eval: true});
         worker.on('message', resolve);
@@ -109,14 +109,14 @@ const AJ6_RUN = 'RUN', D = 'DIR';
 EMIT
 BODY
 (async () => {
-    const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+    const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
     const host = await createHostClient();
     aj6Emit(AJ6_RUN, 0, await aj6Checks(host.files, host.zip, host.java, D, () => D));
     const worker = new Worker(URL.createObjectURL(new Blob([`
 BODY_TEXT
 self.onmessage = async () => {
     try {
-        const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+        const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
         const host = await createHostClient();
         postMessage(await aj6Checks(host.files, host.zip, host.java, 'DIR', () => 'DIR'));
     } catch (e) {

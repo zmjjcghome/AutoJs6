@@ -40,7 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import apk_size_report  # noqa: E402
 
-SCHEMA = "autojs.inrt-size-baseline/v1"
+SCHEMA = "idlefish.inrt-size-baseline/v1"
 MIB = 1024 * 1024
 KIB = 1024
 
@@ -63,7 +63,7 @@ HOST_LOCALES = ("en", "zh", "zh-HK", "zh-TW", "ja", "ko", "fr", "es", "ru", "ar"
 # Rows of the DEX ownership table (raw bytes attributed by apkanalyzer), same as research-02.
 # zh-CN: DEX 归属表的行 (apkanalyzer 归属的原始字节), 与 research-02 相同.
 DEX_ROWS = (
-    "org.autojs.autojs", "com.android.tools.r8", "androidx", "kotlin", "kotlin.reflect", "org.autojs.plugin",
+    "com.taobao.idlefish.y", "com.android.tools.r8", "androidx", "kotlin", "kotlin.reflect", "com.taobao.idlefish.y.plugin",
     "org.mozilla", "com.google.android.material", "io.reactivex", "kotlinx", "com.legacy.android.dx", "org.joda",
 )
 GROUP_ROWS = (

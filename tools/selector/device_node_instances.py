@@ -1,5 +1,5 @@
 """AccessibilityNodeInfo instances across a selector loop on a device (ROADMAP selector P5.1, red line 2): on the main
-screen of AutoJs6, runs rounds of the queries of this theme (find / findOnce with the refresh on hit / prefer / the id
+screen of Idlefish6, runs rounds of the queries of this theme (find / findOnce with the refresh on hit / prefer / the id
 fast path / findOne polling / pickup with a compass and a result type / children / parent / a string selector) and counts
 the reachable AccessibilityNodeInfo instances through dalvik.system.VMDebug (the memory gate's measure,
 tools/memory/README.md: GC first, reachable instances only) at the start, after the warm-up rounds, half-way and at the
@@ -8,7 +8,7 @@ framework pools recycled nodes per process and the AccessibilityCache refills wi
 hundreds per run. Prints the counts and the rounds only (no node text).
 
 Usage: py -3.12 -I tools/selector/device_node_instances.py -s SERIAL [--warmup 20] [--rounds 300] [--limit 50]
-Needs the accessibility service of AutoJs6 running; VMDebug's counts are a hidden API (available to the host on API
+Needs the accessibility service of Idlefish6 running; VMDebug's counts are a hidden API (available to the host on API
 24 / 28, -1 where not); no taps (the screen is switched with am start).
 """
 import argparse
@@ -78,7 +78,7 @@ def main():
     info = d.device_info(args.serial)
     print(f"device {info['model']} API {info['sdk']} versionCode {info['versionCode']} (build {info['build']})")
     if not d.a11y_enabled(args.serial):
-        sys.exit("the accessibility service of AutoJs6 is not enabled")
+        sys.exit("the accessibility service of Idlefish6 is not enabled")
     d.WORK.mkdir(exist_ok=True)
     (d.WORK / "aj6sel_nodes_src.js").write_text(SCRIPT, encoding="utf-8")
     d.screen_main(args.serial)
@@ -93,7 +93,7 @@ def main():
         sys.exit(1)
     on_screen = res.get("foreground") == d.PACKAGE
     print(f"rounds {res['warmup']} + {res['rounds']} in {res['elapsedMs']} ms, nodes seen {res['nodes']}, misses {res['misses']}, "
-          f"foreground {'AutoJs6' if on_screen else 'other'}")
+          f"foreground {'Idlefish6' if on_screen else 'other'}")
     counts = [res.get(k) for k in ("start", "warm", "mid", "end")]
     print("AccessibilityNodeInfo start / warm-up end / half-way / end: " + " / ".join(str(c) for c in counts))
     if res.get("vmdebugError") or -1 in counts:

@@ -208,7 +208,7 @@ var CASES = [
         ['model.json', 'model.ncnn.param', 'model.ncnn.bin'].forEach(function (name) {
             files.write(new java.io.File(model, name).getAbsolutePath(), name === 'model.json' ? '{}' : 'p621');
         });
-        return yolo.load(model.getAbsolutePath(), { component: 'io.github.supermonster003.autojs6.plugin.yolo.ncnn/.provider.YoloProviderService' });
+        return yolo.load(model.getAbsolutePath(), { component: 'io.github.supermonster003.idlefish6.plugin.yolo.ncnn/.provider.YoloProviderService' });
     }],
 
     ['quickjs.execScript', function () { return engineOutcome('p621-quickjs', function () { engines.execScript('p621-quickjs', '"quickjs";\nconsole.log("p621 quickjs");\n'); }); }],

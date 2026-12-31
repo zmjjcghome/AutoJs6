@@ -44,9 +44,9 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
-A11Y_SERVICE = f'{PKG}/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
+A11Y_SERVICE = f'{PKG}/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher'
 PLAY_STORE = 'com.android.vending'
 FILES = f'/data/user/0/{PKG}/files'
 PREFIX = 'f680p20_'
@@ -134,11 +134,11 @@ def pid_of(serial, name):
 def launcher_activity(serial):
     out = shell(serial, f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}')
     lines = [line.strip() for line in out.splitlines() if line.strip().startswith(f'{PKG}/') and 'leakcanary' not in line]
-    return lines[0] if lines else f'{PKG}/org.autojs.autojs.ui.main.MainActivity'
+    return lines[0] if lines else f'{PKG}/com.taobao.idlefish.y.ui.main.MainActivity'
 
 
 def a11y_bound(serial):
-    return 'label=AutoJs6' in shell(serial, 'dumpsys accessibility | grep -i "Bound services"')
+    return 'label=Idlefish6' in shell(serial, 'dumpsys accessibility | grep -i "Bound services"')
 
 
 def resumed_activity(serial):

@@ -1,5 +1,5 @@
 {
- "schema": "autojs6-pending-baseline-v1",
+ "schema": "idlefish6-pending-baseline-v1",
  "dataSource": "ksp",
  "note": "Pending cells allowed by check.py --matrix (roadmap Q40 (a)): a pending cell missing here fails, and so does a listed cell that is no longer pending; shrink with check.py --write-pending-baseline, add only with --allow-new-pending and a pending decision on the api-coverage board, named in decisions (--pending-decision).",
  "decisions": [

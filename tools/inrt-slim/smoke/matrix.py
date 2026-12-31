@@ -65,8 +65,8 @@ COMBOS = {
     "dex": ['libs=["Runtime DEX Compilation"]'],
     "minimal": SERVICES_OFF + ['locales=["en"]'],
 }
-STORAGE_PACKAGE = "org.autojs.autojs6.inrtslim.storage"
-PACKAGES = {"smoke": "org.autojs.autojs6.inrtslim.smoke", "minimal": "org.autojs.autojs6.inrtslim.minimal"}
+STORAGE_PACKAGE = "com.taobao.idlefish.y.inrtslim.storage"
+PACKAGES = {"smoke": "com.taobao.idlefish.y.inrtslim.smoke", "minimal": "com.taobao.idlefish.y.inrtslim.minimal"}
 STRICT = ["--packaged-short-forms", "--layout-inspection", "--compile-support", "--jvm-source", "--packaged-unavailable"]
 
 

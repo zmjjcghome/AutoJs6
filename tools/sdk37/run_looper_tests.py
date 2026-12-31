@@ -23,8 +23,8 @@ def main():
         parser.error('--soak-ms must be between 1000 and 300000')
     args.output.mkdir(parents=True, exist_ok=False)
     prefix = [args.adb, '-s', args.serial]
-    package = 'org.autojs.autojs6'
-    service = package + '/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher'
+    package = 'com.taobao.idlefish.y'
+    service = package + '/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher'
 
     def adb(*command, check=True):
         return subprocess.run(prefix + list(command), capture_output=True, text=True,
@@ -42,10 +42,10 @@ def main():
     original = adb('shell', 'settings', 'get', 'secure', 'enabled_accessibility_services').strip()
     services = '' if original == 'null' else original
     if service not in services.split(':'):
-        raise SystemExit('Enable AutoJs6 accessibility on this emulator before running the probes')
+        raise SystemExit('Enable Idlefish6 accessibility on this emulator before running the probes')
     command = prefix + ['shell', 'am', 'instrument', '-w', '-r', '-e', 'class',
-                        'org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest,'
-                        'org.autojs.autojs.core.looper.ScriptLooperCompatibilityDeviceTest',
+                        'com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest,'
+                        'com.taobao.idlefish.y.core.looper.ScriptLooperCompatibilityDeviceTest',
                         '-e', 'sdk37.clearInterrupt', args.clear_interrupt,
                         '-e', 'sdk37.poolStarts', args.pool_starts,
                         '-e', 'sdk37.soakMillis', str(args.soak_ms),
@@ -69,7 +69,7 @@ def main():
             deadline = time.monotonic() + 30
             while process.poll() is None and time.monotonic() < deadline:
                 if 'INSTRUMENTATION_STATUS_CODE: 1' in log_path.read_text(encoding='utf-8'):
-                    # Instrumentation restarts the app process. Rebind only AutoJs6 after
+                    # Instrumentation restarts the app process. Rebind only Idlefish6 after
                     # it starts; retain every other enabled service and restore in finally.
                     try:
                         set_services(':'.join(item for item in services.split(':') if item != service))

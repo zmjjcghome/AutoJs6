@@ -52,7 +52,7 @@ MLKit-Barcode 声明 INTERNET 只是为了从合并 manifest 里去掉它, 扫�
 
 ### 3.5 其它
 
-- 官方索引 `AutoJs6-Official-Plugins-Index` (`df2eb35`): 生成器 `tools/generate_official_plugin_index.py` 与 `plugins.official.generated.json` 都没有任何 SDK 字段, P4 的 "无 targetSdk 字段假设" 成立.
+- 官方索引 `Idlefish6-Official-Plugins-Index` (`df2eb35`): 生成器 `tools/generate_official_plugin_index.py` 与 `plugins.official.generated.json` 都没有任何 SDK 字段, P4 的 "无 targetSdk 字段假设" 成立.
 - 磁盘: 删除 `build/sdk37-p0-p1` (3.0 GB, P0 / P1 的 APK / AVD 日志副本, 证据文档已摘录) 后 D: 剩 40 GB; 其余 `build/sdk37-*` 目录 (p33 1.4 GB, p24 0.9 GB, p212-followup 0.9 GB, inrt-storage 0.7 GB, p27 0.6 GB 等) 同属可再生的历史产物, 需要空间时可一并删除.
 - 上批 chain 脚本的 `--readme-keys` 在 target 步骤重复传入时因 "nothing to change" 失败 (设计如此: 无变化视为键错); README 已说明只在改变对应级别的那一步传键 (`1380c56e7`).
 

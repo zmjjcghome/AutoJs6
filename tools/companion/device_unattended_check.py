@@ -3,11 +3,11 @@
 Usage: py -3.12 -I -u tools/companion/device_unattended_check.py -s SERIAL --work DIR COMMAND [options]
 
 Everything goes through adb, as the command line of P7b will: the entry is `adb shell content call --uri
-content://org.autojs.autojs6.companion --method info|apply|status|cancel` (docs/dev/companion-unattended-contract-v1.md),
+content://com.taobao.idlefish.y.companion --method info|apply|status|cancel` (docs/dev/companion-unattended-contract-v1.md),
 the files reach the inbox with `adb exec-in content write` where the content tool has `write` (Android 11 and later),
 else with `adb push` to the inbox `info` names. Nothing is ever tapped on the device. A few states adb cannot see (the
 plugin center switches, the first welcome, the operation "Undo last import" undoes) are read by
-device/unattended_flow.js, run by AutoJs6 itself (RunIntentActivity).
+device/unattended_flow.js, run by Idlefish6 itself (RunIntentActivity).
 
   source --host-apk APK --plugin-apk APK[,APK...] [--disable PKG[,PKG]]
         an emulator becomes the source device: the host and the plugins are installed, the settings seeded and the
@@ -18,7 +18,7 @@ device/unattended_flow.js, run by AutoJs6 itself (RunIntentActivity).
   platform [--fresh-apk APK] [--a11y-restore]
         P6.1: (b) with --fresh-apk (emulators only) the host is uninstalled and installed again, never started; without
         it (a real device) the host is force-stopped. Then `info` must start it and clear the stopped state. (a) the
-        caller uid of `info` is 2000, 0 through `su` where there is one; an app (a script AutoJs6 runs) is refused.
+        caller uid of `info` is 2000, 0 through `su` where there is one; an app (a script Idlefish6 runs) is refused.
         (c) both ways into the inbox (`content write`, `adb push`) where the device offers them: a small pack and a
         password file are written, `apply` reads them and deletes them. --a11y-restore puts the accessibility services
         back after the force-stop (it clears them).
@@ -43,7 +43,7 @@ device/unattended_flow.js, run by AutoJs6 itself (RunIntentActivity).
 Each check prints PASS / FAIL with key numbers; the exit code is 1 when one failed. No setting value, token or
 password is printed (R4). Uninstalling and granting with appops are used on emulators only (-s emulator-*).
 zh-CN: 伴生包无人值守入口的设备检查 (ROADMAP P6.1 - P6.5). 全部经 adb 完成, 不代点任何界面; adb 看不到的状态 (插件中心开关, 首次欢迎, 可撤销的操作)
-由 AutoJs6 运行 device/unattended_flow.js 读取. 不打印设置值, 令牌与口令 (R4). 卸载与 appops 授权只用于模拟器.
+由 Idlefish6 运行 device/unattended_flow.js 读取. 不打印设置值, 令牌与口令 (R4). 卸载与 appops 授权只用于模拟器.
 """
 import argparse
 import json
@@ -59,15 +59,15 @@ import zipfile
 HERE = pathlib.Path(__file__).resolve().parent
 TOOLS = HERE.parent
 
-HOST = 'org.autojs.autojs6'
+HOST = 'com.taobao.idlefish.y'
 AUTHORITY = HOST + '.companion'
 URI = 'content://' + AUTHORITY
-RUN_ACTIVITY = 'org.autojs.autojs.external.open.RunIntentActivity'
+RUN_ACTIVITY = 'com.taobao.idlefish.y.external.open.RunIntentActivity'
 DEVICE_DIR = '/sdcard/Download/aj6-companion-p6'
 RESULT_DIR = 'files/companion-p6'
 PRIVATE_INBOX = 'no_backup/companion/inbox'
 TASK_DIR = 'files/companion/unattended'
-PREFIX = 'io.github.supermonster003.autojs6.plugin.'
+PREFIX = 'io.github.supermonster003.idlefish6.plugin.'
 FULL_PACK = 'p3c-sample.aj6pack'
 SLIM_NAME = 'p6-slim.aj6pack'
 PASSWORD_NAME = 'p6-password.txt'
@@ -242,7 +242,7 @@ def grant_storage(serial):
 
 
 def run_js(serial, work, phase, wait=180, **params):
-    """Runs device/unattended_flow.js for [phase] in AutoJs6 (in front first); its result (dict) or None."""
+    """Runs device/unattended_flow.js for [phase] in Idlefish6 (in front first); its result (dict) or None."""
     params['phase'] = phase
     source = 'var AJ6 = %s;\n' % json.dumps(params) + (HERE / 'device' / 'unattended_flow.js').read_text(encoding='utf-8')
     local = pathlib.Path(work) / ('p6-%s-%s.js' % (phase, serial.replace(':', '_')))  # one per device: runs may overlap
@@ -620,7 +620,7 @@ def cmd_deploy(args):
 
 
 def app_language_default(serial, differs):
-    """Android 13 and later: after an import that applies the app language, AutoJs6 stores the language key with its
+    """Android 13 and later: after an import that applies the app language, Idlefish6 stores the language key with its
     default `auto` although the source (Android 12 or earlier) never stored it; the same setting, not a difference.
     zh-CN: Android 13 起, 应用语言的导入生效后宿主会写入默认值 auto, 源设备 (Android 12 及更早) 从未写入该键; 设置相同, 不算差异."""
     key = 'appearance/default:key_$_app_language (only after)'
@@ -650,8 +650,8 @@ def cmd_verify(args):
         sub = pathlib.Path(tmp)
         (sub / 'digests-source.json').write_text(json.dumps({'digests': digests, 'categories': settings['categories'], 'plugins': settings['plugins']}), encoding='utf-8')
         (sub / 'password.txt').write_text(password(work), encoding='utf-8')
-        # p3c runs its script without bringing AutoJs6 to the front first; a host left in the background after the apply
-        # is frozen on Android 14 and later. zh-CN: p3c 运行脚本前不会把 AutoJs6 切到前台; 应用之后留在后台的宿主在 Android 14 起会被冻结.
+        # p3c runs its script without bringing Idlefish6 to the front first; a host left in the background after the apply
+        # is frozen on Android 14 and later. zh-CN: p3c 运行脚本前不会把 Idlefish6 切到前台; 应用之后留在后台的宿主在 Android 14 起会被冻结.
         start_host(serial)
         time.sleep(2)
         p3c(serial, sub, 'compare', exempt=lambda differs: app_language_default(serial, differs))
@@ -669,7 +669,7 @@ def cmd_verify(args):
 
 def cmd_undo(args):
     serial, work = args.serial, pathlib.Path(args.work)
-    start_host(serial)  # the script of the settings tool runs in AutoJs6: in front first (see cmd_verify)
+    start_host(serial)  # the script of the settings tool runs in Idlefish6: in front first (see cmd_verify)
     time.sleep(2)
     r = subprocess.run([sys.executable, '-I', '-u', str(TOOLS / 'settings' / 'device_plugin_transfer_check.py'), '-s', serial, 'undo'],
                        capture_output=True, text=True, encoding='utf-8', errors='replace')

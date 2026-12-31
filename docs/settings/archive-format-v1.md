@@ -1,9 +1,9 @@
 # 设置归档格式 v1 (archive-format-v1)
 
-本文是 [ROADMAP.md](ROADMAP.md) 附录 B 的正式版 (P14.2), 规定设置归档 (`format` 为 `autojs6-settings`, `formatVersion` 为 1) 的文件命名与 zip 结构, `manifest.json` 与各分类文件的字段, 敏感分类的加密信封, 数据分类与插件目录, 导入规则, 读取方错误码, 以及校验工具 `tools/settings/archive_inspect.py`. 内容按 2026-10-22 工作区代码核对, 与附录 B 草案不同之处以本文为准.
+本文是 [ROADMAP.md](ROADMAP.md) 附录 B 的正式版 (P14.2), 规定设置归档 (`format` 为 `idlefish6-settings`, `formatVersion` 为 1) 的文件命名与 zip 结构, `manifest.json` 与各分类文件的字段, 敏感分类的加密信封, 数据分类与插件目录, 导入规则, 读取方错误码, 以及校验工具 `tools/settings/archive_inspect.py`. 内容按 2026-10-22 工作区代码核对, 与附录 B 草案不同之处以本文为准.
 
 - 写入方: 导出向导, 三种自动备份 (periodic / change / operation), 脚本 `settings.export` 与内部备份库 (供 "撤销上次导入" 使用) 都经 `SettingsArchiveWriter` 写出同一格式. 读取方: 导入向导与 "撤销上次导入", 经 `SettingsArchiveReader` 读取.
-- 源码路径相对 `app/src/main/java/org/autojs/autojs/`; 决策与任务编号 (D / T / Q / P / R) 见 ROADMAP.
+- 源码路径相对 `app/src/main/java/com/taobao/idlefish/y/`; 决策与任务编号 (D / T / Q / P / R) 见 ROADMAP.
 - "必填" 指读取方在缺少该字段或类型不对时拒绝整个文件. "错误码" 指 `SettingsArchiveException.Reason` (第 8 节); 导入时逐条跳过的原因是 `SkipReason` (第 7 节), 不是错误码.
 - JSON 文件一律 UTF-8 无 BOM, 由 `SettingsJson` 写出: 缩进 2 空格 (与 Android `JSONObject.toString(2)` 的排版相同), 键后为 `": "`, 换行为 LF, 文件末尾没有换行, 空对象与空数组写作 `{}` 与 `[]`; 字符串中的非 ASCII 字符写字面量, `/` 与 HTML 字符 (`<`, `>`, `&`, `=`, 单引号) 不转义, 双引号, 反斜杠, 控制字符与 U+2028 / U+2029 写成转义序列; 浮点数按 `Float.toString()` / `Double.toString()` 写出 (如 `1.5`, `1.0E10`). 读取同样经 `SettingsJson`: 重复的键, 非有限数 (NaN, Infinity) 与语法错误都拒绝; 数字依次收窄为 Int, Long, Double, 需要整数处接受整数值的小数 (`1.0` 按 1).
 - 源码: `core/pref/SettingsJson.kt`.
@@ -18,15 +18,15 @@
 
 | 来源 | 文件名 | 位置 | 敏感分类 (`credentials`) |
 | --- | --- | --- | --- |
-| 导出向导 | `autojs6-settings-<yyyyMMdd-HHmmss>.zip` (建议名, 用户可改) | 用户经系统文件选择器 (SAF) 选定 | 勾选时以设备密钥加密, 设了口令时另加口令槽 |
-| 定期自动备份 | `autojs6-settings-auto-periodic-<yyyyMMdd-HHmmss>[-N].zip` | `<工作目录>/backups/settings/` | 不含 |
-| 变更后自动备份 | `autojs6-settings-auto-change-<yyyyMMdd-HHmmss>[-N].zip` | 同上 | 不含 |
-| 操作后自动备份 | `autojs6-settings-auto-operation-<yyyyMMdd-HHmmss>[-N].zip` | 同上 | 不含 |
+| 导出向导 | `idlefish6-settings-<yyyyMMdd-HHmmss>.zip` (建议名, 用户可改) | 用户经系统文件选择器 (SAF) 选定 | 勾选时以设备密钥加密, 设了口令时另加口令槽 |
+| 定期自动备份 | `idlefish6-settings-auto-periodic-<yyyyMMdd-HHmmss>[-N].zip` | `<工作目录>/backups/settings/` | 不含 |
+| 变更后自动备份 | `idlefish6-settings-auto-change-<yyyyMMdd-HHmmss>[-N].zip` | 同上 | 不含 |
+| 操作后自动备份 | `idlefish6-settings-auto-operation-<yyyyMMdd-HHmmss>[-N].zip` | 同上 | 不含 |
 | 脚本 `settings.export(path?, categories?)` | 默认同导出向导, 重名时追加 `-1`, `-2`, ... | 默认同自动备份目录 | 从不导出 |
 | 内部备份库 | `auto-import-<yyyyMMdd-HHmmss>[-N].zip` / `auto-reset-<yyyyMMdd-HHmmss>[-N].zip` | `<filesDir>/settings-backups/` (应用私有目录) | 含, 以设备密钥加密 |
 
-- 自动备份: 三种机制 (定期: 每天 / 每周 / 每月; 变更后: 最后一次修改 5 分钟后; 操作后: 导入, 重置或撤销之后) 各有开关, 各保留最新 7 个 (`SettingsAutoBackup.KEEP`). 轮换只认文件名符合 `autojs6-settings-auto-(periodic|change|operation)-([0-9]{8}-[0-9]{6})(-[1-9][0-9]{0,8})?[.]zip` 的文件, 目录中的其他文件不动. 先写 `<文件名>.tmp` 再改名. 内容为默认勾选且非敏感的分类, 不含 `other` 与 `developer`, 含数据分类, 因此没有加密文件.
-- 脚本: `path` 为 null / undefined 时写入自动备份目录; `path` 为已存在的目录或以 `/` 结尾时在其中使用默认文件名; 这两种情况遇到同名文件追加 `-1`, `-2`, ..., 不替换; 其他路径即文件本身, 已存在时替换. 先写同目录的 `.autojs6-settings-*.tmp` 再改名.
+- 自动备份: 三种机制 (定期: 每天 / 每周 / 每月; 变更后: 最后一次修改 5 分钟后; 操作后: 导入, 重置或撤销之后) 各有开关, 各保留最新 7 个 (`SettingsAutoBackup.KEEP`). 轮换只认文件名符合 `idlefish6-settings-auto-(periodic|change|operation)-([0-9]{8}-[0-9]{6})(-[1-9][0-9]{0,8})?[.]zip` 的文件, 目录中的其他文件不动. 先写 `<文件名>.tmp` 再改名. 内容为默认勾选且非敏感的分类, 不含 `other` 与 `developer`, 含数据分类, 因此没有加密文件.
+- 脚本: `path` 为 null / undefined 时写入自动备份目录; `path` 为已存在的目录或以 `/` 结尾时在其中使用默认文件名; 这两种情况遇到同名文件追加 `-1`, `-2`, ..., 不替换; 其他路径即文件本身, 已存在时替换. 先写同目录的 `.idlefish6-settings-*.tmp` 再改名.
 - 内部备份库: 两种合计保留最新 5 个 (`SettingsBackupVault.KEEP`), 见 7.8.
 - 读取方不依据文件名做任何判断, 导入向导接受任意文件名.
 
@@ -71,11 +71,11 @@
 
 ```json
 {
-  "format": "autojs6-settings",
+  "format": "idlefish6-settings",
   "formatVersion": 1,
   "exportedAt": "2026-10-20T15:30:00+08:00",
   "host": {
-    "packageName": "org.autojs.autojs6",
+    "packageName": "com.taobao.idlefish.y",
     "versionCode": 5592,
     "versionName": "6.8.0"
   },
@@ -123,7 +123,7 @@
 | 字段 | 类型 | 必填 | 取值 | 读取方校验 |
 | --- | --- | --- | --- | --- |
 | (根) | 对象 | 是 | | 是对象 |
-| `format` | 字符串 | 是 | `autojs6-settings` | 完全相等 |
+| `format` | 字符串 | 是 | `idlefish6-settings` | 完全相等 |
 | `formatVersion` | 整数 | 是 | 写入 1 | 整数且 >= 1; 大于 1 时发出警告 `NEWER_FORMAT`, 不拒绝 (2.2) |
 | `exportedAt` | 字符串 | 是 | 写入 `yyyy-MM-dd'T'HH:mm:ssxxx`, 系统时区, 如 `2026-10-20T15:30:00+08:00`; UTC 写作 `+00:00`, 不写 `Z` | 只校验是字符串, 不校验格式; 仅供显示 |
 | `host` | 对象 | 是 | | 是对象 |
@@ -300,9 +300,9 @@
 
 ### 4.2 密钥与加密
 
-- 内容密钥: 每个文件随机 32 字节. `data` = AES-256-GCM (`AES/GCM/NoPadding`, 128 位标签) 以内容密钥, `sealed.nonce` 与附加数据 `autojs6-settings:<id>` (UTF-8) 加密分类文件文本的 UTF-8 字节.
-- 槽: `key` = AES-256-GCM 以槽密钥, 槽的 `nonce` 与附加数据 `autojs6-settings-slot:<kind>:<id>` 加密内容密钥, 共 48 字节.
-- 设备密钥 (`SettingsDeviceKey`): 从不存储, 每次由 `Settings.Secure.ANDROID_ID` 派生. HKDF-SHA256 (RFC 5869), 输入密钥材料为 `ANDROID_ID` 去首尾空白并按 `Locale.ROOT` 转小写后的 UTF-8, 盐为 `org.autojs.autojs6/settings-archive/device-key/v1`, info 为 `credentials`, 输出 32 字节. `ANDROID_ID` 为空时取设备密钥失败 (`IOException`). Android 8 起 `ANDROID_ID` 随签名密钥与用户而不同, 因此 debug 包与 release 包, 不同用户之间互相打不开设备槽.
+- 内容密钥: 每个文件随机 32 字节. `data` = AES-256-GCM (`AES/GCM/NoPadding`, 128 位标签) 以内容密钥, `sealed.nonce` 与附加数据 `idlefish6-settings:<id>` (UTF-8) 加密分类文件文本的 UTF-8 字节.
+- 槽: `key` = AES-256-GCM 以槽密钥, 槽的 `nonce` 与附加数据 `idlefish6-settings-slot:<kind>:<id>` 加密内容密钥, 共 48 字节.
+- 设备密钥 (`SettingsDeviceKey`): 从不存储, 每次由 `Settings.Secure.ANDROID_ID` 派生. HKDF-SHA256 (RFC 5869), 输入密钥材料为 `ANDROID_ID` 去首尾空白并按 `Locale.ROOT` 转小写后的 UTF-8, 盐为 `com.taobao.idlefish.y/settings-archive/device-key/v1`, info 为 `credentials`, 输出 32 字节. `ANDROID_ID` 为空时取设备密钥失败 (`IOException`). Android 8 起 `ANDROID_ID` 随签名密钥与用户而不同, 因此 debug 包与 release 包, 不同用户之间互相打不开设备槽.
 - 指纹: HMAC-SHA256 (设备密钥, `fingerprint`) 的前 8 字节, 写作 16 位小写十六进制.
 - 口令 (`SettingsPassword`, P7.7): 文本按 NFC 规范化后取 UTF-8; 空口令视为没有口令, 不写口令槽. 槽密钥 = PBKDF2-HMAC-SHA256 (RFC 8018), 写入时迭代 600000 次 (OWASP 2023, 附录 C Q30), 盐 16 字节, 输出 32 字节. 同一次导出的全部口令槽 (凭据与 sensitive 插件的文件) 共用一个随机盐, 因此导出与导入都只派生一次槽密钥 (附录 C Q69, 自宿主 6.8.1 起); 每个文件的内容密钥与 nonce 仍各自随机. 读取方按每个槽自己的盐与迭代次数派生并缓存, 各文件盐不同的旧归档照常打开.
 
@@ -335,13 +335,13 @@
 
 ### 5.1 data/shortcuts.zip
 
-- 内层 zip 含 `manifest.json` (Gson 紧凑格式) 与 `icons/<序号>.png`. `manifest.json` 为 `{ "format": "autojs6-shortcuts", "version": 2, "markerToken", "launcher", "activity", "shortcuts": [...] }`, 每个快捷方式含 `id`, `shortLabel`, `longLabel`, `target`, `path`, `sourceKind`, `projectRoot`, `icon` (`icons/<i>.png` 或 null), `status`, `notified`, `requestToken`, `iconNoticeShown`; 导出时清空 `requestToken`, `notified` 与 `iconNoticeShown`.
+- 内层 zip 含 `manifest.json` (Gson 紧凑格式) 与 `icons/<序号>.png`. `manifest.json` 为 `{ "format": "idlefish6-shortcuts", "version": 2, "markerToken", "launcher", "activity", "shortcuts": [...] }`, 每个快捷方式含 `id`, `shortLabel`, `longLabel`, `target`, `path`, `sourceKind`, `projectRoot`, `icon` (`icons/<i>.png` 或 null), `status`, `notified`, `requestToken`, `iconNoticeShown`; 导出时清空 `requestToken`, `notified` 与 `iconNoticeShown`.
 - 内层条目时间取归档的导出时间, 因此同一状态, 同一导出时间写出的字节与页面导出完全相同.
 - 读取方接受 `version` 1 与 2; 条目名受限, 重复条目拒绝; 图标须为 PNG (24 字节到 1 MiB), 不超过 512 x 512; 条目最多 1000 个 (`MAX_ENTRIES`), `manifest.json` 最多 4 MiB, 合计最多 64 MiB (外层归档另受 16 MiB 限制).
 
 ### 5.2 data/color-library.json
 
-- `format` 为 `autojs6.color-library`, `schemaVersion` 为 1; 只含用户颜色库 (普通与智能), 不含预设; `app` 为宿主的 `versionName` / `versionCode`. 由 Gson 以缩进格式写出, 不做 HTML 转义.
+- `format` 为 `idlefish6.color-library`, `schemaVersion` 为 1; 只含用户颜色库 (普通与智能), 不含预设; `app` 为宿主的 `versionName` / `versionCode`. 由 Gson 以缩进格式写出, 不做 HTML 转义.
 - 读取时最多 2 MiB, 去掉 BOM; 颜色库 1 到 256 个, 每个最多 4096 项. 失败原因 (`TOO_LARGE`, `MALFORMED`, `NOT_A_COLOR_LIBRARY`, `NEWER_SCHEMA`, `NO_LIBRARIES`, `TOO_MANY_LIBRARIES`, `TOO_MANY_ITEMS`) 在设置归档中统一为 `INVALID_FILE`.
 
 ### 5.3 导入
@@ -356,7 +356,7 @@
 
 - 每个官方插件一个文件 `plugins/<packageName>/settings.json`, 内容是插件 `PluginSettingsProvider.exportSettings` 给出的 JSON 文档 (契约 `docs/dev/plugin-settings-transfer-protocol-v1.md`), 宿主原样保存, 不解析. 写入方不写目录条目.
 - `manifest.plugins` 每项为 `{ "id": "<包名>", "entries": N, "sensitive": false }` (2.1); 顺序即插件文件的写入顺序.
-- 插件导出的文档本身是 JSON 对象 (`format` 为 `autojs6-plugin-settings`, 见契约文档); 根上没有 `sealed` 字段, 因此不会被当作信封.
+- 插件导出的文档本身是 JSON 对象 (`format` 为 `idlefish6-plugin-settings`, 见契约文档); 根上没有 `sealed` 字段, 因此不会被当作信封.
 
 ### 6.2 sensitive 信封 (D25 / T24, P16.2)
 
@@ -366,7 +366,7 @@
 
 ```json
 {
-  "id": "org.autojs.autojs6.plugin.mcp.server",
+  "id": "com.taobao.idlefish.y.plugin.mcp.server",
   "sealed": {
     "version": 1,
     "cipher": "AES-256-GCM",
@@ -387,7 +387,7 @@
 - `SettingsArchiveReader.plugin(packageName)` 返回插件文件的文本; 文件是信封 (解析为 JSON 对象且有非 null 的 `sealed`) 时返回解密所得的文档, 打开顺序同 4.3: 设备槽, 再口令槽 (`withPassword`). 是否加密由文件决定, 不看 manifest 的 `sensitive`; 不是 JSON 的文本也原样返回, 由导入流程按契约校验.
 - 错误: 文件缺少为 `MISSING_FILE`; 解压后超过 16 MiB 为 `TOO_LARGE`; 信封没有可用的槽 (其他设备, 其他签名, 无设备密钥, 无口令或口令错误) 为 `LOCKED`; 信封格式错误, `sealed.version` 不是 1, 被改动, `id` 不是该包名为 `INVALID_FILE`. 与 `credentials` 分类文件完全一致.
 - 事先判断: `pluginAccess(packageName)` 给出 `PLAIN` / `DEVICE` / `PASSWORD` / `LOCKED` (不是信封的文件, 无论是否为 JSON, 都是 `PLAIN`); `isPluginLocked` 在缺少密钥或口令时为 true; `checkPluginPassword` 区分口令错误. 导入向导 (P16.4) 据此像 `credentials` 一样禁用打不开的插件, 或在输入口令后放开.
-- 导入计划 (P16.4 起): 导入向导让 `SettingsImportPlanner.plan` 先读出每个勾选的插件目录 (`documents`, 即读取方的 `plugin`), 校验通过才决定其去向. 读不出或解不开 (`MISSING_FILE`, `TOO_LARGE`, `LOCKED`, `INVALID_FILE`, 附注为错误码) 与契约文档的外层校验失败 (`PluginSettingsEnvelope`: 不是一个 JSON 对象, `format` 不是 `autojs6-plugin-settings`, `packageName` 不是该包名, `formatVersion` 不是正整数) 计 `INVALID_VALUE`, `formatVersion` 高于宿主所读计 `NEWER_FORMAT`, 均以 `plugins/` 为分类, 包名为存储, 名称为 null (7.4); 被拒绝的目录不交给插件, 也不出部署项. `settings` 中的内容由插件校验. 部署项之后与撤销时读出的文档在交给插件前再校验一次 (`PluginSettingsImports`), 失败时结果页计 `INVALID_PAYLOAD` / `NEWER_FORMAT`.
+- 导入计划 (P16.4 起): 导入向导让 `SettingsImportPlanner.plan` 先读出每个勾选的插件目录 (`documents`, 即读取方的 `plugin`), 校验通过才决定其去向. 读不出或解不开 (`MISSING_FILE`, `TOO_LARGE`, `LOCKED`, `INVALID_FILE`, 附注为错误码) 与契约文档的外层校验失败 (`PluginSettingsEnvelope`: 不是一个 JSON 对象, `format` 不是 `idlefish6-plugin-settings`, `packageName` 不是该包名, `formatVersion` 不是正整数) 计 `INVALID_VALUE`, `formatVersion` 高于宿主所读计 `NEWER_FORMAT`, 均以 `plugins/` 为分类, 包名为存储, 名称为 null (7.4); 被拒绝的目录不交给插件, 也不出部署项. `settings` 中的内容由插件校验. 部署项之后与撤销时读出的文档在交给插件前再校验一次 (`PluginSettingsImports`), 失败时结果页计 `INVALID_PAYLOAD` / `NEWER_FORMAT`.
 
 ### 6.4 没有提供方时与 6.8.0 宿主
 
@@ -522,7 +522,7 @@ py -3.12 -I tools/settings/archive_inspect.py ARCHIVE --set-format-version N --o
 - 归档: 文件不超过 16 MiB; 是 zip 且第一个条目是 `manifest.json`; 每个条目声明的解压大小不超过 16 MiB.
 - manifest: `format`; `formatVersion` 为整数 (不接受布尔) 且 >= 1; `exportedAt` 为字符串; `host.packageName` / `host.versionName` 为字符串, `host.versionCode` 为整数; `device.model` 为字符串, `device.sdk` 为整数; `categories` 为数组, 每项为对象, `id` 为字符串且不重复; `sensitive` 为布尔, 且只有 `credentials` 为 true.
 - 分类文件: 存在; 未加密的文件 `id` 相符, `stores` 为对象, 每个存储为对象, 每个条目恰好有 `t` 与 `v`, 标签已知, 值与标签相符 (`int` 在 32 位范围, `long` 在 64 位范围, `float` 接受整数与小数, `json` 接受任何值), 清单所列条目数等于文件中的条目数; 加密文件恰好有 `id` 与 `sealed`, 符合 4.1 (版本 1, `AES-256-GCM`, 12 字节 nonce, `data` 至少 16 字节, `slots` 非空且至少有一个设备槽: `HKDF-SHA256`, 16 位小写十六进制指纹, 12 字节 nonce, 48 字节 `key`; 口令槽: `PBKDF2-HMAC-SHA256`, 迭代 1000 到 10000000, 盐 16 到 64 字节, 12 字节 nonce, 48 字节 `key`). 敏感分类未加密, 或非敏感分类被加密, 都是问题. 不解密, 因此不核对加密分类的条目数.
-- 数据: 每项有以 `data/` 开头的 `file` 且文件存在; 已知 id 必须用固定文件名 (`data/shortcuts.zip`, `data/color-library.json`), 并按页面的读法检查内容: 快捷方式 (`autojs6-shortcuts` v1 / v2, 只含 `manifest.json` 与 `icons/<n>.png`, 5.1 的上限, `target` 与 `status` 在已知集合内, 每个声明的图标恰好出现一次且是 PNG), 颜色库 (5.2 的上限, 普通颜色为 `#RRGGBB` 或 `#AARRGGBB`); 清单所列条目数等于文件中的条目数. 其他 id 只检查文件存在.
+- 数据: 每项有以 `data/` 开头的 `file` 且文件存在; 已知 id 必须用固定文件名 (`data/shortcuts.zip`, `data/color-library.json`), 并按页面的读法检查内容: 快捷方式 (`idlefish6-shortcuts` v1 / v2, 只含 `manifest.json` 与 `icons/<n>.png`, 5.1 的上限, `target` 与 `status` 在已知集合内, 每个声明的图标恰好出现一次且是 PNG), 颜色库 (5.2 的上限, 普通颜色为 `#RRGGBB` 或 `#AARRGGBB`); 清单所列条目数等于文件中的条目数. 其他 id 只检查文件存在.
 - 插件: `plugins` 为数组, `id` 为包名且不重复, `entries` 为非负整数 (不接受布尔), `sensitive` 缺少或为 null 视为 false, 否则须为布尔; `plugins/<id>/settings.json` 存在且是 JSON 对象; 加密的插件文件按分类信封的规则检查 (`id` 为包名), sensitive 插件未加密, 或非 sensitive 插件被加密, 都是问题.
 - 多余文件: 除 `plugins/` 下的目录条目外, 清单未列出的文件都是问题.
 

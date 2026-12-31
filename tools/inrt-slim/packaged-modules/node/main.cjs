@@ -9,11 +9,11 @@
 const ASYNC_TIMEOUT = 20000;
 const APK = '/sdcard/p625-missing.apk';
 const PNG = '/sdcard/p625-missing.png';
-const YOLO_COMPONENT = 'io.github.supermonster003.autojs6.plugin.yolo.ncnn/.provider.YoloProviderService';
+const YOLO_COMPONENT = 'io.github.supermonster003.idlefish6.plugin.yolo.ncnn/.provider.YoloProviderService';
 
 function load(name) {
   try {
-    return require('autojs6:' + name);
+    return require('idlefish6:' + name);
   } catch (error) {
     return require(name);
   }

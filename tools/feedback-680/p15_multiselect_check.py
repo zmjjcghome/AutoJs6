@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import devplugin_project_run as dev  # noqa: E402
 
 PKG = dev.PKG
-LOG_ACTIVITY = f'{PKG}/org.autojs.autojs.ui.log.LogActivity'
+LOG_ACTIVITY = f'{PKG}/com.taobao.idlefish.y.ui.log.LogActivity'
 DIR = f'/data/user/0/{PKG}/files'
 HELPER_SCRIPT = 'files/f680-p15-ms.js'
 CMD_FILE = 'files/f680-p15-ms-cmd.json'
@@ -43,7 +43,7 @@ RES_FILE = 'files/f680-p15-ms-res.json'
 BUDGET = 256 * 1024
 
 HELPER = r"""
-let gc = org.autojs.autojs.AutoJs.Companion.getInstance().getGlobalConsole();
+let gc = com.taobao.idlefish.y.Idlefish.Companion.getInstance().getGlobalConsole();
 let mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
 let DIR = '%DIR%';
 let MARKER = 'p15-ms-marker-%MARK%';
@@ -72,7 +72,7 @@ function activityOf(view) {
     while (c != null && !(c instanceof android.app.Activity) && c instanceof android.content.ContextWrapper) c = c.getBaseContext();
     return c instanceof android.app.Activity ? c : null;
 }
-function diagnosticsPath(cv) { return String(org.autojs.autojs.ui.settings.memory.MemoryDiagnosticsEntry.path(cv.getContext())); }
+function diagnosticsPath(cv) { return String(com.taobao.idlefish.y.ui.settings.memory.MemoryDiagnosticsEntry.path(cv.getContext())); }
 function budgetOf(s) {
     let n = 0;
     for (let i = 0; i < s.length; i++) {
@@ -101,7 +101,7 @@ function pointAt(tv, offset, loc) {
 function coords() {
     let cv = consoleView();
     if (cv == null) return { error: 'no console view' };
-    let rv = cv.findViewById(org.autojs.autojs6.R.id.log_list);
+    let rv = cv.findViewById(com.taobao.idlefish.y.R.id.log_list);
     let list = entries(cv);
     let path = diagnosticsPath(cv);
     let loc = java.lang.reflect.Array.newInstance(java.lang.Integer.TYPE, 2);
@@ -140,7 +140,7 @@ function findText(view, title) {
 function menu(name) {
     let cv = consoleView();
     let activity = activityOf(cv);
-    let title = String(activity.getString(org.autojs.autojs6.R.string[name]));
+    let title = String(activity.getString(com.taobao.idlefish.y.R.string[name]));
     let view = findText(activity.getWindow().getDecorView(), title);
     if (view == null) return { error: 'menu item not shown: ' + title };
     let loc = java.lang.reflect.Array.newInstance(java.lang.Integer.TYPE, 2);
@@ -149,7 +149,7 @@ function menu(name) {
 }
 function selection(id) {
     let cv = consoleView();
-    let rv = cv.findViewById(org.autojs.autojs6.R.id.log_list);
+    let rv = cv.findViewById(com.taobao.idlefish.y.R.id.log_list);
     let list = entries(cv);
     for (let i = 0; i < rv.getChildCount(); i++) {
         let child = rv.getChildAt(i);
@@ -192,7 +192,7 @@ function readClip(ids, tail) {
     let clip = null;
     while (Date.now() < until) {
         clip = onMain(() => {
-            let value = org.autojs.autojs.util.ClipboardUtils.getClip(gc.getContext());
+            let value = com.taobao.idlefish.y.util.ClipboardUtils.getClip(gc.getContext());
             return value == null ? null : String(value);
         }).value;
         if (clip != null && clip !== MARKER) break;
@@ -220,7 +220,7 @@ function handle(cmd) {
             for (let i = 0; i < cmd.count; i++) gc.println(android.util.Log.INFO, 'p15ms new#' + i + ' filler during multi-select');
             sleep(800);
             return { done: true };
-        case 'mark': return { error: onMain(() => org.autojs.autojs.util.ClipboardUtils.setClip(gc.getContext(), MARKER)).error };
+        case 'mark': return { error: onMain(() => com.taobao.idlefish.y.util.ClipboardUtils.setClip(gc.getContext(), MARKER)).error };
         case 'read': return readClip(cmd.ids || null, !!cmd.tail);
         case 'quit': return { done: true };
     }

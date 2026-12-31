@@ -32,7 +32,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import device_bench as db  # noqa: E402
 import device_require_check as drc  # noqa: E402
 
-PLUGIN = "io.github.supermonster003.autojs6.plugin.bundled.libraries"
+PLUGIN = "io.github.supermonster003.idlefish6.plugin.bundled.libraries"
 LOCAL = db.HERE / "bench" / "plugin_modules_smoke"
 REMOTE = f"{db.DEVICE_DIR}/p43"
 SWITCH_MARK = "AJ6PLUGIN"
@@ -101,8 +101,8 @@ def run_script_lines(serial, text, mark, wait=30):
 def set_plugin_enabled(serial, enabled):
     value = "true" if enabled else "false"
     text = (
-        "var store = org.autojs.autojs.core.plugin.center.PluginEnableStore.INSTANCE;\n"
-        "var context = org.autojs.autojs.app.GlobalAppContext.get();\n"
+        "var store = com.taobao.idlefish.y.core.plugin.center.PluginEnableStore.INSTANCE;\n"
+        "var context = com.taobao.idlefish.y.app.GlobalAppContext.get();\n"
         f"store.setEnabled(context, '{PLUGIN}', {value});\n"
         f"console.log('{SWITCH_MARK} ' + store.isEnabled(context, '{PLUGIN}', true));\n"
     )
@@ -113,7 +113,7 @@ def set_plugin_enabled(serial, enabled):
 
 def set_libraries(serial, libraries, enabled):
     """The switches of the plugin page, through the receiver of its debug build (`pm disable` of the aliases is refused
-    to the shell since Android 9); the broadcast starts the plugin process, AutoJs6 sees PACKAGE_CHANGED."""
+    to the shell since Android 9); the broadcast starts the plugin process, Idlefish6 sees PACKAGE_CHANGED."""
     value = "true" if enabled else "false"
     out = db.adb(serial, "shell", "am", "broadcast", "-n", f"{PLUGIN}/{PLUGIN}.DebugLibrarySwitchReceiver",
                  "--es", "library", ",".join(libraries), "--ez", "enabled", value, check=True).stdout
@@ -164,7 +164,7 @@ def check(state, run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-s", "--serial", required=True)
-    parser.add_argument("--plugin-apk", help="the APK of AutoJs6-Plugin-Bundled-Libraries")
+    parser.add_argument("--plugin-apk", help="the APK of Idlefish6-Plugin-Bundled-Libraries")
     parser.add_argument("--switch-apk", help="a debug APK of the plugin (same key and version code) for the per-library switches")
     parser.add_argument("--local-first", action="store_true", help="a host before P5.2, with the files: modules load without the plugin")
     parser.add_argument("--wait", type=int, default=60, help="seconds to wait for each run")

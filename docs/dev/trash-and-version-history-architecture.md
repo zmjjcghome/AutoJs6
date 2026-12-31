@@ -1,4 +1,4 @@
-# AutoJs6 回收站与版本历史架构 (Trash and Version History Architecture)
+# Idlefish6 回收站与版本历史架构 (Trash and Version History Architecture)
 
 本文是回收站 (Trash) 与版本历史 (Version History) 子系统的架构说明, 与 [trash-and-version-history-roadmap.md](trash-and-version-history-roadmap.md) 配套:
 Roadmap 负责 "做什么, 做到哪了" (含固定决策 D1-D10 与证据), 本文负责 "现在长什么样, 为什么这样, 改动时要守住什么".
@@ -28,7 +28,7 @@ Roadmap 负责 "做什么, 做到哪了" (含固定决策 D1-D10 与证据), 本
 
 ## 2. 数据模型 (Room, schema version 3)
 
-实体定义在 `HistoryEntities.kt` / `TrashItemEntity.kt`, DAO 为 `HistoryDao`. schema 快照位于 `app/schemas/org.autojs.autojs.storage.history.HistoryDatabase/{1,2,3}.json` (3.json 由 KSP 生成, 1 / 2 按迁移 SQL 反推, 见 Roadmap P4.2).
+实体定义在 `HistoryEntities.kt` / `TrashItemEntity.kt`, DAO 为 `HistoryDao`. schema 快照位于 `app/schemas/com.taobao.idlefish.y.storage.history.HistoryDatabase/{1,2,3}.json` (3.json 由 KSP 生成, 1 / 2 按迁移 SQL 反推, 见 Roadmap P4.2).
 
 | 表 | 主键 | 列 | 索引 |
 | --- | --- | --- | --- |
@@ -149,10 +149,10 @@ Roadmap 负责 "做什么, 做到哪了" (含固定决策 D1-D10 与证据), 本
 
 ## 9. 可测性与证据
 
-- D5: 策略 / 路径 / 差异 / 规划 / 归档逻辑都是不依赖 Android 类型的纯对象, JVM 单测位于 `app/src/test/java/org/autojs/autojs/storage/history/` (`HistoryPaths`, `HistoryRetentionPolicy`, `HistoryFingerprintPolicy`, `HistoryRelocation`, `HistorySnapshotLabel`, `HistoryExportNaming`, `RetentionLimitUnits`, `LineDiff`, `TrashRestoreNaming`, `TrashBatchPlanner`, `TrashArchiveListing`, `TrashArchiveExtractor`, `TrashExpiry`, `TrashQuotaHint`), 运行命令: `./gradlew.bat :app:testAppDebugUnitTest --tests "org.autojs.autojs.storage.history.*" --offline`.
+- D5: 策略 / 路径 / 差异 / 规划 / 归档逻辑都是不依赖 Android 类型的纯对象, JVM 单测位于 `app/src/test/java/com/taobao/idlefish/y/storage/history/` (`HistoryPaths`, `HistoryRetentionPolicy`, `HistoryFingerprintPolicy`, `HistoryRelocation`, `HistorySnapshotLabel`, `HistoryExportNaming`, `RetentionLimitUnits`, `LineDiff`, `TrashRestoreNaming`, `TrashBatchPlanner`, `TrashArchiveListing`, `TrashArchiveExtractor`, `TrashExpiry`, `TrashQuotaHint`), 运行命令: `./gradlew.bat :app:testAppDebugUnitTest --tests "com.taobao.idlefish.y.storage.history.*" --offline`.
 - 数据库迁移: `app/src/androidTest/.../HistoryDatabaseMigrationTest` (需要设备).
 - 设备冒烟清单与证据等级见 Roadmap 附录 B / C.
 
 ## 10. 用户可见说明
 
-用户文档项目 (AutoJs6-Documentation) 目前没有回收站 / 版本历史的专页; 应用内的说明只有设置子页各项的摘要文案与对话框提示. 若日后补充用户文档, 建议以第 1 节的表格与第 5 节的清理时序为蓝本, 并说明 "固定的快照不受单文件版本数限制" (D10) 与 "回收站上限始终保留最新条目" (D7) 这两条用户容易困惑的规则.
+用户文档项目 (Idlefish6-Documentation) 目前没有回收站 / 版本历史的专页; 应用内的说明只有设置子页各项的摘要文案与对话框提示. 若日后补充用户文档, 建议以第 1 节的表格与第 5 节的清理时序为蓝本, 并说明 "固定的快照不受单文件版本数限制" (D10) 与 "回收站上限始终保留最新条目" (D7) 这两条用户容易困惑的规则.

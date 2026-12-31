@@ -64,14 +64,14 @@
       "success": true,
       "testCount": 5,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#taskerJsonAndShortcutExtrasSurviveRemoteUnparcelling",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#pluginInfoPreservesNullableArraysLongsAndNestedCapabilities",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#executionConfigPreservesItsExistingWireFieldsAndBoundary"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#taskerJsonAndShortcutExtrasSurviveRemoteUnparcelling",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#pluginInfoPreservesNullableArraysLongsAndNestedCapabilities",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#executionConfigPreservesItsExistingWireFieldsAndBoundary"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -96,17 +96,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.core.plugin.opencv.OpenCvPluginHostDeviceTest#installedOpenCvPluginLoadsAndRunsThroughHostJavaAbi"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.core.plugin.opencv.OpenCvPluginHostDeviceTest#installedOpenCvPluginLoadsAndRunsThroughHostJavaAbi"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.opencv": {
+        "io.github.supermonster003.idlefish6.plugin.opencv": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -132,17 +132,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.core.plugin.imagequant.ImageQuantPluginHostDeviceTest#installedPluginLoadsAndProducesIndexedPng"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.core.plugin.imagequant.ImageQuantPluginHostDeviceTest#installedPluginLoadsAndProducesIndexedPng"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.imagequant": {
+        "io.github.supermonster003.idlefish6.plugin.imagequant": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -168,17 +168,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelPluginRoundTripDeviceTest#barcodeDecodesImagePfdAndReturnsStructuredResults"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelPluginRoundTripDeviceTest#barcodeDecodesImagePfdAndReturnsStructuredResults"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.mlkit.barcode": {
+        "io.github.supermonster003.idlefish6.plugin.mlkit.barcode": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -204,17 +204,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.engine.NodeHostPluginIntegrationInstrumentationTest#pluginExecutionRoundTripRuns"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.engine.NodeHostPluginIntegrationInstrumentationTest#pluginExecutionRoundTripRuns"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.nodejs": {
+        "io.github.supermonster003.idlefish6.plugin.nodejs": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -240,17 +240,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.lua.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.lua.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -276,17 +276,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelPluginRoundTripDeviceTest#quickJsExecutesSourcePfdAndReturnsConsoleCallback"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelPluginRoundTripDeviceTest#quickJsExecutesSourcePfdAndReturnsConsoleCallback"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.quickjs.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.quickjs.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -312,17 +312,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelPluginRoundTripDeviceTest#pythonExecutesThroughTheCurrentHostProtocolAndReturnsOutput"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelPluginRoundTripDeviceTest#pythonExecutesThroughTheCurrentHostProtocolAndReturnsOutput"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.python.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.python.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -348,17 +348,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.core.plugin.yolo.YoloRealProviderR2AndroidTest#productionHostUsesRemoteBinderOwnsPfdAndReopensAfterIdempotentClose"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.core.plugin.yolo.YoloRealProviderR2AndroidTest#productionHostUsesRemoteBinderOwnsPfdAndReopensAfterIdempotentClose"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.yolo.ncnn": {
+        "io.github.supermonster003.idlefish6.plugin.yolo.ncnn": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -384,17 +384,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.core.plugin.mcp.McpServerPluginRoundTripTest#openServerReachesRunningWithTheHostAttachedAndStopsCleanly"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.core.plugin.mcp.McpServerPluginRoundTripTest#openServerReachesRunningWithTheHostAttachedAndStopsCleanly"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.mcp.server": {
+        "io.github.supermonster003.idlefish6.plugin.mcp.server": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -420,67 +420,67 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#installedPluginMetadataIsReadThroughTheProductionRepository"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#installedPluginMetadataIsReadThroughTheProductionRepository"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.imagequant": {
+        "io.github.supermonster003.idlefish6.plugin.imagequant": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.lua.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.lua.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.mcp.server": {
+        "io.github.supermonster003.idlefish6.plugin.mcp.server": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.mlkit.barcode": {
+        "io.github.supermonster003.idlefish6.plugin.mlkit.barcode": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.nodejs": {
+        "io.github.supermonster003.idlefish6.plugin.nodejs": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.opencv": {
+        "io.github.supermonster003.idlefish6.plugin.opencv": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile": {
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.python.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.python.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.quickjs.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.quickjs.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6": {
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.yolo.ncnn": {
+        "io.github.supermonster003.idlefish6.plugin.yolo.ncnn": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -516,14 +516,14 @@
       "success": true,
       "testCount": 5,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#taskerJsonAndShortcutExtrasSurviveRemoteUnparcelling",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#pluginInfoPreservesNullableArraysLongsAndNestedCapabilities",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#executionConfigPreservesItsExistingWireFieldsAndBoundary"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#taskerJsonAndShortcutExtrasSurviveRemoteUnparcelling",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#pluginInfoPreservesNullableArraysLongsAndNestedCapabilities",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#executionConfigPreservesItsExistingWireFieldsAndBoundary"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
@@ -548,17 +548,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.core.plugin.opencv.OpenCvPluginHostDeviceTest#installedOpenCvPluginLoadsAndRunsThroughHostJavaAbi"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.core.plugin.opencv.OpenCvPluginHostDeviceTest#installedOpenCvPluginLoadsAndRunsThroughHostJavaAbi"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
         },
-        "io.github.supermonster003.autojs6.plugin.opencv": {
+        "io.github.supermonster003.idlefish6.plugin.opencv": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -584,17 +584,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.core.plugin.imagequant.ImageQuantPluginHostDeviceTest#installedPluginLoadsAndProducesIndexedPng"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.core.plugin.imagequant.ImageQuantPluginHostDeviceTest#installedPluginLoadsAndProducesIndexedPng"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
         },
-        "io.github.supermonster003.autojs6.plugin.imagequant": {
+        "io.github.supermonster003.idlefish6.plugin.imagequant": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -620,17 +620,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelPluginRoundTripDeviceTest#barcodeDecodesImagePfdAndReturnsStructuredResults"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelPluginRoundTripDeviceTest#barcodeDecodesImagePfdAndReturnsStructuredResults"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
         },
-        "io.github.supermonster003.autojs6.plugin.mlkit.barcode": {
+        "io.github.supermonster003.idlefish6.plugin.mlkit.barcode": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -656,17 +656,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.engine.NodeHostPluginIntegrationInstrumentationTest#pluginExecutionRoundTripRuns"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.engine.NodeHostPluginIntegrationInstrumentationTest#pluginExecutionRoundTripRuns"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
         },
-        "io.github.supermonster003.autojs6.plugin.nodejs": {
+        "io.github.supermonster003.idlefish6.plugin.nodejs": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -692,17 +692,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
         },
-        "io.github.supermonster003.autojs6.plugin.lua.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.lua.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -728,17 +728,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelPluginRoundTripDeviceTest#quickJsExecutesSourcePfdAndReturnsConsoleCallback"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelPluginRoundTripDeviceTest#quickJsExecutesSourcePfdAndReturnsConsoleCallback"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
         },
-        "io.github.supermonster003.autojs6.plugin.quickjs.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.quickjs.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -764,17 +764,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelPluginRoundTripDeviceTest#pythonExecutesThroughTheCurrentHostProtocolAndReturnsOutput"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelPluginRoundTripDeviceTest#pythonExecutesThroughTheCurrentHostProtocolAndReturnsOutput"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
         },
-        "io.github.supermonster003.autojs6.plugin.python.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.python.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -800,17 +800,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.core.plugin.yolo.YoloRealProviderR2AndroidTest#productionHostUsesRemoteBinderOwnsPfdAndReopensAfterIdempotentClose"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.core.plugin.yolo.YoloRealProviderR2AndroidTest#productionHostUsesRemoteBinderOwnsPfdAndReopensAfterIdempotentClose"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
         },
-        "io.github.supermonster003.autojs6.plugin.yolo.ncnn": {
+        "io.github.supermonster003.idlefish6.plugin.yolo.ncnn": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -836,17 +836,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.core.plugin.mcp.McpServerPluginRoundTripTest#openServerReachesRunningWithTheHostAttachedAndStopsCleanly"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.core.plugin.mcp.McpServerPluginRoundTripTest#openServerReachesRunningWithTheHostAttachedAndStopsCleanly"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
         },
-        "io.github.supermonster003.autojs6.plugin.mcp.server": {
+        "io.github.supermonster003.idlefish6.plugin.mcp.server": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -872,67 +872,67 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#installedPluginMetadataIsReadThroughTheProductionRepository"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#installedPluginMetadataIsReadThroughTheProductionRepository"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
         },
-        "io.github.supermonster003.autojs6.plugin.imagequant": {
+        "io.github.supermonster003.idlefish6.plugin.imagequant": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.lua.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.lua.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.mcp.server": {
+        "io.github.supermonster003.idlefish6.plugin.mcp.server": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.mlkit.barcode": {
+        "io.github.supermonster003.idlefish6.plugin.mlkit.barcode": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.nodejs": {
+        "io.github.supermonster003.idlefish6.plugin.nodejs": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.opencv": {
+        "io.github.supermonster003.idlefish6.plugin.opencv": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile": {
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.python.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.python.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.quickjs.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.quickjs.runtime": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6": {
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.yolo.ncnn": {
+        "io.github.supermonster003.idlefish6.plugin.yolo.ncnn": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -968,14 +968,14 @@
       "success": true,
       "testCount": 5,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#taskerJsonAndShortcutExtrasSurviveRemoteUnparcelling",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#pluginInfoPreservesNullableArraysLongsAndNestedCapabilities",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#executionConfigPreservesItsExistingWireFieldsAndBoundary"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#taskerJsonAndShortcutExtrasSurviveRemoteUnparcelling",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#pluginInfoPreservesNullableArraysLongsAndNestedCapabilities",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#executionConfigPreservesItsExistingWireFieldsAndBoundary"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": false,
           "source": "packageOverrides",
           "target": 36
@@ -1000,17 +1000,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelPluginRoundTripDeviceTest#quickJsExecutesSourcePfdAndReturnsConsoleCallback"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelPluginRoundTripDeviceTest#quickJsExecutesSourcePfdAndReturnsConsoleCallback"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": false,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.quickjs.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.quickjs.runtime": {
           "enabled": false,
           "source": "packageOverrides",
           "target": 36
@@ -1036,17 +1036,17 @@
       "success": true,
       "testCount": 3,
       "methods": [
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
-        "org.autojs.autojs.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
-        "org.autojs.autojs.compat.ParcelPluginRoundTripDeviceTest#pythonExecutesThroughTheCurrentHostProtocolAndReturnsOutput"
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheRemoteCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelCompatibilityDeviceTest#underReadingParcelableMatchesTheLocalCompatPolicy",
+        "com.taobao.idlefish.y.compat.ParcelPluginRoundTripDeviceTest#pythonExecutesThroughTheCurrentHostProtocolAndReturnsOutput"
       ],
       "effectivePolicies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": false,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.python.runtime": {
+        "io.github.supermonster003.idlefish6.plugin.python.runtime": {
           "enabled": false,
           "source": "packageOverrides",
           "target": 36
@@ -1067,17 +1067,17 @@
       "sourceReceipt": "build/sdk37-p27/t36-enabled-ocr/recognition/ocr-provider-smoke-sdk37-p27-t36-enabled.json",
       "receiptSha256": "2d7061e9cfecc0a218722b9d1a90b6670c47c504b60891ef45baa3aeb8500941",
       "policies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile": {
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6": {
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -1115,8 +1115,8 @@
           }
         ],
         "enabledPackages": [
-          "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile",
-          "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6"
+          "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile",
+          "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6"
         ],
         "width": 1000,
         "height": 320,
@@ -1131,17 +1131,17 @@
       "sourceReceipt": "build/sdk37-p27/t37-default-ocr/recognition/ocr-provider-smoke-sdk37-p27-t37-default.json",
       "receiptSha256": "ffa349df84d2af7a6dd578e74f3d4ba4389d8734afa74f43e42b333e5c26bd3a",
       "policies": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "enabled": true,
           "source": "enableSinceTargetSdk=37",
           "target": 37
         },
-        "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile": {
+        "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
         },
-        "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6": {
+        "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6": {
           "enabled": true,
           "source": "packageOverrides",
           "target": 36
@@ -1179,8 +1179,8 @@
           }
         ],
         "enabledPackages": [
-          "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile",
-          "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6"
+          "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile",
+          "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6"
         ],
         "width": 1000,
         "height": 320,
@@ -1194,10 +1194,10 @@
   "plugins": [
     {
       "name": "OpenCV",
-      "package": "io.github.supermonster003.autojs6.plugin.opencv",
+      "package": "io.github.supermonster003.idlefish6.plugin.opencv",
       "versionName": "1.1.3",
       "badging": [
-        "package: name='io.github.supermonster003.autojs6.plugin.opencv' versionCode='21' versionName='1.1.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "package: name='io.github.supermonster003.idlefish6.plugin.opencv' versionCode='21' versionName='1.1.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
         "targetSdkVersion:'36'",
         "native-code: 'x86_64'"
       ],
@@ -1211,10 +1211,10 @@
     },
     {
       "name": "Image-Quantization",
-      "package": "io.github.supermonster003.autojs6.plugin.imagequant",
+      "package": "io.github.supermonster003.idlefish6.plugin.imagequant",
       "versionName": "1.0.1",
       "badging": [
-        "package: name='io.github.supermonster003.autojs6.plugin.imagequant' versionCode='19' versionName='1.0.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "package: name='io.github.supermonster003.idlefish6.plugin.imagequant' versionCode='19' versionName='1.0.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
         "targetSdkVersion:'36'",
         "native-code: 'x86_64'"
       ],
@@ -1228,10 +1228,10 @@
     },
     {
       "name": "Paddle-OCR-PP-OCRv4",
-      "package": "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile",
+      "package": "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile",
       "versionName": "1.0.3-mobile",
       "badging": [
-        "package: name='io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile' versionCode='19' versionName='1.0.3-mobile' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "package: name='io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile' versionCode='19' versionName='1.0.3-mobile' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
         "targetSdkVersion:'36'",
         "native-code: 'x86_64'"
       ],
@@ -1245,10 +1245,10 @@
     },
     {
       "name": "Rapid-OCR-PP-OCRv6",
-      "package": "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6",
+      "package": "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6",
       "versionName": "1.0.3",
       "badging": [
-        "package: name='io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6' versionCode='22' versionName='1.0.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "package: name='io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6' versionCode='22' versionName='1.0.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
         "targetSdkVersion:'36'",
         "native-code: 'x86_64'"
       ],
@@ -1262,10 +1262,10 @@
     },
     {
       "name": "MLKit-Barcode",
-      "package": "io.github.supermonster003.autojs6.plugin.mlkit.barcode",
+      "package": "io.github.supermonster003.idlefish6.plugin.mlkit.barcode",
       "versionName": "1.0.2",
       "badging": [
-        "package: name='io.github.supermonster003.autojs6.plugin.mlkit.barcode' versionCode='12' versionName='1.0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "package: name='io.github.supermonster003.idlefish6.plugin.mlkit.barcode' versionCode='12' versionName='1.0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
         "targetSdkVersion:'36'",
         "native-code: 'x86_64'"
       ],
@@ -1279,10 +1279,10 @@
     },
     {
       "name": "Yolo-NCNN",
-      "package": "io.github.supermonster003.autojs6.plugin.yolo.ncnn",
+      "package": "io.github.supermonster003.idlefish6.plugin.yolo.ncnn",
       "versionName": "0.1.2",
       "badging": [
-        "package: name='io.github.supermonster003.autojs6.plugin.yolo.ncnn' versionCode='32' versionName='0.1.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "package: name='io.github.supermonster003.idlefish6.plugin.yolo.ncnn' versionCode='32' versionName='0.1.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
         "targetSdkVersion:'36'",
         "native-code: 'x86_64'"
       ],
@@ -1296,10 +1296,10 @@
     },
     {
       "name": "NodeJs-Runtime",
-      "package": "io.github.supermonster003.autojs6.plugin.nodejs",
+      "package": "io.github.supermonster003.idlefish6.plugin.nodejs",
       "versionName": "1.4.2",
       "badging": [
-        "package: name='io.github.supermonster003.autojs6.plugin.nodejs' versionCode='164' versionName='1.4.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "package: name='io.github.supermonster003.idlefish6.plugin.nodejs' versionCode='164' versionName='1.4.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
         "targetSdkVersion:'36'",
         "native-code: 'x86_64'"
       ],
@@ -1313,10 +1313,10 @@
     },
     {
       "name": "Lua-Runtime",
-      "package": "io.github.supermonster003.autojs6.plugin.lua.runtime",
+      "package": "io.github.supermonster003.idlefish6.plugin.lua.runtime",
       "versionName": "0.1.1-rc.2",
       "badging": [
-        "package: name='io.github.supermonster003.autojs6.plugin.lua.runtime' versionCode='63' versionName='0.1.1-rc.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "package: name='io.github.supermonster003.idlefish6.plugin.lua.runtime' versionCode='63' versionName='0.1.1-rc.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
         "targetSdkVersion:'36'",
         "native-code: 'x86_64'"
       ],
@@ -1330,10 +1330,10 @@
     },
     {
       "name": "QuickJS-Runtime",
-      "package": "io.github.supermonster003.autojs6.plugin.quickjs.runtime",
+      "package": "io.github.supermonster003.idlefish6.plugin.quickjs.runtime",
       "versionName": "1.0.2",
       "badging": [
-        "package: name='io.github.supermonster003.autojs6.plugin.quickjs.runtime' versionCode='13' versionName='1.0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "package: name='io.github.supermonster003.idlefish6.plugin.quickjs.runtime' versionCode='13' versionName='1.0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
         "targetSdkVersion:'36'",
         "native-code: 'x86_64'"
       ],
@@ -1347,10 +1347,10 @@
     },
     {
       "name": "Python-Runtime",
-      "package": "io.github.supermonster003.autojs6.plugin.python.runtime",
+      "package": "io.github.supermonster003.idlefish6.plugin.python.runtime",
       "versionName": "0.5.2",
       "badging": [
-        "package: name='io.github.supermonster003.autojs6.plugin.python.runtime' versionCode='106' versionName='0.5.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "package: name='io.github.supermonster003.idlefish6.plugin.python.runtime' versionCode='106' versionName='0.5.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
         "targetSdkVersion:'36'",
         "native-code: 'x86_64'"
       ],
@@ -1364,10 +1364,10 @@
     },
     {
       "name": "MCP-Server",
-      "package": "io.github.supermonster003.autojs6.plugin.mcp.server",
+      "package": "io.github.supermonster003.idlefish6.plugin.mcp.server",
       "versionName": "1.0.0",
       "badging": [
-        "package: name='io.github.supermonster003.autojs6.plugin.mcp.server' versionCode='25' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "package: name='io.github.supermonster003.idlefish6.plugin.mcp.server' versionCode='25' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
         "targetSdkVersion:'36'"
       ],
       "sha256": "3551669cc3287a68e930a66387af539e3953a23d284bd7c58e8648e900fb69d8",
@@ -1381,71 +1381,71 @@
   ],
   "installedApks": [
     {
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "sha256": "03f1b272464cdc79f3c2a8a0341b8f86fe5b2ae76cc3a71c4bd5d3aa7e825f88"
     },
     {
-      "package": "org.autojs.autojs6.test",
+      "package": "com.taobao.idlefish.y.test",
       "sha256": "16e9d251ca416b14f2963b6925785a34e5044834b6a827432cb6c7ebc4a76078"
     },
     {
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "sha256": "02a41dc8a48f6e8d702d3d703e33d9d481b775aa5eb6ad2e0d78983f4a1e05c7"
     },
     {
-      "package": "org.autojs.autojs6.test",
+      "package": "com.taobao.idlefish.y.test",
       "sha256": "91bee634c8076d7d3164205ab3935644756ef82ea73fc82e2117e78f9b7cf091"
     },
     {
-      "package": "io.github.supermonster003.autojs6.plugin.opencv",
+      "package": "io.github.supermonster003.idlefish6.plugin.opencv",
       "sha256": "8e8d4477528ad291462a313914f45890f8502a9bb7ad75800d0437da028b2ddb"
     },
     {
-      "package": "io.github.supermonster003.autojs6.plugin.imagequant",
+      "package": "io.github.supermonster003.idlefish6.plugin.imagequant",
       "sha256": "bd20fc412d8740a3f181b2f8c362754a83fea96bece404cd0f95ca7f38000ed0"
     },
     {
-      "package": "io.github.supermonster003.autojs6.plugin.mlkit.barcode",
+      "package": "io.github.supermonster003.idlefish6.plugin.mlkit.barcode",
       "sha256": "41cd1219ac89d3be16e716e69a8274396b33de5f9381e80a129138b145271bb3"
     },
     {
-      "package": "io.github.supermonster003.autojs6.plugin.nodejs",
+      "package": "io.github.supermonster003.idlefish6.plugin.nodejs",
       "sha256": "7cb8d80e96412efec81f5f2a21fe5f117c200db0e4a089e43e64c7568b86f7cd"
     },
     {
-      "package": "io.github.supermonster003.autojs6.plugin.lua.runtime",
+      "package": "io.github.supermonster003.idlefish6.plugin.lua.runtime",
       "sha256": "13c456b039bca7f07469a53de4264ce2aaeee13083797a56b2a539f90396e808"
     },
     {
-      "package": "io.github.supermonster003.autojs6.plugin.quickjs.runtime",
+      "package": "io.github.supermonster003.idlefish6.plugin.quickjs.runtime",
       "sha256": "95498ff777b9ed5082f7102875466e381fae81b2c6bd47c6ba276844268141f5"
     },
     {
-      "package": "io.github.supermonster003.autojs6.plugin.python.runtime",
+      "package": "io.github.supermonster003.idlefish6.plugin.python.runtime",
       "sha256": "2c2990bc959690033c84b1486a1a482eaa50e2fc0695183beb0bf35b1980fec1"
     },
     {
-      "package": "io.github.supermonster003.autojs6.plugin.yolo.ncnn",
+      "package": "io.github.supermonster003.idlefish6.plugin.yolo.ncnn",
       "sha256": "a9397a2f56c1dfbba1040741eb91a2e3a882691d6e1c635974bfb2b60633906b"
     },
     {
-      "package": "io.github.supermonster003.autojs6.plugin.mcp.server",
+      "package": "io.github.supermonster003.idlefish6.plugin.mcp.server",
       "sha256": "3551669cc3287a68e930a66387af539e3953a23d284bd7c58e8648e900fb69d8"
     },
     {
-      "package": "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile",
+      "package": "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile",
       "sha256": "8a58372708d38c48545d5397e16eed62c4f86cb8e056aa051570d082d04acdcf"
     },
     {
-      "package": "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6",
+      "package": "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6",
       "sha256": "ab61aa0d44d0eeb5b3aae176cc3e61786b392724fd99298afd72b28ea59192cf"
     },
     {
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "sha256": "f129c1b8e041ac6849675b5279842c72a06822c5d31019f0c2e0e408f3d748da"
     },
     {
-      "package": "org.autojs.autojs6.test",
+      "package": "com.taobao.idlefish.y.test",
       "sha256": "b9ca7e20c0e32dc997b61e06c99783721d19637cbc344b63297d621ec03fda34"
     }
   ],
@@ -1483,14 +1483,14 @@
       "success": false,
       "sourceReceipt": "build/sdk37-p27/t36-enabled-python-revised/result.json",
       "receiptSha256": "97f43d922a000bc68adc28b26f458c8364d23d721fca909e9a4f0b0161c61928",
-      "firstFailure": "java.lang.ClassCastException: org.autojs.autojs.core.plugin.python.PythonRuntimeExecutionResult cannot be cast to org.autojs.plugin.python.runtime.api.PythonExecutionResult"
+      "firstFailure": "java.lang.ClassCastException: com.taobao.idlefish.y.core.plugin.python.PythonRuntimeExecutionResult cannot be cast to com.taobao.idlefish.y.plugin.python.runtime.api.PythonExecutionResult"
     }
   ],
   "sourceSha256": {
     "app/src/debug/AndroidManifest.xml": "5c78876cd5f619afe3c85790b6fc51ff44c7e26e294e938f2bbb0d58e0bf9000",
-    "app/src/debug/java/org/autojs/autojs/compat/ParcelCompatibilityProbeService.kt": "7e0aa0ea794b2f3e1c05960312580dcf6a69c81dc9d2935e0af9b5be7963b175",
-    "app/src/androidTest/java/org/autojs/autojs/compat/ParcelCompatibilityDeviceTest.kt": "615ad72d886cd7576a9d8e83efa33fd80bb903d8ff2fb1a78480fa7e1d1e0a45",
-    "app/src/androidTest/java/org/autojs/autojs/compat/ParcelPluginRoundTripDeviceTest.kt": "96fa2a943254b0b1faf3bee83703b42baba7adbcc9912fda70f88070604b83f7",
+    "app/src/debug/java/com/taobao/idlefish/y/compat/ParcelCompatibilityProbeService.kt": "7e0aa0ea794b2f3e1c05960312580dcf6a69c81dc9d2935e0af9b5be7963b175",
+    "app/src/androidTest/java/com/taobao/idlefish/y/compat/ParcelCompatibilityDeviceTest.kt": "615ad72d886cd7576a9d8e83efa33fd80bb903d8ff2fb1a78480fa7e1d1e0a45",
+    "app/src/androidTest/java/com/taobao/idlefish/y/compat/ParcelPluginRoundTripDeviceTest.kt": "96fa2a943254b0b1faf3bee83703b42baba7adbcc9912fda70f88070604b83f7",
     "tools/sdk37/run_parcel_tests.py": "f258f2dc3b6655ed1cb811cacaf04bad556b7f37ac29d47c5d3c804f3e08da00",
     "tools/sdk37/test_parcel_evidence.py": "346a86d8b67a531d6cf6ab2b230ea267cca599d796d25d0c151c85ee6dd2eaf8"
   },
@@ -1538,10 +1538,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING org.autojs.autojs6"
+          "am compat reset PARCEL_HARDENING com.taobao.idlefish.y"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for org.autojs.autojs6 to default value.\n",
+        "stdout": "Reset change 416031865 for com.taobao.idlefish.y to default value.\n",
         "stderr": ""
       },
       {
@@ -1550,10 +1550,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING io.github.supermonster003.autojs6.plugin.opencv"
+          "am compat reset PARCEL_HARDENING io.github.supermonster003.idlefish6.plugin.opencv"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for io.github.supermonster003.autojs6.plugin.opencv to default value.\n",
+        "stdout": "Reset change 416031865 for io.github.supermonster003.idlefish6.plugin.opencv to default value.\n",
         "stderr": ""
       },
       {
@@ -1562,10 +1562,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING io.github.supermonster003.autojs6.plugin.imagequant"
+          "am compat reset PARCEL_HARDENING io.github.supermonster003.idlefish6.plugin.imagequant"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for io.github.supermonster003.autojs6.plugin.imagequant to default value.\n",
+        "stdout": "Reset change 416031865 for io.github.supermonster003.idlefish6.plugin.imagequant to default value.\n",
         "stderr": ""
       },
       {
@@ -1574,10 +1574,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile"
+          "am compat reset PARCEL_HARDENING io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile to default value.\n",
+        "stdout": "Reset change 416031865 for io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile to default value.\n",
         "stderr": ""
       },
       {
@@ -1586,10 +1586,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6"
+          "am compat reset PARCEL_HARDENING io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6 to default value.\n",
+        "stdout": "Reset change 416031865 for io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6 to default value.\n",
         "stderr": ""
       },
       {
@@ -1598,10 +1598,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING io.github.supermonster003.autojs6.plugin.mlkit.barcode"
+          "am compat reset PARCEL_HARDENING io.github.supermonster003.idlefish6.plugin.mlkit.barcode"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for io.github.supermonster003.autojs6.plugin.mlkit.barcode to default value.\n",
+        "stdout": "Reset change 416031865 for io.github.supermonster003.idlefish6.plugin.mlkit.barcode to default value.\n",
         "stderr": ""
       },
       {
@@ -1610,10 +1610,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING io.github.supermonster003.autojs6.plugin.yolo.ncnn"
+          "am compat reset PARCEL_HARDENING io.github.supermonster003.idlefish6.plugin.yolo.ncnn"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for io.github.supermonster003.autojs6.plugin.yolo.ncnn to default value.\n",
+        "stdout": "Reset change 416031865 for io.github.supermonster003.idlefish6.plugin.yolo.ncnn to default value.\n",
         "stderr": ""
       },
       {
@@ -1622,10 +1622,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING io.github.supermonster003.autojs6.plugin.nodejs"
+          "am compat reset PARCEL_HARDENING io.github.supermonster003.idlefish6.plugin.nodejs"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for io.github.supermonster003.autojs6.plugin.nodejs to default value.\n",
+        "stdout": "Reset change 416031865 for io.github.supermonster003.idlefish6.plugin.nodejs to default value.\n",
         "stderr": ""
       },
       {
@@ -1634,10 +1634,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING io.github.supermonster003.autojs6.plugin.lua.runtime"
+          "am compat reset PARCEL_HARDENING io.github.supermonster003.idlefish6.plugin.lua.runtime"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for io.github.supermonster003.autojs6.plugin.lua.runtime to default value.\n",
+        "stdout": "Reset change 416031865 for io.github.supermonster003.idlefish6.plugin.lua.runtime to default value.\n",
         "stderr": ""
       },
       {
@@ -1646,10 +1646,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING io.github.supermonster003.autojs6.plugin.quickjs.runtime"
+          "am compat reset PARCEL_HARDENING io.github.supermonster003.idlefish6.plugin.quickjs.runtime"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for io.github.supermonster003.autojs6.plugin.quickjs.runtime to default value.\n",
+        "stdout": "Reset change 416031865 for io.github.supermonster003.idlefish6.plugin.quickjs.runtime to default value.\n",
         "stderr": ""
       },
       {
@@ -1658,10 +1658,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING io.github.supermonster003.autojs6.plugin.python.runtime"
+          "am compat reset PARCEL_HARDENING io.github.supermonster003.idlefish6.plugin.python.runtime"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for io.github.supermonster003.autojs6.plugin.python.runtime to default value.\n",
+        "stdout": "Reset change 416031865 for io.github.supermonster003.idlefish6.plugin.python.runtime to default value.\n",
         "stderr": ""
       },
       {
@@ -1670,10 +1670,10 @@
           "-s",
           "127.0.0.1:5573",
           "shell",
-          "am compat reset PARCEL_HARDENING io.github.supermonster003.autojs6.plugin.mcp.server"
+          "am compat reset PARCEL_HARDENING io.github.supermonster003.idlefish6.plugin.mcp.server"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 416031865 for io.github.supermonster003.autojs6.plugin.mcp.server to default value.\n",
+        "stdout": "Reset change 416031865 for io.github.supermonster003.idlefish6.plugin.mcp.server to default value.\n",
         "stderr": ""
       }
     ],

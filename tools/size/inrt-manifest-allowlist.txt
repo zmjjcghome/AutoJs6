@@ -13,43 +13,43 @@
 # 其余各段的组件都允许. main 或依赖库新增的组件在加入本名单之前审计不通过.
 
 [keep: script backends (research-04 C)]
-activity org.autojs.autojs.execution.ScriptExecuteActivity
-activity org.autojs.autojs.core.permission.PermissionRequestActivity
-activity org.autojs.autojs.core.activity.StartForResultActivity
-service org.autojs.autojs.ui.enhancedfloaty.FloatyService
-service org.autojs.autojs.external.foreground.AppForegroundService
-service org.autojs.autojs.core.media.ScriptMusicService
-service org.autojs.autojs.core.image.capture.ScreenCapturerForegroundService
-service org.autojs.autojs.engine.NodeAudioRecordingService
-service org.autojs.autojs.engine.NodeBridgeEngineDispatchService
-service org.autojs.autojs.engine.NodeBridgeRhinoExecutionService
-service org.autojs.autojs.engine.NodeBridgeUiDispatchService
-service org.autojs.autojs.engine.RuntimeWebMediaService
-activity org.autojs.autojs.engine.NodeBridgeUiActivity
-activity org.autojs.autojs.engine.NodeDialogActivity
-activity org.autojs.autojs.engine.RuntimeComposeActivity
-activity org.autojs.autojs.engine.RuntimeInteropActivity
-activity org.autojs.autojs.engine.RuntimeWebActionActivity
-provider org.autojs.autojs.deviceid.DeviceIdProvider
-receiver org.autojs.autojs.timing.TaskReceiver actions=org.autojs.autojs.action.task
-receiver org.autojs.autojs.timing.TimedTaskAlarmReceiver
-receiver org.autojs.autojs.timing.BootCompletedReceiver actions=android.intent.action.BOOT_COMPLETED,android.intent.action.LOCKED_BOOT_COMPLETED
-receiver org.autojs.autojs.external.receiver.StaticBroadcastReceiver actions=android.intent.action.ACTION_BATTERY_CHANGED,android.intent.action.ACTION_POWER_CONNECTED,android.intent.action.ACTION_POWER_DISCONNECTED,android.intent.action.ACTION_SHUTDOWN,android.intent.action.BOOT_COMPLETED,android.intent.action.DATE_CHANGED,android.intent.action.DREAMING_STARTED,android.intent.action.DREAMING_STOPPED,android.intent.action.HEADSET_PLUG,android.intent.action.INPUT_METHOD_CHANGED,android.intent.action.LOCALE_CHANGED,android.intent.action.MEDIA_BUTTON,android.intent.action.MEDIA_CHECKING,android.intent.action.MEDIA_MOUNTED,android.intent.action.PACKAGE_ADDED,android.intent.action.PACKAGE_CHANGED,android.intent.action.PACKAGE_DATA_CLEARED,android.intent.action.PACKAGE_FIRST_LAUNCH,android.intent.action.PACKAGE_REMOVED,android.intent.action.PACKAGE_RESTARTED,android.intent.action.PROVIDER_CHANGED,android.intent.action.QUICKBOOT_POWERON,android.intent.action.TIMEZONE_CHANGED,android.intent.action.TIME_SET,android.intent.action.UID_REMOVED,android.intent.action.USER_PRESENT,android.intent.action.USER_UNLOCKED,android.intent.action.WALLPAPER_CHANGED,android.net.conn.CONNECTIVITY_CHANGE
+activity com.taobao.idlefish.y.execution.ScriptExecuteActivity
+activity com.taobao.idlefish.y.core.permission.PermissionRequestActivity
+activity com.taobao.idlefish.y.core.activity.StartForResultActivity
+service com.taobao.idlefish.y.ui.enhancedfloaty.FloatyService
+service com.taobao.idlefish.y.external.foreground.AppForegroundService
+service com.taobao.idlefish.y.core.media.ScriptMusicService
+service com.taobao.idlefish.y.core.image.capture.ScreenCapturerForegroundService
+service com.taobao.idlefish.y.engine.NodeAudioRecordingService
+service com.taobao.idlefish.y.engine.NodeBridgeEngineDispatchService
+service com.taobao.idlefish.y.engine.NodeBridgeRhinoExecutionService
+service com.taobao.idlefish.y.engine.NodeBridgeUiDispatchService
+service com.taobao.idlefish.y.engine.RuntimeWebMediaService
+activity com.taobao.idlefish.y.engine.NodeBridgeUiActivity
+activity com.taobao.idlefish.y.engine.NodeDialogActivity
+activity com.taobao.idlefish.y.engine.RuntimeComposeActivity
+activity com.taobao.idlefish.y.engine.RuntimeInteropActivity
+activity com.taobao.idlefish.y.engine.RuntimeWebActionActivity
+provider com.taobao.idlefish.y.deviceid.DeviceIdProvider
+receiver com.taobao.idlefish.y.timing.TaskReceiver actions=com.taobao.idlefish.y.action.task
+receiver com.taobao.idlefish.y.timing.TimedTaskAlarmReceiver
+receiver com.taobao.idlefish.y.timing.BootCompletedReceiver actions=android.intent.action.BOOT_COMPLETED,android.intent.action.LOCKED_BOOT_COMPLETED
+receiver com.taobao.idlefish.y.external.receiver.StaticBroadcastReceiver actions=android.intent.action.ACTION_BATTERY_CHANGED,android.intent.action.ACTION_POWER_CONNECTED,android.intent.action.ACTION_POWER_DISCONNECTED,android.intent.action.ACTION_SHUTDOWN,android.intent.action.BOOT_COMPLETED,android.intent.action.DATE_CHANGED,android.intent.action.DREAMING_STARTED,android.intent.action.DREAMING_STOPPED,android.intent.action.HEADSET_PLUG,android.intent.action.INPUT_METHOD_CHANGED,android.intent.action.LOCALE_CHANGED,android.intent.action.MEDIA_BUTTON,android.intent.action.MEDIA_CHECKING,android.intent.action.MEDIA_MOUNTED,android.intent.action.PACKAGE_ADDED,android.intent.action.PACKAGE_CHANGED,android.intent.action.PACKAGE_DATA_CLEARED,android.intent.action.PACKAGE_FIRST_LAUNCH,android.intent.action.PACKAGE_REMOVED,android.intent.action.PACKAGE_RESTARTED,android.intent.action.PROVIDER_CHANGED,android.intent.action.QUICKBOOT_POWERON,android.intent.action.TIMEZONE_CHANGED,android.intent.action.TIME_SET,android.intent.action.UID_REMOVED,android.intent.action.USER_PRESENT,android.intent.action.USER_UNLOCKED,android.intent.action.WALLPAPER_CHANGED,android.net.conn.CONNECTIVITY_CHANGE
 
 [keep: packaged app entries (research-04 C)]
-activity org.autojs.autojs.inrt.SplashActivity actions=android.intent.action.MAIN
-activity org.autojs.autojs.inrt.LogActivity
-activity org.autojs.autojs.inrt.SettingsActivity
-receiver org.autojs.autojs.inrt.InrtBootCompletedReceiver actions=android.intent.action.BOOT_COMPLETED,android.intent.action.LOCKED_BOOT_COMPLETED,android.intent.action.USER_UNLOCKED
-receiver org.autojs.autojs.inrt.InrtPackageReplacedReceiver actions=android.intent.action.MY_PACKAGE_REPLACED
+activity com.taobao.idlefish.y.inrt.SplashActivity actions=android.intent.action.MAIN
+activity com.taobao.idlefish.y.inrt.LogActivity
+activity com.taobao.idlefish.y.inrt.SettingsActivity
+receiver com.taobao.idlefish.y.inrt.InrtBootCompletedReceiver actions=android.intent.action.BOOT_COMPLETED,android.intent.action.LOCKED_BOOT_COMPLETED,android.intent.action.USER_UNLOCKED
+receiver com.taobao.idlefish.y.inrt.InrtPackageReplacedReceiver actions=android.intent.action.MY_PACKAGE_REPLACED
 
 [conditional: services the build page can leave out (D7, roadmap P1.5)]
-service org.autojs.autojs.core.accessibility.AccessibilityServiceUsher actions=android.accessibilityservice.AccessibilityService if=accessibility
-service org.autojs.autojs.core.notification.NotificationListenerService actions=android.service.notification.NotificationListenerService if=notification-listener
+service com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher actions=android.accessibilityservice.AccessibilityService if=accessibility
+service com.taobao.idlefish.y.core.notification.NotificationListenerService actions=android.service.notification.NotificationListenerService if=notification-listener
 
 [keep: research-04 D kept after the review of roadmap P1.4 (evidence p1.4-component-review-20261118.md)]
-activity org.autojs.autojs.ui.error.CrashReportActivity
-activity org.autojs.autojs.ui.error.ErrorDialogActivity
+activity com.taobao.idlefish.y.ui.error.CrashReportActivity
+activity com.taobao.idlefish.y.ui.error.ErrorDialogActivity
 
 [library: components merged from dependencies]
 service androidx.appcompat.app.AppLocalesMetadataHolderService

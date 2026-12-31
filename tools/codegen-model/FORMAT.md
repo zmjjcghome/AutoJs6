@@ -9,7 +9,7 @@ verification labels; they are never candidate-search or feature inputs.
   "format": 1,
   "groupId": "fixture-list-42-buy-item-2",
   "source": "fixture",
-  "app": "org.autojs.test.codegen.fixture",
+  "app": "com.taobao.idlefish.y.test.codegen.fixture",
   "screenFamily": "list",
   "request": {
     "scope": "single",

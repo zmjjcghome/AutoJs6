@@ -14,10 +14,10 @@ push was performed.
   drain in fragments that fit the Node and Bun JSON transports.
 - A gallery viewer is an EventEmitter session with open, page, error and a terminal close event. The execution stays alive
   until close; when the script ends the viewer stays with the user and a waiting picker or editor ends.
-- The Node facades are the Bun facades (`__autojs6_create_plugin_family`, copied by sync-plugin-family.mjs), and colors.theme
+- The Node facades are the Bun facades (`__idlefish6_create_plugin_family`, copied by sync-plugin-family.mjs), and colors.theme
   lives in the shared colors core, so the argument rules, error classes and error codes are Rhino's in all forms.
 - Packaged applications cannot reach 3-Maple Image and Batch Rename: both plugins require the signature permission
-  org.autojs.permission.PLUGIN and have no packaged entry. The same holds for Rhino in a packaged application (Q196).
+  com.taobao.idlefish.y.permission.PLUGIN and have no packaged entry. The same holds for Rhino in a packaged application (Q196).
 
 ## Device evidence
 

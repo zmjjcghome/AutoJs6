@@ -1,15 +1,15 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
-    id("org.autojs.build.signs")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.signs")
     id("com.android.application")
 }
 
 android {
-    namespace = "org.autojs.plugin.speech.fake"
+    namespace = "com.taobao.idlefish.y.plugin.speech.fake"
     compileSdk = versions.sdkVersionCompile
     defaultConfig {
-        applicationId = "org.autojs.plugin.speech.fake"
+        applicationId = "com.taobao.idlefish.y.plugin.speech.fake"
         minSdk = versions.sdkVersionMin
         targetSdk = versions.sdkVersionTarget
         versionCode = 1

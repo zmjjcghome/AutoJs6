@@ -1,8 +1,8 @@
 # Bridge gate sdk_gphone64_x86_64 (6640) 20261112
 
 - Device: Google sdk_gphone64_x86_64, API 35, serial emulator-5574
-- Host: org.autojs.autojs6 versionCode 6640 (6.8.1), debuggable
-- Plugin: io.github.supermonster003.autojs6.plugin.nodejs versionCode 384 (2.2.0), commit 4fbaff4a
+- Host: com.taobao.idlefish.y versionCode 6640 (6.8.1), debuggable
+- Plugin: io.github.supermonster003.idlefish6.plugin.nodejs versionCode 384 (2.2.0), commit 4fbaff4a
 - hidden_api_policy (ROADMAP D9): 1 during each run, before `None`, afterwards `None`
 - Run: sdk_gphone64_x86_64-6640-20261112111549, label capture-p3, 2026-11-12T03:15:49.201177+00:00 -> 2026-11-12T03:18:12.044534+00:00
 - Device state at start: {'batteryLevel': 100, 'powered': ['AC'], 'wakefulness': 'Awake'}

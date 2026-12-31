@@ -1,4 +1,4 @@
-"""Inspect a settings archive of AutoJs6 (docs/settings/ROADMAP.md P6.4 / P6.5 / P16.2, appendix B "format v1", T7 / T21 / T24).
+"""Inspect a settings archive of Idlefish6 (docs/settings/ROADMAP.md P6.4 / P6.5 / P16.2, appendix B "format v1", T7 / T21 / T24).
 
 Usage: py -3.12 -I tools/settings/archive_inspect.py ARCHIVE [--expect-categories N] [--expect-ids ID,ID,...]
        [--set-format-version N --out OUT]
@@ -6,7 +6,7 @@ Usage: py -3.12 -I tools/settings/archive_inspect.py ARCHIVE [--expect-categorie
 Prints a summary of manifest.json (format, version, export time, host, device) and one line per category with the
 number of entries the manifest lists and the number the category file holds, then checks the structure:
   - the file is a zip of at most 16 MB whose first entry is manifest.json, and no file in it inflates beyond 16 MB;
-  - manifest.json has the format "autojs6-settings", a formatVersion >= 1 and every required field (appendix B);
+  - manifest.json has the format "idlefish6-settings", a formatVersion >= 1 and every required field (appendix B);
   - every category of the manifest has categories/<id>.json, whose "id" matches and whose stores hold exactly the
     listed number of entries, each a {"t", "v"} pair with a known type tag and a value of that type;
   - only "credentials" is flagged sensitive, and its file is a sealed envelope (D23): version 1, AES-256-GCM, a
@@ -16,9 +16,9 @@ number of entries the manifest lists and the number the category file holds, the
     without the key of the device, so the manifest's number is shown as listed;
   - every data entry has its file under data/, and the data categories of T19 (P10.1) are checked the way their pages
     read them, with the manifest's number of entries being the number of shortcuts / libraries the file holds:
-    data_shortcuts is data/shortcuts.zip, a shortcut backup ("autojs6-shortcuts" v1 / v2 holding only manifest.json and
+    data_shortcuts is data/shortcuts.zip, a shortcut backup ("idlefish6-shortcuts" v1 / v2 holding only manifest.json and
     icons/<n>.png, each declared icon present once and a PNG), data_color_library is data/color-library.json, a color
-    library document ("autojs6.color-library" schemaVersion 1 with plain or intelligent libraries); data of other ids
+    library document ("idlefish6.color-library" schemaVersion 1 with plain or intelligent libraries); data of other ids
     is only checked to exist;
   - every plugin entry (D3, P13.1) has a package name as id, listed once, a number of entries, an optional boolean
     sensitive (missing in manifests before P16.2, read as false), and its file plugins/<id>/settings.json, a JSON
@@ -42,7 +42,7 @@ import sys
 import zipfile
 
 MAX_BYTES = 16 * 1024 * 1024
-FORMAT = "autojs6-settings"
+FORMAT = "idlefish6-settings"
 TAGS = {"bool", "int", "long", "float", "string", "stringSet", "json"}
 INT_RANGE = (-2 ** 31, 2 ** 31 - 1)
 FINGERPRINT = re.compile(r"[0-9a-f]{16}")
@@ -275,8 +275,8 @@ class Inspector:
                 self.fail(f"{file}: manifest.json is not valid JSON: {e}")
                 return None
             version = root.get("version") if isinstance(root, dict) else None
-            if not isinstance(root, dict) or root.get("format") != "autojs6-shortcuts" or isinstance(version, bool) or str(version) not in ("1", "2"):
-                self.fail(f"{file}: not a shortcut backup of format autojs6-shortcuts v1 / v2")
+            if not isinstance(root, dict) or root.get("format") != "idlefish6-shortcuts" or isinstance(version, bool) or str(version) not in ("1", "2"):
+                self.fail(f"{file}: not a shortcut backup of format idlefish6-shortcuts v1 / v2")
                 return None
             shortcuts = root.get("shortcuts")
             if not isinstance(shortcuts, list) or len(shortcuts) > SHORTCUT_LIMITS["entries"]:
@@ -319,8 +319,8 @@ class Inspector:
             self.fail(f"{file}: not valid JSON: {e}")
             return None
         version = doc.get("schemaVersion") if isinstance(doc, dict) else None
-        if not isinstance(doc, dict) or doc.get("format") != "autojs6.color-library":
-            self.fail(f"{file}: not a color library document (format autojs6.color-library)")
+        if not isinstance(doc, dict) or doc.get("format") != "idlefish6.color-library":
+            self.fail(f"{file}: not a color library document (format idlefish6.color-library)")
             return None
         if isinstance(version, bool) or not isinstance(version, (int, float)) or version != 1:
             self.fail(f"{file}: schemaVersion {version!r} is not 1")

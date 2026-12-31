@@ -27,27 +27,26 @@
     <!--  ! Target API == 29: WRT + [ MSV<29> ] / WRT + [ MSV<28> ] + LGC -->
     <!--  ! Target API >= 30: WRT + [ MSV<29> ] + LGC  + MAN -->
 
-    <!-- Branch "y": a non-official application id declares its own PLUGIN permission, so it installs beside the official AutoJs6. -->
-    <!-- zh-CN: 分支 "y": 非官方 application id 声明自己的 PLUGIN 权限, 以便与官方 AutoJs6 并存安装. -->
+    <!-- Branch "y": a non-official application id declares its own PLUGIN permission, so it installs beside the official Idlefish6. -->
+    <!-- zh-CN: 分支 "y": 非官方 application id 声明自己的 PLUGIN 权限, 以便与官方 Idlefish6 并存安装. -->
     <permission
-        android:name="${autojsPluginPermissionDeclaration}"
+        android:name="${idlefishPluginPermissionDeclaration}"
         android:protectionLevel="signature" />
 
-    <uses-permission android:name="org.autojs.permission.AI_RUNTIME" />
-    <uses-permission android:name="org.autojs.permission.AGENT_RUNTIME" />
-    <uses-permission android:name="org.autojs.permission.PLUGIN" />
-    <uses-permission android:name="org.autojs.plugin.mail.permission.RUNTIME" />
-    <uses-permission android:name="org.autojs.plugin.epub.permission.RUNTIME" />
-    <uses-permission android:name="org.autojs.plugin.xlsx.permission.RUNTIME" />
-    <uses-permission android:name="org.autojs.plugin.pdf.permission.RUNTIME" />
-    <uses-permission android:name="org.autojs.plugin.speech.permission.RUNTIME" />
-    <uses-permission android:name="org.autojs.plugin.nodejs.permission.RUNTIME" />
-    <uses-permission android:name="org.autojs.permission.BUN_PACKAGED_RUNTIME" />
+    <uses-permission android:name="com.taobao.idlefish.y.permission.AI_RUNTIME" />
+    <uses-permission android:name="com.taobao.idlefish.y.permission.AGENT_RUNTIME" />
+    <uses-permission android:name="com.taobao.idlefish.y.permission.PLUGIN" />
+    <uses-permission android:name="com.taobao.idlefish.y.plugin.mail.permission.RUNTIME" />
+    <uses-permission android:name="com.taobao.idlefish.y.plugin.epub.permission.RUNTIME" />
+    <uses-permission android:name="com.taobao.idlefish.y.plugin.xlsx.permission.RUNTIME" />
+    <uses-permission android:name="com.taobao.idlefish.y.plugin.pdf.permission.RUNTIME" />
+    <uses-permission android:name="com.taobao.idlefish.y.plugin.speech.permission.RUNTIME" />
+    <uses-permission android:name="com.taobao.idlefish.y.plugin.nodejs.permission.RUNTIME" />
+    <uses-permission android:name="com.taobao.idlefish.y.permission.BUN_PACKAGED_RUNTIME" />
     <uses-permission android:name="android.permission.QUERY_ADVANCED_PROTECTION_MODE" />
 
     <queries>
-        <package android:name="org.autojs.autojs6" />
-        <!-- Branch "y": the host of this build is com.taobao.idlefish.y (RuntimeAgentBridge.HOST). -->
+        <!-- Branch "z": the host of this build is com.taobao.idlefish.y (RuntimeAgentBridge.HOST). -->
         <package android:name="com.taobao.idlefish.y" />
         <provider android:authorities="com.taobao.idlefish.y.agent.runtime" />
         <!-- Apps with a launcher entry stay visible to app.launch / launchApp / getPackageName in packaged apps without QUERY_ALL_PACKAGES (feedback-680 P16.2). -->
@@ -57,141 +56,141 @@
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.MAIL_PACKAGED" />
+            <action android:name="com.taobao.idlefish.y.plugin.MAIL_PACKAGED" />
             <category android:name="mail" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.EPUB_PACKAGED" />
+            <action android:name="com.taobao.idlefish.y.plugin.EPUB_PACKAGED" />
             <category android:name="epub" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.EPUB_PACKAGED_READER_OPEN" />
+            <action android:name="com.taobao.idlefish.y.plugin.EPUB_PACKAGED_READER_OPEN" />
             <category android:name="android.intent.category.DEFAULT" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.nodejs.PACKAGED_WAKE" />
+            <action android:name="com.taobao.idlefish.y.plugin.nodejs.PACKAGED_WAKE" />
             <category android:name="android.intent.category.DEFAULT" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.nodejs.PACKAGED_RUNTIME" />
+            <action android:name="com.taobao.idlefish.y.plugin.nodejs.PACKAGED_RUNTIME" />
             <category android:name="nodejs" />
         </intent>
-        <package android:name="io.github.supermonster003.autojs6.plugin.three.amber.player" />
-        <package android:name="io.github.supermonster003.autojs6.plugin.mcp.server" />
-        <package android:name="io.github.supermonster003.autojs6.plugin.three.shell.terminal" />
-        <package android:name="io.github.supermonster003.autojs6.plugin.three.macaw.speech" />
-        <package android:name="io.github.supermonster003.autojs6.plugin.three.chime.alarm" />
-        <package android:name="io.github.supermonster003.autojs6.plugin.three.prism.camera" />
-        <package android:name="io.github.supermonster003.autojs6.plugin.three.paper.pdf" />
-        <package android:name="io.github.supermonster003.autojs6.plugin.three.slate.studio" />
+        <package android:name="io.github.supermonster003.idlefish6.plugin.three.amber.player" />
+        <package android:name="io.github.supermonster003.idlefish6.plugin.mcp.server" />
+        <package android:name="io.github.supermonster003.idlefish6.plugin.three.shell.terminal" />
+        <package android:name="io.github.supermonster003.idlefish6.plugin.three.macaw.speech" />
+        <package android:name="io.github.supermonster003.idlefish6.plugin.three.chime.alarm" />
+        <package android:name="io.github.supermonster003.idlefish6.plugin.three.prism.camera" />
+        <package android:name="io.github.supermonster003.idlefish6.plugin.three.paper.pdf" />
+        <package android:name="io.github.supermonster003.idlefish6.plugin.three.slate.studio" />
         <intent>
-            <action android:name="org.autojs.plugin.INFO" />
+            <action android:name="com.taobao.idlefish.y.plugin.INFO" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.bun.RUNTIME" />
+            <action android:name="com.taobao.idlefish.y.plugin.bun.RUNTIME" />
             <category android:name="bun" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.bun.PACKAGED_RUNTIME" />
+            <action android:name="com.taobao.idlefish.y.plugin.bun.PACKAGED_RUNTIME" />
             <category android:name="bun" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.THREE_STOVE_AGENT" />
+            <action android:name="com.taobao.idlefish.y.plugin.THREE_STOVE_AGENT" />
             <category android:name="three-stove-agent" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.MAIL" />
+            <action android:name="com.taobao.idlefish.y.plugin.MAIL" />
             <category android:name="mail" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.INSTALLER" />
+            <action android:name="com.taobao.idlefish.y.plugin.INSTALLER" />
             <category android:name="installer" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.EPUB" />
+            <action android:name="com.taobao.idlefish.y.plugin.EPUB" />
             <category android:name="epub" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.TERMINAL" />
+            <action android:name="com.taobao.idlefish.y.plugin.TERMINAL" />
             <category android:name="terminal" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.TERMINAL_OPEN" />
+            <action android:name="com.taobao.idlefish.y.plugin.TERMINAL_OPEN" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.TERMINAL_SETTINGS" />
+            <action android:name="com.taobao.idlefish.y.plugin.TERMINAL_SETTINGS" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.BATCH_RENAME" />
+            <action android:name="com.taobao.idlefish.y.plugin.BATCH_RENAME" />
             <category android:name="batch-rename" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.GALLERY" />
+            <action android:name="com.taobao.idlefish.y.plugin.GALLERY" />
             <category android:name="gallery" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.SPEECH" />
+            <action android:name="com.taobao.idlefish.y.plugin.SPEECH" />
             <category android:name="speech" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.speech.PACKAGED" />
+            <action android:name="com.taobao.idlefish.y.plugin.speech.PACKAGED" />
             <category android:name="speech" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.ALARM" />
+            <action android:name="com.taobao.idlefish.y.plugin.ALARM" />
             <category android:name="alarm" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.CAMERA" />
+            <action android:name="com.taobao.idlefish.y.plugin.CAMERA" />
             <category android:name="camera" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.PDF" />
+            <action android:name="com.taobao.idlefish.y.plugin.PDF" />
             <category android:name="pdf" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.PDF_PACKAGED" />
+            <action android:name="com.taobao.idlefish.y.plugin.PDF_PACKAGED" />
             <category android:name="pdf" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.PDF_PACKAGED_VIEWER_OPEN" />
+            <action android:name="com.taobao.idlefish.y.plugin.PDF_PACKAGED_VIEWER_OPEN" />
             <category android:name="android.intent.category.DEFAULT" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.MEDIA_STUDIO" />
+            <action android:name="com.taobao.idlefish.y.plugin.MEDIA_STUDIO" />
             <category android:name="media-studio" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.XLSX" />
+            <action android:name="com.taobao.idlefish.y.plugin.XLSX" />
             <category android:name="xlsx" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.XLSX_PACKAGED" />
+            <action android:name="com.taobao.idlefish.y.plugin.XLSX_PACKAGED" />
             <category android:name="xlsx" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.XLSX_PACKAGED_VIEWER_OPEN" />
+            <action android:name="com.taobao.idlefish.y.plugin.XLSX_PACKAGED_VIEWER_OPEN" />
             <category android:name="android.intent.category.DEFAULT" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.AI_PROVIDER" />
+            <action android:name="com.taobao.idlefish.y.plugin.AI_PROVIDER" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.AI_PROVIDER_SETTINGS" />
+            <action android:name="com.taobao.idlefish.y.plugin.AI_PROVIDER_SETTINGS" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.YOLO" />
+            <action android:name="com.taobao.idlefish.y.plugin.YOLO" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.EDITOR" />
+            <action android:name="com.taobao.idlefish.y.plugin.EDITOR" />
             <category android:name="ace-editor" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.OPENCV" />
+            <action android:name="com.taobao.idlefish.y.plugin.OPENCV" />
             <category android:name="opencv-runtime" />
         </intent>
         <intent>
-            <action android:name="org.autojs.plugin.IMAGE_QUANT" />
+            <action android:name="com.taobao.idlefish.y.plugin.IMAGE_QUANT" />
             <category android:name="imagequant-runtime" />
         </intent>
         <intent>
@@ -336,7 +335,7 @@
         android:protectionLevel="signature"
         tools:ignore="ProtectedPermissions" />
 
-    <!-- 非 AutoJs6 运行必需, 不会主动申请, 脚本可自行申请 -->
+    <!-- 非 Idlefish6 运行必需, 不会主动申请, 脚本可自行申请 -->
 
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
@@ -400,7 +399,7 @@
     <!-- https://stackoverflow.com/questions/27396892/what-are-advantages-of-setting-largeheap-to-true -->
     <!-- However, "largeHeap" may be helpful for prevent LeakCanary from OOM when analyzing detected memory leaks. -->
     <application
-        android:name="org.autojs.autojs.App"
+        android:name="com.taobao.idlefish.y.App"
         android:allowBackup="false"
         android:hardwareAccelerated="true"
         android:icon="${icon}"
@@ -471,7 +470,7 @@
 
 
         <activity
-            android:name="org.autojs.autojs.ui.error.CrashReportActivity"
+            android:name="com.taobao.idlefish.y.ui.error.CrashReportActivity"
             android:process=":crash_report"
             android:exported="false"
             android:launchMode="singleTask"
@@ -479,7 +478,7 @@
             android:excludeFromRecents="true" />
 
         <activity
-            android:name="org.autojs.autojs.ui.error.ErrorDialogActivity"
+            android:name="com.taobao.idlefish.y.ui.error.ErrorDialogActivity"
             android:theme="@style/AppTheme.Transparent"
             android:exported="false" />
 
@@ -500,10 +499,10 @@
 
 
 
-        <service android:name="org.autojs.autojs.ui.enhancedfloaty.FloatyService" />
+        <service android:name="com.taobao.idlefish.y.ui.enhancedfloaty.FloatyService" />
 
         <service
-            android:name="org.autojs.autojs.external.foreground.AppForegroundService"
+            android:name="com.taobao.idlefish.y.external.foreground.AppForegroundService"
             android:foregroundServiceType="specialUse">
 
             <property
@@ -512,58 +511,58 @@
         </service>
 
         <service
-            android:name="org.autojs.autojs.core.media.ScriptMusicService"
+            android:name="com.taobao.idlefish.y.core.media.ScriptMusicService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
         <service
-            android:name="org.autojs.autojs.engine.NodeBridgeEngineDispatchService"
+            android:name="com.taobao.idlefish.y.engine.NodeBridgeEngineDispatchService"
             android:exported="false" />
 
         <service
-            android:name="org.autojs.autojs.engine.NodeBridgeRhinoExecutionService"
+            android:name="com.taobao.idlefish.y.engine.NodeBridgeRhinoExecutionService"
             android:exported="false" />
 
         <service
-            android:name="org.autojs.autojs.engine.NodeBridgeUiDispatchService"
+            android:name="com.taobao.idlefish.y.engine.NodeBridgeUiDispatchService"
             android:exported="false" />
 
         <service
-            android:name="org.autojs.autojs.engine.NodeAudioRecordingService"
+            android:name="com.taobao.idlefish.y.engine.NodeAudioRecordingService"
             android:exported="false"
             android:foregroundServiceType="microphone" />
 
         <service
-            android:name="org.autojs.autojs.engine.RuntimeWebMediaService"
+            android:name="com.taobao.idlefish.y.engine.RuntimeWebMediaService"
             android:exported="false"
             android:foregroundServiceType="camera|microphone" />
 
         <activity
-            android:name="org.autojs.autojs.engine.RuntimeComposeActivity"
+            android:name="com.taobao.idlefish.y.engine.RuntimeComposeActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:theme="@style/ScriptTheme" />
 
         <activity
-            android:name="org.autojs.autojs.engine.RuntimeInteropActivity"
+            android:name="com.taobao.idlefish.y.engine.RuntimeInteropActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:theme="@style/ScriptTheme" />
 
         <activity
-            android:name="org.autojs.autojs.engine.RuntimeWebActionActivity"
+            android:name="com.taobao.idlefish.y.engine.RuntimeWebActionActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:theme="@style/ScriptTheme.Transparent" />
 
         <activity
-            android:name="org.autojs.autojs.engine.NodeBridgeUiActivity"
+            android:name="com.taobao.idlefish.y.engine.NodeBridgeUiActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:theme="@style/AppTheme" />
 
         <activity
-            android:name="org.autojs.autojs.engine.NodeDialogActivity"
+            android:name="com.taobao.idlefish.y.engine.NodeDialogActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
@@ -572,7 +571,7 @@
 
 
         <receiver
-            android:name="org.autojs.autojs.external.receiver.StaticBroadcastReceiver"
+            android:name="com.taobao.idlefish.y.external.receiver.StaticBroadcastReceiver"
             android:exported="false">
 
             <intent-filter>
@@ -622,7 +621,7 @@
 
 
         <service
-            android:name="org.autojs.autojs.core.notification.NotificationListenerService"
+            android:name="com.taobao.idlefish.y.core.notification.NotificationListenerService"
             android:exported="false"
             android:label="@string/app_name"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
@@ -633,18 +632,18 @@
         </service>
 
         <receiver
-            android:name="org.autojs.autojs.timing.TaskReceiver"
+            android:name="com.taobao.idlefish.y.timing.TaskReceiver"
             android:exported="false">
 
             <intent-filter>
-                <action android:name="org.autojs.autojs.action.task" />
+                <action android:name="com.taobao.idlefish.y.action.task" />
             </intent-filter>
         </receiver>
 
 
 
         <!--<receiver-->
-        <!--        android:name="org.autojs.autojs.ui.main.drawer.DrawerFragment.BatteryChangedReceiver"-->
+        <!--        android:name="com.taobao.idlefish.y.ui.main.drawer.DrawerFragment.BatteryChangedReceiver"-->
         <!--        android:exported="true">-->
         <!--    <intent-filter>-->
         <!--        <action android:name="android.intent.action.ACTION_BATTERY_CHANGED" />-->
@@ -654,13 +653,13 @@
         <!--</receiver>-->
 
         <receiver
-            android:name="org.autojs.autojs.timing.TimedTaskAlarmReceiver"
+            android:name="com.taobao.idlefish.y.timing.TimedTaskAlarmReceiver"
             android:exported="false" />
 
 
 
         <receiver
-            android:name="org.autojs.autojs.timing.BootCompletedReceiver"
+            android:name="com.taobao.idlefish.y.timing.BootCompletedReceiver"
             android:enabled="true"
             android:exported="true">
 
@@ -671,7 +670,7 @@
         </receiver>
 
         <receiver
-            android:name="org.autojs.autojs.inrt.InrtBootCompletedReceiver"
+            android:name="com.taobao.idlefish.y.inrt.InrtBootCompletedReceiver"
             android:enabled="true"
             android:exported="true">
 
@@ -683,7 +682,7 @@
         </receiver>
 
         <receiver
-            android:name="org.autojs.autojs.inrt.InrtPackageReplacedReceiver"
+            android:name="com.taobao.idlefish.y.inrt.InrtPackageReplacedReceiver"
             android:exported="false">
 
             <intent-filter>
@@ -708,24 +707,24 @@
         <!-- Keep the running script and its view tree when split-screen changes size classes. -->
         <!-- zh-CN: 分屏改变窗口尺寸类别时, 保留正在运行的脚本及其视图树. -->
         <activity
-            android:name="org.autojs.autojs.execution.ScriptExecuteActivity"
+            android:name="com.taobao.idlefish.y.execution.ScriptExecuteActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|locale"
             android:theme="@style/ScriptTheme" />
 
         <activity
-            android:name="org.autojs.autojs.core.permission.PermissionRequestActivity"
+            android:name="com.taobao.idlefish.y.core.permission.PermissionRequestActivity"
             android:excludeFromRecents="true"
-            android:taskAffinity="org.autojs.autojs.core.permission.PermissionRequestActivity"
+            android:taskAffinity="com.taobao.idlefish.y.core.permission.PermissionRequestActivity"
             android:theme="@style/ScriptTheme.Transparent" />
 
         <activity
-            android:name="org.autojs.autojs.core.activity.StartForResultActivity"
+            android:name="com.taobao.idlefish.y.core.activity.StartForResultActivity"
             android:excludeFromRecents="true"
-            android:taskAffinity="org.autojs.autojs.core.activity.StartForResultActivity"
+            android:taskAffinity="com.taobao.idlefish.y.core.activity.StartForResultActivity"
             android:theme="@style/ScriptTheme.Transparent" />
 
         <service
-            android:name="org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+            android:name="com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             android:exported="true">
 
@@ -739,7 +738,7 @@
         </service>
 
         <service
-            android:name="org.autojs.autojs.core.image.capture.ScreenCapturerForegroundService"
+            android:name="com.taobao.idlefish.y.core.image.capture.ScreenCapturerForegroundService"
             android:foregroundServiceType="mediaProjection" />
 
         <service
@@ -755,7 +754,7 @@
         <service android:name="org.eclipse.paho.android.service.MqttService" />
 
         <activity
-            android:name="org.autojs.autojs.inrt.SplashActivity"
+            android:name="com.taobao.idlefish.y.inrt.SplashActivity"
             android:exported="true"
             android:theme="@style/AppTheme.Splash">
 
@@ -770,12 +769,12 @@
         </activity>
 
         <activity
-            android:name="org.autojs.autojs.inrt.LogActivity"
+            android:name="com.taobao.idlefish.y.inrt.LogActivity"
             android:exported="true"
             android:theme="@style/AppTheme.NoActionBarInrt" />
 
         <activity
-            android:name="org.autojs.autojs.inrt.SettingsActivity"
+            android:name="com.taobao.idlefish.y.inrt.SettingsActivity"
             android:exported="true"
             android:theme="@style/AppTheme.NoActionBarInrt" />
 
@@ -793,7 +792,7 @@
             android:value="true" />
 
         <provider
-            android:name="org.autojs.autojs.deviceid.DeviceIdProvider"
+            android:name="com.taobao.idlefish.y.deviceid.DeviceIdProvider"
             android:authorities="${applicationId}.deviceid.provider"
             android:exported="true" />
     </application>

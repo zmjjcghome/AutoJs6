@@ -9,7 +9,7 @@ from returned_objects import attach as attach_returned
 import runtime_matrix
 
 HOST = Path(__file__).resolve().parents[2]
-CONTRACT = 'plugin-api/compose-ui-api/src/main/java/org/autojs/plugin/compose/api'
+CONTRACT = 'plugin-api/compose-ui-api/src/main/java/com/taobao/idlefish/y/plugin/compose/api'
 POLICY = {'pluginExports': {'compose': {'kind': 'compose-ui-catalog', 'module': 'compose', 'root': CONTRACT}}}
 DTS = '''declare namespace Sample {
     type Listener = (event: { readonly name: string }) => void;
@@ -118,7 +118,7 @@ class ComposeCatalogueTests(unittest.TestCase):
                   'summary': {'byColumn': {'doc': {}, 'dts': {}, 'ace': {}}}}
         with tempfile.TemporaryDirectory() as directory:
             markdown = Path(directory) / 'MATRIX.md'
-            markdown.write_text('<!-- runtime-matrix: schema=autojs6-runtime-matrix-v1 dataSource=ksp rows=0 -->\n', encoding='utf-8')
+            markdown.write_text('<!-- runtime-matrix: schema=idlefish6-runtime-matrix-v1 dataSource=ksp rows=0 -->\n', encoding='utf-8')
             self.assertEqual('skipped', runtime_matrix.compare_markdown(matrix, markdown))
             baseline = Path(directory) / 'pending-baseline.json'
             baseline.write_text(json.dumps({'schema': runtime_matrix.BASELINE_SCHEMA, 'dataSource': 'ksp', 'pending': {}}), encoding='utf-8')
@@ -136,7 +136,7 @@ class DtsInterfaceTests(unittest.TestCase):
         config.write_text(json.dumps({'objects': [
             {'object': 'SamplePanel', 'class': 'Sample.Panel', 'memberSource': 'plugin:sample', 'catalog': 'Panel', 'producers': ['sample.open']},
         ]}), encoding='utf-8')
-        return config, {'pluginExports': {'sample': {'kind': 'dts-interfaces', 'plugin': 'AutoJs6-Plugin-Sample', 'file': 'sample.d.ts', 'root': root}}}
+        return config, {'pluginExports': {'sample': {'kind': 'dts-interfaces', 'plugin': 'Idlefish6-Plugin-Sample', 'file': 'sample.d.ts', 'root': root}}}
 
     def test_members_of_an_interface_and_its_bases(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -22,7 +22,7 @@ and contains no Compose implementation dependency.
 - `src/test/resources/compose-ui-v1.snapshot` is the reviewed compatibility snapshot: public literals,
   enum names, loading method signatures, model constructors/getters, and all catalog records.
   A change to these semantics requires an explicit version decision and a reviewed snapshot update.
-- `CONTRACT_VERSION=1`, `MIN_SUPPORTED=1`. `REQUIRED_HOST_VERSION_CODE=5316` is confirmed at P1.3 (AutoJs6 6.8.0). This build includes
+- `CONTRACT_VERSION=1`, `MIN_SUPPORTED=1`. `REQUIRED_HOST_VERSION_CODE=5316` is confirmed at P1.3 (Idlefish6 6.8.0). This build includes
   the V1 loader, session core, shared dependencies and Plugin Center registration. Only this deployment
   metadata changes in the frozen snapshot; the V1 wire API remains unchanged.
 - `api.spike` (version -1) is outside the frozen V1 surface. P1.2 removes all implementation/test
@@ -36,7 +36,7 @@ No temporary Android component or Compose implementation is added to the host AP
 
 ## Loading and thread ownership
 
-The renderer factory is named by application metadata `org.autojs.plugin.compose.RENDERER_FACTORY`
+The renderer factory is named by application metadata `com.taobao.idlefish.y.plugin.compose.RENDERER_FACTORY`
 and has a public no-argument constructor. Discovery uses INFO category `compose-ui`. The host loads
 the plugin with a parent-first PathClassLoader and an APK native search path for the current process
 ABI. Shared Kotlin/AndroidX/API types come from the host; Compose implementation classes come from
@@ -534,7 +534,7 @@ This was verified through the real built-in host service and Rhino selectors, in
 `id('start_button').findOnce().click()` reaching the script callback, on API24 x86 and API35 x86_64.
 Inspecting the host's own UI requires Guard Mode off; the tested child structure uses default
 Stable Mode off. Blocking selector waits belong to a non-UI script or worker. This is not a TalkBack
-or third-party-service certification. The user-facing rules are in AutoJs6-Documentation's
+or third-party-service certification. The user-facing rules are in Idlefish6-Documentation's
 `api/compose.md`; the rest of that API reference and declarations remain P6 work.
 
 `:plugin-api:compose-ui-api:exportComposeUiCatalog` exports actual ComponentCatalog.V1 objects

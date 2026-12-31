@@ -125,7 +125,7 @@ the documentation generator synchronized 163 modules and search data to Offline 
 
 | Repository | Candidate |
 | --- | --- |
-| AutoJs6 | 6.8.0, source build 3913 / Android runtime 5565 |
+| Idlefish6 | 6.8.0, source build 3913 / Android runtime 5565 |
 | Node.js Runtime | 1.11.0, build 259 |
 | Bun Runtime | 0.2.10, build 257 |
 | TypeScript Declarations | 4.56.0 |

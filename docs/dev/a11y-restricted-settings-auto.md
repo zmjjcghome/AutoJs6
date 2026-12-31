@@ -4,7 +4,7 @@ Date: 2026-11-14.
 
 ## Behavior
 
-- On foreground entry, the AutoJs6 host checks its own restricted-settings state through
+- On foreground entry, the Idlefish6 host checks its own restricted-settings state through
   available Shizuku and Root identities. A confirmed restriction is cleared and
   read back before displaying success. The accessibility service is not enabled
   as a side effect of this operation.
@@ -110,7 +110,7 @@ Full host lint
 and unrelated unit suites were not rerun; the host instructions recommend focused
 tests and Debug assembly for a localized source change.
 
-The universal Debug test APK is `autojs6-v6.8.1-test6642-universal.apk`, signed with
+The universal Debug test APK is `idlefish6-v6.8.1-test6642-universal.apk`, signed with
 the host key and verified with APK Signature Scheme v2. Its SHA-256 is
 `8c45baee0f0adc712d928510756bfe5d4bb3ffd0ad3a836628b5ecea8a3a943c`.
 The candidate APK and raw logs are retained under `.bak/a11y-restricted-20261114/`.

@@ -9,18 +9,18 @@ import unittest
 import docs_support
 
 HOST = Path(__file__).resolve().parents[2]
-DOCS = HOST.parent / 'AutoJs6-Documentation'
+DOCS = HOST.parent / 'Idlefish6-Documentation'
 NODE = shutil.which('node')
 
 
 def row(api, module, owner, cells=('bridged', 'bridged', 'capability-gated'), kind='export'):
     return {'id': api, 'kind': kind, 'module': module, 'member': api.split('.')[-1], 'ownerModule': owner, 'aliases': [], 'rhino': 'native',
-            'node_main': {'status': cells[0], 'module': 'autojs6:' + (owner or 'x'), 'member': api.split('.')[-1], 'via': 'same-name'},
-            'node_worker': {'status': cells[1], 'module': 'autojs6:' + (owner or 'x'), 'member': api.split('.')[-1], 'via': 'same-name'},
+            'node_main': {'status': cells[0], 'module': 'idlefish6:' + (owner or 'x'), 'member': api.split('.')[-1], 'via': 'same-name'},
+            'node_worker': {'status': cells[1], 'module': 'idlefish6:' + (owner or 'x'), 'member': api.split('.')[-1], 'via': 'same-name'},
             'bun': {'status': cells[2], 'namespace': owner, 'member': api.split('.')[-1], 'capability': 'demo.control', 'via': 'same-name'}}
 
 
-MATRIX = {'schema': 'autojs6-runtime-matrix-v1', 'dataSource': {'kind': 'ksp'}, 'rows': [
+MATRIX = {'schema': 'idlefish6-runtime-matrix-v1', 'dataSource': {'kind': 'ksp'}, 'rows': [
     row('demo.read', 'demo', 'demo'), row('demo.sub.write', 'demo.sub', 'demo'), row('capture', '', 'demo'),
     row('toast', '', ''), dict(row('Thing#size', None, None, kind='returned-member'), object='Thing', page='thingType'),
     row('demo.isFile', 'demo', 'demo', kind='prototype-member'),
@@ -122,7 +122,7 @@ class CheckTest(unittest.TestCase):
         _, failures = docs_support.check(self.root, self.matrix)
         self.assertIn('failed (2): boom', failures[0])
 
-    @unittest.skipUnless((DOCS / docs_support.GENERATOR).is_file(), 'needs the AutoJs6-Documentation checkout')
+    @unittest.skipUnless((DOCS / docs_support.GENERATOR).is_file(), 'needs the Idlefish6-Documentation checkout')
     def test_real_generator_current_then_stale(self):
         (self.root / 'generator').mkdir()
         shutil.copy(DOCS / docs_support.GENERATOR, self.root / docs_support.GENERATOR)

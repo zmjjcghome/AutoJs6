@@ -23,7 +23,7 @@ Commands:
   tests [CLASS ...]         the device test classes of the rows and the columns (default list below): PASS / FAIL per
                             class with the failed test names and the end of the first stack.
   nightsync [--rounds N]    plugin-center P25.10 (T133): with night mode following the system, switches the system
-                            night mode while AutoJs6 is stopped (no, yes, no, ... N rounds, default 5), starts the
+                            night mode while Idlefish6 is stopped (no, yes, no, ... N rounds, default 5), starts the
                             launcher alias and checks that the stored night flag follows: PASS / FAIL per round. Needs
                             "follow system" on (key_$_auto_night_mode_enabled true); puts the system night mode back.
 
@@ -32,7 +32,7 @@ only.
 
 zh-CN: plugin-center P24 (路线图第 9 节: 行内圆环大小与多列插件列表, 维护者 2026-11-18 的要求) 设备检查: 多种语言, 主题, 列数设置与
 旋转方向下的真实页面截图, 以及行与多列的设备测试类. shots 会改系统语言 (adb root, 重启框架), 夜间模式与旋转方向, 结束后改回, 只用于会话自建的模拟器.
-nightsync (P25.10, T133): 夜间模式跟随系统时, 在 AutoJs6 停止期间切换系统深浅色后启动, 检查保存的夜间标志是否随之更新.
+nightsync (P25.10, T133): 夜间模式跟随系统时, 在 Idlefish6 停止期间切换系统深浅色后启动, 检查保存的夜间标志是否随之更新.
 不在这里构建. 只输出 PASS / FAIL 与关键数值.
 """
 import argparse
@@ -49,7 +49,7 @@ _spec.loader.exec_module(p4)
 
 REPO = HERE.parents[1]
 PKG = p4.PKG
-PREFIX = 'org.autojs.autojs.core.plugin.center.'
+PREFIX = 'com.taobao.idlefish.y.core.plugin.center.'
 POLISH_TEST = PREFIX + 'PluginCenterRowPolishDeviceTest'
 TEST_CLASSES = [
     POLISH_TEST,
@@ -88,7 +88,7 @@ def run_tests(serial, classes):
     return failures
 
 
-LAUNCHER_ALIAS = 'org.autojs.autojs.launcher.AdaptiveIconAlias'
+LAUNCHER_ALIAS = 'com.taobao.idlefish.y.launcher.AdaptiveIconAlias'
 PREFS_FILE = f'shared_prefs/{PKG}_preferences.xml'
 
 
@@ -100,7 +100,7 @@ def stored_bool(serial, key):
 
 def cmd_nightsync(args):
     # An explicit component: a debug build has a second launcher activity (LeakCanary), which "monkey -c LAUNCHER"
-    # may pick instead of AutoJs6 (plugin-center P25.10).
+    # may pick instead of Idlefish6 (plugin-center P25.10).
     # zh-CN: 显式指定组件: debug 包还有第二个启动器活动 (LeakCanary), "monkey -c LAUNCHER" 可能选中它 (plugin-center P25.10).
     serial = args.serial
     auto = stored_bool(serial, 'key_$_auto_night_mode_enabled')

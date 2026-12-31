@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.epub.api.** { *; }
--dontwarn org.autojs.plugin.epub.api.**
+-keep class com.taobao.idlefish.y.plugin.epub.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.epub.api.**

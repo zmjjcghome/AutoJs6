@@ -48,16 +48,16 @@
 -dontwarn java.lang.invoke.*
 -dontwarn **$$Lambda$*
 
-# autojs
+# idlefish
 
 -keep class org.mozilla.javascript.** { *; }
--keep class org.autojs.autojs.core.automator.** { *; }
--keep class org.autojs.autojs.** { *; }
+-keep class com.taobao.idlefish.y.core.automator.** { *; }
+-keep class com.taobao.idlefish.y.** { *; }
 
 -keepattributes *Annotation*,SourceFile,LineNumberTable
 
 -keepclassmembers class ** {
-    @org.autojs.autojs.annotation.ScriptInterface <methods>;
+    @com.taobao.idlefish.y.annotation.ScriptInterface <methods>;
 }
 
 # Event bus
@@ -145,6 +145,6 @@
 
 -keep class com.hjq.toast.** {*;}
 # Launched by app_process for a read-only Root ECM query; its class and entry-point names are fixed.
--keep class org.autojs.autojs.core.accessibility.control.RestrictedSettingsEcmProbe {
+-keep class com.taobao.idlefish.y.core.accessibility.control.RestrictedSettingsEcmProbe {
     public static void main(java.lang.String[]);
 }

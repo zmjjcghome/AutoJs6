@@ -41,7 +41,7 @@ py -3.12 -I -u tools/augment/device_r2.py -s QV710AF65F --verify --warmup 100 --
 py -3.12 -I tools/augment/device_profile.py -s SERIAL [--seconds 8] "base64.encode()" "isNullish(null)"
 ```
 
-每个表达式单独一个脚本, 在 try / catch 循环中运行 `--seconds` 秒以上, 期间以 `simpleperf record --app` 采样宿主进程 (debug 宿主可调试, 解释执行与 JIT 编译的 Java 帧都带方法名). 每个表达式只打印两项: 脚本自己测得的每次耗时, 以及仍在 ART 解释器中执行 (帧在 `base.apk!classesNN.dex` 中) 的模块层 (`org.autojs.autojs.runtime.api.modules`) 与 Rhino (`org.mozilla.javascript`) 方法及其包含占比. 按附录 A 暖机后的进程中模块层应当一项都没有. ROADMAP P2.4 发现过一个长时间运行的宿主进程, 其中模块层热路径上的方法一直停在解释器, 失败调用因此为 Rhino 自身错误的 1.13-1.46 倍; 计时 (R2) 前后各跑一次, 可排除这种状态. 设备上只临时写 `/data/local/tmp/aj6_profile.data`, 用完即删. 需要系统自带的 simpleperf: XQ-AT72 (Android 12) 有, G8441 (Android 9) 没有, NDK r26 的 simpleperf 在 G8441 上无法链接.
+每个表达式单独一个脚本, 在 try / catch 循环中运行 `--seconds` 秒以上, 期间以 `simpleperf record --app` 采样宿主进程 (debug 宿主可调试, 解释执行与 JIT 编译的 Java 帧都带方法名). 每个表达式只打印两项: 脚本自己测得的每次耗时, 以及仍在 ART 解释器中执行 (帧在 `base.apk!classesNN.dex` 中) 的模块层 (`com.taobao.idlefish.y.runtime.api.modules`) 与 Rhino (`org.mozilla.javascript`) 方法及其包含占比. 按附录 A 暖机后的进程中模块层应当一项都没有. ROADMAP P2.4 发现过一个长时间运行的宿主进程, 其中模块层热路径上的方法一直停在解释器, 失败调用因此为 Rhino 自身错误的 1.13-1.46 倍; 计时 (R2) 前后各跑一次, 可排除这种状态. 设备上只临时写 `/data/local/tmp/aj6_profile.data`, 用完即删. 需要系统自带的 simpleperf: XQ-AT72 (Android 12) 有, G8441 (Android 9) 没有, NDK r26 的 simpleperf 在 G8441 上无法链接.
 
 ## device_surface_snapshot.py: 真机 API 表面快照
 
@@ -77,7 +77,7 @@ py -3.12 -I tools/augment/surface_compare.py BEFORE.txt AFTER.txt [--only NAME .
 py -3.12 -I tools/augment/device_eval.py -s SERIAL [--cases DIR_OR_FILE ...] [--keep] [--strict-errors] [--debug-print on|off] [--console]
 ```
 
-脚本模块层的 JVM 测试 (`app/src/test/java/org/autojs/autojs/runtime/api/modules/`) 把用例导出到 `app/build/script-modules-device/<测试类>.json` (默认的 `--cases`): JVM 上的值在 `kt`, JVM 上求不了值 (只能跳过) 的表达式没有期望值. 本脚本把这些表达式合成一个脚本在设备上运行, 按 `DifferentialRhino.render` 的规则渲染结果, 与 JVM 上的值比对 (两侧都抛出时视为一致, 除非 `--strict-errors`); 没有期望值的表达式只打印设备结果. P5.2 之前默认用例是 P0 差分测试 (旧 JS 对当时的 Kotlin) 导出的 `app/build/augment-differential`, 复核新模块时要加 `--new-modules on`. 收到结束标记, 宿主的 "[<路径>] ..." 脚本结束行 (脚本捕获不到的错误, 如旧实现经反射抛出的 InvocationTargetException 或 java.lang.Error, 会在结束标记之前结束脚本) 或等到 `--wait` 秒时停止读取. 输出只有不一致的条目与汇总行. 先运行差分测试生成 JSON; 设备上的临时目录 `/sdcard/Download/aj6-augment-bench` 用完即删 (`--keep` 保留).
+脚本模块层的 JVM 测试 (`app/src/test/java/com/taobao/idlefish/y/runtime/api/modules/`) 把用例导出到 `app/build/script-modules-device/<测试类>.json` (默认的 `--cases`): JVM 上的值在 `kt`, JVM 上求不了值 (只能跳过) 的表达式没有期望值. 本脚本把这些表达式合成一个脚本在设备上运行, 按 `DifferentialRhino.render` 的规则渲染结果, 与 JVM 上的值比对 (两侧都抛出时视为一致, 除非 `--strict-errors`); 没有期望值的表达式只打印设备结果. P5.2 之前默认用例是 P0 差分测试 (旧 JS 对当时的 Kotlin) 导出的 `app/build/augment-differential`, 复核新模块时要加 `--new-modules on`. 收到结束标记, 宿主的 "[<路径>] ..." 脚本结束行 (脚本捕获不到的错误, 如旧实现经反射抛出的 InvocationTargetException 或 java.lang.Error, 会在结束标记之前结束脚本) 或等到 `--wait` 秒时停止读取. 输出只有不一致的条目与汇总行. 先运行差分测试生成 JSON; 设备上的临时目录 `/sdcard/Download/aj6-augment-bench` 用完即删 (`--keep` 保留).
 
 复核时比较错误类型: `--strict-errors` 让两侧都抛出时也要求错误名一致. `--debug-print on|off` 临时设置新模块层调试打印的总开关 (附录 C Q4, 键 `key_$_script_module_debug_print`), `--console` 打印本次运行期间 logcat 中 `GlobalConsole` (脚本控制台) 与 `ScriptModules` 标签的行, 用于查看调试条目原文.
 
@@ -110,7 +110,7 @@ py -3.12 -I tools/augment/device_developer_options.py -s SERIAL [--out DIR] [--d
 ## inventory_diff.py: 旧 JS 成员名 对 Kotlin 注册名
 
 ```
-py -3.12 -I tools/augment/inventory_diff.py [--host D:/idea-projects/AutoJs6] [--dts D:/idea-projects/AutoJs6-TypeScript-Declarations/declarations/autojs6] [--output report.json]
+py -3.12 -I tools/augment/inventory_diff.py [--host D:/idea-projects/Idlefish6] [--dts D:/idea-projects/Idlefish6-TypeScript-Declarations/declarations/idlefish6] [--output report.json]
 ```
 
 用正则从 `assets/modules/obsolete/__xxx__.js` 收集方法, getter 与对象字面量键, 与 `tools/api-coverage/extract_exports.py` 解析出的 Kotlin 注册名比对, 再用 d.ts 公开声明过滤. 这是启发式的: Java 原型链成员, 子模块 (如 `util.java`), 返回对象的成员与 JS 内部辅助函数都会被列为 "仅 JS", 需要人工核对. 它只用于初筛, 正式的兼容性证据来自 JVM 差分测试与真机表面快照. P5.2 删除了 `assets/modules/obsolete/`, 运行时 `--host` 须指向 P5.2 之前的宿主源码 (例如用 `git archive` 导出删除提交的父提交).
@@ -124,7 +124,7 @@ py -3.12 -I tools/augment/device_bootstrap_check.py -s SERIAL --smoke coroutine 
 
 `--probe` 运行 `bench/bootstrap_probe.js`, 逐项打印 ROADMAP P2.5 收编的对象 (`__exitIfError__`, `__asGlobal__`, `continuation.await` / `delay`, `ResultAdapter`) 与首次访问时安装的 polyfill (`Object.observe` / `Array.observe` / `structuredClone`) 的表面与行为; 前几项在读取任何 polyfill 名称之前记录数组方法与键顺序. `--save` 把结果写入 JSON, `--compare` 列出与保存的一次运行 (如改动前的构建) 不同的项.
 
-`--smoke` 运行 `bench/bootstrap_smoke/`: `coroutine` 与 `ui` 是启用 continuation 特性的项目, 经 `ProjectLauncher` 按应用运行项目的方式启动 (`project.json` 的 `useFeatures` 生效); `ui` 显示 `dialogs.confirm` 并等待在手机上点按 (`--ui-wait` 秒), 需要维护者操作; 恢复后再次挂起是附录 C Q23 的回归: `coroutine` 由 setInterval 回调连续恢复三次 (原先第二次挂起后定时器被取消, 脚本卡住), `ui` 在对话框之前先由其他线程恢复一次再 `continuation.delay` (原先应用崩溃), `dialogs.confirm().await()` 是由 delay 的定时器恢复后的再次挂起 (原先脚本被结束); `listener` (附录 C Q23 的后续) 在 `ui.emitter` 的 back_pressed 监听器与自身全屏视图的 click 监听器中挂起, 脚本以 adb 发送 KEYCODE_BACK 并点按屏幕中央 (不涉及对话框), 原先挂起会抛出 "Cannot capture continuation ..." 并结束脚本; `suspend` (P3.2, 附录 C Q23 的 UI 模式情形, 无需点按) 在 UI 模式下依次由 continuation.delay 的定时器, 定时器中结算的 Promise, setInterval 回调与其他线程恢复后再次挂起, 并在 delay 之后等待自己关闭的对话框的 dismiss 事件 (非 UI 模式的 setInterval 与跨线程两种情形在 `coroutine` 中), 每行末尾为 true 即该情形通过; `images` 运行 `images.loadAsync` (经 `ResultAdapter.promise`); `automator` 运行 `automator.captureScreen` (经 `ResultAdapter.wait`, 需要 AutoJs6 无障碍服务与 Android 11+, 服务未开启时跳过). 只打印带标记的控制台行. 设备上的临时目录 `/sdcard/Download/aj6-augment-bench/p25` 用完即删.
+`--smoke` 运行 `bench/bootstrap_smoke/`: `coroutine` 与 `ui` 是启用 continuation 特性的项目, 经 `ProjectLauncher` 按应用运行项目的方式启动 (`project.json` 的 `useFeatures` 生效); `ui` 显示 `dialogs.confirm` 并等待在手机上点按 (`--ui-wait` 秒), 需要维护者操作; 恢复后再次挂起是附录 C Q23 的回归: `coroutine` 由 setInterval 回调连续恢复三次 (原先第二次挂起后定时器被取消, 脚本卡住), `ui` 在对话框之前先由其他线程恢复一次再 `continuation.delay` (原先应用崩溃), `dialogs.confirm().await()` 是由 delay 的定时器恢复后的再次挂起 (原先脚本被结束); `listener` (附录 C Q23 的后续) 在 `ui.emitter` 的 back_pressed 监听器与自身全屏视图的 click 监听器中挂起, 脚本以 adb 发送 KEYCODE_BACK 并点按屏幕中央 (不涉及对话框), 原先挂起会抛出 "Cannot capture continuation ..." 并结束脚本; `suspend` (P3.2, 附录 C Q23 的 UI 模式情形, 无需点按) 在 UI 模式下依次由 continuation.delay 的定时器, 定时器中结算的 Promise, setInterval 回调与其他线程恢复后再次挂起, 并在 delay 之后等待自己关闭的对话框的 dismiss 事件 (非 UI 模式的 setInterval 与跨线程两种情形在 `coroutine` 中), 每行末尾为 true 即该情形通过; `images` 运行 `images.loadAsync` (经 `ResultAdapter.promise`); `automator` 运行 `automator.captureScreen` (经 `ResultAdapter.wait`, 需要 Idlefish6 无障碍服务与 Android 11+, 服务未开启时跳过). 只打印带标记的控制台行. 设备上的临时目录 `/sdcard/Download/aj6-augment-bench/p25` 用完即删.
 
 `device_bench.py --calls bootstrap` (`bench/calls/bootstrap.js`) 计时数组 push / pop 与 splice (在读取 observe 名称之前与之后各一次), `__exitIfError__`, `structuredClone` 与 `ResultAdapter.promise`.
 
@@ -134,7 +134,7 @@ py -3.12 -I tools/augment/device_bootstrap_check.py -s SERIAL --smoke coroutine 
 py -3.12 -I tools/augment/device_promise_check.py -s SERIAL --sample --scenarios --bench [--wait 90]
 ```
 
-全局 Promise 是 Rhino 内建的 `NativePromise` 加宿主的 `await()` / `wait()` (`runtime/api/modules/promise/PromiseSuspension.kt`, Rhino-For-AutoJs6 P9.5); 之前是 Kotlin `PromiseConstructor`, P5.2 之前开关关时是 `assets/modules/promise.js`. 三个项目都按应用运行项目的方式启动 (经 `bench/bootstrap_smoke/launch_project.js`, 启用 continuation 特性):
+全局 Promise 是 Rhino 内建的 `NativePromise` 加宿主的 `await()` / `wait()` (`runtime/api/modules/promise/PromiseSuspension.kt`, Rhino-For-Idlefish6 P9.5); 之前是 Kotlin `PromiseConstructor`, P5.2 之前开关关时是 `assets/modules/promise.js`. 三个项目都按应用运行项目的方式启动 (经 `bench/bootstrap_smoke/launch_project.js`, 启用 continuation 特性):
 
 - `--sample`: 运行应用自带的 `示例代码/协程/协程HelloWorld`, 按顺序核对 5 行控制台输出 (最后一行读取 `hello.txt`); 其中由 `threads.start` 的线程 `cont.resume(...)` 是附录 C Q98 的回归 (原先该线程先于脚本挂起时报 "Method resume() should be called after suspend()"). 失败时列出缺少的行与错误行.
 - `--scenarios`: 运行 `bench/promise_smoke/scenarios`, 19 项 (反应与 timers 的先后, thenable 采纳, 各种 await, 其他线程与 Java 线程结算后回调所在线程, `ScriptPromiseAdapter`, Flow `await()` (Q97), `wait()`, 未处理拒绝的控制台报告) 逐项对照脚本里的 `SCENARIOS`, 只打印失败项与通过数.
@@ -151,7 +151,7 @@ py -3.12 -I tools/augment/device_plugin_modules_check.py -s SERIAL --plugin-apk 
 py -3.12 -I tools/augment/device_plugin_modules_check.py -s SERIAL --local-first
 ```
 
-宿主须是去掉 `assets/modules` 中 14 个库模块文件的构建 (P5.2 起的构建都是; 此前见设计 `docs/augment/P4-3-bundled-libraries-design.md` (g), 附录 C Q102), `--plugin-apk` 是 AutoJs6-Plugin-Bundled-Libraries 的安装包; 它是 release 包时 (没有下面的调试接收器), 用 `--switch-apk` 给出同一签名, 同一 versionCode 的 debug 包, 插件页开关一态前覆盖安装. 在同一宿主进程中依次经过 未安装 (先卸载插件), 已安装并启用 (`adb install`), 插件中心关闭 (脚本经 `PluginEnableStore` 关闭再打开), 插件页关闭 axios 与 buffer (经插件 debug 构建的 `DebugLibrarySwitchReceiver` 切换对应的 activity-alias, 之后打开; Android 9 起 shell 不能 `pm disable` 非 test-only 应用的组件), 卸载后. 每一态运行一次 `bench/plugin_modules_smoke/main.js` (13 个库共 15 个 require 项, axios / cheerio / dayjs / i18n / pangu 的全局 getter, `require('axios') === axios`, 指引错误的消息与位置), 输出须符合该态的预期 (错误为 `code` = MODULE_NOT_FOUND, `library`, `reason`; 可用的库的 getter 为 "ok"; 位置只登记; P5.2 之前开关关与开各运行一次, 两次须一致). `--local-first` 用 P5.2 之前的构建 (资产还在), 未安装插件时全部模块照常加载. 结束时卸载插件, 删除 `/sdcard/Download/aj6-augment-bench/p43`. 插件状态的变化由宿主的包广播与插件中心监听器生效, 不点按屏幕.
+宿主须是去掉 `assets/modules` 中 14 个库模块文件的构建 (P5.2 起的构建都是; 此前见设计 `docs/augment/P4-3-bundled-libraries-design.md` (g), 附录 C Q102), `--plugin-apk` 是 Idlefish6-Plugin-Bundled-Libraries 的安装包; 它是 release 包时 (没有下面的调试接收器), 用 `--switch-apk` 给出同一签名, 同一 versionCode 的 debug 包, 插件页开关一态前覆盖安装. 在同一宿主进程中依次经过 未安装 (先卸载插件), 已安装并启用 (`adb install`), 插件中心关闭 (脚本经 `PluginEnableStore` 关闭再打开), 插件页关闭 axios 与 buffer (经插件 debug 构建的 `DebugLibrarySwitchReceiver` 切换对应的 activity-alias, 之后打开; Android 9 起 shell 不能 `pm disable` 非 test-only 应用的组件), 卸载后. 每一态运行一次 `bench/plugin_modules_smoke/main.js` (13 个库共 15 个 require 项, axios / cheerio / dayjs / i18n / pangu 的全局 getter, `require('axios') === axios`, 指引错误的消息与位置), 输出须符合该态的预期 (错误为 `code` = MODULE_NOT_FOUND, `library`, `reason`; 可用的库的 getter 为 "ok"; 位置只登记; P5.2 之前开关关与开各运行一次, 两次须一致). `--local-first` 用 P5.2 之前的构建 (资产还在), 未安装插件时全部模块照常加载. 结束时卸载插件, 删除 `/sdcard/Download/aj6-augment-bench/p43`. 插件状态的变化由宿主的包广播与插件中心监听器生效, 不点按屏幕.
 
 ## device_java_packages_check.py: 官方插件导出的 Java 类 (Java 直接访问试点)
 
@@ -171,7 +171,7 @@ py -3.12 -I tools/augment/device_java_packages_check.py compare BASE.json PILOT.
 py -3.12 -I -u tools/augment/device_packaged_libraries_check.py -s SERIAL --host-apk HOST.apk --test-apk TEST_APK --template-apk TEMPLATE.apk --plugin-apk PLUGIN.apk --work DIR
 ```
 
-`--template-apk` 是用同一宿主的 Runtime Kit (`:app:generateRuntimeKit`) 构建的 APK Builder Template 插件 debug 包 (模板仓库 `-Pautojs.apkBuilder.templatePlugin.runtimeKitDir=<kit>`), `--plugin-apk` 是 Bundled Libraries 的发行包. 设计见 `docs/augment/P7-1-packaged-app-libraries-design.md`. 步骤:
+`--template-apk` 是用同一宿主的 Runtime Kit (`:app:generateRuntimeKit`) 构建的 APK Builder Template 插件 debug 包 (模板仓库 `-Pidlefish.apkBuilder.templatePlugin.runtimeKitDir=<kit>`), `--plugin-apk` 是 Bundled Libraries 的发行包. 设计见 `docs/augment/P7-1-packaged-app-libraries-design.md`. 步骤:
 
 1. 把设备上的宿主, 测试包与模板插件拉到 DIR 并记录 md5, 装上给出的三个包.
 2. 插件已安装时由插桩用例 `PackagedScriptModulesProducerDeviceTest` 打包应用 a (扫描) 与 c (勾选 "Bundled Libraries"), 卸载插件后打包 b. 脚本用到 dayjs, lodash, pangu, fs, 以及扫描看不到的拼接名 os; 核对每个应用 `assets/modules` 中的库, 体积与成功对话框的提示.
@@ -234,12 +234,12 @@ py -3.12 -I tools/augment/ci_timing_baseline.py --profile local-avd RESULT.json 
 py -3.12 -I tools/augment/surface_gate.py [--diff | --update] [--limit N]
 ```
 
-门禁本身是单测 `ScriptSurfaceGateTest` (`app/src/test/java/org/autojs/autojs/runtime/api/modules/`), 随 `:app:testAppDebugUnitTest` 进入 `prepush_check.py` 的快速检查与 CI, 不需要设备; 设计与边界见 `docs/augment/P6-2-surface-prepush-design.md`. `runtimeSurface` 在 JVM 上挂载新层的全部顶层模块, 用 `surface_snapshot.js` 中 `let snapshot = {` 之前的函数描述全局对象 (所以改这段函数也会改变 JVM 表面), `metadataSurface` 把 `script-modules.json` 投影成每个模块 / 函数 (含各重载的 arity) / accessor / install / Java 类一行. 两者把结果写到 `app/build/script-modules-surface/`, 与 `baseline/surface-jvm.txt` / `baseline/script-modules-surface.txt` 不同时失败, 消息列出增减行数, 前 40 行差异与更新命令; 没有基线时跳过.
+门禁本身是单测 `ScriptSurfaceGateTest` (`app/src/test/java/com/taobao/idlefish/y/runtime/api/modules/`), 随 `:app:testAppDebugUnitTest` 进入 `prepush_check.py` 的快速检查与 CI, 不需要设备; 设计与边界见 `docs/augment/P6-2-surface-prepush-design.md`. `runtimeSurface` 在 JVM 上挂载新层的全部顶层模块, 用 `surface_snapshot.js` 中 `let snapshot = {` 之前的函数描述全局对象 (所以改这段函数也会改变 JVM 表面), `metadataSurface` 把 `script-modules.json` 投影成每个模块 / 函数 (含各重载的 arity) / accessor / install / Java 类一行. 两者把结果写到 `app/build/script-modules-surface/`, 与 `baseline/surface-jvm.txt` / `baseline/script-modules-surface.txt` 不同时失败, 消息列出增减行数, 前 40 行差异与更新命令; 没有基线时跳过.
 
 有意改动脚本 API 表面时, 先跑单测, 再用 `--update` 把实际结果复制成基线, 与改动放在同一个提交里:
 
 ```
-gradlew :app:testAppDebugUnitTest --tests org.autojs.autojs.runtime.api.modules.ScriptSurfaceGateTest
+gradlew :app:testAppDebugUnitTest --tests com.taobao.idlefish.y.runtime.api.modules.ScriptSurfaceGateTest
 py -3.12 -I tools/augment/surface_gate.py --update
 ```
 

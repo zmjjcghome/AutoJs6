@@ -2,7 +2,7 @@
 
 由 `tools/db-downgrade-room/room_pages.py` 生成 (docs/db-downgrade/ROADMAP.md P2.3). 只含通过 / 失败与关键数值.
 
-## 2026-10-24 10:49 emulator-5660, API 35, org.autojs.autojs6: FAIL
+## 2026-10-24 10:49 emulator-5660, API 35, com.taobao.idlefish.y: FAIL
 
 | 项 | 结果 | 数值 |
 | --- | --- | --- |
@@ -35,7 +35,7 @@
 | keystore columns | PASS | KeyStore: 6 column(s), future column dropped |
 | keystore extra table | PASS | room_future_extra rows 1, rebuild leftovers 0 |
 
-## 2026-10-24 10:51 emulator-5660, API 35, org.autojs.autojs6: PASS
+## 2026-10-24 10:51 emulator-5660, API 35, com.taobao.idlefish.y: PASS
 
 | 项 | 结果 | 数值 |
 | --- | --- | --- |
@@ -71,12 +71,12 @@
 ## 说明 (P2.4, db-downgrade-q8-q9)
 
 - 构建: HEAD `2f0663ba8` + P2.4 / P1.5 改动的隔离副本 (不含崩溃注入), 宿主 x86_64 debug 5935 与测试包 `app-app-debug-androidTest.apk`; 临时 AVD `dbdowngrade_q89_api35` (Android 15, google_apis x86_64).
-- 10:49 那次的唯一失败 `page3Trash`: 回收站页 10:49:51.114 已 RESUMED, 0.47 s 后被 LeakCanary 的 `leakcanary.internal.RequestPermissionActivity` (debug 包申请通知权限) 盖住而 PAUSED, 4 s 判定时列表为空; 无崩溃, 与降级无关. `pm grant org.autojs.autojs6 android.permission.POST_NOTIFICATIONS` 后 10:51 复跑 28 / 28.
+- 10:49 那次的唯一失败 `page3Trash`: 回收站页 10:49:51.114 已 RESUMED, 0.47 s 后被 LeakCanary 的 `leakcanary.internal.RequestPermissionActivity` (debug 包申请通知权限) 盖住而 PAUSED, 4 s 判定时列表为空; 无崩溃, 与降级无关. `pm grant com.taobao.idlefish.y android.permission.POST_NOTIFICATIONS` 后 10:51 复跑 28 / 28.
 - 页面核对的未来文件都含必需列, 所以 `databases sent to recovery` 应为 0 (此项取代 P2.3 时的 `tables kept aside`, 因 D9 已删除改名保留).
 
 ## androidTest (同一 AVD, 10:48)
 
-`am instrument -w -r -e class org.autojs.autojs.storage.database.RoomDowngradeTest,org.autojs.autojs.storage.database.TaskDatabaseRecoveryTest,org.autojs.autojs.storage.history.HistoryDatabaseMigrationTest,org.autojs.autojs.theme.app.ColorHistoryDatabaseMigrationTest org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner`: OK (20 tests).
+`am instrument -w -r -e class com.taobao.idlefish.y.storage.database.RoomDowngradeTest,com.taobao.idlefish.y.storage.database.TaskDatabaseRecoveryTest,com.taobao.idlefish.y.storage.history.HistoryDatabaseMigrationTest,com.taobao.idlefish.y.theme.app.ColorHistoryDatabaseMigrationTest com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner`: OK (20 tests).
 
 | 类 | 用例数 | 结果 |
 | --- | --- | --- |

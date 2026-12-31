@@ -1,8 +1,8 @@
 param(
     [string]$Serial = "QV710AF65F",
-    [string]$HostApkPath = "E:\AutoJs6-Worktree-Python\app\build\outputs\apk\app\debug\autojs6-v6.8.0-alpha7-arm64-v8a.apk",
-    [string]$PluginApkPath = "D:\idea-projects\AutoJs6-Plugin-Python-Runtime\app\build\outputs\apk\debug\app-arm64-v8a-debug.apk",
-    [string]$AndroidTestApkPath = "E:\AutoJs6-Worktree-Python\app\build\outputs\apk\androidTest\app\debug\app-app-debug-androidTest.apk",
+    [string]$HostApkPath = "E:\Idlefish6-Worktree-Python\app\build\outputs\apk\app\debug\idlefish6-v6.8.0-alpha7-arm64-v8a.apk",
+    [string]$PluginApkPath = "D:\idea-projects\Idlefish6-Plugin-Python-Runtime\app\build\outputs\apk\debug\app-arm64-v8a-debug.apk",
+    [string]$AndroidTestApkPath = "E:\Idlefish6-Worktree-Python\app\build\outputs\apk\androidTest\app\debug\app-app-debug-androidTest.apk",
     [Parameter(Mandatory = $true)][string]$HostApkSha256,
     [Parameter(Mandatory = $true)][string]$PluginApkSha256,
     [Parameter(Mandatory = $true)][string]$AndroidTestApkSha256,
@@ -27,7 +27,7 @@ if (-not (Test-Path -LiteralPath $sharedRunner -PathType Leaf)) {
     -PluginApkSha256 $PluginApkSha256 `
     -AndroidTestApkSha256 $AndroidTestApkSha256 `
     -ExpectedSignerSha256 $ExpectedSignerSha256 `
-    -Selector "org.autojs.autojs.engine.PythonR4ProjectSmokeInstrumentationTest#projectLauncherRunsImportedModuleAndRelativeDataInPythonWorkspaceWithoutFallback" `
-    -EnableArgument "autojs.python.r4p2.smoke.enabled" `
+    -Selector "com.taobao.idlefish.y.engine.PythonR4ProjectSmokeInstrumentationTest#projectLauncherRunsImportedModuleAndRelativeDataInPythonWorkspaceWithoutFallback" `
+    -EnableArgument "idlefish.python.r4p2.smoke.enabled" `
     -EvidenceLevel "R4_PROJECT_WORKSPACE_EXACT_DEVICE_SMOKE" `
     -ConfirmDeviceMutation:$ConfirmDeviceMutation

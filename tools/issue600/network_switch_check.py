@@ -1,4 +1,4 @@
-"""Device check of issue #600: after the network changes, server mode keeps advertising `_autojs6._tcp` with the new
+"""Device check of issue #600: after the network changes, server mode keeps advertising `_idlefish6._tcp` with the new
 address and the "Server mode" manager shows the new listening address (docs/issues/ROADMAP.md P11).
 
 Usage:
@@ -29,7 +29,7 @@ change that it still answers a `sys.info` request: the connections already made 
 --expect fixed: before and after, mDNS finds exactly one instance of the device, at the current address with port
 7347, the manager and the drawer show the address and the host publishes it (with --lan off: no instance before or
 after). Prints one line per observation; no screen text, ids or tokens.
-zh-CN: issue #600 的设备检查 (docs/issues/ROADMAP.md P11): 切换网络后服务端模式以新地址继续广播 `_autojs6._tcp`, "服务端模式"
+zh-CN: issue #600 的设备检查 (docs/issues/ROADMAP.md P11): 切换网络后服务端模式以新地址继续广播 `_idlefish6._tcp`, "服务端模式"
 面板显示新的监听地址. 经宿主脚本启动服务端并在宿主自己的 Activity 上打开面板 (不点按), 每轮读取设备 Wi-Fi 地址, 宿主的状态,
 面板显示的地址 (宿主脚本在主线程读面板窗口里的 TextView, 只保留 `<ip>:7347`), 抽屉 "服务端模式" 一项的地址 (在主线程打开抽屉后读 MainActivity 里 TextView 的 IPv4 文本, 不点按; 另输出该项持有的副标题)
 与本机 mDNS 的发现结果, 换网 (svc 关开 Wi-Fi / flap 约 3 秒内关开三次 / 维护者手动切换到另一个已保存的 Wi-Fi / 不换), 等待后统计期间注销与注册的
@@ -58,14 +58,14 @@ STATE_PATH = 'files/aj6-i600-state.js'
 # The fixed host publishes the address (DevPluginService.listeningAddress); the old one has no such member.
 # zh-CN: 读取宿主眼中的发现状态与地址, 可选地切换 "局域网发现" 或打开面板. 修后的宿主发布地址 (listeningAddress), 修前没有该成员.
 STATE_SCRIPT = r"""
-let host = org.autojs.autojs.AutoJs.getInstance();
+let host = com.taobao.idlefish.y.Idlefish.getInstance();
 let methods = host.getClass().getMethods();
 let svc = null;
 for (let i = 0; i < methods.length; i++) {
     if (String(methods[i].getName()).indexOf('getDevPluginService') === 0) svc = methods[i].invoke(host);
 }
 let action = '%ACTION%';
-let lanKey = org.autojs.autojs.core.pref.keys.ConnectionKeys.SERVER_MODE_LAN_DISCOVERY;
+let lanKey = com.taobao.idlefish.y.core.pref.keys.ConnectionKeys.SERVER_MODE_LAN_DISCOVERY;
 if (action === 'lan-on' || action === 'lan-off') {
     let enabled = action === 'lan-on';
     let follow = null;
@@ -102,8 +102,8 @@ if (action === 'panel') {
     if (activity && String(activity.getClass().getName()).indexOf('MainActivity') >= 0) {
         let target = activity;
         onMain(function () {
-            let tool = new org.autojs.autojs.app.tool.JsonSocketServerTool(target);
-            props.put('aj6.i600.panel', org.autojs.autojs.ui.devplugin.ServerModeManagerDialog.Companion.show(target, tool));
+            let tool = new com.taobao.idlefish.y.app.tool.JsonSocketServerTool(target);
+            props.put('aj6.i600.panel', com.taobao.idlefish.y.ui.devplugin.ServerModeManagerDialog.Companion.show(target, tool));
             props.put('aj6.i600.main', target);
         });
         sleep(800);
@@ -194,7 +194,7 @@ try { published = String(svc.getClass().getMethod('getListeningAddress').invoke(
 let discovery = svc.getDiscovery();
 console.log('%MARKER% state listening=' + svc.isServerSocketConnected() + ' lan=' + lanKey.get()
     + ' registered=' + discovery.isRegistered() + ' confirmed=' + (discovery.getRegisteredName() != null)
-    + ' computed=' + org.autojs.autojs.util.NetworkUtils.getIpAddress() + ' published=' + published + ' panel=' + panel
+    + ' computed=' + com.taobao.idlefish.y.util.NetworkUtils.getIpAddress() + ' published=' + published + ' panel=' + panel
     + ' drawer=' + drawer + ' model=' + model);
 """
 STATE_LINE = re.compile(MARKER + r' state listening=(\w+) lan=(\w+) registered=(\w+) confirmed=(\w+) computed=(\S+) '
@@ -227,7 +227,7 @@ def wifi_address(serial):
 
 
 def mdns(timeout=4.0):
-    """The AutoJs6 instances this computer finds, by instance name (all of them, the device id is not read)."""
+    """The Idlefish6 instances this computer finds, by instance name (all of them, the device id is not read)."""
     return browse(timeout)
 
 

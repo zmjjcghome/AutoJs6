@@ -73,16 +73,16 @@ add('largeInterface', '5|false|true', function () {
 add('webViewClient', 'true|false|https://example.com/|true', function () {
     var state = {};
     var client = new JavaAdapter(android.webkit.WebViewClient, {
-        shouldOverrideUrlLoading: function (view, url) { return String(url).indexOf('autojs:') === 0; },
+        shouldOverrideUrlLoading: function (view, url) { return String(url).indexOf('idlefish:') === 0; },
         onPageFinished: function (view, url) { state.finished = String(url); },
     });
-    var a = client.shouldOverrideUrlLoading(null, 'autojs://run');
+    var a = client.shouldOverrideUrlLoading(null, 'idlefish://run');
     var b = client.shouldOverrideUrlLoading(null, 'https://example.com/');
     client.onPageFinished(null, 'https://example.com/');
     return [a, b, state.finished, client instanceof android.webkit.WebViewClient].join('|');
 });
 
-add('broadcastReceiver', 'org.autojs.inrtslim.TEST|hello|false|true', function () {
+add('broadcastReceiver', 'com.taobao.idlefish.y.inrtslim.TEST|hello|false|true', function () {
     var state = {};
     var receiver = new JavaAdapter(android.content.BroadcastReceiver, {
         onReceive: function (context, intent) {
@@ -90,7 +90,7 @@ add('broadcastReceiver', 'org.autojs.inrtslim.TEST|hello|false|true', function (
             state.extra = String(intent.getStringExtra('s'));
         },
     });
-    var intent = new android.content.Intent('org.autojs.inrtslim.TEST');
+    var intent = new android.content.Intent('com.taobao.idlefish.y.inrtslim.TEST');
     intent.putExtra('s', 'hello');
     receiver.onReceive(null, intent);
     return [state.action, state.extra, receiver.isOrderedBroadcast(), receiver instanceof android.content.BroadcastReceiver].join('|');

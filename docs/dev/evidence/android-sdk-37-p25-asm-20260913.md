@@ -20,7 +20,7 @@ SOURCE / 决策: 本轮保持宿主与 inrt 的生产 manifest 和启动代码. 
 ## 实验装置
 
 1. 使用既有 debug `ActivityLaunchCompatibilityProbeActivity`, 它要求 DUMP 权限才能从外部启动. shell 仅启动探针; 待测调用由实际宿主 UID 10231 或 inrt UID 10260 执行, 不用 instrumentation 身份代发.
-2. 探针在同一 task 内启动不同 UID 的 `org.autojs.sdk37.balfixture.TargetActivity`. fixture 保持在顶部, 并记录自身 UID、targetSdk、taskId 和请求的 Activity setter 值.
+2. 探针在同一 task 内启动不同 UID 的 `com.taobao.idlefish.y.sdk37.balfixture.TargetActivity`. fixture 保持在顶部, 并记录自身 UID、targetSdk、taskId 和请求的 Activity setter 值.
 3. 下层探针到达 `onStop()` 后再等 12 秒. Python 工具在此期间保存 `dumpsys activity activities`, 确认 fixture 是该 task 的 resumed Activity. 本轮所有待测启动时调用方 importance 都是 400, 没有悬浮窗权限或已启用无障碍服务.
 4. 下层探针调用 `startActivity` 启动同 UID 的 landing Activity. 成功必须读到本 case、同 task 的真实 landing 记录. 拦截必须同时满足无 landing 与新的系统 `[ASM] Abort Launching` 日志, 不能仅凭方法返回或未看见窗口判断.
 
@@ -60,16 +60,16 @@ py tools/sdk37/build_bal_fixture.py --sdk E:/.android/sdk --jdk E:/.java/jdk-21.
 py tools/sdk37/run_bal_probe.py --adb E:/.android/sdk/platform-tools/adb.exe --serial emulator-5568 --route asm --allow-below false --expect no-landing --output build/sdk37-bal/asm-default
 
 # 记录原 override 后, 分别禁用和启用调用方, 每次使用新的结果目录.
-& E:/.android/sdk/platform-tools/adb.exe -s emulator-5568 shell am compat disable ASM_RESTRICTIONS org.autojs.autojs6
+& E:/.android/sdk/platform-tools/adb.exe -s emulator-5568 shell am compat disable ASM_RESTRICTIONS com.taobao.idlefish.y
 py tools/sdk37/run_bal_probe.py --adb E:/.android/sdk/platform-tools/adb.exe --serial emulator-5568 --route asm --allow-below false --expect landing --output build/sdk37-bal/asm-disabled
-& E:/.android/sdk/platform-tools/adb.exe -s emulator-5568 shell am compat enable ASM_RESTRICTIONS org.autojs.autojs6
+& E:/.android/sdk/platform-tools/adb.exe -s emulator-5568 shell am compat enable ASM_RESTRICTIONS com.taobao.idlefish.y
 py tools/sdk37/run_bal_probe.py --adb E:/.android/sdk/platform-tools/adb.exe --serial emulator-5568 --route asm --allow-below false --expect no-landing --output build/sdk37-bal/asm-enabled
 
 # 本轮原先无 override, 因此用 reset 恢复; 若原先有 override, 应恢复原值.
-& E:/.android/sdk/platform-tools/adb.exe -s emulator-5568 shell am compat reset ASM_RESTRICTIONS org.autojs.autojs6
+& E:/.android/sdk/platform-tools/adb.exe -s emulator-5568 shell am compat reset ASM_RESTRICTIONS com.taobao.idlefish.y
 ```
 
-顶部 package 的开关对照使用 `org.autojs.sdk37.balfixture`; inrt 使用 `--package org.autojs.autojs6.inrt` 和其自己的 compat override. Activity 例外用 `--allow-below true`, 默认 setter 用省略参数, 应用级默认则需要重新构建不传 `--allow-cross-uid-from-below` 的 fixture.
+顶部 package 的开关对照使用 `com.taobao.idlefish.y.sdk37.balfixture`; inrt 使用 `--package com.taobao.idlefish.y.inrt` 和其自己的 compat override. Activity 例外用 `--allow-below true`, 默认 setter 用省略参数, 应用级默认则需要重新构建不传 `--allow-cross-uid-from-below` 的 fixture.
 
 ## 构建与环境收尾
 

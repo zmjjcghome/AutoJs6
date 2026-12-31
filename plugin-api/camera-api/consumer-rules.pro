@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.camera.api.** { *; }
--dontwarn org.autojs.plugin.camera.api.**
+-keep class com.taobao.idlefish.y.plugin.camera.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.camera.api.**

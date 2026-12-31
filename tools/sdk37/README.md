@@ -31,13 +31,13 @@ Suite selection with the default `--suite auto`:
 
 `--with-inrt` additionally checks the inrt debug template's badging, installs it and confirms its installed target. The bare template has no `assets/project/project.json` and its `SplashActivity` cannot start, so the launch step is skipped unless `--inrt-apk` names a packaged fixture (for example one produced by `build_inrt_storage_fixtures.py`); with a fixture the launcher must stay alive with no `AndroidRuntime` crash logged since the launch. Expected method lists come from the checked-out sources, so a stale test APK fails the gate; the installed test APK must also match the built one by SHA-256. Suites run back to back with a short settle delay and one retry when the runner process dies before any test starts (observed on API 28).
 
-Emulator-only steps use `--enable-a11y`: the gate removes and re-adds the AutoJs6 service in `enabled_accessibility_services` (a service whose process was killed by instrumentation stays in the system's "Crashed services" set until the setting changes), allows `SYSTEM_ALERT_WINDOW`, wakes the screen and waits until `dumpsys accessibility` lists the service as bound. `looper-full` delegates to `run_looper_tests.py`, which performs the mid-run rebind and restores the service list. The accessibility smoke runs `sample/accessibility/smoke-legacy-api.js` inside `gate-a11y-wrapper.js`, which tees console output into the app's `files/` directory; the gate reads it back with `run-as` and requires the `N/N checks passed` summary with no `[FAIL]` line. Without an unattended restart strategy the script skips its service-restart checks, which the report lists under `skipped`.
+Emulator-only steps use `--enable-a11y`: the gate removes and re-adds the Idlefish6 service in `enabled_accessibility_services` (a service whose process was killed by instrumentation stays in the system's "Crashed services" set until the setting changes), allows `SYSTEM_ALERT_WINDOW`, wakes the screen and waits until `dumpsys accessibility` lists the service as bound. `looper-full` delegates to `run_looper_tests.py`, which performs the mid-run rebind and restores the service list. The accessibility smoke runs `sample/accessibility/smoke-legacy-api.js` inside `gate-a11y-wrapper.js`, which tees console output into the app's `files/` directory; the gate reads it back with `run-as` and requires the `N/N checks passed` summary with no `[FAIL]` line. Without an unattended restart strategy the script skips its service-restart checks, which the report lists under `skipped`.
 
 A PASS means every selected step passed or was skipped with a stated reason; it does not cover real LAN topologies, audibility, OEM launchers or manual UI, which the Roadmap keeps as RC-SMOKE or WATCH items. Host-side self-checks: `py -m unittest discover -s tools/sdk37 -p test_run_gate.py`.
 
 ## Plugin fleet (Roadmap P5, D21)
 
-`fleet.py` drives the 42 `AutoJs6-Plugin-*` checkouts that sit next to the host checkout. `scan` and `table` are read-only and regenerate the data of Roadmap appendix E: SDK values from `version.properties`, hardcoded `compileSdk` / `targetSdk` literals in Gradle scripts (which override the properties file), manifest exposure (INTERNET, overlay, MANAGE_EXTERNAL_STORAGE, WRITE_SECURE_SETTINGS, foreground service types, accessibility services, NPU feature), git dirtiness and the last commit. `plan` prints the next D11 step per repository (clean tree first, unify hardcoded values, compileSdk, then targetSdk as a separate step for exposed plugins). `apply` edits `version.properties` of one clean repository and can run its Gradle checks; it never commits.
+`fleet.py` drives the 42 `Idlefish6-Plugin-*` checkouts that sit next to the host checkout. `scan` and `table` are read-only and regenerate the data of Roadmap appendix E: SDK values from `version.properties`, hardcoded `compileSdk` / `targetSdk` literals in Gradle scripts (which override the properties file), manifest exposure (INTERNET, overlay, MANAGE_EXTERNAL_STORAGE, WRITE_SECURE_SETTINGS, foreground service types, accessibility services, NPU feature), git dirtiness and the last commit. `plan` prints the next D11 step per repository (clean tree first, unify hardcoded values, compileSdk, then targetSdk as a separate step for exposed plugins). `apply` edits `version.properties` of one clean repository and can run its Gradle checks; it never commits.
 
 ```powershell
 py tools/sdk37/fleet.py scan --output build/sdk37-fleet/scan.json
@@ -131,10 +131,10 @@ WebView, a generated user APK's launcher, certificate trust, CT, or ECH.
 After installing matching debug application and instrumentation APKs on the selected test device:
 
 ```powershell
-python tools/sdk37/physical_device.py instrument --adb $Sdk37Adb --serial '<selected-serial>' --package org.autojs.autojs6 --suite cleartext --expected-target 36 --output build/sdk37-cleartext/host36
+python tools/sdk37/physical_device.py instrument --adb $Sdk37Adb --serial '<selected-serial>' --package com.taobao.idlefish.y --suite cleartext --expected-target 36 --output build/sdk37-cleartext/host36
 ```
 
-Use `--package org.autojs.autojs6.inrt --expected-target 29` for the normal template, or target 37 for
+Use `--package com.taobao.idlefish.y.inrt --expected-target 29` for the normal template, or target 37 for
 the debug override. The helper retains its debuggable-app requirement and does not install APKs or
 change permissions. Test and release APKs with the same signing certificate can also run these four
 methods directly with `am instrument`; the [Q7 evidence](../../docs/dev/evidence/android-sdk-37-q7-20260914.md)
@@ -147,7 +147,7 @@ remain prohibited by the build guard.
 The normal targets come from `version.properties`. To build both app and inrt debug APKs with a temporary target:
 
 ```powershell
-./gradlew '-Pautojs.sdk.target.override=37' :app:assembleAppDebug :app:assembleInrtDebug
+./gradlew '-Pidlefish.sdk.target.override=37' :app:assembleAppDebug :app:assembleInrtDebug
 ```
 
 The override accepts an integer between the project's minSdk and the greater of compileSdk / 37 (allowing the initial compile 36 / target 37 probe). It does not write the version file. Release tasks and their dependencies, Runtime Kit, and APK template distribution depend on a task which fails when the override is present. This also covers abbreviated and aggregate Gradle requests, and does not rely on a task-graph callback that configuration caching could skip.
@@ -157,7 +157,7 @@ For the normal distribution matrix, use `:app:assembleAppDebug :app:assembleAppR
 To run the normally disabled release vital lint checks as a separate verification pass:
 
 ```powershell
-./gradlew --continue --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx12g -XX:+UseG1GC -Dfile.encoding=UTF-8' '-Pautojs.sdk.lint.verify=true' :app:lintAppDebug :app:lintVitalAppRelease :app:lintVitalInrtRelease
+./gradlew --continue --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx12g -XX:+UseG1GC -Dfile.encoding=UTF-8' '-Pidlefish.sdk.lint.verify=true' :app:lintAppDebug :app:lintVitalAppRelease :app:lintVitalInrtRelease
 ```
 
 This mode enables vital analysis, bypasses the template-distribution lint skip, and fails on lint errors. Preserve the fresh debug XML / HTML reports in `app/build/reports` and the release vital text reports under `app/build/intermediates/lint_vital_intermediate_text_report`, together with the command log. AGP 9.4 emits text reports for vital checks; they are not normal debug XML reports. A failed baseline can still provide useful reports; record existing errors and compare issue identities and counts after the SDK change. A skipped task or an old report is not evidence that lint passed. Do not combine this release check with the debug target override.
@@ -216,7 +216,7 @@ observation only; it does not verify chooser behavior or file access grants.
 Before toggling `ENABLE_USER_AGENT_REDUCTION`, save its existing overrides.
 For this API 37.0 image, host target 36 defaults to unreduced UA and target 37 to
 reduced UA. Run each override separately and restore the initial state. For HTML,
-apply the override to `io.github.supermonster003.autojs6.plugin.htmlpreviewer`;
+apply the override to `io.github.supermonster003.idlefish6.plugin.htmlpreviewer`;
 the host's override does not cover that process. Actual targets, APK hashes,
 WebView provider version, device identity and raw UA compat state accompany each
 result. Missing receipts, skipped navigation, wrong headers or an obscuring
@@ -282,12 +282,12 @@ For example, on an exclusively owned emulator with no initial overrides:
 ```powershell
 $Sdk37Adb = 'E:/.android/sdk/platform-tools/adb.exe'
 $Sdk37Serial = 'emulator-5572'
-& $Sdk37Adb -s $Sdk37Serial shell am compat disable DEFAULT_ENABLE_CERTIFICATE_TRANSPARENCY org.autojs.autojs6
+& $Sdk37Adb -s $Sdk37Serial shell am compat disable DEFAULT_ENABLE_CERTIFICATE_TRANSPARENCY com.taobao.idlefish.y
 try {
     py tools/sdk37/run_tls_tests.py --adb $Sdk37Adb --serial $Sdk37Serial --expected-target 37 --default-ct false --ech-mode 2 --output build/sdk37-tls/target37-ct-disabled
     if ($LASTEXITCODE -ne 0) { throw 'TLS suite failed; inspect result.json and instrumentation.txt' }
 } finally {
-    & $Sdk37Adb -s $Sdk37Serial shell am compat reset DEFAULT_ENABLE_CERTIFICATE_TRANSPARENCY org.autojs.autojs6
+    & $Sdk37Adb -s $Sdk37Serial shell am compat reset DEFAULT_ENABLE_CERTIFICATE_TRANSPARENCY com.taobao.idlefish.y
 }
 ```
 
@@ -326,9 +326,9 @@ Use Git Bash on Windows. Set `ADB` to the SDK executable when it is not on PATH.
 ```bash
 export ADB='E:/.android/sdk/platform-tools/adb.exe' # Replace with the actual SDK path.
 bash tools/sdk37/dump_compat.sh emulator-5560
-bash tools/sdk37/compat.sh emulator-5560 org.autojs.autojs6 enable USE_NEW_MESSAGEQUEUE LOOPER_CLEARS_THREAD_INTERRUPTED
+bash tools/sdk37/compat.sh emulator-5560 com.taobao.idlefish.y enable USE_NEW_MESSAGEQUEUE LOOPER_CLEARS_THREAD_INTERRUPTED
 # Run and record the test cases, then restore each original override.
-bash tools/sdk37/compat.sh emulator-5560 org.autojs.autojs6 reset USE_NEW_MESSAGEQUEUE LOOPER_CLEARS_THREAD_INTERRUPTED
+bash tools/sdk37/compat.sh emulator-5560 com.taobao.idlefish.y reset USE_NEW_MESSAGEQUEUE LOOPER_CLEARS_THREAD_INTERRUPTED
 ```
 
 Use the actual applicationId for inrt and plugins. `compat.sh` requires an installed debuggable package and validates all requested changes against the device's dump before changing any. Each call records the original platform configuration, device / SDK / page size, audio and memory status, package flags, command results and final configuration under `build/sdk37-compat`. `SDK37_EVIDENCE_DIR` can choose a separate directory for a named run; use a fresh directory for each invocation so that the original snapshot is retained.
@@ -351,15 +351,15 @@ Audio `enable` / `throw` override target-dependent WIU and alarm exceptions. `di
 
 ## Basic device smoke
 
-Run `sample/accessibility/smoke-legacy-api.js` with accessibility enabled, the screen unlocked and guard mode off. Then run [smoke-ui.js](smoke-ui.js) from AutoJs6 with overlay access enabled. It opens a script Activity, requests keyboard focus, displays an overlay and requests one MediaProjection capture. Accept the system dialog for the test activity; it checks the returned image dimensions without saving a screenshot. Console messages start with `[SDK37]`, and an unattended capture dialog times out after 60 seconds.
+Run `sample/accessibility/smoke-legacy-api.js` with accessibility enabled, the screen unlocked and guard mode off. Then run [smoke-ui.js](smoke-ui.js) from Idlefish6 with overlay access enabled. It opens a script Activity, requests keyboard focus, displays an overlay and requests one MediaProjection capture. Accept the system dialog for the test activity; it checks the returned image dimensions without saving a screenshot. Console messages start with `[SDK37]`, and an unattended capture dialog times out after 60 seconds.
 
 Also open Symbols Settings, edit a symbol and verify that the keyboard appears and dismisses on Back on the old-API devices. The generic script UI probe does not exercise that activity's keyboard helper. Record the installed APK hash, compile / target SDK, device fingerprint, build type and test results together.
 
 ## Looper and thread compatibility
 
-Build the host and instrumentation APKs with `:app:assembleAppDebug :app:assembleAppDebugAndroidTest`. Install the matching ABI APK and `app-app-debug-androidTest.apk` on a disposable emulator. Enable AutoJs6 accessibility, allow overlay windows, unlock the screen and disable guard mode. The full legacy accessibility smoke also needs an unattended service restart strategy, such as the configured secure-settings strategy with `WRITE_SECURE_SETTINGS` granted.
+Build the host and instrumentation APKs with `:app:assembleAppDebug :app:assembleAppDebugAndroidTest`. Install the matching ABI APK and `app-app-debug-androidTest.apk` on a disposable emulator. Enable Idlefish6 accessibility, allow overlay windows, unlock the screen and disable guard mode. The full legacy accessibility smoke also needs an unattended service restart strategy, such as the configured secure-settings strategy with `WRITE_SECURE_SETTINGS` granted.
 
-The two device test classes under `app/src/androidTest/java/org/autojs/autojs/core/looper` run 14 probes, including 12 actual Rhino scripts in `app/src/androidTest/assets/sdk37/looper`. The helper requires an explicit emulator serial and expected platform behavior; it restarts the app through instrumentation and rebinds only the already-enabled AutoJs6 accessibility service while preserving other enabled services. It does not install APKs, grant permissions or change compat flags. Use a new output directory for each run:
+The two device test classes under `app/src/androidTest/java/com/taobao/idlefish/y/core/looper` run 14 probes, including 12 actual Rhino scripts in `app/src/androidTest/assets/sdk37/looper`. The helper requires an explicit emulator serial and expected platform behavior; it restarts the app through instrumentation and rebinds only the already-enabled Idlefish6 accessibility service while preserving other enabled services. It does not install APKs, grant permissions or change compat flags. Use a new output directory for each run:
 
 ```powershell
 python tools/sdk37/run_looper_tests.py emulator-5560 --adb E:/.android/sdk/platform-tools/adb.exe --output build/sdk37-looper-baseline --clear-interrupt false --pool-starts 1
@@ -377,7 +377,7 @@ Use `compat.sh` above to enable one change at a time, restore its original state
 | target 37, defaults | `true` | `0` |
 | API 24, target 36 | `false` | `1` |
 
-For the combined and actual target 37 runs, add `--soak-ms 120000`. Build the actual target 37 APK and its test APK with `-Pautojs.sdk.target.override=37`, install both, reset the three overrides to their recorded defaults and run the helper with `--clear-interrupt true --pool-starts 0`. The override remains debug-only; do not edit the normal targets for this probe.
+For the combined and actual target 37 runs, add `--soak-ms 120000`. Build the actual target 37 APK and its test APK with `-Pidlefish.sdk.target.override=37`, install both, reset the three overrides to their recorded defaults and run the helper with `--clear-interrupt true --pool-starts 0`. The override remains debug-only; do not edit the normal targets for this probe.
 
 The pool value counts calls to an overridden `Thread.start()` for one `ThreadPoolExecutor` worker and one `ForkJoinPool` worker. Both must still execute `run()`, and an ordinary direct `thread.start()` must still call its override. The interrupt probe separately checks the native flag, the sticky `ThreadCompat` cancellation flag and explicit clearing. A successful adb process exit alone is insufficient: the helper checks all 14 instrumentation results and rejects failures, skips or missing tests.
 
@@ -385,7 +385,7 @@ Run `sample/accessibility/smoke-legacy-api.js` separately after instrumentation 
 
 ## Local network permission
 
-`ACCESS_LOCAL_NETWORK` is included through the `src/target37/AndroidManifest.xml` flavor overlay only when that flavor actually targets API 37 or later. Normal host target 36 / inrt target 29 builds must not declare or request it. Use `-Pautojs.sdk.target.override=37` for debug experiments, and inspect the APK with `aapt2 dump badging` before granting a permission. Keep the host and its matching instrumentation APK together. `assembleInrtDebug` disables ABI splits for that invocation, including a host built in the same invocation; use the filenames in `output-metadata.json` instead of picking an older APK left in the directory.
+`ACCESS_LOCAL_NETWORK` is included through the `src/target37/AndroidManifest.xml` flavor overlay only when that flavor actually targets API 37 or later. Normal host target 36 / inrt target 29 builds must not declare or request it. Use `-Pidlefish.sdk.target.override=37` for debug experiments, and inspect the APK with `aapt2 dump badging` before granting a permission. Keep the host and its matching instrumentation APK together. `assembleInrtDebug` disables ABI splits for that invocation, including a host built in the same invocation; use the filenames in `output-metadata.json` instead of picking an older APK left in the directory.
 
 On a disposable emulator, start `python tools/sdk37/local_network_fixture.py` on the host. By default it binds only `127.0.0.1`: HTTP/WebSocket on 17637, UDP echo on 17638, a minimal MQTT CONNECT responder on 17639 and a VS Code hello responder on 17640. It neither executes scripts nor provides a general MQTT broker. Configure emulator network redirection for the two inbound probes:
 
@@ -395,9 +395,9 @@ $Sdk37Serial = 'emulator-5560'
 & $env:ADB -s $Sdk37Serial emu redir add tcp:17645:17643
 & $env:ADB -s $Sdk37Serial emu redir add tcp:17646:7347
 python tools/sdk37/run_local_network_tests.py --serial $Sdk37Serial --expect denied --output build/sdk37-lan/denied
-& $env:ADB -s $Sdk37Serial shell pm grant org.autojs.autojs6 android.permission.ACCESS_LOCAL_NETWORK
+& $env:ADB -s $Sdk37Serial shell pm grant com.taobao.idlefish.y android.permission.ACCESS_LOCAL_NETWORK
 python tools/sdk37/run_local_network_tests.py --serial $Sdk37Serial --expect granted --output build/sdk37-lan/granted
-& $env:ADB -s $Sdk37Serial shell pm revoke org.autojs.autojs6 android.permission.ACCESS_LOCAL_NETWORK
+& $env:ADB -s $Sdk37Serial shell pm revoke com.taobao.idlefish.y android.permission.ACCESS_LOCAL_NETWORK
 python tools/sdk37/run_local_network_tests.py --serial $Sdk37Serial --expect denied --output build/sdk37-lan/revoked
 ```
 
@@ -405,7 +405,7 @@ Use emulator `redir`, not `adb forward` or `adb reverse`, for the inbound eviden
 
 The helper records device identity, package permission states, the exact command, instrumentation results and logcat. It requires an explicit serial, a debuggable installed app and an expected access state. It does not install APKs or modify permissions. The denied suite runs nine test methods and deliberately skips the two VS Code handshake success cases; the granted suite runs all eleven. Original Java Socket / Paho exceptions remain visible; HTTP, WebSocket and the Node controlled fetch path also verify recovery hints. The MQTT fixture covers only Paho MqttClient CONNECT, not Android MqttService, message delivery or reconnection. The tests separately exercise IPv4 and IPv6 loopback. A protocol error or assertion failure does not count as permission enforcement. Logcat is a cumulative tag-filtered buffer and may contain previous runs; use instrumentation and each package snapshot for per-run conclusions.
 
-For permission UI tests, first revoke ACCESS_LOCAL_NETWORK and clear its `user-set` / `user-fixed` flags on the disposable emulator, preserving the dump from the previous scenario. `--suite retry --expect denied` clicks the first denial and then grants the retry. `--suite denial --expect denied` denies twice and checks that the app offers settings without opening them automatically. To test an existing Nearby Devices grant, prepare BLUETOOTH_CONNECT as granted and run `--suite nearby`, passing the actual starting local-network state. These suites operate system dialogs and are restricted to emulator serials. The retry suite also supports `--package org.autojs.autojs6.inrt` and opens the inrt settings Activity.
+For permission UI tests, first revoke ACCESS_LOCAL_NETWORK and clear its `user-set` / `user-fixed` flags on the disposable emulator, preserving the dump from the previous scenario. `--suite retry --expect denied` clicks the first denial and then grants the retry. `--suite denial --expect denied` denies twice and checks that the app offers settings without opening them automatically. To test an existing Nearby Devices grant, prepare BLUETOOTH_CONNECT as granted and run `--suite nearby`, passing the actual starting local-network state. These suites operate system dialogs and are restricted to emulator serials. The retry suite also supports `--package com.taobao.idlefish.y.inrt` and opens the inrt settings Activity.
 
 For upgrade coverage, install a normal target 36 APK, record its implicit permission state and successful traffic, then install the target 37 APK with `-r` and record the resulting state before any grant or revoke. Test legacy target APKs with `--expect granted`. Keep fresh installs, upgrades and existing Nearby Devices grants distinct. Actual Wi-Fi / Ethernet, VPN, managed-profile and separate plugin-UID tests remain separate device matrix rows; the emulator fixture does not claim those environments.
 
@@ -427,7 +427,7 @@ Use a disposable API 37 emulator, or an explicitly selected API 37 test phone wi
 ```powershell
 python tools/sdk37/build_bal_fixture.py --sdk E:/.android/sdk --jdk E:/.java/jdk-21.0.1 --output build/sdk37-bal-fixture
 adb -s emulator-5566 install -t build/sdk37-bal-fixture/bal-fixture.apk
-./gradlew :app:assembleAppDebug '-Pautojs.sdk.target.override=37'
+./gradlew :app:assembleAppDebug '-Pidlefish.sdk.target.override=37'
 # Install the APK named in output-metadata.json; keep its SHA-256 with the results.
 python tools/sdk37/run_bal_probe.py --serial emulator-5566 --route result --sender-mode visible --expect result --output build/sdk37-bal/visible-result
 python tools/sdk37/run_bal_probe.py --serial emulator-5566 --route sender --sender-mode none --expect blocked --output build/sdk37-bal/sender-no-opt-in
@@ -466,12 +466,12 @@ Copy a signed, compatible test APK into `files/sdk37-bal-install.apk` in the sel
 $Sdk37Adb = 'E:/.android/sdk/platform-tools/adb.exe'
 $Sdk37Serial = 'emulator-5568'
 & $Sdk37Adb -s $Sdk37Serial push build/sdk37-fixtures/example.apk /data/local/tmp/sdk37-install-example.apk
-& $Sdk37Adb -s $Sdk37Serial shell run-as org.autojs.autojs6 cp /data/local/tmp/sdk37-install-example.apk files/sdk37-bal-install.apk
+& $Sdk37Adb -s $Sdk37Serial shell run-as com.taobao.idlefish.y cp /data/local/tmp/sdk37-install-example.apk files/sdk37-bal-install.apk
 python tools/sdk37/run_install_recovery_probe.py --adb $Sdk37Adb --serial $Sdk37Serial --route install --background --output build/sdk37-install/background
 python tools/sdk37/run_install_recovery_probe.py --adb $Sdk37Adb --serial $Sdk37Serial --route install-recovery --output build/sdk37-install/return
 ```
 
-`--background` explicitly sends Home before the delayed submission, since moving only the newest task behind other app tasks does not prove the UID is in the background. The helper checks the actual process importance and focus at submission. Use `--package org.autojs.autojs6.inrt` with the matching APK and files directory. Permission setup, UI confirmation/cancellation and final package verification remain explicit test steps. The helper reports `installationSuccess: "not asserted"`; a session ID is only submission evidence.
+`--background` explicitly sends Home before the delayed submission, since moving only the newest task behind other app tasks does not prove the UID is in the background. The helper checks the actual process importance and focus at submission. Use `--package com.taobao.idlefish.y.inrt` with the matching APK and files directory. Permission setup, UI confirmation/cancellation and final package verification remain explicit test steps. The helper reports `installationSuccess: "not asserted"`; a session ID is only submission evidence.
 
 Check the ledger in `no_backup/package-install-status.json`, callback logs, notification session IDs, system installer UI and final `dumpsys package <installed-package>`. Exercise notifications denied, returning to a visible app, two different sessions, cancellation, signature conflict and rotation while showing a result. Kill only the selected app PID with `run-as <package> kill -9 <pid>` to test ordinary process reconstruction; `am force-stop` additionally invalidates PendingIntents and tests the separate expired-confirmation fallback. Do not run instrumentation or the older BAL helper in the middle of a pending-session recovery case, because those can terminate the app and change the test condition.
 
@@ -492,8 +492,8 @@ Record existing overrides before changing them. For a target 36 control, set the
 ```powershell
 $Sdk37Adb = 'E:/.android/sdk/platform-tools/adb.exe'
 $Sdk37Serial = 'emulator-5572' # Replace with the selected test device.
-$Sdk37Host = 'org.autojs.autojs6'
-$Sdk37Plugin = 'io.github.supermonster003.autojs6.plugin.quickjs.runtime'
+$Sdk37Host = 'com.taobao.idlefish.y'
+$Sdk37Plugin = 'io.github.supermonster003.idlefish6.plugin.quickjs.runtime'
 
 & $Sdk37Adb -s $Sdk37Serial shell am compat disable PARCEL_HARDENING $Sdk37Host
 & $Sdk37Adb -s $Sdk37Serial shell am compat disable PARCEL_HARDENING $Sdk37Plugin
@@ -504,7 +504,7 @@ py tools/sdk37/run_parcel_tests.py --adb $Sdk37Adb --serial $Sdk37Serial --expec
 py tools/sdk37/run_parcel_tests.py --adb $Sdk37Adb --serial $Sdk37Serial --expected-target 36 --hardening true --suite quickjs --output build/sdk37-parcel/t36-enabled-quickjs
 ```
 
-For the target 37 default control, build with `'-Pautojs.sdk.target.override=37'`, install the corresponding host and test APKs, and reset only the host override. The still-target-36 plugins must retain their explicit enable override until their own P5 migration. Run with `--expected-target 37 --hardening true`. After testing, restore each recorded original override, or `am compat reset PARCEL_HARDENING <package>` if that package originally had no override. Do not reset unrelated changes.
+For the target 37 default control, build with `'-Pidlefish.sdk.target.override=37'`, install the corresponding host and test APKs, and reset only the host override. The still-target-36 plugins must retain their explicit enable override until their own P5 migration. Run with `--expected-target 37 --hardening true`. After testing, restore each recorded original override, or `am compat reset PARCEL_HARDENING <package>` if that package originally had no override. Do not reset unrelated changes.
 
 | Suite | Required provider or fixture | Expected result beyond the two negative controls |
 | --- | --- | --- |
@@ -521,12 +521,12 @@ For the target 37 default control, build with `'-Pautojs.sdk.target.override=37'
 | `yolo` | `.plugin.yolo.ncnn`, matching signer / ABI, local model fixtures | Existing R2 acceptance validates remote Binder, owned PFDs, reference detections, idempotent close and reopen |
 | `mcp` | `.plugin.mcp.server` | Real server reaches RUNNING on loopback with the host attached, reports endpoints and stops cleanly |
 
-All `.plugin.*` suffixes in the table have prefix `io.github.supermonster003.autojs6`. The YOLO case additionally requires `model-manifest-v1.json`, `model.ncnn.param`, `model.ncnn.bin`, `bus.jpg` and `expected-bus-detections.json` in the host-private `files/yolo-r2-fixture` directory. Verify the files against the existing provider repository's `fixtures/yolo11n/fixture.lock.json` before staging; untracked model/image bytes can be under `fixtures/local/yolo11n`. See `tools/yolo/verify-yolo-r2.ps1` for that fixture contract. A missing fixture is a failure, not a skip or pass. No model is bundled by this SDK check.
+All `.plugin.*` suffixes in the table have prefix `io.github.supermonster003.idlefish6`. The YOLO case additionally requires `model-manifest-v1.json`, `model.ncnn.param`, `model.ncnn.bin`, `bus.jpg` and `expected-bus-detections.json` in the host-private `files/yolo-r2-fixture` directory. Verify the files against the existing provider repository's `fixtures/yolo11n/fixture.lock.json` before staging; untracked model/image bytes can be under `fixtures/local/yolo11n`. See `tools/yolo/verify-yolo-r2.ps1` for that fixture contract. A missing fixture is a failure, not a skip or pass. No model is bundled by this SDK check.
 
-Paddle v4 and Rapid v6 reuse the public-script runner. Enable `PARCEL_HARDENING` separately for the host, `io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile` and `io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6`, retain their package/compat snapshots, then run:
+Paddle v4 and Rapid v6 reuse the public-script runner. Enable `PARCEL_HARDENING` separately for the host, `io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile` and `io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6`, retain their package/compat snapshots, then run:
 
 ```powershell
-py tools/16kb/ocr_provider_smoke.py $Sdk37Serial --adb $Sdk37Adb --jobs paddle:v4 rapid:v6 --image generated --enable-packages io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6 --label sdk37-parcel-ocr --out build/sdk37-parcel/ocr
+py tools/16kb/ocr_provider_smoke.py $Sdk37Serial --adb $Sdk37Adb --jobs paddle:v4 rapid:v6 --image generated --enable-packages io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6 --label sdk37-parcel-ocr --out build/sdk37-parcel/ocr
 ```
 
 The OCR runner restarts the host, enables those plugins in Plugin Center, clears logcat and writes a test receipt. Run it after instrumentation has finished. Expected receipt: `complete=true`, both rows `ok=true`, and recognized text containing `TEST 16 KB` and `Hello World` (word segmentation may differ). These results cover the selected ABI and plugin artifacts; they do not close the 42-plugin P5 release or physical-device gates. The [P2.7 evidence](../../docs/dev/evidence/android-sdk-37-p27-20260913.md) also retains unsuccessful exploratory tests and their explanations.
@@ -555,7 +555,7 @@ python tools/sdk37/run_framework_probe.py --serial emulator-5586 --expected-targ
 Replace the serial, paths and platform expectations with those of your disposable device. Storage / widget / picker fixtures require all-files access. Notifications require POST_NOTIFICATIONS. Widget hosting requires an explicit test-only grant on the selected emulator:
 
 ```powershell
-adb -s emulator-5586 shell appwidget grantbind --package org.autojs.autojs6 --user 0
+adb -s emulator-5586 shell appwidget grantbind --package com.taobao.idlefish.y --user 0
 ```
 
 The suites check the following:
@@ -722,12 +722,12 @@ New-Item -ItemType Directory -Force -Path build/sdk37-fixtures/classes,build/sdk
 & "$Sdk37Jdk/bin/javac.exe" --release 8 -d build/sdk37-fixtures/classes tools/sdk37/fixtures/DexProbe.java
 & "$Sdk37LegacyJdk/bin/javac.exe" -source 6 -target 6 -d build/sdk37-fixtures/legacy-classes tools/sdk37/fixtures/JarProbe.java
 $env:JAVA_HOME = $Sdk37Jdk
-& "$Sdk37Sdk/build-tools/37.0.0/d8.bat" --min-api 24 --output build/sdk37-fixtures/dex build/sdk37-fixtures/classes/org/autojs/sdk37/fixture/DexProbe.class
+& "$Sdk37Sdk/build-tools/37.0.0/d8.bat" --min-api 24 --output build/sdk37-fixtures/dex build/sdk37-fixtures/classes/com/taobao/idlefish/y/sdk37/fixture/DexProbe.class
 Copy-Item build/sdk37-fixtures/dex/classes.dex build/sdk37-fixtures/sdk37-probe.dex
-& "$Sdk37Jdk/bin/jar.exe" --create --file build/sdk37-fixtures/sdk37-probe.jar -C build/sdk37-fixtures/legacy-classes org/autojs/sdk37/fixture/JarProbe.class
+& "$Sdk37Jdk/bin/jar.exe" --create --file build/sdk37-fixtures/sdk37-probe.jar -C build/sdk37-fixtures/legacy-classes com/taobao/idlefish/y/sdk37/fixture/JarProbe.class
 ```
 
-Put `sdk37-probe.dex`, `sdk37-probe.jar` and [smoke-dynamic-loading.js](smoke-dynamic-loading.js) in the same directory accessible to AutoJs6. The script calls the actual `runtime.loadDex` / `runtime.loadJar` APIs twice in one process and checks a value returned by each loaded class, covering initial loading and read-only cache reuse. Success messages begin with `[SDK37-DCL]`. On API 37, test both target 36 with `THROW_ERROR_FOR_WRITABLE_DCL` enabled and a target 37 debug APK with the override reset to its default. Repeat on an old API device.
+Put `sdk37-probe.dex`, `sdk37-probe.jar` and [smoke-dynamic-loading.js](smoke-dynamic-loading.js) in the same directory accessible to Idlefish6. The script calls the actual `runtime.loadDex` / `runtime.loadJar` APIs twice in one process and checks a value returned by each loaded class, covering initial loading and read-only cache reuse. Success messages begin with `[SDK37-DCL]`. On API 37, test both target 36 with `THROW_ERROR_FOR_WRITABLE_DCL` enabled and a target 37 debug APK with the override reset to its default. Repeat on an old API device.
 
 `AndroidClassLoaderRawDexDeviceTest` separately verifies that loading and reusing a raw DEX preserves both the original bytes and the read-only staged copy. Its embedded DEX comes from `fixtures/DexProbe.java` with the commands above. On API 24 / 25 the optimized output directory must differ from the input directory; ART can otherwise overwrite a raw `.dex` with its optimized output. The optimized-directory argument is unused starting with API 26.
 
@@ -782,7 +782,7 @@ signs with the host's own key instead: it reads `storeFile` (resolved beside the
 properties file, then under `app/`), `keyAlias` and the passwords, and hands the
 passwords to apksigner through environment variables so they never appear on a
 command line or in a log. Use it when the fixtures must coexist with an installed
-debug host, because inrt declares the signature-level `org.autojs.permission.PLUGIN`
+debug host, because inrt declares the signature-level `com.taobao.idlefish.y.permission.PLUGIN`
 permission shared with the host and a fixture with another key fails to install
 next to it. `fixtures.json` records `signingSource` and the signer digest.
 
@@ -792,14 +792,14 @@ python tools/sdk37/build_inrt_storage_fixtures.py `
   --sdk E:/.android/sdk --jdk E:/.java/jdk-21.0.1 `
   --key build/sdk37-storage/fixture.jks --output build/sdk37-storage/fixtures `
   --version-code 6000 `
-  --shared-file /sdcard/Download/autojs6-sdk37-storage-example.txt
+  --shared-file /sdcard/Download/idlefish6-sdk37-storage-example.txt
 
 python tools/sdk37/run_inrt_storage_probe.py `
   --adb E:/.android/sdk/platform-tools/adb.exe `
   --serial emulator-5596 --owned-avd AVD_API_37 `
   --fixtures build/sdk37-storage/fixtures --output build/sdk37-storage/results `
   --target 29 `
-  --shared-file /sdcard/Download/autojs6-sdk37-storage-example.txt
+  --shared-file /sdcard/Download/idlefish6-sdk37-storage-example.txt
 ```
 
 Use an exclusively owned disposable AVD with English UI and no installed inrt.
@@ -823,7 +823,7 @@ remote serialization, and saved/exported/imported build profiles.
 
 For an explicitly provided test phone, generate a new fixture set with
 `build_inrt_storage_fixtures.py --disable-boot`. The phone runner requires its
-exact fingerprint, English UI, owner user 0 as its only user, and no AutoJs6 host,
+exact fingerprint, English UI, owner user 0 as its only user, and no Idlefish6 host,
 inrt, plugin or retained-data package at the initial check. It verifies all fixture
 hashes and embedded boot settings before creating anything on the phone:
 
@@ -834,7 +834,7 @@ python tools/sdk37/run_inrt_storage_probe.py `
   --expected-fingerprint '<getprop ro.build.fingerprint for this test phone>' `
   --fixtures build/sdk37-storage/phone-fixtures `
   --output build/sdk37-storage/phone-results --target 29 `
-  --shared-file /sdcard/Download/autojs6-sdk37-storage-phone.txt
+  --shared-file /sdcard/Download/idlefish6-sdk37-storage-phone.txt
 ```
 
 Physical mode changes only the newly installed fixture's storage grant. It uses
@@ -892,7 +892,7 @@ python tools/sdk37/run_packaged_examples.py `
 
 The runner checks that the plugin's `assets/runtime-kit/runtime-kit.json` names the
 installed host's versionCode, runs the opt-in producer test
-(`Sdk37PackagedExamplesProducerDeviceTest`, `-e autojs.sdk37.produceExamples true`)
+(`Sdk37PackagedExamplesProducerDeviceTest`, `-e idlefish.sdk37.produceExamples true`)
 which packages the examples through `RemoteApkBuildClient.buildBlocking` exactly
 as `BuildActivity` does (preferred plugin package), pulls the
 signed APKs, checks their badging, installs each one, launches it and waits for
@@ -907,7 +907,7 @@ and `examples.md`; exit status 1 when any step fails. Host-side self-checks:
 The host admits a plugin that declares the build capability (`supportsRemoteBuild`,
 protocol 3), which official plugin builds always do since 1.0.3; there is no host-side
 developer switch any more. Build the plugin with
-`-Pautojs.apkBuilder.templatePlugin.runtimeKitDir=<kit>`.
+`-Pidlefish.apkBuilder.templatePlugin.runtimeKitDir=<kit>`.
 
 ## Fleet color and background playback (P5 final nine repositories)
 
@@ -961,7 +961,7 @@ and `R18,G52,B86`. Read the clipboard through the fixture's visible activity and
 verify projection / service shutdown after stopping. The recorded run and its
 screenshots are in the [final fleet evidence](../../docs/dev/evidence/android-sdk-37-p5-fleet-final-20260916.md).
 
-`fixtures/fleet/node-host-cli.js` runs inside an installed AutoJs6 host through
+`fixtures/fleet/node-host-cli.js` runs inside an installed Idlefish6 host through
 `RunIntentActivity`, using the installed Node plugin's read-only native launcher
 under the host UID. It extracts only the pinned Node 24.21.0 JS CLI archive to a
 new private cache directory and verifies Node, npm, npx and Corepack without package
@@ -972,9 +972,9 @@ current debug host and plugin APKs on an owned disposable AVD before running:
 ```powershell
 adb -s emulator-5564 push tools/sdk37/fixtures/fleet/node-host-cli.js /sdcard/sdk37-node-host-cli.js
 adb -s emulator-5564 shell am start -W `
-  -n org.autojs.autojs6/org.autojs.autojs.external.open.RunIntentActivity `
+  -n com.taobao.idlefish.y/com.taobao.idlefish.y.external.open.RunIntentActivity `
   -d file:///sdcard/sdk37-node-host-cli.js
-adb -s emulator-5564 shell run-as org.autojs.autojs6 cat cache/sdk37-node-host-cli-result.json
+adb -s emulator-5564 shell run-as com.taobao.idlefish.y cat cache/sdk37-node-host-cli-result.json
 ```
 
 The test host needs access to that explicitly supplied script path. Do not run this

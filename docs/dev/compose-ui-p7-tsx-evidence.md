@@ -21,7 +21,7 @@ containers and ignored values and is bounded at 20001 entries. Tests exercise
 the exact limit and the next value, without changing contract constants.
 
 Invalid mixed trees fail before replacing the accepted UI or callback table.
-The `__autojs6Tsx` and `ui.layout` bridges preserve typed Compose exceptions.
+The `__idlefish6Tsx` and `ui.layout` bridges preserve typed Compose exceptions.
 Direct `ui.layout(ComposeNode)` and a fragment containing that node also reject
 before inflating or replacing the old XML page.
 
@@ -52,10 +52,10 @@ Commands used (both build auto-increment properties are disabled):
 
 ```text
 :app:testAppDebugUnitTest
-  --tests org.autojs.autojs.core.plugin.compose.*
-  --tests org.autojs.autojs.runtime.api.augment.compose.*
-  --tests org.autojs.autojs.runtime.api.augment.ui.TypeScriptTsxRuntimeTest
-  --tests org.autojs.autojs.*ComposeUiSharedClasspathTest
+  --tests com.taobao.idlefish.y.core.plugin.compose.*
+  --tests com.taobao.idlefish.y.runtime.api.augment.compose.*
+  --tests com.taobao.idlefish.y.runtime.api.augment.ui.TypeScriptTsxRuntimeTest
+  --tests com.taobao.idlefish.y.*ComposeUiSharedClasspathTest
 :plugin-api:compose-ui-api:testDebugUnitTest
 :app:assembleAppDebug :app:assembleAppDebugAndroidTest
 ```

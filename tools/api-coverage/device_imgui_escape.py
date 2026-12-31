@@ -38,7 +38,7 @@ sample = base.sample
 BUN_GRANTS = ["engines.control", "engines.exec", "events.observe"]
 NODE_PERMISSIONS = ["engines", "engines.exec", "events"]
 # JavaScriptSource.ENGINE, the engine name of Rhino scripts.
-RHINO_ENGINE = "org.autojs.autojs.script.JavaScriptSource.Engine"
+RHINO_ENGINE = "com.taobao.idlefish.y.script.JavaScriptSource.Engine"
 OVERLAY_POLL_SECONDS = 0.6
 WINDOW_GONE_SECONDS = 6
 
@@ -47,13 +47,13 @@ NODE_HEAD = """\
 "nodejs";
 
 let engines = require('engines');
-let events = require('autojs6:events');
+let events = require('idlefish6:events');
 """
 
 BUN_HEAD = """\
 "bun";
 
-let { createHostClient } = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+let { createHostClient } = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
 let { engines, events } = await createHostClient();
 """
 
@@ -374,7 +374,7 @@ def main():
     args = parser.parse_args()
     sys.stdout.reconfigure(errors="backslashreplace")
     if args.doc is not None:
-        root = Path(os.environ.get("AUTOJS6_DOCUMENTATION_ROOT") or HERE.parents[2] / "AutoJs6-Documentation")
+        root = Path(os.environ.get("IDLEFISH6_DOCUMENTATION_ROOT") or HERE.parents[2] / "Idlefish6-Documentation")
         return 1 if check_doc(Path(args.doc) if args.doc else root / "api" / "imgui.md") else 0
     if not args.serial:
         parser.error("--serial is required")

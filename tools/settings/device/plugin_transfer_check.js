@@ -27,9 +27,9 @@ function info(name, value) {
     out('INFO ' + name + ' ' + value);
 }
 
-var MACAW = 'io.github.supermonster003.autojs6.plugin.three.macaw.speech';
-var MCP = 'io.github.supermonster003.autojs6.plugin.mcp.server';
-var STOVE = 'io.github.supermonster003.autojs6.plugin.three.stove.agent';
+var MACAW = 'io.github.supermonster003.idlefish6.plugin.three.macaw.speech';
+var MCP = 'io.github.supermonster003.idlefish6.plugin.mcp.server';
+var STOVE = 'io.github.supermonster003.idlefish6.plugin.three.stove.agent';
 var PILOTS = [MACAW, MCP, STOVE];
 var SHORT = {};
 SHORT[MACAW] = 'macaw';
@@ -44,8 +44,8 @@ var VALUES = {
 };
 var STOVE_PROFILE = 'aj6set_test';
 
-var transfer = Packages.org.autojs.autojs.ui.settings.transfer;
-var pref = Packages.org.autojs.autojs.core.pref;
+var transfer = Packages.com.taobao.idlefish.y.ui.settings.transfer;
+var pref = Packages.com.taobao.idlefish.y.core.pref;
 var app = context.getApplicationContext();
 
 function short(packageName) {
@@ -205,7 +205,7 @@ phases.status = function () {
     var started = Date.now();
     var all = settings.categories();
     info('categories-millis', Date.now() - started);
-    var hostCount = Packages.org.autojs.autojs.core.pref.SettingCategory.ALL.size();
+    var hostCount = Packages.com.taobao.idlefish.y.core.pref.SettingCategory.ALL.size();
     var plugins = all.slice(hostCount);
     info('categories', hostCount + ' host, ' + plugins.length + ' plugins');
     PILOTS.forEach(function (packageName) {
@@ -312,7 +312,7 @@ phases['import'] = function () {
 // null; prints the state before and after.
 // zh-CN: 插件中心中插件 AJ6_PLUGINS 的开关 (PluginEnableStore), AJ6_ENABLED 不为 null 时设为该值; 输出前后状态.
 phases.enable = function () {
-    var store = Packages.org.autojs.autojs.core.plugin.center.PluginEnableStore;
+    var store = Packages.com.taobao.idlefish.y.core.plugin.center.PluginEnableStore;
     AJ6_PLUGINS.forEach(function (packageName) {
         var before = String(call(store, 'isEnabled', app, packageName, true)) === 'true';
         if (AJ6_ENABLED !== null) call(store, 'setEnabled', app, packageName, AJ6_ENABLED);

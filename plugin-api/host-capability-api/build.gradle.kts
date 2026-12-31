@@ -2,18 +2,18 @@ import org.gradle.api.tasks.bundling.Zip
 import java.util.zip.ZipFile
 
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
 }
 
 val packagedHostCapabilityAidl = linkedSetOf(
-    "org/autojs/plugin/host/capability/api/IHostCapabilityBroker.aidl",
-    "org/autojs/plugin/host/capability/api/IHostCapabilityCallback.aidl",
+    "com/taobao/idlefish/y/plugin/host/capability/api/IHostCapabilityBroker.aidl",
+    "com/taobao/idlefish/y/plugin/host/capability/api/IHostCapabilityCallback.aidl",
 )
 
 android {
-    namespace = "org.autojs.plugin.host.capability.api"
+    namespace = "com.taobao.idlefish.y.plugin.host.capability.api"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {

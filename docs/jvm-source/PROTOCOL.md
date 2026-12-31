@@ -1,6 +1,6 @@
 # JVM Source Plugin Protocol
 
-本文记录 AutoJs6 宿主与独立 JVM source runtime 插件之间当前可发布的协议面。
+本文记录 Idlefish6 宿主与独立 JVM source runtime 插件之间当前可发布的协议面。
 `plugin-api/jvm-source-api` 中的 AIDL、消息类型、codec 与 validation 是规范性实现；
 本文用于说明发现、信任、生命周期和版本演进规则，不复制生成式验收证据。
 
@@ -9,8 +9,8 @@
 | 项目 | 当前值 |
 | --- | --- |
 | Engine ID | `jvm-source` |
-| Service action | `org.autojs.plugin.JVM_SOURCE` |
-| Signature permission | `org.autojs.permission.PLUGIN` |
+| Service action | `com.taobao.idlefish.y.plugin.JVM_SOURCE` |
+| Signature permission | `com.taobao.idlefish.y.permission.PLUGIN` |
 | Protocol | `1.6` |
 | Entry API | `4` |
 | Wire schema | `1.3`，tagged binary document |
@@ -30,8 +30,8 @@ Protocol `1.5` 之前的结果不携带 observation, 宿主不会补造观测数
 
 ## 2. 发现、选择与信任
 
-Provider APK 必须导出一个处理 `org.autojs.plugin.JVM_SOURCE` 的 service，并要求
-`org.autojs.permission.PLUGIN`。宿主只接纳同时满足以下条件的候选：
+Provider APK 必须导出一个处理 `com.taobao.idlefish.y.plugin.JVM_SOURCE` 的 service，并要求
+`com.taobao.idlefish.y.permission.PLUGIN`。宿主只接纳同时满足以下条件的候选：
 
 1. action、显式 component、exported/enabled 状态和 permission 均符合合同；
 2. provider 与宿主签名证书相同；
@@ -39,7 +39,7 @@ Provider APK 必须导出一个处理 `org.autojs.plugin.JVM_SOURCE` 的 service
 4. `JvmProviderInfo` 的协议范围、Entry API 和宿主版本范围兼容；
 5. capabilities 明确声明所运行的语言和固定 toolchain 身份。
 
-M4 起，service 用 `org.autojs.plugin.JVM_SOURCE_LANGUAGE=java|kotlin` manifest metadata
+M4 起，service 用 `com.taobao.idlefish.y.plugin.JVM_SOURCE_LANGUAGE=java|kotlin` manifest metadata
 声明发现阶段的语言，宿主只绑定与请求语言匹配的候选。M4 之前已发布、没有该 metadata 的
 Java Runtime 仅作 Java 候选兼容；缺少 metadata 的 service 永远不能接收 Kotlin 请求。
 
@@ -104,7 +104,7 @@ Java provider 接受任意合法的物理 `.java` 文件名，包括含空格或
 - Host 用共享 `JvmJavaSourceLayoutPolicy` 在 provider discovery/bind 前验证并生成逻辑编译单元名
   `<EntrySimpleName>.java`；无 `package` 时入口为 `<EntrySimpleName>`，声明 `package a.b;` 时为
   `a.b.<EntrySimpleName>`；
-- 入口类必须是 public、具体类，实现 `org.autojs.plugin.jvmsource.api.AutoJsJvmEntry`，并具有 public
+- 入口类必须是 public、具体类，实现 `com.taobao.idlefish.y.plugin.jvmsource.api.IdlefishJvmEntry`，并具有 public
   无参构造器；`import` 与 static import 均允许。
 
 Protocol 1.6 还接受一个含 2–32 个 Java compilation unit 的规范源码包。调用方提供 canonical source
@@ -115,7 +115,7 @@ Provider 在落盘前独立重验 manifest、路径、计数、总量、CRC、SH
 Kotlin Runtime 接受任意合法 `.kt` 文件名，宿主发送的编译单元名规范为 `Main.kt`：
 
 - 无 `package` 时入口类为 `Main`；有 `package a.b` 时为 `a.b.Main`；
-- 入口类同样必须实现 `AutoJsJvmEntry`；普通 `import` 允许；
+- 入口类同样必须实现 `IdlefishJvmEntry`；普通 `import` 允许；
 - 编译器为 Kotlin/JVM 2.3.21，JVM target 1.8，kotlin-stdlib 由 provider 提供；
 - `.kts`、KAPT/KSP、Compose、Java/Kotlin 混编和多文件工程不在 Protocol 1 范围；
 - Kotlin provider 的最低系统为 API 26，因为固定编译器本身使用 Android 8.0 才提供的
@@ -188,5 +188,5 @@ started→terminal 状态机、deadline/cancel、provider 更新漂移检测和�
 
 版本演进历史：Protocol 1.1 / Entry API 2 增加 `console/sleep/toast`；1.2 / Entry API 3 增加独立
 clipboard read/write；1.3 / Entry API 4 增加 `context.args()`；1.4 保持 Entry API 4，只增加有界、
-脱敏的 Java 运行时异常类名。现有实现 `AutoJsJvmEntry.run(JvmScriptContext)` 的源码无需因 1.4 修改；
+脱敏的 Java 运行时异常类名。现有实现 `IdlefishJvmEntry.run(JvmScriptContext)` 的源码无需因 1.4 修改；
 宿主、provider 与冻结 `jvm-source-api.aar` 仍必须成套更新。

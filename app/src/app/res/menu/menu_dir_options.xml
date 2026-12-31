@@ -30,11 +30,11 @@
         android:id="@+id/action_timed_task"
         android:title="@string/text_timed_task" />
     <item
-        android:id="@+id/action_run_with_autojs4"
-        android:title="@string/text_run_with_autojs4" />
+        android:id="@+id/action_run_with_idlefish4"
+        android:title="@string/text_run_with_idlefish4" />
     <item
-        android:id="@+id/action_compare_with_autojs4"
-        android:title="@string/text_compare_with_autojs4" />
+        android:id="@+id/action_compare_with_idlefish4"
+        android:title="@string/text_compare_with_idlefish4" />
     <item
         android:id="@+id/action_set_as_working_dir"
         android:title="@string/text_set_as_working_dir" />

@@ -2,7 +2,7 @@
   "format": 1,
   "tool": "export_parity",
   "datasetId": "cg-ds-2026.10-1",
-  "modelId": "autojs6.codegen.tiny-test",
+  "modelId": "idlefish6.codegen.tiny-test",
   "packageFile": "tiny-test-v1.ajcgm",
   "packageSha256": "9ab137a6e184f52246768a905ea98a09a03cf4da97f221526d70e7b6f32afc17",
   "referenceModelSha256": "f680a77ab1da984343bc904cd2ac6aca5269e7a44ce7308d692f5532a0e0484c",

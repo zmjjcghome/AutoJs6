@@ -1,6 +1,6 @@
 # DEX Compiler Plugin Evaluation
 
-This note evaluates moving the runtime JAR-to-DEX compiler out of the AutoJs6
+This note evaluates moving the runtime JAR-to-DEX compiler out of the Idlefish6
 application and into a standalone plugin. It records the phased decision and
 the completed default-off R1/R2 deployment boundary.
 
@@ -11,7 +11,7 @@ Proceed with a phased GO for a standalone D8 compiler plugin.
 Implementation status on 2026-08-11: the V1 protocol pack, isolated
 conformance test app, production D8 provider, and experimental host harness are
 implemented. The production provider lives in the independent sibling project
-`AutoJs6-Plugin-DEX-Compiler`; the conformance app remains under `test-apps`
+`Idlefish6-Plugin-DEX-Compiler`; the conformance app remains under `test-apps`
 only for deterministic hostile Binder scenarios. The host artifact
 store now starts a bounded reliable-pipe drain before dispatch, enforces the
 negotiated write ceiling, and checks the pipe peer error after EOF. Publication
@@ -68,10 +68,10 @@ lifecycle, performance, and output-verification gates below pass.
 The completed R1 route remains an explicit, default-off option after plugin installation.
 The user-facing procedure is:
 
-1. Install AutoJs6 build 5270 or later and the paired plugin APK. Their complete
+1. Install Idlefish6 build 5270 or later and the paired plugin APK. Their complete
    current signer sets must match. The fixed provider component is
-   `io.github.supermonster003.autojs6.plugin.dexcompiler/io.github.supermonster003.autojs6.plugin.dexcompiler.DexCompilerService`.
-2. In AutoJs6, open **Settings > About app and developer**, long-press the app
+   `io.github.supermonster003.idlefish6.plugin.dexcompiler/io.github.supermonster003.idlefish6.plugin.dexcompiler.DexCompilerService`.
+2. In Idlefish6, open **Settings > About app and developer**, long-press the app
    icon to enter **Developer options**, then open **DEX compiler > Raw JAR
    compiler provider**. Select that exact component and confirm. Discovery never
    selects or enables a provider automatically.
@@ -81,7 +81,7 @@ The user-facing procedure is:
 4. Exercise the existing `runtime.loadJar(path)` script API with a trusted raw
    JVM JAR. The plugin adds no JavaScript global. AAR, precompiled DEX,
    compatibility helpers, and generated-class loading stay built-in.
-5. For rollback, select **Built-in D8/dx**, confirm, then restart AutoJs6. Disable
+5. For rollback, select **Built-in D8/dx**, confirm, then restart Idlefish6. Disable
    the route before uninstalling the plugin. Uninstalling the provider deletes
    its private app data and workspaces but does not require clearing host data.
 
@@ -114,7 +114,7 @@ The current host has a real extraction boundary rather than a speculative one:
 - Since 2026-09-18 the host packages only `com-legacy-android-dx-1_7_0.jar`
   (986,233 bytes raw); `com-android-dx-1_14.jar` (1,030,064 bytes raw) was
   removed by the APK size roadmap (P5.1).
-- `app/src/main/java/org/autojs/autojs/rhino/AndroidClassLoader.kt` implements
+- `app/src/main/java/com/taobao/idlefish/y/rhino/AndroidClassLoader.kt` implements
   the active conversion path through `ClassFileDexer`. `loadJar()` and
   `loadAar()` run D8 on every API level, with one retry on a zip4j re-packed
   copy for `loadJar()`; `defineClass()` runs D8 on API 26+. On API 24 / 25 D8
@@ -268,7 +268,7 @@ kill boundary would require a dedicated provider process design validated on
 the supported API range.
 
 The host resolves an explicit service component, applies the existing
-signature-level `org.autojs.permission.PLUGIN` binding permission, and checks
+signature-level `com.taobao.idlefish.y.permission.PLUGIN` binding permission, and checks
 enablement, signer authorization, package version, and protocol compatibility
 before binding. It pins package UID, signer digest, version code, and last-update
 time for the session and rejects changes before dispatch. The provider checks
@@ -410,7 +410,7 @@ gates are 17 host DEX suites/166 tests and 12 plugin suites/65 tests, with no
 failure/error/skipped result and plugin lint at 0 errors.
 
 The representative R2 closeout package at
-`D:\idea-projects\.bak\AutoJs6-DEX-R2-Evidence-20260811\closeout-api34-dab3f857-650d-4107-a3b9-941a1f7e02c2\report.json`
+`D:\idea-projects\.bak\Idlefish6-DEX-R2-Evidence-20260811\closeout-api34-dab3f857-650d-4107-a3b9-941a1f7e02c2\report.json`
 passed real D8 failure/recovery, caller cancellation, and provider-process
 interruption on one authorized API 34 x86_64 target. The 52-command run records
 terminal and publication state, descriptor/workspace cleanup, next-session
@@ -482,7 +482,7 @@ Post-compile validation must reject at least:
 - Compiler metadata that does not match the negotiated session.
 
 Validation is structural and does not make untrusted bytecode safe. The normal
-AutoJs6 script and class-loading trust model still applies after compilation.
+Idlefish6 script and class-loading trust model still applies after compilation.
 
 ## Fallback And Degradation
 

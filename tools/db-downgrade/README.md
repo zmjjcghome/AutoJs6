@@ -5,7 +5,7 @@
 ## 用法
 
 ```
-py -3.12 -I tools/db-downgrade/roundtrip.py <子命令> -s SERIAL [--package org.autojs.autojs6.inrt] [--label before-fix]
+py -3.12 -I tools/db-downgrade/roundtrip.py <子命令> -s SERIAL [--package com.taobao.idlefish.y.inrt] [--label before-fix]
 ```
 
 除 `forensics` 外都需要 debuggable 构建 (经 `run-as` 读写 `databases/`). 设备不需要 sqlite3: 库文件拉到本机用 Python sqlite3 改写, 推回时先 `adb push` 到 `/data/local/tmp/aj6-db-downgrade/`, 再由 `run-as` 写入, 重新拉取核对 sha256 后删除临时文件.
@@ -21,14 +21,14 @@ py -3.12 -I tools/db-downgrade/roundtrip.py <子命令> -s SERIAL [--package org
 | `wake` | 每轮强停 `--wake-package` (默认 `--package`), 重启 adb 方式启动的 Shizuku 服务端 (`--start-sh` 存在时 `sh` 执行它, 否则直接执行 Shizuku APK 里的 `lib/<abi>/libshizuku.so`, 13.6.0 不再生成 `start.sh`), 等新的 `shizuku_server` 进程, 观察 `--observe` 秒后统计并强停; 共 `--rounds` 轮 (默认 3) | 服务端已重启, 每轮无崩溃且进程启动不超过 1 次 |
 | `forensics` | 只读: `dumpsys package` (版本, 安装 / 更新时间, provider authority), `dumpsys dropbox --print data_app_crash` (条目数, 首末时间, 根因异常首行, 栈顶帧, 每日条数), `dumpsys activity processes` (bad processes), `dumpsys jobscheduler` / `dumpsys alarm` 计数, `logcat -b events` 的启动类型与崩溃计数 | 只记录, 不判定 |
 
-其他参数: `--start launcher|broadcast` (`check` / `inject-fail` / `restore-check` 的启动方式, 默认 `launcher` 即上表的桌面入口; `broadcast` 向导出接收器 `androidx.profileinstaller.ProfileInstallReceiver` 发一个它忽略的 action, 加 `-f 0x20` 包含已停止的包, 只拉起进程走完 `App.onCreate`, 与后台被 provider 或广播拉起时相同), `--code-version timed=N` / `intent=N` (覆盖从 `app/src/main/java/org/autojs/autojs/storage/database/*.java` 解析的 `VERSION`), `--report-dir` (默认 `docs/db-downgrade/evidence`, 相对路径按仓库根目录解析), `--start-sh` (默认 `/sdcard/Android/data/moe.shizuku.privileged.api/start.sh`).
+其他参数: `--start launcher|broadcast` (`check` / `inject-fail` / `restore-check` 的启动方式, 默认 `launcher` 即上表的桌面入口; `broadcast` 向导出接收器 `androidx.profileinstaller.ProfileInstallReceiver` 发一个它忽略的 action, 加 `-f 0x20` 包含已停止的包, 只拉起进程走完 `App.onCreate`, 与后台被 provider 或广播拉起时相同), `--code-version timed=N` / `intent=N` (覆盖从 `app/src/main/java/com/taobao/idlefish/y/storage/database/*.java` 解析的 `VERSION`), `--report-dir` (默认 `docs/db-downgrade/evidence`, 相对路径按仓库根目录解析), `--start-sh` (默认 `/sdcard/Android/data/moe.shizuku.privileged.api/start.sh`).
 
 ## 真机复核 (P4.1)
 
 在维护者继续使用的真机上, 测前测后用 `device_state.py` 保存并放回现装的包与 `databases/`:
 
 ```
-py -3.12 -I tools/db-downgrade/device_state.py save|restore -s SERIAL --dir <PC 上的目录> --package org.autojs.autojs6 [--package org.autojs.autojs6.test] [--package org.autojs.autojs6.inrt]
+py -3.12 -I tools/db-downgrade/device_state.py save|restore -s SERIAL --dir <PC 上的目录> --package com.taobao.idlefish.y [--package com.taobao.idlefish.y.test] [--package com.taobao.idlefish.y.inrt]
 ```
 
 `save` 拉取每个包的全部 APK (记 md5), 强停后经 `run-as` 把 `databases/` 存成 tar (测试 APK 没有 `databases/`, 只存 APK; 未安装的包记下, `restore` 时卸载). `restore` 先在被测构建仍在且已停止时放回 `databases/`, 再 `install -r -d` 装回原包并核对 md5 与文件列表. 顺序不能反: 不含修复的旧构建遇到被新构建升级过的库会在启动时崩溃 (ROADMAP 1.4), 而包被替换后它可能随即被拉起. `room_pages.py` 另在 `files/` 写了 `aj6-db-downgrade-room.bks`, 测后手工删除.
@@ -49,7 +49,7 @@ py -3.12 -I tools/db-downgrade-room/room_pages.py -s SERIAL --future-apk <临时
 ## 崩溃移交 (`crash_handover.py`, P1.5)
 
 ```
-py -3.12 -I tools/db-downgrade/crash_handover.py foreground|background -s SERIAL [--package org.autojs.autojs6.inrt] [--label before-fix]
+py -3.12 -I tools/db-downgrade/crash_handover.py foreground|background -s SERIAL [--package com.taobao.idlefish.y.inrt] [--label before-fix]
 ```
 
 核对 `CrashHandler` 把会结束进程的崩溃交给系统处理器 (D10): 系统记 `am_crash` 与 dropbox `data_app_crash`, 一分钟内第二次崩溃的进程被标为 bad, 之后不再为后台广播拉起. 需要带下面临时崩溃注入的 debuggable 构建 (只在隔离副本里改, 不提交), 放在 `App.onCreate` 主进程分支的 `setUpDebugEnvironment()` 之后:
@@ -87,7 +87,7 @@ if (getProcessNameCompat() == applicationInfo.processName) {
 
 ## 标记行
 
-标记行指向不存在的脚本 `/sdcard/aj6-db-downgrade/marker-*.js`, 只在 2099 年运行一次; IntentTask 标记行的 action 为 `org.autojs.autojs6.dbdowngrade.NOOP`, 不会被触发.
+标记行指向不存在的脚本 `/sdcard/aj6-db-downgrade/marker-*.js`, 只在 2099 年运行一次; IntentTask 标记行的 action 为 `com.taobao.idlefish.y.dbdowngrade.NOOP`, 不会被触发.
 
 ## 备份命名
 

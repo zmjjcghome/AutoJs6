@@ -11,7 +11,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$expectedSchema = 'autojs.dex-compiler.r5-performance/v1'
+$expectedSchema = 'idlefish.dex-compiler.r5-performance/v1'
 $expectedClassification = 'R5_BASELINE'
 $expectedCorpora = @('java8-1x8', 'java8-128x8', 'java8-2048x8')
 $minimumWarmupSamplesPerCell = 2
@@ -123,9 +123,9 @@ Assert-Report (-not [bool] $report.claims.statisticalInferenceClaimed) `
 $artifacts = @($report.artifacts)
 Assert-Report ($artifacts.Count -eq 3) "artifact array has $($artifacts.Count) entries"
 $expectedPackages = @(
-    'io.github.supermonster003.autojs6.plugin.dexcompiler',
-    'org.autojs.autojs6',
-    'org.autojs.autojs6.test'
+    'io.github.supermonster003.idlefish6.plugin.dexcompiler',
+    'com.taobao.idlefish.y',
+    'com.taobao.idlefish.y.test'
 )
 $actualPackages = @($artifacts | ForEach-Object packageName | Sort-Object)
 Assert-Report (($actualPackages -join "`n") -ceq (($expectedPackages | Sort-Object) -join "`n")) `
@@ -134,7 +134,7 @@ $signers = @($artifacts | ForEach-Object signerCertificateSha256 | Sort-Object -
 Assert-Report ($signers.Count -eq 1 -and $signers[0] -cmatch '^[0-9a-f]{64}$') `
     'the three benchmark APKs do not have one shared signer certificate'
 $pluginArtifact = @(
-    $artifacts | Where-Object packageName -ceq 'io.github.supermonster003.autojs6.plugin.dexcompiler'
+    $artifacts | Where-Object packageName -ceq 'io.github.supermonster003.idlefish6.plugin.dexcompiler'
 )
 Assert-Report ($pluginArtifact.Count -eq 1 -and -not [bool] $pluginArtifact[0].debuggable) `
     'the benchmark plugin must be a non-debuggable release APK'
@@ -391,7 +391,7 @@ $promoted = $failedGates.Count -eq 0
 $decision = if ($promoted) { 'PROMOTED' } else { 'NOT_PROMOTED' }
 
 $evaluation = [pscustomobject][ordered]@{
-    schema = 'autojs.dex-compiler.r5-performance-evaluation/v1'
+    schema = 'idlefish.dex-compiler.r5-performance-evaluation/v1'
     evaluatedAtUtc = [DateTimeOffset]::UtcNow.ToString('o')
     decision = $decision
     sourceReport = [pscustomobject][ordered]@{

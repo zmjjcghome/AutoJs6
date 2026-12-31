@@ -31,7 +31,7 @@ single `.ts` file. `node_child` releases a text launched with `nodeChildTargets`
 engines bridge and expects that child's target to name the Node.js target as its parent (Q99 B).
 
 Texts as files (Q138 A): every text (`text`, `text_mts`, `text_cts`, and `text_node` / `text_mjs` / `text_cjs`, a text
-named `.node.js`, `.mjs` or `.cjs`) runs as a file in a directory of its own in the cache of AutoJs6, which must be gone
+named `.node.js`, `.mjs` or `.cjs`) runs as a file in a directory of its own in the cache of Idlefish6, which must be gone
 after the launch ended. The plain texts must enter by a `file:` URL inside the remote root (the sandbox in which the
 Node.js runtime plugin mirrors that directory), and the client sets its breakpoint by that URL with
 `Debugger.setBreakpointByUrl` before it releases the launch, as js-debug does, instead of by script id; the TypeScript
@@ -61,7 +61,7 @@ targetExited 为准 (远程脚本结束时 node inspect 不打印任何内容). 
 `ts_syntax` 还期望名为 `.ts` 的文本像单个 `.ts` 文件一样被拒绝. `node_child` 放行一个带 `nodeChildTargets` 启动并经 engines 桥
 启动 Rhino 脚本的文本, 期望该子目标以 Node.js 目标为父 (Q99 B).
 文本写成文件 (Q138 A): 每段文本 (`text`, `text_mts`, `text_cts`, 以及名为 `.node.js`, `.mjs`, `.cjs` 的文本 `text_node` / `text_mjs` /
-`text_cjs`) 都以 AutoJs6 缓存中单独目录里的文件运行, 启动结束后该目录必须已删除. 普通文本的入口必须是远程根目录 (Node.js 运行时插件
+`text_cjs`) 都以 Idlefish6 缓存中单独目录里的文件运行, 启动结束后该目录必须已删除. 普通文本的入口必须是远程根目录 (Node.js 运行时插件
 镜像该目录的沙箱) 内的 `file:` URL, 断点由客户端在放行之前以 `Debugger.setBreakpointByUrl` 按该 URL 设置 (与 js-debug 相同), 不按脚本 id;
 TypeScript 文本仍以编译后的入口运行, 经源映射对应回源.
 需要已安装 debug 宿主与其 androidTest APK. `too_old` 需要不支持调试启动的 Node.js 运行时插件 (2.2.0 之前), 其他用例需要支持的版本
@@ -89,8 +89,8 @@ import sys
 import threading
 import time
 
-RUNNER = "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
-TEST = "org.autojs.autojs.core.plugin.debug.DebugNodeLaunchDeviceTest"
+RUNNER = "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
+TEST = "com.taobao.idlefish.y.core.plugin.debug.DebugNodeLaunchDeviceTest"
 METHODS = {
     "too_old": "anOlderPluginAnswersEngineUnavailableTooOld",
     "port": "aDebugLaunchAnnouncesItsPortAndEndsAfterTheFrontendReleasesIt",
@@ -101,8 +101,8 @@ METHODS = {
 }
 DEFAULT_RESULTS = {"too_old": "engine_unavailable", "ts_syntax": "launch_failed", "tasklist": "stopped"}
 PROGRAMS = ["text", "cjs", "esm", "ts", "cts", "mts", "js", "jsproj", "text_mts", "text_cts", "text_node", "text_mjs", "text_cjs"]
-ARG_EXPECT = "autojs.debugNode.expect"
-ARG_PROGRAM = "autojs.debugNode.program"
+ARG_EXPECT = "idlefish.debugNode.expect"
+ARG_PROGRAM = "idlefish.debugNode.program"
 # "ts" is the entry of a Node.js project (a single .ts file is refused like in a normal run); "cts" and "mts" are single files.
 # zh-CN: "ts" 是 Node.js 项目的入口 (单个 .ts 文件与普通运行一样被拒绝); "cts" 与 "mts" 是单个文件.
 TS_NAMES = {"ts": "probe-node-launch.ts", "cts": "probe-node-launch.cts", "mts": "probe-node-launch.mts",

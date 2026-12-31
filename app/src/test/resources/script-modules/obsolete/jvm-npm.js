@@ -41,8 +41,8 @@
         Scanner: () => java.util.Scanner,
         System: () => java.lang.System,
         Thread: () => java.lang.Thread,
-        EncryptedScriptFileHeader: () => Packages.org.autojs.autojs.script.EncryptedScriptFileHeader,
-        ScriptEncryption: () => Packages.org.autojs.autojs.engine.encryption.ScriptEncryption,
+        EncryptedScriptFileHeader: () => Packages.com.taobao.idlefish.y.script.EncryptedScriptFileHeader,
+        ScriptEncryption: () => Packages.com.taobao.idlefish.y.engine.encryption.ScriptEncryption,
         StandardCharsets: () => java.nio.charset.StandardCharsets,
     });
 

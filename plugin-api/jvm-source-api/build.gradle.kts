@@ -2,21 +2,21 @@ import org.gradle.api.tasks.bundling.Zip
 import java.util.zip.ZipFile
 
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
 }
 
 val packagedJvmSourceAidl = linkedSetOf(
-    "org/autojs/plugin/jvmsource/api/IJvmHostBridge.aidl",
-    "org/autojs/plugin/jvmsource/api/IJvmHostBridgeCallback.aidl",
-    "org/autojs/plugin/jvmsource/api/IJvmSourceCallback.aidl",
-    "org/autojs/plugin/jvmsource/api/IJvmSourceProvider.aidl",
-    "org/autojs/plugin/jvmsource/api/IJvmSourceSession.aidl",
+    "com/taobao/idlefish/y/plugin/jvmsource/api/IJvmHostBridge.aidl",
+    "com/taobao/idlefish/y/plugin/jvmsource/api/IJvmHostBridgeCallback.aidl",
+    "com/taobao/idlefish/y/plugin/jvmsource/api/IJvmSourceCallback.aidl",
+    "com/taobao/idlefish/y/plugin/jvmsource/api/IJvmSourceProvider.aidl",
+    "com/taobao/idlefish/y/plugin/jvmsource/api/IJvmSourceSession.aidl",
 )
 
 android {
-    namespace = "org.autojs.plugin.jvmsource.api"
+    namespace = "com.taobao.idlefish.y.plugin.jvmsource.api"
 
     compileSdk = versions.sdkVersionCompile
 

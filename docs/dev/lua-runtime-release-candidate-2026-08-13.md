@@ -2,7 +2,7 @@
 
 ## 结论
 
-M5 发布候选阶段通过。独立 Lua Provider `0.1.0-rc.1` 已用 AutoJs6 官方证书签名；同一组
+M5 发布候选阶段通过。独立 Lua Provider `0.1.0-rc.1` 已用 Idlefish6 官方证书签名；同一组
 冻结的宿主、androidTest 和 Provider APK 在最低 API、ARM64 真机以及 x86_64/16 KiB
 环境完成 production INFO/RUNTIME happy-path 抽样。Rhino、Node.js、Explorer、编辑器和任务
 路由的精简核心回归也已完成。
@@ -32,9 +32,9 @@ Provider Release APK：
 
 | 角色 | SHA-256 |
 | --- | --- |
-| AutoJs6 arm64 Debug | `470660c12320c129dbe1238e5cc334f18c1b8bd5f5e0f51554544e805bedf3e7` |
-| AutoJs6 x86_64 Debug | `2097f02df1227e24102ace0cceb42e7e049cab59daac30f38522ca2fb42807b7` |
-| AutoJs6 androidTest | `f4a4361a4079f9081318946972ce9651f5831c446461e17326cbbd9736cce251` |
+| Idlefish6 arm64 Debug | `470660c12320c129dbe1238e5cc334f18c1b8bd5f5e0f51554544e805bedf3e7` |
+| Idlefish6 x86_64 Debug | `2097f02df1227e24102ace0cceb42e7e049cab59daac30f38522ca2fb42807b7` |
+| Idlefish6 androidTest | `f4a4361a4079f9081318946972ce9651f5831c446461e17326cbbd9736cce251` |
 
 设备安装后均从 `pm path` 的唯一 `base.apk` 拉回并复算摘要；没有使用文件名 glob 猜测产物。
 
@@ -64,7 +64,7 @@ release verifier 在同一 revision 上独立复核通过：
 三个环境使用上述同一组冻结产物，并运行同一个 exact selector：
 
 ```text
-org.autojs.autojs.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions
+com.taobao.idlefish.y.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions
 ```
 
 该方法顺序验证标量执行、console、`device.info`、受控模块快照、会话释放和
@@ -103,7 +103,7 @@ no-snapshot 的临时 16 KiB AVD 完成验证，并在 finally 中停止、等�
 Node 正式回归固定使用已归档、与宿主协议同代的 R6 arm64 APK：
 
 - SHA-256：`0fa27835b9f4264197fba06b2e3281b63ae2eb8559d4784bcc3eb729471605b6`；
-- package/version：`io.github.supermonster003.autojs6.plugin.nodejs`，`1.0.0`/36；
+- package/version：`io.github.supermonster003.idlefish6.plugin.nodejs`，`1.0.0`/36；
 - signer 与宿主相同。测试内部要求 Native Node engine、远端 PID、exit 0、marker 写入、运行时
   复用和 Rhino 往返，因此不是只做发现或 Binder 连接的假阳性。
 
@@ -121,7 +121,7 @@ fresh device core smoke，不把它扩大为 package-bin/project-workspace 或�
    selector-specific 非阻断已知限制，`r6_01` 的 PASS 不覆盖 package-bin/project-workspace
    或 production 任务执行。
 2. 同一 package-bin selector 在临时 Node 1.1 上也超时，日志明确为跨代
-   `ERR_AUTOJS6_NODE_PLUGIN_CONTRACT_MISMATCH`，provider version `-1`、supported `2..2`。
+   `ERR_IDLEFISH6_NODE_PLUGIN_CONTRACT_MISMATCH`，provider version `-1`、supported `2..2`。
    这是协议混配诊断，未计入回归通过。
 3. 临时 Node 1.1 回滚时，首次普通 `install -r` 因版本降级被 Android 拒绝；随后使用
    `install -r -d` 恢复设备原 `1.0.0`，拉回 SHA-256 精确等于
@@ -138,6 +138,6 @@ AVD 均已停止；本轮创建的 API 37 AVD 定义已删除。
 
 - 公开 Git remote、tag、Release 页面或商店发布；
 - production soak、完整 API 24～37 逐版本矩阵、升级/卸载兼容矩阵；
-- Android process OOM、极端并发和所有非 MVP AutoJs 能力。
+- Android process OOM、极端并发和所有非 MVP Idlefish 能力。
 
 这些事项不否定 M5 本地签名候选，但在未来公开发布或扩大默认启用范围时应重新评估。

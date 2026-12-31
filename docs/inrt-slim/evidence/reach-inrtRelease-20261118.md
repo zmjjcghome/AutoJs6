@@ -2,7 +2,7 @@
 
 生成时间: 2026-11-18T19:09:01; 来源: host 7b2a899a4 (6.8.1, 6642) inrtRelease classes, isolated clone, jdeps 21.0.1
 
-名单分组: host-ui 23 个包; host-logic 10 个包; script-backend 2 个包. 按顶层类统计, 类字节为 .class 文件大小 (只作比例). 引用方分 保留 (名单外), 名单内其他包, ViewBinding (`org.autojs.autojs6.databinding.*`, 不作为可达性起点) 三类.
+名单分组: host-ui 23 个包; host-logic 10 个包; script-backend 2 个包. 按顶层类统计, 类字节为 .class 文件大小 (只作比例). 引用方分 保留 (名单外), 名单内其他包, ViewBinding (`com.taobao.idlefish.y.databinding.*`, 不作为可达性起点) 三类.
 
 ## 可达性 (research-03 口径)
 
@@ -28,7 +28,7 @@
 | core.plugin.r8 | host-logic | 77 | 649 | 649 | 12 | 3 | 0 | 1 | ui.settings:1 |
 | ui.shortcut | host-ui | 6 | 208 | 207 | 1 | 1 | 0 | 4 | ui.project:2, ui.main:1, ui.settings:1 |
 | core.plugin.jvm | host-logic | 73 | 714 | 714 | 18 | 5 | 0 | 1 | ui.edit:1 |
-| ui.autojs4 | host-ui | 2 | 30 | 30 | 2 | 2 | 0 | 4 | ui.explorer:3, core.plugin.explorer:1 |
+| ui.idlefish4 | host-ui | 2 | 30 | 30 | 2 | 2 | 0 | 4 | ui.explorer:3, core.plugin.explorer:1 |
 | ui.project | host-ui | 5 | 246 | 246 | 1 | 1 | 0 | 6 | ui.explorer:3, ui.edit:2, ui.main:1 |
 | network | host-logic | 28 | 403 | 403 | 4 | 1 | 0 | 8 | core.plugin.center:4, ui.settings:4 |
 | ui.doc | host-ui | 6 | 92 | 92 | 1 | 3 | 1 | 5 | ui.edit:2, external.shortcut:1, ui.main:1, ui.settings:1 |
@@ -48,7 +48,7 @@
 | ui.edit | host-ui | 210 | 3620 | 3459 | 26 | 12 | 4 | 25 | ui.settings:15, storage:3, external.open:2, ui.explorer:2, external.tasker:1, ui.doc:1, ui.log:1 |
 | ui.main | host-ui | 49 | 903 | 897 | 8 | 28 | 2 | 11 | ui.edit:3, ui.floating:1, ui.project:1, core.plugin.center:1, theme.app:1, ui.doc:1, ui.explorer:1, ui.settings:1, ui.splash:1 |
 | model.explorer | host-logic | 48 | 912 | 897 | 21 | 10 | 0 | 57 | ui.explorer:32, core.plugin.explorer:8, ui.edit:3, ui.main:3, ui.floating:2, ui.project:2, storage:2, external.widget:1, core.plugin.batchrename:1, external.open:1, external.tasker:1, ui.wizard:1 |
-| core.plugin.center | host-logic | 191 | 5004 | 4979 | 37 | 81 | 4 | 42 | ui.settings:10, core.plugin.explorer:5, ui.explorer:5, apkbuilder:4, core.plugin.installer:3, ui.main:3, network:2, ui.project:1, core.plugin.batchrename:1, core.plugin.dex:1, core.plugin.jvm:1, core.plugin.r8:1, core.plugin.settings:1, external.shortcut:1, ui.autojs4:1, ui.doc:1, ui.wizard:1 |
+| core.plugin.center | host-logic | 191 | 5004 | 4979 | 37 | 81 | 4 | 42 | ui.settings:10, core.plugin.explorer:5, ui.explorer:5, apkbuilder:4, core.plugin.installer:3, ui.main:3, network:2, ui.project:1, core.plugin.batchrename:1, core.plugin.dex:1, core.plugin.jvm:1, core.plugin.r8:1, core.plugin.settings:1, external.shortcut:1, ui.idlefish4:1, ui.doc:1, ui.wizard:1 |
 
 ## 分组整体移走 (research-06 cluster_cut 口径)
 
@@ -61,7 +61,7 @@
 
 ### host-ui: 组外引用类的来源包
 
-- 16 org.autojs.autojs6.databinding
+- 16 com.taobao.idlefish.y.databinding
 - 12 ~.permission
 - 8 ~.core.plugin.center
 - 7 ~.app.tool
@@ -77,14 +77,14 @@
 - 3 ~.service
 - 3 ~.storage.history
 - 3 ~.theme.library
-- 2 org.autojs.autojs
+- 2 com.taobao.idlefish.y
 - 2 ~.external.foreground
 - 2 ~.ui.accessibility
 - 1 ~.network
 - 1 ~.ui.common
 - 1 ~.core.accessibility
 - 1 ~.core.console
-- 1 ~.core.plugin.autojs4
+- 1 ~.core.plugin.idlefish4
 - 1 ~.core.plugin.center.batch
 - 1 ~.core.plugin.center.download
 - 1 ~.core.plugin.explorer
@@ -109,7 +109,7 @@
 - 13 ~.engine
 - 5 ~.app.tool
 - 5 ~.ui.edit.editor.service
-- 4 org.autojs.autojs6.databinding
+- 4 com.taobao.idlefish.y.databinding
 - 4 ~.core.plugin.agent
 - 4 ~.core.plugin.terminal
 - 3 ~.timing
@@ -127,7 +127,7 @@
 - 2 ~.external.open
 - 2 ~.ui.floating
 - 2 ~.ui.project
-- 2 org.autojs.autojs
+- 2 com.taobao.idlefish.y
 - 2 ~.core.plugin
 - 2 ~.core.plugin.ai
 - 2 ~.core.plugin.batchrename
@@ -167,7 +167,7 @@
 
 ### (all): 组外引用类的来源包
 
-- 20 org.autojs.autojs6.databinding
+- 20 com.taobao.idlefish.y.databinding
 - 16 ~.engine
 - 12 ~.permission
 - 10 ~.app.tool
@@ -184,7 +184,7 @@
 - 4 ~.core.pref.keys
 - 4 ~.ui.companion.export
 - 3 ~.timing
-- 3 org.autojs.autojs
+- 3 com.taobao.idlefish.y
 - 3 ~.core.plugin.docs
 - 3 ~.core.plugin.editor
 - 3 ~.core.plugin.guide
@@ -196,7 +196,7 @@
 - 2 ~.execution
 - 2 ~.core.plugin
 - 2 ~.core.plugin.ai
-- 2 ~.core.plugin.autojs4
+- 2 ~.core.plugin.idlefish4
 - 2 ~.core.plugin.imagequant
 - 2 ~.core.plugin.mcp
 - 2 ~.core.plugin.mediastudio
@@ -211,7 +211,7 @@
 ### host-ui: 引用明细 (组外引用类 -> 组内被引类)
 
 - `~.App` -> `~.theme.app.ScriptThemeChanges`, `~.ui.edit.editor.engine.EditorEnginePreferences`, `~.ui.floating.CircularMenu`, `~.ui.floating.FloatyWindowManger`
-- `~.AutoJs` -> `~.ui.floating.FloatyWindowManger`, `~.ui.floating.FullScreenFloatyWindow`, `~.ui.floating.layoutinspector.LayoutBoundsFloatyWindow`, `~.ui.floating.layoutinspector.LayoutHierarchyFloatyWindow`
+- `~.Idlefish` -> `~.ui.floating.FloatyWindowManger`, `~.ui.floating.FullScreenFloatyWindow`, `~.ui.floating.layoutinspector.LayoutBoundsFloatyWindow`, `~.ui.floating.layoutinspector.LayoutHierarchyFloatyWindow`
 - `~.app.tool.AbstractJsonSocketTool` -> `~.ui.main.drawer.SocketItemHelper`
 - `~.app.tool.DebugAdapterTool` -> `~.ui.main.drawer.SocketItemHelper`
 - `~.app.tool.FloatingButtonTool` -> `~.ui.floating.FloatyWindowManger`, `~.ui.main.drawer.ShowableItemHelper`
@@ -229,7 +229,7 @@
 - `~.core.companion.unattended.CompanionUnattendedSelection` -> `~.ui.settings.transfer.SettingsPluginChoice`, `~.ui.settings.transfer.SettingsPluginSelection`
 - `~.core.companion.unattended.CompanionUnattendedSteps` -> `~.ui.settings.transfer.SettingsCategoryChoice`, `~.ui.settings.transfer.SettingsCategoryChoices`, `~.ui.settings.transfer.SettingsImporter`, `~.ui.settings.transfer.SettingsPluginChoice`, `~.ui.settings.transfer.SettingsPluginSelection`, `~.ui.settings.transfer.SettingsTransferOutcome`, `~.ui.settings.transfer.SettingsWizardState`, `~.ui.wizard.permission.PermissionWizardEntry`, `~.ui.wizard.permission.PermissionWizardStates`
 - `~.core.console.ConsoleView` -> `~.ui.log.LogActivity`, `~.ui.settings.memory.MemoryDiagnosticsEntry`
-- `~.core.plugin.autojs4.AutoJs4Comparison` -> `~.ui.autojs4.AutoJs4ComparisonActivity`, `~.ui.autojs4.AutoJs4RuntimePluginUi`
+- `~.core.plugin.idlefish4.Idlefish4Comparison` -> `~.ui.idlefish4.Idlefish4ComparisonActivity`, `~.ui.idlefish4.Idlefish4RuntimePluginUi`
 - `~.core.plugin.center.PluginAboutActivity` -> `~.ui.settings.DisplayReleaseHistoryActivity`, `~.ui.settings.PluginReleaseHistorySources`
 - `~.core.plugin.center.PluginCenterActivity` -> `~.ui.settings.ThreeStoveAgentGuide`
 - `~.core.plugin.center.PluginCenterColumns` -> `~.ui.explorer.ExplorerDialogWidth`
@@ -244,7 +244,7 @@
 - `~.core.plugin.center.wizard.PluginInstallWizardItem` -> `~.ui.wizard.WizardSelectionPolicy`
 - `~.core.plugin.center.wizard.PluginInstallWizardProfileStore` -> `~.ui.wizard.WizardProfileStore`
 - `~.core.plugin.center.wizard.PluginInstallWizardRow` -> `~.ui.wizard.WizardSelectionPolicy`
-- `~.core.plugin.explorer.ExplorerActionRegistry` -> `~.ui.autojs4.AutoJs4RuntimePluginUi`, `~.ui.explorer.ExplorerPluginActionProvider`
+- `~.core.plugin.explorer.ExplorerActionRegistry` -> `~.ui.idlefish4.Idlefish4RuntimePluginUi`, `~.ui.explorer.ExplorerPluginActionProvider`
 - `~.core.plugin.guide.UpgradeGuideDocs` -> `~.ui.doc.DocumentationActivity`
 - `~.core.pref.archive.AndroidSettingsAutoBackup` -> `~.ui.settings.transfer.SettingsTransferActivity`
 - `~.core.pref.data.SettingsDataCapture` -> `~.external.shortcut.ShortcutBackupRepository`, `~.external.shortcut.ShortcutBackupState`, `~.theme.app.ColorEntities`
@@ -258,7 +258,7 @@
 - `~.engine.AndroidNodeBridgeCapabilityProvider` -> `~.ui.edit.EditActivity`
 - `~.external.foreground.AppForegroundService` -> `~.ui.main.MainActivity`
 - `~.external.foreground.PythonLongRunningForegroundService` -> `~.ui.main.MainActivity`
-- `~.model.script.Scripts` -> `~.external.shortcut.ScriptShortcutIntentFactory`, `~.external.shortcut.ShortcutActivity`, `~.ui.autojs4.AutoJs4RuntimePluginUi`, `~.ui.edit.EditActivity`
+- `~.model.script.Scripts` -> `~.external.shortcut.ScriptShortcutIntentFactory`, `~.external.shortcut.ShortcutActivity`, `~.ui.idlefish4.Idlefish4RuntimePluginUi`, `~.ui.edit.EditActivity`
 - `~.network.UpdateChecker` -> `~.ui.settings.DisplayReleaseHistoryActivity`
 - `~.permission.AllFilesAccessPermission` -> `~.ui.main.drawer.PermissionItemHelper`
 - `~.permission.DisplayOverOtherAppsPermission` -> `~.ui.main.drawer.PermissionItemHelper`
@@ -312,26 +312,26 @@
 - `~.util.LauncherIconComponents` -> `~.external.shortcut.ShortcutActivity`
 - `~.util.ShortcutUtils` -> `~.external.shortcut.ShortcutBackupEntry`, `~.external.shortcut.ShortcutBackupRepository`
 - `~.util.StringUtils` -> `~.ui.edit.editor.encoding.EditorEncodingDetection`, `~.ui.edit.editor.encoding.EditorEncodingDetector`
-- `org.autojs.autojs6.databinding.ActivityEditBinding` -> `~.ui.edit.EditorView`
-- `org.autojs.autojs6.databinding.ActivityMainBinding` -> `~.ui.main.FloatingActionMenu`, `~.ui.main.plugin.PluginFloatingActionMenu`
-- `org.autojs.autojs6.databinding.ActivityScriptWidgetSettingsBinding` -> `~.ui.explorer.ExplorerView`
-- `org.autojs.autojs6.databinding.ActivityTaskerEditBinding` -> `~.ui.explorer.ExplorerView`
-- `org.autojs.autojs6.databinding.ActivityTaskerScriptEditBinding` -> `~.ui.edit.EditorView`
-- `org.autojs.autojs6.databinding.CircularActionMenuBinding` -> `~.ui.floating.CircularActionMenu`
-- `org.autojs.autojs6.databinding.CircularActionViewBinding` -> `~.ui.floating.CircularActionView`
-- `org.autojs.autojs6.databinding.CodeEditorBinding` -> `~.ui.edit.editor.CodeEditText`
-- `org.autojs.autojs6.databinding.EditorViewBinding` -> `~.ui.edit.completion.CodeCompletionBar`, `~.ui.edit.debug.EditorDebugPanel`, `~.ui.edit.keyboard.FunctionsKeyboardView`
-- `org.autojs.autojs6.databinding.ExplorerDirectoryBinding` -> `~.ui.explorer.ExplorerRowLayout`
-- `org.autojs.autojs6.databinding.ExplorerFileBinding` -> `~.ui.explorer.ExplorerRowLayout`
-- `org.autojs.autojs6.databinding.ExplorerViewBinding` -> `~.ui.explorer.ExplorerPathBar`, `~.ui.explorer.ExplorerProjectToolbar`
-- `org.autojs.autojs6.databinding.FragmentExplorerBinding` -> `~.ui.explorer.ExplorerView`
-- `org.autojs.autojs6.databinding.FragmentTaskManagerBinding` -> `~.ui.main.task.TaskListRecyclerView`
-- `org.autojs.autojs6.databinding.MtActivityColorSelectBinding` -> `~.theme.app.ColorSettingRecyclerView`
-- `org.autojs.autojs6.databinding.ViewOfflineDocsUnavailableBinding` -> `~.ui.doc.OfflineDocsUnavailableView`
+- `com.taobao.idlefish.y.databinding.ActivityEditBinding` -> `~.ui.edit.EditorView`
+- `com.taobao.idlefish.y.databinding.ActivityMainBinding` -> `~.ui.main.FloatingActionMenu`, `~.ui.main.plugin.PluginFloatingActionMenu`
+- `com.taobao.idlefish.y.databinding.ActivityScriptWidgetSettingsBinding` -> `~.ui.explorer.ExplorerView`
+- `com.taobao.idlefish.y.databinding.ActivityTaskerEditBinding` -> `~.ui.explorer.ExplorerView`
+- `com.taobao.idlefish.y.databinding.ActivityTaskerScriptEditBinding` -> `~.ui.edit.EditorView`
+- `com.taobao.idlefish.y.databinding.CircularActionMenuBinding` -> `~.ui.floating.CircularActionMenu`
+- `com.taobao.idlefish.y.databinding.CircularActionViewBinding` -> `~.ui.floating.CircularActionView`
+- `com.taobao.idlefish.y.databinding.CodeEditorBinding` -> `~.ui.edit.editor.CodeEditText`
+- `com.taobao.idlefish.y.databinding.EditorViewBinding` -> `~.ui.edit.completion.CodeCompletionBar`, `~.ui.edit.debug.EditorDebugPanel`, `~.ui.edit.keyboard.FunctionsKeyboardView`
+- `com.taobao.idlefish.y.databinding.ExplorerDirectoryBinding` -> `~.ui.explorer.ExplorerRowLayout`
+- `com.taobao.idlefish.y.databinding.ExplorerFileBinding` -> `~.ui.explorer.ExplorerRowLayout`
+- `com.taobao.idlefish.y.databinding.ExplorerViewBinding` -> `~.ui.explorer.ExplorerPathBar`, `~.ui.explorer.ExplorerProjectToolbar`
+- `com.taobao.idlefish.y.databinding.FragmentExplorerBinding` -> `~.ui.explorer.ExplorerView`
+- `com.taobao.idlefish.y.databinding.FragmentTaskManagerBinding` -> `~.ui.main.task.TaskListRecyclerView`
+- `com.taobao.idlefish.y.databinding.MtActivityColorSelectBinding` -> `~.theme.app.ColorSettingRecyclerView`
+- `com.taobao.idlefish.y.databinding.ViewOfflineDocsUnavailableBinding` -> `~.ui.doc.OfflineDocsUnavailableView`
 
 ### host-logic: 引用明细 (组外引用类 -> 组内被引类)
 
-- `~.AbstractAutoJs` -> `~.core.plugin.dex.AndroidDexCompilerRuntime`, `~.core.plugin.jvm.RemoteJvmSourceHost`
+- `~.AbstractIdlefish` -> `~.core.plugin.dex.AndroidDexCompilerRuntime`, `~.core.plugin.jvm.RemoteJvmSourceHost`
 - `~.App` -> `~.core.plugin.center.PluginLauncherIconController`, `~.core.plugin.explorer.output.ExplorerActionOutputCoordinator`, `~.core.plugin.typescript.TypeScriptCompilerStartupPrewarm`, `~.storage.file.TmpScriptFilesCleanupScheduler`, `~.storage.history.HistoryCleanupScheduler`
 - `~.app.tool.DebugAdapterInspector` -> `~.core.plugin.center.PluginAuthorizedState`, `~.core.plugin.center.PluginCapabilityResolver`, `~.core.plugin.center.PluginDefaultEnabledPolicy`, `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`
 - `~.app.tool.DebugAdapterOwner` -> `~.core.plugin.center.PluginStateChangeRegistry`
@@ -350,7 +350,7 @@
 - `~.core.plugin.ai.AndroidAiProviderDiscovery` -> `~.core.plugin.center.PluginTrustManager`
 - `~.core.plugin.ai.ProcessAiPluginAskRunner` -> `~.core.plugin.center.PluginEnableStore`
 - `~.core.plugin.alarm.AlarmPluginHost` -> `~.core.plugin.center.PluginAuthorizedState`, `~.core.plugin.center.PluginCapabilityResolver`, `~.core.plugin.center.PluginDefaultEnabledPolicy`, `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`
-- `~.core.plugin.autojs4.AutoJs4RuntimePluginClient` -> `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`
+- `~.core.plugin.idlefish4.Idlefish4RuntimePluginClient` -> `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`
 - `~.core.plugin.barcode.BarcodePluginHost` -> `~.core.plugin.center.PluginCapabilityResolver`, `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`, `~.core.plugin.center.PluginVariantPriorityStore`, `~.core.plugin.center.PluginWakeManager`
 - `~.core.plugin.batchrename.AndroidBatchRenameEnvironment` -> `~.model.explorer.Explorer`, `~.model.explorer.Explorers`, `~.storage.history.HistoryRepository`, `~.storage.history.TrashEntities`, `~.storage.history.TrashRepository`
 - `~.core.plugin.batchrename.BatchRenamePluginHost` -> `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`
@@ -443,7 +443,7 @@
 - `~.timing.IntentTask` -> `~.storage.database.BaseModel`
 - `~.timing.TimedTask` -> `~.storage.database.BaseModel`
 - `~.timing.TimedTaskManager` -> `~.storage.database.BaseModel`, `~.storage.database.DatabaseRecovery`, `~.storage.database.IntentTaskDatabase`, `~.storage.database.ModelChange`, `~.storage.database.TimedTaskDatabase`
-- `~.ui.autojs4.AutoJs4RuntimePluginUi` -> `~.core.plugin.center.PluginCenterActivity`, `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginIndexSource`, `~.core.plugin.center.PluginTrustManager`
+- `~.ui.idlefish4.Idlefish4RuntimePluginUi` -> `~.core.plugin.center.PluginCenterActivity`, `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginIndexSource`, `~.core.plugin.center.PluginTrustManager`
 - `~.ui.common.ScriptOperations` -> `~.model.explorer.Explorer`, `~.model.explorer.ExplorerDirPage`, `~.model.explorer.ExplorerFileItem`, `~.model.explorer.ExplorerItem`, `~.model.explorer.ExplorerPage`, `~.model.explorer.ExplorerProjectPage`, `~.model.explorer.Explorers`, `~.storage.history.HistoryEntities`, `~.storage.history.HistoryPaths`, `~.storage.history.HistoryRepository`, `~.storage.history.TrashEntities`, `~.storage.history.TrashQuotaHint`, `~.storage.history.TrashRepository`
 - `~.ui.companion.apply.CompanionApplyAndroidSteps` -> `~.core.plugin.center.InstalledPluginRepository`, `~.core.plugin.center.PluginDefaultEnabledPolicy`, `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginIndexEntry`, `~.core.plugin.center.PluginIndexRelease`, `~.core.plugin.center.PluginNativeAlignmentPolicy`, `~.core.plugin.center.PluginPackageProblem`, `~.core.plugin.center.PluginTrustManager`, `~.core.plugin.center.wizard.PluginInstallResult`, `~.core.plugin.center.wizard.PluginInstallSource`, `~.core.plugin.center.wizard.PluginInstallTarget`, `~.core.plugin.center.wizard.PluginInstallWizardInstaller`, `~.storage.history.TrashEntities`, `~.storage.history.TrashRepository`
 - `~.ui.companion.apply.CompanionApplyFacts` -> `~.core.plugin.center.PluginIndexEntry`, `~.core.plugin.center.PluginIndexList`, `~.core.plugin.center.PluginIndexRelease`, `~.core.plugin.center.PluginIndexRepository`, `~.core.plugin.center.PluginIndexSource`, `~.core.plugin.center.PluginTrustManager`
@@ -558,10 +558,10 @@
 - `~.ui.viewmodel.KeyStoreViewModel` -> `~.apkbuilder.keystore.KeyStore`, `~.apkbuilder.keystore.KeyStoreRepository`
 - `~.ui.wizard.SetupWizards` -> `~.core.plugin.center.wizard.PluginInstallWizardDialog`, `~.model.explorer.Explorer`, `~.model.explorer.Explorers`
 - `~.util.UpdateUtils` -> `~.network.UpdateChecker`, `~.network.entity.SimpleVersionInfo`, `~.network.entity.VersionInfo`, `~.network.update.AppUpdates`
-- `org.autojs.autojs6.databinding.ActivityPluginAboutBinding` -> `~.core.plugin.center.PluginIconView`
-- `org.autojs.autojs6.databinding.PluginCenterRecyclerViewItemBinding` -> `~.core.plugin.center.PluginIconView`
-- `org.autojs.autojs6.databinding.PluginInstallWizardPluginItemBinding` -> `~.core.plugin.center.PluginIconView`
-- `org.autojs.autojs6.databinding.PluginUpdateAllItemBinding` -> `~.core.plugin.center.PluginIconView`
+- `com.taobao.idlefish.y.databinding.ActivityPluginAboutBinding` -> `~.core.plugin.center.PluginIconView`
+- `com.taobao.idlefish.y.databinding.PluginCenterRecyclerViewItemBinding` -> `~.core.plugin.center.PluginIconView`
+- `com.taobao.idlefish.y.databinding.PluginInstallWizardPluginItemBinding` -> `~.core.plugin.center.PluginIconView`
+- `com.taobao.idlefish.y.databinding.PluginUpdateAllItemBinding` -> `~.core.plugin.center.PluginIconView`
 
 ### script-backend: 引用明细 (组外引用类 -> 组内被引类)
 
@@ -607,9 +607,9 @@
 
 ### (all): 引用明细 (组外引用类 -> 组内被引类)
 
-- `~.AbstractAutoJs` -> `~.core.plugin.dex.AndroidDexCompilerRuntime`, `~.core.plugin.jvm.RemoteJvmSourceHost`
+- `~.AbstractIdlefish` -> `~.core.plugin.dex.AndroidDexCompilerRuntime`, `~.core.plugin.jvm.RemoteJvmSourceHost`
 - `~.App` -> `~.core.plugin.center.PluginLauncherIconController`, `~.core.plugin.explorer.output.ExplorerActionOutputCoordinator`, `~.core.plugin.typescript.TypeScriptCompilerStartupPrewarm`, `~.storage.file.TmpScriptFilesCleanupScheduler`, `~.storage.history.HistoryCleanupScheduler`, `~.theme.app.ScriptThemeChanges`, `~.ui.edit.editor.engine.EditorEnginePreferences`, `~.ui.floating.CircularMenu`, `~.ui.floating.FloatyWindowManger`
-- `~.AutoJs` -> `~.ui.floating.FloatyWindowManger`, `~.ui.floating.FullScreenFloatyWindow`, `~.ui.floating.layoutinspector.LayoutBoundsFloatyWindow`, `~.ui.floating.layoutinspector.LayoutHierarchyFloatyWindow`
+- `~.Idlefish` -> `~.ui.floating.FloatyWindowManger`, `~.ui.floating.FullScreenFloatyWindow`, `~.ui.floating.layoutinspector.LayoutBoundsFloatyWindow`, `~.ui.floating.layoutinspector.LayoutHierarchyFloatyWindow`
 - `~.app.tool.AbstractJsonSocketTool` -> `~.ui.main.drawer.SocketItemHelper`
 - `~.app.tool.DebugAdapterInspector` -> `~.core.plugin.center.PluginAuthorizedState`, `~.core.plugin.center.PluginCapabilityResolver`, `~.core.plugin.center.PluginDefaultEnabledPolicy`, `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`
 - `~.app.tool.DebugAdapterOwner` -> `~.core.plugin.center.PluginStateChangeRegistry`
@@ -641,8 +641,8 @@
 - `~.core.plugin.ai.AndroidAiProviderDiscovery` -> `~.core.plugin.center.PluginTrustManager`
 - `~.core.plugin.ai.ProcessAiPluginAskRunner` -> `~.core.plugin.center.PluginEnableStore`
 - `~.core.plugin.alarm.AlarmPluginHost` -> `~.core.plugin.center.PluginAuthorizedState`, `~.core.plugin.center.PluginCapabilityResolver`, `~.core.plugin.center.PluginDefaultEnabledPolicy`, `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`
-- `~.core.plugin.autojs4.AutoJs4Comparison` -> `~.ui.autojs4.AutoJs4ComparisonActivity`, `~.ui.autojs4.AutoJs4RuntimePluginUi`
-- `~.core.plugin.autojs4.AutoJs4RuntimePluginClient` -> `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`
+- `~.core.plugin.idlefish4.Idlefish4Comparison` -> `~.ui.idlefish4.Idlefish4ComparisonActivity`, `~.ui.idlefish4.Idlefish4RuntimePluginUi`
+- `~.core.plugin.idlefish4.Idlefish4RuntimePluginClient` -> `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`
 - `~.core.plugin.barcode.BarcodePluginHost` -> `~.core.plugin.center.PluginCapabilityResolver`, `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`, `~.core.plugin.center.PluginVariantPriorityStore`, `~.core.plugin.center.PluginWakeManager`
 - `~.core.plugin.bun.BunRuntimePluginClient` -> `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`
 - `~.core.plugin.camera.CameraPluginHost` -> `~.core.plugin.center.PluginAuthorizedState`, `~.core.plugin.center.PluginCapabilityResolver`, `~.core.plugin.center.PluginDefaultEnabledPolicy`, `~.core.plugin.center.PluginEnableStore`, `~.core.plugin.center.PluginTrustManager`
@@ -724,7 +724,7 @@
 - `~.execution.ScriptExecuteActivity` -> `~.core.plugin.typescript.TypeScriptExecutionCompiler`, `~.core.plugin.typescript.TypeScriptExecutionPerformance`
 - `~.external.foreground.AppForegroundService` -> `~.ui.main.MainActivity`
 - `~.external.foreground.PythonLongRunningForegroundService` -> `~.ui.main.MainActivity`
-- `~.model.script.Scripts` -> `~.core.plugin.jvm.JvmSourceExplicitRunner`, `~.external.shortcut.ScriptShortcutIntentFactory`, `~.external.shortcut.ShortcutActivity`, `~.ui.autojs4.AutoJs4RuntimePluginUi`, `~.ui.edit.EditActivity`
+- `~.model.script.Scripts` -> `~.core.plugin.jvm.JvmSourceExplicitRunner`, `~.external.shortcut.ScriptShortcutIntentFactory`, `~.external.shortcut.ShortcutActivity`, `~.ui.idlefish4.Idlefish4RuntimePluginUi`, `~.ui.edit.EditActivity`
 - `~.permission.AllFilesAccessPermission` -> `~.ui.main.drawer.PermissionItemHelper`
 - `~.permission.DisplayOverOtherAppsPermission` -> `~.ui.main.drawer.PermissionItemHelper`
 - `~.permission.IgnoreBatteryOptimizationsPermission` -> `~.ui.main.drawer.PermissionItemHelper`
@@ -808,23 +808,23 @@
 - `~.util.ShortcutUtils` -> `~.external.shortcut.ShortcutBackupEntry`, `~.external.shortcut.ShortcutBackupRepository`
 - `~.util.StringUtils` -> `~.ui.edit.editor.encoding.EditorEncodingDetection`, `~.ui.edit.editor.encoding.EditorEncodingDetector`
 - `~.util.UpdateUtils` -> `~.network.UpdateChecker`, `~.network.entity.SimpleVersionInfo`, `~.network.entity.VersionInfo`, `~.network.update.AppUpdates`
-- `org.autojs.autojs6.databinding.ActivityEditBinding` -> `~.ui.edit.EditorView`
-- `org.autojs.autojs6.databinding.ActivityMainBinding` -> `~.ui.main.FloatingActionMenu`, `~.ui.main.plugin.PluginFloatingActionMenu`
-- `org.autojs.autojs6.databinding.ActivityPluginAboutBinding` -> `~.core.plugin.center.PluginIconView`
-- `org.autojs.autojs6.databinding.ActivityScriptWidgetSettingsBinding` -> `~.ui.explorer.ExplorerView`
-- `org.autojs.autojs6.databinding.ActivityTaskerEditBinding` -> `~.ui.explorer.ExplorerView`
-- `org.autojs.autojs6.databinding.ActivityTaskerScriptEditBinding` -> `~.ui.edit.EditorView`
-- `org.autojs.autojs6.databinding.CircularActionMenuBinding` -> `~.ui.floating.CircularActionMenu`
-- `org.autojs.autojs6.databinding.CircularActionViewBinding` -> `~.ui.floating.CircularActionView`
-- `org.autojs.autojs6.databinding.CodeEditorBinding` -> `~.ui.edit.editor.CodeEditText`
-- `org.autojs.autojs6.databinding.EditorViewBinding` -> `~.ui.edit.completion.CodeCompletionBar`, `~.ui.edit.debug.EditorDebugPanel`, `~.ui.edit.keyboard.FunctionsKeyboardView`
-- `org.autojs.autojs6.databinding.ExplorerDirectoryBinding` -> `~.ui.explorer.ExplorerRowLayout`
-- `org.autojs.autojs6.databinding.ExplorerFileBinding` -> `~.ui.explorer.ExplorerRowLayout`
-- `org.autojs.autojs6.databinding.ExplorerViewBinding` -> `~.ui.explorer.ExplorerPathBar`, `~.ui.explorer.ExplorerProjectToolbar`
-- `org.autojs.autojs6.databinding.FragmentExplorerBinding` -> `~.ui.explorer.ExplorerView`
-- `org.autojs.autojs6.databinding.FragmentTaskManagerBinding` -> `~.ui.main.task.TaskListRecyclerView`
-- `org.autojs.autojs6.databinding.MtActivityColorSelectBinding` -> `~.theme.app.ColorSettingRecyclerView`
-- `org.autojs.autojs6.databinding.PluginCenterRecyclerViewItemBinding` -> `~.core.plugin.center.PluginIconView`
-- `org.autojs.autojs6.databinding.PluginInstallWizardPluginItemBinding` -> `~.core.plugin.center.PluginIconView`
-- `org.autojs.autojs6.databinding.PluginUpdateAllItemBinding` -> `~.core.plugin.center.PluginIconView`
-- `org.autojs.autojs6.databinding.ViewOfflineDocsUnavailableBinding` -> `~.ui.doc.OfflineDocsUnavailableView`
+- `com.taobao.idlefish.y.databinding.ActivityEditBinding` -> `~.ui.edit.EditorView`
+- `com.taobao.idlefish.y.databinding.ActivityMainBinding` -> `~.ui.main.FloatingActionMenu`, `~.ui.main.plugin.PluginFloatingActionMenu`
+- `com.taobao.idlefish.y.databinding.ActivityPluginAboutBinding` -> `~.core.plugin.center.PluginIconView`
+- `com.taobao.idlefish.y.databinding.ActivityScriptWidgetSettingsBinding` -> `~.ui.explorer.ExplorerView`
+- `com.taobao.idlefish.y.databinding.ActivityTaskerEditBinding` -> `~.ui.explorer.ExplorerView`
+- `com.taobao.idlefish.y.databinding.ActivityTaskerScriptEditBinding` -> `~.ui.edit.EditorView`
+- `com.taobao.idlefish.y.databinding.CircularActionMenuBinding` -> `~.ui.floating.CircularActionMenu`
+- `com.taobao.idlefish.y.databinding.CircularActionViewBinding` -> `~.ui.floating.CircularActionView`
+- `com.taobao.idlefish.y.databinding.CodeEditorBinding` -> `~.ui.edit.editor.CodeEditText`
+- `com.taobao.idlefish.y.databinding.EditorViewBinding` -> `~.ui.edit.completion.CodeCompletionBar`, `~.ui.edit.debug.EditorDebugPanel`, `~.ui.edit.keyboard.FunctionsKeyboardView`
+- `com.taobao.idlefish.y.databinding.ExplorerDirectoryBinding` -> `~.ui.explorer.ExplorerRowLayout`
+- `com.taobao.idlefish.y.databinding.ExplorerFileBinding` -> `~.ui.explorer.ExplorerRowLayout`
+- `com.taobao.idlefish.y.databinding.ExplorerViewBinding` -> `~.ui.explorer.ExplorerPathBar`, `~.ui.explorer.ExplorerProjectToolbar`
+- `com.taobao.idlefish.y.databinding.FragmentExplorerBinding` -> `~.ui.explorer.ExplorerView`
+- `com.taobao.idlefish.y.databinding.FragmentTaskManagerBinding` -> `~.ui.main.task.TaskListRecyclerView`
+- `com.taobao.idlefish.y.databinding.MtActivityColorSelectBinding` -> `~.theme.app.ColorSettingRecyclerView`
+- `com.taobao.idlefish.y.databinding.PluginCenterRecyclerViewItemBinding` -> `~.core.plugin.center.PluginIconView`
+- `com.taobao.idlefish.y.databinding.PluginInstallWizardPluginItemBinding` -> `~.core.plugin.center.PluginIconView`
+- `com.taobao.idlefish.y.databinding.PluginUpdateAllItemBinding` -> `~.core.plugin.center.PluginIconView`
+- `com.taobao.idlefish.y.databinding.ViewOfflineDocsUnavailableBinding` -> `~.ui.doc.OfflineDocsUnavailableView`

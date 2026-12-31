@@ -1,4 +1,4 @@
-# AutoJs6 Node.js Rollback Playbook
+# Idlefish6 Node.js Rollback Playbook
 
 Last reviewed: 2026-08-21.
 

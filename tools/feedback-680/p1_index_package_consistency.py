@@ -24,10 +24,10 @@ import sys
 import urllib.request
 
 INDEXES = {
-    'official': 'https://raw.githubusercontent.com/SuperMonster003/AutoJs6-Official-Plugins-Index/main/plugins.official.generated.json',
+    'official': 'https://raw.githubusercontent.com/SuperMonster003/Idlefish6-Official-Plugins-Index/main/plugins.official.generated.json',
     'third': 'https://raw.githubusercontent.com/SuperMonster003/Auto.js-SDK-Plugins-Garage/main/plugins.generated.json',
 }
-USER_AGENT = 'AutoJs6-feedback-680-index-check'
+USER_AGENT = 'Idlefish6-feedback-680-index-check'
 
 
 def default_aapt2():

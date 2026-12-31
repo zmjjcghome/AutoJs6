@@ -46,10 +46,10 @@ class RuntimeKitTest(unittest.TestCase):
             apk = Path(directory) / "plugin.apk"
             with zipfile.ZipFile(apk, "w") as archive:
                 archive.writestr("assets/runtime-kit/runtime-kit.json", json.dumps({
-                    "runtimeKitId": "autojs6-runtime-v6.8.0+5280-abc-universal",
+                    "runtimeKitId": "idlefish6-runtime-v6.8.0+5280-abc-universal",
                     "host": {"versionCode": 5280}, "template": {"sha256": "0e90"}, "compatibility": {"minHostVersionCode": 5280}}))
             kit = examples.runtime_kit_of_plugin(apk)
-        self.assertEqual(kit["runtimeKitId"], "autojs6-runtime-v6.8.0+5280-abc-universal")
+        self.assertEqual(kit["runtimeKitId"], "idlefish6-runtime-v6.8.0+5280-abc-universal")
         self.assertEqual(kit["host"]["versionCode"], 5280)
         self.assertIsNone(kit["contract"])
 
@@ -65,7 +65,7 @@ class MarkdownTest(unittest.TestCase):
                                       "runnerChecks": [("install", True, "Success")]}}}
         text = examples.markdown(report)
         self.assertIn("| host | PASS | ok |", text)
-        self.assertIn("## ui (`org.autojs.autojs6.sdk37.ui`)", text)
+        self.assertIn("## ui (`com.taobao.idlefish.y.sdk37.ui`)", text)
         self.assertIn("| ui-edge-to-edge | True |", text)
         self.assertIn("| install | True | Success |", text)
         self.assertIn("Runtime Kit `kit`", text)

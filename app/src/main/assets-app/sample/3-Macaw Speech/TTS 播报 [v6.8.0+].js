@@ -9,7 +9,7 @@
  * 可选参数 (engines.execScriptFile 的 arguments): file 为合成的 WAV 文件, output 为写入结果摘要 (JSON) 的文件.
  */
 
-const ENGINE = 'io.github.supermonster003.autojs6.plugin.three.macaw.speech';
+const ENGINE = 'io.github.supermonster003.idlefish6.plugin.three.macaw.speech';
 let args = engines.myEngine().execArgv;
 let path = args.file ? String(args.file) : files.join(files.getSdcardPath(), 'Download', 'macaw-tts.wav');
 

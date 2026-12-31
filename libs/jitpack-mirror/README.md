@@ -1,8 +1,8 @@
 # JitPack mirror
 
-Dependencies of AutoJs6 that were published only on [JitPack](https://jitpack.io), kept in the repository in Maven repository layout. The root `build.gradle.kts` declares this directory as the exclusive repository of the modules below, so their coordinates, versions and metadata stay as they were, and the build no longer reads JitPack.
+Dependencies of Idlefish6 that were published only on [JitPack](https://jitpack.io), kept in the repository in Maven repository layout. The root `build.gradle.kts` declares this directory as the exclusive repository of the modules below, so their coordinates, versions and metadata stay as they were, and the build no longer reads JitPack.
 
-zh-CN: AutoJs6 的依赖中只在 JitPack 上发布的几项, 按 Maven 仓库布局随仓库提供. 根目录的 `build.gradle.kts` 把本目录声明为下列模块的唯一仓库, 坐标, 版本与元数据保持不变, 构建不再访问 JitPack.
+zh-CN: Idlefish6 的依赖中只在 JitPack 上发布的几项, 按 Maven 仓库布局随仓库提供. 根目录的 `build.gradle.kts` 把本目录声明为下列模块的唯一仓库, 坐标, 版本与元数据保持不变, 构建不再访问 JitPack.
 
 | Module | Version | Used by | License | Upstream |
 |---|---|---|---|---|

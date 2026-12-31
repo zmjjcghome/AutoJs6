@@ -1,1 +1,1 @@
--keep class org.autojs.plugin.imagequant.api.** { *; }
+-keep class com.taobao.idlefish.y.plugin.imagequant.api.** { *; }

@@ -27,7 +27,7 @@
 ### 2.2 做法
 
 - T110: `ShizukuAccessRequest` 搬到共用源集 `permission/`, `ShizukuPermission.request()` 改用它的 `detached` 申请: 发出询问之后不持有页面 (弱引用, 文案事先取好), 用户答复时页面已重建或关闭也会给出说明; 每次询问用各自的 requestCode, 不会收到别处申请 (例如脚本的) 的答复. 页面通过 `ShizukuPermission.onAnswered` 更新自己的状态. Sui 没有可打开的应用, 拒绝且不再询问时直接提示 (与 T71 一致); 抽屉此前把 Sui 当作未安装, 现在也能从抽屉申请.
-- T111: 说明里的应用名取当前应用的名称 (与 Shizuku 应用里列出的一致), 宿主是 AutoJs6. "请在 Shizuku 应用中授予 / 撤销 AutoJs6 授权" 这两条原有文案的 "AutoJs6" 同样改为占位, 因为打包应用也会用到. 文案搬到共用资源, 11 个语言目录, 没有新的句子.
+- T111: 说明里的应用名取当前应用的名称 (与 Shizuku 应用里列出的一致), 宿主是 Idlefish6. "请在 Shizuku 应用中授予 / 撤销 Idlefish6 授权" 这两条原有文案的 "Idlefish6" 同样改为占位, 因为打包应用也会用到. 文案搬到共用资源, 11 个语言目录, 没有新的句子.
 
 ### 2.3 测试
 
@@ -113,7 +113,7 @@
 | `ColumnsDialogDeviceTest` | 11 / 11 | 11 / 11 (见下) |
 | `ShizukuEntriesDeviceTest`, `ShizukuGuideRefusalDeviceTest`, `ExplorerShizukuAccessDeviceTest` | 6 / 6, 4 / 4, 3 / 3 (真实弹窗的两例另跑, 通过) | 6 / 6, 4 / 4, 2 / 2 (toast 行数的一例只在 Android 12 起核对) |
 | `InrtDialogWidgetColorsDeviceTest`, `InrtStorageDialogDeviceTest` (宿主包) | 3 / 3, 2 / 2 | 3 / 3, 2 / 2 |
-| 打包应用模板包 (`org.autojs.autojs6.inrt`): 上一行两类, `ShizukuGuideRefusalDeviceTest` | 3 / 3, 2 / 2, 4 / 4 | 3 / 3, 2 / 2, 4 / 4 |
+| 打包应用模板包 (`com.taobao.idlefish.y.inrt`): 上一行两类, `ShizukuGuideRefusalDeviceTest` | 3 / 3, 2 / 2, 4 / 4 | 3 / 3, 2 / 2, 4 / 4 |
 | `ThemeColorTextInputLayoutFormShotsDeviceTest`, `ThemeColorTextInputLayoutErrorDeviceTest` | 3 / 3, 1 / 1 | 3 / 3, 1 / 1 |
 | `ExplorerPdfSearchableFormTintDeviceTest`, `ExplorerThemeColorCheckBoxDeviceTest`, `InfoDialogInstrumentationTest` | 1 / 1, 3 / 3, 6 / 6 | - |
 | `PluginCenterUpdateEntriesDeviceTest`, `PluginCenterActionPositionDeviceTest` | 4 / 4 (1 例按条件跳过), 5 / 5 | - |
@@ -131,7 +131,7 @@
 - `tools/memory/static_audit.py --guard --check`: current (白名单加一行 `ShizukuAccessRequest.backendFactory`, 写明理由). `tools/settings/inventory.py --check`: 没有新增设置键.
 - changelog: v6.8.1 "修复" 里 P10.2 的一条与 "优化" 里 P12 / P13 的一条按最终行为扩写, "修复" 新增输入框串色一条 (10 种语言); `check_translations.py` (`--record-sync` 之后), `generate_markdown.py --check`, `tools/plugin-center/ascii_punctuation_check.py` 通过.
 - 手测清单第 11 项的预期没有变化, 没有改动.
-- 插件不受影响: 官方插件里只有 AutoJs4 Runtime 自带一份 material-dialogs, 是它自己的副本.
+- 插件不受影响: 官方插件里只有 Idlefish4 Runtime 自带一份 material-dialogs, 是它自己的副本.
 
 ## 7. 真机复测与没有验证的
 

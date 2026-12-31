@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-11",
-  "scope": "AutoJs6 + 42 plugin repositories + shared Gradle plugin + official index",
+  "scope": "Idlefish6 + 42 plugin repositories + shared Gradle plugin + official index",
   "acceptance": "PARTIAL: local implementation and stated tests passed; full runtime matrix and native 16 KB arm64 hardware pending",
   "hostBaseCommit": "a3af7b4f0",
   "hostCommit": "7a1f9148135ce72627f37a20b0e91635719f5f5b",
@@ -9,8 +9,8 @@
     "version": "1.8.0",
     "releaseCommit": "8d32a51bcdd3421cecd7fc510f01a661cc394072",
     "ciFixCommit": "88632408f65ac6f90044dabaaebd167552d219df",
-    "releaseRun": "https://github.com/SuperMonster003/AutoJs6-Gradle-Platform-Versions/actions/runs/34565033794",
-    "ciRun": "https://github.com/SuperMonster003/AutoJs6-Gradle-Platform-Versions/actions/runs/34566495643",
+    "releaseRun": "https://github.com/SuperMonster003/Idlefish6-Gradle-Platform-Versions/actions/runs/34565033794",
+    "ciRun": "https://github.com/SuperMonster003/Idlefish6-Gradle-Platform-Versions/actions/runs/34566495643",
     "standalonePublicConsumerPassed": true
   },
   "officialIndex": {
@@ -26,7 +26,7 @@
   },
   "pluginRepositories": [
     {
-      "repository": "AutoJs6-Plugin-Accessibility-Compat",
+      "repository": "Idlefish6-Plugin-Accessibility-Compat",
       "baseCommit": "c91f31f66734975b98ec349e0a084adc64cdb118",
       "commit": "cc668c7a627b8ac69a45a869fa58fbfc8e3ccf7b",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -54,7 +54,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Ace-Editor",
+      "repository": "Idlefish6-Plugin-Ace-Editor",
       "baseCommit": "992446316f36323ebec0facd75bac96e957d366a",
       "commit": "ce2f5d49c3aba2ea543601ee97c820162568edce",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -67,7 +67,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-ace-editor-v1.1.25-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-ace-editor-v1.1.25-universal.apk",
               "sha256": "b6d54507f99beb4d9d9da4a5620567b793be73db098133680e5b4522d1cd68f6",
               "nativeEntries": 4,
               "native64Entries": 2,
@@ -82,7 +82,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-APK-Builder-Template",
+      "repository": "Idlefish6-Plugin-APK-Builder-Template",
       "baseCommit": "552344dab6becae8410a2e7b23719e5de7323e53",
       "commit": "4a23759f83bb4e401fd423c57ce02cd45582190f",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -95,7 +95,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-apk-builder-template-v1.0.1-autojs6-v6.8.0-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-apk-builder-template-v1.0.1-idlefish6-v6.8.0-universal.apk",
               "sha256": "6b618faf08a46ffdbc3e9c88256b0908466bf16e32d448cd0f65a1ae3bfebdd6",
               "nativeEntries": 13,
               "native64Entries": 6,
@@ -110,7 +110,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/release/autojs6-apk-builder-template-v1.0.1-autojs6-v6.8.0-universal.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-apk-builder-template-v1.0.1-idlefish6-v6.8.0-universal.apk",
               "sha256": "47895db120a406329861d0f1f9626ecb4a46df4fa30c05554a3396a945d98348",
               "nativeEntries": 13,
               "native64Entries": 6,
@@ -125,7 +125,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-APK-Inspector",
+      "repository": "Idlefish6-Plugin-APK-Inspector",
       "baseCommit": "8e7393edda4546ea18d439adc0b7163f35b38973",
       "commit": "5b54d2ffd8f3587179ba57543f0960223eae7faa",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -138,7 +138,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-apk-inspector-v1.1.0.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-apk-inspector-v1.1.0.apk",
               "sha256": "7cd33cbf32c39686d5afc380e7982c62f407bc09d68f0bb5fdab0d87ef7138e4",
               "nativeEntries": 0,
               "native64Entries": 0,
@@ -153,7 +153,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Archive-Manager",
+      "repository": "Idlefish6-Plugin-Archive-Manager",
       "baseCommit": "7e5839f3366197185579b51769bcdb57ef582750",
       "commit": "71bf9c86b8edbc39455456af785badb41581980c",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -166,7 +166,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-archive-manager-v2.22.1.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-archive-manager-v2.22.1.apk",
               "sha256": "662dff990def86795069b2d32b397b27ffb14c63e2395f3801b45c4a136c6d42",
               "nativeEntries": 4,
               "native64Entries": 2,
@@ -181,7 +181,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Bun-Runtime",
+      "repository": "Idlefish6-Plugin-Bun-Runtime",
       "baseCommit": "7284d13c3c0391da1d003c1312e80e77cf0fed13",
       "commit": "800a48f0902e6586253e9f7a03d6d006889bec02",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -225,7 +225,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-DEX-Compiler",
+      "repository": "Idlefish6-Plugin-DEX-Compiler",
       "baseCommit": "4e1768946e95e98571af44dbbbbc315e6654a21f",
       "commit": "29c8781aaf2e01ef88dd0da5ef1c1f8196f88da2",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -238,7 +238,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-dex-compiler-v1.1.0.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-dex-compiler-v1.1.0.apk",
               "sha256": "7071e9c27083f47d9864089f83ca432657e3f5057ce2942b445e2772663d27c8",
               "nativeEntries": 0,
               "native64Entries": 0,
@@ -253,7 +253,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-File-Inspector",
+      "repository": "Idlefish6-Plugin-File-Inspector",
       "baseCommit": "80f17c85089a027aba5fd4791ccb5bfbd975e817",
       "commit": "83b025a7d6ebc498c85d5e8ef4753bc5e205c861",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -266,7 +266,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-file-inspector-v1.0.1.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-file-inspector-v1.0.1.apk",
               "sha256": "5442d5111bea10c7c158ed09d14befc115e015a56b8b484556b34d10b137f2df",
               "nativeEntries": 0,
               "native64Entries": 0,
@@ -281,7 +281,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-HTML-Previewer",
+      "repository": "Idlefish6-Plugin-HTML-Previewer",
       "baseCommit": "1149f6ca9c3e7dd7ef87e2225e6ceee60fab6a55",
       "commit": "f11259f0fed2fcc706b1f25354a30466a01c5c07",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -294,7 +294,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-html-previewer-v1.0.1.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-html-previewer-v1.0.1.apk",
               "sha256": "db1d2641bf748c8ce9b937bddce472e118eea506e4472bf805e685623492ced7",
               "nativeEntries": 0,
               "native64Entries": 0,
@@ -309,7 +309,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Image-Quantization",
+      "repository": "Idlefish6-Plugin-Image-Quantization",
       "baseCommit": "103cbfff0a184e0ce474fbd921f69cc4f008441f",
       "commit": "ea936f6c6b1dde02d2175a88b63f4d34f0390006",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -322,7 +322,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-image-quantization-v1.0.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-image-quantization-v1.0.1-universal.apk",
               "sha256": "c35ae5c25b534cc3a4bf4708da8d11967332ff43944a007c67254a36e7c53d78",
               "nativeEntries": 4,
               "native64Entries": 2,
@@ -330,7 +330,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-image-quantization-v1.0.1-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-image-quantization-v1.0.1-armeabi-v7a.apk",
               "sha256": "ba24bf5b660097b8c1b41060331e827526462b7cfcb9ae0df3f053a7b822bb91",
               "nativeEntries": 1,
               "native64Entries": 0,
@@ -338,7 +338,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-image-quantization-v1.0.1-x86_64.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-image-quantization-v1.0.1-x86_64.apk",
               "sha256": "f709d1d23c0aa4970b3d1110c0cad5c3cb85d95aeda19be2eac37d365b371169",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -346,7 +346,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-image-quantization-v1.0.1-x86.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-image-quantization-v1.0.1-x86.apk",
               "sha256": "940199e87fea296fe52a92d7f3f3856fd19e327d00c40e8b615c2467c2b303fd",
               "nativeEntries": 1,
               "native64Entries": 0,
@@ -354,7 +354,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-image-quantization-v1.0.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-image-quantization-v1.0.1-arm64-v8a.apk",
               "sha256": "5d4ca8bbd46978327d7a2c551609d9bd61e62f755410ccebe4b62a7aaa77b646",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -369,7 +369,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-image-quantization-v1.0.0-universal.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-image-quantization-v1.0.0-universal.apk",
               "sha256": "9732f2baf5a369864799a1b0ef57bbbbfdbb3edcb69e8d007aff964c6d29ce94",
               "nativeEntries": 4,
               "native64Entries": 2,
@@ -377,7 +377,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-image-quantization-v1.0.0-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-image-quantization-v1.0.0-armeabi-v7a.apk",
               "sha256": "2348b845c277bb8f3e6d8ee15c6f582ebc7793d730f678447c74724001325e0b",
               "nativeEntries": 1,
               "native64Entries": 0,
@@ -385,7 +385,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-image-quantization-v1.0.0-x86_64.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-image-quantization-v1.0.0-x86_64.apk",
               "sha256": "9943aed235cb87ea15e858a9593f2f3cea4d802afd759a664f696bda1832fcb0",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -393,7 +393,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-image-quantization-v1.0.0-x86.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-image-quantization-v1.0.0-x86.apk",
               "sha256": "800511b883cd3d35e25ffb5a137b90709d33fb9bd542a858d2b07f9392cb0599",
               "nativeEntries": 1,
               "native64Entries": 0,
@@ -401,7 +401,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-image-quantization-v1.0.0-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-image-quantization-v1.0.0-arm64-v8a.apk",
               "sha256": "f886a3758366eb6661c82cd8267f8182a68baad86395707203b4942c1fee9227",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -416,7 +416,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Image-Tools",
+      "repository": "Idlefish6-Plugin-Image-Tools",
       "baseCommit": "a4d2c0f09b99ce67f4ec6e1e98fb608a60ecbc90",
       "commit": "9e996615b132bb96d14d063798890234bbeaa5f8",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -429,7 +429,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-image-tools-v1.1.0.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-image-tools-v1.1.0.apk",
               "sha256": "da044354609944872329a5975ea37d8965fcf3570234d0d8f975ae56e20b7416",
               "nativeEntries": 0,
               "native64Entries": 0,
@@ -444,7 +444,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Image-Viewer",
+      "repository": "Idlefish6-Plugin-Image-Viewer",
       "baseCommit": "e1215bbae080f17bc121caebbb30fd50d91969ff",
       "commit": "c6fe169d196db21fb39ce32ddbb08963d63a0d70",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -457,7 +457,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-image-viewer-v1.2.0.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-image-viewer-v1.2.0.apk",
               "sha256": "6b1d016ba3f1382d328bec77abc41be1e449c39023939e005f367f2114d2a4a7",
               "nativeEntries": 0,
               "native64Entries": 0,
@@ -472,7 +472,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-ImGui",
+      "repository": "Idlefish6-Plugin-ImGui",
       "baseCommit": "4fc72e23a7e6972de3fd072effde11e245fbe4ad",
       "commit": "4fde7173611e1ec3816907c163f126a51073b2b0",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -485,7 +485,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-imgui-v1.9.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-imgui-v1.9.1-universal.apk",
               "sha256": "089a083732b4f8576b3cf68df4f685860d50a54cb5a71891c04639230bacefc1",
               "nativeEntries": 4,
               "native64Entries": 2,
@@ -493,7 +493,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-imgui-v1.9.1-x86_64.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-imgui-v1.9.1-x86_64.apk",
               "sha256": "d37a4977ca3735147c84a4e9682e735b8d345b9c3240d117e26669c2681d2cc4",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -501,7 +501,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-imgui-v1.9.1-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-imgui-v1.9.1-armeabi-v7a.apk",
               "sha256": "e1abcbe26e9a6992a6d039bb6c86532e59e5a19a3ea108d4ee510ef62a4e1571",
               "nativeEntries": 1,
               "native64Entries": 0,
@@ -509,7 +509,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-imgui-v1.9.1-x86.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-imgui-v1.9.1-x86.apk",
               "sha256": "7bd41101f32480c97301782aafe1d71a76d75707e3610f50016c9aeaf2e5117a",
               "nativeEntries": 1,
               "native64Entries": 0,
@@ -517,7 +517,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-imgui-v1.9.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-imgui-v1.9.1-arm64-v8a.apk",
               "sha256": "15397f1636cb16e7e0cbecadf01f5515e20299a84be7aa24b5ad7139a442efdb",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -532,7 +532,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Java-Runtime",
+      "repository": "Idlefish6-Plugin-Java-Runtime",
       "baseCommit": "0b69eaaf573caddd7a2be15e658714def78c99e0",
       "commit": "5a9df003f3ffeb4d4df7c1ef205c7469a23c807a",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -560,7 +560,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Kotlin-Runtime",
+      "repository": "Idlefish6-Plugin-Kotlin-Runtime",
       "baseCommit": "718f2e5b077cf23920736946378b6d076ecfb864",
       "commit": "65d5b66caada86245503f2bb67d7e14f59686d45",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -588,7 +588,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Lua-Runtime",
+      "repository": "Idlefish6-Plugin-Lua-Runtime",
       "baseCommit": "f2cba38f12e19a6d17bed8bce0d5bb5a6b90b402",
       "commit": "303d59c9873d7b8ca560146f84dbbfce53483333",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -804,7 +804,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Markdown-Previewer",
+      "repository": "Idlefish6-Plugin-Markdown-Previewer",
       "baseCommit": "3d11e0baa21e8d7e6cb0dfb77e0a36b2101d9abc",
       "commit": "fbd0e5bed4a5cb50a3a875a9346e3ce6ea920082",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -817,7 +817,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-markdown-previewer-v1.1.0.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-markdown-previewer-v1.1.0.apk",
               "sha256": "8b8abb1f872e3b8c031004abace099b7ce97c6528597668d5d54f4f9c3e48f2d",
               "nativeEntries": 0,
               "native64Entries": 0,
@@ -832,7 +832,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-MCP-Server",
+      "repository": "Idlefish6-Plugin-MCP-Server",
       "baseCommit": "a94b636b3db00fa464b30ff5583ad57d53dd90ba",
       "commit": "f9ade9b7a809a8df4cf18648ce39c367bc1c1263",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -845,7 +845,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-mcp-server-v1.0.0.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-mcp-server-v1.0.0.apk",
               "sha256": "701b652518e0eb6fe09d10a7d50368cd2460fbf830b4c026d2c9bb1ac9de1ba3",
               "nativeEntries": 0,
               "native64Entries": 0,
@@ -860,7 +860,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-MediaInfo",
+      "repository": "Idlefish6-Plugin-MediaInfo",
       "baseCommit": "4602af4a0bfbcb588379ad0e3219c1a83c455edc",
       "commit": "34e23190a2d9d2929d1f889dae1035c802e2f54e",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -920,7 +920,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-MLKit-Barcode",
+      "repository": "Idlefish6-Plugin-MLKit-Barcode",
       "baseCommit": "9845a51b65964a62a1a2cecae75045a090cd8bc8",
       "commit": "a39683a99be5675217f3553070fd4115b5088e4c",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -933,7 +933,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-mlkit-barcode-v1.0.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-mlkit-barcode-v1.0.1-universal.apk",
               "sha256": "9c3c813d062f77a84139c8c582fdc9b03a30e2b66359aaf83d4481f000149305",
               "nativeEntries": 4,
               "native64Entries": 2,
@@ -941,7 +941,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-mlkit-barcode-v1.0.1-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-mlkit-barcode-v1.0.1-armeabi-v7a.apk",
               "sha256": "2de942b0672b2923fbc80a5161a3689d1c6c6a35d92aaecc6638186603c62575",
               "nativeEntries": 1,
               "native64Entries": 0,
@@ -949,7 +949,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-mlkit-barcode-v1.0.1-x86_64.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-mlkit-barcode-v1.0.1-x86_64.apk",
               "sha256": "8e09d2865e1d09e482568a985cf295dc7f4b1271a110b1adf0a6bc6a6d1b596d",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -957,7 +957,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-mlkit-barcode-v1.0.1-x86.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-mlkit-barcode-v1.0.1-x86.apk",
               "sha256": "b2e721bccc5a80c9c6501af3184b018d9bcba40a892260f3b27fe7ba1283bd4b",
               "nativeEntries": 1,
               "native64Entries": 0,
@@ -965,7 +965,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-mlkit-barcode-v1.0.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-mlkit-barcode-v1.0.1-arm64-v8a.apk",
               "sha256": "4386fc0c6daf1487a32dedcd8817880dbde18ef309a222472c959082c018cf50",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -980,7 +980,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-MLKit-OCR",
+      "repository": "Idlefish6-Plugin-MLKit-OCR",
       "baseCommit": "3c9f6bd4dc198b79b331bf9acfd62ae100601064",
       "commit": "f3a02b65c41c05e00e594990924dde8cf1da5c30",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -993,7 +993,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-mlkit-ocr-v1.0.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-mlkit-ocr-v1.0.1-universal.apk",
               "sha256": "9a19ba74e4023c4dda4829ff2fce8b7b1b0118c807a510c1ceabd1b16af3a57d",
               "nativeEntries": 4,
               "native64Entries": 2,
@@ -1001,7 +1001,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-mlkit-ocr-v1.0.1-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-mlkit-ocr-v1.0.1-armeabi-v7a.apk",
               "sha256": "d15733e12f31aa8e64f7ce3506a27d1b9a027d60377db3e16bdb1567de66052b",
               "nativeEntries": 1,
               "native64Entries": 0,
@@ -1009,7 +1009,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-mlkit-ocr-v1.0.1-x86_64.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-mlkit-ocr-v1.0.1-x86_64.apk",
               "sha256": "558293614e87048954c90c2411a26019bf2e780e6701b34360b51936dfd925fc",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -1017,7 +1017,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-mlkit-ocr-v1.0.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-mlkit-ocr-v1.0.1-arm64-v8a.apk",
               "sha256": "8981e4ecd829cff7dc0a210e2583c2a33e5fcb676afb2193f81776e5c637c431",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -1032,7 +1032,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-NodeJs-Runtime",
+      "repository": "Idlefish6-Plugin-NodeJs-Runtime",
       "baseCommit": "643dc803ebbc3d11f455f81544c312796f4f85d6",
       "commit": "dd33c442e945c41572f871e478edd39841afd64c",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -1045,7 +1045,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-nodejs-runtime-v1.4.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-nodejs-runtime-v1.4.1-universal.apk",
               "sha256": "962edeecf8d7fd218c0c470a60f89fd4f22e66d0161388ca3c8e23b6706f7df6",
               "nativeEntries": 9,
               "native64Entries": 6,
@@ -1053,7 +1053,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-nodejs-runtime-v1.4.1-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-nodejs-runtime-v1.4.1-armeabi-v7a.apk",
               "sha256": "96a0222112d4478e90a38a4b080b4e595ceb1217f523aed51f8c61b1e4fc571f",
               "nativeEntries": 3,
               "native64Entries": 0,
@@ -1061,7 +1061,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-nodejs-runtime-v1.4.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-nodejs-runtime-v1.4.1-arm64-v8a.apk",
               "sha256": "df176489d42f8ef3256e709f7b983d9ba905f694d13d038f250aaeb194d4e28b",
               "nativeEntries": 3,
               "native64Entries": 3,
@@ -1069,7 +1069,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-nodejs-runtime-v1.4.1-x86_64.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-nodejs-runtime-v1.4.1-x86_64.apk",
               "sha256": "f017d6abb86ac109711d77c5e05997c61ed266d6e33595aabb0c61d795f5a1d1",
               "nativeEntries": 3,
               "native64Entries": 3,
@@ -1084,7 +1084,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Offline-Docs",
+      "repository": "Idlefish6-Plugin-Offline-Docs",
       "baseCommit": "f0d90a6326ef63897e786be9e4f3f2d7d9121792",
       "commit": "5f01fc7e5ab0731f23b8b33d3dcc7e302eb3471c",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -1097,7 +1097,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-offline-docs-v6.8.0-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-offline-docs-v6.8.0-universal.apk",
               "sha256": "1eb10b3ca1ac59922e6ff467efb094c4730f2b4cf1718750ea9d77e8878905b3",
               "nativeEntries": 0,
               "native64Entries": 0,
@@ -1112,7 +1112,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-OpenCC",
+      "repository": "Idlefish6-Plugin-OpenCC",
       "baseCommit": "dd07ae348428fab91a01b44ca4974ba2e5cdd214",
       "commit": "29ec3a45d3f6ddafc179ef98bfc61a2972d08ee5",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -1172,7 +1172,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-OpenCV",
+      "repository": "Idlefish6-Plugin-OpenCV",
       "baseCommit": "80624190b8f1427dc5371f3045653866e44597f4",
       "commit": "24c85f01dd2772d9f776da215cd07971c5a417e9",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -1185,7 +1185,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-opencv-v1.1.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-opencv-v1.1.1-universal.apk",
               "sha256": "cbc2f85da2053126f20e95fbb4137c47c068af4854cf5908c2675d765cc5b0c1",
               "nativeEntries": 4,
               "native64Entries": 2,
@@ -1193,7 +1193,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-opencv-v1.1.1-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-opencv-v1.1.1-armeabi-v7a.apk",
               "sha256": "a41f75a47fc7f55a0d9a38f9fac9b6ebfa29fa8a8eb7352dbb9ef3e7c695dd33",
               "nativeEntries": 1,
               "native64Entries": 0,
@@ -1201,7 +1201,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-opencv-v1.1.1-x86_64.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-opencv-v1.1.1-x86_64.apk",
               "sha256": "644c9c3e7c0cdcdc42572888df46143de18a27c20d952be6699b21313548a5f1",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -1209,7 +1209,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-opencv-v1.1.1-x86.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-opencv-v1.1.1-x86.apk",
               "sha256": "55b634e945c88bf25eb700f583787c84a3415b6dac1ff58ab5c6d54cf049dbd3",
               "nativeEntries": 1,
               "native64Entries": 0,
@@ -1217,7 +1217,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-opencv-v1.1.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-opencv-v1.1.1-arm64-v8a.apk",
               "sha256": "29e14079d91f3ef1fa86835f892d9c757a038fa97465b116f9735f9fb832c26b",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -1232,7 +1232,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv3",
+      "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv3",
       "baseCommit": "9846c05301d8c3feaf85cca3dfb4bbc1f803914d",
       "commit": "d9d27930a1aa342182f373c475cd011dd93effbc",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -1245,7 +1245,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-universal.apk",
               "sha256": "58c92e8071699ca37b1be976aa9d2c77bf195c4b048c46a20012f35028af3925",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1253,7 +1253,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-armeabi-v7a.apk",
               "sha256": "d76690ac971c8dd63b64e21f1d59759027bfc4794d46a995bb7bc70c690bcd53",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1261,7 +1261,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-paddle-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
               "sha256": "f1e286e2c5a5e7aa449d3c646113dfaaf9d6fe12d2932c220aa6c1ed0af1a3d8",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1276,7 +1276,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4",
+      "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4",
       "baseCommit": "57c660538d83253ef4f82fb21df4fb73d2f34508",
       "commit": "d5957223ccb52ea8e66822b287086e557cae8330",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -1289,7 +1289,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-universal.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-universal.apk",
               "sha256": "cd69c5ad73a6be371a476a6dabe7a3e7e2401beca7aacd675721a2c718ac661a",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1297,7 +1297,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-armeabi-v7a.apk",
               "sha256": "d8c0f32f86395a602dfb8cab0e5994fa6b50e81d451fffb52eb4bcc8188fb7f1",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1305,7 +1305,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-arm64-v8a.apk",
               "sha256": "ef4133c77ff9696cec3ac423b07bf2a12de6ef0325630908eb43968c898c2e8b",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1313,7 +1313,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobileEn/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-universal.apk",
+              "file": "app/build/outputs/apk/mobileEn/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-universal.apk",
               "sha256": "88ae9fd45cdee602e7058a8824a8682d7f732e05c9c356bb83d2516d7004f927",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1321,7 +1321,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobileEn/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/mobileEn/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-armeabi-v7a.apk",
               "sha256": "d71e1cd389e612d45bc9be28829b3b8201f1f9f771c1fa402da22603733f1195",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1329,7 +1329,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobileEn/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/mobileEn/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-arm64-v8a.apk",
               "sha256": "fdc37b56104cee2bb4f359c6475b95cd683c585d36ecb63dece1954fdd771837",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1337,7 +1337,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-universal.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-universal.apk",
               "sha256": "dcb6f329692a7c224136bb151c394f03ff1bee41ad1599e64557b54132fe3de5",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1345,7 +1345,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-armeabi-v7a.apk",
               "sha256": "07d26bf1bd95e6fe3aa18664413edf6b05cd328b8dc18277ff852928f07cccff",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1353,7 +1353,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-arm64-v8a.apk",
               "sha256": "277d819b2d5d3a6f599c5e358e137b88ea3d9e3750d785a2c8b66b808363f4a4",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1368,7 +1368,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-universal.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-universal.apk",
               "sha256": "cd69c5ad73a6be371a476a6dabe7a3e7e2401beca7aacd675721a2c718ac661a",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1376,7 +1376,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-armeabi-v7a.apk",
               "sha256": "d8c0f32f86395a602dfb8cab0e5994fa6b50e81d451fffb52eb4bcc8188fb7f1",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1384,7 +1384,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-arm64-v8a.apk",
               "sha256": "ef4133c77ff9696cec3ac423b07bf2a12de6ef0325630908eb43968c898c2e8b",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1399,7 +1399,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/mobileEn/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-universal.apk",
+              "file": "app/build/outputs/apk/mobileEn/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-universal.apk",
               "sha256": "88ae9fd45cdee602e7058a8824a8682d7f732e05c9c356bb83d2516d7004f927",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1407,7 +1407,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobileEn/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/mobileEn/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-armeabi-v7a.apk",
               "sha256": "d71e1cd389e612d45bc9be28829b3b8201f1f9f771c1fa402da22603733f1195",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1415,7 +1415,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobileEn/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/mobileEn/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-mobile-en-arm64-v8a.apk",
               "sha256": "fdc37b56104cee2bb4f359c6475b95cd683c585d36ecb63dece1954fdd771837",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1430,7 +1430,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-universal.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-universal.apk",
               "sha256": "dcb6f329692a7c224136bb151c394f03ff1bee41ad1599e64557b54132fe3de5",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1438,7 +1438,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-armeabi-v7a.apk",
               "sha256": "07d26bf1bd95e6fe3aa18664413edf6b05cd328b8dc18277ff852928f07cccff",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1446,7 +1446,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.1-server-arm64-v8a.apk",
               "sha256": "277d819b2d5d3a6f599c5e358e137b88ea3d9e3750d785a2c8b66b808363f4a4",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1461,7 +1461,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv5",
+      "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv5",
       "baseCommit": "f03cac246a8bac04961c1f04bdf5cb9b9b4d1637",
       "commit": "245c95f9a6b6b990756173c7981425985179c88a",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -1474,7 +1474,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/arabic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-universal.apk",
+              "file": "app/build/outputs/apk/arabic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-universal.apk",
               "sha256": "a4b30b3905a673ae1ef1ad670caac865be2b7b9d91300f8abc18e2873310b7ae",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1482,7 +1482,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/arabic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/arabic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-armeabi-v7a.apk",
               "sha256": "5d83076608094d5f9b3831b91918436ca737be23e70e231c0452185baac66eb4",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1490,7 +1490,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/arabic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/arabic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-arm64-v8a.apk",
               "sha256": "e5cd76b053f5e1a6a2d57b581e621547892f1a7b5d9858127c70ab8c2328da2e",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1505,7 +1505,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/cyrillic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-universal.apk",
+              "file": "app/build/outputs/apk/cyrillic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-universal.apk",
               "sha256": "13742d7e4b9b4e16dda049a97f78f44bba16aa1d23de073d89b855c7532bc430",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1513,7 +1513,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/cyrillic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/cyrillic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-armeabi-v7a.apk",
               "sha256": "a920b2309718f7c8023c2f4d19194fccd48eef4cfce9275982f4a05155b7bee2",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1521,7 +1521,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/cyrillic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/cyrillic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-arm64-v8a.apk",
               "sha256": "ea227b0e45ed5581cd3ed4750b993cc5a623465be2047d49594a76a49e1f0d14",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1536,7 +1536,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/arabic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-universal.apk",
+              "file": "app/build/outputs/apk/arabic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-universal.apk",
               "sha256": "a4b30b3905a673ae1ef1ad670caac865be2b7b9d91300f8abc18e2873310b7ae",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1544,7 +1544,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/arabic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/arabic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-armeabi-v7a.apk",
               "sha256": "5d83076608094d5f9b3831b91918436ca737be23e70e231c0452185baac66eb4",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1552,7 +1552,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/arabic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/arabic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-arabic-arm64-v8a.apk",
               "sha256": "e5cd76b053f5e1a6a2d57b581e621547892f1a7b5d9858127c70ab8c2328da2e",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1560,7 +1560,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/cyrillic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-universal.apk",
+              "file": "app/build/outputs/apk/cyrillic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-universal.apk",
               "sha256": "13742d7e4b9b4e16dda049a97f78f44bba16aa1d23de073d89b855c7532bc430",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1568,7 +1568,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/cyrillic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/cyrillic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-armeabi-v7a.apk",
               "sha256": "a920b2309718f7c8023c2f4d19194fccd48eef4cfce9275982f4a05155b7bee2",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1576,7 +1576,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/cyrillic/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/cyrillic/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-cyrillic-arm64-v8a.apk",
               "sha256": "ea227b0e45ed5581cd3ed4750b993cc5a623465be2047d49594a76a49e1f0d14",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1584,7 +1584,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/devanagari/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-universal.apk",
+              "file": "app/build/outputs/apk/devanagari/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-universal.apk",
               "sha256": "5cb19daf3d0eecfbeda00f5fe453a7c2625f9177c03f0dffe61ca3a344f1ebf0",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1592,7 +1592,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/devanagari/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/devanagari/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-armeabi-v7a.apk",
               "sha256": "1c9260a00944057ab8b85a95a2fa2e31c4abca88cc88ca7e12c45538a0f7e595",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1600,7 +1600,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/devanagari/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/devanagari/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-arm64-v8a.apk",
               "sha256": "629371511caf925b25b49a68f7dbf342664859c692ae6a3b86174a630bfb1177",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1608,7 +1608,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/english/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-universal.apk",
+              "file": "app/build/outputs/apk/english/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-universal.apk",
               "sha256": "5f95ffedfb76210bc259421e4a48e7a200337fa0318bf25992ef249046b707b8",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1616,7 +1616,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/english/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/english/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-armeabi-v7a.apk",
               "sha256": "bcbc7f3eca9c977e6ebe70e2c7721506eb319fb667efae10083e05fd124a91cc",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1624,7 +1624,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/english/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/english/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-arm64-v8a.apk",
               "sha256": "921e3f083083efa2841e9a3f56491b778e316282f7895049eff6bed424f00fcb",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1632,7 +1632,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/eslav/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-universal.apk",
+              "file": "app/build/outputs/apk/eslav/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-universal.apk",
               "sha256": "572872b04c56507fd6e6a9ba1f925ea8fab66c6525518c996dd4fb6134aa1073",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1640,7 +1640,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/eslav/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/eslav/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-armeabi-v7a.apk",
               "sha256": "a7054d1f2bcb21b3549ee2430f41fd4895fee5b02ae98dd0354dd228b7d88354",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1648,7 +1648,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/eslav/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/eslav/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-arm64-v8a.apk",
               "sha256": "4f2b3a3c559241325dde1fcc5652d15b7476d65bc8014c2762fe105947dad5c1",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1656,7 +1656,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/greek/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-universal.apk",
+              "file": "app/build/outputs/apk/greek/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-universal.apk",
               "sha256": "70b6f2c10bfef581b3e373f6c2560fb8959e86f062920b24eaae60e980f0a3d2",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1664,7 +1664,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/greek/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/greek/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-armeabi-v7a.apk",
               "sha256": "3e11983f00ce08eb9092a07d196b45c293a22c17409505e8972bd2ee4cfd484f",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1672,7 +1672,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/greek/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/greek/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-arm64-v8a.apk",
               "sha256": "48bd026e41b9cd862004ac179d1b04c15d83c297a20175578ed852e56a26da9e",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1680,7 +1680,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/korean/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-universal.apk",
+              "file": "app/build/outputs/apk/korean/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-universal.apk",
               "sha256": "9e1ccdb0b7a85b4c8f3643650a1bedb495846d3a7812ca83a3de0629d1f7f688",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1688,7 +1688,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/korean/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/korean/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-armeabi-v7a.apk",
               "sha256": "3f40bc6ed2294cca2c2713743f80aaf73b9e1eb4f1c59944411ad62186b67d31",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1696,7 +1696,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/korean/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/korean/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-arm64-v8a.apk",
               "sha256": "697b086c9ac67f5116c3a4e1f6cee01456220136ce2c77a07967ce349e6496c3",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1704,7 +1704,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/latin/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-universal.apk",
+              "file": "app/build/outputs/apk/latin/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-universal.apk",
               "sha256": "5be3d6077c1e9e584f631c791be5553d77b2ceabff6242b69c2bf7781f798bec",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1712,7 +1712,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/latin/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/latin/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-armeabi-v7a.apk",
               "sha256": "5099df188a0dd318ddee904657ede9e53d2baea2bb2a4ffb85f736a63a555a1d",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1720,7 +1720,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/latin/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/latin/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-arm64-v8a.apk",
               "sha256": "dab26471810db81b9acf29bf7cffd7c4a93bd49daabdfc1d1409aea27508316d",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1728,7 +1728,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-universal.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-universal.apk",
               "sha256": "e03f826f4bf8c688dd3975f23e1241d44896729ffac240cfd3544cabd1170eff",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1736,7 +1736,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-armeabi-v7a.apk",
               "sha256": "5936bbf1da6abc6e450b8c2d345857e22b37c0f44f038e6afda26b4d8992d078",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1744,7 +1744,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-arm64-v8a.apk",
               "sha256": "d723c836d9e0769fc30040eb0e8775acd5d45cd11942b59192f83c623090c1b6",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1752,7 +1752,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-universal.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-universal.apk",
               "sha256": "6bb60f77063cc36b828b4d766cd9fcffe308e0d9f5fe359affbecfaa5bcda1f0",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1760,7 +1760,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk",
               "sha256": "69e4802664c1c8be592d4f1d38dc746a8317be522f1bc789c9f554927ec6cd73",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1768,7 +1768,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-armeabi-v7a.apk",
               "sha256": "5aacc2d29a97ed52a5d20d5ce40d9fa85374e16f6c08adb1b58cdf600b45be80",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1776,7 +1776,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/tamil/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-universal.apk",
+              "file": "app/build/outputs/apk/tamil/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-universal.apk",
               "sha256": "04f2120cef66a558ba55a15a4e362db3297fdc7006e1ffb0987764d218ae9c3b",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1784,7 +1784,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/tamil/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/tamil/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-armeabi-v7a.apk",
               "sha256": "9375b6691757992c8669b5d890b3ed4ddee8fec9129199667b4e2ad2c86f78f8",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1792,7 +1792,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/tamil/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/tamil/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-arm64-v8a.apk",
               "sha256": "15614d2902b8b9dda70f0932e07b87cd38b52dd3053649d19d998d2c16d70c4f",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1800,7 +1800,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/telugu/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-universal.apk",
+              "file": "app/build/outputs/apk/telugu/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-universal.apk",
               "sha256": "41498622a222c0af7eb5dab18c5de87a5a270318dc4ca7746033468f3ad4548b",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1808,7 +1808,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/telugu/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/telugu/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-arm64-v8a.apk",
               "sha256": "581831fb91a3acc3c0694a11281971c29a901a78608513b86ebc7891b4a4d156",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1816,7 +1816,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/telugu/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/telugu/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-armeabi-v7a.apk",
               "sha256": "b39eb9d27ce55a4b3a41eb40e4c39f936a745d6ee7436a7d472b5d7250691c4b",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1824,7 +1824,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/thai/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-universal.apk",
+              "file": "app/build/outputs/apk/thai/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-universal.apk",
               "sha256": "013bff7b392dee2495e433419436264639b7042f72cfa02fe959d5dbeb1d7806",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1832,7 +1832,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/thai/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/thai/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-armeabi-v7a.apk",
               "sha256": "678fa2914e8d40c5509ec99d818724d9c37306a017059080885d5eeec8499e48",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1840,7 +1840,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/thai/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/thai/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk",
               "sha256": "9731d5f79fc226d707c0e1805c25a7fa4cce5e550c4c929315bbdb3abe11b082",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1855,7 +1855,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/devanagari/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-universal.apk",
+              "file": "app/build/outputs/apk/devanagari/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-universal.apk",
               "sha256": "5cb19daf3d0eecfbeda00f5fe453a7c2625f9177c03f0dffe61ca3a344f1ebf0",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1863,7 +1863,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/devanagari/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/devanagari/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-armeabi-v7a.apk",
               "sha256": "1c9260a00944057ab8b85a95a2fa2e31c4abca88cc88ca7e12c45538a0f7e595",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1871,7 +1871,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/devanagari/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/devanagari/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-devanagari-arm64-v8a.apk",
               "sha256": "629371511caf925b25b49a68f7dbf342664859c692ae6a3b86174a630bfb1177",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1886,7 +1886,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/english/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-universal.apk",
+              "file": "app/build/outputs/apk/english/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-universal.apk",
               "sha256": "5f95ffedfb76210bc259421e4a48e7a200337fa0318bf25992ef249046b707b8",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1894,7 +1894,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/english/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/english/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-armeabi-v7a.apk",
               "sha256": "bcbc7f3eca9c977e6ebe70e2c7721506eb319fb667efae10083e05fd124a91cc",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1902,7 +1902,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/english/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/english/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-english-arm64-v8a.apk",
               "sha256": "921e3f083083efa2841e9a3f56491b778e316282f7895049eff6bed424f00fcb",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1917,7 +1917,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/eslav/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-universal.apk",
+              "file": "app/build/outputs/apk/eslav/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-universal.apk",
               "sha256": "572872b04c56507fd6e6a9ba1f925ea8fab66c6525518c996dd4fb6134aa1073",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1925,7 +1925,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/eslav/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/eslav/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-armeabi-v7a.apk",
               "sha256": "a7054d1f2bcb21b3549ee2430f41fd4895fee5b02ae98dd0354dd228b7d88354",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1933,7 +1933,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/eslav/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/eslav/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-eslav-arm64-v8a.apk",
               "sha256": "4f2b3a3c559241325dde1fcc5652d15b7476d65bc8014c2762fe105947dad5c1",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1948,7 +1948,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/greek/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-universal.apk",
+              "file": "app/build/outputs/apk/greek/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-universal.apk",
               "sha256": "70b6f2c10bfef581b3e373f6c2560fb8959e86f062920b24eaae60e980f0a3d2",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1956,7 +1956,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/greek/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/greek/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-armeabi-v7a.apk",
               "sha256": "3e11983f00ce08eb9092a07d196b45c293a22c17409505e8972bd2ee4cfd484f",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1964,7 +1964,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/greek/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/greek/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-greek-arm64-v8a.apk",
               "sha256": "48bd026e41b9cd862004ac179d1b04c15d83c297a20175578ed852e56a26da9e",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -1979,7 +1979,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/korean/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-universal.apk",
+              "file": "app/build/outputs/apk/korean/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-universal.apk",
               "sha256": "9e1ccdb0b7a85b4c8f3643650a1bedb495846d3a7812ca83a3de0629d1f7f688",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -1987,7 +1987,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/korean/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/korean/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-armeabi-v7a.apk",
               "sha256": "3f40bc6ed2294cca2c2713743f80aaf73b9e1eb4f1c59944411ad62186b67d31",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -1995,7 +1995,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/korean/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/korean/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-korean-arm64-v8a.apk",
               "sha256": "697b086c9ac67f5116c3a4e1f6cee01456220136ce2c77a07967ce349e6496c3",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2010,7 +2010,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/latin/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-universal.apk",
+              "file": "app/build/outputs/apk/latin/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-universal.apk",
               "sha256": "5be3d6077c1e9e584f631c791be5553d77b2ceabff6242b69c2bf7781f798bec",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2018,7 +2018,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/latin/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/latin/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-armeabi-v7a.apk",
               "sha256": "5099df188a0dd318ddee904657ede9e53d2baea2bb2a4ffb85f736a63a555a1d",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2026,7 +2026,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/latin/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/latin/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-latin-arm64-v8a.apk",
               "sha256": "dab26471810db81b9acf29bf7cffd7c4a93bd49daabdfc1d1409aea27508316d",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2041,7 +2041,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-universal.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-universal.apk",
               "sha256": "e03f826f4bf8c688dd3975f23e1241d44896729ffac240cfd3544cabd1170eff",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2049,7 +2049,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-armeabi-v7a.apk",
               "sha256": "5936bbf1da6abc6e450b8c2d345857e22b37c0f44f038e6afda26b4d8992d078",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2057,7 +2057,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/mobile/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/mobile/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-mobile-arm64-v8a.apk",
               "sha256": "d723c836d9e0769fc30040eb0e8775acd5d45cd11942b59192f83c623090c1b6",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2072,7 +2072,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-universal.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-universal.apk",
               "sha256": "6bb60f77063cc36b828b4d766cd9fcffe308e0d9f5fe359affbecfaa5bcda1f0",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2080,7 +2080,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-arm64-v8a.apk",
               "sha256": "69e4802664c1c8be592d4f1d38dc746a8317be522f1bc789c9f554927ec6cd73",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2088,7 +2088,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/server/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/server/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-server-armeabi-v7a.apk",
               "sha256": "5aacc2d29a97ed52a5d20d5ce40d9fa85374e16f6c08adb1b58cdf600b45be80",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2103,7 +2103,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/tamil/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-universal.apk",
+              "file": "app/build/outputs/apk/tamil/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-universal.apk",
               "sha256": "04f2120cef66a558ba55a15a4e362db3297fdc7006e1ffb0987764d218ae9c3b",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2111,7 +2111,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/tamil/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/tamil/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-armeabi-v7a.apk",
               "sha256": "9375b6691757992c8669b5d890b3ed4ddee8fec9129199667b4e2ad2c86f78f8",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2119,7 +2119,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/tamil/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/tamil/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-tamil-arm64-v8a.apk",
               "sha256": "15614d2902b8b9dda70f0932e07b87cd38b52dd3053649d19d998d2c16d70c4f",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2134,7 +2134,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/telugu/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-universal.apk",
+              "file": "app/build/outputs/apk/telugu/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-universal.apk",
               "sha256": "41498622a222c0af7eb5dab18c5de87a5a270318dc4ca7746033468f3ad4548b",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2142,7 +2142,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/telugu/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/telugu/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-arm64-v8a.apk",
               "sha256": "581831fb91a3acc3c0694a11281971c29a901a78608513b86ebc7891b4a4d156",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2150,7 +2150,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/telugu/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/telugu/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-telugu-armeabi-v7a.apk",
               "sha256": "b39eb9d27ce55a4b3a41eb40e4c39f936a745d6ee7436a7d472b5d7250691c4b",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2165,7 +2165,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/thai/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-universal.apk",
+              "file": "app/build/outputs/apk/thai/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-universal.apk",
               "sha256": "013bff7b392dee2495e433419436264639b7042f72cfa02fe959d5dbeb1d7806",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2173,7 +2173,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/thai/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/thai/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-armeabi-v7a.apk",
               "sha256": "678fa2914e8d40c5509ec99d818724d9c37306a017059080885d5eeec8499e48",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2181,7 +2181,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/thai/debug/autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/thai/debug/idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.1-thai-arm64-v8a.apk",
               "sha256": "9731d5f79fc226d707c0e1805c25a7fa4cce5e550c4c929315bbdb3abe11b082",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2196,7 +2196,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv6",
+      "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv6",
       "baseCommit": "050a792fc8c1699ba1ac8c7868f3a245af4294f2",
       "commit": "f1d82c7469af5df199731bafb7a248f88e3396be",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2209,7 +2209,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/medium/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-universal.apk",
+              "file": "app/build/outputs/apk/medium/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-universal.apk",
               "sha256": "28e5b8f794d4517e8612a4ffab61fbc6944c01331a897bbc4be167733ee8efcf",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2217,7 +2217,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/medium/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/medium/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-armeabi-v7a.apk",
               "sha256": "924abc3a667eb4f92e2236c251c1a330cb664de08019ebeb4413e7ca1ecafdd3",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2225,7 +2225,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/medium/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/medium/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-arm64-v8a.apk",
               "sha256": "20e056fefbbe03d79aa4cbbaf52914e7a1ba357faab219b6ff23509120d95d54",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2233,7 +2233,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/small/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-universal.apk",
+              "file": "app/build/outputs/apk/small/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-universal.apk",
               "sha256": "7fbe9d6e7e366e3d0ab70823411f811105ce7e3a017a12adbfe7e5e56353a037",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2241,7 +2241,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/small/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/small/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-armeabi-v7a.apk",
               "sha256": "5ac7f7163e3b026d7562f714b9a54fb1b3deb48509e98fda64964e2c40e83ea8",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2249,7 +2249,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/small/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/small/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-arm64-v8a.apk",
               "sha256": "0aa1587fe511c4ef99973299cdda3144465c1053239b20970c1e04d396d58d06",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2257,7 +2257,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/tiny/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-universal.apk",
+              "file": "app/build/outputs/apk/tiny/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-universal.apk",
               "sha256": "4c72c0d4695c12af121fc72bb4ad2ef43e20b477c797168c6784eeb0b76e322c",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2265,7 +2265,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/tiny/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/tiny/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-armeabi-v7a.apk",
               "sha256": "8d7c15a3840499baa56cdea5fee6321dc282d42c5c534c9f2eb0883886106dec",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2273,7 +2273,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/tiny/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/tiny/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk",
               "sha256": "799578481b801571b8cc42c052efe96ba4814ecc9eb5f51f49a15dec2fc9efa9",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2288,7 +2288,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/medium/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-universal.apk",
+              "file": "app/build/outputs/apk/medium/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-universal.apk",
               "sha256": "28e5b8f794d4517e8612a4ffab61fbc6944c01331a897bbc4be167733ee8efcf",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2296,7 +2296,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/medium/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/medium/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-armeabi-v7a.apk",
               "sha256": "924abc3a667eb4f92e2236c251c1a330cb664de08019ebeb4413e7ca1ecafdd3",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2304,7 +2304,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/medium/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/medium/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-medium-arm64-v8a.apk",
               "sha256": "20e056fefbbe03d79aa4cbbaf52914e7a1ba357faab219b6ff23509120d95d54",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2319,7 +2319,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/small/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-universal.apk",
+              "file": "app/build/outputs/apk/small/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-universal.apk",
               "sha256": "7fbe9d6e7e366e3d0ab70823411f811105ce7e3a017a12adbfe7e5e56353a037",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2327,7 +2327,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/small/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/small/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-armeabi-v7a.apk",
               "sha256": "5ac7f7163e3b026d7562f714b9a54fb1b3deb48509e98fda64964e2c40e83ea8",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2335,7 +2335,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/small/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/small/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-small-arm64-v8a.apk",
               "sha256": "0aa1587fe511c4ef99973299cdda3144465c1053239b20970c1e04d396d58d06",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2350,7 +2350,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/tiny/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-universal.apk",
+              "file": "app/build/outputs/apk/tiny/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-universal.apk",
               "sha256": "4c72c0d4695c12af121fc72bb4ad2ef43e20b477c797168c6784eeb0b76e322c",
               "nativeEntries": 8,
               "native64Entries": 4,
@@ -2358,7 +2358,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/tiny/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/tiny/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-armeabi-v7a.apk",
               "sha256": "8d7c15a3840499baa56cdea5fee6321dc282d42c5c534c9f2eb0883886106dec",
               "nativeEntries": 4,
               "native64Entries": 0,
@@ -2366,7 +2366,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/tiny/debug/autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/tiny/debug/idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.1-tiny-arm64-v8a.apk",
               "sha256": "799578481b801571b8cc42c052efe96ba4814ecc9eb5f51f49a15dec2fc9efa9",
               "nativeEntries": 4,
               "native64Entries": 4,
@@ -2381,7 +2381,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Pinyin",
+      "repository": "Idlefish6-Plugin-Pinyin",
       "baseCommit": "4494db301f791a9a7d039f0db62dfb0dfdeadf00",
       "commit": "55e126ebd9f679d906367f1d2850b6b426c50ae0",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2409,7 +2409,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Pinyin4j",
+      "repository": "Idlefish6-Plugin-Pinyin4j",
       "baseCommit": "33484591900da5a2c9af61a46bb7367f6302a40d",
       "commit": "282fd079e2da7433a522500d72bfad5cccdcd27e",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2437,7 +2437,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Python-Runtime",
+      "repository": "Idlefish6-Plugin-Python-Runtime",
       "baseCommit": "086f9362ca5a3338fc89b0a180b86a547aedf4c7",
       "commit": "1d80348a81c214b31fe56b6c7a42fe178de6b635",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2450,7 +2450,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-python-runtime-v0.5.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-python-runtime-v0.5.1-universal.apk",
               "sha256": "bf4e927e3dcf207e2eb92496e0f82b36406cc53b3aaf5d55e8b2842c9b1f4fa0",
               "nativeEntries": 132,
               "native64Entries": 132,
@@ -2458,7 +2458,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-python-runtime-v0.5.1-x86_64.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-python-runtime-v0.5.1-x86_64.apk",
               "sha256": "a81176780320407e210ea22447215090d24708fab47611c312ec1e7b00c406e1",
               "nativeEntries": 124,
               "native64Entries": 124,
@@ -2466,7 +2466,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-python-runtime-v0.5.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-python-runtime-v0.5.1-arm64-v8a.apk",
               "sha256": "62f2fb65816f131430dde098bf3164751b84c70e027d4a5ccae5710c2ff81566",
               "nativeEntries": 124,
               "native64Entries": 124,
@@ -2481,7 +2481,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-QuickJS-Runtime",
+      "repository": "Idlefish6-Plugin-QuickJS-Runtime",
       "baseCommit": "866f16abaea7ecf2f02ec8f008a6984d2d433aab",
       "commit": "dc9a562e0fca4536235a96ab4de13e309575ae1e",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2541,7 +2541,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-R8-Compiler",
+      "repository": "Idlefish6-Plugin-R8-Compiler",
       "baseCommit": "95a3da346f1ff7582d9d7a4ca8ffc1e588371fa7",
       "commit": "ddda197d5b1ba0dd152cb525c16c75a72ce2f2a5",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2569,7 +2569,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv3",
+      "repository": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv3",
       "baseCommit": "90e5df3da023c0e85d0b91657586c60b4b830e01",
       "commit": "4d95e21a727b7fd2a9a826cef45b6156fefe1133",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2582,7 +2582,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-universal.apk",
               "sha256": "6db4965177f26489070edc5fd423975c1e685b674200dad93f2682d6827f1c8b",
               "nativeEntries": 9,
               "native64Entries": 6,
@@ -2590,7 +2590,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk",
               "sha256": "a5d5a40a44149cd4b937885a4529d243cd470e594bd45f278eef4daef2421dfe",
               "nativeEntries": 3,
               "native64Entries": 3,
@@ -2598,7 +2598,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
               "sha256": "81e4883c3d98e3b94f27aa3b2910562fd1b3894fbcfa3b6ebedd00599cfec88f",
               "nativeEntries": 3,
               "native64Entries": 3,
@@ -2606,7 +2606,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-armeabi-v7a.apk",
               "sha256": "9a15347ea2844da5b0f834b36940aa162b9c265d5ba3235d34ba273a07c61005",
               "nativeEntries": 3,
               "native64Entries": 0,
@@ -2621,7 +2621,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-universal.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-universal.apk",
               "sha256": "13d8d2e68f5601ad3226b8d35d528e95b14377ca4bd33f52c4161112480b1f11",
               "nativeEntries": 9,
               "native64Entries": 6,
@@ -2629,7 +2629,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-armeabi-v7a.apk",
               "sha256": "ee3eb2527c95f79ccd8ac8c086ae7a7ab6974edc1a021b4f606d5af7c1c2b43f",
               "nativeEntries": 3,
               "native64Entries": 0,
@@ -2637,7 +2637,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-x86_64.apk",
               "sha256": "60d91fb2b620b00d3a6582c56d3682699d18ffbccf7b82316974e14a7bcdbda7",
               "nativeEntries": 3,
               "native64Entries": 3,
@@ -2645,7 +2645,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.1-arm64-v8a.apk",
               "sha256": "363172580bc352a9e14d6b8ddce54b6b95661f5ed8ba643e279bd4cfcdb687f6",
               "nativeEntries": 3,
               "native64Entries": 3,
@@ -2660,7 +2660,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv6",
+      "repository": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv6",
       "baseCommit": "b1a7d408b0e87afc792811741afb7907ec2519d4",
       "commit": "5db2d0057001da179dddc48f8e69849509e1154f",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2673,7 +2673,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-universal.apk",
               "sha256": "56a357edf1238c0d66f1daf73c8dc25c2e8411203fe9341df3a80a1a14460c70",
               "nativeEntries": 9,
               "native64Entries": 6,
@@ -2681,7 +2681,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-armeabi-v7a.apk",
               "sha256": "b15876c99b061a0fd2351efe96133e4fbcb11c45ab2a47b1aeaa5a9af33a96ac",
               "nativeEntries": 3,
               "native64Entries": 0,
@@ -2689,7 +2689,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk",
               "sha256": "99b87956b62984acfb2818dbfdbe028d8623bc8565f4e012d781ebbe64494bab",
               "nativeEntries": 3,
               "native64Entries": 3,
@@ -2697,7 +2697,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk",
               "sha256": "0d81c8710fdc9b9b4b0139a2b716420c6e1117ad58c235f01318297fa241e0b0",
               "nativeEntries": 3,
               "native64Entries": 3,
@@ -2712,7 +2712,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-universal.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-universal.apk",
               "sha256": "b430c7dee00b1ed8145997bcdd429f1886fa961de0b0920998535a2bb684225b",
               "nativeEntries": 9,
               "native64Entries": 6,
@@ -2720,7 +2720,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-armeabi-v7a.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-armeabi-v7a.apk",
               "sha256": "73e359dd693e36ad2fdfa5bf1e4d93a8373476018f8d4dbc363df77a47dfab39",
               "nativeEntries": 3,
               "native64Entries": 0,
@@ -2728,7 +2728,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-arm64-v8a.apk",
               "sha256": "5bf3575e7ca54e0ddd3b2d3c708006a02b2423489fce08a4a74636d40b00984d",
               "nativeEntries": 3,
               "native64Entries": 3,
@@ -2736,7 +2736,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/release/autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk",
+              "file": "app/build/outputs/apk/release/idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.1-x86_64.apk",
               "sha256": "3c4096f9a31ace97b3c7a91ed022b82f1d20885b44da57f78e785b5262335993",
               "nativeEntries": 3,
               "native64Entries": 3,
@@ -2751,7 +2751,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Screen-Color-Picker",
+      "repository": "Idlefish6-Plugin-Screen-Color-Picker",
       "baseCommit": "b657e53e2578b1aabdaac2ac85cfc715c6df2fcf",
       "commit": "7e70eb3f1830f09072ff6ae01321a3fb0befaf07",
       "workspaceWasDirtyBeforeDeployment": false,
@@ -2779,7 +2779,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Three-Ember-Player",
+      "repository": "Idlefish6-Plugin-Three-Ember-Player",
       "baseCommit": "06efbe8c52f1148f66c17c22896f472226e4d068",
       "commit": "9741d928c2ada36e66471610d519dc1ac5eb5666",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2792,7 +2792,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-three-ember-player-v3.0.0.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-three-ember-player-v3.0.0.apk",
               "sha256": "676bd41a52bf21589b138e7e601254686fecd94fd92e2fd056aa7a56bcc0a836",
               "nativeEntries": 0,
               "native64Entries": 0,
@@ -2807,7 +2807,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Three-Stone-AI",
+      "repository": "Idlefish6-Plugin-Three-Stone-AI",
       "baseCommit": "1dce9fe8622efdb4f521314749bb7257e6c04cc1",
       "commit": "b743d98fb697aa226140679d7d0e7caf580ba5a2",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2820,7 +2820,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-three-stone-ai-v1.1.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-three-stone-ai-v1.1.1-universal.apk",
               "sha256": "ac4dab60095d4561bff345405bd7bc30edac3dca4d586a26a9407c1a16136bfe",
               "nativeEntries": 2,
               "native64Entries": 2,
@@ -2828,7 +2828,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-three-stone-ai-v1.1.1-x86_64.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-three-stone-ai-v1.1.1-x86_64.apk",
               "sha256": "c0a74a4531fcc14a41ffc1b10ea5404a0a2f0d2f1e836f3e73fe94632c26e5c1",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -2836,7 +2836,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-three-stone-ai-v1.1.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-three-stone-ai-v1.1.1-arm64-v8a.apk",
               "sha256": "cad6a96012d2fee0bf68c9e05196b13ca3b98bc3035179755535e87a34f1f945",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -2851,7 +2851,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Three-Terra-Player",
+      "repository": "Idlefish6-Plugin-Three-Terra-Player",
       "baseCommit": "5effcf1856bae4b74869883481dd5553198c5888",
       "commit": "2c103192187a20900986bcc1009d835622fc7c59",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2864,7 +2864,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-three-terra-player-v1.5.0.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-three-terra-player-v1.5.0.apk",
               "sha256": "d20e7ebd88f0811b366b7d737a4c98822c703e4ec495c1ba30a3cbc64d229bd5",
               "nativeEntries": 0,
               "native64Entries": 0,
@@ -2879,7 +2879,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-TypeScript-Engine",
+      "repository": "Idlefish6-Plugin-TypeScript-Engine",
       "baseCommit": "40f32782c8ae829f99d081ba26fe01034c50ab3a",
       "commit": "807751ca59d6511b590eb64ab404795a8fe1fc36",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2892,7 +2892,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-typescript-engine-v0.6.1-universal.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-typescript-engine-v0.6.1-universal.apk",
               "sha256": "c1da5ce09288ee4e5bf7ecbd647066728736fa97a0c5c91ca80ab1f491866b88",
               "nativeEntries": 4,
               "native64Entries": 2,
@@ -2900,7 +2900,7 @@
               "ok": true
             },
             {
-              "file": "app/build/outputs/apk/r2CapacityEvidenceDebug/autojs6-plugin-typescript-engine-v0.6.0-r2-capacity-evidence-debug-universal.apk",
+              "file": "app/build/outputs/apk/r2CapacityEvidenceDebug/idlefish6-plugin-typescript-engine-v0.6.0-r2-capacity-evidence-debug-universal.apk",
               "sha256": "16734ab80b8ba2b1da8d6c64a0f780fa7378486816319800ca914f0c34302a4d",
               "nativeEntries": 4,
               "native64Entries": 2,
@@ -2915,7 +2915,7 @@
       "artifactIdentity": "SHA-256 identifies the tested preserved workspace; pre-existing changes are not included in the 16 KB commit"
     },
     {
-      "repository": "AutoJs6-Plugin-Yolo-NCNN",
+      "repository": "Idlefish6-Plugin-Yolo-NCNN",
       "baseCommit": "dc43e15d873e37add904a1b6d32bdf4433ecc785",
       "commit": "e8995d232e5cfe0133b48429766fdd3c8db58bda",
       "workspaceWasDirtyBeforeDeployment": true,
@@ -2928,7 +2928,7 @@
           "ok": true,
           "artifacts": [
             {
-              "file": "app/build/outputs/apk/debug/autojs6-plugin-yolo-ncnn-v0.1.1-arm64-v8a.apk",
+              "file": "app/build/outputs/apk/debug/idlefish6-plugin-yolo-ncnn-v0.1.1-arm64-v8a.apk",
               "sha256": "cff83d62cddd4f2ab628c00c1ea7b533fd4a4fc3e76a6ecfb8ee10d1b5588672",
               "nativeEntries": 1,
               "native64Entries": 1,
@@ -2946,7 +2946,7 @@
   "unitTests": [
     {
       "repository": "host",
-      "name": "org.autojs.autojs.apkbuilder.template.NativeBuildAlignmentTest",
+      "name": "com.taobao.idlefish.y.apkbuilder.template.NativeBuildAlignmentTest",
       "reportSha256": "5734001498b5c5313c0b3db838dede0667eb3074750871fa39621ff93718922f",
       "tests": 1,
       "failures": 0,
@@ -2955,7 +2955,7 @@
     },
     {
       "repository": "host",
-      "name": "org.autojs.autojs.core.plugin.center.PluginCenterItemSemanticsTest",
+      "name": "com.taobao.idlefish.y.core.plugin.center.PluginCenterItemSemanticsTest",
       "reportSha256": "b45b495c9a61e6fdf1571eaa80e9e5f0acc41eac12860e1afc456550c9370748",
       "tests": 3,
       "failures": 0,
@@ -2964,7 +2964,7 @@
     },
     {
       "repository": "host",
-      "name": "org.autojs.autojs.core.plugin.center.PluginNativeAlignmentPolicyTest",
+      "name": "com.taobao.idlefish.y.core.plugin.center.PluginNativeAlignmentPolicyTest",
       "reportSha256": "cf21651a22d453577e4ec3b67cec0838e406c481f42adab87c122e1409b15db6",
       "tests": 2,
       "failures": 0,
@@ -2973,7 +2973,7 @@
     },
     {
       "repository": "host",
-      "name": "org.autojs.autojs.core.plugin.imagequant.ImageQuantPluginPolicyTest",
+      "name": "com.taobao.idlefish.y.core.plugin.imagequant.ImageQuantPluginPolicyTest",
       "reportSha256": "659e01a4a4747bce8c59f0c21816b93ffab480964089e0812f089a86f1a66af3",
       "tests": 10,
       "failures": 0,
@@ -2982,7 +2982,7 @@
     },
     {
       "repository": "host",
-      "name": "org.autojs.autojs.core.plugin.nativealign.ElfLoadAlignmentTest",
+      "name": "com.taobao.idlefish.y.core.plugin.nativealign.ElfLoadAlignmentTest",
       "reportSha256": "ad5e1aeff9f56865722ee7bbd69057032c8c077138f1d8d649a776fd1b9a88d0",
       "tests": 3,
       "failures": 0,
@@ -2991,7 +2991,7 @@
     },
     {
       "repository": "shared",
-      "name": "org.autojs.build.alignment.ApkManifestAlignmentTest",
+      "name": "com.taobao.idlefish.y.build.alignment.ApkManifestAlignmentTest",
       "reportSha256": "26ad3739bf001c992fdcff85816d5823f919de55726c46e241e214b4e764a218",
       "tests": 2,
       "failures": 0,
@@ -3000,7 +3000,7 @@
     },
     {
       "repository": "shared",
-      "name": "org.autojs.build.alignment.NativeAlignmentTest",
+      "name": "com.taobao.idlefish.y.build.alignment.NativeAlignmentTest",
       "reportSha256": "22dc8e0bd57d138403190a52039b435dc259c41d11f3dcefa881260b3a12ca3d",
       "tests": 9,
       "failures": 0,
@@ -3009,7 +3009,7 @@
     },
     {
       "repository": "apkBuilder",
-      "name": "org.autojs.plugin.apkbuilder.template.impl.RemoteUnsignedApkWriterTest",
+      "name": "com.taobao.idlefish.y.plugin.apkbuilder.template.impl.RemoteUnsignedApkWriterTest",
       "reportSha256": "1c0c809afab083aa510ac8887973fe033a2aced890aaecaca31ed68300e22629",
       "tests": 1,
       "failures": 0,
@@ -3299,7 +3299,7 @@
         "extractNativeLibs": "true",
         "nativeCode": "'x86_64'",
         "targetSdk": "29",
-        "package": "org.autojs.autojs6.nativepagesmoke",
+        "package": "com.taobao.idlefish.y.nativepagesmoke",
         "versionName": "1.0"
       },
       "runtime": {
@@ -3407,7 +3407,7 @@
         "extractNativeLibs": "true",
         "nativeCode": "'x86_64'",
         "targetSdk": "29",
-        "package": "org.autojs.autojs6.nativepagesmoke",
+        "package": "com.taobao.idlefish.y.nativepagesmoke",
         "versionName": "1.0"
       },
       "runtime": {
@@ -3537,7 +3537,7 @@
         "extractNativeLibs": "true",
         "nativeCode": "'arm64-v8a'",
         "targetSdk": "29",
-        "package": "org.autojs.autojs6.nativepagesmoke",
+        "package": "com.taobao.idlefish.y.nativepagesmoke",
         "versionName": "1.0"
       },
       "runtime": {
@@ -3649,7 +3649,7 @@
         "extractNativeLibs": "true",
         "nativeCode": "'x86_64'",
         "targetSdk": "29",
-        "package": "org.autojs.autojs6.nativepagesmoke",
+        "package": "com.taobao.idlefish.y.nativepagesmoke",
         "versionName": "1.0"
       },
       "runtime": {
@@ -3779,7 +3779,7 @@
         "extractNativeLibs": "true",
         "nativeCode": "'arm64-v8a'",
         "targetSdk": "29",
-        "package": "org.autojs.autojs6.nativepagesmoke",
+        "package": "com.taobao.idlefish.y.nativepagesmoke",
         "versionName": "1.0"
       },
       "runtime": {
@@ -3890,7 +3890,7 @@
         "extractNativeLibs": "true",
         "nativeCode": "'x86_64'",
         "targetSdk": "29",
-        "package": "org.autojs.autojs6.nativepagesmoke",
+        "package": "com.taobao.idlefish.y.nativepagesmoke",
         "versionName": "1.0"
       },
       "runtime": {
@@ -4020,7 +4020,7 @@
         "extractNativeLibs": "true",
         "nativeCode": "'arm64-v8a'",
         "targetSdk": "29",
-        "package": "org.autojs.autojs6.nativepagesmoke",
+        "package": "com.taobao.idlefish.y.nativepagesmoke",
         "versionName": "1.0"
       },
       "runtime": {
@@ -4131,7 +4131,7 @@
         "extractNativeLibs": "true",
         "nativeCode": "'x86_64'",
         "targetSdk": "29",
-        "package": "org.autojs.autojs6.nativepagesmoke",
+        "package": "com.taobao.idlefish.y.nativepagesmoke",
         "versionName": "1.0"
       },
       "runtime": {
@@ -4163,7 +4163,7 @@
   },
   "runtimeKits": [
     {
-      "runtimeKitId": "autojs6-runtime-v6.8.0+5279-local-arm64-v8a",
+      "runtimeKitId": "idlefish6-runtime-v6.8.0+5279-local-arm64-v8a",
       "templateSha256": "07cef7aae9af7688eec4d702a762dfd34e7d813e4ec8ae3288d22ca48179e704",
       "supportedAbis": [
         "arm64-v8a"
@@ -4172,7 +4172,7 @@
       "elfAndZipalignPassed": true
     },
     {
-      "runtimeKitId": "autojs6-runtime-v6.8.0+5279-local-armeabi-v7a",
+      "runtimeKitId": "idlefish6-runtime-v6.8.0+5279-local-armeabi-v7a",
       "templateSha256": "b3e9d29598d2832a58cb20df3877b61f76d0d560e9f115252bfc831578e79a88",
       "supportedAbis": [
         "armeabi-v7a"
@@ -4181,7 +4181,7 @@
       "elfAndZipalignPassed": true
     },
     {
-      "runtimeKitId": "autojs6-runtime-v6.8.0+5279-local-universal",
+      "runtimeKitId": "idlefish6-runtime-v6.8.0+5279-local-universal",
       "templateSha256": "f3fe9df87528a8d98f7fc1d5533709ce912f71f6cf8fb4151e3edee23d84f9c3",
       "supportedAbis": [
         "arm64-v8a",
@@ -4193,7 +4193,7 @@
       "elfAndZipalignPassed": true
     },
     {
-      "runtimeKitId": "autojs6-runtime-v6.8.0+5279-local-x86",
+      "runtimeKitId": "idlefish6-runtime-v6.8.0+5279-local-x86",
       "templateSha256": "448209ab253cc7ba71115d07b389429e8efbf396fd4b0b8507d3488c2dbc28f1",
       "supportedAbis": [
         "x86"
@@ -4202,7 +4202,7 @@
       "elfAndZipalignPassed": true
     },
     {
-      "runtimeKitId": "autojs6-runtime-v6.8.0+5279-local-x86_64",
+      "runtimeKitId": "idlefish6-runtime-v6.8.0+5279-local-x86_64",
       "templateSha256": "020936de0d2e46a60250303457fcc46f56e31b4086e38b0b76538c320c5e849f",
       "supportedAbis": [
         "x86_64"
@@ -4216,259 +4216,259 @@
     "reportSha256": "8828dd6a96ed990d1969b37bf7d878242c575f977157338464b587ca195aa6c2",
     "repositories": [
       {
-        "repository": "AutoJs6",
+        "repository": "Idlefish6",
         "scanned": "2 apk, 4 loose .so, 8 aar .so",
         "nativeEntries": 18,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Accessibility-Compat",
+        "repository": "Idlefish6-Plugin-Accessibility-Compat",
         "scanned": "1 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Ace-Editor",
+        "repository": "Idlefish6-Plugin-Ace-Editor",
         "scanned": "2 apk, 4 loose .so, 0 aar .so",
         "nativeEntries": 12,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-APK-Builder-Template",
+        "repository": "Idlefish6-Plugin-APK-Builder-Template",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-APK-Inspector",
+        "repository": "Idlefish6-Plugin-APK-Inspector",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Archive-Manager",
+        "repository": "Idlefish6-Plugin-Archive-Manager",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 8,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Bun-Runtime",
+        "repository": "Idlefish6-Plugin-Bun-Runtime",
         "scanned": "1 apk, 4 loose .so, 0 aar .so",
         "nativeEntries": 6,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-DEX-Compiler",
+        "repository": "Idlefish6-Plugin-DEX-Compiler",
         "scanned": "1 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-File-Inspector",
+        "repository": "Idlefish6-Plugin-File-Inspector",
         "scanned": "1 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-HTML-Previewer",
+        "repository": "Idlefish6-Plugin-HTML-Previewer",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Image-Quantization",
-        "scanned": "2 apk, 0 loose .so, 0 aar .so",
-        "nativeEntries": 2,
-        "native64Failures": 0
-      },
-      {
-        "repository": "AutoJs6-Plugin-Image-Tools",
-        "scanned": "2 apk, 0 loose .so, 0 aar .so",
-        "nativeEntries": 0,
-        "native64Failures": 0
-      },
-      {
-        "repository": "AutoJs6-Plugin-Image-Viewer",
-        "scanned": "2 apk, 0 loose .so, 0 aar .so",
-        "nativeEntries": 0,
-        "native64Failures": 0
-      },
-      {
-        "repository": "AutoJs6-Plugin-ImGui",
+        "repository": "Idlefish6-Plugin-Image-Quantization",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 2,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Java-Runtime",
+        "repository": "Idlefish6-Plugin-Image-Tools",
+        "scanned": "2 apk, 0 loose .so, 0 aar .so",
+        "nativeEntries": 0,
+        "native64Failures": 0
+      },
+      {
+        "repository": "Idlefish6-Plugin-Image-Viewer",
+        "scanned": "2 apk, 0 loose .so, 0 aar .so",
+        "nativeEntries": 0,
+        "native64Failures": 0
+      },
+      {
+        "repository": "Idlefish6-Plugin-ImGui",
+        "scanned": "2 apk, 0 loose .so, 0 aar .so",
+        "nativeEntries": 2,
+        "native64Failures": 0
+      },
+      {
+        "repository": "Idlefish6-Plugin-Java-Runtime",
         "scanned": "3 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Kotlin-Runtime",
+        "repository": "Idlefish6-Plugin-Kotlin-Runtime",
         "scanned": "3 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Lua-Runtime",
+        "repository": "Idlefish6-Plugin-Lua-Runtime",
         "scanned": "5 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 5,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Markdown-Previewer",
+        "repository": "Idlefish6-Plugin-Markdown-Previewer",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-MCP-Server",
+        "repository": "Idlefish6-Plugin-MCP-Server",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-MediaInfo",
+        "repository": "Idlefish6-Plugin-MediaInfo",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 2,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-MLKit-Barcode",
+        "repository": "Idlefish6-Plugin-MLKit-Barcode",
         "scanned": "1 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 1,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-MLKit-OCR",
+        "repository": "Idlefish6-Plugin-MLKit-OCR",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 2,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-NodeJs-Runtime",
+        "repository": "Idlefish6-Plugin-NodeJs-Runtime",
         "scanned": "2 apk, 3 loose .so, 0 aar .so",
         "nativeEntries": 9,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Offline-Docs",
+        "repository": "Idlefish6-Plugin-Offline-Docs",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-OpenCC",
+        "repository": "Idlefish6-Plugin-OpenCC",
         "scanned": "3 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 2,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-OpenCV",
+        "repository": "Idlefish6-Plugin-OpenCV",
         "scanned": "2 apk, 0 loose .so, 4 aar .so",
         "nativeEntries": 9,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv3",
+        "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv3",
         "scanned": "1 apk, 10 loose .so, 4 aar .so",
         "nativeEntries": 18,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4",
+        "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4",
         "scanned": "3 apk, 2 loose .so, 4 aar .so",
         "nativeEntries": 18,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv5",
+        "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv5",
         "scanned": "5 apk, 2 loose .so, 4 aar .so",
         "nativeEntries": 26,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv6",
+        "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv6",
         "scanned": "3 apk, 2 loose .so, 4 aar .so",
         "nativeEntries": 18,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Pinyin",
+        "repository": "Idlefish6-Plugin-Pinyin",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Pinyin4j",
+        "repository": "Idlefish6-Plugin-Pinyin4j",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Python-Runtime",
+        "repository": "Idlefish6-Plugin-Python-Runtime",
         "scanned": "1 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 8,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-QuickJS-Runtime",
+        "repository": "Idlefish6-Plugin-QuickJS-Runtime",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 2,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-R8-Compiler",
+        "repository": "Idlefish6-Plugin-R8-Compiler",
         "scanned": "1 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv3",
+        "repository": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv3",
         "scanned": "2 apk, 0 loose .so, 4 aar .so",
         "nativeEntries": 10,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv6",
+        "repository": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv6",
         "scanned": "2 apk, 0 loose .so, 4 aar .so",
         "nativeEntries": 10,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Screen-Color-Picker",
+        "repository": "Idlefish6-Plugin-Screen-Color-Picker",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Three-Ember-Player",
+        "repository": "Idlefish6-Plugin-Three-Ember-Player",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Three-Stone-AI",
+        "repository": "Idlefish6-Plugin-Three-Stone-AI",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 3,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Three-Terra-Player",
+        "repository": "Idlefish6-Plugin-Three-Terra-Player",
         "scanned": "2 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 0,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-TypeScript-Engine",
+        "repository": "Idlefish6-Plugin-TypeScript-Engine",
         "scanned": "3 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 8,
         "native64Failures": 0
       },
       {
-        "repository": "AutoJs6-Plugin-Yolo-NCNN",
+        "repository": "Idlefish6-Plugin-Yolo-NCNN",
         "scanned": "1 apk, 0 loose .so, 0 aar .so",
         "nativeEntries": 1,
         "native64Failures": 0
@@ -4555,7 +4555,7 @@
   "reportingCorrections": [
     {
       "date": "2026-09-11",
-      "repository": "AutoJs6-Plugin-R8-Compiler",
+      "repository": "Idlefish6-Plugin-R8-Compiler",
       "apkSha256": "fc3e16bd11f47d256cce454b6c4b0e13e3899f1175fd1364b470a27760402752",
       "apkVersionName": "0.2.0-provider-dev",
       "apkVersionCode": 1,

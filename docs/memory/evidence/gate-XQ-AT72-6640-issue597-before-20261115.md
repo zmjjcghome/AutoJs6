@@ -1,7 +1,7 @@
 # Memory gate XQ-AT72 (6640) 20261115
 
 - Device: Sony XQ-AT72, API 31, serial QV710AF65F
-- Host: org.autojs.autojs6 versionCode 6640 (6.8.1), debuggable
+- Host: com.taobao.idlefish.y versionCode 6640 (6.8.1), debuggable
 - Run: XQ-AT72-6640-20261115141734, label issue597-before, 2026-11-15T06:17:34.913225+00:00 -> 2026-11-15T06:19:50.596411+00:00
 - Device state at start: {'batteryLevel': 96, 'powered': ['USB'], 'wakefulness': 'Awake'}
 - Warm-ups 2, iterations 20, poll 10000 ms, force delay 1000 ms, capture off, meminfo phases
@@ -30,22 +30,22 @@
 
 ### S17 N: 22 exited runtimes in the dump, dump 2049 ms, analysis 12010 ms
 
-- 22 runtime(s), root THREAD_OBJECT: Instrumentation$InstrumentationThread.contextClassLoader -> PathClassLoader.runtimeInternalObjects -> Object[][] -> AutoJs.instance -> AutoJs.devPluginService$delegate -> SynchronizedLazyImpl._value -> DevPluginService.responseHandler -> DevPluginResponseHandler.mScriptExecutions -> HashMap[] -> LoopedBasedJavaScriptExecution.mScriptEngine -> LoopBasedJavaScriptEngine.mRuntime -> ScriptRuntime
+- 22 runtime(s), root THREAD_OBJECT: Instrumentation$InstrumentationThread.contextClassLoader -> PathClassLoader.runtimeInternalObjects -> Object[][] -> Idlefish.instance -> Idlefish.devPluginService$delegate -> SynchronizedLazyImpl._value -> DevPluginService.responseHandler -> DevPluginResponseHandler.mScriptExecutions -> HashMap[] -> LoopedBasedJavaScriptExecution.mScriptEngine -> LoopBasedJavaScriptEngine.mRuntime -> ScriptRuntime
 
 ```
 THREAD_OBJECT
   android.app.Instrumentation$InstrumentationThread.contextClassLoader
   dalvik.system.PathClassLoader.runtimeInternalObjects
   java.lang.Object[][]
-  org.autojs.autojs.AutoJs.instance (static)
-  org.autojs.autojs.AutoJs.devPluginService$delegate
+  com.taobao.idlefish.y.Idlefish.instance (static)
+  com.taobao.idlefish.y.Idlefish.devPluginService$delegate
   kotlin.SynchronizedLazyImpl._value
-  org.autojs.autojs.pluginclient.DevPluginService.responseHandler
-  org.autojs.autojs.pluginclient.DevPluginResponseHandler.mScriptExecutions
+  com.taobao.idlefish.y.pluginclient.DevPluginService.responseHandler
+  com.taobao.idlefish.y.pluginclient.DevPluginResponseHandler.mScriptExecutions
   java.util.HashMap[]
-  org.autojs.autojs.execution.LoopedBasedJavaScriptExecution.mScriptEngine
-  org.autojs.autojs.engine.LoopBasedJavaScriptEngine.mRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.execution.LoopedBasedJavaScriptExecution.mScriptEngine
+  com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine.mRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 

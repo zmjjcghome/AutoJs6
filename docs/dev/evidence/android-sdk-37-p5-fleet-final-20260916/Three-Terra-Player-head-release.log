@@ -90,7 +90,7 @@ MARKDOWN_OK languages=10 artifacts=36 mode=check
 > Task :app:assembleRelease
 
 =====================================================================
-Version information for autojs6-plugin-three-terra-player app library
+Version information for idlefish6-plugin-three-terra-player app library
 ---------------------------------------------------------------------
 Version name: 1.6.2
 Version code: 37
@@ -101,7 +101,7 @@ Java version: 21
 
 
 > Task :app:verifyReleaseNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Three-Terra-Player\app\build\reports\native-alignment\Release.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-Three-Terra-Player\app\build\reports\native-alignment\Release.json
 
 > Task :app:appendDigestToReleasedFiles
 

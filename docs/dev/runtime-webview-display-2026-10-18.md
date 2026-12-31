@@ -48,12 +48,12 @@ Desktop checks passed: 40 callback names and 19 public WebView methods, page ada
 
 | JVM suite | Tests | Skipped |
 | --- | ---: | ---: |
-| AutoJs6 | 4718 | 26 |
-| AutoJs6-Plugin-NodeJs-Runtime | 96 | 0 |
-| AutoJs6-Plugin-Bun-Runtime | 59 | 0 |
-| AutoJs6-Plugin-Ace-Editor | 187 | 0 |
-| AutoJs6-Plugin-APK-Builder-Template | 40 | 0 |
-| AutoJs6-Plugin-Offline-Docs | 2 | 0 |
+| Idlefish6 | 4718 | 26 |
+| Idlefish6-Plugin-NodeJs-Runtime | 96 | 0 |
+| Idlefish6-Plugin-Bun-Runtime | 59 | 0 |
+| Idlefish6-Plugin-Ace-Editor | 187 | 0 |
+| Idlefish6-Plugin-APK-Builder-Template | 40 | 0 |
+| Idlefish6-Plugin-Offline-Docs | 2 | 0 |
 
 Total: 5102 discovered, 5076 passed, 26 skipped; zero failures/errors.
 

@@ -1,7 +1,7 @@
 # jackpal JNI rebuild
 
 The AAR keeps its original Java, Android manifest, AIDL and resource contents. Only its eight
-`jni/<abi>/*.so` entries are replaced. Normal AutoJs6 builds consume this AAR and do not need an NDK.
+`jni/<abi>/*.so` entries are replaced. Normal Idlefish6 builds consume this AAR and do not need an NDK.
 
 Upstream: https://github.com/jackpal/Android-Terminal-Emulator
 

@@ -4,7 +4,7 @@ This batch replaces the old nine-class Node host allowlist with explicit public 
 
 ## Delivered contract
 
-Node main threads and CJS/ESM/nested Workers use java or autojs6:java. Bun uses host.java with the independent default-off java.interop grant; Node projects declare java_interop. Calls execute in the host application's process, or in the generated application's own process after packaging. Android permissions, UID, SELinux and platform reflection restrictions still apply. The broad Java grant is separate from the narrower android.objects helpers and can call public Android APIs without routing through those helpers.
+Node main threads and CJS/ESM/nested Workers use java or idlefish6:java. Bun uses host.java with the independent default-off java.interop grant; Node projects declare java_interop. Calls execute in the host application's process, or in the generated application's own process after packaging. Android permissions, UID, SELinux and platform reflection restrictions still apply. The broad Java grant is separate from the narrower android.objects helpers and can call public Android APIs without routing through those helpers.
 
 The shared facade supports class descriptors and actual member/signature inspection; public constructors; static and instance calls; field reads/writes; exact overload parameterTypes and typed null; application Context; class-name/instance checks; primitive, reference and nested arrays; and explicit reference release. Mutable CharSequence implementations remain live handles. Objects returned through arrays become callable handles; cyclic arrays retain references without recursive serialization failure. Main-Looper operations use the per-call thread option.
 
@@ -12,7 +12,7 @@ Safe integer longs remain numbers and larger longs become bigint. Bigint argumen
 
 Handles belong to their execution. Worker exit releases its returned references while preserving parent handles. JavaScript cancellation keeps the transport reply alive so late returned objects can be released; the regression first reproduced a lost late Context reference and then verified cleanup. Bun's cancelled automation jobs and provider destruction also release references. release drops a bridge reference only, and cannot close another resource kind. Native streams and other resources still require explicit close/recycle calls.
 
-Node ESM generation now uses local bindings and export aliases for reserved names such as new. The previous export-const-new form caused syntax errors, including in Worker imports. Existing empty-class validation retains its Java class error code, and the legacy generic AutoJsJavaObjectHandle field type remains supported.
+Node ESM generation now uses local bindings and export aliases for reserved names such as new. The previous export-const-new form caused syntax errors, including in Worker imports. Existing empty-class validation retains its Java class error code, and the legacy generic IdlefishJavaObjectHandle field type remains supported.
 
 JavaScript callback/subclass generation, dedicated loadDex/loadJar convenience APIs and synchronous Rhino package globals remain unsupported. Arrays returned by methods are snapshots unless retained through an explicitly created Java array handle. A cancelled wait does not promise to roll back or forcibly interrupt an already entered Java method. Bun retains its existing JSON/call/concurrency budgets; its native binaries and frozen compatibility matrix are unchanged.
 
@@ -49,7 +49,7 @@ Retained attempts include Kotlin numeric-conversion compilation diagnostics, a d
 
 Host 6.8.0/build 5591; Node Runtime 1.22.0/build 270; Bun Runtime 0.11.0/build 270; declarations 4.69.0; Ace 2.31.0/build 309; Offline Docs 6.8.28/build 185; APK Builder 1.2.16/repository build 91; Documentation revision 148.
 
-The Kit is autojs6-runtime-v6.8.0+5591-4f770c4a18bf0831a1bbe0a1d08a4de8c638e8fa-arm64-v8a. Its source basis is host 4f770c4a18bf0831a1bbe0a1d08a4de8c638e8fa plus this working-tree batch; that identifier is not a final content commit. Exact APK and DEX hashes are recorded in the local receipts. Documentation commit ffc49a0819c3a5f1bc4b6034126cbbc091d98152 is pinned in both Offline Docs provenance files.
+The Kit is idlefish6-runtime-v6.8.0+5591-4f770c4a18bf0831a1bbe0a1d08a4de8c638e8fa-arm64-v8a. Its source basis is host 4f770c4a18bf0831a1bbe0a1d08a4de8c638e8fa plus this working-tree batch; that identifier is not a final content commit. Exact APK and DEX hashes are recorded in the local receipts. Documentation commit ffc49a0819c3a5f1bc4b6034126cbbc091d98152 is pinned in both Offline Docs provenance files.
 
 Evidence, source baselines, original failed attempts and artifact receipts are under ignored .bak/runtime-java-interop-20261020. Eight repositories are committed locally, with no push, tag, catalog update or public release. The host's pre-existing Simplified Chinese release-note edits are preserved through semantic staging.
 

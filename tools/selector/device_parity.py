@@ -77,7 +77,7 @@ def run(args, info):
     print(f"device {info['model']} API {info['sdk']} versionCode {info['versionCode']} (build {info['build']})"
           f" new modules {info['newModules']} {info['date']}")
     if not d.a11y_enabled(s):
-        print("FAIL the accessibility service of AutoJs6 is not enabled on the device (enable it on the device first)")
+        print("FAIL the accessibility service of Idlefish6 is not enabled on the device (enable it on the device first)")
         return 1
     all_ok = True
     for scenario in args.scenarios:

@@ -81,7 +81,7 @@ with adb settings as the card asked.
 Xiaomi 968e9f18 was used for one Node timeout attempt that stopped being useful once Shizuku turned the service on. Host
 315b96ac1fb8e7d6d5f20dcb1be5d7b8, Node 404933ec and Bun 11d1525893c3dad058c175868a3da297 are restored. One side effect is left:
 removing the host from enabled_accessibility_services made the system drop
-`io.github.supermonster003.autojs6.plugin.three.adapt.a11y/com.google.android.accessibility.selecttospeak.SelectToSpeakService`
+`io.github.supermonster003.idlefish6.plugin.three.adapt.a11y/com.google.android.accessibility.selecttospeak.SelectToSpeakService`
 from the list too, and two attempts to write it back were dropped by the system again. Whether that entry was active before
 the run is unknown, because the record of the starting value was cut at 200 characters. The maintainer has to check it on the
 device and turn it on again if it was on.

@@ -1,5 +1,5 @@
 plugins {
-    id("org.autojs.build.local-arr-register-convention")
+    id("com.taobao.idlefish.y.build.local-arr-register-convention")
 }
 
 localAars {

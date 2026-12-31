@@ -12,20 +12,20 @@ import language_runtimes as runtimes
 HERE = Path(__file__).resolve().parent
 
 LUA = '''
-int install_autojs_module(lua_State* state) {
+int install_idlefish_module(lua_State* state) {
     lua_getglobal(state, LUA_MATHLIBNAME);
     lua_getfield(state, -1, "randomseed");
     lua_pushcclosure(state, controlled_math_randomseed, 1);
     lua_setfield(state, -2, "randomseed");
     lua_pop(state, 1);
-    lua_pushcfunction(state, autojs_console_print);
+    lua_pushcfunction(state, idlefish_console_print);
     lua_setglobal(state, "print");
     lua_newtable(state);
     lua_newtable(state);
-    lua_pushcfunction(state, autojs_console_log);
+    lua_pushcfunction(state, idlefish_console_log);
     lua_setfield(state, -2, "log");
     lua_setfield(state, -2, "console");
-    lua_pushcfunction(state, autojs_now);
+    lua_pushcfunction(state, idlefish_now);
     lua_setfield(state, -2, "now");
     if (!push_native_arguments(state, arguments)) {
         return luaL_error(state, "invalid");
@@ -90,7 +90,7 @@ class ReadersTest(unittest.TestCase):
     def test_lua_module_table(self):
         with tempfile.TemporaryDirectory() as temp:
             Path(temp, "jni.cpp").write_text(LUA, encoding="utf-8")
-            names = runtimes.read_lua(Path(temp), {"source": "jni.cpp", "function": "install_autojs_module"})
+            names = runtimes.read_lua(Path(temp), {"source": "jni.cpp", "function": "install_idlefish_module"})
         self.assertEqual(names, {"functions": {"console.log": None, "now": None}, "values": ["arguments"]})
 
     def test_jvm_reachable_types(self):
@@ -164,10 +164,10 @@ class StubsTest(unittest.TestCase):
 
     def test_lua_meta_definitions(self):
         with tempfile.TemporaryDirectory() as temp:
-            Path(temp, "autojs.lua").write_text("---@meta autojs\nlocal autojs = {}\n---@type table\nautojs.arguments = {}\n"
-                                                "autojs.console = {}\nfunction autojs.console.log(text) end\n"
-                                                "function autojs.now() end\nreturn autojs\n", encoding="utf-8")
-            names = runtimes.read_lua_meta(Path(temp, "autojs.lua"), "autojs.")
+            Path(temp, "idlefish.lua").write_text("---@meta idlefish\nlocal idlefish = {}\n---@type table\nidlefish.arguments = {}\n"
+                                                "idlefish.console = {}\nfunction idlefish.console.log(text) end\n"
+                                                "function idlefish.now() end\nreturn idlefish\n", encoding="utf-8")
+            names = runtimes.read_lua_meta(Path(temp, "idlefish.lua"), "idlefish.")
         self.assertEqual(names, {"functions": {"console.log": None, "now": None}, "values": ["arguments"]})
 
     def test_jvm_language_index(self):
@@ -184,31 +184,31 @@ class StubsTest(unittest.TestCase):
 
     def test_host_entry_api(self):
         with tempfile.TemporaryDirectory() as temp:
-            Path(temp, "JvmEntryApi.kt").write_text("fun interface AutoJsJvmEntry {\n    @Throws(Exception::class)\n"
+            Path(temp, "JvmEntryApi.kt").write_text("fun interface IdlefishJvmEntry {\n    @Throws(Exception::class)\n"
                                                     "    fun run(context: JvmScriptContext): Any?\n}\n\ninterface JvmScriptContext {\n"
                                                     "    fun args(): Map<String, Any?>\n    fun sleep(millis: Long)\n"
                                                     "    fun isCancellationRequested(): Boolean = true\n}\n\n"
                                                     "class JvmCancellationException @JvmOverloads constructor(\n    message: String = \"x\",\n) : Exception(message)\n",
                                                     encoding="utf-8")
             names = runtimes.read_host_entry_api(Path(temp, "JvmEntryApi.kt"))
-        self.assertEqual(names, {"AutoJsJvmEntry": None, "AutoJsJvmEntry.run": 1, "JvmScriptContext": None, "JvmScriptContext.args": 0,
+        self.assertEqual(names, {"IdlefishJvmEntry": None, "IdlefishJvmEntry.run": 1, "JvmScriptContext": None, "JvmScriptContext.args": 0,
                                  "JvmScriptContext.sleep": 1, "JvmScriptContext.isCancellationRequested": 0, "JvmCancellationException": None})
 
 
 class MainTest(unittest.TestCase):
     def test_plugin_methods_must_exist_in_the_host_entry_api(self):
-        api = "org/autojs/plugin/jvmsource/api/"
+        api = "com/taobao/idlefish/y/plugin/jvmsource/api/"
         jar = io.BytesIO()
         with zipfile.ZipFile(jar, "w") as archive:
-            archive.writestr(api + "AutoJsJvmEntry.class", class_file(api + "AutoJsJvmEntry", [("run", f"(L{api}JvmScriptContext;)Ljava/lang/Object;", 0x401, [])]))
+            archive.writestr(api + "IdlefishJvmEntry.class", class_file(api + "IdlefishJvmEntry", [("run", f"(L{api}JvmScriptContext;)Ljava/lang/Object;", 0x401, [])]))
             archive.writestr(api + "JvmScriptContext.class", class_file(api + "JvmScriptContext", [("sleep", "(J)V", 0x401, []), ("extra", "()V", 0x401, [])]))
         with tempfile.TemporaryDirectory() as temp:
             Path(temp, "plugin", "protocol").mkdir(parents=True)
             with zipfile.ZipFile(Path(temp, "plugin", "protocol", "jvm-source-api.aar"), "w") as aar:
                 aar.writestr("classes.jar", jar.getvalue())
-            entry_api = Path(temp, "host", "plugin-api/jvm-source-api/src/main/java/org/autojs/plugin/jvmsource/api/JvmEntryApi.kt")
+            entry_api = Path(temp, "host", "plugin-api/jvm-source-api/src/main/java/com/taobao/idlefish/y/plugin/jvmsource/api/JvmEntryApi.kt")
             entry_api.parent.mkdir(parents=True)
-            entry_api.write_text("fun interface AutoJsJvmEntry {\n    fun run(context: JvmScriptContext): Any?\n}\n\n"
+            entry_api.write_text("fun interface IdlefishJvmEntry {\n    fun run(context: JvmScriptContext): Any?\n}\n\n"
                                  "interface JvmScriptContext {\n    fun sleep(millis: Long)\n    fun toast(message: String)\n}\n", encoding="utf-8")
             plugins = [f"--plugin={name}={temp}/none" for name in ("python", "kotlin", "lua")] + [f"--plugin=java={temp}/plugin"]
             result = subprocess.run([sys.executable, str(HERE / "language_runtimes.py"), "--host", f"{temp}/host", "--documentation", temp,

@@ -1,22 +1,22 @@
 """The refusal of Shizuku with its real dialog, on an emulator (docs/multi-column/ROADMAP.md P10.2, P14.1): runs
 `ExplorerShizukuAccessDeviceTest.realDialogAllowedAfterTwoRefusals` and
-`ShizukuEntriesDeviceTest.realDialogOfTheDrawerAllowedAfterTwoRefusals`, each with a Shizuku that has no answer for AutoJs6
+`ShizukuEntriesDeviceTest.realDialogOfTheDrawerAllowedAfterTwoRefusals`, each with a Shizuku that has no answer for Idlefish6
 yet.
 
-    py -3.12 -I tools/multi-column/shizuku_refusal_check.py emulator-PORT SHIZUKU_APK [--package org.autojs.autojs6]
+    py -3.12 -I tools/multi-column/shizuku_refusal_check.py emulator-PORT SHIZUKU_APK [--package com.taobao.idlefish.y]
         [--entries explorer,drawer] [--screenshots DIR]
 
   1. setup: installs SHIZUKU_APK (the released APK, with the libraries of the emulator's ABI; it is not part of the
      repository); the host and the test APK are installed before;
-  2. test, for each entry: stops AutoJs6 and the Shizuku server, removes the answers Shizuku remembers (/data/local/tmp/shizuku, and the
+  2. test, for each entry: stops Idlefish6 and the Shizuku server, removes the answers Shizuku remembers (/data/local/tmp/shizuku, and the
      permission an allowed app holds), starts the server with the starter in the APK (like its adb start) and runs the
      test with `shizuku.realDialog=true`: denied twice, each time with a message, then allowed;
   3. restore: the server is stopped, its answers are removed and Shizuku is uninstalled.
 Emulators only: on a device of a person, the dialog is theirs to answer. Exit code 0 when the tests pass.
 
-zh-CN: 在模拟器上用真实的 Shizuku 弹窗核对拒绝授权 (docs/multi-column/ROADMAP.md P10.2, P14.1): 在 Shizuku 尚未对 AutoJs6 作出答复时运行
+zh-CN: 在模拟器上用真实的 Shizuku 弹窗核对拒绝授权 (docs/multi-column/ROADMAP.md P10.2, P14.1): 在 Shizuku 尚未对 Idlefish6 作出答复时运行
 `ExplorerShizukuAccessDeviceTest.realDialogAllowedAfterTwoRefusals` 与 `ShizukuEntriesDeviceTest.realDialogOfTheDrawerAllowedAfterTwoRefusals`
-(可用 --entries 选择). 安装 SHIZUKU_APK (已发布的 APK, 含模拟器 ABI 的库; 不入库); 每个入口运行前结束 AutoJs6 与 Shizuku 服务, 删除 Shizuku
+(可用 --entries 选择). 安装 SHIZUKU_APK (已发布的 APK, 含模拟器 ABI 的库; 不入库); 每个入口运行前结束 Idlefish6 与 Shizuku 服务, 删除 Shizuku
 记住的答复 (/data/local/tmp/shizuku, 以及已允许的应用持有的权限), 用其 starter 启动服务 (与 adb 启动相同), 再以 `shizuku.realDialog=true` 运行测试:
 拒绝两次, 每次都有提示, 然后允许; 最后结束服务, 删除答复并卸载 Shizuku. 只用于模拟器: 在真机上, 弹窗由设备的主人操作.
 """
@@ -35,8 +35,8 @@ PERMISSION = "moe.shizuku.manager.permission.API_V23"
 STARTER = "/data/local/tmp/shizuku_starter"  # The binary tells its role from its name.
 ANSWERS = "/data/local/tmp/shizuku"  # The directory of shizuku.json; nothing else lies in it.
 ENTRIES = {
-    "explorer": "org.autojs.autojs.ui.explorer.ExplorerShizukuAccessDeviceTest#realDialogAllowedAfterTwoRefusals",
-    "drawer": "org.autojs.autojs.permission.ShizukuEntriesDeviceTest#realDialogOfTheDrawerAllowedAfterTwoRefusals",
+    "explorer": "com.taobao.idlefish.y.ui.explorer.ExplorerShizukuAccessDeviceTest#realDialogAllowedAfterTwoRefusals",
+    "drawer": "com.taobao.idlefish.y.permission.ShizukuEntriesDeviceTest#realDialogOfTheDrawerAllowedAfterTwoRefusals",
 }
 
 
@@ -108,7 +108,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("serial")
     parser.add_argument("apk")
-    parser.add_argument("--package", default="org.autojs.autojs6")
+    parser.add_argument("--package", default="com.taobao.idlefish.y")
     parser.add_argument("--entries", default=",".join(ENTRIES), help=f"of {', '.join(ENTRIES)}")
     parser.add_argument("--screenshots")
     args = parser.parse_args()

@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 
 from physical_device import Device, snapshot, utc_now, write_json
 
-HOST = "org.autojs.autojs6"
+HOST = "com.taobao.idlefish.y"
 ROWS = {
     "storage": {"files", "explorer", "volumes", "history", "trash", "media", "mediaTrash", "contacts", "permissionEntry"},
     "widgets": {"widgetMappings", "widgetFirstClick", "widgetUpdateClick", "widgetLargeIcon", "widgetLargeBitmap"},
@@ -73,7 +73,7 @@ def validate_allfiles_page(xml, expected):
     nodes = list(ET.fromstring(xml).iter("node"))
     labels = {n.get("text") for n in nodes if n.get("package") == "com.android.settings"}
     switches = [n for n in nodes if n.get("package") == "com.android.settings" and n.get("checkable") == "true"]
-    return ({"All files access", "AutoJs6", "Allow access to manage all files"} <= labels
+    return ({"All files access", "Idlefish6", "Allow access to manage all files"} <= labels
             and len(switches) == 1 and switches[0].get("checked") == str(expected).lower())
 
 
@@ -261,7 +261,7 @@ def main():
         if result["removedHostTasks"]:
             time.sleep(0.5)
         checked(device.shell("am", "force-stop", HOST))
-        launch = device.shell("am", "start", "-n", HOST + "/org.autojs.autojs.external.open.RunIntentActivity",
+        launch = device.shell("am", "start", "-n", HOST + "/com.taobao.idlefish.y.external.open.RunIntentActivity",
                               "-f", "0x10008000", "--es", "script", script)
         write_json(args.output / "launch.json", launch)
         checked(launch)
@@ -333,7 +333,7 @@ def main():
             if not validate_allfiles_page(xml, config["expectAllFiles"]):
                 result["errors"].append("Settings page identity or all-files switch state is incorrect")
         (args.output / "windows.txt").write_text(windows, encoding="utf-8")
-        if args.suite in ("storage", "widgets") and not re.search(r"mCurrentFocus=.*org\.autojs\.autojs6/.*ScriptExecuteActivity", windows):
+        if args.suite in ("storage", "widgets") and not re.search(r"mCurrentFocus=.*org\.idlefish\.idlefish6/.*ScriptExecuteActivity", windows):
             result["errors"].append("Probe host Activity is not in the foreground")
         capture = subprocess.run([args.adb, "-s", args.serial, "exec-out", "screencap", "-p"], capture_output=True, timeout=20)
         if capture.returncode or not capture.stdout.startswith(b"\x89PNG\r\n\x1a\n"):

@@ -17,9 +17,9 @@
 
 ## 实施
 
-- 新增 `app/src/main/java/org/autojs/autojs/rhino/ClassFileDexer.kt`, 宿主运行时唯一的 class -> dex 入口: `isD8Available` (API 26+, 带 `@ChecksSdkIntAtLeast`), `runD8` (`D8Command.builder` + `D8.run`, 失败抛 `CompilationFailedException`; 不再经 `D8.main`, 它在失败时会 `System.exit`), `dexOutputs`, `packDexJar` (写出 `DexClassLoader` 读取的 `classes*.dex` jar, 与 dx `jarOutput` 布局相同), `convertToDexJar` (按 `isD8Available` 分派到 D8 或旧版 dx), `convertWithLegacyDx` (检查返回码与输出文件), `collectRuntimeLibraries`.
-- `org/autojs/autojs/rhino/AndroidClassLoader.kt`: `loadJarLocally` 在 API 24 / 25 直接走重打包 + 旧版 dx (不再徒劳地先试 D8), API 26+ 走 `jarToDexR8`, 失败后对 zip4j 重打包副本再试一次 D8 (`jarToDexRepacked`, 顶替原 dx 回退位); `dexJar` (`defineClass` 与重打包路径) 经 `ClassFileDexer.convertToDexJar`; `jarToDexR8(jar)` 的编译步骤共用 `ClassFileDexer.runD8`; `generateTempFile` 去掉恒为 `false` 的参数. 冻结的 classpath seam `jarToDexR8(plan)` 未动.
-- `com/stardust/autojs/rhino/AndroidClassLoader.java` (兼容加载器): `dexJar` 委托到 `ClassFileDexer.convertToDexJar`, 不再 import `com.android.dx`; 附带修复它在 7.x 上的 `NoSuchFieldError` 崩溃.
+- 新增 `app/src/main/java/com/taobao/idlefish/y/rhino/ClassFileDexer.kt`, 宿主运行时唯一的 class -> dex 入口: `isD8Available` (API 26+, 带 `@ChecksSdkIntAtLeast`), `runD8` (`D8Command.builder` + `D8.run`, 失败抛 `CompilationFailedException`; 不再经 `D8.main`, 它在失败时会 `System.exit`), `dexOutputs`, `packDexJar` (写出 `DexClassLoader` 读取的 `classes*.dex` jar, 与 dx `jarOutput` 布局相同), `convertToDexJar` (按 `isD8Available` 分派到 D8 或旧版 dx), `convertWithLegacyDx` (检查返回码与输出文件), `collectRuntimeLibraries`.
+- `com/taobao/idlefish/y/rhino/AndroidClassLoader.kt`: `loadJarLocally` 在 API 24 / 25 直接走重打包 + 旧版 dx (不再徒劳地先试 D8), API 26+ 走 `jarToDexR8`, 失败后对 zip4j 重打包副本再试一次 D8 (`jarToDexRepacked`, 顶替原 dx 回退位); `dexJar` (`defineClass` 与重打包路径) 经 `ClassFileDexer.convertToDexJar`; `jarToDexR8(jar)` 的编译步骤共用 `ClassFileDexer.runD8`; `generateTempFile` 去掉恒为 `false` 的参数. 冻结的 classpath seam `jarToDexR8(plan)` 未动.
+- `com/stardust/idlefish/rhino/AndroidClassLoader.java` (兼容加载器): `dexJar` 委托到 `ClassFileDexer.convertToDexJar`, 不再 import `com.android.dx`; 附带修复它在 7.x 上的 `NoSuchFieldError` 崩溃.
 - `app/build.gradle.kts` 只保留 `libs/com-legacy-android-dx-1_7_0.jar` (注释说明仅供 API 24 / 25 与 Q10), `git rm libs/com-android-dx-1_14.jar`.
 - JVM 单测 `ClassFileDexerTest` (4 项): 桌面 JVM 上同一个 r8 8.13.17 把 class jar 转成 `classes.dex` (magic `dex\n`, 含探针描述符), `packDexJar` 布局与覆盖 / 空列表, 坏 class 文件抛 `CompilationFailedException` 而不是退出进程.
 
@@ -33,8 +33,8 @@
 | `runtime.loadJar` Java 7 jar / 再次加载 (缓存命中) | 通过 97 ms / 9 ms | 通过 582 ms / 8 ms | 通过 328 ms / 6 ms |
 | `runtime.loadJar` Java 8 jar (lambda, 默认方法, 方法引用) | 失败, `IOException: Legacy dx failed (status 1)` (7.x 既有限制, 以前是 `FileNotFoundException`) | 通过 498 ms | 通过 210 ms |
 | `JavaAdapter`: `Callable` 对象 / `AbstractList` / `AbstractMap` + `Comparable` / `Runnable` 于 Java 线程 / 同类型再次创建 | 14 / 105 / 95 / 5 / 0 ms | 17 / 549 / 488 / 14 / 1 ms | 13 / 295 / 236 / 19 / 1 ms |
-| `defineClass` Java 7 类: `org.autojs` 加载器 / `com.stardust` 兼容加载器 | 通过 48 ms / 71 ms (P4 构建上兼容加载器崩溃) | 通过 308 / 303 ms | 通过 115 / 173 ms |
-| `defineClass` Java 8 类 (`org.autojs` 加载器) | 失败 (旧版 dx, 既有限制) | 通过 443 ms (dx 1.14 时丢类) | 通过 157 ms (dx 1.14 时丢类) |
+| `defineClass` Java 7 类: `com.taobao.idlefish.y` 加载器 / `com.stardust` 兼容加载器 | 通过 48 ms / 71 ms (P4 构建上兼容加载器崩溃) | 通过 308 / 303 ms | 通过 115 / 173 ms |
+| `defineClass` Java 8 类 (`com.taobao.idlefish.y` 加载器) | 失败 (旧版 dx, 既有限制) | 通过 443 ms (dx 1.14 时丢类) | 通过 157 ms (dx 1.14 时丢类) |
 | 兼容加载器 `loadJar` Java 7 / Java 8 jar | 通过 67 ms / 失败 (旧版 dx) | 通过 131 / 304 ms | 通过 97 / 281 ms |
 | `runtime.loadAar` | 通过 66 ms | 通过 304 ms | 通过 97 ms |
 | `runtime.loadJar` 坏 jar | `IOException: Legacy dx failed (status 1)`, 进程存活 | `CompilationFailedException: Invalid classfile header`, logcat `Failed: jarToDexR8` + `Failed: jarToDexRepacked`, 进程存活 | 同左, 进程存活 |

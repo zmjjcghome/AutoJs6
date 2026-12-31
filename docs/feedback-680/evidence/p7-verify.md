@@ -14,7 +14,7 @@ F19 的修复 (P7.2) 在 AVD_API_37.1_16K 与 G8441 上的验证. 复现与定�
 | 项 | 做法 | 结果 | 关键观察 |
 | --- | --- | --- | --- |
 | normal | 已授权, 端口空闲, 开后再关 | PASS | 开: 开关 1, 7347 由宿主监听; 关: 开关 0, 不再监听 |
-| h1 | 撤销本地网络权限并清除授权标记后点开关 | PASS | 直接弹出系统授权页 (GrantPermissionsActivity). 英文界面的文案是 "Allow AutoJs6 to find, connect to, and determine the relative position of nearby devices?", 用的是附近设备权限组的措辞, 没有出现 "本地网络"; adb 授权后服务端随即监听 |
+| h1 | 撤销本地网络权限并清除授权标记后点开关 | PASS | 直接弹出系统授权页 (GrantPermissionsActivity). 英文界面的文案是 "Allow Idlefish6 to find, connect to, and determine the relative position of nearby devices?", 用的是附近设备权限组的措辞, 没有出现 "本地网络"; adb 授权后服务端随即监听 |
 | h1-fixed | 权限被永久拒绝 (user-set + user-fixed) 后点开关 | PASS | 弹出 "服务端模式需要本地网络权限" 说明框 (截图核对文案与 "取消" / "授权" 按钮); 关闭后开关保持关闭; 管理器 "最近错误" 显示该原因及时间; 再点开关并点 "授权" 打开系统设置的应用信息页 (com.android.settings/SpaActivity); 在该处允许 (由 adb 代替) 后点开关, 开关 1, 端口宿主 |
 | h2 | `nc -l -p 7347` 占住端口后点开关 | PASS | 弹出 "端口 7347 已被占用" (常见原因 + "重试"), 不再有原始 toast; 放开端口后点 "重试", 开关 1, 端口宿主 |
 | h3 | 开局域网发现, 让 `register` 抛异常后点开关 | PASS | 开关 1, 端口宿主, 抽屉显示监听地址; 只有一条 toast "局域网发现启动失败, 服务端模式仍在监听: ..." |
@@ -42,7 +42,7 @@ F19 的修复 (P7.2) 在 AVD_API_37.1_16K 与 G8441 上的验证. 复现与定�
 同一 AVD, 69fb9c270a 加探针的修复前构建 (6640):
 
 - perm-item: 点服务端开关后无授权页, 再点抽屉 "本地网络权限" 也什么都不发生 (FAIL, 开关采样 00, 无授权页 / 对话框 / toast). 日志只有一次切换失败: RxSingleScheduler-1 上 `IllegalStateException: Method addObserver must be called on the main thread`. 第二次申请被残留登记吞掉, 不再抛异常.
-- 先点权限条目 (冷启动后不碰服务端开关, 直接点 "本地网络权限"): 弹出系统授权页, 授权后点服务端开关, 开关 1, 端口宿主. 这就是 6.8.0 用户的临时办法: 重开 AutoJs6 后先授权再开服务端模式.
+- 先点权限条目 (冷启动后不碰服务端开关, 直接点 "本地网络权限"): 弹出系统授权页, 授权后点服务端开关, 开关 1, 端口宿主. 这就是 6.8.0 用户的临时办法: 重开 Idlefish6 后先授权再开服务端模式.
 
 ## 说明与未覆盖
 

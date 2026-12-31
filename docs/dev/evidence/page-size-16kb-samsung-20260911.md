@@ -15,7 +15,7 @@
 | 验收时的 linker 兼容模式 | `bionic.linker.16kb.app_compat.enabled=false`, 写入后读回 |
 | 验收时的 PM 兼容模式 | `pm.16kb.app_compat.disabled=true`, 写入后读回 |
 | 被测包的系统兼容状态 | 宿主及 24 个插件 / Builder 应用全部 `pageSizeCompat=0` |
-| 宿主 | AutoJs6 6.8.0 / build 5279, arm64 Debug |
+| 宿主 | Idlefish6 6.8.0 / build 5279, arm64 Debug |
 | 宿主 APK SHA-256 | `1b576582db30881ab856d4f11ec79529ab6241a0d81d860911bb480aa2260777` |
 | 源码收集时宿主 HEAD | `d17d125783426f89ee446a6352551a6a7b873150` |
 

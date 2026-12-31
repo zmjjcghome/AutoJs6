@@ -10,7 +10,7 @@ node tools/ace-ci/check-ace-release-gate.mjs
 The script verifies the host-side Editor API, secure plugin loader, engine
 adapter, Native fallback, absence of the embedded ACE runtime, and the current
 cross-APK documentation boundary. Runtime-specific gates belong to the
-`AutoJs6-Plugin-Ace-Editor` repository.
+`Idlefish6-Plugin-Ace-Editor` repository.
 
 Phase 9 is the active release-candidate stabilization phase. The release device
 report for the preferred representative device is:

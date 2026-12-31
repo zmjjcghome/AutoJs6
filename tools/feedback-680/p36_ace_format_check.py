@@ -1,14 +1,14 @@
-"""feedback-680 P36.3: "Beautify code" with the Ace editor plugin inside a real AutoJs6 host, as a person starts it.
+"""feedback-680 P36.3: "Beautify code" with the Ace editor plugin inside a real Idlefish6 host, as a person starts it.
 
 Usage:
   py -3.12 -I -u tools/feedback-680/p36_ace_format_check.py SERIAL --label NAME --host-apk APK --plugin-apk APK
       [--uninstall-first] [--cases refused,python,applied,html,xml,svg] [--trigger menu|longpress] [--samples DIR]
       [--out DIR]
 
-  --host-apk APK      the AutoJs6 APK to test (a 6.8.1 debug build, or the 6.8.0 release).
+  --host-apk APK      the Idlefish6 APK to test (a 6.8.1 debug build, or the 6.8.0 release).
   --plugin-apk APK    the Ace editor plugin APK (2.51.0 with the P36 checks; html and xml need the P38 commits, svg
                       the P39 ones).
-  --uninstall-first   uninstall AutoJs6 and the plugin before installing (emulators only; the data of a newer host
+  --uninstall-first   uninstall Idlefish6 and the plugin before installing (emulators only; the data of a newer host
                       must not meet an older one).
   --samples DIR       the plugin's androidTest/assets/beautify-samples (default: the sibling plugin repository).
 
@@ -32,7 +32,7 @@ it). Only the editor's own menu and buttons are pressed; system dialogs are neve
 screen" hint is turned off with a setting instead). Emulators only. Output: DIR/<label>/<case>-before.png,
 -after-1s.png, -after.png, -logcat.txt and result.txt.
 
-zh-CN: feedback-680 P36.3 设备脚本: 在真实的 AutoJs6 宿主里用 Ace 编辑器插件 "格式化代码" (菜单 > "编辑" > "格式化代码",
+zh-CN: feedback-680 P36.3 设备脚本: 在真实的 Idlefish6 宿主里用 Ace 编辑器插件 "格式化代码" (菜单 > "编辑" > "格式化代码",
 或 --trigger longpress 长按函数按钮), 记录日志里的 "格式化失败: ..." 一行, 前后截图 (toast 在后两张之一里), 撤销按钮是否变为可用
 与编辑区是否变化. 只按编辑器自己的菜单与按钮, 不点系统对话框; 只用于模拟器.
 """
@@ -45,11 +45,11 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
-HOST = 'org.autojs.autojs6'
-PLUGIN = 'io.github.supermonster003.autojs6.plugin.ace.editor'
-EDIT_INTENT = f'{HOST}/org.autojs.autojs.external.open.EditIntentActivity'
+HOST = 'com.taobao.idlefish.y'
+PLUGIN = 'io.github.supermonster003.idlefish6.plugin.ace.editor'
+EDIT_INTENT = f'{HOST}/com.taobao.idlefish.y.external.open.EditIntentActivity'
 HERE = Path(__file__).resolve().parent
-DEFAULT_SAMPLES = HERE.parents[2] / 'AutoJs6-Plugin-Ace-Editor' / 'app' / 'src' / 'androidTest' / 'assets'
+DEFAULT_SAMPLES = HERE.parents[2] / 'Idlefish6-Plugin-Ace-Editor' / 'app' / 'src' / 'androidTest' / 'assets'
 CASES = {
     'refused': ('beautify-samples/p36-03-refused-block-after-call.js', 'js'),
     'python': ('ace-language-samples/sample.py', 'py'),

@@ -6,7 +6,7 @@ from pathlib import Path
 import run_gate as gate
 
 
-BADGING = """package: name='org.autojs.autojs6' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+BADGING = """package: name='com.taobao.idlefish.y' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
 sdkVersion:'24'
 targetSdkVersion:'37'
 uses-permission: name='android.permission.INTERNET'
@@ -15,7 +15,7 @@ application-debuggable
 native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
 """
 
-COMPAT = """  ChangeId(416031865; name=PARCEL_HARDENING; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=false})
+COMPAT = """  ChangeId(416031865; name=PARCEL_HARDENING; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=false})
   ChangeId(1; name=USE_NEW_MESSAGEQUEUE; enableSinceTargetSdk=37)
   ChangeId(2; name=LOOPER_CLEARS_THREAD_INTERRUPTED; enableSinceTargetSdk=37; packageOverrides={other.app=true})
 """
@@ -24,7 +24,7 @@ COMPAT = """  ChangeId(416031865; name=PARCEL_HARDENING; enableSinceTargetSdk=37
 class BadgingTest(unittest.TestCase):
     def test_fields_are_extracted(self):
         parsed = gate.parse_badging(BADGING)
-        self.assertEqual(parsed["package"], "org.autojs.autojs6")
+        self.assertEqual(parsed["package"], "com.taobao.idlefish.y")
         self.assertEqual((parsed["compileSdk"], parsed["targetSdk"], parsed["minSdk"]), (37, 37, 24))
         self.assertTrue(parsed["debuggable"])
         self.assertTrue(parsed["localNetworkPermission"])
@@ -41,15 +41,15 @@ class BadgingTest(unittest.TestCase):
             gate.parse_badging("not badging")
 
     def test_test_apk_without_version_and_aapt2_min_sdk_spelling(self):
-        parsed = gate.parse_badging("package: name='org.autojs.autojs6.test' versionCode='' versionName=''\nminSdkVersion:'24'\ntargetSdkVersion:'37'\napplication-debuggable\n")
-        self.assertEqual((parsed["package"], parsed["versionCode"], parsed["minSdk"], parsed["targetSdk"]), ("org.autojs.autojs6.test", None, 24, 37))
+        parsed = gate.parse_badging("package: name='com.taobao.idlefish.y.test' versionCode='' versionName=''\nminSdkVersion:'24'\ntargetSdkVersion:'37'\napplication-debuggable\n")
+        self.assertEqual((parsed["package"], parsed["versionCode"], parsed["minSdk"], parsed["targetSdk"]), ("com.taobao.idlefish.y.test", None, 24, 37))
         self.assertEqual(parsed["abis"], [])
 
     def test_abi_selection_prefers_the_matching_split_then_universal(self):
-        apks = [{"path": "a/autojs6-arm64-v8a.apk", "abis": ["arm64-v8a"]},
-                {"path": "a/autojs6-universal.apk", "abis": ["arm64-v8a", "x86_64"]}]
-        self.assertEqual(gate.pick_for_abi(apks, "arm64-v8a,armeabi-v7a")["path"], "a/autojs6-arm64-v8a.apk")
-        self.assertEqual(gate.pick_for_abi(apks, "x86_64,x86")["path"], "a/autojs6-universal.apk")
+        apks = [{"path": "a/idlefish6-arm64-v8a.apk", "abis": ["arm64-v8a"]},
+                {"path": "a/idlefish6-universal.apk", "abis": ["arm64-v8a", "x86_64"]}]
+        self.assertEqual(gate.pick_for_abi(apks, "arm64-v8a,armeabi-v7a")["path"], "a/idlefish6-arm64-v8a.apk")
+        self.assertEqual(gate.pick_for_abi(apks, "x86_64,x86")["path"], "a/idlefish6-universal.apk")
         with self.assertRaises(RuntimeError):
             gate.pick_for_abi([{"path": "a/x86.apk", "abis": ["x86"]}, {"path": "a/arm.apk", "abis": ["armeabi-v7a"]}], "x86_64")
 
@@ -63,9 +63,9 @@ class ExpectationTest(unittest.TestCase):
             gate.looper_expectations(37, 37, {"USE_NEW_MESSAGEQUEUE": True})
 
     def test_compat_overrides_are_read_for_the_host_only(self):
-        overrides = gate.compat_overrides(COMPAT, "org.autojs.autojs6", gate.LOOPER_CHANGES + ("PARCEL_HARDENING",))
+        overrides = gate.compat_overrides(COMPAT, "com.taobao.idlefish.y", gate.LOOPER_CHANGES + ("PARCEL_HARDENING",))
         self.assertEqual(overrides, {"PARCEL_HARDENING": False})
-        self.assertEqual(gate.compat_overrides(COMPAT, "org.autojs.autojs6", gate.LOOPER_CHANGES), {})
+        self.assertEqual(gate.compat_overrides(COMPAT, "com.taobao.idlefish.y", gate.LOOPER_CHANGES), {})
 
     def test_suite_selection_by_device(self):
         emulator = {"sdk": "37", "emulator": True}
@@ -84,7 +84,7 @@ class SourceListingTest(unittest.TestCase):
         self.assertTrue(all(method.startswith(gate.MEDIA_CLASS + "#") for method in media))
         self.assertEqual(len(gate.test_methods(gate.LOOPER_PLATFORM_CLASS)) + len(gate.test_methods(gate.LOOPER_SCRIPT_CLASS)), 14)
         with self.assertRaises((ValueError, OSError)):
-            gate.test_methods("org.autojs.autojs.core.media.MissingDeviceTest")
+            gate.test_methods("com.taobao.idlefish.y.core.media.MissingDeviceTest")
 
 
 class AccessibilityStateTest(unittest.TestCase):
@@ -97,7 +97,7 @@ class AccessibilityStateTest(unittest.TestCase):
 
     def test_bound_requires_the_bound_entry_not_only_the_enabled_entry(self):
         enabled = "     Bound services:{}\n     Enabled services:{{" + gate.A11Y_SERVICE + "}}\n     Crashed services:{{" + gate.A11Y_SERVICE + "}}\n"
-        bound = "     Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN]]}\n     Enabled services:{{" + gate.A11Y_SERVICE + "}}\n     Crashed services:{}\n"
+        bound = "     Bound services:{Service[label=Idlefish6, feedbackType[FEEDBACK_SPOKEN]]}\n     Enabled services:{{" + gate.A11Y_SERVICE + "}}\n     Crashed services:{}\n"
         self.assertFalse(gate.a11y_bound(self.FakeDevice(enabled)))
         self.assertTrue(gate.a11y_bound(self.FakeDevice(bound)))
         self.assertFalse(gate.a11y_bound(self.FakeDevice(bound.replace(gate.A11Y_SERVICE, "other/Service"))))

@@ -4,7 +4,7 @@ Date: 2026-10-03. Plugin baseline d2ccbe4 (build14), host baseline 1aca0452c1
 (6.8.0 / 5316). Host master 5b5841bfbf was merged cleanly as 0f9ce3ad8f before implementation.
 The original host worktree continued unrelated code-generation work during this session; that work
 was not modified or included in task commits. The Compose host changes remain in the dedicated
-AutoJs6-ComposeUi-Spike worktree on spike/compose-ui-p0.
+Idlefish6-ComposeUi-Spike worktree on spike/compose-ui-p0.
 
 ## Delivered scope
 
@@ -61,7 +61,7 @@ Device scripts go through RunIntentActivity's supported inline pre-execute sourc
 UI directive and a unique source marker. The first API33 attempt used a private-cache file path;
 existing PathChecker requires external-storage-manager access for the path route even for that file,
 so no engine started. Switching the test fixture to the public inline route avoided changing storage
-permissions or production behavior. The isolated host package is org.autojs.autojs6.compose.spike.
+permissions or production behavior. The isolated host package is com.taobao.idlefish.y.compose.spike.
 
 The seven cases verify a state/render counter, a native field with controlled Switch/button, accepted
 field removal/reinsertion and a new-lifetime edit, a 1000-row keyed list with scrolling and ID retention,
@@ -83,7 +83,7 @@ e5e7deab7d (reactive dependencies), de9d39d442 (public UI mounts and lifecycle).
 release APK is assembled with its normal application ID; device verification used the isolated debug
 host and never installed a release host over the user's application. Host app release is not minified.
 
-Final local plugin: `releases/autojs6-plugin-compose-ui-v1.0.0-b5d8a20a.apk`, version1.0.0 / build15,
+Final local plugin: `releases/idlefish6-plugin-compose-ui-v1.0.0-b5d8a20a.apk`, version1.0.0 / build15,
 2359626 bytes, CRC32 b5d8a20a, SHA-256
 fed06a9d8ce8ebc2d9e3110b8051a80d20dd1e9983975a96babba2a2453170cd.
 Its release DEX remains 7142 classes / 44715 method references; no renderer implementation changed.

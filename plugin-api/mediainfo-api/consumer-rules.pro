@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.mediainfo.api.** { *; }
--dontwarn org.autojs.plugin.mediainfo.api.**
+-keep class com.taobao.idlefish.y.plugin.mediainfo.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.mediainfo.api.**

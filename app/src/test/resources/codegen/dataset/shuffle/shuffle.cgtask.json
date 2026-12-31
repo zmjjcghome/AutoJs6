@@ -2,7 +2,7 @@
   "format": 1,
   "groupId": "manual-shuffle",
   "source": "fixture",
-  "app": "org.autojs.test.codegen.fixture",
+  "app": "com.taobao.idlefish.y.test.codegen.fixture",
   "screenFamily": "manual-list",
   "request": {"scope": "single", "attributes": ["id", "text", "desc"], "action": "click"},
   "states": [

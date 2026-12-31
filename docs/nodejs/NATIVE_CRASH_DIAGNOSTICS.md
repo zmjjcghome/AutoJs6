@@ -3,7 +3,7 @@
 Last reviewed: 2026-08-21.
 
 Node/V8/libuv and the JNI bridge are owned by the external runtime-plugin process.
-The AutoJs6 host APK has no Node native library, so retired host symbol/archive/native
+The Idlefish6 host APK has no Node native library, so retired host symbol/archive/native
 dependency Gradle tasks are not valid diagnostic steps.
 
 For a native crash collect:

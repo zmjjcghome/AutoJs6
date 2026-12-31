@@ -1,11 +1,11 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
 }
 
 android {
-    namespace = "org.autojs.plugin.xlsx.api"
+    namespace = "com.taobao.idlefish.y.plugin.xlsx.api"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {
@@ -34,9 +34,9 @@ android {
     }
 }
 
-extra["mavenArtifactId"] = "autojs6-xlsx-api"
-extra["mavenName"] = "AutoJs6 Xlsx API"
-extra["mavenDescription"] = "Contract of AutoJs6 spreadsheet plugins that read, write, fill, render, chart and view xlsx, xlsm, xls, ods, csv and tsv files for the xlsx script module."
+extra["mavenArtifactId"] = "idlefish6-xlsx-api"
+extra["mavenName"] = "Idlefish6 Xlsx API"
+extra["mavenDescription"] = "Contract of Idlefish6 spreadsheet plugins that read, write, fill, render, chart and view xlsx, xlsm, xls, ods, csv and tsv files for the xlsx script module."
 extra["mavenVersion"] = "1.1.0"
 apply(from = "../maven-central.gradle.kts")
 

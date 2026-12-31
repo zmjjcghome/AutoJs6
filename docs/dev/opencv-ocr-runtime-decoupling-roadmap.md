@@ -1,7 +1,7 @@
 # OpenCV 运行时与 OCR 插件解耦 Roadmap
 
 本文是 OpenCV 插件与 OCR 插件 (Paddle OCR / Rapid OCR) 之间 OpenCV 运行时解耦的可执行状态表.
-以 2026-10-10 的本地代码快照为起点: 宿主 `master@94406ccc08` (`VERSION_NAME=6.8.0`, `VERSION_BUILD=5328`), `AutoJs6-Plugin-OpenCV` 1.1.5 (`76a3034cfa`), Paddle OCR PP-OCRv3 1.0.5 / PP-OCRv4 1.0.4 / PP-OCRv5 1.0.4 / PP-OCRv6 1.0.4, Rapid OCR PP-OCRv3 1.0.6 / PP-OCRv6 1.0.6.
+以 2026-10-10 的本地代码快照为起点: 宿主 `master@94406ccc08` (`VERSION_NAME=6.8.0`, `VERSION_BUILD=5328`), `Idlefish6-Plugin-OpenCV` 1.1.5 (`76a3034cfa`), Paddle OCR PP-OCRv3 1.0.5 / PP-OCRv4 1.0.4 / PP-OCRv5 1.0.4 / PP-OCRv6 1.0.4, Rapid OCR PP-OCRv3 1.0.6 / PP-OCRv6 1.0.6.
 每个条目均可独立 Check 并落地, 后续会话按阶段逐步推进.
 2026-10-10 各插件仓库重写过本地历史 (去除 AGENTS.md / CLAUDE.md), 上述插件哈希已变化, 例如 OpenCV 插件 `76a3034cfa` -> `db42815f26`; 对照表位于 `D:/idea-projects/_repo-reset-backups/agents-claude-history-20261010/`.
 
@@ -9,7 +9,7 @@
 
 关联文档: [OpenCV plugin integration](opencv-plugin-integration.md), [16 KB 页大小 Roadmap](page-size-16kb-roadmap.md), OpenCV 插件仓库 `ROADMAP.md` 的 M4 (OpenCV 新变体).
 
-关联迁移记录 (2026-10-15, MCP Server 插件路线图 D41): 插件自描述工具契约 (MCP Server 插件路线图 `D:/idea-projects/AutoJs6-Plugin-MCP-Server/ROADMAP.md` 的 P12) 计划在以后把找图找色迁移为 OpenCV 插件自己声明的工具. 为此 OpenCV 插件将新增一个在自身进程运行的工具服务 (宿主经描述符传入图片, 插件用自带的 OpenCV 计算). 这是本文 D1 (OpenCV 插件只服务宿主), D8 (OpenCV 插件仓库无需改代码) 以及非目标 "OpenCV 运行时的 AIDL 进程隔离" 的有意例外, 由维护者 2026-10-15 决定; 宿主 images 模块与打包 APK 仍按本文第 2 节使用 OpenCV 插件提供的运行时, 本文已完成的条目不受影响.
+关联迁移记录 (2026-10-15, MCP Server 插件路线图 D41): 插件自描述工具契约 (MCP Server 插件路线图 `D:/idea-projects/Idlefish6-Plugin-MCP-Server/ROADMAP.md` 的 P12) 计划在以后把找图找色迁移为 OpenCV 插件自己声明的工具. 为此 OpenCV 插件将新增一个在自身进程运行的工具服务 (宿主经描述符传入图片, 插件用自带的 OpenCV 计算). 这是本文 D1 (OpenCV 插件只服务宿主), D8 (OpenCV 插件仓库无需改代码) 以及非目标 "OpenCV 运行时的 AIDL 进程隔离" 的有意例外, 由维护者 2026-10-15 决定; 宿主 images 模块与打包 APK 仍按本文第 2 节使用 OpenCV 插件提供的运行时, 本文已完成的条目不受影响.
 
 使用方式:
 
@@ -26,7 +26,7 @@
 
 | 使用方 | OpenCV 来源 | 进程 |
 | --- | --- | --- |
-| images 等模块, `org.opencv` Java API | OpenCV 插件的 `libopencv_java4.so`, 经契约校验后加载 | AutoJs6 进程 |
+| images 等模块, `org.opencv` Java API | OpenCV 插件的 `libopencv_java4.so`, 经契约校验后加载 | Idlefish6 进程 |
 | ocr 模块 -> Paddle OCR / Rapid OCR 插件 | 各插件 APK 自带的 `libopencv_java4.so` | 插件自身进程, 经 Binder 调用 |
 
 宿主应用中两者已经天然隔离. 耦合集中在构建期来源链与打包 APK 两处:
@@ -47,7 +47,7 @@
 
 ## 2. 目标运行模型
 
-宿主应用: 保持不变. images 在 AutoJs6 进程中使用 OpenCV 插件的 OpenCV; ocr 经 Binder 调用 OCR 插件进程, OCR 插件使用自带的任意 OpenCV 版本. 两者版本不同也互不影响.
+宿主应用: 保持不变. images 在 Idlefish6 进程中使用 OpenCV 插件的 OpenCV; ocr 经 Binder 调用 OCR 插件进程, OCR 插件使用自带的任意 OpenCV 版本. 两者版本不同也互不影响.
 
 打包 APK: 只有一个进程和一个原生库目录. 解耦后同一进程内存在两份互不可见的 OpenCV:
 
@@ -78,10 +78,10 @@
 | D4 | 私有 OpenCV 禁用 OpenMP | 见第 2 节条件 4. |
 | D5 | `libc++_shared.so` 唯一且不旧于任何组件 | 见第 2 节条件 5; 打包器按 NDK 版本选择, 不再先到先得. |
 | D6 | Paddle OCR v4-v6 可在插件进程内保留 Java API 用法 | 这些插件在自身进程中运行, 可继续通过 `org.opencv` Java API 使用自带 OpenCV. 只要它们的 OpenCV 不进入打包 APK (附录 A Q2), 就与 OpenCV 插件无关. |
-| D7 | 来源记录不再引用 OpenCV 插件 | OCR 仓库的来源清单直接记录 OpenCV 上游标签与提交, NDK 版本, 构建选项与逐 ABI 哈希. 历史更新日志中 "来源: AutoJs6-Plugin-OpenCV" 等条目作为历史事实保留. |
+| D7 | 来源记录不再引用 OpenCV 插件 | OCR 仓库的来源清单直接记录 OpenCV 上游标签与提交, NDK 版本, 构建选项与逐 ABI 哈希. 历史更新日志中 "来源: Idlefish6-Plugin-OpenCV" 等条目作为历史事实保留. |
 | D8 | OpenCV 插件仓库无需改代码 | 本 Roadmap 不修改 OpenCV 插件的发现契约, 原生库或发布流程. |
 | D9 | 旧版 OCR 插件按字节比对 (附录 A Q1 -> a) | 未解耦的旧版 OCR 插件与 OpenCV 同时勾选时, 两份 `libopencv_java4.so` 字节相同则只保留一份; 内容不同则终止打包, 错误信息列出两个来源并提示升级 OCR 插件. 由 P1.1 的通用同名冲突检测实现. |
-| D10 | 打包 APK 不支持 Paddle OCR v4-v6 (附录 A Q2 -> a) | 打包器的 Paddle OCR 只接受 v3 插件, 不再复制 v4-v6 的模型, ONNX Runtime 与 OpenCV. 只装有 v4-v6 时给出可操作的错误. v4-v6 继续在宿主应用中经 Binder 使用 (D6). (2026-10-30 加注: PP-OCRv3 插件 2.0.0 改为 ONNX Runtime 流水线, 打包目录的 Paddle OCR 改为两个 v3 变体, ONNX Runtime 版 `v3` 优先, Paddle Lite 版 `v3-paddle-lite` 其次; 打包 ONNX Runtime 版时一并带入 OpenCV 插件的运行时. v4-v6 仍不打包, 错误文案不变. 见 AutoJs6-Plugin-Paddle-OCR-PP-OCRv3 ROADMAP D8 / D21) |
+| D10 | 打包 APK 不支持 Paddle OCR v4-v6 (附录 A Q2 -> a) | 打包器的 Paddle OCR 只接受 v3 插件, 不再复制 v4-v6 的模型, ONNX Runtime 与 OpenCV. 只装有 v4-v6 时给出可操作的错误. v4-v6 继续在宿主应用中经 Binder 使用 (D6). (2026-10-30 加注: PP-OCRv3 插件 2.0.0 改为 ONNX Runtime 流水线, 打包目录的 Paddle OCR 改为两个 v3 变体, ONNX Runtime 版 `v3` 优先, Paddle Lite 版 `v3-paddle-lite` 其次; 打包 ONNX Runtime 版时一并带入 OpenCV 插件的运行时. v4-v6 仍不打包, 错误文案不变. 见 Idlefish6-Plugin-Paddle-OCR-PP-OCRv3 ROADMAP D8 / D21) |
 | D11 | 私有 OpenCV 取自官方 SDK 静态库 (附录 A Q3 -> a) | OCR 引擎库静态链接 OpenCV 官方 Android SDK 发布包中的静态库 (TBB 并行后端, 无 OpenMP 引用). 各 OCR 仓库自带下载与 SHA-256 校验步骤, 来源清单记录上游版本, 下载地址与哈希. |
 | D12 | 不新增私有 OpenCV 声明 (附录 A Q4 -> 按产物判断) | 打包器直接依据插件 APK 的实际内容区分新旧插件: 是否携带 `libopencv_java4.so`, 引擎库是否 NEEDED 它. 插件端无需新增 meta-data 或 capability. |
 
@@ -137,7 +137,7 @@
 - [x] P3.2 Paddle OCR PP-OCRv3: 为 `libNative.so` 增加 `-Wl,--exclude-libs,ALL` 与版本脚本, 使导出的 `cv::` 符号从 1034 降为 0. 插件 Java 代码不使用 `org.opencv` (2026-10-10 检索为空), 因此在 P2.1 落地后停止携带 `libopencv_java4.so` 与 OpenCV AAR 依赖. (证据: `4efab64`, 两个 ABI 的导出 `cv::` 符号均为 0)
 - [x] P3.3 Paddle OCR PP-OCRv4 / v5 / v6: 保留插件进程内的 Java API 用法 (D6), 按附录 A Q2 的结论决定是否需要打包支持. 若需要, 把预处理与后处理中的 OpenCV 调用下沉到私有原生库, 去除打包路径上的 `org.opencv` 依赖. (结论: D10 不支持打包, 无需下沉, 运行时代码不变)
 - [x] P3.4 六个 OCR 仓库的来源清单改为直接记录 OpenCV 上游 (D7), 各自保留可复现的构建脚本 (存放位置见附录 A Q3), 并更新 Rapid OCR `docs/16kb.md` 等文档中的供体描述. (证据: Rapid v3 / v6 与 Paddle v3 的 `libs/opencv-android-sdk-4.8.0.provenance.json` 与 `tools/opencv/opencv_sdk_provenance.py`; Paddle v4-v6 的 `libs/org-opencv-4_8_0/opencv-4.8.0.provenance.json`, `tools/opencv/opencv_java_aar.py` 与 `tools/opencv/build_opencv_java.ps1`)
-- [x] P3.5 各 OCR 插件声明私有 OpenCV (附录 A Q4), 提升版本并同步 10 种语言的更新日志. (结论: D12 不新增声明. Rapid v3 / v6 归入未发布的 1.0.6, Paddle v3 升至 1.0.6 并提示打包需 AutoJs6 6.8.0; Paddle v4-v6 运行时未变, 不升版本)
+- [x] P3.5 各 OCR 插件声明私有 OpenCV (附录 A Q4), 提升版本并同步 10 种语言的更新日志. (结论: D12 不新增声明. Rapid v3 / v6 归入未发布的 1.0.6, Paddle v3 升至 1.0.6 并提示打包需 Idlefish6 6.8.0; Paddle v4-v6 运行时未变, 不升版本)
 - [x] P3.6 宿主退役 `tools/16kb/refresh_paddle_opencv.py` 与 `tools/16kb/refresh_rapid_opencv.py` (C2), 其职责迁入各 OCR 仓库; `tools/16kb/refresh_libcxx.py` 保留 (D5). (证据: 宿主 `6733cbf4be`)
 
 验收: 任一 OCR 仓库更换 OpenCV 版本时, 不需要 OpenCV 插件仓库或宿主契约的任何改动; 反之亦然.

@@ -1,4 +1,4 @@
-# AutoJs6 布局分析 "生成代码" 模型辅助生成 Roadmap
+# Idlefish6 布局分析 "生成代码" 模型辅助生成 Roadmap
 
 本文是布局分析 "生成代码" 对话框 (`CodeGenerateDialog`) 改造为 "模型辅助候选构造 + 计划验证 + 综合排序" 的可执行状态表.
 以 2026-10-03 的本地代码快照 (`master@2082edef14`, `VERSION_NAME=6.8.0`, `VERSION_BUILD=5315`) 为起点,
@@ -18,7 +18,7 @@
 
 2026-10-09 相对定位族 (E1): 维护者选定方案 2 并要求更好的通用性 (列表项常需借邻近控件的 text / desc / id 的唯一性反向确定自身). 新增计划族 `SELF_RELATIVE` (D22): IR 增加 `PlanStep.Sibling` / `PlanStep.Match`, 验证器以一次整窗匹配加先序区间判断实现, 经典 / Flow 渲染为 `filter` + `compass` + `findOne`, 规则搜索新增关系枚举 (各级祖先与两侧兄弟, 最近 8 个内容节点), 规则排序族代价 60 (介于锚点内查找与锚点路径之间) 并按关系保留数计首项惩罚, 理由文字与对话框字符串 (11 种语言) 同步. 候选特征升为 schema 2 (75 列), 宿主兼容 schema 1 模型包 (按列名投影, 遇新族报告不可用并回退规则). 构造语法与策略特征保持冻结 (五族), 新族暂由规则搜索独占. 第二个真实任务组 (FastHub 动态列表, 两条同文本描述仅标题不同) 已标注. 用新规则搜索重跑 `RealGroupDiagnosticsTask`: Aurora 组规则候选 18 -> 39 个 (相对族 21 个), 5 个候选同时在 s1 与 s2 存活且全为相对族, 规则流水线首选变为 `id("img_icon")` + 罗盘 `p2` 子树含 `text("Google")` 的相对方案 (存活 2/2, 此前 0/2); FastHub 组规则候选 133 个 (相对族 87 个), 69 个全存活, 首选为 id 自身的首个匹配 (存活 2/2). schema 1 的 tiny 与重训排序器在两组上均按设计报告 `INCOMPATIBLE_FEATURES`, 在训练出 schema 2 排序器前规则流水线是唯一排序. codegen / codegen UI / inspector / automator 四个包 931 项 JVM 测试通过 (18 项为需环境变量的离线任务), Python 工具 158 项通过. 用新生成器把 cg-ds-2026.10-1 按 schema 2 重新导出到独立目录 (不覆盖冻结协议绑定的 schema 1 产物): 2,688 组候选 133,704 -> 230,688 (相对族 104,592 个, 均值存活 0.342), 候选上限均值 96.17% -> 96.47%, 16 组上限提高且全部只由相对族达到 (list 7, settings 4, grid 2, dialog / no-id / tabs 各 1), 0 组降低; 规则流水线的首选在 2,688 组上逐组不变 (首选存活均值 70.05% 不变). 以该导出训练 schema 2 的 16 棵树排序器 (YetiRank, 验证族早停, Python 对 Kotlin 一致性 4,976 条候选最大差 1.36e-8), 只作真实任务组的阅读证据, 未在留出集上评估. 该排序器在两组真实任务上: Aurora 组首选仍是 `className("android.widget.ImageView").depth(14).findOnce(3)` (存活 1/2, 相对方案未进前三), FastHub 组首选 text 自身 (存活 2/2); 即受控夹具上训练的排序器低估相对族 (夹具上相对候选均值存活 0.342 且从不单独抬高首选), 规则流水线在列表场景反而更稳, 这正是方向 (a) 需要真实任务组训练数据的直接证据. Python 工具 (`dataset/split.py`, `train/data.py`, `package/build_package.py`) 已接受 schema 2; 构造语法仍为五族, 其相对族扩展留待下一轮构造实验.
 
-2026-10-15 真实应用采集工具补充 (P2.5/Q8, E1/E3): 增加中文桌面采集助手 `tools/codegen-model/collect-real.cmd`, 通过 ADB 与现有 AutoJs6 捕获实现按需采集指定应用, 提供节点搜索/布局示意/邻近文字核对、跨状态推荐后显式确认、草稿恢复、重复布局与目标数量校验及 format 1 任务导出. 进度检查兼容既有真实任务, 按 >= 30 应用、每应用 >= 5 组、每组 >= 3 个不同状态统计; 原始数据、标注与临时文件均限制在本机 CODEGEN_PRIVATE_DIR, 手机原始布局仅在应用目录暂存并在传回后清理. Sony XQ-DQ72 (QV770340J7, API 33) 系统设置页面 136 节点实际采集/传输/草稿保存/临时目录清理通过; 182 项 Python 回归中 181 通过, 1 项 Windows 符号链接权限条件跳过, 含实际训练集成与桌面流程测试. 联调样本不计入 Q8 正式数据, 不将工具完成等同于 150 组采集完成, 未运行留出集或模型评估. [中文采集指南](../../tools/codegen-model/capture/REAL-COLLECTION.md).
+2026-10-15 真实应用采集工具补充 (P2.5/Q8, E1/E3): 增加中文桌面采集助手 `tools/codegen-model/collect-real.cmd`, 通过 ADB 与现有 Idlefish6 捕获实现按需采集指定应用, 提供节点搜索/布局示意/邻近文字核对、跨状态推荐后显式确认、草稿恢复、重复布局与目标数量校验及 format 1 任务导出. 进度检查兼容既有真实任务, 按 >= 30 应用、每应用 >= 5 组、每组 >= 3 个不同状态统计; 原始数据、标注与临时文件均限制在本机 CODEGEN_PRIVATE_DIR, 手机原始布局仅在应用目录暂存并在传回后清理. Sony XQ-DQ72 (QV770340J7, API 33) 系统设置页面 136 节点实际采集/传输/草稿保存/临时目录清理通过; 182 项 Python 回归中 181 通过, 1 项 Windows 符号链接权限条件跳过, 含实际训练集成与桌面流程测试. 联调样本不计入 Q8 正式数据, 不将工具完成等同于 150 组采集完成, 未运行留出集或模型评估. [中文采集指南](../../tools/codegen-model/capture/REAL-COLLECTION.md).
 
 2026-10-15 真实任务组第二批诊断 (P2.5/Q8, E1): 维护者用采集助手在 QV770340J7 上新增 7 个任务组, 均为单个目标, 期望动作 none, 各有 3 个已确认状态: Google Play 5 组 (设置页认证状态文字, 可更新列表某行的 Update 按钮, 应用管理列表某应用的复选框, Play Points 横向卡片中某游戏的剩余天数文字, "继续玩" 横向列表中某游戏的 Play 按钮), TrainNote 2 组 (动作列表与历史记录列表中的条目). 变化包括展开条目, 删除行, 改变排序, 勾选, 横向滚动, 搜索, 出现同文本干扰项, 目标仅部分可见或移出屏幕 (仍在树中). 累计 4 个应用 9 组, 1 个应用达到 5 组. `RealGroupDiagnosticsTask` 对 9 组 (`diagnostics/real-4` 与 `real-5`, 后者以 `ranker-v2-1` 作重训排序器): 规则搜索候选上限 9/9 (每组都有候选在全部后续状态存活), 规则流水线首选全存活 7/9, 前三含全存活候选 8/9; 冻结最佳构造策略 (五族语法) 的候选上限仅 4/9; schema 1 的 tiny 与冻结重训排序器因 9 组都含相对族候选而全部报告 `INCOMPATIBLE_FEATURES`; 夹具训练的 schema 2 排序器首选全存活 4/9, 在 3 组劣于规则 (Aurora, TrainNote 历史记录, Play 可更新列表), 其余持平, 无一组优于规则. 构造搜索以 800 ms 时限截断, 两次运行的构造候选数略有差异 (如 FastHub 9 对 6), 不影响上述结论. 规则流水线的两类失败: (1) Play Points 组目标文字 "Ends in 7 days" 在捕获状态唯一, 首选自身文字, s4 中另一卡片出现同文本后选错; 3 个全存活候选都以游戏标题为内容条件, 均不在前五. 单个捕获状态无法揭示此类模板化状态文字会重复, 需要学习排序器从真实数据中获得先验. (2) "继续玩" 组首选为相对方案 `desc("Play")` + 罗盘 `p2s<1` 子树含 `desc("Play")`: 内容条件与入口内容相同且在捕获中有 2 个匹配, 关系只保留 1 个入口因而未触发首项惩罚, 实质等同 "第二张卡片", 横向滚动后存活 0/2; 以游戏名描述为内容的全存活方案排第 3, 4 名, 因描述含 "Last played N weeks ago" 被计动态内容代价. 即规则搜索与规则排序未检查相对内容条件自身的区分度, 且选择器词汇没有前缀 / 包含匹配, 无法只取多行描述的稳定首行. 待维护者决定: 是否在新的 P1 契约版本中 (a) 对捕获中不唯一或与入口相同的相对内容条件剔除或加代价, (b) 为多行 text / desc 增加首行前缀条件; 两者都改变规则基线与候选空间, 会重开数据导出与冻结协议. 留出集保持未开启, 真实任务组仍只用于 real-test (Q6 未变).
 
@@ -49,7 +49,7 @@ D1-D6 来自 2026-10-03 的需求原文, 为硬性要求; D7 按维护者 2026-1
 
 | 编号 | 决策 | 含义 |
 | --- | --- | --- |
-| D1 | 模型不进宿主 APK | 训练好的模型发布到 `AutoJs6-Shared-Assets` 仓库的新资产族 `codegen-models/` (独立目录, manifest, tag 前缀, 工作流, 签名密钥, 与 `ace-fonts/` 同构). 宿主只内置: 目录公钥, 引导目录 (bootstrap catalog, 数 KB), 推理解释器与管理代码. 宿主 universal APK 增量 <= 256 KiB, 以 `tools/size/apk_size_report.py` 记录. |
+| D1 | 模型不进宿主 APK | 训练好的模型发布到 `Idlefish6-Shared-Assets` 仓库的新资产族 `codegen-models/` (独立目录, manifest, tag 前缀, 工作流, 签名密钥, 与 `ace-fonts/` 同构). 宿主只内置: 目录公钥, 引导目录 (bootstrap catalog, 数 KB), 推理解释器与管理代码. 宿主 universal APK 增量 <= 256 KiB, 以 `tools/size/apk_size_report.py` 记录. |
 | D2 | 模型规模 | 目标 1-5 MiB 的专用模型包 (构造与排序组件合计, 待原型验证); 硬上限 100 MiB, 且单个发布文件必须 < 100 MiB (GitHub 单文件限制); 推理常驻内存 <= 32 MiB. |
 | D3 | 对话框新增 "使用模型辅助生成" 复选框, 默认开启 | 位于 "生成代码" 对话框的选项区 (文案可调, 见 Q1; 是否跨会话记忆见 Q2). 关闭时完全走规则排序 (P1), 不触网, 不加载模型. |
 | D4 | 按需下载, 显示进度, 可取消 | 只在用户点击 "生成" 且开关开启, 本机没有可用模型时提示下载: 显示模型名, 版本, 大小, 来源; 下载对话框显示进度条与 "已下载 / 总大小", 可取消. 取消或失败不阻塞本次生成: 提供 "使用规则生成". 下载完成后自动继续本次生成. |
@@ -73,7 +73,7 @@ D1-D6 来自 2026-10-03 的需求原文, 为硬性要求; D7 按维护者 2026-1
 | D22 | 相对定位族 `SELF_RELATIVE` 与特征 schema 2 (2026-10-09 维护者决定) | 入口选择器可匹配多个节点, 以至多 4 步罗盘关系 (向上 / 子节点序号 / 兄弟偏移) 到达邻近节点, 其子树须含嵌套选择器 (text / desc / id 等) 的匹配, 借此通过邻近控件的内容反向确定目标; 规则搜索按 "各级祖先 + 目标及祖先的兄弟" 枚举关系, 内容取目标分支之外最近的节点. 渲染为 `S.filter(w => { let r = w.compass("c"); return r !== null && r.findOne(T) !== null; }).findOnce()`. 候选特征升为 `featureSchemaVersion = 2` (75 列: 六族独热, `relative_*` 选择器组, `relative_match_count` / `relative_match_ratio`); 宿主仍可加载 schema 1 的模型包并按列名投影, 但遇到含该族的候选组时报告 `INCOMPATIBLE_FEATURES` 回退规则排序. 构造语法与 87 维构造特征暂不含该族 (保持冻结策略可加载), 待后续轮次扩展. |
 | D23 | 相对内容须具区分度 (2026-10-15 维护者决定, 方案 (a)) | 嵌套选择器若同时匹配目标本身 (如与入口内容相同), 向上关系恒成立, 兄弟关系只表达 "旁边有同类邻居", 规则搜索在生成与精简时都不再使用这类内容 (原 "至少保留一个条件" 是其特例). 验证器记录嵌套选择器在整个捕获中的匹配数 (`relativeContentMatchCount`); 单目标相对计划的顺序依赖数取 "关系保留的入口数" 与 "内容匹配数" 的较大者, 规则排序据此计首项代价 (64 + 数量 - 1), 理由文字同样提示 "依赖匹配顺序". 该事实暂不进入候选特征 (schema 仍为 2), 学习排序器看不到它. 修改了规则基线与候选空间, 此前冻结协议绑定的导出产物不重写, 新导出写入独立目录. |
 | D24 | 多行文本的首行前缀条件 (2026-10-15 维护者决定, 方案 (b)) | 节点的 text / desc 含换行且首行之后还有内容时, 候选搜索在精确值之外再提供 `textStartsWith` / `descStartsWith`, 值为首行并包含换行符 (`"Google\n"` 不会匹配 `"Google Drive\n"`), 用于目标, 锚点与相对内容; 首行为空白时不提供, 同一选择器不同时含精确值与其前缀. 后续行常含大小, 数量或相对时间. 规则代价 desc 4 < descStartsWith 5 < text 6 < textStartsWith 7, 前缀不计为结构条件; 精确值含数字时计动态代价 (+32), 稳定的首行前缀因而胜出, 精确值稳定时仍优先精确值. 特征按 `text*` / `desc*` 归类, schema 2 的名称与编码不变, 但学习排序器无法区分前缀与精确值. 冻结的构造语法仍只用精确值. |
-| D25 | 真实任务组按应用划分 real-train / real-test (2026-10-15 维护者决定, Q6) | 每个应用按 `sha256("autojs6.codegen.real-app-split.v1\0" + 包名)` 前 64 位 (作为 2^64 的分数) 是否小于 0.5 分到 real-test, 否则 real-train; 逐个应用独立判定, 新增应用不会改变已有应用的归属, 因而 real-test 的应用不可能曾用于训练. real-train 与受控 train 一起参与拟合, 早停仍只用受控 valid, real-test 只用于评估. 模型只学数值特征, 模型包不含界面文字或布局; 模型卡只写聚合计数 ("其中 N 组来自 M 个 real-train 应用"). 含真实任务的数据集, 训练输出与报告仍须在 `CODEGEN_PRIVATE_DIR` 内. D25 之前写成的 manifest 没有 real-train 项, 读取时按空处理, 已冻结协议绑定的产物不受影响. G2 的 real-test 组数门槛不变. |
+| D25 | 真实任务组按应用划分 real-train / real-test (2026-10-15 维护者决定, Q6) | 每个应用按 `sha256("idlefish6.codegen.real-app-split.v1\0" + 包名)` 前 64 位 (作为 2^64 的分数) 是否小于 0.5 分到 real-test, 否则 real-train; 逐个应用独立判定, 新增应用不会改变已有应用的归属, 因而 real-test 的应用不可能曾用于训练. real-train 与受控 train 一起参与拟合, 早停仍只用受控 valid, real-test 只用于评估. 模型只学数值特征, 模型包不含界面文字或布局; 模型卡只写聚合计数 ("其中 N 组来自 M 个 real-train 应用"). 含真实任务的数据集, 训练输出与报告仍须在 `CODEGEN_PRIVATE_DIR` 内. D25 之前写成的 manifest 没有 real-train 项, 读取时按空处理, 已冻结协议绑定的产物不受影响. G2 的 real-test 组数门槛不变. |
 
 ---
 
@@ -81,15 +81,15 @@ D1-D6 来自 2026-10-03 的需求原文, 为硬性要求; D7 按维护者 2026-1
 
 范围内:
 
-- `app/src/main/java/org/autojs/autojs/ui/floating/CodeGenerateDialog.java` (选项, 请求组装, 结果对话框) 与 `ui/floating/LayoutFloatyWindow.kt` 的入口
+- `app/src/main/java/com/taobao/idlefish/y/ui/floating/CodeGenerateDialog.java` (选项, 请求组装, 结果对话框) 与 `ui/floating/LayoutFloatyWindow.kt` 的入口
 - 新增引擎包 `core/accessibility/codegen/**` (请求, 计划 IR, 候选搜索, 验证, 规则排序, 渲染, 特征), `codegen/model/**` (模型包与推理), `codegen/store/**` (目录, 下载, 导入, 存储, 重复检测, 更新)
 - 新增界面 `ui/floating/codegen/**` (悬浮窗内的下载提示 / 进度 / 版本对比 / 结果对话框), `ui/settings/codegen/**` (设置中的模型管理页)
-- 删除 `app/src/main/java/org/autojs/autojs/codegeneration/**` (P1.8) 及其测试 `FlowCodeStyleTest`
+- 删除 `app/src/main/java/com/taobao/idlefish/y/codegeneration/**` (P1.8) 及其测试 `FlowCodeStyleTest`
 - `core/automator/filter/StringMatcher.kt` 的字符串字面量转义 (P0.3, 修复 `Selector.toString()`)
 - 新增 `test-apps/codegen-fixture` (数据采集用的受控应用), `tools/codegen-model/**` (采集, 标注, 训练, 导出)
-- `AutoJs6-Shared-Assets` 仓库的新资产族 `codegen-models/` 与 `tools/codegen-model-distribution/`, 工作流 `publish-codegen-models.yml`
+- `Idlefish6-Shared-Assets` 仓库的新资产族 `codegen-models/` 与 `tools/codegen-model-distribution/`, 工作流 `publish-codegen-models.yml`
 - 资源: 11 个 `strings.xml`, `strings_donottranslate.xml` 偏好键, `res/raw/codegen_model_catalog_v1.json` 与 `codegen_model_catalog_public_key_v1.der`
-- 单测 `app/src/test/java/org/autojs/autojs/core/accessibility/codegen/**`
+- 单测 `app/src/test/java/com/taobao/idlefish/y/core/accessibility/codegen/**`
 
 非目标 (本 Roadmap 不处理):
 
@@ -124,7 +124,7 @@ D1-D6 来自 2026-10-03 的需求原文, 为硬性要求; D7 按维护者 2026-1
 | F14 | 可复用的脚本 API: `UiSelector.findOnce(i)` / `exists` / `untilFindOne` / `untilFind` / `findOne(timeout)`, `UiObject.parent(i)` / `child(i)` / `findOne(selector)`, `UiObjectCollection.clickEach` / `setTextEach` / `scrollForwardEach` 等; Flow 的 `waitAsync` / `waitThenClick` / `waitThenLongClick`, 默认超时 10 s | `UiSelector.kt:84, 113, 224, 242, 253`, `UiObject.kt:118, 123, 194`, `UiObjectCollection.kt:120-137`, `Flow.kt:136, 176, 184`, `FlowArguments.kt:53` |
 | F15 | 可复用的树与快照: `InspectorNode` (设备侧 `UiNode`, `id()` 为 `fullId`), `UiSelector.searchIn` (泛型搜索), `NodeInfoSnapshot` (全部字段带默认值, Gson 可在 JVM 读) 与 `.layout.json` 信封, `FakeUiNode` 测试 DSL, JVM 测试可用 Rhino `Parser` | `UiSelector.kt:298`, `NodeInfoSnapshot.kt:15-53`, `LayoutSnapshotFiles.kt:20-23, 47, 68`, `app/src/test/.../FakeUiNode.kt:23` |
 | F16 | 可复用的分发栈 (Ace 字体): 签名校验 `EcdsaP256CatalogSignatureVerifier`, 下载源 `OkHttpFontDownloadSource`, 事件 `Progress(bytesDownloaded, totalBytes)` / `Cancelled`, `FontDownloadSubscription.cancel()`, 文件校验, `noBackupFilesDir` 存储, 内置引导目录与公钥 (`res/raw/ace_font_catalog_*`), 及其 5 个 JVM 测试 | `ui/edit/editor/ace/font/*.kt`, `FontDownloader.kt:93-118`, `AceEditorFontManager.kt:104-109, 487-488` |
-| F17 | Shared-Assets 仓库只有 `ace-fonts/` 一个资产族; README 要求新资产族各自的目录 / manifest / tag 前缀 / 工作流 / 完整性策略 / 签名密钥, 不用 Git LFS, Release 资产内容寻址且不可替换. 宿主没有任何 ML 依赖, `test-apps/` 只有插件一致性应用 | `AutoJs6-Shared-Assets/README.md:9-14, 22-28, 46-66`, `gradle/libs.versions.toml`, `settings.gradle.kts:140-158` |
+| F17 | Shared-Assets 仓库只有 `ace-fonts/` 一个资产族; README 要求新资产族各自的目录 / manifest / tag 前缀 / 工作流 / 完整性策略 / 签名密钥, 不用 Git LFS, Release 资产内容寻址且不可替换. 宿主没有任何 ML 依赖, `test-apps/` 只有插件一致性应用 | `Idlefish6-Shared-Assets/README.md:9-14, 22-28, 46-66`, `gradle/libs.versions.toml`, `settings.gradle.kts:140-158` |
 | F18 | Flow 风格的长按输出全局 `waitThenLongClick(sel).sync()`, 但该函数只注册在 `flow` 对象上 (全局只有 `waitAsync` / `waitThenClick` / `waitForStable*` 等), 运行时抛 `ReferenceError`; `FlowCodeStyleTest` 断言的正是这一错误形式 | `CodeStyle.kt:34`, `Flow.kt:96-107` (`globalAssignmentFunctions`), `FlowCodeStyleTest.kt:17` |
 
 ---
@@ -132,7 +132,7 @@ D1-D6 来自 2026-10-03 的需求原文, 为硬性要求; D7 按维护者 2026-1
 ## 4. 阶段总览
 
 依赖关系: P0 -> P1 -> {P2 -> P3 -> P4} 与 {P5 -> P6} 两线并行 -> P7 -> P8. P1 完成即可单独发布 (规则排序, 不含模型); P6 只依赖 P4.2 的包读取器, 可先用 P4.4 的测试包联调.
-以下路径省略前缀 `app/src/main/java/org/autojs/autojs/`, 引擎包 `core/accessibility/codegen/` 简写为 `codegen/`.
+以下路径省略前缀 `app/src/main/java/com/taobao/idlefish/y/`, 引擎包 `core/accessibility/codegen/` 简写为 `codegen/`.
 
 ### P0 引擎基座 (JVM, 无界面)
 
@@ -140,11 +140,11 @@ D1-D6 来自 2026-10-03 的需求原文, 为硬性要求; D7 按维护者 2026-1
 - [x] P0.2 `SnapshotNode` (`codegen/SnapshotNode.kt`): 直接包装 `NodeInfoSnapshot` 实现 `UiNode<SnapshotNode>` (D11), `id()` 返回 `fullId` (与 `InspectorNode` 一致, F10), 父指针在构造时建立, `performAction` 恒为 `false`; `SnapshotNode.load(file)` 读取 `.layout.json` 信封 (Gson, 与 `LayoutSnapshotFiles` 同一结构). 测试夹具 `app/src/test/resources/codegen/`: `login.layout.json` (无 id 的输入框与按钮), `list-duplicates.layout.json` (20 行列表, 每行文本 "删除" 重复, 行内 id 相同), `cross-package-id.layout.json` (两个包各有 `id/title`), 均为手写小树 (<= 200 节点); 5,000 节点的大树由测试代码生成, 不入库. 单测: `SnapshotNodeTest` (加载, 父子一致, `fullId`, 先序遍历顺序与 `InspectorNodes.preOrder` 相同). 证据 (E1, 2026-10-03): SnapshotNodeTest 6 项通过; 3 个夹具分别为 4 / 61 / 3 节点, 另验证 5,000 层树的迭代构造, 负索引, 父子对象身份与跨包完整 id.
 - [x] P0.3 共享 JS 字符串字面量转义 (修复 F7): 把 `SelectorExport.quote` (`core/accessibility/inspector/SelectorExport.kt:76`, 已转义 `\\` `"` `\n` `\r` `\t`) 移到 `core/automator/filter/JsLiteral.kt` 的 `JsLiteral.quote(s)`, 补充 `\u2028` / `\u2029` 与其他控制字符 (`\u00XX`), `StringMatcher.kt:81` 与 `SelectorExport` 都改用它. 往返单测 `JsLiteralTest`: 含 `"` / `\` / 换行 / 制表 / `\u2028` / emoji 的文本, 生成 `text(...)` 后经 `SelectorCallParser.parse` 解析, 再在 `FakeUiNode` 树上匹配到原节点; 另以 Rhino `Parser` 解析无语法错误. 这是用户可见的修复 ("复制为选择器" 与脚本中 `Selector.toString()`): changelog fix 1 条 x 10 语言. 证据 (E1, 2026-10-03): JsLiteralTest 4 项通过, 含全部 C0/C1 控制字符, 两类 Unicode 行分隔符, emoji, 注入形态文本与正则反斜杠; Rhino 解析/求值及 inspector/filter 回归通过; 10 语言 JSON 与 22 个生成 Markdown 一致性校验通过.
 - [x] P0.4 `LocatePlan` IR (`codegen/plan/LocatePlan.kt`): `SelectorSpec` (有序条件列表 `Condition(attr, value)`, 只含注册表已有的选择器名), `PlanStep` (`Index(i)` 即 `findOnce(i)`, 负数自末尾计; `Up(n)` 即 `parent(n)`; `Child(i)` 即 `child(i)`, 负数自末尾计; `Search(spec)` 即锚点子树内 `findOne(spec)`, 含锚点自身), `cardinality` (`ONE` / `ALL`), `receiver` (`Self` / `Up(n)`), `family` (`SELF` / `SELF_INDEX` / `ANCHOR_PATH` / `ANCHOR_SEARCH` / `CONTAINER_ITEMS`, 定义见附录 E.1). 提供稳定的 `planKey` (去重与日志用) 与 `SelectorText.render(spec)` (唯一的选择器文本出口, 使用 `JsLiteral.quote`). 单测 `LocatePlanTest`: `planKey` 稳定且区分步骤顺序, `SelectorText` 对每种条件名的输出与 `SelectorCallParser` 往返一致. 证据 (E1, 2026-10-03): LocatePlanTest 7 项通过; 五族形状与基数检查, 不可变条件/步骤, v1 长度前缀 planKey, 单字面量注册条件的解析往返与 Rhino 语法检查. IR 只接收 String/Boolean/Int, 排除 algorithm/currentApp 以保持节点谓词与既定搜索语义.
-- [x] P0.5 编译 (`:app:compileAppDebugKotlin`) 与单测 (`:app:testAppDebugUnitTest --tests "org.autojs.autojs.core.accessibility.codegen.*"` 及 `JsLiteralTest`, `inspector.*` 回归) 通过; P0.3 单独一个提交 (含 changelog), 其余每个子条目一个提交. 除 P0.3 外无用户可见变化. 证据 (E1, 2026-10-03): 联合编译与 121 项 JVM 测试通过 (29 项新增, 0 失败/错误); 10 语言日志源与生成文件一致, git diff --check 通过. 详细记录如下.
+- [x] P0.5 编译 (`:app:compileAppDebugKotlin`) 与单测 (`:app:testAppDebugUnitTest --tests "com.taobao.idlefish.y.core.accessibility.codegen.*"` 及 `JsLiteralTest`, `inspector.*` 回归) 通过; P0.3 单独一个提交 (含 changelog), 其余每个子条目一个提交. 除 P0.3 外无用户可见变化. 证据 (E1, 2026-10-03): 联合编译与 121 项 JVM 测试通过 (29 项新增, 0 失败/错误); 10 语言日志源与生成文件一致, git diff --check 通过. 详细记录如下.
 
 #### P0 验收记录 (2026-10-03, E1)
 
-- 编译与测试: Gradle wrapper 离线运行 :app:compileAppDebugKotlin 与 :app:testAppDebugUnitTest, 测试筛选为 org.autojs.autojs.core.accessibility.codegen.*, org.autojs.autojs.core.automator.filter.*, org.autojs.autojs.core.accessibility.inspector.*. 最终运行 BUILD SUCCESSFUL, 121 项通过.
+- 编译与测试: Gradle wrapper 离线运行 :app:compileAppDebugKotlin 与 :app:testAppDebugUnitTest, 测试筛选为 com.taobao.idlefish.y.core.accessibility.codegen.*, com.taobao.idlefish.y.core.automator.filter.*, com.taobao.idlefish.y.core.accessibility.inspector.*. 最终运行 BUILD SUCCESSFUL, 121 项通过.
 - 新增测试: CodeGenRequestTest 12 项, SnapshotNodeTest 6 项, JsLiteralTest 4 项, LocatePlanTest 7 项. 覆盖请求边界与迁移, 3 个布局夹具, 5,000 层树, 字符串与正则字面量往返, 五族计划键与形状约束.
 - 更新日志: v6.8.0 的 fix 各语言各增加 1 条, 日期保持 2026/10/03; 复用 .python/generate_markdown.py 的渲染函数, 只更新 10 个语言 JSON, 11 个 CHANGELOG 与 11 个 README 发行历史, 未触发在线元数据刷新.
 - 提交: P0.1 = 707c259c00, P0.2 = ef23acb1b5, P0.3 = 3115e96c7d, P0.4 = cad0f89a62. P0.5 为本次验收记录提交.
@@ -198,7 +198,7 @@ D1-D6 来自 2026-10-03 的需求原文, 为硬性要求; D7 按维护者 2026-1
 模型要学的不是 "能否定位" (候选都已在捕获状态上验证, D7), 而是 "哪个计划在界面变化后仍然定位到同一目标". 因此训练样本以 "任务组" 为单位: 同一界面同一目标的多个状态 S0..Sk; 候选在 S0 上生成并验证, 标签 = 该计划在 S1..Sk 上仍解析到对应目标的比例. 工具代码统一放 `tools/codegen-model/` (D21), Python 用标准库 + `unittest`, 训练依赖在 P3 单独锁定.
 
 - [x] P2.1 任务组格式 `*.cgtask.json` (`tools/codegen-model/FORMAT.md` 与 Kotlin 读取器 `codegen/dataset/TaskGroup.kt`): 字段 `format` (1), `groupId`, `source` (`fixture` / `real`), `app` (包名), `screenFamily` (划分数据集用, P2.6), `request` (范围, 可用属性, 动作所需能力; 与 `CodeGenRequest` 对应, 查询方式与风格不影响定位, 不入任务), `captureState` (默认 0), `states[]` (每项: `stateId`, `snapshot` (同目录下的 `.layout.json` 相对路径), `mutations` (施加的变化列表), `targets` (目标在该快照中的子节点序号路径, 如 `[0, 2, 1]`; 集合为路径列表)). 读取器校验路径存在, 各状态目标数一致, 单个范围恰好 1 个目标. 单测 `TaskGroupTest` (正常组, 路径越界, 目标数不一致, 未知 `format`). 证据 (E1, 2026-10-03): TaskGroupTest 8 项通过, 含默认值, 集合/单目标, 越界路径, 目标数量, 未知版本/字段, 重复键, 非整数与目录逃逸. 单状态仅供后续标注队列, 计算 survival 至少两状态; 任务读取复用 SnapshotNode, 不新增脚本 API.
-- [x] P2.2 受控应用 `test-apps/codegen-fixture` (包名 `org.autojs.test.codegen.fixture`, 仅 View 体系, debug 签名, 不发布): `settings.gradle.kts` 新增列表 `codegenFixtureApps` 并加入 `include(...)` (不并入 `pluginConformanceTestApps`), `test-apps/README.md` 增加一段说明此类 "数据采集用应用". 界面族至少 8 个: 登录表单, 含重复项的列表 (RecyclerView), 设置页 (开关行), 网格, 选项卡, 对话框, 嵌套滚动, 无 id 界面. 启动参数 `am start -n <pkg>/.MainActivity --es screen <name> --el seed <n> --es mutations <a,b,...>` 决定界面与变化, 变化种类 (每种对应一类计划失效):
+- [x] P2.2 受控应用 `test-apps/codegen-fixture` (包名 `com.taobao.idlefish.y.test.codegen.fixture`, 仅 View 体系, debug 签名, 不发布): `settings.gradle.kts` 新增列表 `codegenFixtureApps` 并加入 `include(...)` (不并入 `pluginConformanceTestApps`), `test-apps/README.md` 增加一段说明此类 "数据采集用应用". 界面族至少 8 个: 登录表单, 含重复项的列表 (RecyclerView), 设置页 (开关行), 网格, 选项卡, 对话框, 嵌套滚动, 无 id 界面. 启动参数 `am start -n <pkg>/.MainActivity --es screen <name> --el seed <n> --es mutations <a,b,...>` 决定界面与变化, 变化种类 (每种对应一类计划失效):
   - `shuffle` / `insert` / `delete`: 列表重排, 插入, 删除行 (使 `findOnce(i)` 与 `child(i)` 失效).
   - `retext`: 计数, 时间, 用户名等动态文本改变; `locale`: 中英文切换 (使 text / desc 条件失效).
   - `strip-ids` / `rename-ids`: 去掉或改名资源 id (模拟混淆或应用升级).
@@ -231,24 +231,24 @@ D1-D6 来自 2026-10-03 的需求原文, 为硬性要求; D7 按维护者 2026-1
 
   解析后的模型以紧凑数组存放 (`IntArray` 特征序号, `FloatArray` 阈值与叶值), 4,096 棵深度 8 的上限对应约 4.2 MiB, 满足 D2 的 32 MiB 常驻. 单测 `ModelPackageReaderTest`: 每条拒绝规则 1 例 (包在测试中用代码生成); 随机变异测试 (对合法包逐字节翻转 / 截断 / 追加, 固定种子 2,000 次) 只会得到 `ModelPackage` 或 `Rejected`, 从不抛出其他异常. 证据 (E1, 2026-10-03): ModelPackageReaderTest 20 项通过, 含 2,000 次固定种子变异, 声明长度造假、实际流式计数、中央/本地头、重复/路径/截断/附加数据、ZIP CRC、严格 UTF-8/JSON、schema/宿主版本与全部二进制字段校验. 单个二进制按格式理论最大 4,395,040 B 进一步收紧, 文本/schema 另设有界上限; 包经有界磁盘副本校验, card/license 流式读取. InputStream 由调用者持有, 内部临时文件与句柄均清理; Android 调用传实际 hostVersionCode 与 context.cacheDir, 纯 JVM 默认临时目录不代替 Android 缓存目录.
 - [x] P4.3 推理与 `ModelRanker` (`codegen/model/ObliviousTreeModel.kt`, `codegen/rank/ModelRanker.kt`): `score(features: FloatArray): Double` 无分配, 逐树计算叶序号后累加, 最后 `bias + scale * sum`. `ModelRanker(model, ruleRanker, budgetMs)` 实现 `Ranker`: 先算全部特征 (P3.1), 再打分, 按分数降序, 分差 < 1e-6 时以 `RuleRanker` 的顺序定序 (结果全序确定). 超出 `budgetMs` (默认 150 ms) 或抛异常时抛出 `RankerUnavailable(reason)`, 由 P7.4 回退. 模型只改变顺序: `ModelRanker` 的输出集合恒等于输入集合 (D7, 测试断言). 单测 `ObliviousTreeModelTest` (手算 2 棵树), `ModelRankerTest` (集合不变, 同分定序, 超时与异常转为 `RankerUnavailable`). 证据 (E1, 2026-10-03): 6 项解释器与 10 项模型排序测试通过, 覆盖两树手算/阈值相等/叶位序/缩放偏置、不可变数组/并发只读、原始 Verified 对象与集合保留、近似同分链、各阶段超时及异常/取消. score 正常路径仅标量与循环; 共用 ModelScoreOrder 与 P3 的分批同分语义一致. 预算覆盖特征/推理/排序, 不在此处提前接入 P7 回退. 读取器依赖该模型数组类型, 因而本条提交先于 P4.2, 未拆分或增加路线图条目.
-- [x] P4.4 一致性与测试包: `tools/codegen-model/package/export_parity.py` 用 CatBoost `predict` 对 test 份的前 5,000 个候选输出 `parity.jsonl` (特征 + 期望分数); Kotlin `ModelParityTest` 读取包与 parity 文件 (环境变量 `CODEGEN_PARITY_DIR`, 未设置时跳过): 每个分数 `|差| <= 1e-4`, 每组首选相同. 另提交一个只用受控夹具训练的小测试包 `app/src/test/resources/codegen/models/tiny-test-v1.ajcgm` (< 64 KiB, `modelId = autojs6.codegen.tiny-test`) 及其 `parity.jsonl`, 使一致性测试在日常单测中也运行一次; 该包同时供 P6 联调 (P6 可先于 P3 完成). 证据 (E2, 2026-10-03): Python parity 6 项测试与 Kotlin 两项实际一致性测试通过. 取前 5,000 候选并补齐末组 12 项, 共 5,012 候选/130 完整组, 避免截断任务组后的首选伪验收; Kotlin 最大分数差 9.110787901889239e-9, 130 组首选全部一致. tiny 包直接使用 P3 受控数据训练的六棵树, 23,633 B (<64 KiB), 附 152 候选/4 完整组常规 parity 与来源哈希, 同样全通过; .gitattributes 固定二进制/LF 以保持跨检出校验和. 全量对照为 JVM 中的同一 Kotlin 实现, 手机性能仍在 P8.2 验收.
+- [x] P4.4 一致性与测试包: `tools/codegen-model/package/export_parity.py` 用 CatBoost `predict` 对 test 份的前 5,000 个候选输出 `parity.jsonl` (特征 + 期望分数); Kotlin `ModelParityTest` 读取包与 parity 文件 (环境变量 `CODEGEN_PARITY_DIR`, 未设置时跳过): 每个分数 `|差| <= 1e-4`, 每组首选相同. 另提交一个只用受控夹具训练的小测试包 `app/src/test/resources/codegen/models/tiny-test-v1.ajcgm` (< 64 KiB, `modelId = idlefish6.codegen.tiny-test`) 及其 `parity.jsonl`, 使一致性测试在日常单测中也运行一次; 该包同时供 P6 联调 (P6 可先于 P3 完成). 证据 (E2, 2026-10-03): Python parity 6 项测试与 Kotlin 两项实际一致性测试通过. 取前 5,000 候选并补齐末组 12 项, 共 5,012 候选/130 完整组, 避免截断任务组后的首选伪验收; Kotlin 最大分数差 9.110787901889239e-9, 130 组首选全部一致. tiny 包直接使用 P3 受控数据训练的六棵树, 23,633 B (<64 KiB), 附 152 候选/4 完整组常规 parity 与来源哈希, 同样全通过; .gitattributes 固定二进制/LF 以保持跨检出校验和. 全量对照为 JVM 中的同一 Kotlin 实现, 手机性能仍在 P8.2 验收.
 - [x] P4.5 预算基准 (`ModelBenchmarkTest`, 环境变量 `CODEGEN_BENCH=1` 才运行): 1,024 棵深度 6 的随机模型, 加载耗时, 200 个候选的特征 + 打分耗时, 解析后的对象大小 (按数组长度计算); JVM 上记录数值, 设备数值在 P8.2 测得. 预期: 打分 200 个候选 <= 20 ms (设备), 加载 <= 200 ms (D19). 证据 (E2, 2026-10-03): Windows 11 / JDK 21.0.1 / i5-12400 的按需基准通过, 固定 seed=20261003, 5 次预热/30 次测量. 1,024 棵深度 6 树, 5,000 节点与 200 个实际 PlanVerifier 验证候选: 首次包加载 69.3239 ms; 热加载 P50/P95=8.3208/9.8535 ms; 特征=11.6705/13.9883 ms; 评分=5.5798/17.8159 ms; 特征+评分=17.4368/29.8281 ms. 模型数组数据 320,512 B (不含对象头/临时buffer/特征上下文), binary 300,064 B. 原始结果 build/codegen-benchmark/p4/model-benchmark.json; 这些是 PC JVM 数据, 未据此声明 Redmi 的 P8.2 性能门槛通过.
 - [x] P4.6 阶段收尾: 编译与 `codegen.*` 单测通过 (含 `tiny-test` 一致性), `python -m unittest discover tools/codegen-model` 通过; 记录 `tiny-test` 包与首个正式候选模型的大小. 每个子条目一个提交. 证据 (E2, 2026-10-03): 联合 codegen/filter/inspector/对话框 JVM 295 测试通过, 0 失败/错误, 2 个 P2 离线作业按约定跳过; 此次实际执行了完整/内置 tiny parity 和性能基准. Python 3.12 (启用实际 CatBoost 集成) 115 测试全通过. 本地候选包 6,922 B、tiny 包 23,633 B、二进制树 1,790 B; 两种包各两次构建均逐字节一致. [P4 汇总报告](../../tools/codegen-model/reports/p4-model-runtime-2026.10-1.md) 与聚合 metrics.json 已入库, 完整候选包/全量parity留在 out/ 忽略目录; 六小节各本地提交, 无远端推送. 当前完成核心读取/排序, 尚未接入 P7 生成界面; P8 仍需真实应用数据与手机性能, P5 正式分发许可及离线签名/测试仓库由维护者确定.
 
-### P5 Shared-Assets 资产族 `codegen-models/` (在 `AutoJs6-Shared-Assets` 仓库内提交)
+### P5 Shared-Assets 资产族 `codegen-models/` (在 `Idlefish6-Shared-Assets` 仓库内提交)
 
 布局与 `ace-fonts/` 同构 (F17): 已审核的包作为源输入直接入库 (不用 Git LFS), Release 资产内容寻址且不可替换, 目录离线签名, 私钥不入库.
 
-- [ ] P5.1 目录结构与 README: `codegen-models/README.md` (用途, 信任策略, 版本与 tag 规则, 发布流程), `sources/<modelId>/<versionCode>/` (`.ajcgm`, `MODEL_CARD.md`, `dataset-manifest.json`), `catalogs/catalog-v1.json` + `catalog-v1.sig.json`, `catalogs/history/vN/`, `catalogs/pending/vN/`, `keys/catalog-signing-public.pem`, `schemas/` (`catalog-v1.schema.json`, `signature-v1.schema.json`, `model-manifest-v1.schema.json`). 根 README 的 "Components" 与 "Repository layout" 增加该族一行. tag 前缀 `codegen-models-vN` (N 为目录版本), 资产名 `autojs6-codegen-<modelId>-v<versionCode>-<sha8>.ajcgm`. 进展 (E1, 2026-10-03): Shared-Assets 本地提交 d706807 已建立独立目录、README、23,633 B 的 MPL-2.0 tiny-test 源包及去设备序列号的聚合数据清单; 空 models 的 pending/v1 已复现并由维护者签署用于 APK 离线引导. 正式公钥已由维护者提供并以 Shared-Assets 5907b8a 记录; 签名引导资源见已完成的 P5.5. 正式远端 current 目录/签名仍留待首个正式模型发布, 本项暂不勾选.
+- [ ] P5.1 目录结构与 README: `codegen-models/README.md` (用途, 信任策略, 版本与 tag 规则, 发布流程), `sources/<modelId>/<versionCode>/` (`.ajcgm`, `MODEL_CARD.md`, `dataset-manifest.json`), `catalogs/catalog-v1.json` + `catalog-v1.sig.json`, `catalogs/history/vN/`, `catalogs/pending/vN/`, `keys/catalog-signing-public.pem`, `schemas/` (`catalog-v1.schema.json`, `signature-v1.schema.json`, `model-manifest-v1.schema.json`). 根 README 的 "Components" 与 "Repository layout" 增加该族一行. tag 前缀 `codegen-models-vN` (N 为目录版本), 资产名 `idlefish6-codegen-<modelId>-v<versionCode>-<sha8>.ajcgm`. 进展 (E1, 2026-10-03): Shared-Assets 本地提交 d706807 已建立独立目录、README、23,633 B 的 MPL-2.0 tiny-test 源包及去设备序列号的聚合数据清单; 空 models 的 pending/v1 已复现并由维护者签署用于 APK 离线引导. 正式公钥已由维护者提供并以 Shared-Assets 5907b8a 记录; 签名引导资源见已完成的 P5.5. 正式远端 current 目录/签名仍留待首个正式模型发布, 本项暂不勾选.
 - [x] P5.2 目录 schema (`catalog-v1.schema.json`, 字段见附录 E.2 后半): `schemaVersion: 1`, `catalogVersion` (单调递增, 拒绝回滚), `releaseTag`, `generatedAt`, `models[]` (每项: `modelId`, `displayName`, 多语言 `summary`, `versions[]`, `recommendedVersionCode`). 每个版本: `versionCode`, `versionName`, `featureSchemaVersion`, `featureNamesHash`, `minHostVersionCode`, `artifact` (`fileName`, `size`, `sha256`, `url`, `urls[]`), `releasedAt`, `datasetId`, `metrics` (附录 E.4 的摘要), `license` (`spdx`), 可选 `deprecated` / `revoked` (撤回的版本客户端提示更新, 不再提供下载). 同一 `modelId` + `versionCode` 在历次目录中内容不得改变 (客户端检测到即拒绝, 同 Ace 的 "同版本异内容"). 证据 (E1, 2026-10-03): Shared-Assets 本地提交 51dc70b; 三份 schema 已落地. 目录另绑定 repository; 版本按顺序排列、历史 artifact URL 保持不变, deprecated/revoked 仅单向启用; 无可推荐版本时 recommendedVersionCode 为 null. 严格日历时间格式与宿主一致, 校验器保留纳秒顺序.
 - [x] P5.3 分发工具 `tools/codegen-model-distribution/` (参照 `tools/ace-font-distribution/` 的结构, 复用其签名格式与 `crypto.py` 的算法, 新密钥): `generate_keys.py` (离线生成 P-256 密钥对, 输出 keyId), `prepare_catalog.py` (扫描 `sources/`, 读取每个包的 `manifest.json`, 校验与 P4.2 相同的规则的 Python 子集, 计算大小与 sha256, 合并历史版本, 写入 `catalogs/pending/vN/`), `validate_catalog.py` (schema + 不变量: 版本唯一, 历史条目不变, 单文件 < 100 MiB (D2), url 指向本次或更早的 tag), `sign_catalog.py`, `verify_catalog.py`, `verify_release.py` (对照目录逐个校验 Release 资产). 单测 `tests/test_distribution.py`: 回滚被拒, 同版本异内容被拒, 超大文件被拒, 签名往返, 篡改一个字节后验签失败. 证据 (E1, 2026-10-03): Shared-Assets 本地提交 56b4c7e. 63 项分发相关单测全通过, 包含真实 tiny ZIP 变异、100 MiB 边界、历史不变量、独立 P-256 密钥/签名与篡改拒绝; 11 项实际 CLI 联调及本地模拟回读通过. 生产模型要求 P8.1 的 passed gate 绑定完整包 SHA, 不伪造门槛结果; tiny 仅可在明确测试模式的非正式仓库收录. 详情见 tools/codegen-model/reports/p5-distribution-2026.10-1.md.
-- [x] P5.4 工作流 `.github/workflows/publish-codegen-models.yml` (`workflow_dispatch`, 输入 `release_tag` 与期望 `key_id`, 环境 `codegen-models-release`, Python 3.12): 复现目录与资产 -> `verify_catalog.py` -> 拒绝已存在的 tag / Release (不可变) -> 创建 Release 并上传资产 -> `verify_release.py` 回读校验. 与 `publish-ace-fonts.yml` 的并发组, 权限范围一致. 先在 fork 或私有测试仓库用 `tiny-test` 包 (P4.4) 跑通一次, 记录 run 链接 (E2). 证据 (E2, 2026-10-04): 维护者在独立公开测试仓库 SuperMonster003/AutoJs6-Codegen-Distribution-Test 完成 [run 37138706446](https://github.com/SuperMonster003/AutoJs6-Codegen-Distribution-Test/actions/runs/37138706446), attempt 1 / success, CI 63 项测试全通过. 发布提交及 tag 均为 8a0ae0128913f40b7fca306c76efc7c6209ac477; [测试 Release codegen-models-v1](https://github.com/SuperMonster003/AutoJs6-Codegen-Distribution-Test/releases/tag/codegen-models-v1) 含模型包 23,633 B / 目录 2,094 B / 签名 222 B, CI 最后回读验签通过. 本机独立下载、大小/SHA/包元数据/签名复核及匿名 HTTPS 目录/模型访问全部通过; 已存在 Release 的只读预检明确拒绝重复发布. 测试 keyId=p256-fc44588d1cb789dc; 正式 key 保持独立. 详见 [P5.4 远端验收报告](../../tools/codegen-model/reports/p5-release-acceptance-2026.10-1.md).
+- [x] P5.4 工作流 `.github/workflows/publish-codegen-models.yml` (`workflow_dispatch`, 输入 `release_tag` 与期望 `key_id`, 环境 `codegen-models-release`, Python 3.12): 复现目录与资产 -> `verify_catalog.py` -> 拒绝已存在的 tag / Release (不可变) -> 创建 Release 并上传资产 -> `verify_release.py` 回读校验. 与 `publish-ace-fonts.yml` 的并发组, 权限范围一致. 先在 fork 或私有测试仓库用 `tiny-test` 包 (P4.4) 跑通一次, 记录 run 链接 (E2). 证据 (E2, 2026-10-04): 维护者在独立公开测试仓库 SuperMonster003/Idlefish6-Codegen-Distribution-Test 完成 [run 37138706446](https://github.com/SuperMonster003/Idlefish6-Codegen-Distribution-Test/actions/runs/37138706446), attempt 1 / success, CI 63 项测试全通过. 发布提交及 tag 均为 8a0ae0128913f40b7fca306c76efc7c6209ac477; [测试 Release codegen-models-v1](https://github.com/SuperMonster003/Idlefish6-Codegen-Distribution-Test/releases/tag/codegen-models-v1) 含模型包 23,633 B / 目录 2,094 B / 签名 222 B, CI 最后回读验签通过. 本机独立下载、大小/SHA/包元数据/签名复核及匿名 HTTPS 目录/模型访问全部通过; 已存在 Release 的只读预检明确拒绝重复发布. 测试 keyId=p256-fc44588d1cb789dc; 正式 key 保持独立. 详见 [P5.4 远端验收报告](../../tools/codegen-model/reports/p5-release-acceptance-2026.10-1.md).
 - [x] P5.5 宿主侧内置文件: 生成 `res/raw/codegen_model_catalog_public_key_v1.der` (由 P5.3 的公钥转换) 与引导目录 `res/raw/codegen_model_catalog_v1.json` (首次为空 `models: []` 的已签名目录, 或首个正式发布后的目录; 只用于离线时显示 "已知的官方模型" 与官方来源判定, D15). 引导目录与签名一起内置, 宿主同样验签. 本条目的宿主提交只含这两个文件与生成命令说明. 证据 (E1, 2026-10-03): 维护者正式 keyId=p256-f1a540e052cf0865, SPKI SHA-256=f1a540e052cf086520619e429cd3e3240fa3f8a4b8fca46e3531358906a67de3; 公钥记录于 Shared-Assets 本地提交 5907b8a. 维护者签署的空 bootstrap 原始目录 SHA-256=caceae92e1274a45c94cff35f6480e6c43db5bef5b6d6e29924ded6bc0191a7e. OpenSSL 与宿主实际 Kotlin 验签器均验证通过, Kotlin 同时拒绝字节篡改和测试 key ID. 两个正式资源已经安装 (公钥 91 B / 引导目录 557 B), :app:processAppDebugResources 通过; 原始目录字节及签名完整保存在 bootstrap envelope 中; 未发布空的远端 v1. 生产/debug 配置装配仍归 P6.1.
 
 P5.5 本次生成命令 (在 Shared-Assets 根目录执行; `build/codegen-maintainer-verified/catalog-v1.sig.json` 是维护者提供的公开签名内容的可读副本, 不含私钥):
 
 ```powershell
-py -3.12 tools/codegen-model-distribution/prepare_bootstrap.py --catalog codegen-models/catalogs/pending/v1/catalog-v1.json --signature build/codegen-maintainer-verified/catalog-v1.sig.json --public-key codegen-models/keys/catalog-signing-public.pem --expected-key-id p256-f1a540e052cf0865 --expected-repository SuperMonster003/AutoJs6-Shared-Assets --out-dir build/codegen-maintainer-verified/host-bootstrap --host-root D:/idea-projects/AutoJs6
+py -3.12 tools/codegen-model-distribution/prepare_bootstrap.py --catalog codegen-models/catalogs/pending/v1/catalog-v1.json --signature build/codegen-maintainer-verified/catalog-v1.sig.json --public-key codegen-models/keys/catalog-signing-public.pem --expected-key-id p256-f1a540e052cf0865 --expected-repository SuperMonster003/Idlefish6-Shared-Assets --out-dir build/codegen-maintainer-verified/host-bootstrap --host-root D:/idea-projects/Idlefish6
 ```
 
 - [ ] P5.6 阶段收尾: `python -m unittest discover tools/codegen-model-distribution` 通过; Shared-Assets 中每个子条目一个提交; 签名私钥由维护者离线保管, 签名与 dispatch 由维护者执行 (使用方式第 5 条). 进展 (E2, 2026-10-04): Shared-Assets 分发单测 63 项通过, 测试仓库 Linux CI 63 项及真实 Release 回读通过; 既有 Ace 回归 43 项通过、3 项原有宿主集成测试按套件条件跳过. P5.1-P5.5 已按逻辑本地提交, 维护者完成正式/测试签名和 P5.4 dispatch, 私钥未进入仓库. 此次要求维护者协助的材料与操作已经齐备; 宿主与正式 Shared-Assets 仍仅本地提交. P5.1 正式 current 目录/签名保留至 P8.3 首个正式模型发布, 因而完整阶段收尾暂不勾选, 不再等待重复签名或重跑同一 Release.
@@ -257,11 +257,11 @@ py -3.12 tools/codegen-model-distribution/prepare_bootstrap.py --catalog codegen
 
 存储与对比逻辑写成不依赖 Android 的纯 Kotlin (文件系统路径与时钟注入), 界面只做展示; 全部单测在 JVM 上运行.
 
-- [x] P6.1 目录仓库 (`codegen/store/ModelCatalog.kt`, `ModelCatalogParser.kt`, `ModelCatalogRepository.kt`): 结构对照 `FontCatalogRepository` 另写 (D16). 地址 `https://raw.githubusercontent.com/SuperMonster003/AutoJs6-Shared-Assets/main/codegen-models/catalogs/catalog-v1.json` 与同目录 `.sig.json` (镜像见 Q4). 验签复用 `EcdsaP256CatalogSignatureVerifier` (新公钥, `expectedKeyId`, `expectedCatalogFileName = "catalog-v1.json"`). 规则:
+- [x] P6.1 目录仓库 (`codegen/store/ModelCatalog.kt`, `ModelCatalogParser.kt`, `ModelCatalogRepository.kt`): 结构对照 `FontCatalogRepository` 另写 (D16). 地址 `https://raw.githubusercontent.com/SuperMonster003/Idlefish6-Shared-Assets/main/codegen-models/catalogs/catalog-v1.json` 与同目录 `.sig.json` (镜像见 Q4). 验签复用 `EcdsaP256CatalogSignatureVerifier` (新公钥, `expectedKeyId`, `expectedCatalogFileName = "catalog-v1.json"`). 规则:
   - 拒绝回滚 (`catalogVersion` 小于已缓存值) 与同版本异内容 (同一 `modelId` + `versionCode` 的 sha256 与此前见过的不同).
   - 验签或解析失败时保留旧缓存. 缓存 24 h (D18), 位于 `noBackupFilesDir/codegen_models/catalog/`.
   - 离线时用缓存, 再退到引导目录 (P5.5).
-  - `minHostVersionCode` 高于当前宿主的版本标为 "需要更新 AutoJs6", schema 不兼容的版本标为 "不兼容", 两者都不提供下载.
+  - `minHostVersionCode` 高于当前宿主的版本标为 "需要更新 Idlefish6", schema 不兼容的版本标为 "不兼容", 两者都不提供下载.
 
   debug 构建可经 `src/debug/` 覆盖目录地址与公钥, 指向 P5.4 的测试仓库; release 构建只认正式公钥. 单测 `ModelCatalogParserTest` (必填字段, 未知字段忽略, 非法 `modelId`), `ModelCatalogRepositoryTest` (假 fetcher: 回滚被拒, 同版本异内容被拒, 坏签名保留缓存, 24 h 内不联网, 离线用引导目录). 证据 (E1/E2, 2026-10-04): 在既有目录仓库基础上完成 ModelCatalogConfiguration 与 CodegenCatalogFactory; 正式 namespace/keyId/完整 SPKI 固定校验, release 变体与工厂双重要求正式配置. debug 默认正式源, 显式源码开关可选择已发布测试源; 目录缓存、模型根目录及当前选择 Pref 均隔离. 实际正式/测试签名资源验证通过, release 资源符号表仅含正式 key/bootstrap. 配置测试 7 项、debug 变体 2 项、release 变体 1 项通过; debug/release Kotlin 编译通过. UI 入口仍按后续条目接入.
 - [x] P6.2 存储与登记表 (`codegen/store/ModelStore.kt`, D17): 布局 `noBackupFilesDir/codegen_models/<modelId>/<versionCode>-<sha8>/model.ajcgm` + `registry.json`. 登记项: `modelId`, `versionCode`, `versionName`, `sha256`, `size`, `featureSchemaVersion`, `source` (`OFFICIAL` / `CUSTOM`), `origin` (目录版本或导入文件名), `installedAt`, manifest 摘要 (附录 E.5 所需字段). 安装流程:
@@ -289,7 +289,7 @@ py -3.12 tools/codegen-model-distribution/prepare_bootstrap.py --catalog codegen
 - [x] P6.5 对比视图与对话框 (`ui/floating/codegen/ModelComparisonView.kt`): 一个不依赖对话框类型的 View (两列表格: 字段名 / 已安装 / 新的, 差异行用主题强调色背景与 "≠" 标记, 不只靠颜色区分). 同一 View 用于设置页 (应用 context 的普通对话框) 与布局分析悬浮窗 (`InspectorDialogBuilder`, P7.2). 对话框 `ModelDuplicateDialog`: 标题 "已存在同名模型", 内容为对比视图, 按钮 替换 / 保留两者 / 取消; `Identical` 时只有一行说明与 "知道了". 界面文字 11 个 `strings.xml`. 证据 (E3, 2026-10-07): E.5 固定 12 行共享对比视图与 Identical/SameModel 对话框完成, 37 项文案同步 11 个 strings.xml. ModelDialogsDeviceTest 在 API 24 AVD 与 Redmi API 33 各 7 项通过, 覆盖普通/悬浮窗口、三个决定与 Back、完整单元格滚动可见、字体 2.0 与阿拉伯 RTL. 修正 HorizontalScrollView 的无界子测量, 由表格精确约束列宽以保证换行; P6.8 汇总设备记录.
 - [x] P6.6 更新 (`codegen/store/ModelUpdates.kt` + 界面): 已安装的官方模型在已验证目录中存在更高 `versionCode` (且兼容, 未撤回) 时标记 "可更新". 更新不弹确认 (D6): 直接开始下载, 进度对话框上方为进度条与 "已下载 / 总大小" 及 "取消", 下方为新旧版本的对比视图 (P6.5); 完成后同一对话框显示 "已更新到 vX", 对比视图保留, 按钮 "删除旧版本" / "完成". 更新完成后若旧版本是当前版本, 当前切到新版本; 旧版本默认保留 (Q11). 自定义模型不参与在线更新 (只能再次导入). 检查更新只在打开管理页与点击 "检查更新" 时联网 (D18); 生成时若缓存目录显示有新版本, 只在结果对话框注明 "有新版本可用", 不自动下载. 单测 `ModelUpdatesTest` (更高版本, 不兼容版本, 撤回版本, 自定义模型不提示, 更新后当前版本切换). 证据 (E1/E3, 2026-10-07): ModelUpdatesTest 11 项、ModelUpdateCompletionTest 3 项与 ModelTransferStateTest 5 项通过. 更新以存储锁内 compare-and-set 切换当前版本, 保留下载期间的用户选择与旧包; 完成后的显式删除不清掉新版本选择. 进度/完成/失败复用同一比较组件, 取消只回调一次; 7 项文案同步 11 个 strings.xml. 两台设备通过公开测试目录 v1 -> v2 实际下载, 核对全 SHA 与当前/旧版本后果. 生成结果中的更新提示按既有 P7.4 接入.
 - [x] P6.7 模型管理页 (`ui/settings/codegen/CodeGenModelsActivity.kt` + 入口 `CodeGenModelsPreference`, 沿用 `TrashAndVersionHistorySettingsActivity` / `TrashAndVersionHistorySettingsPreference` 的 Activity + 入口 Preference 模式; 入口位置见 Q12, 建议放在 `fragment_preferences.xml` 的无障碍服务分类 (`text_a11y_service`) 末尾). 内容:
-  - "已安装" 分组: 按 `modelId` 分组, 每个版本一行: 名称, 版本, 来源 (官方 / 自定义), 大小, 状态 (可用 / 不兼容 / 需要更新 AutoJs6), 单选 "当前使用". 行菜单: 设为当前, 查看模型卡 (`MODEL_CARD.md` 以纯文本显示), 删除 (删除当前版本时提示生成将改用规则排序).
+  - "已安装" 分组: 按 `modelId` 分组, 每个版本一行: 名称, 版本, 来源 (官方 / 自定义), 大小, 状态 (可用 / 不兼容 / 需要更新 Idlefish6), 单选 "当前使用". 行菜单: 设为当前, 查看模型卡 (`MODEL_CARD.md` 以纯文本显示), 删除 (删除当前版本时提示生成将改用规则排序).
   - "可下载" 分组: 已验证目录中未安装的模型 / 版本, 显示大小与来源 "官方", 按钮 "下载" (先过 P6.4 的检测, 再显示与 P7.2 相同形式的进度).
   - 顶栏操作: 检查更新, 导入本地模型 (`ActivityResultContracts.OpenDocument`, 同 `PluginFragment.kt:44`; 经 `ContentResolver` 复制到 `staging/`, 超过 100 MiB 中止, 之后走 P6.4 与 P6.2).
   - 目录获取失败时显示原因与重试, 已安装模型照常可用.
@@ -306,7 +306,7 @@ py -3.12 tools/codegen-model-distribution/prepare_bootstrap.py --catalog codegen
   1. `useModel` 关闭: 规则构造与排序, 直接生成.
   2. 当前模型可用 (Pref 指向已安装且兼容的版本): 经 P7.3 加载, 按已验证能力参与候选构造和终局排序. 构造候选与规则候选统一验证/精简/去重; 旧包仅支持排序时明确显示能力, 不声称执行了模型构造.
   3. 当前模型不可用, 但已安装兼容版本: 自动选用目录推荐的 `modelId` 中 `versionCode` 最大的已安装版本 (没有则选最近安装的), 写入 Pref, 结果中注明 "已切换到 X vN".
-  4. 未安装任何兼容版本: 读取目录 (24 h 缓存, 否则联网, 超时 8 s). 目录可用时显示下载提示: 模型名, 版本, 大小, 来源 "官方 (AutoJs6-Shared-Assets)", 按钮 下载 / 使用规则生成 / 取消 (D4). 目录不可用时提示原因, 按钮 重试 / 使用规则生成 / 取消.
+  4. 未安装任何兼容版本: 读取目录 (24 h 缓存, 否则联网, 超时 8 s). 目录可用时显示下载提示: 模型名, 版本, 大小, 来源 "官方 (Idlefish6-Shared-Assets)", 按钮 下载 / 使用规则生成 / 取消 (D4). 目录不可用时提示原因, 按钮 重试 / 使用规则生成 / 取消.
   5. 选择下载: 先过 `DuplicateCheck` (P6.4; 例如本机只有不兼容的旧版本时, 显示对比视图与 替换 / 保留两者 / 取消), 再显示进度对话框 (进度条, "已下载 / 总大小", 取消). 完成后关闭进度对话框, 自动继续本次生成 (同一请求, 不需要再点一次).
   6. 下载取消或失败: 进度对话框变为说明 (原因) + 按钮 使用规则生成 / 重试 / 关闭, 不阻塞本次生成 (D4).
 
@@ -325,7 +325,7 @@ py -3.12 tools/codegen-model-distribution/prepare_bootstrap.py --catalog codegen
 
 - [ ] P8.1 发布门槛 (`tools/codegen-model/train/gate.py`): 读 P3.4 的 `metrics.json`, 按附录 E.4 判定通过 / 不通过, 输出一段可粘贴到 `MODEL_CARD.md` 的摘要. 不通过时 `prepare_catalog.py` (P5.3) 拒绝收录该版本 (以 `gate.json` 的 sha256 绑定模型包). 单测 `test_gate.py` (每条门槛恰在边界上与边界外各 1 例).
 - [ ] P8.2 性能 (`CodeGenBenchmarkTest` (JVM) + 设备上的 `codegen-bench.js`, 用 Java 互操作调用 `CodeGenEngine`, 不新增脚本 API): 5,000 节点生成树与 3 个真实大界面 (桌面, 设置首页, 长列表), 各 30 次, 记录各阶段 P50 / P95 (搜索, 验证, 特征, 排序, 渲染) 与模型首次加载耗时, 结果以表格写入本条目. 门槛 (D19): Redmi 22120RN86C (API 33) 上 P95 <= 1 s, 首次加载 <= 200 ms, 常驻内存 <= 32 MiB (`Debug.getNativeHeapAllocatedSize` 与 Java 堆差值). 超标时优先降低候选预算 (D19 的 2,000 / 200), 并记录对 E.4 指标的影响.
-- [ ] P8.3 首个官方模型发布 (Shared-Assets): 通过 P8.1 门槛的包放入 `codegen-models/sources/autojs6.codegen.ranker/<versionCode>/` (`modelId` 见 Q13), 运行 `prepare_catalog.py`, 由维护者离线签名并 dispatch `publish-codegen-models.yml` (tag `codegen-models-v1`), `verify_release.py` 回读通过; 宿主更新引导目录 `res/raw/codegen_model_catalog_v1.json` (P5.5) 为签名后的目录. 记录 run 链接, 资产 sha256, 模型大小 (D2: 目标 1-5 MiB).
+- [ ] P8.3 首个官方模型发布 (Shared-Assets): 通过 P8.1 门槛的包放入 `codegen-models/sources/idlefish6.codegen.ranker/<versionCode>/` (`modelId` 见 Q13), 运行 `prepare_catalog.py`, 由维护者离线签名并 dispatch `publish-codegen-models.yml` (tag `codegen-models-v1`), `verify_release.py` 回读通过; 宿主更新引导目录 `res/raw/codegen_model_catalog_v1.json` (P5.5) 为签名后的目录. 记录 run 链接, 资产 sha256, 模型大小 (D2: 目标 1-5 MiB).
 - [ ] P8.4 APK 体积: `python tools/size/apk_size_report.py` 对比 P0 前 (快照 `2082edef14`) 与 P8.3 后的 universal APK, 增量 <= 256 KiB (D1), 结果写入本条目; 超标时先检查是否误把 `.ajcgm` 打进了 `res/raw` 或 `assets`.
 - [ ] P8.5 舰队冒烟与架构说明: 附录 B 全部条目在 AVD (API 24), Sony G8441 (API 28), Sony XQ-AT72 (API 31), Redmi 22120RN86C (API 33), Xiaomi Pad 23046RP50C (API 35) 上执行, 结果表 (条目 x 设备) 写入本条目 (E3). 另写 `docs/dev/layout-code-generation-architecture.md` (流水线, 包与模块, 信任链, 数据流, 如何训练与发布新版本, 已知局限), 只写实现事实, 不重复本 Roadmap 的决策表.
 - [ ] P8.6 (可选) 用户文档页: 在文档仓库的布局分析页面增加 "生成代码" 小节 (选项含义, 模型辅助的作用与隐私说明, 如何导入本地模型). 仅文档, 不涉及 d.ts / Ace 声明 (D9).
@@ -348,7 +348,7 @@ py -3.12 tools/codegen-model-distribution/prepare_bootstrap.py --catalog codegen
 | Q10 | 同一时刻一个 "当前模型" (D5), 还是每次生成可临时选择? | 建议一个当前模型, 在管理页切换; 生成对话框只显示当前模型名. |
 | Q11 | 更新后旧版本默认保留还是删除? | 建议保留, 完成界面提供 "删除旧版本" (P6.6); 管理页显示占用空间. |
 | Q12 | 模型管理入口放在设置的哪个分类? | 建议放在 "无障碍服务" 分类末尾 (与布局分析同属自动化功能); 备选: 新建 "布局分析" 分类. |
-| Q13 | 官方 `modelId` 与显示名. | 建议 `autojs6.codegen.ranker`, 显示名 "AutoJs6 代码生成排序模型". |
+| Q13 | 官方 `modelId` 与显示名. | 建议 `idlefish6.codegen.ranker`, 显示名 "Idlefish6 代码生成排序模型". |
 
 ## 附录 B. 冒烟清单
 
@@ -389,7 +389,7 @@ py -3.12 tools/codegen-model-distribution/prepare_bootstrap.py --catalog codegen
 | 界面 (新增 / 改动) | `ui/floating/codegen/{CodeGenerateDialog,CodeGenOptionsState,CodeGenResultDialog,CodeGenFlow,ModelComparisonView,ModelDuplicateDialog}.kt`, `ui/settings/codegen/{CodeGenModelsActivity,CodeGenModelsPreference,CodeGenModelsViewModel}.kt`, `ui/floating/LayoutFloatyWindow.kt` (入口), `res/xml/fragment_preferences.xml` (Q12), `AndroidManifest.xml` (管理页 Activity) |
 | 删除 | `codegeneration/**`, `ui/floating/CodeGenerateDialog.java`, `app/src/test/.../FlowCodeStyleTest.kt` (P1.8) |
 | 资源 | `res/values{,-ar,-en,-es,-fr,-ja,-ko,-ru,-zh,-zh-rHK,-zh-rTW}/strings.xml`, `strings_donottranslate.xml` (`key_codegen_use_model`, `key_codegen_model_current`), `res/raw/codegen_model_catalog_v1.json`, `res/raw/codegen_model_catalog_public_key_v1.der` (P5.5) |
-| 单测与夹具 | `app/src/test/java/org/autojs/autojs/core/accessibility/codegen/**`, `app/src/test/resources/codegen/*.layout.json`, `app/src/test/resources/codegen/models/tiny-test-v1.ajcgm`, 复用 `core/automator/FakeUiNode.kt` |
+| 单测与夹具 | `app/src/test/java/com/taobao/idlefish/y/core/accessibility/codegen/**`, `app/src/test/resources/codegen/*.layout.json`, `app/src/test/resources/codegen/models/tiny-test-v1.ajcgm`, 复用 `core/automator/FakeUiNode.kt` |
 | 数据与训练 | `test-apps/codegen-fixture/` (P2.2), `tools/codegen-model/{capture,label,dataset,train,package}/` (P2-P4, P8.1) |
 | Shared-Assets | `codegen-models/`, `tools/codegen-model-distribution/`, `.github/workflows/publish-codegen-models.yml` (P5) |
 | 文档 | 本文, `docs/dev/layout-code-generation-architecture.md` (P8.5) |
@@ -472,7 +472,7 @@ Flow 风格 (`FlowRenderer`). 条件 `C`: `SELF` 族为 `S` (单个且接收者�
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `format` | int | 固定 1 |
-| `modelId` | string | `^[a-z0-9][a-z0-9._-]{1,63}$`, 官方为 `autojs6.codegen.ranker` (Q13) |
+| `modelId` | string | `^[a-z0-9][a-z0-9._-]{1,63}$`, 官方为 `idlefish6.codegen.ranker` (Q13) |
 | `displayName` | object | 语言标签到名称, 至少含 `en`; 缺当前语言时回退 `en` |
 | `versionCode` / `versionName` | int / string | `versionCode` > 0, 同一 `modelId` 内单调递增 |
 | `kind` / `algorithm` | string | 固定 `ranker` / `catboost-oblivious` |
@@ -481,8 +481,8 @@ Flow 风格 (`FlowRenderer`). 条件 `C`: `SELF` 族为 `S` (单个且接收者�
 | `dataset` | object | `datasetId`, `groups` (训练任务组数), `createdAt` |
 | `metrics` | object | 附录 E.4 指标的摘要: `test` / `realTest` 各含 `top1Survival`, `ruleTop1Survival`, `regret`, `groups` |
 | `training` | object | 工具版本 (CatBoost, Python), 宿主仓库提交 hash, `trainedAt` |
-| `minHostVersionCode` | int | 低于此值的宿主显示 "需要更新 AutoJs6" |
-| `license` / `publisher` | string | SPDX 表达式 / 发布者 (官方为 `AutoJs6`) |
+| `minHostVersionCode` | int | 低于此值的宿主显示 "需要更新 Idlefish6" |
+| `license` / `publisher` | string | SPDX 表达式 / 发布者 (官方为 `Idlefish6`) |
 
 目录 (`catalog-v1.json`) 的每个版本项字段见 P5.2; 其中 `featureSchemaVersion`, `featureNamesHash`, `minHostVersionCode`, `datasetId`, `metrics`, `license` 与包内 manifest 必须一致 (`prepare_catalog.py` 校验), 使下载前即可做重复检测与版本对比 (P6.4).
 
@@ -545,7 +545,7 @@ G1 / G2 的数值为首版建议, 由维护者在 P8.1 前确认 (可随数据�
 | 来源 | 官方 / 自定义 (D15) | 登记表或目录 |
 | 内容 | sha256 前 12 位 | 文件 |
 | 大小 | 人类可读 (KiB / MiB) | 文件或目录 |
-| 兼容性 | `featureSchemaVersion` + "兼容 / 不兼容 / 需要更新 AutoJs6" | manifest + 宿主 |
+| 兼容性 | `featureSchemaVersion` + "兼容 / 不兼容 / 需要更新 Idlefish6" | manifest + 宿主 |
 | 数据集 | `datasetId` 与创建日期 | manifest |
 | 指标 | `top1Survival` (real-test) 与相对规则的差值 | manifest `metrics` |
 | 发布时间 | `releasedAt` (目录) 或 `trainedAt` (包) | 目录 / manifest |

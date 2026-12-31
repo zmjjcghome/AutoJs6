@@ -23,7 +23,7 @@ This batch makes page-native getUserMedia/MediaRecorder usable from Node.js, Bun
 | Offline Docs | 6.8.16, build 167 |
 | APK Builder | 1.2.6, build 81; host 5568 |
 
-Documentation source: `6d23c2584c72589d768dd40fe08fef689bb20a06`. Both Offline Docs provenance files pin that commit. The real runtime kit is `autojs6-runtime-v6.8.0+5568-a2957018dad223ae69357556012ba9435a18304a-arm64-v8a`: the SHA identifies the real pre-change host source base plus this batch's reviewed changes. All six accepted packaged APK DEX sets match that template exactly; signatures were verified and differ from the host signature.
+Documentation source: `6d23c2584c72589d768dd40fe08fef689bb20a06`. Both Offline Docs provenance files pin that commit. The real runtime kit is `idlefish6-runtime-v6.8.0+5568-a2957018dad223ae69357556012ba9435a18304a-arm64-v8a`: the SHA identifies the real pre-change host source base plus this batch's reviewed changes. All six accepted packaged APK DEX sets match that template exactly; signatures were verified and differ from the host signature.
 
 Ten-language release notes, generated histories, Node/Bun canonical declarations, DTS runtime copies and Ace's bundled declaration/index assets were synchronized. No publication, push, release or registry/catalog deployment was performed.
 
@@ -48,12 +48,12 @@ Desktop checks passed: shared Node/Bun facade synchronization and behavioral fix
 
 | JVM suite | Tests | Skipped |
 | --- | ---: | ---: |
-| AutoJs6 | 4717 | 26 |
-| AutoJs6-Plugin-NodeJs-Runtime | 96 | 0 |
-| AutoJs6-Plugin-Bun-Runtime | 59 | 0 |
-| AutoJs6-Plugin-Ace-Editor | 187 | 0 |
-| AutoJs6-Plugin-APK-Builder-Template | 40 | 0 |
-| AutoJs6-Plugin-Offline-Docs | 2 | 0 |
+| Idlefish6 | 4717 | 26 |
+| Idlefish6-Plugin-NodeJs-Runtime | 96 | 0 |
+| Idlefish6-Plugin-Bun-Runtime | 59 | 0 |
+| Idlefish6-Plugin-Ace-Editor | 187 | 0 |
+| Idlefish6-Plugin-APK-Builder-Template | 40 | 0 |
+| Idlefish6-Plugin-Offline-Docs | 2 | 0 |
 
 Total: 5101 discovered, 5075 executed successfully, 26 skipped, no failures/errors. The new Builder test verifies permission dependency preservation and absence of implicit camera/microphone grants when not selected.
 

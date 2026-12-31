@@ -161,7 +161,7 @@ DAP 部分 (规范 1.71.x): 能力 `supportsDataBreakpoints`; 请求 `dataBreakp
 | 层 | 要做的 | 规模 |
 |---|---|---|
 | 契约 `plugin-api/debug-adapter-api` | v1 已预留 (T71: `breakpoints.dataInfo` / `breakpoints.setData`, 特性 `data_breakpoints`, 停止原因 `data_breakpoint`, 字段 `dataId` / `accessType` / `accessTypes`, `DATA_ACCESS_TYPE_*`). 在 v1 内追加 (同 T127 的规则): 宿主宣告特性后两个方法生效, 协议文档 "Data Breakpoint Slot" 一节改写为正式说明 (请求与应答字段, 失效事件, 停止原因附带的 `dataId` 与写入行), 不升 `contractVersion`, 不改 AIDL; 常量已在 AAR 里, 插件不必重新放置 AAR (除非新增事件字段的常量) | 小 |
-| Rhino fork | 钩子 (C2): `StandardSlot` 的 `WATCHED` 位与慢路径, `ScriptableObject.setSlotValue`, `NativeArray` 转出密集存储, `ACallFrame` 字段与三条写变量指令, `DebugScope` 的帧与下标访问; 公开 API (例如 `org.mozilla.javascript.debug.DataWatches`: 监视属性 / 元素 / 变量, 取消, 回调接口); JUnit 5 测试 (第 2.2 节的用例), 新标记 `// AutoJs6: data breakpoints` 与 HOOKS.md 登记 (`HooksRegistryTest` 要认新标记), changelog 10 语言, 构建 jar 换入宿主 | 约 30 行钩子 + 一个新文件 |
+| Rhino fork | 钩子 (C2): `StandardSlot` 的 `WATCHED` 位与慢路径, `ScriptableObject.setSlotValue`, `NativeArray` 转出密集存储, `ACallFrame` 字段与三条写变量指令, `DebugScope` 的帧与下标访问; 公开 API (例如 `org.mozilla.javascript.debug.DataWatches`: 监视属性 / 元素 / 变量, 取消, 回调接口); JUnit 5 测试 (第 2.2 节的用例), 新标记 `// Idlefish6: data breakpoints` 与 HOOKS.md 登记 (`HooksRegistryTest` 要认新标记), changelog 10 语言, 构建 jar 换入宿主 | 约 30 行钩子 + 一个新文件 |
 | 宿主调试核心 | 数据断点表 (会话内), 由变量句柄解析 dataId (`DebugHandle.Scope` 的局部 / 闭包 / 全局, `DebugHandle.Value` 的属性 / 元素; 解析方式与 `setVariable` 的 `ScopeLayout` 一致), 推迟到下一行事件停下, 条件与命中次数, 失效检测 (帧退出, 删除, 回收), 停止事件, 调试器自身写入的屏蔽; JVM 与设备测试 | 主要工作量 |
 | 调试代理 (宿主) | 宣告 `data_breakpoints`, 两个方法的分派与参数检查, 失效事件 | 小 |
 | 插件 | `DapCapabilities` 在宿主宣告特性时声明 `supportsDataBreakpoints`, `DapMapping` 的两个请求与停止原因, 失效事件转 `breakpoint`; JVM 测试 (假宿主) 与 P7.1 矩阵加一格 | 小 |
@@ -216,5 +216,5 @@ cp orig.jar C2.jar && (cd classes && jar uf ../C2.jar org)
 # 设备 (app_process, 同进程交替): 去掉 tools/ 与 JFREmitter 后 d8 --min-api 28 转 dex, 与 harness / 驱动一起推到 /data/local/tmp/probe-databp
 CLASSPATH=/data/local/tmp/probe-databp/ddriver-dex.zip app_process /data/local/tmp/probe-databp DalvikBench harness-dex.zip databp-core.js 8 2 A=A-dex.zip C2=C2-dex.zip order=block modes=m0,m1,m3,m2,m0post,m1post
 py -3 analyze.py <结果文件>
-# 语义核对 (JVM): java -cp "C2.jar;sem" org.autojs.spike.databp.SemanticsCheck
+# 语义核对 (JVM): java -cp "C2.jar;sem" com.taobao.idlefish.y.spike.databp.SemanticsCheck
 ```

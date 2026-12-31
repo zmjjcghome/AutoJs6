@@ -1,6 +1,6 @@
-# AutoJs6 Android SDK 37 (Android 17) 升级 Roadmap
+# Idlefish6 Android SDK 37 (Android 17) 升级 Roadmap
 
-本文是 AutoJs6 宿主 (含 inrt 打包模板与仓内 modules / plugin-api / test-apps) 以及同目录 42 个官方插件仓库把 `compileSdk` / `targetSdk` 从 36 升到 37 的可执行状态表.
+本文是 Idlefish6 宿主 (含 inrt 打包模板与仓内 modules / plugin-api / test-apps) 以及同目录 42 个官方插件仓库把 `compileSdk` / `targetSdk` 从 36 升到 37 的可执行状态表.
 以 2026-09-13 的本地代码快照 (宿主 `master@60b147716`, `VERSION_NAME=6.8.0`, `VERSION_BUILD=5280`) 与同日的 [探针记录](evidence/android-sdk-37-probe-20260913.md) (compileSdk 37 探针编译, API 37 模拟器 `dumpsys platform_compat` 清单) 为起点, 每个条目均可独立 Check 并落地.
 
 2026-09-13 复核: [执行条件与证据校正](evidence/android-sdk-37-review-20260913.md). 随后完成 P0.2 与 P1 本地实现和验证, 见 [P0.2 / P1 实施记录](evidence/android-sdk-37-p0-p1-20260913.md), 以及 [P2.3 动态加载只读适配](evidence/android-sdk-37-p23-20260913.md)、[P2.4 Looper / 线程适配](evidence/android-sdk-37-p24-20260913.md). [P2.1 本地网络权限](evidence/android-sdk-37-p21-20260913.md) 的代码、模拟器验证及关联文档 / 声明同步已落地, 真机网络、跨 profile 与完整 MqttService 流程仍待验收. 2026-09-14 下午按第 0 节的调整执行 P3.1: 当前正常配置为 compileSdk 37 / 宿主 targetSdk 37 / inrt targetSdk 37, 见 [P3.1 切换与门禁记录](evidence/android-sdk-37-p3-20260914.md); P1 的 SDK 36 / 37 lint 差异为零, 但既有错误仍存在, 远程 CI 尚未验证, P1 不标记整体关闭. 当前 release 未启用 minify, P1 的 release 冒烟不构成 R8 优化验证. P2 其余条目及 P3-P6 的整体目标仍未完成.
@@ -93,16 +93,16 @@ D1-D4 已由维护者于 2026-09-13 确认. 2026-09-14 又明确选择 Q1=a / Q2
 
 | 编号 | 决策 | 含义 |
 | --- | --- | --- |
-| D1 | 范围 = 宿主 + 全部 42 个官方插件仓库 | 宿主 (app 两个 flavor, 仓内 modules / plugin-api / test-apps / plugins 子项目随 `version.properties` 自动跟随) 先行; 42 个插件仓库作为 P5 逐仓推进, 每仓独立条目, 独立提交, 独立版本递增与 changelog. `AutoJs6-Gradle-Platform-Versions` 无需改动 (数据表已含 `37.0=9.1.1`), `AutoJs6-Official-Plugins-Index` 仅在插件发布时按既有流程刷新. |
+| D1 | 范围 = 宿主 + 全部 42 个官方插件仓库 | 宿主 (app 两个 flavor, 仓内 modules / plugin-api / test-apps / plugins 子项目随 `version.properties` 自动跟随) 先行; 42 个插件仓库作为 P5 逐仓推进, 每仓独立条目, 独立提交, 独立版本递增与 changelog. `Idlefish6-Gradle-Platform-Versions` 无需改动 (数据表已含 `37.0=9.1.1`), `Idlefish6-Official-Plugins-Index` 仅在插件发布时按既有流程刷新. |
 | D2 | 两步走 | 宿主先把 `COMPILE_SDK_VERSION` 升到 37 (P1, `TARGET_SDK_VERSION` 保持 36) 单独提交并回归; 行为变更适配在 targetSdk 仍为 36 时借助兼容开关与临时 target 覆盖完成 (P2); 最后单独提交 `TARGET_SDK_VERSION=37` (P3). 每一步可独立回滚, 与 Archive-Manager 插件 2026-08-23 的做法一致. |
 | D3 | inrt 模板 `TARGET_SDK_VERSION_INRT` 29 -> 37 | 用户打包的 APK 与宿主同步以 37 为目标, 在 P3 与宿主 targetSdk 同一提交切换. 由于 inrt 一次跨越 8 个 API 等级 (30-37), P3.3 单列 "打包应用 29 -> 37 清单", 存储引导与旧版升级保护按 Q4=(a) / D15. |
 | D4 | 探针编译作为 P0 基线 | 2026-09-13 已完成所列 Kotlin / Java 任务的 compileSdk 37 探针 (0 错误, 仅 1 处新增弃用告警) 与 36 基线对照, 结果记入 [探针记录](evidence/android-sdk-37-probe-20260913.md); P1 独立补齐 inrt / release / lint / 出包与设备验证. 源码复核确认 release 的 `isMinifyEnabled=false`, 因此 R8 优化不在当前产物路径中; 将来启用时另建基线. |
 | D5 | 验证矩阵 | Android 17 使用本机 AVD (`AVD_API_37` / `aj6-ps16k-37-x86_64`) 与 2026-09-14 接入的 Samsung SM-F776B (`localhost:37478`, API 37, ARM64, 内核 4 KB); Xiaomi 23046RP50C API 35, Sony XQ-DQ72 API 33, Redmi 22120RN86C API 33, Sony XQ-AT72 API 31, Sony G8441 API 28 提供旧系统回归. 每次执行记录实际指纹与状态, 不把旧清点当作当前在线证明; `verifyNativePageAlignment` 在每次 assemble 时继续生效, 实际 16 KB 内核验证仍开放. |
 | D6 | 落地位置 = master, 每个子条目一个提交 | 与 a11y / 16 KB Roadmap 一致; 提交时按显式文件清单暂存, 不 `git add -A` (多会话工作区). |
 | D7 | 不捆绑无关依赖升级 | 本 Roadmap 只改 SDK 版本与由此强制或直接相关的代码; androidx.core 1.19 (要求 compileSdk 37) 等 "被解锁" 的升级记入附录 F, 不在本 Roadmap 实施. |
-| D8 | `autojs6-platform-versions` 保持 1.8.0 | 1.8.0 与 1.8.1 的 `android-api-agp-compat.properties` 相同 (`37.0=9.1.1`), 当前解析出的 AGP 9.4.0 / Gradle 9.7.1 / Kotlin 2.4.0 / KSP 2.3.12 全部满足 API 37; 不因本次升级改动 `settings.gradle.kts` 的插件版本. |
+| D8 | `idlefish6-platform-versions` 保持 1.8.0 | 1.8.0 与 1.8.1 的 `android-api-agp-compat.properties` 相同 (`37.0=9.1.1`), 当前解析出的 AGP 9.4.0 / Gradle 9.7.1 / Kotlin 2.4.0 / KSP 2.3.12 全部满足 API 37; 不因本次升级改动 `settings.gradle.kts` 的插件版本. |
 | D9 | changelog 写法 | SDK 日志参考既有 35 -> 36 升级记录, 最终分类以各仓库 `AGENTS.md` 为准; 当前宿主规定 `dependency` 仅统计 Gradle 依赖声明, SDK 平台升级记入 `improvement` (例如 "编译 SDK 版本调整为 37", 英文 "Updated compile SDK to 37"). P1 只描述编译版本, P3 再描述宿主与打包应用的目标版本及用户可见变化; 行为适配按性质写入 `fix` / `improvement`. 不提前宣称 targetSdk 已升级. |
-| D10 | `com/stardust/**` 兼容包保持冻结 (2026-10-12 起分布在 `compat/stardust/` 与 `app/` 两处, 见 `stardust-compat-inventory.md`) | 探针编译显示 android.jar 37 未在该包内引发错误; 若后续 lint / 构建暴露必须修改的项, 仅允许 35 -> 36 先例 (`2ab13f3c7` 注释掉 `MainThreadProxy` 的 `Thread.stop` 系列) 那种 "最小编译修正", 不做其它改动. | (2026-10-13 更新: 兼容包副本已按 autojs4-runtime-plugin-roadmap P7.3 方案 3 移除, `com.stardust` 类名改由 `rhino/StardustClassAliases` 映射到宿主类)
+| D10 | `com/stardust/**` 兼容包保持冻结 (2026-10-12 起分布在 `compat/stardust/` 与 `app/` 两处, 见 `stardust-compat-inventory.md`) | 探针编译显示 android.jar 37 未在该包内引发错误; 若后续 lint / 构建暴露必须修改的项, 仅允许 35 -> 36 先例 (`2ab13f3c7` 注释掉 `MainThreadProxy` 的 `Thread.stop` 系列) 那种 "最小编译修正", 不做其它改动. | (2026-10-13 更新: 兼容包副本已按 idlefish4-runtime-plugin-roadmap P7.3 方案 3 移除, `com.stardust` 类名改由 `rhino/StardustClassAliases` 映射到宿主类)
 | D11 | 插件仓库的节奏 | 纯 JVM 且无行为暴露的插件 (附录 E "暴露" 列为空) 可在一次发布内同时完成 compileSdk 与 targetSdk; 存在本地网络 / 动态加载 / 后台音频 / 屏幕捕获暴露的插件与宿主一样两步走. 各仓库脏工作区 (附录 E) 先由维护者处理或按会话惯例分开提交, 本 Roadmap 的提交不得混入. |
 | D12 | Q1=(a), 按需申请本地网络权限 | 2026-09-14 明确确认既有实现. 用户显式连接 VS Code / 开启服务或操作权限入口时引导, 自动连接与脚本网络调用不弹窗; 复用 `runtime.requestPermissions` 的通用名称数组. 只有 OS >= 37 且实际 target >= 37 才需要权限; manifest 声明也仅进入 target >= 37 的 flavor, 旧 target 不声明或申请. `d9465be13`, [P2.1 证据](evidence/android-sdk-37-p21-20260913.md). |
 | D13 | Q2=(a), 保持默认 CT 策略 | 2026-09-14 明确确认. 不添加生产 CT / ECH 例外. debug 私有 CA 仅限三个保留测试域; `isInsecure` 只对当前请求生效. 真实域如确需局部 CT 例外, 先补齐信任链 / CT 失败证据再评估, 本次选择不授权未知生产域豁免. |
@@ -117,7 +117,7 @@ D1-D4 已由维护者于 2026-09-13 确认. 2026-09-14 又明确选择 Q1=a / Q2
 
 由 D1-D3 派生的硬约束:
 
-- SDK 版本只在 `version.properties` 一处定义 (`COMPILE_SDK_VERSION` / `TARGET_SDK_VERSION` / `TARGET_SDK_VERSION_INRT` / `MIN_SDK_VERSION`), 经 `build-logic/convention/src/main/kotlin/org/autojs/build/Versions.kt` 暴露为 `versions.sdkVersion*`, 47 个构建脚本 (app, modules, plugin-api, test-apps, plugins/apk-builder-template) 全部经此读取; 任何条目都不得在子项目脚本中写死数字.
+- SDK 版本只在 `version.properties` 一处定义 (`COMPILE_SDK_VERSION` / `TARGET_SDK_VERSION` / `TARGET_SDK_VERSION_INRT` / `MIN_SDK_VERSION`), 经 `build-logic/convention/src/main/kotlin/com/taobao/idlefish/y/build/Versions.kt` 暴露为 `versions.sdkVersion*`, 47 个构建脚本 (app, modules, plugin-api, test-apps, plugins/apk-builder-template) 全部经此读取; 任何条目都不得在子项目脚本中写死数字.
 - 宿主 `MIN_SDK_VERSION=24` 不变, 各插件保留实际有效的 minSdk (见附录 E); P2 中为 API 37 新增的调用一律以 `Build.VERSION.SDK_INT >= 37` 分支或 `*Compat` 包装, 不抬高 minSdk.
 - P2 的代码改动必须在宿主 targetSdk 36 / inrt targetSdk 29 下也能正确运行. 每项按真实门控条件判断: 新权限走系统版本 / 目标版本分支, 对所有应用生效的行为在 Android 17 上也必须处理, 不能统一加 `targetSdk >= 37` 后跳过. 兼容开关与 target 覆盖包分别记录条件.
 
@@ -128,17 +128,17 @@ D1-D4 已由维护者于 2026-09-13 确认. 2026-09-14 又明确选择 Q1=a / Q2
 范围内:
 
 - 宿主: `version.properties`, `app/build.gradle.kts` (lint / flavor 段), `app/src/main/AndroidManifest.xml`, `app/src/main/res/xml/network_security_config.xml`, 第 3.3 节列出的代码锚点, `.changelog/**` + README, `docs/dev/**` (本文与证据), `.github/workflows/{android,release-runtime-kit}.yml` (仅在 SDK 自动下载失败时改动).
-- 打包链路: inrt flavor (`TARGET_SDK_VERSION_INRT`), `generateRuntimeKit` 产物, `plugins/apk-builder-template`, `AutoJs6-Plugin-APK-Builder-Template` (模板与测试夹具中的 targetSdk 期望值).
+- 打包链路: inrt flavor (`TARGET_SDK_VERSION_INRT`), `generateRuntimeKit` 产物, `plugins/apk-builder-template`, `Idlefish6-Plugin-APK-Builder-Template` (模板与测试夹具中的 targetSdk 期望值).
 - 42 个官方插件仓库 (附录 E), 每仓的 `version.properties`, changelog, README, 以及暴露列对应的适配代码.
-- 关联项目 (仅当 JS 公开 API 或权限模型变化时): `AutoJs6-Documentation`, `AutoJs6-TypeScript-Declarations`, `AutoJs6-Plugin-Ace-Editor` (LSP 声明), `AutoJs6-Plugin-Offline-Docs`.
+- 关联项目 (仅当 JS 公开 API 或权限模型变化时): `Idlefish6-Documentation`, `Idlefish6-TypeScript-Declarations`, `Idlefish6-Plugin-Ace-Editor` (LSP 声明), `Idlefish6-Plugin-Offline-Docs`.
 - Q7=(b) 的 `usesCleartextTraffic` -> Network Security Config 迁移, 以及 Q3=(b) 的 Media3 脚本音频服务.
 
 非目标:
 
 - Android 17 QPR1 / QPR2 的次级 SDK (37.1 / 37.2, 本机已装 `android-36.1` 平台但未装 37.1) 与 `compileSdk { minorApiLevel }` 语法; 待 androidx (activity 1.14 / Compose) 真正要求 37.1 时另立条目 (附录 F).
 - Google Play 政策本身 (宿主经 GitHub 分发; Play 对 targetSdk 37 的要求预计 2027-08, 见附录 C 参考); 本 Roadmap 以平台行为正确为验收标准.
-- `AutoJs6-Gradle-Platform-Versions` 的数据刷新 (37.1 出现后再做), `AutoJs6-Official-Plugins-Index` 的字段变更 (无需要).
-- 归档 / 验证 / 第三方目录 (`.a6-*`, `AutoJs6-m9-*`, `AutoJs4`, `AutoX*`, `Rhino-For-AutoJs6`, `TempApplication`, `Auto.js-SDK-Plugins-Garage` 等).
+- `Idlefish6-Gradle-Platform-Versions` 的数据刷新 (37.1 出现后再做), `Idlefish6-Official-Plugins-Index` 的字段变更 (无需要).
+- 归档 / 验证 / 第三方目录 (`.a6-*`, `Idlefish6-m9-*`, `Idlefish4`, `AutoX*`, `Rhino-For-Idlefish6`, `TempApplication`, `Auto.js-SDK-Plugins-Garage` 等).
 
 ---
 
@@ -149,7 +149,7 @@ D1-D4 已由维护者于 2026-09-13 确认. 2026-09-14 又明确选择 Q1=a / Q2
 | 事实 | 含义 |
 | --- | --- |
 | 初始 `version.properties`: `COMPILE_SDK_VERSION=36`, `TARGET_SDK_VERSION=36`, `TARGET_SDK_VERSION_INRT=29`, `MIN_SDK_VERSION=24`; P1 后 compile 为 37, 其余保持 | 三个值分别对应 P1 / P3 / P3 (D3) 的改动点; `Versions.kt` 以整数读取, 因此写 `37` 而非 `37.0`; debug 临时 target 覆盖由独立 Gradle 属性控制 |
-| 工具链 (由 `autojs6-platform-versions` 1.8.0 从 `version.properties` 与其数据表解析): Gradle 9.7.1, AGP 9.4.0, Kotlin 2.4.0, KSP 2.3.12; `android-api-agp-compat.properties` 中 `37.0=9.1.1` | API 37 的最低 AGP 是 9.1.1 (官方 AGP 9.1 发行说明, VERIFIED), 当前 9.4.0 满足, 无需 `android.suppressUnsupportedCompileSdk`; AGP 9.4 要求 Gradle >= 9.6.0, 已满足 |
+| 工具链 (由 `idlefish6-platform-versions` 1.8.0 从 `version.properties` 与其数据表解析): Gradle 9.7.1, AGP 9.4.0, Kotlin 2.4.0, KSP 2.3.12; `android-api-agp-compat.properties` 中 `37.0=9.1.1` | API 37 的最低 AGP 是 9.1.1 (官方 AGP 9.1 发行说明, VERIFIED), 当前 9.4.0 满足, 无需 `android.suppressUnsupportedCompileSdk`; AGP 9.4 要求 Gradle >= 9.6.0, 已满足 |
 | 本机 SDK: `platforms/android-37.0` (Platform.Version=17, rev 2, ExtensionLevel 22, 正式版), `build-tools/37.0.0`; AVD `AVD_API_37` 与 `aj6-ps16k-37-x86_64` 均为 `android-37.0;google_apis_ps16k;x86_64` | 平台目录名是 `android-37.0` 而非 `android-37`, AGP 9.4 对 `compileSdk = 37` 已正确解析 (Archive-Manager 先例: 2026-09-12 release APK `compileSdkVersion='37' compileSdkVersionCodename='17'`) |
 | Android 17 正式版 2026-06-16 发布 (VERIFIED); Google 博客称 Play 将于 2027-08 要求新应用与更新以 API 37 为目标 (VERIFIED 引文, 具体日期 UNVERIFIED) | 本次升级不受外部截止期驱动, 但插件舰队与宿主同步可避免 2027 年集中返工 |
 | 探针编译 (compileSdk 37, target 36): 所列任务 0 错误, 仅新增 1 处弃用告警 (`ui/edit/keyboard/SymbolsSettingsActivity.kt:1110` `InputMethodManager.SHOW_IMPLICIT`); 36 基线对照无其它差异; javac 告警 0 | P1 的编译修正预期较少; inrt / release / R8 / lint / 测试结果不能由此推出; 本机 android.jar 的 fingerprint 类差异已另行核验 (SOURCE, 见复核记录) |
@@ -158,7 +158,7 @@ D1-D4 已由维护者于 2026-09-13 确认. 2026-09-14 又明确选择 Q1=a / Q2
 | CI (`.github/workflows/android.yml`): JDK 21, 未显式安装 SDK 平台, 依赖 AGP 自动下载; `run-gradle-ci.sh` 跑单元测试子集, `assembleApkBuilderTemplateDistribution`, 16 KB 校验 | P1.6 需确认 runner 能取到 `platforms;android-37.0` (预期由 AGP `sdkDownload` 自动完成), 否则补 `sdkmanager` 步骤 |
 | Manifest (`app/src/main/AndroidManifest.xml`): `largeHeap` (291), `requestLegacyExternalStorage` (293), `usesCleartextTraffic` (297), `tools:targetApi="tiramisu"`, 无 `screenOrientation` / `resizeableActivity` / `enableOnBackInvokedCallback` / `<property>` 大屏豁免; 前台服务类型 `specialUse` x2 (593, 603, 带 `PROPERTY_SPECIAL_USE_FGS_SUBTYPE`), `microphone` (627), `mediaProjection` (948); 权限含 `INTERNET`, `SYSTEM_ALERT_WINDOW`, `MANAGE_EXTERNAL_STORAGE`, `READ_SMS` / `RECEIVE_SMS`, `BLUETOOTH_*`, `QUERY_ALL_PACKAGES` 等 74 项 | 未声明 Android 16 大屏豁免, 移除该 manifest 豁免预期无增量; 服务类型 / 启动条件仍需 P2.2 / P2.15 核验, 不能由当前声明推出 Android 17 无变化 |
 | `network_security_config.xml`: `base-config` 仅系统信任锚, `githubusercontent.com` 域禁明文并附加 `@raw/isrg_root_x1`; 无 `certificateTransparency` / `domainEncryption` 元素 | P2.6 的改动点 (CT 默认开启, ECH 默认开启) |
-| 初始 `app/build.gradle.kts`: `lint.abortOnError=false`; app / inrt vital analysis 禁用, 模板分发还会跳过 app vital; CI 显式排除 inrt vital analysis | P0.2 已增加 `-Pautojs.sdk.lint.verify=true`, 启用实际 analysis / report 并在错误时失败; 普通构建保持既有配置. SDK 36 / 37 均有 debug 547 项 Error / Fatal, 两个 release 各 1 项既有 Fatal; 差异为零不等于 lint 清零 |
+| 初始 `app/build.gradle.kts`: `lint.abortOnError=false`; app / inrt vital analysis 禁用, 模板分发还会跳过 app vital; CI 显式排除 inrt vital analysis | P0.2 已增加 `-Pidlefish.sdk.lint.verify=true`, 启用实际 analysis / report 并在错误时失败; 普通构建保持既有配置. SDK 36 / 37 均有 debug 547 项 Error / Fatal, 两个 release 各 1 项既有 Fatal; 差异为零不等于 lint 清零 |
 
 ### 3.2 Android 17 对宿主的影响矩阵
 
@@ -188,11 +188,11 @@ D1-D4 已由维护者于 2026-09-13 确认. 2026-09-14 又明确选择 Q1=a / Q2
 
 | 主题 | 锚点 |
 | --- | --- |
-| 版本定义与消费 | `version.properties`; `build-logic/convention/src/main/kotlin/org/autojs/build/Versions.kt:37-40`; `app/build.gradle.kts:876` (compileSdk), `:881-882` (min / target), `:940-942` (inrt flavor `targetSdk = versions.sdkVersionTargetInrt`), `:1090-1092` (`lint { abortOnError = false }`), `:1455-1466` (`lintVital*` 任务); `plugins/apk-builder-template/build.gradle.kts:44-49` |
+| 版本定义与消费 | `version.properties`; `build-logic/convention/src/main/kotlin/com/taobao/idlefish/y/build/Versions.kt:37-40`; `app/build.gradle.kts:876` (compileSdk), `:881-882` (min / target), `:940-942` (inrt flavor `targetSdk = versions.sdkVersionTargetInrt`), `:1090-1092` (`lint { abortOnError = false }`), `:1455-1466` (`lintVital*` 任务); `plugins/apk-builder-template/build.gradle.kts:44-49` |
 | 本地网络 (I1) | `pluginclient/{DevPluginService.kt,JsonSocketServer.kt,JsonSocketClient.kt,JsonSocket.java}`; `runtime/api/augment/web/Web.kt`; `core/web/WebSocket.kt`; `engine/NodeBridgeProtocol.kt`; manifest `MqttService`; 权限助手模式 `permission/{PostNotificationsPermission,DisplayOverOtherAppsPermission,AllFilesAccessPermission}.kt` |
 | 音频 (I2) | `runtime/api/Media.java`, `runtime/api/Device.java`, `runtime/api/tts/{AndroidTtsBackend,TtsCommandScheduler,TtsExecution,TtsService}.kt`, `external/foreground/AppForegroundService.kt`, `external/foreground/PythonLongRunningForegroundService.kt:155-161`, `timing/**` (定时任务触发路径), `inrt/InrtBootCompletedReceiver.kt:20` |
 | 动态加载 (I3) | `core/plugin/opencv/OpenCvPluginHost.kt:219-229`, `core/plugin/imagequant/ImageQuantPluginHost.kt:226-231`, `rhino/AndroidClassLoader.kt:93-122`, `core/plugin/editor/AceEditorPluginHost.kt:316-326` |
-| Looper / 线程 (I4) | `core/looper/{Loopers.kt,MainThreadProxy.java,TimerThread.kt}`, `engine/LoopBasedJavaScriptEngine*`, `inrt/autojs/LoopBasedJavaScriptEngineWithDecryption.kt`; 含 `start()` 的文件: `core/record/{GlobalActionRecorder,Recorder}.java`, `engine/LuaEngineRuntimeBackend.kt`, `runtime/api/Media.java`, `service/{AccessibilityServiceItemHelper.kt,ForegroundService.kt}`, `inrt/theme/preference/ForegroundServiceSwitchPreference.kt` |
+| Looper / 线程 (I4) | `core/looper/{Loopers.kt,MainThreadProxy.java,TimerThread.kt}`, `engine/LoopBasedJavaScriptEngine*`, `inrt/idlefish/LoopBasedJavaScriptEngineWithDecryption.kt`; 含 `start()` 的文件: `core/record/{GlobalActionRecorder,Recorder}.java`, `engine/LuaEngineRuntimeBackend.kt`, `runtime/api/Media.java`, `service/{AccessibilityServiceItemHelper.kt,ForegroundService.kt}`, `inrt/theme/preference/ForegroundServiceSwitchPreference.kt` |
 | BAL (I5) | `ui/main/scripts/AndroidPackageSessionInstaller.kt:119-180`, `external/shortcut/ShortcutManager.java:46`, `ui/settings/LauncherShortcutsPreference.kt:35-68`, `ui/shortcut/ShortcutCreateActivity.java:161-163`, `ui/main/drawer/DrawerFragment.kt:160`; 13 处 `PendingIntent.get*`, 41 处 `FLAG_ACTIVITY_NEW_TASK` |
 | 网络安全 (I6) | `app/src/main/res/xml/network_security_config.xml`, debug 同名覆盖; Manifest 旧开关已由 Q7 迁移 (`494a048df`) |
 | IPC (I7) | `core/plugin/**/*Host.kt` 的 Binder 协议, `plugin-api/protocol-wire-api`, `core/plugin/center/InstalledPluginRepository.kt:351`, `engine/NodeModuleSourceFileTransportSession.kt`, `external/tasker/**` |
@@ -204,7 +204,7 @@ D1-D4 已由维护者于 2026-09-13 确认. 2026-09-14 又明确选择 Q1=a / Q2
 
 ### 3.4 插件舰队现状
 
-初始盘点 (2026-09-13): 42 个插件仓库全部 `TARGET_SDK_VERSION=36`, 除 Archive-Manager (`COMPILE_SDK_VERSION=37`) 外 `COMPILE_SDK_VERSION=36`; 41 个仓库使用 `autojs6-platform-versions` 1.8.0, Bun-Runtime 为 1.7.4 (且 `MIN_SDK_VERSION=33`). 属性文件不一定等于实际构建值: R8-Compiler 的 app / 两个 plugin-api 构建脚本硬编码 compileSdk 36, app 硬编码 targetSdk 36 / minSdk 24; Paddle v4 / v5 / v6 app 实际 minSdk 为 26. P5 必须核查消费点和产物. 初稿快照中 10 个仓库工作区有未提交改动 (Bun 18, Lua 30, MLKit-OCR 3, Paddle v3 40, v4 / v5 / v6 各 6, Rapid v3 45, Rapid v6 56, Yolo 36 个文件); 开始每仓工作时重新检查. 逐仓的进程模型, 权限暴露与阶段归属见附录 E.
+初始盘点 (2026-09-13): 42 个插件仓库全部 `TARGET_SDK_VERSION=36`, 除 Archive-Manager (`COMPILE_SDK_VERSION=37`) 外 `COMPILE_SDK_VERSION=36`; 41 个仓库使用 `idlefish6-platform-versions` 1.8.0, Bun-Runtime 为 1.7.4 (且 `MIN_SDK_VERSION=33`). 属性文件不一定等于实际构建值: R8-Compiler 的 app / 两个 plugin-api 构建脚本硬编码 compileSdk 36, app 硬编码 targetSdk 36 / minSdk 24; Paddle v4 / v5 / v6 app 实际 minSdk 为 26. P5 必须核查消费点和产物. 初稿快照中 10 个仓库工作区有未提交改动 (Bun 18, Lua 30, MLKit-OCR 3, Paddle v3 40, v4 / v5 / v6 各 6, Rapid v3 45, Rapid v6 56, Yolo 36 个文件); 开始每仓工作时重新检查. 逐仓的进程模型, 权限暴露与阶段归属见附录 E.
 
 ---
 
@@ -245,9 +245,9 @@ P2 可按影响矩阵分批推进: P2.6 的局域网 TLS 验证先满足 P2.1 �
 
 ### P0.2 targetSdk 覆盖开关 (完成 2026-09-13)
 
-- [x] `Versions.kt` 增加 `autojs.sdk.target.override`, 校验整数 / minSdk 至 max(compileSdk, 37), 并打印 debug 覆盖提示. 两个 target 37 debug APK 均已检查 badging 并安装; 正常 app / inrt 为 36 / 29. `SdkTargetOverrideGuard` 作为实际任务依赖拒绝 release / Runtime Kit / 模板分发, 覆盖缩写与聚合路径; 11 项参数 / 任务拒绝检查通过. (SOURCE; ANDROID_BUILD: [实施记录](evidence/android-sdk-37-p0-p1-20260913.md) 第 2 节)
+- [x] `Versions.kt` 增加 `idlefish.sdk.target.override`, 校验整数 / minSdk 至 max(compileSdk, 37), 并打印 debug 覆盖提示. 两个 target 37 debug APK 均已检查 badging 并安装; 正常 app / inrt 为 36 / 29. `SdkTargetOverrideGuard` 作为实际任务依赖拒绝 release / Runtime Kit / 模板分发, 覆盖缩写与聚合路径; 11 项参数 / 任务拒绝检查通过. (SOURCE; ANDROID_BUILD: [实施记录](evidence/android-sdk-37-p0-p1-20260913.md) 第 2 节)
 - [x] [compat.sh](../../tools/sdk37/compat.sh) 与 [dump_compat.sh](../../tools/sdk37/dump_compat.sh) 保存原覆盖状态, 检查 debuggable 与整批 change, 每条 adb 命令只操作一个 change / package; 已在 API 37 对两个开关 enable / reset 并核对恢复, 非法 change 和 release 包拒绝通过. 音频 / 内存仅提供独立命令说明, 本次未修改设备级控制. (SOURCE; DEVICE-37: 实施记录第 2 节)
-- [x] `-Pautojs.sdk.lint.verify=true` 启用 app / inrt vital analysis, 绕过模板分发跳过条件并令错误产生非零退出码; 实际运行 debug / 两个 release 报告. AGP 9.4 的 vital 输出为 text, 对比工具检查其诊断计数. (SOURCE; LINT: 实施记录第 3 节)
+- [x] `-Pidlefish.sdk.lint.verify=true` 启用 app / inrt vital analysis, 绕过模板分发跳过条件并令错误产生非零退出码; 实际运行 debug / 两个 release 报告. AGP 9.4 的 vital 输出为 text, 对比工具检查其诊断计数. (SOURCE; LINT: 实施记录第 3 节)
 - [x] SDK 36 有效 lint 基线存档 `build/sdk37-lint-36/`, 包含命令日志、报告、版本与 lint model; 不新增禁用规则. debug 546 Error + 1 Fatal / 2437 Warning / 3 Hint, app / inrt release 各 1 Fatal. (LINT: 实施记录第 3 节)
 
 P0 验收: app / inrt 覆盖包的 `targetSdkVersion` 为 37, 正常包仍为 36 / 29; release 覆盖被拒绝; 脚本在 AVD 上跑通并清理本次 override; 有效 lint 基线存在.
@@ -405,7 +405,7 @@ P1 本地验收已记录; 整体关闭仍需远程 CI 证据, 发布工作流随
 
 ### P2.15 低影响项逐项验证 (I15)
 
-- [ ] (WATCH) 跟进 P1 的 Xiaomi 23046RP50C API 35 观察: 单应用选择 AutoJs6 后脚本返回未授权, 同机全屏授权成功; 以 compile 36 / 37 对照及系统授权结果、宿主 Activity 回调定位原因, 再决定是否转独立修复. API 37 的单应用基础截图通过不能替代该 OEM 路径. (DEVICE: [实施记录](evidence/android-sdk-37-p0-p1-20260913.md) 第 5 节)
+- [ ] (WATCH) 跟进 P1 的 Xiaomi 23046RP50C API 35 观察: 单应用选择 Idlefish6 后脚本返回未授权, 同机全屏授权成功; 以 compile 36 / 37 对照及系统授权结果、宿主 Activity 回调定位原因, 再决定是否转独立修复. API 37 的单应用基础截图通过不能替代该 OEM 路径. (DEVICE: [实施记录](evidence/android-sdk-37-p0-p1-20260913.md) 第 5 节)
 - [ ] (WATCH) 对 `BONDING_APIS_REQUIRE_PRIVILEGED_PERMISSION`, `MAKE_SOCKET_READ_BEHAVIOR_CONSISTENT`, `RESTRICT_DATA_URI_COLUMNS`, `ENFORCE_STRICT_SQL_CHECKS`, `CHECK_ADD_MIRROR_DISPLAY_PERMISSION` (截图 `images.captureScreen` 经 MediaProjection), `DEPRECATE_SET_CONTENT_CAPTURE_ENABLED`, `SPLIT_SHOW_PASSWORDS_TO_TOUCH_AND_PHYSICAL`, `BACK_DISPOSITION_CONTROLS_BACK_INTERCEPTION`, `DETECT_IMPLICIT_URI_PERMISSION_GRANT` (加 `detectImplicitUriPermissionGrant()` 检查 `app.viewFile` / 分享路径, 为 Android 18 预备), 在附录 B 对应行填 "已验证无影响" 或转为独立条目. (DEVICE-37)
 - [ ] (WATCH) 为第 3.2 节的未确认项建立结论表: a11y (`AccessibilityService`, `AccessibilityNodeInfo`, 事件 / 手势 / 全局动作 / 截图), MediaProjection (每会话授权 / 回调 / resize / FGS), overlay (显示 / 触摸 / 后台启动), JobScheduler / WorkManager / 闹钟, 通知 / WebView, 最低可安装 target. 每行给 API diff 或专题文档 URL、宿主调用点、运行用例和结论; 文档未提及与尚未测试单列. 已知 Android 14-16 规则不能标作 Android 17 新规. (SOURCE; DOCS; DEVICE-37)
 - [ ] (RC-SMOKE) a11y 事件补测 CJKV 输入法的 `TYPE_VIEW_TEXT_CHANGED` 组合 / 提交过程, 关注 `getTextChangeTypes()` 新信息及已有监听器兼容性; 不因 `android.accessibilityservice` 包本身未发现差异而忽略 `android.view.accessibility`. 仅当脚本 API 暴露新字段时同步文档 / d.ts. ([官方目标版本变更](https://developer.android.com/about/versions/17/behavior-changes-17); DEVICE-37)
@@ -430,7 +430,7 @@ P2 验收: I1-I15 与 P2.16 每项有结论, 附录 B 对应行回填; target 37
 
 - [x] `version.properties`: `TARGET_SDK_VERSION=37`, `TARGET_SDK_VERSION_INRT=37`; P0.2 覆盖开关未再使用 (开关本身保留). `src/target37/AndroidManifest.xml` 随 `versions.sdkVersionTarget >= 37` 自动并入 app 与 inrt. (SOURCE: chore(sdk): raise targetSdk to 37 for app and inrt)
 - [x] manifest 复核 (2026-09-14): `requestLegacyExternalStorage="true"` 保留, 仅对 API 29 及 target <= 29 的旧安装有效, 对 target 37 在 Android 11+ 无作用, 无需移除; `preserveLegacyExternalStorage` 未添加, 依据 D15 与 P3.3 已有的升级证据 (无该属性时 AVD / Samsung 各 4 项通过), 若真实用户升级反馈需要再评估 (WATCH); `tools:targetApi="tiramisu"` 由 lint 结果决定, 本轮 lint 见下条. (SOURCE)
-- [x] 出包与门禁: `assembleAppDebug` / `assembleAppDebugAndroidTest` / `assembleInrtDebug` 成功, aapt2 badging app / inrt 均 compile 37 / target 37 / min 24 且声明 `ACCESS_LOCAL_NETWORK`; 单元测试 app 2612 (0 失败, 5 跳过), 全部模块 3246 (0 失败); lint: `lintAppDebug` / `lintVitalAppRelease` / `lintVitalInrtRelease` (`-Pautojs.sdk.lint.verify=true`, 52 分钟) 与 2026-09-13 的 compile 36 基线 `build/sdk37-lint-36` 用 `compare_lint.py` 对比: 两个 vital 报告不变 (各 1 项既有 Fatal `RemoveWorkManagerInitializer`); debug 报告 Error 546 -> 544, Fatal 1 -> 4 (计数含重复), Warning 2437 -> 2496, 新增 70 / 移除 10. 新增 Error / Fatal 只有两处, 均来自 P2 期间的代码而非 targetSdk 本身: `NetworkSecurityConfig` (debug NSC 三个 `.sdk37.test` 域缺 `includeSubdomains`) 与 `NewApi` (`DevPluginService` 调用 API 29 的 `RouteInfo.hasGateway`, 实际只在需要本地网络权限的 API 37 路径可达), 两处已随后修正 (`includeSubdomains="false"`, SDK_INT 分支), 未重新跑完整 lint. 新增 Warning 以 `InlinedApi` 18、`GradleDependency` / `NewerVersionAvailable` 各 10 为主, 与 target 无关; `tools:targetApi` 无新告警, 保持不变. 命令因既有错误退出 1, 与 P1 相同. ([记录](evidence/android-sdk-37-p3-20260914.md); ANDROID_BUILD; JVM; LINT)
+- [x] 出包与门禁: `assembleAppDebug` / `assembleAppDebugAndroidTest` / `assembleInrtDebug` 成功, aapt2 badging app / inrt 均 compile 37 / target 37 / min 24 且声明 `ACCESS_LOCAL_NETWORK`; 单元测试 app 2612 (0 失败, 5 跳过), 全部模块 3246 (0 失败); lint: `lintAppDebug` / `lintVitalAppRelease` / `lintVitalInrtRelease` (`-Pidlefish.sdk.lint.verify=true`, 52 分钟) 与 2026-09-13 的 compile 36 基线 `build/sdk37-lint-36` 用 `compare_lint.py` 对比: 两个 vital 报告不变 (各 1 项既有 Fatal `RemoveWorkManagerInitializer`); debug 报告 Error 546 -> 544, Fatal 1 -> 4 (计数含重复), Warning 2437 -> 2496, 新增 70 / 移除 10. 新增 Error / Fatal 只有两处, 均来自 P2 期间的代码而非 targetSdk 本身: `NetworkSecurityConfig` (debug NSC 三个 `.sdk37.test` 域缺 `includeSubdomains`) 与 `NewApi` (`DevPluginService` 调用 API 29 的 `RouteInfo.hasGateway`, 实际只在需要本地网络权限的 API 37 路径可达), 两处已随后修正 (`includeSubdomains="false"`, SDK_INT 分支), 未重新跑完整 lint. 新增 Warning 以 `InlinedApi` 18、`GradleDependency` / `NewerVersionAvailable` 各 10 为主, 与 target 无关; `tools:targetApi` 无新告警, 保持不变. 命令因既有错误退出 1, 与 P1 相同. ([记录](evidence/android-sdk-37-p3-20260914.md); ANDROID_BUILD; JVM; LINT)
 
 ### P3.2 宿主回归矩阵
 
@@ -459,7 +459,7 @@ P2 验收: I1-I15 与 P2.16 每项有结论, 附录 B 对应行回填; target 37
 
 ### P3.4 打包链路与 Runtime Kit
 
-- [x] `generateRuntimeKit` 重新生成; `AutoJs6-Plugin-APK-Builder-Template` 的 JVM 测试与 `build-from-runtime-kit.yml` 夹具中若有 `targetSdkVersion=29` 的硬编码期望, 改为读取模板 (该仓库条目在 P5.2 落地, 本条只做只读核对). (SOURCE; JVM) 2026-09-15: Runtime Kit 以 HEAD `6da20f969` 重新生成 (5 个变体, `verify_runtime_kit_set.py` 通过); 插件仓库无 targetSdk 29 硬编码; 插件 `ce6dfd9` (v1.0.3, 配对宿主 5280).
+- [x] `generateRuntimeKit` 重新生成; `Idlefish6-Plugin-APK-Builder-Template` 的 JVM 测试与 `build-from-runtime-kit.yml` 夹具中若有 `targetSdkVersion=29` 的硬编码期望, 改为读取模板 (该仓库条目在 P5.2 落地, 本条只做只读核对). (SOURCE; JVM) 2026-09-15: Runtime Kit 以 HEAD `6da20f969` 重新生成 (5 个变体, `verify_runtime_kit_set.py` 通过); 插件仓库无 targetSdk 29 硬编码; 插件 `ce6dfd9` (v1.0.3, 配对宿主 5280).
 - [x] 用新 Runtime Kit 打包 3 个示例 (a11y 冒烟, UI 模式, 定时任务 + TTS), `aapt2` 显示 `targetSdkVersion:'37'`, 在 `AVD_API_37` 与 API 33 / 35 真机安装运行. (DEVICE-37; DEVICE) 2026-09-15: `run_packaged_examples.py` 在 `AVD_API_37.1_16K` 打包、安装并运行三个示例 (targetSdkVersion 37), 脚本检查 11 / 9 / 9 全部通过; 过程中发现并修复插件的 `resources.arsc` 压缩回归 (目标 30+ 无法安装); 真机与 arm64 未做, 见 [P3.3/P3.4 证据](evidence/android-sdk-37-p33-p34-20260915.md).
 
 ### P3.5 文档与提交
@@ -473,12 +473,12 @@ P3 验收: P3.2 矩阵通过; P3.3 表每行有结论; 用户 APK 在 API 37 / 3
 
 ## P4: 关联项目, 文档与 CI
 
-- [x] P2.1 权限文档: `auto-generate-for-autojs6.bat --verify-offline` 已运行, Documentation `b46c52d` / `ecb72eb`, Offline-Docs `28c2284`; 版本与来源记录同步. (DOCS; ANDROID_BUILD)
-- [x] P2.1 d.ts / LSP: 既有 requestPermissions 的通用名称数组纠正、异步说明及示例同步; `aj6dts.bat -Publish`、`:app:generateAutoJs6LspDeclarations` 与 `:app:verifyAutoJs6LspRuntime` 通过. DTS `acd8b62` (4.11.1), Ace `0d9e9a0` (1.1.28 / 39), 导出器 `525bebd`. (DOCS; ANDROID_BUILD)
+- [x] P2.1 权限文档: `auto-generate-for-idlefish6.bat --verify-offline` 已运行, Documentation `b46c52d` / `ecb72eb`, Offline-Docs `28c2284`; 版本与来源记录同步. (DOCS; ANDROID_BUILD)
+- [x] P2.1 d.ts / LSP: 既有 requestPermissions 的通用名称数组纠正、异步说明及示例同步; `aj6dts.bat -Publish`、`:app:generateIdlefish6LspDeclarations` 与 `:app:verifyIdlefish6LspRuntime` 通过. DTS `acd8b62` (4.11.1), Ace `0d9e9a0` (1.1.28 / 39), 导出器 `525bebd`. (DOCS; ANDROID_BUILD)
 - [ ] P2 其余条目完成后, 补齐 "Android 17 适配说明" (后台音频、OTP、WebView UA、反射限制、私有 CA 等已验证变化), 如有 JS API / 权限模型变化继续同步文档与声明. P2.1 的同步不代替最终迁移说明. (DOCS)
-- [ ] VS Code 扩展 (`AutoJs6-VSCode-Ext`): README / 故障排查增加 "Android 17 设备需授予本地网络权限" 说明 (不改代码, `VSCODE_EXT_REQUIRED_VERSION` 不变). (DOCS)
+- [ ] VS Code 扩展 (`Idlefish6-VSCode-Ext`): README / 故障排查增加 "Android 17 设备需授予本地网络权限" 说明 (不改代码, `VSCODE_EXT_REQUIRED_VERSION` 不变). (DOCS)
 - [ ] CI: P1 / P3 各自推送后验证远程 `android.yml`, 记录 runner 是否自动下载 `android-37.0`; `release-runtime-kit.yml` 的外部发布与插件触发随正常发布验证, 构建步骤可先本地运行. (ANDROID_BUILD)
-- [x] `AutoJs6-Official-Plugins-Index`: 确认生成器无 targetSdk 字段假设; 插件发布时按既有流程刷新. (SOURCE) 完成 (2026-09-16): 索引仓 `df2eb35` 的 `tools/generate_official_plugin_index.py` 与 `plugins.official.generated.json` 没有任何 SDK 字段, 无需改动; 发布后的刷新仍按既有流程.
+- [x] `Idlefish6-Official-Plugins-Index`: 确认生成器无 targetSdk 字段假设; 插件发布时按既有流程刷新. (SOURCE) 完成 (2026-09-16): 索引仓 `df2eb35` 的 `tools/generate_official_plugin_index.py` 与 `plugins.official.generated.json` 没有任何 SDK 字段, 无需改动; 发布后的刷新仍按既有流程.
 
 ---
 
@@ -618,7 +618,7 @@ P5 验收: 附录 E 每行 compile / target 均为 37 且有提交 hash 与验�
 
 ```powershell
 $Sdk37Serial = 'emulator-5554' # 替换为 adb devices 中已确认的 API 37 设备
-$Sdk37Package = 'org.autojs.autojs6' # 替换为待测 APK 的 applicationId
+$Sdk37Package = 'com.taobao.idlefish.y' # 替换为待测 APK 的 applicationId
 $Sdk37Change = 'USE_NEW_MESSAGEQUEUE'
 adb -s $Sdk37Serial shell getprop ro.build.version.sdk
 adb -s $Sdk37Serial shell dumpsys package $Sdk37Package
@@ -741,7 +741,7 @@ Android 16 的 `RESTRICT_LOCAL_NETWORK` 与 `NEARBY_WIFI_DEVICES` 测试流程�
 
 - Android 17 新 MessageQueue 生效时, 私有 `mMessages` 字段虽然保留但恒为 null, 不能据此判断队列内容; 宿主使用公开 Handler / Looper / IdleHandler, Espresso 已为 3.7.0. Android 17 上 target 37 应用反射写入 `static final` 字段会抛 `IllegalAccessException`, JNI 写入也可能崩溃. 两项限制分别来自 [MessageQueue 官方说明](https://developer.android.com/about/versions/17/changes/messagequeue) 与 [target 37 官方行为变更](https://developer.android.com/about/versions/17/behavior-changes-17), 不泛化为所有旧 target 的反射读取限制. 当前 util.java / threads 文档无受影响示例, P4 汇总升级说明时提示用户脚本; [P2.4 评估](evidence/android-sdk-37-p24-20260913.md#start-覆写与非-sdk-接口复核).
 - androidx.core 1.19.0 (2026-06-03) 要求 compileSdk 37, 且 `core-ktx` 已并入 `core`; 当前 `gradle/libs.versions.toml` 的 `core-ktx = "1.15.0"` 是为 AGP 8.2.2 时代保留的过期钉子, P1 之后可在独立的依赖升级中解除 (D7).
-- androidx.activity 1.14.0-alpha02 起 Compose 系列库要求 compileSdk 37.1 (次级 SDK); 届时需要 `compileSdk { version = release(37) { minorApiLevel = 1 } }` 语法, `Versions.kt` 与 `autojs6-platform-versions` 数据表都要支持 "37.1" 形式. 本机尚未安装 `platforms;android-37.1`.
+- androidx.activity 1.14.0-alpha02 起 Compose 系列库要求 compileSdk 37.1 (次级 SDK); 届时需要 `compileSdk { version = release(37) { minorApiLevel = 1 } }` 语法, `Versions.kt` 与 `idlefish6-platform-versions` 数据表都要支持 "37.1" 形式. 本机尚未安装 `platforms;android-37.1`.
 - Android 18 起 `ACTION_SEND` / `ACTION_IMAGE_CAPTURE` 不再隐式授予 URI 权限, P2.15 的 `detectImplicitUriPermissionGrant()` 检查结果可提前修正.
 - 本机 `android-36/android.jar` 有 4 个 `android/hardware/fingerprint/*.class`, `android-37.0/android.jar` 为 0 (SOURCE: [复核记录](evidence/android-sdk-37-review-20260913.md)); 这证明 SDK 编译符号移除, 不等于设备运行时一定无此类. `InputMethodManager.SHOW_IMPLICIT` 之外的弃用由 lint 逐版跟踪.
 - APK 签名方案 v3.2 (混合后量子, ML-DSA) 对内置 APK 打包器 / `modules/apk-signer` 是可选能力, 与本次无关.
@@ -934,13 +934,13 @@ Android 16 的 `RESTRICT_LOCAL_NETWORK` 与 `NEARBY_WIFI_DEVICES` 测试流程�
 ### 2026-09-14: Samsung 恢复连接后的存储启动与升级补验
 
 - 冻结 `e2e4d599d` 对应的正常 / target 37 inrt 运行时, 重新生成关闭开机运行的存储夹具. Samsung SM-F776B / API 37 / ARM64 / 4 KB 上两组 UI、权限往返、进程退出恢复、隐藏入口与实际读写共 16/16, 同签名 target 29 -> 37 的所有文件访问授权升级另有 4/4.
-- 复跑工具增加显式真机模式、设备 / 初始包 / boot 配置 / APK 哈希校验与清理; 8 项工具测试通过. 首轮被普通滑动锁屏中断的部分结果保留但不计入通过, 后续操作前唤醒并关闭滑动锁屏. 四次运行均按哈希清理测试包及专用文件, 结束时设备在线、AutoJs6 包清单为空, 未重启手机或改系统设置 / compat.
+- 复跑工具增加显式真机模式、设备 / 初始包 / boot 配置 / APK 哈希校验与清理; 8 项工具测试通过. 首轮被普通滑动锁屏中断的部分结果保留但不计入通过, 后续操作前唤醒并关闭滑动锁屏. 四次运行均按哈希清理测试包及专用文件, 结束时设备在线、Idlefish6 包清单为空, 未重启手机或改系统设置 / compat.
 - 本轮没有重新编译生产代码, 同期图像 / 颜色改动不在冻结产物内. 正式 target 仍为宿主 36 / inrt 29; 未将提前 fixture 当作真实 APK Builder / Runtime Kit 用户包, 历史 legacy、完整开机、其他设备和首装 / 重装继续开放. S01 / I02 / I03 / I05 增补部分真机证据, 99 行不作整体勾选. [完整记录](evidence/android-sdk-37-inrt-storage-samsung-20260914.md).
 
 ### 2026-09-14: Roadmap 调整与 P3.1 targetSdk 37 切换
 
 - 诊断: P2 代码适配已完成但每项挂着开放式真机补证, P3 被 "P2 全部" 门控, 99 行实体机清单零勾选; 维护者要求减少实体机测试并提供自动化. 新增第 0 节与 D19-D21, 29 条未关闭条目就地标注 CI / RC-SMOKE / WATCH, 实体机清单降级为深度验证目录, 固定 10 行 RC-SMOKE 清单.
-- 工具: `tools/sdk37/run_gate.py` (+ `gate-a11y-wrapper.js`, `test_run_gate.py` 12 项主机侧自检). 一条命令完成 badging / 安装 / 无人值守套件 / 模拟器专属步骤 / JVM 汇总, 输出 gate.json / gate.md. 开发中修正: 测试包 badging 无 versionCode, aapt2 的 `minSdkVersion:` 拼写, 裸 inrt 模板无 `assets/project` 时 SplashActivity 必然 NPE (改为 SKIP 并提供 `--inrt-apk`), 连续 instrumentation 在 API 28 上 runner 进程未起即亡 (沉降 + 重试), 被 instrumentation 杀死的无障碍服务停留在系统 "Crashed services" 需切换设置重绑, AutoJs6 `console` 为不可赋值代理 (包装脚本改用函数作用域遮蔽).
+- 工具: `tools/sdk37/run_gate.py` (+ `gate-a11y-wrapper.js`, `test_run_gate.py` 12 项主机侧自检). 一条命令完成 badging / 安装 / 无人值守套件 / 模拟器专属步骤 / JVM 汇总, 输出 gate.json / gate.md. 开发中修正: 测试包 badging 无 versionCode, aapt2 的 `minSdkVersion:` 拼写, 裸 inrt 模板无 `assets/project` 时 SplashActivity 必然 NPE (改为 SKIP 并提供 `--inrt-apk`), 连续 instrumentation 在 API 28 上 runner 进程未起即亡 (沉降 + 重试), 被 instrumentation 杀死的无障碍服务停留在系统 "Crashed services" 需切换设置重绑, Idlefish6 `console` 为不可赋值代理 (包装脚本改用函数作用域遮蔽).
 - 切换: `version.properties` 宿主 / inrt 均 37; 构建、单测、lint 与六台设备门禁见 [P3.1 记录](evidence/android-sdk-37-p3-20260914.md). changelog 十种语言 `improvement` 各增一条, README / CHANGELOG 重新生成.
 - 下次起点: P3.3 用 `build_inrt_storage_fixtures.py` 产出 target 37 夹具后跑 `run_gate.py --with-inrt --inrt-apk` 与 `run_inrt_storage_probe.py`; P3.4 Runtime Kit 重新生成; P4 CI 推送验证; P5 按 D21 写批处理脚本.
 
@@ -952,7 +952,7 @@ Android 16 的 `RESTRICT_LOCAL_NETWORK` 与 `NEARBY_WIFI_DEVICES` 测试流程�
 
 ### 2026-09-15: P3.3 / P3.4 自动矩阵、Runtime Kit 与打包链路
 
-- P3.3: `build_inrt_storage_fixtures.py --signing-properties` 用宿主密钥打出目标 37 / 29 夹具 (inrt 的 signature 级 `org.autojs.permission.PLUGIN` 与宿主共用, 随机密钥的夹具无法与 debug 宿主共存); `run_inrt_storage_probe.py` 在新建的 `AVD_API_30` / `AVD_API_33` 与 `AVD_API_37.1_16K` 各 8/8 (目标 37 首次安装) 与 4/4 (29 -> 37 覆盖安装); HEAD 门禁 `--with-inrt --inrt-apk` 在 37.1 通过 (a11y-smoke 一次 41/42 时序抖动, 复跑 42/42). 证据 [P3.3/P3.4 证据](evidence/android-sdk-37-p33-p34-20260915.md).
+- P3.3: `build_inrt_storage_fixtures.py --signing-properties` 用宿主密钥打出目标 37 / 29 夹具 (inrt 的 signature 级 `com.taobao.idlefish.y.permission.PLUGIN` 与宿主共用, 随机密钥的夹具无法与 debug 宿主共存); `run_inrt_storage_probe.py` 在新建的 `AVD_API_30` / `AVD_API_33` 与 `AVD_API_37.1_16K` 各 8/8 (目标 37 首次安装) 与 4/4 (29 -> 37 覆盖安装); HEAD 门禁 `--with-inrt --inrt-apk` 在 37.1 通过 (a11y-smoke 一次 41/42 时序抖动, 复跑 42/42). 证据 [P3.3/P3.4 证据](evidence/android-sdk-37-p33-p34-20260915.md).
 - P3.4: Runtime Kit 以 HEAD 重新生成并通过插件仓库校验; 插件仓库无 targetSdk 29 硬编码. 打包链路发现真实回归: 插件把 `resources.arsc` 压缩写入, 目标 30+ 的用户 APK 在 Android 11+ 无法安装 (inrt 目标 29 时从未暴露); 插件仓库 `ce6dfd9` (v1.0.3, build 42, 配对宿主 5280) 与宿主仓内 `plugins/apk-builder-template` 副本同修 (`RemoteUnsignedApkWriter`, JVM 测试). `tools/sdk37/run_packaged_examples.py` + opt-in `Sdk37PackagedExamplesProducerDeviceTest` 打包 a11y / ui / timer 三个示例并在 37.1 安装运行, 脚本检查 11 / 9 / 9 全部通过 (边到边、预测性返回、定时任务、TTS、loadDex、通知权限、精确闹钟、包可见性、广播).
 - 发现 (WATCH): 插件 ADR (2026-09-02) 的正式路径 (`supportsApkBuild`, 不读开发者开关) 宿主与插件均未实现; HEAD 宿主打包页面只走 `RemoteApkBuildClient` (开发者开关 + `supportsRemoteBuild` + 协议 3), 按仓库既定配置 (`enableRemoteBuild=false`) 构建的插件在 HEAD 宿主一律 NOT_AVAILABLE. 维护者同日确认该开关为内部构建移除后的遗留物: 插件 `35846fb` 删除 `enableRemoteBuild` 并固定声明能力, 宿主 `e91d5b46b` 删除开发者开关与运行时门控, 无标志插件 + 新宿主复测 `run_packaged_examples.py` 全部 PASS; 宿主读取 ADR 正式键 (`supportsApkBuild` 等, 需同步 plugin-api) 仍待维护者安排.
 - 未做: 真机 (RC-SMOKE #8 保留; 示例 APK 为 AVD 的 x86_64)、插件发布 / tag、宿主正式路径迁移. AVD 事项: `AVD_API_30` 默认端口 5602 与另一会话撞车, 改 `-port 5610`; 一次 a11y 示例服务 20 s 内未绑定 (刚安装即写设置), runner 改为重写设置最多 3 次.

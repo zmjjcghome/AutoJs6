@@ -1,4 +1,4 @@
-"""Browses `_autojs6._tcp.local` from this computer with plain sockets (no third-party package), the way the VSCode
+"""Browses `_idlefish6._tcp.local` from this computer with plain sockets (no third-party package), the way the VSCode
 extension finds devices for "Client mode | LAN" (protocol.md section 10), for the checks of issue #600.
 
 Usage:
@@ -9,7 +9,7 @@ For every local IPv4 interface (or the given ones) it sends a PTR query to 224.0
 SRV / TXT / A queries for each instance found and prints one line per instance: name, target host, port, IPv4
 addresses and the TXT keys v (app version) and p (protocol version). The device id (TXT `id`) is never printed.
 With --expect-ip the exit code is 0 only when an instance with that address and --port answered.
-zh-CN: 用标准库套接字在本机浏览 `_autojs6._tcp.local` (与 VSCode 扩展 "客户端模式 | 局域网" 的发现方式相同), 供 issue #600 的检查使用.
+zh-CN: 用标准库套接字在本机浏览 `_idlefish6._tcp.local` (与 VSCode 扩展 "客户端模式 | 局域网" 的发现方式相同), 供 issue #600 的检查使用.
 对每个本机 IPv4 网卡发送 PTR 查询 (临时端口, 应答方按 legacy unicast 直接回复), 同时在 5353 端口收组播应答, 再对每个实例补查
 SRV / TXT / A, 每个实例打印一行; 不打印 TXT 中的设备 ID. 带 --expect-ip 时, 只有该地址与端口的实例应答了才以 0 退出.
 """
@@ -24,7 +24,7 @@ import time
 
 GROUP = '224.0.0.251'
 PORT = 5353
-SERVICE = '_autojs6._tcp.local'
+SERVICE = '_idlefish6._tcp.local'
 T_A, T_PTR, T_TXT, T_SRV = 1, 12, 16, 33
 
 

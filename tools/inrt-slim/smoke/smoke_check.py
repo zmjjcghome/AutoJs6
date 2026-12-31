@@ -14,11 +14,11 @@ Variants (directories next to this script, `project.json` plus files):
   its menu has no "generate code", D23; required with `--layout-inspection`, info otherwise), notification listener,
   app.startActivity('console'), runtime.loadJarWithClasspath of a jar compiled against another jar, both written at runtime
   (compiled locally where the app has D8, refused where not, P6.13), the R8 routes runtime.loadJarWithR8 /
-  runtime.retraceR8Stack throwing "only available in AutoJs6" with the R8_COMPILER feature (required with
+  runtime.retraceR8Stack throwing "only available in Idlefish6" with the R8_COMPILER feature (required with
   `--compile-support`, info otherwise), a JVM source file (`.java`) launched like engines.execScriptFile ending with "only
-  available in AutoJs6" and the JVM_SOURCE feature (`.kt` too since P6.20; required with `--jvm-source`, info otherwise,
-  P6.27), the "only available in AutoJs6" errors of a Python file, a Lua file, a "quickjs" directive, a TypeScript file
-  launched at runtime, the ApkBuilder build steps and classes of five libraries only AutoJs6 includes (the console line
+  available in Idlefish6" and the JVM_SOURCE feature (`.kt` too since P6.20; required with `--jvm-source`, info otherwise,
+  P6.27), the "only available in Idlefish6" errors of a Python file, a Lua file, a "quickjs" directive, a TypeScript file
+  launched at runtime, the ApkBuilder build steps and classes of five libraries only Idlefish6 includes (the console line
   after the error), and the inert debugging module (required with `--packaged-unavailable`, info otherwise, P6.20) and, with
   `--zxing-jar JAR`, the docs example of a project that brings its own ZXing core jar as libs/core-3.4.1.jar
   (runtime.loadJar, then a 240 x 240 QR code matrix, D51);
@@ -64,10 +64,10 @@ inrt 模板的打包应用冒烟 (docs/inrt-slim/ROADMAP.md P0.4). 链路: 宿�
 打包应用 -> 按应用写入其外部文件目录的回执文件判定 (不依赖 logcat). 每项输出一行 PASS / FAIL 与关键数值.
 变体: `smoke` (project/, 覆盖 roadmap P0.4 列出的场景, 另有布局分析一项: 广播打开布局范围窗口, 其菜单里没有 "生成代码", D23;
 `--layout-inspection` 时要求通过, 否则只作信息输出; 还有 runtime.loadJarWithClasspath 加载依赖另一个 jar 编译的 jar, 两者都在运行时写出,
-带 D8 时在本地编译, 不带时拒绝, P6.13; R8 路线 runtime.loadJarWithR8 / runtime.retraceR8Stack 抛出带 R8_COMPILER 的 "只在 AutoJs6 中可用",
+带 D8 时在本地编译, 不带时拒绝, P6.13; R8 路线 runtime.loadJarWithR8 / runtime.retraceR8Stack 抛出带 R8_COMPILER 的 "只在 Idlefish6 中可用",
 `--compile-support` 时要求通过, 否则只作信息输出; 像 engines.execScriptFile 那样启动的 JVM 源码文件 (`.java`, P6.20 起还有 `.kt`) 以带
-JVM_SOURCE 的 "只在 AutoJs6 中可用" 结束, `--jvm-source` 时要求通过, 否则只作信息输出, P6.27; Python 文件, Lua 文件, "quickjs" 指令, 运行时
-启动的 TypeScript 文件, ApkBuilder 的构建步骤与只有 AutoJs6 包含的 5 个库中的类 (错误之后的控制台行) 的 "只在 AutoJs6 中可用" 报错, 以及
+JVM_SOURCE 的 "只在 Idlefish6 中可用" 结束, `--jvm-source` 时要求通过, 否则只作信息输出, P6.27; Python 文件, Lua 文件, "quickjs" 指令, 运行时
+启动的 TypeScript 文件, ApkBuilder 的构建步骤与只有 Idlefish6 包含的 5 个库中的类 (错误之后的控制台行) 的 "只在 Idlefish6 中可用" 报错, 以及
 不起作用的 debugging 模块, `--packaged-unavailable` 时要求通过, 否则只作信息输出, P6.20; 给出 `--zxing-jar JAR` 时还有项目自带 ZXing 核心 jar (libs/core-3.4.1.jar) 的文档示例:
 runtime.loadJar 后生成 240 x 240 的二维码矩阵, D51), `minimal` (minimal/, 一个脚本, 无附加库, 默认选项, 其 APK 字节即 S6 的样例指标)
 与 `typescript` (typescript/, main.ts 导入 lib/value.ts 的 TypeScript 项目, 宿主打包时编译, 设备上要有 TypeScript 编译插件, 用 `--plugin-apk`
@@ -106,8 +106,8 @@ sys.path.insert(0, str(HERE.parent.parent / "issue594"))
 
 from device_common import HOST, HOST_FILES, TEMPLATE, adb, backup, enable_template, install, installed, instrument, restore  # noqa: E402
 
-PRODUCER = "org.autojs.autojs.apkbuilder.template.InrtSlimSmokeProducerDeviceTest#producesPackagedApp"
-BUILD_PAGE_PRODUCER = "org.autojs.autojs.ui.project.BuildPageProducerDeviceTest#producesPackagedAppThroughTheBuildPage"
+PRODUCER = "com.taobao.idlefish.y.apkbuilder.template.InrtSlimSmokeProducerDeviceTest#producesPackagedApp"
+BUILD_PAGE_PRODUCER = "com.taobao.idlefish.y.ui.project.BuildPageProducerDeviceTest#producesPackagedAppThroughTheBuildPage"
 SHOT_SUFFIXES = ("page", "precheck", "succeeded")
 REMOTE_SOURCE = f"{HOST_FILES}/inrt-slim-smoke-src"
 # Where the project goes when the host cannot read what adb pushed below its Android/data directory (API 35 emulator,
@@ -132,11 +132,11 @@ COMPILE_ITEMS = ["r8Unavailable"]
 # Items of templates from docs/inrt-slim/ROADMAP.md P6.27 on (--jvm-source); reported as info otherwise.
 # zh-CN: P6.27 起的模板才有的项 (--jvm-source); 否则只作信息输出.
 JVM_SOURCE_ITEMS = ["jvmSourceUnavailable"]
-# The "only available in AutoJs6" errors of docs/inrt-slim/ROADMAP.md P6.11 - P6.23 that P6.20 added to the smoke (Python,
-# Lua and QuickJS files, runtime TypeScript, ApkBuilder, classes of libraries only AutoJs6 includes) and the inert
+# The "only available in Idlefish6" errors of docs/inrt-slim/ROADMAP.md P6.11 - P6.23 that P6.20 added to the smoke (Python,
+# Lua and QuickJS files, runtime TypeScript, ApkBuilder, classes of libraries only Idlefish6 includes) and the inert
 # debugging module (P6.19); required with --packaged-unavailable, info otherwise.
-# zh-CN: P6.20 补进冒烟的 docs/inrt-slim/ROADMAP.md P6.11 - P6.23 的 "只在 AutoJs6 中可用" 报错 (Python, Lua 与 QuickJS 文件, 运行时
-# TypeScript, ApkBuilder, 只有 AutoJs6 包含的库中的类) 与不起作用的 debugging 模块 (P6.19); --packaged-unavailable 时要求通过, 否则只作信息输出.
+# zh-CN: P6.20 补进冒烟的 docs/inrt-slim/ROADMAP.md P6.11 - P6.23 的 "只在 Idlefish6 中可用" 报错 (Python, Lua 与 QuickJS 文件, 运行时
+# TypeScript, ApkBuilder, 只有 Idlefish6 包含的库中的类) 与不起作用的 debugging 模块 (P6.19); --packaged-unavailable 时要求通过, 否则只作信息输出.
 PACKAGED_ITEMS = ["pythonUnavailable", "luaUnavailable", "quickjsUnavailable", "typeScriptRuntimeUnavailable",
                   "apkBuilderUnavailable", "hostOnlyPackages", "debuggingInert"]
 # Where --zxing-jar puts the ZXing core jar in the smoke project: the path of the docs example (D51).
@@ -155,8 +155,8 @@ UNDECLARED_ITEMS = {"accessibilitySelector": ["accessibilityUndeclared", "access
                     "notificationListener": ["notificationListenerUndeclared"]}
 LISTENER_ACTION = "android.service.notification.NotificationListenerService"
 A11Y_ACTION = "android.accessibilityservice.AccessibilityService"
-A11Y_SERVICE = "org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
-LISTENER_SERVICE = "org.autojs.autojs.core.notification.NotificationListenerService"
+A11Y_SERVICE = "com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
+LISTENER_SERVICE = "com.taobao.idlefish.y.core.notification.NotificationListenerService"
 SETTINGS = (("secure", "enabled_accessibility_services"), ("secure", "accessibility_enabled"),
             ("secure", "enabled_notification_listeners"))
 RESULT_TIMEOUT = 150
@@ -285,7 +285,7 @@ def build_jars(project):
         class_jar(Path(temp) / "classes.jar", "SmokeAar")
         with zipfile.ZipFile(project / "inrt-slim-smoke.aar", "w", zipfile.ZIP_DEFLATED) as aar:
             aar.writestr("AndroidManifest.xml", '<manifest xmlns:android="http://schemas.android.com/apk/res/android" '
-                                                'package="org.autojs.inrtslim" />\n')
+                                                'package="com.taobao.idlefish.y.inrtslim" />\n')
             aar.write(Path(temp) / "classes.jar", "classes.jar")
 
 
@@ -340,11 +340,11 @@ def produce(serial, work, variant, local, abi, page=None):
         if adb(serial, "shell", f"run-as {HOST} ls {remote}/project.json").returncode != 0:
             sys.exit(f"{variant}: the host can read neither {REMOTE_SOURCE} nor {PRIVATE_SOURCE}")
         print(f"note: {variant} source staged in the host's files dir (it cannot read {REMOTE_SOURCE})")
-    extras = ["-e", "autojs.inrtSlim.produce", "true", "-e", "autojs.inrtSlim.source", remote, "-e", "autojs.inrtSlim.name", name]
+    extras = ["-e", "idlefish.inrtSlim.produce", "true", "-e", "idlefish.inrtSlim.source", remote, "-e", "idlefish.inrtSlim.name", name]
     if abi:
-        extras += ["-e", "autojs.inrtSlim.abi", abi]
+        extras += ["-e", "idlefish.inrtSlim.abi", abi]
     for key, value in (page or {}).items():
-        extras += ["-e", f"autojs.inrtSlim.{key}", value]
+        extras += ["-e", f"idlefish.inrtSlim.{key}", value]
     started = time.monotonic()
     results, out = instrument(serial, producer, *extras)
     if not results and "Process crashed" in out:

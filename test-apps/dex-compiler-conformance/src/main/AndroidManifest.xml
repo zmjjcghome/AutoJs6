@@ -1,12 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <queries>
-        <package android:name="org.autojs.autojs6" />
+        <package android:name="com.taobao.idlefish.y" />
     </queries>
 
     <application
         android:allowBackup="false"
-        android:label="AutoJs6 DEX Compiler Conformance"
+        android:label="Idlefish6 DEX Compiler Conformance"
         android:supportsRtl="true"
         android:testOnly="true"
         android:usesCleartextTraffic="false">
@@ -15,15 +15,15 @@
             android:name=".service.NormalDexCompilerService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":compiler">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.DEX_COMPILER" />
+                <action android:name="com.taobao.idlefish.y.plugin.DEX_COMPILER" />
             </intent-filter>
 
             <meta-data
-                android:name="org.autojs.plugin.dexcompiler.fake.SCENARIO"
+                android:name="com.taobao.idlefish.y.plugin.dexcompiler.fake.SCENARIO"
                 android:value="normal" />
         </service>
 
@@ -31,15 +31,15 @@
             android:name=".service.ProgressBeforeStartDexCompilerService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":compiler">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.DEX_COMPILER" />
+                <action android:name="com.taobao.idlefish.y.plugin.DEX_COMPILER" />
             </intent-filter>
 
             <meta-data
-                android:name="org.autojs.plugin.dexcompiler.fake.SCENARIO"
+                android:name="com.taobao.idlefish.y.plugin.dexcompiler.fake.SCENARIO"
                 android:value="progress-before-start" />
         </service>
 
@@ -47,15 +47,15 @@
             android:name=".service.DuplicateTerminalDexCompilerService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":compiler">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.DEX_COMPILER" />
+                <action android:name="com.taobao.idlefish.y.plugin.DEX_COMPILER" />
             </intent-filter>
 
             <meta-data
-                android:name="org.autojs.plugin.dexcompiler.fake.SCENARIO"
+                android:name="com.taobao.idlefish.y.plugin.dexcompiler.fake.SCENARIO"
                 android:value="duplicate-terminal" />
         </service>
 
@@ -63,15 +63,15 @@
             android:name=".service.InvalidOutputDexCompilerService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":compiler">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.DEX_COMPILER" />
+                <action android:name="com.taobao.idlefish.y.plugin.DEX_COMPILER" />
             </intent-filter>
 
             <meta-data
-                android:name="org.autojs.plugin.dexcompiler.fake.SCENARIO"
+                android:name="com.taobao.idlefish.y.plugin.dexcompiler.fake.SCENARIO"
                 android:value="invalid-output" />
         </service>
 
@@ -79,15 +79,15 @@
             android:name=".service.StallDexCompilerService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":compiler">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.DEX_COMPILER" />
+                <action android:name="com.taobao.idlefish.y.plugin.DEX_COMPILER" />
             </intent-filter>
 
             <meta-data
-                android:name="org.autojs.plugin.dexcompiler.fake.SCENARIO"
+                android:name="com.taobao.idlefish.y.plugin.dexcompiler.fake.SCENARIO"
                 android:value="stall" />
         </service>
 
@@ -95,15 +95,15 @@
             android:name=".service.UnnegotiatedDexVersionCompilerService"
             android:enabled="true"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:process=":compiler">
 
             <intent-filter>
-                <action android:name="org.autojs.plugin.DEX_COMPILER" />
+                <action android:name="com.taobao.idlefish.y.plugin.DEX_COMPILER" />
             </intent-filter>
 
             <meta-data
-                android:name="org.autojs.plugin.dexcompiler.fake.SCENARIO"
+                android:name="com.taobao.idlefish.y.plugin.dexcompiler.fake.SCENARIO"
                 android:value="unnegotiated-dex-version" />
         </service>
 

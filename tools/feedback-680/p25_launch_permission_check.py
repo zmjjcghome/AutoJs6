@@ -30,9 +30,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import p25_sign_timing as base  # noqa: E402
 
 PROJECT = f'{base.SDCARD_DIR}/f680p25l'
-PACKAGE = 'org.autojs.f680p25.launch'
+PACKAGE = 'com.taobao.idlefish.y.f680p25.launch'
 APP_TAG = 'F680P25L'
-SIGN_DELAY_PROP = 'debug.autojs6.apkbuilder.sign_delay_ms'
+SIGN_DELAY_PROP = 'debug.idlefish6.apkbuilder.sign_delay_ms'
 
 MAIN_JS = r'''
 var Log = android.util.Log, T = '__APP_TAG__', SC = android.os.SystemClock, ctx = context.getApplicationContext();

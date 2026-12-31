@@ -2,7 +2,7 @@
 
 Usage: py -3.12 -I tools/companion/make_samples.py [--verify] [--out DIR]
 
-Writes a valid pack with every part (settings archive, AutoJs6 package, an embedded installer and plugin, a
+Writes a valid pack with every part (settings archive, Idlefish6 package, an embedded installer and plugin, a
 manifest-only plugin, permissions, files with an ASCII and a non-ASCII path), a minimal one, one of a newer format, and
 one malformed pack per error of section 6 that a file can show, each a few KB with packages of a few hundred bytes
 (small zips that stand in for packages), plus expected.json: the expected result of every sample, "PASS" or the error
@@ -28,9 +28,9 @@ import zipfile
 HERE = pathlib.Path(__file__).resolve().parent
 TIME = "2026-11-14T21:00:00+08:00"
 DATE_TIME = (2026, 11, 14, 21, 0, 0)
-HOST = "org.autojs.autojs6"
+HOST = "com.taobao.idlefish.y"
 OFFICIAL = "31a681fcfffb3e428420cae280ded89292b12a3b0f59e19b7a73e32a8ae4c213"
-PREFIX = "io.github.supermonster003.autojs6.plugin."
+PREFIX = "io.github.supermonster003.idlefish6.plugin."
 INSTALLER = PREFIX + "three.setup.installer"
 ACE = PREFIX + "ace.editor"
 PINYIN = PREFIX + "pinyin4j"
@@ -64,7 +64,7 @@ def fake_apk(package, size):
     return zip_bytes([("AndroidManifest.xml", body, False)])
 
 
-def settings_archive(format_name="autojs6-settings"):
+def settings_archive(format_name="idlefish6-settings"):
     """A settings archive v1 with two categories of one entry each (docs/settings/archive-format-v1.md)."""
     ids = ["general", "console"]
     manifest = {
@@ -107,13 +107,13 @@ class Pack:
 
     def build_manifest(self):
         return {
-            "format": "autojs6-companion-pack",
+            "format": "idlefish6-companion-pack",
             "formatVersion": 1,
             "createdAt": TIME,
             "name": "sample",
             "host": {
                 "packageName": HOST, "versionCode": 6641, "versionName": "6.8.1", "abis": ["arm64-v8a"], "signerSha256": [OFFICIAL],
-                "apk": self.blob("host/autojs6-v6.8.1-arm64-v8a.apk", self.host_apk),
+                "apk": self.blob("host/idlefish6-v6.8.1-arm64-v8a.apk", self.host_apk),
             },
             "device": {"model": "XQ-AT72", "sdk": 31, "abis": ["arm64-v8a", "armeabi-v7a", "armeabi"]},
             "plugins": [
@@ -137,7 +137,7 @@ class Pack:
 
     def entries(self, manifest=None):
         m = self.manifest if manifest is None else manifest
-        result = [("pack.json", dumps(m), True), ("settings/archive.zip", self.settings, False), ("host/autojs6-v6.8.1-arm64-v8a.apk", self.host_apk, False)]
+        result = [("pack.json", dumps(m), True), ("settings/archive.zip", self.settings, False), ("host/idlefish6-v6.8.1-arm64-v8a.apk", self.host_apk, False)]
         result.append((f"plugins/{INSTALLER}/base.apk", self.installer_apk, False))
         result.append((f"plugins/{ACE}/base.apk", self.ace_apk, False))
         result += [("files/" + p, d, True) for p, d in self.files]
@@ -172,9 +172,9 @@ def samples():
         return [(n, data if n == name and data is not None else d, compressed if n == name and compressed is not None else c) for n, d, c in entries]
 
     valid = zip_bytes(p.entries())
-    add("valid-full.aj6pack", "PASS", "every part: settings archive, AutoJs6 package, installer and plugin embedded, a manifest-only plugin, permissions, two files", valid)
+    add("valid-full.aj6pack", "PASS", "every part: settings archive, Idlefish6 package, installer and plugin embedded, a manifest-only plugin, permissions, two files", valid)
     minimal = {
-        "format": "autojs6-companion-pack", "formatVersion": 1, "createdAt": TIME, "name": "",
+        "format": "idlefish6-companion-pack", "formatVersion": 1, "createdAt": TIME, "name": "",
         "host": {"packageName": HOST, "versionCode": 6641, "versionName": "6.8.1", "abis": [], "signerSha256": [], "apk": None},
         "device": {"model": "XQ-AT72", "sdk": 31, "abis": ["arm64-v8a"]},
         "plugins": [], "settings": None, "permissions": None, "files": None,

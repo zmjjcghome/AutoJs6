@@ -23,11 +23,11 @@
       "sha256": "b2f18b49218d866e533530370697a5776a9800d59baf4d6b390c131b947aa810"
     },
     {
-      "path": "app/src/main/java/org/autojs/autojs/core/ui/attribute/WebViewAttributes.kt",
+      "path": "app/src/main/java/com/taobao/idlefish/y/core/ui/attribute/WebViewAttributes.kt",
       "sha256": "e7a3b4d46f10a3afdff810aaad5a710c470a24a7bd08b8319a41af89c0363e5c"
     },
     {
-      "path": "app/src/main/java/org/autojs/autojs/ui/doc/DocumentationActivity.kt",
+      "path": "app/src/main/java/com/taobao/idlefish/y/ui/doc/DocumentationActivity.kt",
       "sha256": "5ec2c21976e8b9796d9e6656b8393697e36780063efe12caa7ff0d2f807faf21"
     }
   ],
@@ -62,7 +62,7 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -96,10 +96,10 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -112,7 +112,7 @@
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
           "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
@@ -148,7 +148,7 @@
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{13d312f u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{13d312f u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -202,7 +202,7 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t36-default-default/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-default-default/before/com.taobao.idlefish.y-package.txt",
           "sha256": "a67fa9cd7be64a53f94672f40eeb05675d95b33680bb883aeeedc5ccff310961"
         }
       ]
@@ -212,7 +212,7 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -246,10 +246,10 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -261,15 +261,15 @@
           "target": 36,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "settingsUa": "AutoJs6-SDK37-WebView-Probe/1.0",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "settingsUa": "Idlefish6-SDK37-WebView-Probe/1.0",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
           "url": "http://10.0.2.2:52890/4e103c8ce2d44c7683e0debe6d094e6b",
           "title": "SDK 37 WebView probe",
           "ready": "complete",
-          "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+          "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
           "uaData": null,
           "fileSystemAccess": "undefined",
           "secureContext": false,
@@ -286,19 +286,19 @@
           {
             "time": "2026-09-13T10:46:39.221726+00:00",
             "path": "/4e103c8ce2d44c7683e0debe6d094e6b",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:46:40.093694+00:00",
             "path": "/favicon.ico",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           }
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{28ae6d8 u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{28ae6d8 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -352,7 +352,7 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t36-default-custom/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-default-custom/before/com.taobao.idlefish.y-package.txt",
           "sha256": "850b3540fc5b2f3a6973479a541824c120d8c9f9e70703eb69c97e6a476b1714"
         }
       ]
@@ -362,7 +362,7 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -396,10 +396,10 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -411,15 +411,15 @@
           "target": 36,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
           "url": "http://10.0.2.2:53877/2d1021f194044e86a2d8f0861bcce1ba",
           "title": "SDK 37 WebView probe",
           "ready": "complete",
-          "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+          "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
           "uaData": null,
           "fileSystemAccess": "undefined",
           "secureContext": false,
@@ -436,25 +436,25 @@
           {
             "time": "2026-09-13T10:46:57.047982+00:00",
             "path": "/2d1021f194044e86a2d8f0861bcce1ba",
-            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:46:58.833222+00:00",
             "path": "/favicon.ico",
-            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:46:59.291006+00:00",
             "path": "/favicon.ico",
-            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           }
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{b8b7271 u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{b8b7271 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -508,7 +508,7 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t36-default-suffix/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-default-suffix/before/com.taobao.idlefish.y-package.txt",
           "sha256": "26d9970783acd231697177d21b98c4491c4e3d2f8247b16305d824dcc1ebd172"
         }
       ]
@@ -518,7 +518,7 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -552,10 +552,10 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -568,7 +568,7 @@
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
           "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
@@ -610,7 +610,7 @@
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{2935172 u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{2935172 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -664,7 +664,7 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t36-default-reset/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-default-reset/before/com.taobao.idlefish.y-package.txt",
           "sha256": "e666c4387e339b1630b778cd5e48888ac13ae1db2bdaa7a7c19dcc918f52f510"
         }
       ]
@@ -674,13 +674,13 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.offlinedocs": {
+        "io.github.supermonster003.idlefish6.plugin.offlinedocs": {
           "versionCode": "38",
           "versionName": "6.8.1",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -714,13 +714,13 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.offlinedocs": [
+          "io.github.supermonster003.idlefish6.plugin.offlinedocs": [
             "fbb0109fecb0a454daaaf16f7dbef19fe4ad2546e3faeeb16bce42ae104925c0"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -735,8 +735,8 @@
           "ok": true
         },
         "dom": {
-          "url": "https://offline-docs.autojs6.local/index.html",
-          "title": "Index | AutoJs6 文档 - 6.8.0",
+          "url": "https://offline-docs.idlefish6.local/index.html",
+          "title": "Index | Idlefish6 文档 - 6.8.0",
           "ready": "complete",
           "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
           "uaData": {
@@ -766,7 +766,7 @@
           "probeHeight": 0,
           "probeColor": null,
           "linkCount": 254,
-          "text": "AutoJs6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\nOverview - 综述\nAbout - 关于文档\nProgress - 文档部署进度\nChangelog - 文档更新日志\nManual - AutoJs6 使用手册\nQ & A - 疑难解答\nSuspicious - 存疑内容\nAI - 人工智能\nApp - 通用应用\nAutoJs6 - 本体应用\nAutomator - 自动化\nBarcode - 条码\nBase64\nCanvas - 画布\nColor - 颜色\nConsole - 控制台\nContinuation - 续体\nConverter - 单位转换\nCrypto - 密文\nDevice - 设备\nDialogs - 对话框\nE4X\nEngines - 引擎\nEvents - 事件监听\nFiles - 文件\nFloaty - 悬浮窗\nFlow - 流程\nFormatter - 格式化\nGlobal - 全局对象\nHTTP\nImages - 图像\nInternationalization - 国际化\nJsox - JavaScript 对象扩展\nKeys - 按键\nMedia - 多媒体\nMediaInfo - 媒体信息\nMIME - 媒体类型\nModule - 模块\nNano ID - 随机 ID\nNotice - 消息通知\nOCR - 光学字符识别\nOpenCC - 中文转换\nPinyin - 拼音\nPinyin4j\nPlugins - 插件\nPowerManager - 电源管理\nQR Code - 二维码\nRecorder - 记录器\nSensors - 传感器\nSettings - 应用设置\nShell\nShizuku\nSQLite - 数据库\nStandardization - 标准化\nStorages - 存储\nSysprops - 系统属性\nTasks - 任务\nThreads - 线程\nTimers - 定时器\nToast - 消息浮动框\nTTS - 文本转语音\nUI - 用户界面\nUI Attributes - UI 布局属性\nUtil - 工具\nWeb - 万维网\nWorkManager - 计划任务兼容接口\nYOLO - 目标检测\nZip - 压缩文件\nUiSelector - 选择器\nUiObject - 控件节点\nUiObjectCollection - 控件集合\nUiObjectActions - 控件节点行为\nFlow - 流程对象\nFlowError - 流程错误\nWebSocket\nEventEmitter - 事件发射器\nImageWrapper - 包装图像类\nApp - 应用枚举类\nColor - 颜色类\nVersion - 版本工具类\nPolyfill - 代码填泥\nArrayx - Array 扩展\nNumberx - Number 扩展\nMathx - Math 扩展\nExceptions - 异常\nIntent - 意图\nRuntime - 运行时\nContext - 上下文\nActivity - 活动\nScripting Java - 脚本化 Java\nAndroid API Level - 安卓 API 级别\nColor Table - 颜色列表\nGlossaries - 术语\nHttpHeader - HTTP 标头\nHttpRequestMethods - HTTP 请求方法\nMimeType - MIME 类型\nNotificationChannel - 通知渠道\nData Types - 数据类型\nOmnipotent Types - 全能类型\nStorage - 存储类\nAndroidBundle\nAndroidRect\nCryptoCipherOptions\nCryptoKey\nCryptoKeyPair\nConsoleBuildOptions\nHttpRequestBuilderOptions\nHttpRequestHeaders\nHttpResponseBody\nHttpResponseHeaders\nHttpResponse\nInjectableWebClient\nInjectableWebView\nNoticeOptions\nNoticeChannelOptions\nNoticePresetConfiguration\nNoticeBuilder\nOkhttp3HttpUrl\nOcrOptions\nOkhttp3Request\nOpenCVPoint\nOpenCVRect\nOpenCVSize\nOpenCCConversion\nGitHub - 应用项目地址\nGitHub - 文档项目地址"
+          "text": "Idlefish6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\nOverview - 综述\nAbout - 关于文档\nProgress - 文档部署进度\nChangelog - 文档更新日志\nManual - Idlefish6 使用手册\nQ & A - 疑难解答\nSuspicious - 存疑内容\nAI - 人工智能\nApp - 通用应用\nIdlefish6 - 本体应用\nAutomator - 自动化\nBarcode - 条码\nBase64\nCanvas - 画布\nColor - 颜色\nConsole - 控制台\nContinuation - 续体\nConverter - 单位转换\nCrypto - 密文\nDevice - 设备\nDialogs - 对话框\nE4X\nEngines - 引擎\nEvents - 事件监听\nFiles - 文件\nFloaty - 悬浮窗\nFlow - 流程\nFormatter - 格式化\nGlobal - 全局对象\nHTTP\nImages - 图像\nInternationalization - 国际化\nJsox - JavaScript 对象扩展\nKeys - 按键\nMedia - 多媒体\nMediaInfo - 媒体信息\nMIME - 媒体类型\nModule - 模块\nNano ID - 随机 ID\nNotice - 消息通知\nOCR - 光学字符识别\nOpenCC - 中文转换\nPinyin - 拼音\nPinyin4j\nPlugins - 插件\nPowerManager - 电源管理\nQR Code - 二维码\nRecorder - 记录器\nSensors - 传感器\nSettings - 应用设置\nShell\nShizuku\nSQLite - 数据库\nStandardization - 标准化\nStorages - 存储\nSysprops - 系统属性\nTasks - 任务\nThreads - 线程\nTimers - 定时器\nToast - 消息浮动框\nTTS - 文本转语音\nUI - 用户界面\nUI Attributes - UI 布局属性\nUtil - 工具\nWeb - 万维网\nWorkManager - 计划任务兼容接口\nYOLO - 目标检测\nZip - 压缩文件\nUiSelector - 选择器\nUiObject - 控件节点\nUiObjectCollection - 控件集合\nUiObjectActions - 控件节点行为\nFlow - 流程对象\nFlowError - 流程错误\nWebSocket\nEventEmitter - 事件发射器\nImageWrapper - 包装图像类\nApp - 应用枚举类\nColor - 颜色类\nVersion - 版本工具类\nPolyfill - 代码填泥\nArrayx - Array 扩展\nNumberx - Number 扩展\nMathx - Math 扩展\nExceptions - 异常\nIntent - 意图\nRuntime - 运行时\nContext - 上下文\nActivity - 活动\nScripting Java - 脚本化 Java\nAndroid API Level - 安卓 API 级别\nColor Table - 颜色列表\nGlossaries - 术语\nHttpHeader - HTTP 标头\nHttpRequestMethods - HTTP 请求方法\nMimeType - MIME 类型\nNotificationChannel - 通知渠道\nData Types - 数据类型\nOmnipotent Types - 全能类型\nStorage - 存储类\nAndroidBundle\nAndroidRect\nCryptoCipherOptions\nCryptoKey\nCryptoKeyPair\nConsoleBuildOptions\nHttpRequestBuilderOptions\nHttpRequestHeaders\nHttpResponseBody\nHttpResponseHeaders\nHttpResponse\nInjectableWebClient\nInjectableWebView\nNoticeOptions\nNoticeChannelOptions\nNoticePresetConfiguration\nNoticeBuilder\nOkhttp3HttpUrl\nOcrOptions\nOkhttp3Request\nOpenCVPoint\nOpenCVRect\nOpenCVSize\nOpenCCConversion\nGitHub - 应用项目地址\nGitHub - 文档项目地址"
         },
         "clientHints": {
           "architecture": "",
@@ -806,7 +806,7 @@
         },
         "requests": [],
         "errors": [],
-        "focusedWindow": "mCurrentFocus=Window{ab416a0 u0 org.autojs.autojs6/org.autojs.autojs.ui.doc.DocumentationActivity}",
+        "focusedWindow": "mCurrentFocus=Window{ab416a0 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.doc.DocumentationActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -860,11 +860,11 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t36-default-docs-index.html/before/io.github.supermonster003.autojs6.plugin.offlinedocs-package.txt",
+          "path": "build/sdk37-webview/final-t36-default-docs-index.html/before/io.github.supermonster003.idlefish6.plugin.offlinedocs-package.txt",
           "sha256": "fcad077f131c359f3240d4ae410be5f34716ea4e8e2d549b99709e976143b0ed"
         },
         {
-          "path": "build/sdk37-webview/final-t36-default-docs-index.html/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-default-docs-index.html/before/com.taobao.idlefish.y-package.txt",
           "sha256": "4aa4f0bcf88961e46c6a96cf2aed742025acb9b2969c327dc73ddfcd83d61fc9"
         }
       ]
@@ -874,13 +874,13 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.offlinedocs": {
+        "io.github.supermonster003.idlefish6.plugin.offlinedocs": {
           "versionCode": "38",
           "versionName": "6.8.1",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -914,13 +914,13 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.offlinedocs": [
+          "io.github.supermonster003.idlefish6.plugin.offlinedocs": [
             "fbb0109fecb0a454daaaf16f7dbef19fe4ad2546e3faeeb16bce42ae104925c0"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -935,8 +935,8 @@
           "ok": true
         },
         "dom": {
-          "url": "https://offline-docs.autojs6.local/app.html",
-          "title": "通用应用 (App) | AutoJs6 文档 - 6.8.0",
+          "url": "https://offline-docs.idlefish6.local/app.html",
+          "title": "通用应用 (App) | Idlefish6 文档 - 6.8.0",
           "ready": "complete",
           "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
           "uaData": {
@@ -966,7 +966,7 @@
           "probeHeight": 0,
           "probeColor": null,
           "linkCount": 432,
-          "text": "AutoJs6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\n通用应用 (App)\napp.versionCode\napp.versionName\napp.autojs.versionCode\napp.autojs.versionName\napp.launchApp(appName)\napp.launch(packageName)\napp.launchPackage(packageName)\n[m] launchDual\nlaunchDual(app)\n[m] launchDualPackage\nlaunchDualPackage(app)\n[m] launchDualApp\nlaunchDualApp(app)\napp.getPackageName(name)\napp.getAppName(name)\n[m] getAppByAlias\ngetAppByAlias(alias)\n[m] isInstalled\nisInstalled(name)\n[m] isDualInstalled\nisDualInstalled(name)\n[m] kill\nkill(name)\n[m] killDual\nkillDual(name)\n[m] launchAppDetailsSettings\nlaunchAppDetailsSettings(app)\n[m] launchSettings\nlaunchSettings(app)\n[m] openAppSetting\nopenAppSetting(app)\n[m] openAppSettings\nopenAppSettings(app)\n[m] launchDualAppDetailsSettings\nlaunchDualAppDetailsSettings(app)\n[m] launchDualSettings\nlaunchDualSettings(app)\n[m] openDualAppSetting\nopenDualAppSetting(app)\n[m] openDualAppSettings\nopenDualAppSettings(app)\napp.viewFile(path)\napp.editFile(path)\napp.uninstall(packageName)\n[m] uninstallDual\nuninstallDual(app)\napp.openUrl(url)\n[m] openDualUrl\nopenDualUrl(url)\napp.sendEmail(options)\n[m] startActivity\nstartActivity(target, options?)\n[m] startDualActivity\nstartDualActivity(target, options?)\napp.intent(options)\napp.sendBroadcast(options)\napp.startService(options)\napp.sendBroadcast(name)\n[m] sendLocalBroadcastSync\nsendLocalBroadcastSync(intent)\napp.intentToShell(options)\napp.parseUri(uri)\napp.getUriForFile(path)\napp.getInstalledApps(options?)\napp.getInstalledPackages(options?)\napp.getApkInfo(path, options?)\n[C] AppInfo\n[p#] label\n通用应用 (App)\n#\n\n文档状态: 此章节仍在补充或完善中.\n\napp 模块提供一系列函数, 用于使用其他应用, 与其他应用交互. 例如发送意图, 打开文件, 发送邮件等.\n\n同时提供了方便的进阶函数 startActivity 和 sendBroadcast, 用他们可完成 app 模块没有内置的和其他应用的交互.\n\napp.versionCode\n#\n{ number }\n\n当前软件版本号, 整数值. 例如 160, 256 等.\n\n如果在 AutoJs6 中运行则为 AutoJs6 的版本号; 在打包的软件中则为打包软件的版本号.\n\nCopy\nError\nCopied\ntoastLog(app.versionCode);\n\napp.versionName\n#\n{ string }\n\n当前软件的版本名称, 例如 \"3.0.0 Beta\".\n\n如果在 AutoJs6 中运行则为 AutoJs6 的版本名称; 在打包的软件中则为打包软件的版本名称.\n\nCopy\nError\nCopied\ntoastLog(a"
+          "text": "Idlefish6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\n通用应用 (App)\napp.versionCode\napp.versionName\napp.idlefish.versionCode\napp.idlefish.versionName\napp.launchApp(appName)\napp.launch(packageName)\napp.launchPackage(packageName)\n[m] launchDual\nlaunchDual(app)\n[m] launchDualPackage\nlaunchDualPackage(app)\n[m] launchDualApp\nlaunchDualApp(app)\napp.getPackageName(name)\napp.getAppName(name)\n[m] getAppByAlias\ngetAppByAlias(alias)\n[m] isInstalled\nisInstalled(name)\n[m] isDualInstalled\nisDualInstalled(name)\n[m] kill\nkill(name)\n[m] killDual\nkillDual(name)\n[m] launchAppDetailsSettings\nlaunchAppDetailsSettings(app)\n[m] launchSettings\nlaunchSettings(app)\n[m] openAppSetting\nopenAppSetting(app)\n[m] openAppSettings\nopenAppSettings(app)\n[m] launchDualAppDetailsSettings\nlaunchDualAppDetailsSettings(app)\n[m] launchDualSettings\nlaunchDualSettings(app)\n[m] openDualAppSetting\nopenDualAppSetting(app)\n[m] openDualAppSettings\nopenDualAppSettings(app)\napp.viewFile(path)\napp.editFile(path)\napp.uninstall(packageName)\n[m] uninstallDual\nuninstallDual(app)\napp.openUrl(url)\n[m] openDualUrl\nopenDualUrl(url)\napp.sendEmail(options)\n[m] startActivity\nstartActivity(target, options?)\n[m] startDualActivity\nstartDualActivity(target, options?)\napp.intent(options)\napp.sendBroadcast(options)\napp.startService(options)\napp.sendBroadcast(name)\n[m] sendLocalBroadcastSync\nsendLocalBroadcastSync(intent)\napp.intentToShell(options)\napp.parseUri(uri)\napp.getUriForFile(path)\napp.getInstalledApps(options?)\napp.getInstalledPackages(options?)\napp.getApkInfo(path, options?)\n[C] AppInfo\n[p#] label\n通用应用 (App)\n#\n\n文档状态: 此章节仍在补充或完善中.\n\napp 模块提供一系列函数, 用于使用其他应用, 与其他应用交互. 例如发送意图, 打开文件, 发送邮件等.\n\n同时提供了方便的进阶函数 startActivity 和 sendBroadcast, 用他们可完成 app 模块没有内置的和其他应用的交互.\n\napp.versionCode\n#\n{ number }\n\n当前软件版本号, 整数值. 例如 160, 256 等.\n\n如果在 Idlefish6 中运行则为 Idlefish6 的版本号; 在打包的软件中则为打包软件的版本号.\n\nCopy\nError\nCopied\ntoastLog(app.versionCode);\n\napp.versionName\n#\n{ string }\n\n当前软件的版本名称, 例如 \"3.0.0 Beta\".\n\n如果在 Idlefish6 中运行则为 Idlefish6 的版本名称; 在打包的软件中则为打包软件的版本名称.\n\nCopy\nError\nCopied\ntoastLog(a"
         },
         "clientHints": {
           "architecture": "",
@@ -1006,7 +1006,7 @@
         },
         "requests": [],
         "errors": [],
-        "focusedWindow": "mCurrentFocus=Window{fb5770 u0 org.autojs.autojs6/org.autojs.autojs.ui.doc.DocumentationActivity}",
+        "focusedWindow": "mCurrentFocus=Window{fb5770 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.doc.DocumentationActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -1060,11 +1060,11 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t36-default-docs-app.html/before/io.github.supermonster003.autojs6.plugin.offlinedocs-package.txt",
+          "path": "build/sdk37-webview/final-t36-default-docs-app.html/before/io.github.supermonster003.idlefish6.plugin.offlinedocs-package.txt",
           "sha256": "fcad077f131c359f3240d4ae410be5f34716ea4e8e2d549b99709e976143b0ed"
         },
         {
-          "path": "build/sdk37-webview/final-t36-default-docs-app.html/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-default-docs-app.html/before/com.taobao.idlefish.y-package.txt",
           "sha256": "3519f1003fca657556cbcf998f5d044b02b22ad12a754625b052bb30e5d3f656"
         }
       ]
@@ -1074,7 +1074,7 @@
       "hostUaOverride": "enabled",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -1105,13 +1105,13 @@
         "expectedReduced": true,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -1124,7 +1124,7 @@
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
           "settingsUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
@@ -1160,7 +1160,7 @@
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{ecfa172 u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{ecfa172 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -1214,7 +1214,7 @@
           "sha256": "02d3c29d6367bec60975bf4f34ce9218965dfbb8ef16aa0c1d6f7368c3867af8"
         },
         {
-          "path": "build/sdk37-webview/final-t36-enabled-default-v2/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-enabled-default-v2/before/com.taobao.idlefish.y-package.txt",
           "sha256": "5bdc09ea568d161fe79f1e9b1533f99ae566fc784d90e6c606ef8ca83f67e430"
         }
       ],
@@ -1232,7 +1232,7 @@
       "hostUaOverride": "enabled",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -1263,13 +1263,13 @@
         "expectedReduced": true,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -1281,15 +1281,15 @@
           "target": 36,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "settingsUa": "AutoJs6-SDK37-WebView-Probe/1.0",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "settingsUa": "Idlefish6-SDK37-WebView-Probe/1.0",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
           "url": "http://10.0.2.2:64470/77a027cb78f04ef4aa4f1eb19b57017d",
           "title": "SDK 37 WebView probe",
           "ready": "complete",
-          "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+          "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
           "uaData": null,
           "fileSystemAccess": "undefined",
           "secureContext": false,
@@ -1306,25 +1306,25 @@
           {
             "time": "2026-09-13T10:44:33.029709+00:00",
             "path": "/77a027cb78f04ef4aa4f1eb19b57017d",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:44:35.258869+00:00",
             "path": "/favicon.ico",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:44:35.741958+00:00",
             "path": "/favicon.ico",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           }
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{8bc6a6b u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{8bc6a6b u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -1378,7 +1378,7 @@
           "sha256": "02d3c29d6367bec60975bf4f34ce9218965dfbb8ef16aa0c1d6f7368c3867af8"
         },
         {
-          "path": "build/sdk37-webview/final-t36-enabled-custom/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-enabled-custom/before/com.taobao.idlefish.y-package.txt",
           "sha256": "6792a9b89bf4624fb7f54c22e20c44c3d373fe9dfa49f29dec2ff142b80b4d19"
         }
       ]
@@ -1388,7 +1388,7 @@
       "hostUaOverride": "enabled",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -1419,13 +1419,13 @@
         "expectedReduced": true,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -1437,15 +1437,15 @@
           "target": 36,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "settingsUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "settingsUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
           "url": "http://10.0.2.2:65094/f8f7fbb861e54ff1985de4b41142e27b",
           "title": "SDK 37 WebView probe",
           "ready": "complete",
-          "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+          "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
           "uaData": null,
           "fileSystemAccess": "undefined",
           "secureContext": false,
@@ -1462,25 +1462,25 @@
           {
             "time": "2026-09-13T10:44:50.057917+00:00",
             "path": "/f8f7fbb861e54ff1985de4b41142e27b",
-            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:44:51.691488+00:00",
             "path": "/favicon.ico",
-            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:44:52.037042+00:00",
             "path": "/favicon.ico",
-            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           }
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{e73eff2 u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{e73eff2 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -1534,7 +1534,7 @@
           "sha256": "02d3c29d6367bec60975bf4f34ce9218965dfbb8ef16aa0c1d6f7368c3867af8"
         },
         {
-          "path": "build/sdk37-webview/final-t36-enabled-suffix/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-enabled-suffix/before/com.taobao.idlefish.y-package.txt",
           "sha256": "cf772adf99ba7c921f351510f03a57166eb39ea6b4bd9165c8b9c813a078215d"
         }
       ]
@@ -1544,7 +1544,7 @@
       "hostUaOverride": "enabled",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -1575,13 +1575,13 @@
         "expectedReduced": true,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -1594,7 +1594,7 @@
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
           "settingsUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
@@ -1636,7 +1636,7 @@
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{665947e u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{665947e u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -1690,7 +1690,7 @@
           "sha256": "02d3c29d6367bec60975bf4f34ce9218965dfbb8ef16aa0c1d6f7368c3867af8"
         },
         {
-          "path": "build/sdk37-webview/final-t36-enabled-reset/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-enabled-reset/before/com.taobao.idlefish.y-package.txt",
           "sha256": "5eb6b631cd309185c7b6181e6484d5426802adba1f51d0f2276eeec9010c41ac"
         }
       ]
@@ -1700,13 +1700,13 @@
       "hostUaOverride": "enabled",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.offlinedocs": {
+        "io.github.supermonster003.idlefish6.plugin.offlinedocs": {
           "versionCode": "38",
           "versionName": "6.8.1",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -1737,16 +1737,16 @@
         "expectedReduced": true,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.offlinedocs": [
+          "io.github.supermonster003.idlefish6.plugin.offlinedocs": [
             "fbb0109fecb0a454daaaf16f7dbef19fe4ad2546e3faeeb16bce42ae104925c0"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -1761,8 +1761,8 @@
           "ok": true
         },
         "dom": {
-          "url": "https://offline-docs.autojs6.local/index.html",
-          "title": "Index | AutoJs6 文档 - 6.8.0",
+          "url": "https://offline-docs.idlefish6.local/index.html",
+          "title": "Index | Idlefish6 文档 - 6.8.0",
           "ready": "complete",
           "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
           "uaData": {
@@ -1792,7 +1792,7 @@
           "probeHeight": 0,
           "probeColor": null,
           "linkCount": 254,
-          "text": "AutoJs6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\nOverview - 综述\nAbout - 关于文档\nProgress - 文档部署进度\nChangelog - 文档更新日志\nManual - AutoJs6 使用手册\nQ & A - 疑难解答\nSuspicious - 存疑内容\nAI - 人工智能\nApp - 通用应用\nAutoJs6 - 本体应用\nAutomator - 自动化\nBarcode - 条码\nBase64\nCanvas - 画布\nColor - 颜色\nConsole - 控制台\nContinuation - 续体\nConverter - 单位转换\nCrypto - 密文\nDevice - 设备\nDialogs - 对话框\nE4X\nEngines - 引擎\nEvents - 事件监听\nFiles - 文件\nFloaty - 悬浮窗\nFlow - 流程\nFormatter - 格式化\nGlobal - 全局对象\nHTTP\nImages - 图像\nInternationalization - 国际化\nJsox - JavaScript 对象扩展\nKeys - 按键\nMedia - 多媒体\nMediaInfo - 媒体信息\nMIME - 媒体类型\nModule - 模块\nNano ID - 随机 ID\nNotice - 消息通知\nOCR - 光学字符识别\nOpenCC - 中文转换\nPinyin - 拼音\nPinyin4j\nPlugins - 插件\nPowerManager - 电源管理\nQR Code - 二维码\nRecorder - 记录器\nSensors - 传感器\nSettings - 应用设置\nShell\nShizuku\nSQLite - 数据库\nStandardization - 标准化\nStorages - 存储\nSysprops - 系统属性\nTasks - 任务\nThreads - 线程\nTimers - 定时器\nToast - 消息浮动框\nTTS - 文本转语音\nUI - 用户界面\nUI Attributes - UI 布局属性\nUtil - 工具\nWeb - 万维网\nWorkManager - 计划任务兼容接口\nYOLO - 目标检测\nZip - 压缩文件\nUiSelector - 选择器\nUiObject - 控件节点\nUiObjectCollection - 控件集合\nUiObjectActions - 控件节点行为\nFlow - 流程对象\nFlowError - 流程错误\nWebSocket\nEventEmitter - 事件发射器\nImageWrapper - 包装图像类\nApp - 应用枚举类\nColor - 颜色类\nVersion - 版本工具类\nPolyfill - 代码填泥\nArrayx - Array 扩展\nNumberx - Number 扩展\nMathx - Math 扩展\nExceptions - 异常\nIntent - 意图\nRuntime - 运行时\nContext - 上下文\nActivity - 活动\nScripting Java - 脚本化 Java\nAndroid API Level - 安卓 API 级别\nColor Table - 颜色列表\nGlossaries - 术语\nHttpHeader - HTTP 标头\nHttpRequestMethods - HTTP 请求方法\nMimeType - MIME 类型\nNotificationChannel - 通知渠道\nData Types - 数据类型\nOmnipotent Types - 全能类型\nStorage - 存储类\nAndroidBundle\nAndroidRect\nCryptoCipherOptions\nCryptoKey\nCryptoKeyPair\nConsoleBuildOptions\nHttpRequestBuilderOptions\nHttpRequestHeaders\nHttpResponseBody\nHttpResponseHeaders\nHttpResponse\nInjectableWebClient\nInjectableWebView\nNoticeOptions\nNoticeChannelOptions\nNoticePresetConfiguration\nNoticeBuilder\nOkhttp3HttpUrl\nOcrOptions\nOkhttp3Request\nOpenCVPoint\nOpenCVRect\nOpenCVSize\nOpenCCConversion\nGitHub - 应用项目地址\nGitHub - 文档项目地址"
+          "text": "Idlefish6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\nOverview - 综述\nAbout - 关于文档\nProgress - 文档部署进度\nChangelog - 文档更新日志\nManual - Idlefish6 使用手册\nQ & A - 疑难解答\nSuspicious - 存疑内容\nAI - 人工智能\nApp - 通用应用\nIdlefish6 - 本体应用\nAutomator - 自动化\nBarcode - 条码\nBase64\nCanvas - 画布\nColor - 颜色\nConsole - 控制台\nContinuation - 续体\nConverter - 单位转换\nCrypto - 密文\nDevice - 设备\nDialogs - 对话框\nE4X\nEngines - 引擎\nEvents - 事件监听\nFiles - 文件\nFloaty - 悬浮窗\nFlow - 流程\nFormatter - 格式化\nGlobal - 全局对象\nHTTP\nImages - 图像\nInternationalization - 国际化\nJsox - JavaScript 对象扩展\nKeys - 按键\nMedia - 多媒体\nMediaInfo - 媒体信息\nMIME - 媒体类型\nModule - 模块\nNano ID - 随机 ID\nNotice - 消息通知\nOCR - 光学字符识别\nOpenCC - 中文转换\nPinyin - 拼音\nPinyin4j\nPlugins - 插件\nPowerManager - 电源管理\nQR Code - 二维码\nRecorder - 记录器\nSensors - 传感器\nSettings - 应用设置\nShell\nShizuku\nSQLite - 数据库\nStandardization - 标准化\nStorages - 存储\nSysprops - 系统属性\nTasks - 任务\nThreads - 线程\nTimers - 定时器\nToast - 消息浮动框\nTTS - 文本转语音\nUI - 用户界面\nUI Attributes - UI 布局属性\nUtil - 工具\nWeb - 万维网\nWorkManager - 计划任务兼容接口\nYOLO - 目标检测\nZip - 压缩文件\nUiSelector - 选择器\nUiObject - 控件节点\nUiObjectCollection - 控件集合\nUiObjectActions - 控件节点行为\nFlow - 流程对象\nFlowError - 流程错误\nWebSocket\nEventEmitter - 事件发射器\nImageWrapper - 包装图像类\nApp - 应用枚举类\nColor - 颜色类\nVersion - 版本工具类\nPolyfill - 代码填泥\nArrayx - Array 扩展\nNumberx - Number 扩展\nMathx - Math 扩展\nExceptions - 异常\nIntent - 意图\nRuntime - 运行时\nContext - 上下文\nActivity - 活动\nScripting Java - 脚本化 Java\nAndroid API Level - 安卓 API 级别\nColor Table - 颜色列表\nGlossaries - 术语\nHttpHeader - HTTP 标头\nHttpRequestMethods - HTTP 请求方法\nMimeType - MIME 类型\nNotificationChannel - 通知渠道\nData Types - 数据类型\nOmnipotent Types - 全能类型\nStorage - 存储类\nAndroidBundle\nAndroidRect\nCryptoCipherOptions\nCryptoKey\nCryptoKeyPair\nConsoleBuildOptions\nHttpRequestBuilderOptions\nHttpRequestHeaders\nHttpResponseBody\nHttpResponseHeaders\nHttpResponse\nInjectableWebClient\nInjectableWebView\nNoticeOptions\nNoticeChannelOptions\nNoticePresetConfiguration\nNoticeBuilder\nOkhttp3HttpUrl\nOcrOptions\nOkhttp3Request\nOpenCVPoint\nOpenCVRect\nOpenCVSize\nOpenCCConversion\nGitHub - 应用项目地址\nGitHub - 文档项目地址"
         },
         "clientHints": {
           "architecture": "",
@@ -1832,7 +1832,7 @@
         },
         "requests": [],
         "errors": [],
-        "focusedWindow": "mCurrentFocus=Window{53272a7 u0 org.autojs.autojs6/org.autojs.autojs.ui.doc.DocumentationActivity}",
+        "focusedWindow": "mCurrentFocus=Window{53272a7 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.doc.DocumentationActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -1886,11 +1886,11 @@
           "sha256": "02d3c29d6367bec60975bf4f34ce9218965dfbb8ef16aa0c1d6f7368c3867af8"
         },
         {
-          "path": "build/sdk37-webview/final-t36-enabled-docs-index.html/before/io.github.supermonster003.autojs6.plugin.offlinedocs-package.txt",
+          "path": "build/sdk37-webview/final-t36-enabled-docs-index.html/before/io.github.supermonster003.idlefish6.plugin.offlinedocs-package.txt",
           "sha256": "fcad077f131c359f3240d4ae410be5f34716ea4e8e2d549b99709e976143b0ed"
         },
         {
-          "path": "build/sdk37-webview/final-t36-enabled-docs-index.html/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-enabled-docs-index.html/before/com.taobao.idlefish.y-package.txt",
           "sha256": "56f268fe6002ba30495e273ebd852d0c1acee928e17dc8da90e0e0cc2a84c37d"
         }
       ]
@@ -1900,13 +1900,13 @@
       "hostUaOverride": "enabled",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.offlinedocs": {
+        "io.github.supermonster003.idlefish6.plugin.offlinedocs": {
           "versionCode": "38",
           "versionName": "6.8.1",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "36",
@@ -1937,16 +1937,16 @@
         "expectedReduced": true,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.offlinedocs": [
+          "io.github.supermonster003.idlefish6.plugin.offlinedocs": [
             "fbb0109fecb0a454daaaf16f7dbef19fe4ad2546e3faeeb16bce42ae104925c0"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -1961,8 +1961,8 @@
           "ok": true
         },
         "dom": {
-          "url": "https://offline-docs.autojs6.local/app.html",
-          "title": "通用应用 (App) | AutoJs6 文档 - 6.8.0",
+          "url": "https://offline-docs.idlefish6.local/app.html",
+          "title": "通用应用 (App) | Idlefish6 文档 - 6.8.0",
           "ready": "complete",
           "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
           "uaData": {
@@ -1992,7 +1992,7 @@
           "probeHeight": 0,
           "probeColor": null,
           "linkCount": 432,
-          "text": "AutoJs6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\n通用应用 (App)\napp.versionCode\napp.versionName\napp.autojs.versionCode\napp.autojs.versionName\napp.launchApp(appName)\napp.launch(packageName)\napp.launchPackage(packageName)\n[m] launchDual\nlaunchDual(app)\n[m] launchDualPackage\nlaunchDualPackage(app)\n[m] launchDualApp\nlaunchDualApp(app)\napp.getPackageName(name)\napp.getAppName(name)\n[m] getAppByAlias\ngetAppByAlias(alias)\n[m] isInstalled\nisInstalled(name)\n[m] isDualInstalled\nisDualInstalled(name)\n[m] kill\nkill(name)\n[m] killDual\nkillDual(name)\n[m] launchAppDetailsSettings\nlaunchAppDetailsSettings(app)\n[m] launchSettings\nlaunchSettings(app)\n[m] openAppSetting\nopenAppSetting(app)\n[m] openAppSettings\nopenAppSettings(app)\n[m] launchDualAppDetailsSettings\nlaunchDualAppDetailsSettings(app)\n[m] launchDualSettings\nlaunchDualSettings(app)\n[m] openDualAppSetting\nopenDualAppSetting(app)\n[m] openDualAppSettings\nopenDualAppSettings(app)\napp.viewFile(path)\napp.editFile(path)\napp.uninstall(packageName)\n[m] uninstallDual\nuninstallDual(app)\napp.openUrl(url)\n[m] openDualUrl\nopenDualUrl(url)\napp.sendEmail(options)\n[m] startActivity\nstartActivity(target, options?)\n[m] startDualActivity\nstartDualActivity(target, options?)\napp.intent(options)\napp.sendBroadcast(options)\napp.startService(options)\napp.sendBroadcast(name)\n[m] sendLocalBroadcastSync\nsendLocalBroadcastSync(intent)\napp.intentToShell(options)\napp.parseUri(uri)\napp.getUriForFile(path)\napp.getInstalledApps(options?)\napp.getInstalledPackages(options?)\napp.getApkInfo(path, options?)\n[C] AppInfo\n[p#] label\n通用应用 (App)\n#\n\n文档状态: 此章节仍在补充或完善中.\n\napp 模块提供一系列函数, 用于使用其他应用, 与其他应用交互. 例如发送意图, 打开文件, 发送邮件等.\n\n同时提供了方便的进阶函数 startActivity 和 sendBroadcast, 用他们可完成 app 模块没有内置的和其他应用的交互.\n\napp.versionCode\n#\n{ number }\n\n当前软件版本号, 整数值. 例如 160, 256 等.\n\n如果在 AutoJs6 中运行则为 AutoJs6 的版本号; 在打包的软件中则为打包软件的版本号.\n\nCopy\nError\nCopied\ntoastLog(app.versionCode);\n\napp.versionName\n#\n{ string }\n\n当前软件的版本名称, 例如 \"3.0.0 Beta\".\n\n如果在 AutoJs6 中运行则为 AutoJs6 的版本名称; 在打包的软件中则为打包软件的版本名称.\n\nCopy\nError\nCopied\ntoastLog(a"
+          "text": "Idlefish6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\n通用应用 (App)\napp.versionCode\napp.versionName\napp.idlefish.versionCode\napp.idlefish.versionName\napp.launchApp(appName)\napp.launch(packageName)\napp.launchPackage(packageName)\n[m] launchDual\nlaunchDual(app)\n[m] launchDualPackage\nlaunchDualPackage(app)\n[m] launchDualApp\nlaunchDualApp(app)\napp.getPackageName(name)\napp.getAppName(name)\n[m] getAppByAlias\ngetAppByAlias(alias)\n[m] isInstalled\nisInstalled(name)\n[m] isDualInstalled\nisDualInstalled(name)\n[m] kill\nkill(name)\n[m] killDual\nkillDual(name)\n[m] launchAppDetailsSettings\nlaunchAppDetailsSettings(app)\n[m] launchSettings\nlaunchSettings(app)\n[m] openAppSetting\nopenAppSetting(app)\n[m] openAppSettings\nopenAppSettings(app)\n[m] launchDualAppDetailsSettings\nlaunchDualAppDetailsSettings(app)\n[m] launchDualSettings\nlaunchDualSettings(app)\n[m] openDualAppSetting\nopenDualAppSetting(app)\n[m] openDualAppSettings\nopenDualAppSettings(app)\napp.viewFile(path)\napp.editFile(path)\napp.uninstall(packageName)\n[m] uninstallDual\nuninstallDual(app)\napp.openUrl(url)\n[m] openDualUrl\nopenDualUrl(url)\napp.sendEmail(options)\n[m] startActivity\nstartActivity(target, options?)\n[m] startDualActivity\nstartDualActivity(target, options?)\napp.intent(options)\napp.sendBroadcast(options)\napp.startService(options)\napp.sendBroadcast(name)\n[m] sendLocalBroadcastSync\nsendLocalBroadcastSync(intent)\napp.intentToShell(options)\napp.parseUri(uri)\napp.getUriForFile(path)\napp.getInstalledApps(options?)\napp.getInstalledPackages(options?)\napp.getApkInfo(path, options?)\n[C] AppInfo\n[p#] label\n通用应用 (App)\n#\n\n文档状态: 此章节仍在补充或完善中.\n\napp 模块提供一系列函数, 用于使用其他应用, 与其他应用交互. 例如发送意图, 打开文件, 发送邮件等.\n\n同时提供了方便的进阶函数 startActivity 和 sendBroadcast, 用他们可完成 app 模块没有内置的和其他应用的交互.\n\napp.versionCode\n#\n{ number }\n\n当前软件版本号, 整数值. 例如 160, 256 等.\n\n如果在 Idlefish6 中运行则为 Idlefish6 的版本号; 在打包的软件中则为打包软件的版本号.\n\nCopy\nError\nCopied\ntoastLog(app.versionCode);\n\napp.versionName\n#\n{ string }\n\n当前软件的版本名称, 例如 \"3.0.0 Beta\".\n\n如果在 Idlefish6 中运行则为 Idlefish6 的版本名称; 在打包的软件中则为打包软件的版本名称.\n\nCopy\nError\nCopied\ntoastLog(a"
         },
         "clientHints": {
           "architecture": "",
@@ -2032,7 +2032,7 @@
         },
         "requests": [],
         "errors": [],
-        "focusedWindow": "mCurrentFocus=Window{c6cf5e8 u0 org.autojs.autojs6/org.autojs.autojs.ui.doc.DocumentationActivity}",
+        "focusedWindow": "mCurrentFocus=Window{c6cf5e8 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.doc.DocumentationActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -2086,11 +2086,11 @@
           "sha256": "02d3c29d6367bec60975bf4f34ce9218965dfbb8ef16aa0c1d6f7368c3867af8"
         },
         {
-          "path": "build/sdk37-webview/final-t36-enabled-docs-app.html/before/io.github.supermonster003.autojs6.plugin.offlinedocs-package.txt",
+          "path": "build/sdk37-webview/final-t36-enabled-docs-app.html/before/io.github.supermonster003.idlefish6.plugin.offlinedocs-package.txt",
           "sha256": "fcad077f131c359f3240d4ae410be5f34716ea4e8e2d549b99709e976143b0ed"
         },
         {
-          "path": "build/sdk37-webview/final-t36-enabled-docs-app.html/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t36-enabled-docs-app.html/before/com.taobao.idlefish.y-package.txt",
           "sha256": "94e5079f777cda9ab6b7bfa4a072ae5ddedb2f08445f7aab2013d12fa7f7f59b"
         }
       ]
@@ -2100,7 +2100,7 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -2134,10 +2134,10 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -2150,7 +2150,7 @@
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
           "settingsUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
@@ -2186,7 +2186,7 @@
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{e1a6e20 u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{e1a6e20 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -2240,7 +2240,7 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t37-default-default/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-default-default/before/com.taobao.idlefish.y-package.txt",
           "sha256": "a96dd8c6b54bfb5e0dafbefe3ace335d96cad108c99c1f2a198b9afeabf1462c"
         }
       ],
@@ -2258,7 +2258,7 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -2292,10 +2292,10 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -2307,15 +2307,15 @@
           "target": 37,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "settingsUa": "AutoJs6-SDK37-WebView-Probe/1.0",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "settingsUa": "Idlefish6-SDK37-WebView-Probe/1.0",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
           "url": "http://10.0.2.2:59993/c63128aa1e53492fbb3ec5f11e05ffc8",
           "title": "SDK 37 WebView probe",
           "ready": "complete",
-          "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+          "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
           "uaData": null,
           "fileSystemAccess": "undefined",
           "secureContext": false,
@@ -2332,25 +2332,25 @@
           {
             "time": "2026-09-13T10:48:56.797043+00:00",
             "path": "/c63128aa1e53492fbb3ec5f11e05ffc8",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:48:58.362677+00:00",
             "path": "/favicon.ico",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:48:58.459664+00:00",
             "path": "/favicon.ico",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           }
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{3964cc1 u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{3964cc1 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -2404,7 +2404,7 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t37-default-custom/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-default-custom/before/com.taobao.idlefish.y-package.txt",
           "sha256": "9e47be0bddf6a06aff8c64798d3358114ac19e8009920cfde4c0bde954843eda"
         }
       ]
@@ -2414,7 +2414,7 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -2448,10 +2448,10 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -2463,15 +2463,15 @@
           "target": 37,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "settingsUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "settingsUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
           "url": "http://10.0.2.2:60458/99a54839d4514e6c9d1b6b55e7fa1e42",
           "title": "SDK 37 WebView probe",
           "ready": "complete",
-          "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+          "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
           "uaData": null,
           "fileSystemAccess": "undefined",
           "secureContext": false,
@@ -2488,25 +2488,25 @@
           {
             "time": "2026-09-13T10:49:12.773418+00:00",
             "path": "/99a54839d4514e6c9d1b6b55e7fa1e42",
-            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:49:14.128779+00:00",
             "path": "/favicon.ico",
-            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:49:14.397439+00:00",
             "path": "/favicon.ico",
-            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           }
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{36d23b8 u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{36d23b8 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -2560,7 +2560,7 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t37-default-suffix/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-default-suffix/before/com.taobao.idlefish.y-package.txt",
           "sha256": "426370822c29ea54c21ee905ae9afca83e86aa95eb607102f8802be0bb7c286a"
         }
       ]
@@ -2570,7 +2570,7 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -2604,10 +2604,10 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -2620,7 +2620,7 @@
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
           "settingsUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
@@ -2656,7 +2656,7 @@
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{52a82ca u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{52a82ca u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -2710,7 +2710,7 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t37-default-reset/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-default-reset/before/com.taobao.idlefish.y-package.txt",
           "sha256": "f9a04908b0eb7f61d20b79e4b0e2bc7da0626e082c42f4b28bb571d53f2e113c"
         }
       ]
@@ -2720,13 +2720,13 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.offlinedocs": {
+        "io.github.supermonster003.idlefish6.plugin.offlinedocs": {
           "versionCode": "38",
           "versionName": "6.8.1",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -2760,13 +2760,13 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.offlinedocs": [
+          "io.github.supermonster003.idlefish6.plugin.offlinedocs": [
             "fbb0109fecb0a454daaaf16f7dbef19fe4ad2546e3faeeb16bce42ae104925c0"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -2781,8 +2781,8 @@
           "ok": true
         },
         "dom": {
-          "url": "https://offline-docs.autojs6.local/index.html",
-          "title": "Index | AutoJs6 文档 - 6.8.0",
+          "url": "https://offline-docs.idlefish6.local/index.html",
+          "title": "Index | Idlefish6 文档 - 6.8.0",
           "ready": "complete",
           "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
           "uaData": {
@@ -2812,7 +2812,7 @@
           "probeHeight": 0,
           "probeColor": null,
           "linkCount": 254,
-          "text": "AutoJs6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\nOverview - 综述\nAbout - 关于文档\nProgress - 文档部署进度\nChangelog - 文档更新日志\nManual - AutoJs6 使用手册\nQ & A - 疑难解答\nSuspicious - 存疑内容\nAI - 人工智能\nApp - 通用应用\nAutoJs6 - 本体应用\nAutomator - 自动化\nBarcode - 条码\nBase64\nCanvas - 画布\nColor - 颜色\nConsole - 控制台\nContinuation - 续体\nConverter - 单位转换\nCrypto - 密文\nDevice - 设备\nDialogs - 对话框\nE4X\nEngines - 引擎\nEvents - 事件监听\nFiles - 文件\nFloaty - 悬浮窗\nFlow - 流程\nFormatter - 格式化\nGlobal - 全局对象\nHTTP\nImages - 图像\nInternationalization - 国际化\nJsox - JavaScript 对象扩展\nKeys - 按键\nMedia - 多媒体\nMediaInfo - 媒体信息\nMIME - 媒体类型\nModule - 模块\nNano ID - 随机 ID\nNotice - 消息通知\nOCR - 光学字符识别\nOpenCC - 中文转换\nPinyin - 拼音\nPinyin4j\nPlugins - 插件\nPowerManager - 电源管理\nQR Code - 二维码\nRecorder - 记录器\nSensors - 传感器\nSettings - 应用设置\nShell\nShizuku\nSQLite - 数据库\nStandardization - 标准化\nStorages - 存储\nSysprops - 系统属性\nTasks - 任务\nThreads - 线程\nTimers - 定时器\nToast - 消息浮动框\nTTS - 文本转语音\nUI - 用户界面\nUI Attributes - UI 布局属性\nUtil - 工具\nWeb - 万维网\nWorkManager - 计划任务兼容接口\nYOLO - 目标检测\nZip - 压缩文件\nUiSelector - 选择器\nUiObject - 控件节点\nUiObjectCollection - 控件集合\nUiObjectActions - 控件节点行为\nFlow - 流程对象\nFlowError - 流程错误\nWebSocket\nEventEmitter - 事件发射器\nImageWrapper - 包装图像类\nApp - 应用枚举类\nColor - 颜色类\nVersion - 版本工具类\nPolyfill - 代码填泥\nArrayx - Array 扩展\nNumberx - Number 扩展\nMathx - Math 扩展\nExceptions - 异常\nIntent - 意图\nRuntime - 运行时\nContext - 上下文\nActivity - 活动\nScripting Java - 脚本化 Java\nAndroid API Level - 安卓 API 级别\nColor Table - 颜色列表\nGlossaries - 术语\nHttpHeader - HTTP 标头\nHttpRequestMethods - HTTP 请求方法\nMimeType - MIME 类型\nNotificationChannel - 通知渠道\nData Types - 数据类型\nOmnipotent Types - 全能类型\nStorage - 存储类\nAndroidBundle\nAndroidRect\nCryptoCipherOptions\nCryptoKey\nCryptoKeyPair\nConsoleBuildOptions\nHttpRequestBuilderOptions\nHttpRequestHeaders\nHttpResponseBody\nHttpResponseHeaders\nHttpResponse\nInjectableWebClient\nInjectableWebView\nNoticeOptions\nNoticeChannelOptions\nNoticePresetConfiguration\nNoticeBuilder\nOkhttp3HttpUrl\nOcrOptions\nOkhttp3Request\nOpenCVPoint\nOpenCVRect\nOpenCVSize\nOpenCCConversion\nGitHub - 应用项目地址\nGitHub - 文档项目地址"
+          "text": "Idlefish6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\nOverview - 综述\nAbout - 关于文档\nProgress - 文档部署进度\nChangelog - 文档更新日志\nManual - Idlefish6 使用手册\nQ & A - 疑难解答\nSuspicious - 存疑内容\nAI - 人工智能\nApp - 通用应用\nIdlefish6 - 本体应用\nAutomator - 自动化\nBarcode - 条码\nBase64\nCanvas - 画布\nColor - 颜色\nConsole - 控制台\nContinuation - 续体\nConverter - 单位转换\nCrypto - 密文\nDevice - 设备\nDialogs - 对话框\nE4X\nEngines - 引擎\nEvents - 事件监听\nFiles - 文件\nFloaty - 悬浮窗\nFlow - 流程\nFormatter - 格式化\nGlobal - 全局对象\nHTTP\nImages - 图像\nInternationalization - 国际化\nJsox - JavaScript 对象扩展\nKeys - 按键\nMedia - 多媒体\nMediaInfo - 媒体信息\nMIME - 媒体类型\nModule - 模块\nNano ID - 随机 ID\nNotice - 消息通知\nOCR - 光学字符识别\nOpenCC - 中文转换\nPinyin - 拼音\nPinyin4j\nPlugins - 插件\nPowerManager - 电源管理\nQR Code - 二维码\nRecorder - 记录器\nSensors - 传感器\nSettings - 应用设置\nShell\nShizuku\nSQLite - 数据库\nStandardization - 标准化\nStorages - 存储\nSysprops - 系统属性\nTasks - 任务\nThreads - 线程\nTimers - 定时器\nToast - 消息浮动框\nTTS - 文本转语音\nUI - 用户界面\nUI Attributes - UI 布局属性\nUtil - 工具\nWeb - 万维网\nWorkManager - 计划任务兼容接口\nYOLO - 目标检测\nZip - 压缩文件\nUiSelector - 选择器\nUiObject - 控件节点\nUiObjectCollection - 控件集合\nUiObjectActions - 控件节点行为\nFlow - 流程对象\nFlowError - 流程错误\nWebSocket\nEventEmitter - 事件发射器\nImageWrapper - 包装图像类\nApp - 应用枚举类\nColor - 颜色类\nVersion - 版本工具类\nPolyfill - 代码填泥\nArrayx - Array 扩展\nNumberx - Number 扩展\nMathx - Math 扩展\nExceptions - 异常\nIntent - 意图\nRuntime - 运行时\nContext - 上下文\nActivity - 活动\nScripting Java - 脚本化 Java\nAndroid API Level - 安卓 API 级别\nColor Table - 颜色列表\nGlossaries - 术语\nHttpHeader - HTTP 标头\nHttpRequestMethods - HTTP 请求方法\nMimeType - MIME 类型\nNotificationChannel - 通知渠道\nData Types - 数据类型\nOmnipotent Types - 全能类型\nStorage - 存储类\nAndroidBundle\nAndroidRect\nCryptoCipherOptions\nCryptoKey\nCryptoKeyPair\nConsoleBuildOptions\nHttpRequestBuilderOptions\nHttpRequestHeaders\nHttpResponseBody\nHttpResponseHeaders\nHttpResponse\nInjectableWebClient\nInjectableWebView\nNoticeOptions\nNoticeChannelOptions\nNoticePresetConfiguration\nNoticeBuilder\nOkhttp3HttpUrl\nOcrOptions\nOkhttp3Request\nOpenCVPoint\nOpenCVRect\nOpenCVSize\nOpenCCConversion\nGitHub - 应用项目地址\nGitHub - 文档项目地址"
         },
         "clientHints": {
           "architecture": "",
@@ -2852,7 +2852,7 @@
         },
         "requests": [],
         "errors": [],
-        "focusedWindow": "mCurrentFocus=Window{589b1f4 u0 org.autojs.autojs6/org.autojs.autojs.ui.doc.DocumentationActivity}",
+        "focusedWindow": "mCurrentFocus=Window{589b1f4 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.doc.DocumentationActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -2906,11 +2906,11 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t37-default-docs-index.html/before/io.github.supermonster003.autojs6.plugin.offlinedocs-package.txt",
+          "path": "build/sdk37-webview/final-t37-default-docs-index.html/before/io.github.supermonster003.idlefish6.plugin.offlinedocs-package.txt",
           "sha256": "fcad077f131c359f3240d4ae410be5f34716ea4e8e2d549b99709e976143b0ed"
         },
         {
-          "path": "build/sdk37-webview/final-t37-default-docs-index.html/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-default-docs-index.html/before/com.taobao.idlefish.y-package.txt",
           "sha256": "06a8cfa91626e0b1a46215d9f9a24e2fe291e15d39f24855fe901b464b506cba"
         }
       ],
@@ -2928,13 +2928,13 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.offlinedocs": {
+        "io.github.supermonster003.idlefish6.plugin.offlinedocs": {
           "versionCode": "38",
           "versionName": "6.8.1",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -2968,13 +2968,13 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.offlinedocs": [
+          "io.github.supermonster003.idlefish6.plugin.offlinedocs": [
             "fbb0109fecb0a454daaaf16f7dbef19fe4ad2546e3faeeb16bce42ae104925c0"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -2989,8 +2989,8 @@
           "ok": true
         },
         "dom": {
-          "url": "https://offline-docs.autojs6.local/app.html",
-          "title": "通用应用 (App) | AutoJs6 文档 - 6.8.0",
+          "url": "https://offline-docs.idlefish6.local/app.html",
+          "title": "通用应用 (App) | Idlefish6 文档 - 6.8.0",
           "ready": "complete",
           "ua": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
           "uaData": {
@@ -3020,7 +3020,7 @@
           "probeHeight": 0,
           "probeColor": null,
           "linkCount": 432,
-          "text": "AutoJs6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\n通用应用 (App)\napp.versionCode\napp.versionName\napp.autojs.versionCode\napp.autojs.versionName\napp.launchApp(appName)\napp.launch(packageName)\napp.launchPackage(packageName)\n[m] launchDual\nlaunchDual(app)\n[m] launchDualPackage\nlaunchDualPackage(app)\n[m] launchDualApp\nlaunchDualApp(app)\napp.getPackageName(name)\napp.getAppName(name)\n[m] getAppByAlias\ngetAppByAlias(alias)\n[m] isInstalled\nisInstalled(name)\n[m] isDualInstalled\nisDualInstalled(name)\n[m] kill\nkill(name)\n[m] killDual\nkillDual(name)\n[m] launchAppDetailsSettings\nlaunchAppDetailsSettings(app)\n[m] launchSettings\nlaunchSettings(app)\n[m] openAppSetting\nopenAppSetting(app)\n[m] openAppSettings\nopenAppSettings(app)\n[m] launchDualAppDetailsSettings\nlaunchDualAppDetailsSettings(app)\n[m] launchDualSettings\nlaunchDualSettings(app)\n[m] openDualAppSetting\nopenDualAppSetting(app)\n[m] openDualAppSettings\nopenDualAppSettings(app)\napp.viewFile(path)\napp.editFile(path)\napp.uninstall(packageName)\n[m] uninstallDual\nuninstallDual(app)\napp.openUrl(url)\n[m] openDualUrl\nopenDualUrl(url)\napp.sendEmail(options)\n[m] startActivity\nstartActivity(target, options?)\n[m] startDualActivity\nstartDualActivity(target, options?)\napp.intent(options)\napp.sendBroadcast(options)\napp.startService(options)\napp.sendBroadcast(name)\n[m] sendLocalBroadcastSync\nsendLocalBroadcastSync(intent)\napp.intentToShell(options)\napp.parseUri(uri)\napp.getUriForFile(path)\napp.getInstalledApps(options?)\napp.getInstalledPackages(options?)\napp.getApkInfo(path, options?)\n[C] AppInfo\n[p#] label\n通用应用 (App)\n#\n\n文档状态: 此章节仍在补充或完善中.\n\napp 模块提供一系列函数, 用于使用其他应用, 与其他应用交互. 例如发送意图, 打开文件, 发送邮件等.\n\n同时提供了方便的进阶函数 startActivity 和 sendBroadcast, 用他们可完成 app 模块没有内置的和其他应用的交互.\n\napp.versionCode\n#\n{ number }\n\n当前软件版本号, 整数值. 例如 160, 256 等.\n\n如果在 AutoJs6 中运行则为 AutoJs6 的版本号; 在打包的软件中则为打包软件的版本号.\n\nCopy\nError\nCopied\ntoastLog(app.versionCode);\n\napp.versionName\n#\n{ string }\n\n当前软件的版本名称, 例如 \"3.0.0 Beta\".\n\n如果在 AutoJs6 中运行则为 AutoJs6 的版本名称; 在打包的软件中则为打包软件的版本名称.\n\nCopy\nError\nCopied\ntoastLog(a"
+          "text": "Idlefish6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\n通用应用 (App)\napp.versionCode\napp.versionName\napp.idlefish.versionCode\napp.idlefish.versionName\napp.launchApp(appName)\napp.launch(packageName)\napp.launchPackage(packageName)\n[m] launchDual\nlaunchDual(app)\n[m] launchDualPackage\nlaunchDualPackage(app)\n[m] launchDualApp\nlaunchDualApp(app)\napp.getPackageName(name)\napp.getAppName(name)\n[m] getAppByAlias\ngetAppByAlias(alias)\n[m] isInstalled\nisInstalled(name)\n[m] isDualInstalled\nisDualInstalled(name)\n[m] kill\nkill(name)\n[m] killDual\nkillDual(name)\n[m] launchAppDetailsSettings\nlaunchAppDetailsSettings(app)\n[m] launchSettings\nlaunchSettings(app)\n[m] openAppSetting\nopenAppSetting(app)\n[m] openAppSettings\nopenAppSettings(app)\n[m] launchDualAppDetailsSettings\nlaunchDualAppDetailsSettings(app)\n[m] launchDualSettings\nlaunchDualSettings(app)\n[m] openDualAppSetting\nopenDualAppSetting(app)\n[m] openDualAppSettings\nopenDualAppSettings(app)\napp.viewFile(path)\napp.editFile(path)\napp.uninstall(packageName)\n[m] uninstallDual\nuninstallDual(app)\napp.openUrl(url)\n[m] openDualUrl\nopenDualUrl(url)\napp.sendEmail(options)\n[m] startActivity\nstartActivity(target, options?)\n[m] startDualActivity\nstartDualActivity(target, options?)\napp.intent(options)\napp.sendBroadcast(options)\napp.startService(options)\napp.sendBroadcast(name)\n[m] sendLocalBroadcastSync\nsendLocalBroadcastSync(intent)\napp.intentToShell(options)\napp.parseUri(uri)\napp.getUriForFile(path)\napp.getInstalledApps(options?)\napp.getInstalledPackages(options?)\napp.getApkInfo(path, options?)\n[C] AppInfo\n[p#] label\n通用应用 (App)\n#\n\n文档状态: 此章节仍在补充或完善中.\n\napp 模块提供一系列函数, 用于使用其他应用, 与其他应用交互. 例如发送意图, 打开文件, 发送邮件等.\n\n同时提供了方便的进阶函数 startActivity 和 sendBroadcast, 用他们可完成 app 模块没有内置的和其他应用的交互.\n\napp.versionCode\n#\n{ number }\n\n当前软件版本号, 整数值. 例如 160, 256 等.\n\n如果在 Idlefish6 中运行则为 Idlefish6 的版本号; 在打包的软件中则为打包软件的版本号.\n\nCopy\nError\nCopied\ntoastLog(app.versionCode);\n\napp.versionName\n#\n{ string }\n\n当前软件的版本名称, 例如 \"3.0.0 Beta\".\n\n如果在 Idlefish6 中运行则为 Idlefish6 的版本名称; 在打包的软件中则为打包软件的版本名称.\n\nCopy\nError\nCopied\ntoastLog(a"
         },
         "clientHints": {
           "architecture": "",
@@ -3060,7 +3060,7 @@
         },
         "requests": [],
         "errors": [],
-        "focusedWindow": "mCurrentFocus=Window{7b42f79 u0 org.autojs.autojs6/org.autojs.autojs.ui.doc.DocumentationActivity}",
+        "focusedWindow": "mCurrentFocus=Window{7b42f79 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.doc.DocumentationActivity}",
         "forwardCleanup": {
           "command": [
             "adb",
@@ -3114,11 +3114,11 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-t37-default-docs-app.html/before/io.github.supermonster003.autojs6.plugin.offlinedocs-package.txt",
+          "path": "build/sdk37-webview/final-t37-default-docs-app.html/before/io.github.supermonster003.idlefish6.plugin.offlinedocs-package.txt",
           "sha256": "fcad077f131c359f3240d4ae410be5f34716ea4e8e2d549b99709e976143b0ed"
         },
         {
-          "path": "build/sdk37-webview/final-t37-default-docs-app.html/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-default-docs-app.html/before/com.taobao.idlefish.y-package.txt",
           "sha256": "6d25e7329a4d24ffb4ef60342c3d628b0a2bdbed0f06284f92e5e9493afe0a33"
         }
       ],
@@ -3136,7 +3136,7 @@
       "hostUaOverride": "disabled",
       "htmlPluginUaOverride": "enabled",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -3167,13 +3167,13 @@
         "expectedReduced": false,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false}; rawOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false}; rawOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -3186,7 +3186,7 @@
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
           "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
@@ -3228,7 +3228,7 @@
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{8f30b4b u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{8f30b4b u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "E:/.android/sdk/platform-tools/adb.exe",
@@ -3282,7 +3282,7 @@
           "sha256": "1b8ca551baf07b04bc7303061dc5c8b739035b038828d575b47390a5c290bc52"
         },
         {
-          "path": "build/sdk37-webview/final-t37-disabled-default/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-disabled-default/before/com.taobao.idlefish.y-package.txt",
           "sha256": "bbbd0605f0432f6defea23a29cec4fc92da8a15975ae5ba3489f1979f62eb737"
         }
       ],
@@ -3300,7 +3300,7 @@
       "hostUaOverride": "disabled",
       "htmlPluginUaOverride": "enabled",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -3331,13 +3331,13 @@
         "expectedReduced": false,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false}; rawOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false}; rawOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -3349,15 +3349,15 @@
           "target": 37,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "settingsUa": "AutoJs6-SDK37-WebView-Probe/1.0",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "settingsUa": "Idlefish6-SDK37-WebView-Probe/1.0",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
           "url": "http://10.0.2.2:53463/4fb6236101134463bdf146a126a1064d",
           "title": "SDK 37 WebView probe",
           "ready": "complete",
-          "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+          "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
           "uaData": null,
           "fileSystemAccess": "undefined",
           "secureContext": false,
@@ -3374,19 +3374,19 @@
           {
             "time": "2026-09-13T10:56:04.884993+00:00",
             "path": "/4fb6236101134463bdf146a126a1064d",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:56:05.795915+00:00",
             "path": "/favicon.ico",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           }
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{e6429ab u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{e6429ab u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "E:/.android/sdk/platform-tools/adb.exe",
@@ -3440,7 +3440,7 @@
           "sha256": "1b8ca551baf07b04bc7303061dc5c8b739035b038828d575b47390a5c290bc52"
         },
         {
-          "path": "build/sdk37-webview/final-t37-disabled-custom/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-disabled-custom/before/com.taobao.idlefish.y-package.txt",
           "sha256": "04e736bf0d3366b9d1753e248f349df2d79ea5fa652fd903e6f25cb4dce90c54"
         }
       ]
@@ -3450,7 +3450,7 @@
       "hostUaOverride": "disabled",
       "htmlPluginUaOverride": "enabled",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -3481,13 +3481,13 @@
         "expectedReduced": false,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false}; rawOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false}; rawOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -3499,15 +3499,15 @@
           "target": 37,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
           "url": "http://10.0.2.2:53754/2da40632989543f0941e085b338e9912",
           "title": "SDK 37 WebView probe",
           "ready": "complete",
-          "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+          "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
           "uaData": null,
           "fileSystemAccess": "undefined",
           "secureContext": false,
@@ -3524,25 +3524,25 @@
           {
             "time": "2026-09-13T10:56:13.708467+00:00",
             "path": "/2da40632989543f0941e085b338e9912",
-            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:56:14.651805+00:00",
             "path": "/favicon.ico",
-            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:56:15.020418+00:00",
             "path": "/favicon.ico",
-            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           }
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{7aebcd2 u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{7aebcd2 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "E:/.android/sdk/platform-tools/adb.exe",
@@ -3596,7 +3596,7 @@
           "sha256": "1b8ca551baf07b04bc7303061dc5c8b739035b038828d575b47390a5c290bc52"
         },
         {
-          "path": "build/sdk37-webview/final-t37-disabled-suffix/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-disabled-suffix/before/com.taobao.idlefish.y-package.txt",
           "sha256": "da20d1bfbd2dd025f108398eaefd84cf98045d19cf1df1522c73612995f99f61"
         }
       ]
@@ -3606,7 +3606,7 @@
       "hostUaOverride": "disabled",
       "htmlPluginUaOverride": "enabled",
       "packageMetadata": {
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -3637,13 +3637,13 @@
         "expectedReduced": false,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false}; rawOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false}; rawOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -3656,7 +3656,7 @@
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
           "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
@@ -3698,7 +3698,7 @@
         ],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{d80db29 u0 org.autojs.autojs6/org.autojs.autojs.execution.ScriptExecuteActivity}",
+        "focusedWindow": "mCurrentFocus=Window{d80db29 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.execution.ScriptExecuteActivity}",
         "forwardCleanup": {
           "command": [
             "E:/.android/sdk/platform-tools/adb.exe",
@@ -3752,7 +3752,7 @@
           "sha256": "1b8ca551baf07b04bc7303061dc5c8b739035b038828d575b47390a5c290bc52"
         },
         {
-          "path": "build/sdk37-webview/final-t37-disabled-reset/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-disabled-reset/before/com.taobao.idlefish.y-package.txt",
           "sha256": "93e4a3e991d8cc7cff45a3eb5a550e37858e2b8c14c7581cb004e6106a02b6f6"
         }
       ]
@@ -3762,13 +3762,13 @@
       "hostUaOverride": "disabled",
       "htmlPluginUaOverride": "enabled",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.offlinedocs": {
+        "io.github.supermonster003.idlefish6.plugin.offlinedocs": {
           "versionCode": "38",
           "versionName": "6.8.1",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -3799,16 +3799,16 @@
         "expectedReduced": false,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false}; rawOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false}; rawOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.offlinedocs": [
+          "io.github.supermonster003.idlefish6.plugin.offlinedocs": [
             "fbb0109fecb0a454daaaf16f7dbef19fe4ad2546e3faeeb16bce42ae104925c0"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -3823,8 +3823,8 @@
           "ok": true
         },
         "dom": {
-          "url": "https://offline-docs.autojs6.local/index.html",
-          "title": "Index | AutoJs6 文档 - 6.8.0",
+          "url": "https://offline-docs.idlefish6.local/index.html",
+          "title": "Index | Idlefish6 文档 - 6.8.0",
           "ready": "complete",
           "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
           "uaData": {
@@ -3854,7 +3854,7 @@
           "probeHeight": 0,
           "probeColor": null,
           "linkCount": 254,
-          "text": "AutoJs6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\nOverview - 综述\nAbout - 关于文档\nProgress - 文档部署进度\nChangelog - 文档更新日志\nManual - AutoJs6 使用手册\nQ & A - 疑难解答\nSuspicious - 存疑内容\nAI - 人工智能\nApp - 通用应用\nAutoJs6 - 本体应用\nAutomator - 自动化\nBarcode - 条码\nBase64\nCanvas - 画布\nColor - 颜色\nConsole - 控制台\nContinuation - 续体\nConverter - 单位转换\nCrypto - 密文\nDevice - 设备\nDialogs - 对话框\nE4X\nEngines - 引擎\nEvents - 事件监听\nFiles - 文件\nFloaty - 悬浮窗\nFlow - 流程\nFormatter - 格式化\nGlobal - 全局对象\nHTTP\nImages - 图像\nInternationalization - 国际化\nJsox - JavaScript 对象扩展\nKeys - 按键\nMedia - 多媒体\nMediaInfo - 媒体信息\nMIME - 媒体类型\nModule - 模块\nNano ID - 随机 ID\nNotice - 消息通知\nOCR - 光学字符识别\nOpenCC - 中文转换\nPinyin - 拼音\nPinyin4j\nPlugins - 插件\nPowerManager - 电源管理\nQR Code - 二维码\nRecorder - 记录器\nSensors - 传感器\nSettings - 应用设置\nShell\nShizuku\nSQLite - 数据库\nStandardization - 标准化\nStorages - 存储\nSysprops - 系统属性\nTasks - 任务\nThreads - 线程\nTimers - 定时器\nToast - 消息浮动框\nTTS - 文本转语音\nUI - 用户界面\nUI Attributes - UI 布局属性\nUtil - 工具\nWeb - 万维网\nWorkManager - 计划任务兼容接口\nYOLO - 目标检测\nZip - 压缩文件\nUiSelector - 选择器\nUiObject - 控件节点\nUiObjectCollection - 控件集合\nUiObjectActions - 控件节点行为\nFlow - 流程对象\nFlowError - 流程错误\nWebSocket\nEventEmitter - 事件发射器\nImageWrapper - 包装图像类\nApp - 应用枚举类\nColor - 颜色类\nVersion - 版本工具类\nPolyfill - 代码填泥\nArrayx - Array 扩展\nNumberx - Number 扩展\nMathx - Math 扩展\nExceptions - 异常\nIntent - 意图\nRuntime - 运行时\nContext - 上下文\nActivity - 活动\nScripting Java - 脚本化 Java\nAndroid API Level - 安卓 API 级别\nColor Table - 颜色列表\nGlossaries - 术语\nHttpHeader - HTTP 标头\nHttpRequestMethods - HTTP 请求方法\nMimeType - MIME 类型\nNotificationChannel - 通知渠道\nData Types - 数据类型\nOmnipotent Types - 全能类型\nStorage - 存储类\nAndroidBundle\nAndroidRect\nCryptoCipherOptions\nCryptoKey\nCryptoKeyPair\nConsoleBuildOptions\nHttpRequestBuilderOptions\nHttpRequestHeaders\nHttpResponseBody\nHttpResponseHeaders\nHttpResponse\nInjectableWebClient\nInjectableWebView\nNoticeOptions\nNoticeChannelOptions\nNoticePresetConfiguration\nNoticeBuilder\nOkhttp3HttpUrl\nOcrOptions\nOkhttp3Request\nOpenCVPoint\nOpenCVRect\nOpenCVSize\nOpenCCConversion\nGitHub - 应用项目地址\nGitHub - 文档项目地址"
+          "text": "Idlefish6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\nOverview - 综述\nAbout - 关于文档\nProgress - 文档部署进度\nChangelog - 文档更新日志\nManual - Idlefish6 使用手册\nQ & A - 疑难解答\nSuspicious - 存疑内容\nAI - 人工智能\nApp - 通用应用\nIdlefish6 - 本体应用\nAutomator - 自动化\nBarcode - 条码\nBase64\nCanvas - 画布\nColor - 颜色\nConsole - 控制台\nContinuation - 续体\nConverter - 单位转换\nCrypto - 密文\nDevice - 设备\nDialogs - 对话框\nE4X\nEngines - 引擎\nEvents - 事件监听\nFiles - 文件\nFloaty - 悬浮窗\nFlow - 流程\nFormatter - 格式化\nGlobal - 全局对象\nHTTP\nImages - 图像\nInternationalization - 国际化\nJsox - JavaScript 对象扩展\nKeys - 按键\nMedia - 多媒体\nMediaInfo - 媒体信息\nMIME - 媒体类型\nModule - 模块\nNano ID - 随机 ID\nNotice - 消息通知\nOCR - 光学字符识别\nOpenCC - 中文转换\nPinyin - 拼音\nPinyin4j\nPlugins - 插件\nPowerManager - 电源管理\nQR Code - 二维码\nRecorder - 记录器\nSensors - 传感器\nSettings - 应用设置\nShell\nShizuku\nSQLite - 数据库\nStandardization - 标准化\nStorages - 存储\nSysprops - 系统属性\nTasks - 任务\nThreads - 线程\nTimers - 定时器\nToast - 消息浮动框\nTTS - 文本转语音\nUI - 用户界面\nUI Attributes - UI 布局属性\nUtil - 工具\nWeb - 万维网\nWorkManager - 计划任务兼容接口\nYOLO - 目标检测\nZip - 压缩文件\nUiSelector - 选择器\nUiObject - 控件节点\nUiObjectCollection - 控件集合\nUiObjectActions - 控件节点行为\nFlow - 流程对象\nFlowError - 流程错误\nWebSocket\nEventEmitter - 事件发射器\nImageWrapper - 包装图像类\nApp - 应用枚举类\nColor - 颜色类\nVersion - 版本工具类\nPolyfill - 代码填泥\nArrayx - Array 扩展\nNumberx - Number 扩展\nMathx - Math 扩展\nExceptions - 异常\nIntent - 意图\nRuntime - 运行时\nContext - 上下文\nActivity - 活动\nScripting Java - 脚本化 Java\nAndroid API Level - 安卓 API 级别\nColor Table - 颜色列表\nGlossaries - 术语\nHttpHeader - HTTP 标头\nHttpRequestMethods - HTTP 请求方法\nMimeType - MIME 类型\nNotificationChannel - 通知渠道\nData Types - 数据类型\nOmnipotent Types - 全能类型\nStorage - 存储类\nAndroidBundle\nAndroidRect\nCryptoCipherOptions\nCryptoKey\nCryptoKeyPair\nConsoleBuildOptions\nHttpRequestBuilderOptions\nHttpRequestHeaders\nHttpResponseBody\nHttpResponseHeaders\nHttpResponse\nInjectableWebClient\nInjectableWebView\nNoticeOptions\nNoticeChannelOptions\nNoticePresetConfiguration\nNoticeBuilder\nOkhttp3HttpUrl\nOcrOptions\nOkhttp3Request\nOpenCVPoint\nOpenCVRect\nOpenCVSize\nOpenCCConversion\nGitHub - 应用项目地址\nGitHub - 文档项目地址"
         },
         "clientHints": {
           "architecture": "",
@@ -3894,7 +3894,7 @@
         },
         "requests": [],
         "errors": [],
-        "focusedWindow": "mCurrentFocus=Window{e6586f8 u0 org.autojs.autojs6/org.autojs.autojs.ui.doc.DocumentationActivity}",
+        "focusedWindow": "mCurrentFocus=Window{e6586f8 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.doc.DocumentationActivity}",
         "forwardCleanup": {
           "command": [
             "E:/.android/sdk/platform-tools/adb.exe",
@@ -3948,11 +3948,11 @@
           "sha256": "1b8ca551baf07b04bc7303061dc5c8b739035b038828d575b47390a5c290bc52"
         },
         {
-          "path": "build/sdk37-webview/final-t37-disabled-docs-index.html/before/io.github.supermonster003.autojs6.plugin.offlinedocs-package.txt",
+          "path": "build/sdk37-webview/final-t37-disabled-docs-index.html/before/io.github.supermonster003.idlefish6.plugin.offlinedocs-package.txt",
           "sha256": "fcad077f131c359f3240d4ae410be5f34716ea4e8e2d549b99709e976143b0ed"
         },
         {
-          "path": "build/sdk37-webview/final-t37-disabled-docs-index.html/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-disabled-docs-index.html/before/com.taobao.idlefish.y-package.txt",
           "sha256": "91092eea144310829cfc6654ebceafb449da651aaa6e651b8a06535b68abb203"
         }
       ]
@@ -3962,13 +3962,13 @@
       "hostUaOverride": "disabled",
       "htmlPluginUaOverride": "enabled",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.offlinedocs": {
+        "io.github.supermonster003.idlefish6.plugin.offlinedocs": {
           "versionCode": "38",
           "versionName": "6.8.1",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -3999,16 +3999,16 @@
         "expectedReduced": false,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false}; rawOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false}; rawOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37
+          "com.taobao.idlefish.y": 37
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.offlinedocs": [
+          "io.github.supermonster003.idlefish6.plugin.offlinedocs": [
             "fbb0109fecb0a454daaaf16f7dbef19fe4ad2546e3faeeb16bce42ae104925c0"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -4023,8 +4023,8 @@
           "ok": true
         },
         "dom": {
-          "url": "https://offline-docs.autojs6.local/app.html",
-          "title": "通用应用 (App) | AutoJs6 文档 - 6.8.0",
+          "url": "https://offline-docs.idlefish6.local/app.html",
+          "title": "通用应用 (App) | Idlefish6 文档 - 6.8.0",
           "ready": "complete",
           "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
           "uaData": {
@@ -4054,7 +4054,7 @@
           "probeHeight": 0,
           "probeColor": null,
           "linkCount": 432,
-          "text": "AutoJs6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\n通用应用 (App)\napp.versionCode\napp.versionName\napp.autojs.versionCode\napp.autojs.versionName\napp.launchApp(appName)\napp.launch(packageName)\napp.launchPackage(packageName)\n[m] launchDual\nlaunchDual(app)\n[m] launchDualPackage\nlaunchDualPackage(app)\n[m] launchDualApp\nlaunchDualApp(app)\napp.getPackageName(name)\napp.getAppName(name)\n[m] getAppByAlias\ngetAppByAlias(alias)\n[m] isInstalled\nisInstalled(name)\n[m] isDualInstalled\nisDualInstalled(name)\n[m] kill\nkill(name)\n[m] killDual\nkillDual(name)\n[m] launchAppDetailsSettings\nlaunchAppDetailsSettings(app)\n[m] launchSettings\nlaunchSettings(app)\n[m] openAppSetting\nopenAppSetting(app)\n[m] openAppSettings\nopenAppSettings(app)\n[m] launchDualAppDetailsSettings\nlaunchDualAppDetailsSettings(app)\n[m] launchDualSettings\nlaunchDualSettings(app)\n[m] openDualAppSetting\nopenDualAppSetting(app)\n[m] openDualAppSettings\nopenDualAppSettings(app)\napp.viewFile(path)\napp.editFile(path)\napp.uninstall(packageName)\n[m] uninstallDual\nuninstallDual(app)\napp.openUrl(url)\n[m] openDualUrl\nopenDualUrl(url)\napp.sendEmail(options)\n[m] startActivity\nstartActivity(target, options?)\n[m] startDualActivity\nstartDualActivity(target, options?)\napp.intent(options)\napp.sendBroadcast(options)\napp.startService(options)\napp.sendBroadcast(name)\n[m] sendLocalBroadcastSync\nsendLocalBroadcastSync(intent)\napp.intentToShell(options)\napp.parseUri(uri)\napp.getUriForFile(path)\napp.getInstalledApps(options?)\napp.getInstalledPackages(options?)\napp.getApkInfo(path, options?)\n[C] AppInfo\n[p#] label\n通用应用 (App)\n#\n\n文档状态: 此章节仍在补充或完善中.\n\napp 模块提供一系列函数, 用于使用其他应用, 与其他应用交互. 例如发送意图, 打开文件, 发送邮件等.\n\n同时提供了方便的进阶函数 startActivity 和 sendBroadcast, 用他们可完成 app 模块没有内置的和其他应用的交互.\n\napp.versionCode\n#\n{ number }\n\n当前软件版本号, 整数值. 例如 160, 256 等.\n\n如果在 AutoJs6 中运行则为 AutoJs6 的版本号; 在打包的软件中则为打包软件的版本号.\n\nCopy\nError\nCopied\ntoastLog(app.versionCode);\n\napp.versionName\n#\n{ string }\n\n当前软件的版本名称, 例如 \"3.0.0 Beta\".\n\n如果在 AutoJs6 中运行则为 AutoJs6 的版本名称; 在打包的软件中则为打包软件的版本名称.\n\nCopy\nError\nCopied\ntoastLog(a"
+          "text": "Idlefish6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\n通用应用 (App)\napp.versionCode\napp.versionName\napp.idlefish.versionCode\napp.idlefish.versionName\napp.launchApp(appName)\napp.launch(packageName)\napp.launchPackage(packageName)\n[m] launchDual\nlaunchDual(app)\n[m] launchDualPackage\nlaunchDualPackage(app)\n[m] launchDualApp\nlaunchDualApp(app)\napp.getPackageName(name)\napp.getAppName(name)\n[m] getAppByAlias\ngetAppByAlias(alias)\n[m] isInstalled\nisInstalled(name)\n[m] isDualInstalled\nisDualInstalled(name)\n[m] kill\nkill(name)\n[m] killDual\nkillDual(name)\n[m] launchAppDetailsSettings\nlaunchAppDetailsSettings(app)\n[m] launchSettings\nlaunchSettings(app)\n[m] openAppSetting\nopenAppSetting(app)\n[m] openAppSettings\nopenAppSettings(app)\n[m] launchDualAppDetailsSettings\nlaunchDualAppDetailsSettings(app)\n[m] launchDualSettings\nlaunchDualSettings(app)\n[m] openDualAppSetting\nopenDualAppSetting(app)\n[m] openDualAppSettings\nopenDualAppSettings(app)\napp.viewFile(path)\napp.editFile(path)\napp.uninstall(packageName)\n[m] uninstallDual\nuninstallDual(app)\napp.openUrl(url)\n[m] openDualUrl\nopenDualUrl(url)\napp.sendEmail(options)\n[m] startActivity\nstartActivity(target, options?)\n[m] startDualActivity\nstartDualActivity(target, options?)\napp.intent(options)\napp.sendBroadcast(options)\napp.startService(options)\napp.sendBroadcast(name)\n[m] sendLocalBroadcastSync\nsendLocalBroadcastSync(intent)\napp.intentToShell(options)\napp.parseUri(uri)\napp.getUriForFile(path)\napp.getInstalledApps(options?)\napp.getInstalledPackages(options?)\napp.getApkInfo(path, options?)\n[C] AppInfo\n[p#] label\n通用应用 (App)\n#\n\n文档状态: 此章节仍在补充或完善中.\n\napp 模块提供一系列函数, 用于使用其他应用, 与其他应用交互. 例如发送意图, 打开文件, 发送邮件等.\n\n同时提供了方便的进阶函数 startActivity 和 sendBroadcast, 用他们可完成 app 模块没有内置的和其他应用的交互.\n\napp.versionCode\n#\n{ number }\n\n当前软件版本号, 整数值. 例如 160, 256 等.\n\n如果在 Idlefish6 中运行则为 Idlefish6 的版本号; 在打包的软件中则为打包软件的版本号.\n\nCopy\nError\nCopied\ntoastLog(app.versionCode);\n\napp.versionName\n#\n{ string }\n\n当前软件的版本名称, 例如 \"3.0.0 Beta\".\n\n如果在 Idlefish6 中运行则为 Idlefish6 的版本名称; 在打包的软件中则为打包软件的版本名称.\n\nCopy\nError\nCopied\ntoastLog(a"
         },
         "clientHints": {
           "architecture": "",
@@ -4094,7 +4094,7 @@
         },
         "requests": [],
         "errors": [],
-        "focusedWindow": "mCurrentFocus=Window{7cd0298 u0 org.autojs.autojs6/org.autojs.autojs.ui.doc.DocumentationActivity}",
+        "focusedWindow": "mCurrentFocus=Window{7cd0298 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.doc.DocumentationActivity}",
         "forwardCleanup": {
           "command": [
             "E:/.android/sdk/platform-tools/adb.exe",
@@ -4148,11 +4148,11 @@
           "sha256": "1b8ca551baf07b04bc7303061dc5c8b739035b038828d575b47390a5c290bc52"
         },
         {
-          "path": "build/sdk37-webview/final-t37-disabled-docs-app.html/before/io.github.supermonster003.autojs6.plugin.offlinedocs-package.txt",
+          "path": "build/sdk37-webview/final-t37-disabled-docs-app.html/before/io.github.supermonster003.idlefish6.plugin.offlinedocs-package.txt",
           "sha256": "fcad077f131c359f3240d4ae410be5f34716ea4e8e2d549b99709e976143b0ed"
         },
         {
-          "path": "build/sdk37-webview/final-t37-disabled-docs-app.html/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-t37-disabled-docs-app.html/before/com.taobao.idlefish.y-package.txt",
           "sha256": "fdfdc89c549f0f4e1bc8c5a0e97342e08b8aef8290bf95c2cc0f0f360c9da17f"
         }
       ]
@@ -4162,13 +4162,13 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "default",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.htmlpreviewer": {
+        "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": {
           "versionCode": "19",
           "versionName": "1.1.0",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -4202,14 +4202,14 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37,
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": 36
+          "com.taobao.idlefish.y": 37,
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": [
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": [
             "6a7bffd5beb509f49a1b995a3fc16cdaafd36207d989949c6ca994df9dcfe27e"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -4221,7 +4221,7 @@
           "target": 37,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "previewPath": "/storage/emulated/0/Android/data/org.autojs.autojs6/files/sdk37-webview-d4e96704df4a4d4186affca33d6e5304/index.html",
+          "previewPath": "/storage/emulated/0/Android/data/com.taobao.idlefish.y/files/sdk37-webview-d4e96704df4a4d4186affca33d6e5304/index.html",
           "ok": true
         },
         "lastDevToolsConnectionError": "Remote end closed connection without response",
@@ -4298,7 +4298,7 @@
         "requests": [],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{68d1a3f u0 io.github.supermonster003.autojs6.plugin.htmlpreviewer/io.github.supermonster003.autojs6.plugin.htmlpreviewer.HtmlPreviewerActivity}",
+        "focusedWindow": "mCurrentFocus=Window{68d1a3f u0 io.github.supermonster003.idlefish6.plugin.htmlpreviewer/io.github.supermonster003.idlefish6.plugin.htmlpreviewer.HtmlPreviewerActivity}",
         "forwardCleanup": {
           "command": [
             "E:/.android/sdk/platform-tools/adb.exe",
@@ -4352,11 +4352,11 @@
           "sha256": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528"
         },
         {
-          "path": "build/sdk37-webview/final-html-host37-default-plugin36-default-v2/before/io.github.supermonster003.autojs6.plugin.htmlpreviewer-package.txt",
+          "path": "build/sdk37-webview/final-html-host37-default-plugin36-default-v2/before/io.github.supermonster003.idlefish6.plugin.htmlpreviewer-package.txt",
           "sha256": "cfcfeaaed45dd60c8633f4cf608059b9a0e78f06dd9224252577413d75e80f43"
         },
         {
-          "path": "build/sdk37-webview/final-html-host37-default-plugin36-default-v2/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-html-host37-default-plugin36-default-v2/before/com.taobao.idlefish.y-package.txt",
           "sha256": "61e8a95382a2330b50f90cd4f6db4c7a537c36892b7e4387ec4413599a87fee3"
         }
       ],
@@ -4374,13 +4374,13 @@
       "hostUaOverride": "default",
       "htmlPluginUaOverride": "enabled",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.htmlpreviewer": {
+        "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": {
           "versionCode": "19",
           "versionName": "1.1.0",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -4411,17 +4411,17 @@
         "expectedReduced": true,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true}; rawOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true}; rawOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37,
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": 36
+          "com.taobao.idlefish.y": 37,
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": [
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": [
             "6a7bffd5beb509f49a1b995a3fc16cdaafd36207d989949c6ca994df9dcfe27e"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -4433,7 +4433,7 @@
           "target": 37,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "previewPath": "/storage/emulated/0/Android/data/org.autojs.autojs6/files/sdk37-webview-dadc372991954c60a57f6145d9f7fc23/index.html",
+          "previewPath": "/storage/emulated/0/Android/data/com.taobao.idlefish.y/files/sdk37-webview-dadc372991954c60a57f6145d9f7fc23/index.html",
           "ok": true
         },
         "dom": {
@@ -4509,7 +4509,7 @@
         "requests": [],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{b177c14 u0 io.github.supermonster003.autojs6.plugin.htmlpreviewer/io.github.supermonster003.autojs6.plugin.htmlpreviewer.HtmlPreviewerActivity}",
+        "focusedWindow": "mCurrentFocus=Window{b177c14 u0 io.github.supermonster003.idlefish6.plugin.htmlpreviewer/io.github.supermonster003.idlefish6.plugin.htmlpreviewer.HtmlPreviewerActivity}",
         "forwardCleanup": {
           "command": [
             "E:/.android/sdk/platform-tools/adb.exe",
@@ -4563,11 +4563,11 @@
           "sha256": "a465117099757e80d50a2355ae8448360aedc482c0c801d4a1505d43c8b32e06"
         },
         {
-          "path": "build/sdk37-webview/final-html-host37-default-plugin36-enabled-v2/before/io.github.supermonster003.autojs6.plugin.htmlpreviewer-package.txt",
+          "path": "build/sdk37-webview/final-html-host37-default-plugin36-enabled-v2/before/io.github.supermonster003.idlefish6.plugin.htmlpreviewer-package.txt",
           "sha256": "51802ee0f30d7155613488431e1669a8155faa878bb6bf524ce24fa089ec7dad"
         },
         {
-          "path": "build/sdk37-webview/final-html-host37-default-plugin36-enabled-v2/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-html-host37-default-plugin36-enabled-v2/before/com.taobao.idlefish.y-package.txt",
           "sha256": "6ce9a7703c4a8dd2b2afcb5d5f4320b6d69a4483668d2baed89708e721ab9927"
         }
       ],
@@ -4585,13 +4585,13 @@
       "hostUaOverride": "disabled",
       "htmlPluginUaOverride": "enabled",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.htmlpreviewer": {
+        "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": {
           "versionCode": "19",
           "versionName": "1.1.0",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -4622,17 +4622,17 @@
         "expectedReduced": true,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false}; rawOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true, org.autojs.autojs6=false})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false}; rawOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true, com.taobao.idlefish.y=false})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37,
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": 36
+          "com.taobao.idlefish.y": 37,
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": [
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": [
             "6a7bffd5beb509f49a1b995a3fc16cdaafd36207d989949c6ca994df9dcfe27e"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -4644,7 +4644,7 @@
           "target": 37,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "previewPath": "/storage/emulated/0/Android/data/org.autojs.autojs6/files/sdk37-webview-c5e941ab79c542e19ac21b8160198329/index.html",
+          "previewPath": "/storage/emulated/0/Android/data/com.taobao.idlefish.y/files/sdk37-webview-c5e941ab79c542e19ac21b8160198329/index.html",
           "ok": true
         },
         "lastDevToolsConnectionError": "Remote end closed connection without response",
@@ -4721,7 +4721,7 @@
         "requests": [],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{53f74a0 u0 io.github.supermonster003.autojs6.plugin.htmlpreviewer/io.github.supermonster003.autojs6.plugin.htmlpreviewer.HtmlPreviewerActivity}",
+        "focusedWindow": "mCurrentFocus=Window{53f74a0 u0 io.github.supermonster003.idlefish6.plugin.htmlpreviewer/io.github.supermonster003.idlefish6.plugin.htmlpreviewer.HtmlPreviewerActivity}",
         "forwardCleanup": {
           "command": [
             "E:/.android/sdk/platform-tools/adb.exe",
@@ -4775,11 +4775,11 @@
           "sha256": "1b8ca551baf07b04bc7303061dc5c8b739035b038828d575b47390a5c290bc52"
         },
         {
-          "path": "build/sdk37-webview/final-html-host37-disabled-plugin36-enabled/before/io.github.supermonster003.autojs6.plugin.htmlpreviewer-package.txt",
+          "path": "build/sdk37-webview/final-html-host37-disabled-plugin36-enabled/before/io.github.supermonster003.idlefish6.plugin.htmlpreviewer-package.txt",
           "sha256": "7e8b5368b9230b24366dcacfb4c930636398869bf16ba2fed1ad5c583d242c8d"
         },
         {
-          "path": "build/sdk37-webview/final-html-host37-disabled-plugin36-enabled/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-html-host37-disabled-plugin36-enabled/before/com.taobao.idlefish.y-package.txt",
           "sha256": "623381cc837d75a8da14a314c73d06416226cd85b7ae364c097b2d0d9b65e614"
         }
       ]
@@ -4789,13 +4789,13 @@
       "hostUaOverride": "disabled",
       "htmlPluginUaOverride": "disabled",
       "packageMetadata": {
-        "io.github.supermonster003.autojs6.plugin.htmlpreviewer": {
+        "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": {
           "versionCode": "19",
           "versionName": "1.1.0",
           "targetSdk": "36",
           "minSdk": "24"
         },
-        "org.autojs.autojs6": {
+        "com.taobao.idlefish.y": {
           "versionCode": "5280",
           "versionName": "6.8.0",
           "targetSdk": "37",
@@ -4826,17 +4826,17 @@
         "expectedReduced": false,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=false, org.autojs.autojs6=false}; rawOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=false, org.autojs.autojs6=false})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=false, com.taobao.idlefish.y=false}; rawOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=false, com.taobao.idlefish.y=false})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37,
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": 36
+          "com.taobao.idlefish.y": 37,
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": [
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": [
             "6a7bffd5beb509f49a1b995a3fc16cdaafd36207d989949c6ca994df9dcfe27e"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -4848,7 +4848,7 @@
           "target": 37,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "previewPath": "/storage/emulated/0/Android/data/org.autojs.autojs6/files/sdk37-webview-9bcebb6b07664c6ebc9e3a9d9aa5f937/index.html",
+          "previewPath": "/storage/emulated/0/Android/data/com.taobao.idlefish.y/files/sdk37-webview-9bcebb6b07664c6ebc9e3a9d9aa5f937/index.html",
           "ok": true
         },
         "lastDevToolsConnectionError": "Remote end closed connection without response",
@@ -4925,7 +4925,7 @@
         "requests": [],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{163d230 u0 io.github.supermonster003.autojs6.plugin.htmlpreviewer/io.github.supermonster003.autojs6.plugin.htmlpreviewer.HtmlPreviewerActivity}",
+        "focusedWindow": "mCurrentFocus=Window{163d230 u0 io.github.supermonster003.idlefish6.plugin.htmlpreviewer/io.github.supermonster003.idlefish6.plugin.htmlpreviewer.HtmlPreviewerActivity}",
         "forwardCleanup": {
           "command": [
             "E:/.android/sdk/platform-tools/adb.exe",
@@ -4979,11 +4979,11 @@
           "sha256": "1269759e71e00b0a28db485586006b87d2f02429ded75fffeebf04a957c71c84"
         },
         {
-          "path": "build/sdk37-webview/final-html-host37-disabled-plugin36-disabled/before/io.github.supermonster003.autojs6.plugin.htmlpreviewer-package.txt",
+          "path": "build/sdk37-webview/final-html-host37-disabled-plugin36-disabled/before/io.github.supermonster003.idlefish6.plugin.htmlpreviewer-package.txt",
           "sha256": "c2933f4309c8f614f3d9604bfc5ec570aff2d40b5a362aa0195abf04c499704a"
         },
         {
-          "path": "build/sdk37-webview/final-html-host37-disabled-plugin36-disabled/before/org.autojs.autojs6-package.txt",
+          "path": "build/sdk37-webview/final-html-host37-disabled-plugin36-disabled/before/com.taobao.idlefish.y-package.txt",
           "sha256": "8f5b8479002d3023cef64551b7c57019fffe50afe2fcfaedccf604040ab707d2"
         }
       ],
@@ -5029,14 +5029,14 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37,
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": 36
+          "com.taobao.idlefish.y": 37,
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": [
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": [
             "6a7bffd5beb509f49a1b995a3fc16cdaafd36207d989949c6ca994df9dcfe27e"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -5048,7 +5048,7 @@
           "target": 37,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "previewPath": "/storage/emulated/0/Android/data/org.autojs.autojs6/files/sdk37-webview-68fea004df5f495cb82ff282070a8e55/index.html",
+          "previewPath": "/storage/emulated/0/Android/data/com.taobao.idlefish.y/files/sdk37-webview-68fea004df5f495cb82ff282070a8e55/index.html",
           "ok": true
         },
         "dom": {
@@ -5124,7 +5124,7 @@
         "requests": [],
         "errors": [],
         "anchorNavigation": "#details",
-        "focusedWindow": "mCurrentFocus=Window{d8bf8f9 u0 io.github.supermonster003.autojs6.plugin.htmlpreviewer/io.github.supermonster003.autojs6.plugin.htmlpreviewer.HtmlPreviewerActivity}",
+        "focusedWindow": "mCurrentFocus=Window{d8bf8f9 u0 io.github.supermonster003.idlefish6.plugin.htmlpreviewer/io.github.supermonster003.idlefish6.plugin.htmlpreviewer.HtmlPreviewerActivity}",
         "error": "TimeoutError: timed out",
         "forwardCleanup": {
           "command": [
@@ -5174,17 +5174,17 @@
         "expectedReduced": true,
         "success": false,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true}; rawOverrides={io.github.supermonster003.autojs6.plugin.htmlpreviewer=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true}; rawOverrides={io.github.supermonster003.idlefish6.plugin.htmlpreviewer=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 37,
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": 36
+          "com.taobao.idlefish.y": 37,
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": [
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": [
             "6a7bffd5beb509f49a1b995a3fc16cdaafd36207d989949c6ca994df9dcfe27e"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "22d582e8a52b7178526bf119f4feddb9278e0c0c8359f0f86bfdc152aa9f4018"
           ]
         },
@@ -5196,10 +5196,10 @@
           "target": 37,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "previewPath": "/storage/emulated/0/Android/data/org.autojs.autojs6/files/sdk37-webview-32214d7bdb0146ec86b7b25deb631ce7/index.html",
+          "previewPath": "/storage/emulated/0/Android/data/com.taobao.idlefish.y/files/sdk37-webview-32214d7bdb0146ec86b7b25deb631ce7/index.html",
           "ok": true
         },
-        "error": "RuntimeError: {\"command\": [\"E:/.android/sdk/platform-tools/adb.exe\", \"-s\", \"127.0.0.1:5585\", \"shell\", \"pidof io.github.supermonster003.autojs6.plugin.htmlpreviewer\"], \"exitCode\": 1, \"stdout\": \"\", \"stderr\": \"\"}",
+        "error": "RuntimeError: {\"command\": [\"E:/.android/sdk/platform-tools/adb.exe\", \"-s\", \"127.0.0.1:5585\", \"shell\", \"pidof io.github.supermonster003.idlefish6.plugin.htmlpreviewer\"], \"exitCode\": 1, \"stdout\": \"\", \"stderr\": \"\"}",
         "ended": "2026-09-13T10:54:41.035647+00:00"
       },
       "artifact": {
@@ -5235,13 +5235,13 @@
         "expectedReduced": true,
         "success": false,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -5286,10 +5286,10 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -5301,15 +5301,15 @@
           "target": 36,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "settingsUa": "AutoJs6-SDK37-WebView-Probe/1.0",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "settingsUa": "Idlefish6-SDK37-WebView-Probe/1.0",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
           "url": "http://10.0.2.2:64904/58e97e495a324035b22468570f7e9261",
           "title": "SDK 37 WebView probe",
           "ready": "complete",
-          "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+          "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
           "uaData": null,
           "fileSystemAccess": "undefined",
           "secureContext": false,
@@ -5326,13 +5326,13 @@
           {
             "time": "2026-09-13T10:33:44.951333+00:00",
             "path": "/58e97e495a324035b22468570f7e9261",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:33:45.727045+00:00",
             "path": "/favicon.ico",
-            "ua": "AutoJs6-SDK37-WebView-Probe/1.0",
+            "ua": "Idlefish6-SDK37-WebView-Probe/1.0",
             "clientHints": {}
           }
         ],
@@ -5389,13 +5389,13 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.offlinedocs": [
+          "io.github.supermonster003.idlefish6.plugin.offlinedocs": [
             "fbb0109fecb0a454daaaf16f7dbef19fe4ad2546e3faeeb16bce42ae104925c0"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -5410,8 +5410,8 @@
           "ok": true
         },
         "dom": {
-          "url": "https://offline-docs.autojs6.local/index.html",
-          "title": "Index | AutoJs6 文档 - 6.8.0",
+          "url": "https://offline-docs.idlefish6.local/index.html",
+          "title": "Index | Idlefish6 文档 - 6.8.0",
           "ready": "complete",
           "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
           "uaData": {
@@ -5441,7 +5441,7 @@
           "probeHeight": 0,
           "probeColor": null,
           "linkCount": 254,
-          "text": "AutoJs6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\nOverview - 综述\nAbout - 关于文档\nProgress - 文档部署进度\nChangelog - 文档更新日志\nManual - AutoJs6 使用手册\nQ & A - 疑难解答\nSuspicious - 存疑内容\nAI - 人工智能\nApp - 通用应用\nAutoJs6 - 本体应用\nAutomator - 自动化\nBarcode - 条码\nBase64\nCanvas - 画布\nColor - 颜色\nConsole - 控制台\nContinuation - 续体\nConverter - 单位转换\nCrypto - 密文\nDevice - 设备\nDialogs - 对话框\nE4X\nEngines - 引擎\nEvents - 事件监听\nFiles - 文件\nFloaty - 悬浮窗\nFlow - 流程\nFormatter - 格式化\nGlobal - 全局对象\nHTTP\nImages - 图像\nInternationalization - 国际化\nJsox - JavaScript 对象扩展\nKeys - 按键\nMedia - 多媒体\nMediaInfo - 媒体信息\nMIME - 媒体类型\nModule - 模块\nNano ID - 随机 ID\nNotice - 消息通知\nOCR - 光学字符识别\nOpenCC - 中文转换\nPinyin - 拼音\nPinyin4j\nPlugins - 插件\nPowerManager - 电源管理\nQR Code - 二维码\nRecorder - 记录器\nSensors - 传感器\nSettings - 应用设置\nShell\nShizuku\nSQLite - 数据库\nStandardization - 标准化\nStorages - 存储\nSysprops - 系统属性\nTasks - 任务\nThreads - 线程\nTimers - 定时器\nToast - 消息浮动框\nTTS - 文本转语音\nUI - 用户界面\nUI Attributes - UI 布局属性\nUtil - 工具\nWeb - 万维网\nWorkManager - 计划任务兼容接口\nYOLO - 目标检测\nZip - 压缩文件\nUiSelector - 选择器\nUiObject - 控件节点\nUiObjectCollection - 控件集合\nUiObjectActions - 控件节点行为\nFlow - 流程对象\nFlowError - 流程错误\nWebSocket\nEventEmitter - 事件发射器\nImageWrapper - 包装图像类\nApp - 应用枚举类\nColor - 颜色类\nVersion - 版本工具类\nPolyfill - 代码填泥\nArrayx - Array 扩展\nNumberx - Number 扩展\nMathx - Math 扩展\nExceptions - 异常\nIntent - 意图\nRuntime - 运行时\nContext - 上下文\nActivity - 活动\nScripting Java - 脚本化 Java\nAndroid API Level - 安卓 API 级别\nColor Table - 颜色列表\nGlossaries - 术语\nHttpHeader - HTTP 标头\nHttpRequestMethods - HTTP 请求方法\nMimeType - MIME 类型\nNotificationChannel - 通知渠道\nData Types - 数据类型\nOmnipotent Types - 全能类型\nStorage - 存储类\nAndroidBundle\nAndroidRect\nCryptoCipherOptions\nCryptoKey\nCryptoKeyPair\nConsoleBuildOptions\nHttpRequestBuilderOptions\nHttpRequestHeaders\nHttpResponseBody\nHttpResponseHeaders\nHttpResponse\nInjectableWebClient\nInjectableWebView\nNoticeOptions\nNoticeChannelOptions\nNoticePresetConfiguration\nNoticeBuilder\nOkhttp3HttpUrl\nOcrOptions\nOkhttp3Request\nOpenCVPoint\nOpenCVRect\nOpenCVSize\nOpenCCConversion\nGitHub - 应用项目地址\nGitHub - 文档项目地址"
+          "text": "Idlefish6 文档 - 6.8.0\n\n索引 | 搜索文档\n\n目录\nOverview - 综述\nAbout - 关于文档\nProgress - 文档部署进度\nChangelog - 文档更新日志\nManual - Idlefish6 使用手册\nQ & A - 疑难解答\nSuspicious - 存疑内容\nAI - 人工智能\nApp - 通用应用\nIdlefish6 - 本体应用\nAutomator - 自动化\nBarcode - 条码\nBase64\nCanvas - 画布\nColor - 颜色\nConsole - 控制台\nContinuation - 续体\nConverter - 单位转换\nCrypto - 密文\nDevice - 设备\nDialogs - 对话框\nE4X\nEngines - 引擎\nEvents - 事件监听\nFiles - 文件\nFloaty - 悬浮窗\nFlow - 流程\nFormatter - 格式化\nGlobal - 全局对象\nHTTP\nImages - 图像\nInternationalization - 国际化\nJsox - JavaScript 对象扩展\nKeys - 按键\nMedia - 多媒体\nMediaInfo - 媒体信息\nMIME - 媒体类型\nModule - 模块\nNano ID - 随机 ID\nNotice - 消息通知\nOCR - 光学字符识别\nOpenCC - 中文转换\nPinyin - 拼音\nPinyin4j\nPlugins - 插件\nPowerManager - 电源管理\nQR Code - 二维码\nRecorder - 记录器\nSensors - 传感器\nSettings - 应用设置\nShell\nShizuku\nSQLite - 数据库\nStandardization - 标准化\nStorages - 存储\nSysprops - 系统属性\nTasks - 任务\nThreads - 线程\nTimers - 定时器\nToast - 消息浮动框\nTTS - 文本转语音\nUI - 用户界面\nUI Attributes - UI 布局属性\nUtil - 工具\nWeb - 万维网\nWorkManager - 计划任务兼容接口\nYOLO - 目标检测\nZip - 压缩文件\nUiSelector - 选择器\nUiObject - 控件节点\nUiObjectCollection - 控件集合\nUiObjectActions - 控件节点行为\nFlow - 流程对象\nFlowError - 流程错误\nWebSocket\nEventEmitter - 事件发射器\nImageWrapper - 包装图像类\nApp - 应用枚举类\nColor - 颜色类\nVersion - 版本工具类\nPolyfill - 代码填泥\nArrayx - Array 扩展\nNumberx - Number 扩展\nMathx - Math 扩展\nExceptions - 异常\nIntent - 意图\nRuntime - 运行时\nContext - 上下文\nActivity - 活动\nScripting Java - 脚本化 Java\nAndroid API Level - 安卓 API 级别\nColor Table - 颜色列表\nGlossaries - 术语\nHttpHeader - HTTP 标头\nHttpRequestMethods - HTTP 请求方法\nMimeType - MIME 类型\nNotificationChannel - 通知渠道\nData Types - 数据类型\nOmnipotent Types - 全能类型\nStorage - 存储类\nAndroidBundle\nAndroidRect\nCryptoCipherOptions\nCryptoKey\nCryptoKeyPair\nConsoleBuildOptions\nHttpRequestBuilderOptions\nHttpRequestHeaders\nHttpResponseBody\nHttpResponseHeaders\nHttpResponse\nInjectableWebClient\nInjectableWebView\nNoticeOptions\nNoticeChannelOptions\nNoticePresetConfiguration\nNoticeBuilder\nOkhttp3HttpUrl\nOcrOptions\nOkhttp3Request\nOpenCVPoint\nOpenCVRect\nOpenCVSize\nOpenCCConversion\nGitHub - 应用项目地址\nGitHub - 文档项目地址"
         },
         "clientHints": {
           "architecture": "",
@@ -5532,14 +5532,14 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36,
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": 36
+          "com.taobao.idlefish.y": 36,
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": [
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": [
             "6a7bffd5beb509f49a1b995a3fc16cdaafd36207d989949c6ca994df9dcfe27e"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -5551,11 +5551,11 @@
           "target": 36,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "previewPath": "/storage/emulated/0/Android/data/org.autojs.autojs6/files/sdk37-webview-3d0b8e70e2e94e46a4e6d8fc15fe6883.html",
+          "previewPath": "/storage/emulated/0/Android/data/com.taobao.idlefish.y/files/sdk37-webview-3d0b8e70e2e94e46a4e6d8fc15fe6883.html",
           "ok": false,
-          "error": "JavaException: android.content.ActivityNotFoundException: No Activity found to handle Intent { act=android.intent.action.VIEW dat=content://org.autojs.autojs6.fileprovider/... typ=text/html flg=0x1 xflg=0x4 pkg=io.github.supermonster003.autojs6.plugin.htmlpreviewer clip={text/uri-list hasLabel(19) {U(content)}} }\n\tat Tmp.js:50\n"
+          "error": "JavaException: android.content.ActivityNotFoundException: No Activity found to handle Intent { act=android.intent.action.VIEW dat=content://com.taobao.idlefish.y.fileprovider/... typ=text/html flg=0x1 xflg=0x4 pkg=io.github.supermonster003.idlefish6.plugin.htmlpreviewer clip={text/uri-list hasLabel(19) {U(content)}} }\n\tat Tmp.js:50\n"
         },
-        "error": "RuntimeError: Script did not complete successfully: {\"caseId\": \"3d0b8e70e2e94e46a4e6d8fc15fe6883\", \"route\": \"html\", \"sdk\": 37, \"target\": 36, \"complete\": true, \"defaultUa\": \"Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36\", \"previewPath\": \"/storage/emulated/0/Android/data/org.autojs.autojs6/files/sdk37-webview-3d0b8e70e2e94e46a4e6d8fc15fe6883.html\", \"ok\": false, \"error\": \"JavaException: android.content.ActivityNotFoundException: No Activity found to handle Intent { act=android.intent.action.VIEW dat=content://org.autojs.autojs6.fileprovider/... typ=text/html flg=0x1 xflg=0x4 pkg=io.github.supermonster003.autojs6.plugin.htmlpreviewer clip={text/uri-list hasLabel(19) {U(content)}} }\\n\\tat Tmp.js:50\\n\"}",
+        "error": "RuntimeError: Script did not complete successfully: {\"caseId\": \"3d0b8e70e2e94e46a4e6d8fc15fe6883\", \"route\": \"html\", \"sdk\": 37, \"target\": 36, \"complete\": true, \"defaultUa\": \"Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36\", \"previewPath\": \"/storage/emulated/0/Android/data/com.taobao.idlefish.y/files/sdk37-webview-3d0b8e70e2e94e46a4e6d8fc15fe6883.html\", \"ok\": false, \"error\": \"JavaException: android.content.ActivityNotFoundException: No Activity found to handle Intent { act=android.intent.action.VIEW dat=content://com.taobao.idlefish.y.fileprovider/... typ=text/html flg=0x1 xflg=0x4 pkg=io.github.supermonster003.idlefish6.plugin.htmlpreviewer clip={text/uri-list hasLabel(19) {U(content)}} }\\n\\tat Tmp.js:50\\n\"}",
         "ended": "2026-09-13T10:33:09.221338+00:00"
       },
       "artifact": {
@@ -5591,17 +5591,17 @@
         "expectedReduced": false,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36,
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": 36
+          "com.taobao.idlefish.y": 36,
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": [
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": [
             "6a7bffd5beb509f49a1b995a3fc16cdaafd36207d989949c6ca994df9dcfe27e"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -5613,7 +5613,7 @@
           "target": 36,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "previewPath": "/storage/emulated/0/Android/data/org.autojs.autojs6/files/sdk37-webview-6f3670a8795648fe824f10594e4bc136/index.html",
+          "previewPath": "/storage/emulated/0/Android/data/com.taobao.idlefish.y/files/sdk37-webview-6f3670a8795648fe824f10594e4bc136/index.html",
           "ok": true
         },
         "lastDevToolsConnectionError": "Remote end closed connection without response",
@@ -5738,17 +5738,17 @@
         "expectedReduced": false,
         "success": false,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36,
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": 36
+          "com.taobao.idlefish.y": 36,
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": 36
         },
         "apkSha256": {
-          "io.github.supermonster003.autojs6.plugin.htmlpreviewer": [
+          "io.github.supermonster003.idlefish6.plugin.htmlpreviewer": [
             "6a7bffd5beb509f49a1b995a3fc16cdaafd36207d989949c6ca994df9dcfe27e"
           ],
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -5760,7 +5760,7 @@
           "target": 36,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "previewPath": "/storage/emulated/0/Android/data/org.autojs.autojs6/files/sdk37-webview-9689e19d525344d3b4a8c298df797df5/index.html",
+          "previewPath": "/storage/emulated/0/Android/data/com.taobao.idlefish.y/files/sdk37-webview-9689e19d525344d3b4a8c298df797df5/index.html",
           "ok": true
         },
         "lastDevToolsConnectionError": "Remote end closed connection without response",
@@ -5822,10 +5822,10 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -5838,7 +5838,7 @@
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
           "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
@@ -5925,10 +5925,10 @@
           "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37)"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -5940,15 +5940,15 @@
           "target": 36,
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
           "url": "http://10.0.2.2:65248/d481dcab88a945f99e380aca28b1565a",
           "title": "SDK 37 WebView probe",
           "ready": "complete",
-          "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+          "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
           "uaData": null,
           "fileSystemAccess": "undefined",
           "secureContext": false,
@@ -5965,19 +5965,19 @@
           {
             "time": "2026-09-13T10:33:59.240366+00:00",
             "path": "/d481dcab88a945f99e380aca28b1565a",
-            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:34:00.718803+00:00",
             "path": "/favicon.ico",
-            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           },
           {
             "time": "2026-09-13T10:34:00.993057+00:00",
             "path": "/favicon.ico",
-            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 AutoJs6-SDK37-Probe/1.0",
+            "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36 Idlefish6-SDK37-Probe/1.0",
             "clientHints": {}
           }
         ],
@@ -6017,7 +6017,7 @@
         "expectedReduced": false,
         "success": true,
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -6030,7 +6030,7 @@
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
           "settingsUa": "Mozilla/5.0 (Linux; Android 17; sdk_gphone16k_x86_64 Build/CE2A.260420.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
@@ -6120,13 +6120,13 @@
         "expectedReduced": true,
         "success": false,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -6168,13 +6168,13 @@
         "expectedReduced": true,
         "success": true,
         "uaCompat": [
-          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(371034303; name=ENABLE_USER_AGENT_REDUCTION; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "packageTargets": {
-          "org.autojs.autojs6": 36
+          "com.taobao.idlefish.y": 36
         },
         "apkSha256": {
-          "org.autojs.autojs6": [
+          "com.taobao.idlefish.y": [
             "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a"
           ]
         },
@@ -6187,7 +6187,7 @@
           "complete": true,
           "defaultUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
           "settingsUa": "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.0.0 Mobile Safari/537.36",
-          "viewClass": "org.autojs.autojs.core.ui.widget.JsWebView",
+          "viewClass": "com.taobao.idlefish.y.core.ui.widget.JsWebView",
           "ok": true
         },
         "dom": {
@@ -6267,10 +6267,10 @@
           "-s",
           "127.0.0.1:5585",
           "shell",
-          "am compat reset ENABLE_USER_AGENT_REDUCTION org.autojs.autojs6"
+          "am compat reset ENABLE_USER_AGENT_REDUCTION com.taobao.idlefish.y"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 371034303 for org.autojs.autojs6 to default value.\n",
+        "stdout": "Reset change 371034303 for com.taobao.idlefish.y to default value.\n",
         "stderr": ""
       },
       {
@@ -6279,10 +6279,10 @@
           "-s",
           "127.0.0.1:5585",
           "shell",
-          "am compat reset ENABLE_USER_AGENT_REDUCTION io.github.supermonster003.autojs6.plugin.htmlpreviewer"
+          "am compat reset ENABLE_USER_AGENT_REDUCTION io.github.supermonster003.idlefish6.plugin.htmlpreviewer"
         ],
         "exitCode": 0,
-        "stdout": "Reset change 371034303 for io.github.supermonster003.autojs6.plugin.htmlpreviewer to default value.\n",
+        "stdout": "Reset change 371034303 for io.github.supermonster003.idlefish6.plugin.htmlpreviewer to default value.\n",
         "stderr": ""
       }
     ],

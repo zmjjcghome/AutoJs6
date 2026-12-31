@@ -1,11 +1,11 @@
 # Host capability broker contract V1
 
 Status: host implementation for 3-Stove Agent roadmap P1.1/P1.3. The public module is
-`plugin-api/host-capability-api`, package `org.autojs.plugin.host.capability.api`.
+`plugin-api/host-capability-api`, package `com.taobao.idlefish.y.plugin.host.capability.api`.
 MCP contract V2 and 3-Stove Agent contract V2 consume the same data plane. A plugin does
 not need an MCP server, an HTTP connection or a second accessibility service.
 
-The complete P1 3-Stove Agent host integration requires AutoJs6 6.8.0 / build 5285.
+The complete P1 3-Stove Agent host integration requires Idlefish6 6.8.0 / build 5285.
 This is the Agent family's minimum, not a new minimum for existing MCP V1 APKs.
 The two shared-interface consumers are the Agent attachment's
 `HostCapabilityBrokerStub(ThreeStoveAgentGrant)` and MCP V2's `openServerV2` session.
@@ -85,7 +85,7 @@ restriction applies to the host-owned `backend=plugin` bridge context.
 
 ## Plugin tool module
 
-Since AutoJs6 6.8.0 the data plane also carries `plugin_tools` (`list`, `invoke`, `cancel`), which forwards
+Since Idlefish6 6.8.0 the data plane also carries `plugin_tools` (`list`, `invoke`, `cancel`), which forwards
 calls to the tools that plugins describe themselves; see [Plugin tool protocol v1](plugin-tool-protocol-v1.md)
 for the provider contract, the argument rules and the result schemas. Its tokens are `plugin_tools` and
 `plugin_tools.user_granted`; the second admits the tools of USER_GRANTED providers and is never implied by

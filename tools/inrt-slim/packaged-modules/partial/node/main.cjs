@@ -2,11 +2,11 @@
 // Probe of docs/inrt-slim/ROADMAP.md P6.26 (Node.js): the modules a packaged app can partly use. The recordings of video /
 // audio and the batch rename journal keep their own answers, the facade maps isAvailable / cancelAll to Rhino's values
 // (D65), the members that need 3-Slate Studio or Batch Rename reject with PACKAGED_APP_UNAVAILABLE, and ai.agent goes to the
-// installed AutoJs6, so it never answers PACKAGED_APP_UNAVAILABLE. Every case prints one line `P626 {"id", "kind", "detail"}`;
+// installed Idlefish6, so it never answers PACKAGED_APP_UNAVAILABLE. Every case prints one line `P626 {"id", "kind", "detail"}`;
 // `P626 DONE` ends the run.
 // zh-CN: docs/inrt-slim/ROADMAP.md P6.26 的探针 (Node.js): 打包应用中能部分使用的模块. video / audio 的录制与批量重命名日志照常应答, 门面把
 // isAvailable / cancelAll 映射成 Rhino 的返回值 (D65), 需要 3-Slate Studio 或 Batch Rename 的成员以 PACKAGED_APP_UNAVAILABLE 拒绝, ai.agent
-// 交给已安装的 AutoJs6, 因此不会以 PACKAGED_APP_UNAVAILABLE 应答. 每个用例输出一行 `P626 {"id", "kind", "detail"}`; `P626 DONE` 表示结束.
+// 交给已安装的 Idlefish6, 因此不会以 PACKAGED_APP_UNAVAILABLE 应答. 每个用例输出一行 `P626 {"id", "kind", "detail"}`; `P626 DONE` 表示结束.
 
 const TAG = 'P626';
 const ASYNC_TIMEOUT = 20000;
@@ -16,7 +16,7 @@ const BATCH = 'b_' + '0'.repeat(32);
 
 function load(name) {
   try {
-    return require('autojs6:' + name);
+    return require('idlefish6:' + name);
   } catch (error) {
     return require(name);
   }

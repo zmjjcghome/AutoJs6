@@ -23,8 +23,8 @@ SAF URI、普通外部存储别名或 API/ABI 全矩阵已经通过。
 
 | 角色 | SHA-256 |
 | --- | --- |
-| AutoJs6 arm64 Debug | `c77e335abd9919c935b9af1f1fdb6993ea3fc9e54b94551aeaaec7dd34571ae5` |
-| AutoJs6 androidTest | `56b3f0e5ec84614743a191e02e32e36708f193ae363b87dae2b9453e436b23a5` |
+| Idlefish6 arm64 Debug | `c77e335abd9919c935b9af1f1fdb6993ea3fc9e54b94551aeaaec7dd34571ae5` |
+| Idlefish6 androidTest | `56b3f0e5ec84614743a191e02e32e36708f193ae363b87dae2b9453e436b23a5` |
 | Lua Provider arm64 Debug | `c279defb8e59fecd9a5c6a3eec59713c73b2402b23c19272575b5353b1d816f1` |
 
 ## 构建与聚焦测试
@@ -45,7 +45,7 @@ SAF URI、普通外部存储别名或 API/ABI 全矩阵已经通过。
 selector：
 
 ```text
-org.autojs.autojs.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions
+com.taobao.idlefish.y.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderExecutesAndReleasesSequentialSessions
 ```
 
 同一个 engine 依次验证既有基础执行、console/arguments、`device.info`，并新增第三个本地
@@ -60,7 +60,7 @@ org.autojs.autojs.core.plugin.lua.LuaOfficialRuntimeSmokeTest#officialProviderEx
 OK (1 test)
 INSTRUMENTATION_CODE: -1
 M3_OFFICIAL_PROVIDER_SMOKE=PASS
-REMOTE_PROCESS=14710 io.github.supermonster003.autojs6.plugin.lua.runtime:lua_runtime
+REMOTE_PROCESS=14710 io.github.supermonster003.idlefish6.plugin.lua.runtime:lua_runtime
 DEVICE_RESTORED_USERS=0,10
 ```
 

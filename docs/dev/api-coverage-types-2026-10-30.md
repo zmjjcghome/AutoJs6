@@ -26,7 +26,7 @@ Levels per parameter position and return value: match, refined, coerced (paramet
 | return values and accessors | match 783 / refined 249 / error 2 / unmapped 280 | match 785 / refined 249 / unmapped 280 |
 | strict failures | 5 (7 before Q188) | 0 (23 differing positions reviewed in type-map.json) |
 
-Unmapped reasons: `kotlin.Any?` 1765 positions, ProxyObject / ProxyJavaObject 39, d.ts any or generic 8, Set 1, Throwable 1. The 4 no-dts rows are `toString`, `ui.__autojs6Tsx`, `ui.__autojs6TsxFragment` (internal names without declarations) and `WebSocket.()` (calling it is a TypeError, as in P2.2).
+Unmapped reasons: `kotlin.Any?` 1765 positions, ProxyObject / ProxyJavaObject 39, d.ts any or generic 8, Set 1, Throwable 1. The 4 no-dts rows are `toString`, `ui.__idlefish6Tsx`, `ui.__idlefish6TsxFragment` (internal names without declarations) and `WebSocket.()` (calling it is a TypeError, as in P2.2).
 
 In MATRIX.md the d.ts column counts `typed` for the consistent rows whose arity matches (accessors have no arity): none 533 / name 1774 / arity 1163 / typed 0 -> none 533 / name 1690 / arity 319 / typed 928; the type column of the module table gives typed / compared rows per module, and the summary line counts the matrix rows by comparison status (typed 993 / differs 23 / unmapped 252; the 41 invoke / construct rows of the comparison are not matrix rows).
 
@@ -38,7 +38,7 @@ Unsafe directions:
 - `util.deprecate(fn, msg): Func`; the module only writes a warning and returns nothing (the documentation says `(...args): void`): `deprecate(...args: any[]): void`.
 - `flow.whenPresent` / `flow.repeatUntil` took null as `cond` (`Pickup.SingleSelector` includes null); the module rejects null and undefined, and so does every flow wait (`FlowArguments.wait`): `Flow.SelectorCond` is `NonNullable<Pickup.Selector> | number | UiObject`.
 
-Narrow parameters, fixed after Q189 (b) (null where the nullable parameter takes it): the options of `app.getInstalledApps` / `getInstalledPackages` / `getApkInfo`, `autojs.version.isAtLeast` ignoreSuffix, `colors.isEqual` alphaMatters, `continuation.create` scope, the mode of `files.open` / `open` (the `'r'` overload), `powerManager.requestIgnoreBatteryOptimizations` forceRequest, the default values of `sysprops()` / `sysprops.get` / `sysprops.getBoolean`, the `nanoid()` size, the options of `tasks.queryTimedTasks` / `queryIntentTasks`, and `tasks.removeTimedTask` / `removeIntentTask` without options (`options?: null` on the overload without callbacks). 17 positions.
+Narrow parameters, fixed after Q189 (b) (null where the nullable parameter takes it): the options of `app.getInstalledApps` / `getInstalledPackages` / `getApkInfo`, `idlefish.version.isAtLeast` ignoreSuffix, `colors.isEqual` alphaMatters, `continuation.create` scope, the mode of `files.open` / `open` (the `'r'` overload), `powerManager.requestIgnoreBatteryOptimizations` forceRequest, the default values of `sysprops()` / `sysprops.get` / `sysprops.getBoolean`, the `nanoid()` size, the options of `tasks.queryTimedTasks` / `queryIntentTasks`, and `tasks.removeTimedTask` / `removeIntentTask` without options (`options?: null` on the overload without callbacks). 17 positions.
 
 The documentation already said what the module does for all of them (no signature lists null), so the documentation and the offline documents are unchanged.
 
@@ -50,7 +50,7 @@ The documentation already said what the module does for all of them (no signatur
 
 ## Node runtime declarations (Q186 (a), reported only)
 
-`check.py --matrix` also compares `docs/nodejs/types/autojs6-node` for the 1744 rows the matrix covers in Node main (bridged / local-shim with a module and member; Node plugin b77c28cb with the automation family of P3.4): 1101 of them are type rows. Return values and accessors are compared awaited (the bridge answers with promises, getters included); classes have no Node declaration and stay unmapped.
+`check.py --matrix` also compares `docs/nodejs/types/idlefish6-node` for the 1744 rows the matrix covers in Node main (bridged / local-shim with a module and member; Node plugin b77c28cb with the automation family of P3.4): 1101 of them are type rows. Return values and accessors are compared awaited (the bridge answers with promises, getters included); classes have no Node declaration and stay unmapped.
 
 - rows: typed 735 / differs 70 / unmapped 296;
 - parameters: match 57 / refined 48 / coerced 2 / narrow 35 / wide 4 / unmapped 1265;

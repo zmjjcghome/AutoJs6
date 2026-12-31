@@ -2,7 +2,7 @@
 // Plugin Center enablement preferences are restored even if an assertion fails.
 var receipt = { checks: [], observations: [], complete: false, ok: false };
 var output = new java.io.File(context.getExternalFilesDir(null), '__RECEIPT__').getAbsolutePath();
-var store = Packages.org.autojs.autojs.core.plugin.center.PluginEnableStore.INSTANCE;
+var store = Packages.com.taobao.idlefish.y.core.plugin.center.PluginEnableStore.INSTANCE;
 var prefs = context.getSharedPreferences('plugin_center_enable_state', 0);
 var priority = ['mlkit', 'paddle', 'rapid'];
 var packages = [];
@@ -37,7 +37,7 @@ function waitForMode(mode, fromIndex) {
 }
 
 try {
-    var intent = new android.content.Intent('org.autojs.plugin.PADDLE_OCR');
+    var intent = new android.content.Intent('com.taobao.idlefish.y.plugin.PADDLE_OCR');
     intent.addFlags(android.content.Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
     var candidates = context.getPackageManager().queryIntentServices(intent, android.content.pm.PackageManager.GET_RESOLVED_FILTER);
     for (var i = 0; i < candidates.size(); i++) {
@@ -65,8 +65,8 @@ try {
     paint['setColor(int)'](android.graphics.Color.BLACK);
     paint.setAntiAlias(true);
     paint.setTextSize(48);
-    canvas.drawText('Hello AutoJs6', 30, 90, paint);
-    image = Packages.org.autojs.autojs.core.image.ImageWrapper.ofBitmap(runtime, bitmap);
+    canvas.drawText('Hello Idlefish6', 30, 90, paint);
+    image = Packages.com.taobao.idlefish.y.core.image.ImageWrapper.ofBitmap(runtime, bitmap);
 
     setEngines([]);
     check(ocr.mode === '', 'No enabled plugins yields an empty string');
@@ -142,7 +142,7 @@ try {
     ocr.mode = 'auto';
     setEngines(installed);
     check(textWith({engine: low + '-ocr'}).indexOf('Hello') >= 0, 'Automatic selection honors an explicit engine filter');
-    if (packages.some(function (p) { return p.name === 'io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6'; })) {
+    if (packages.some(function (p) { return p.name === 'io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6'; })) {
         check(textWith({engine: 'rapid-ocr', variant: 'v6'}).indexOf('Hello') >= 0, 'Automatic selection retains Rapid variant aliases');
     }
     check(ocr.mode === installed[0], 'Per-call engine filter does not pin the default mode');

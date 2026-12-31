@@ -10,7 +10,7 @@ leave it as it is; the file name follows the state in effect). Prints the row co
 run-to-run and the baseline comparison, and the ids of at most --show differing rows (the rows hold synthetic texts
 only). --shape-against compares a run with the table of another device (a file name under baseline/ or a path) by
 shape only: the error name, or the type of the result and of the callback argument, so that devices of other geometry,
-language or API level can be compared (selector appendix C Q16: API 28 against 23046RP50C). AutoJs6 needs its
+language or API level can be compared (selector appendix C Q16: API 28 against 23046RP50C). Idlefish6 needs its
 accessibility service and the floaty permission; no taps.
 """
 import argparse
@@ -105,7 +105,7 @@ def main():
 def run(args, info):
     s = args.serial
     if not d.a11y_enabled(s):
-        print("FAIL the accessibility service of AutoJs6 is not enabled on the device (enable it on the device first)")
+        print("FAIL the accessibility service of Idlefish6 is not enabled on the device (enable it on the device first)")
         return 1
     d.screen_home(s)
     runs = []

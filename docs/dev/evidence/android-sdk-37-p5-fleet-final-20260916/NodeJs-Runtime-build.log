@@ -60,7 +60,7 @@ Found assemble task, skip version update.
 > Task :app:javaPreCompileDebug UP-TO-DATE
 
 > Task :app:compileDebugJavaWithJavac
-Note: D:\idea-projects\AutoJs6-Plugin-NodeJs-Runtime\app\src\main\java\io\github\supermonster003\autojs6\plugin\nodejs\LocalNetworkSettingsActivity.java uses or overrides a deprecated API.
+Note: D:\idea-projects\Idlefish6-Plugin-NodeJs-Runtime\app\src\main\java\io\github\supermonster003\idlefish6\plugin\nodejs\LocalNetworkSettingsActivity.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:generateDebugAssets UP-TO-DATE
@@ -144,7 +144,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:assembleDebug
 
 =================================================================
-Version information for autojs6-plugin-nodejs-runtime app library
+Version information for idlefish6-plugin-nodejs-runtime app library
 -----------------------------------------------------------------
 Version name: 1.5.3
 Version code: 174
@@ -155,7 +155,7 @@ Java version: 21
 
 
 > Task :app:verifyDebugNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-NodeJs-Runtime\app\build\reports\native-alignment\Debug.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-NodeJs-Runtime\app\build\reports\native-alignment\Debug.json
 
 > Task :app:mergeDebugAndroidTestJavaResource UP-TO-DATE
 > Task :app:checkDebugAndroidTestDuplicateClasses UP-TO-DATE
@@ -246,7 +246,7 @@ Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-No
 > Task :app:javaPreCompileRelease UP-TO-DATE
 
 > Task :app:compileReleaseJavaWithJavac
-Note: D:\idea-projects\AutoJs6-Plugin-NodeJs-Runtime\app\src\main\java\io\github\supermonster003\autojs6\plugin\nodejs\LocalNetworkSettingsActivity.java uses or overrides a deprecated API.
+Note: D:\idea-projects\Idlefish6-Plugin-NodeJs-Runtime\app\src\main\java\io\github\supermonster003\idlefish6\plugin\nodejs\LocalNetworkSettingsActivity.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :nodejs-api:prepareReleaseArtProfile UP-TO-DATE
@@ -276,8 +276,8 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:lintAnalyzeDebugUnitTest
 
 > Task :app:lintReportDebug
-Wrote HTML report to file:///D:/idea-projects/AutoJs6-Plugin-NodeJs-Runtime/app/build/reports/lint-results-debug.html
-Wrote SARIF report to file:///D:/idea-projects/AutoJs6-Plugin-NodeJs-Runtime/app/build/reports/lint-results-debug.sarif
+Wrote HTML report to file:///D:/idea-projects/Idlefish6-Plugin-NodeJs-Runtime/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///D:/idea-projects/Idlefish6-Plugin-NodeJs-Runtime/app/build/reports/lint-results-debug.sarif
 
 > Task :app:lintDebug
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -315,16 +315,16 @@ Wrote SARIF report to file:///D:/idea-projects/AutoJs6-Plugin-NodeJs-Runtime/app
 > Task :app:assembleRelease
 
 > Task :app:verifyReleaseNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-NodeJs-Runtime\app\build\reports\native-alignment\Release.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-NodeJs-Runtime\app\build\reports\native-alignment\Release.json
 
 > Task :app:appendDigestToReleasedFiles
-Destination: D:\idea-projects\AutoJs6-Plugin-NodeJs-Runtime\app\releases\1.5.3
-autojs6-plugin-nodejs-runtime-v1.5.3-arm64-v8a-f471de23.apk
-autojs6-plugin-nodejs-runtime-v1.5.3-armeabi-v7a-d0de9ceb.apk
-autojs6-plugin-nodejs-runtime-v1.5.3-universal-4ca95214.apk
-autojs6-plugin-nodejs-runtime-v1.5.3-x86_64-811d101b.apk
+Destination: D:\idea-projects\Idlefish6-Plugin-NodeJs-Runtime\app\releases\1.5.3
+idlefish6-plugin-nodejs-runtime-v1.5.3-arm64-v8a-f471de23.apk
+idlefish6-plugin-nodejs-runtime-v1.5.3-armeabi-v7a-d0de9ceb.apk
+idlefish6-plugin-nodejs-runtime-v1.5.3-universal-4ca95214.apk
+idlefish6-plugin-nodejs-runtime-v1.5.3-x86_64-811d101b.apk
 
-[Incubating] Problems report is available at: file:///D:/idea-projects/AutoJs6-Plugin-NodeJs-Runtime/build/reports/problems/problems-report.html
+[Incubating] Problems report is available at: file:///D:/idea-projects/Idlefish6-Plugin-NodeJs-Runtime/build/reports/problems/problems-report.html
 
 BUILD SUCCESSFUL in 3m 4s
 226 actionable tasks: 46 executed, 180 up-to-date

@@ -97,7 +97,7 @@ class PrivateAdb(Adb):
             match = re.search(r"\bversionCode=(\d+)", self.shell("dumpsys", "package", package))
             versions[name] = int(match[1]) if match else None
         if versions["hostVersionCode"] is None:
-            raise ValueError("设备未安装 AutoJs6。请先安装支持保存布局的 AutoJs6。")
+            raise ValueError("设备未安装 Idlefish6。请先安装支持保存布局的 Idlefish6。")
         return {"kind": "device", "serial": self.command[-1],
                 "model": self.shell("getprop", "ro.product.model"),
                 "api": self.shell("getprop", "ro.build.version.sdk"), **versions}
@@ -110,7 +110,7 @@ class RealCaptureWorker(CaptureWorker):
         self.adb, self.app = adb, app
         self.run_id = uuid.uuid4().hex
         self.control = f"/sdcard/Android/data/{HOST}/files/codegen-real/{self.run_id}"
-        self.bootstrap = f"/sdcard/Download/autojs6-codegen-bootstrap/{self.run_id}"
+        self.bootstrap = f"/sdcard/Download/idlefish6-codegen-bootstrap/{self.run_id}"
         self.sequence = 0
         self.started = False
         self.last_used = 0.0
@@ -123,14 +123,14 @@ class RealCaptureWorker(CaptureWorker):
                            {"format": 1, "runId": self.run_id, "expectedPackage": self.app})
         self.adb.run("push", str(Path(__file__).with_name("real_capture.js")), self.bootstrap + "/capture.js")
         self.adb.run("push", str(Path(__file__).with_name("real_bootstrap.js")), self.bootstrap + "/bootstrap.js")
-        result = self.adb.shell("am", "start", "-W", "-n", HOST + "/org.autojs.autojs.external.open.RunIntentActivity",
+        result = self.adb.shell("am", "start", "-W", "-n", HOST + "/com.taobao.idlefish.y.external.open.RunIntentActivity",
                                 "-a", "android.intent.action.VIEW", "-d", "file://" + self.bootstrap + "/bootstrap.js")
         if "Error:" in result or "Exception" in result:
             raise RuntimeError("无法启动采集脚本: " + result)
         try:
             self.wait_json("worker-ready.json", {"runId": self.run_id}, timeout=20)
         except RuntimeError as error:
-            raise RuntimeError("采集脚本未就绪。请检查手机上的 AutoJs6 提示、文件权限及脚本日志。") from error
+            raise RuntimeError("采集脚本未就绪。请检查手机上的 Idlefish6 提示、文件权限及脚本日志。") from error
         finally:
             for name in ("config.json", "config.json.tmp", "capture.js", "bootstrap.js"):
                 self.adb.shell("rm", "-f", self.bootstrap + "/" + name)
@@ -150,7 +150,7 @@ class RealCaptureWorker(CaptureWorker):
         self.last_used = time.monotonic()
         try:
             if response.get("ok") is not True:
-                raise RuntimeError("采集失败。请打开任务对应的应用, 关闭遮挡窗口, 并启用 AutoJs6 无障碍服务。\n"
+                raise RuntimeError("采集失败。请打开任务对应的应用, 关闭遮挡窗口, 并启用 Idlefish6 无障碍服务。\n"
                                    + str(response.get("error", "")))
             expected = "snapshot-" + request_id + ".layout.json"
             if response.get("packageName") != self.app or response.get("snapshot") != expected:

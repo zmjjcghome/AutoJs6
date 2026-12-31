@@ -93,7 +93,7 @@ function members(checker, type, location, prefix = "") {
 }
 
 function nodeModules() {
-    const root = path.join(options.node, "docs/nodejs/types/autojs6-node/index.d.ts");
+    const root = path.join(options.node, "docs/nodejs/types/idlefish6-node/index.d.ts");
     const {checker, source} = program(root);
     const modules = {};
     for (const symbol of checker.getAmbientModules()) {
@@ -117,9 +117,9 @@ function nodeModules() {
             handle.members = handleMembers(checker, checker.resolveExternalModuleSymbol(symbol), handle.type, handle.typeScope);
         }
     }
-    // $autojs.<module> explicit entries: properties typed as typeof import("<module>").
+    // $idlefish.<module> explicit entries: properties typed as typeof import("<module>").
     const explicit = {};
-    const global = checker.getSymbolsInScope(source, ts.SymbolFlags.Value).find(item => item.name === "$autojs");
+    const global = checker.getSymbolsInScope(source, ts.SymbolFlags.Value).find(item => item.name === "$idlefish");
     if (global) {
         const type = checker.getTypeOfSymbolAtLocation(global, source);
         for (const property of checker.getPropertiesOfType(type)) {
@@ -132,7 +132,7 @@ function nodeModules() {
 }
 
 async function bunNamespaces() {
-    const declarations = path.join(options.bun, "app/src/main/assets/autojs6/host-client.d.mts");
+    const declarations = path.join(options.bun, "app/src/main/assets/idlefish6/host-client.d.mts");
     const {checker, source} = program(declarations);
     const moduleSymbol = checker.getSymbolAtLocation(source);
     const client = checker.getExportsOfModule(moduleSymbol).find(item => item.name === "HostClient");
@@ -147,8 +147,8 @@ async function bunNamespaces() {
     }
     const capabilityType = checker.getExportsOfModule(moduleSymbol).find(item => item.name === "HostCapability");
     const capabilities = capabilityType ? checker.getDeclaredTypeOfSymbol(capabilityType).types?.map(type => type.value) || [] : [];
-    const client_ = await import(pathToFileURL(path.join(options.bun, "app/src/main/assets/autojs6/host-client.mjs")).href);
-    return {file: "app/src/main/assets/autojs6/host-client.d.mts", namespaces, clientMembers, capabilities: capabilities.sort(),
+    const client_ = await import(pathToFileURL(path.join(options.bun, "app/src/main/assets/idlefish6/host-client.mjs")).href);
+    return {file: "app/src/main/assets/idlefish6/host-client.d.mts", namespaces, clientMembers, capabilities: capabilities.sort(),
         methods: Object.fromEntries(Object.entries(client_.HOST_API_METHODS).map(([key, value]) => [key, [...value].sort()])),
         handles: handles.bun.map(item => ({...item, members: handleMembers(checker, moduleSymbol, item.type)}))};
 }

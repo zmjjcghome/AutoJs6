@@ -33,8 +33,8 @@ are these diagnostics.
 The local APK identity checks are not inferred from filenames or transcripts:
 
 - `aapt2 dump badging` must report the exact packages
-  `org.autojs.autojs6`, `org.autojs.autojs6.test`, and
-  `io.github.supermonster003.autojs6.plugin.python.runtime`;
+  `com.taobao.idlefish.y`, `com.taobao.idlefish.y.test`, and
+  `io.github.supermonster003.idlefish6.plugin.python.runtime`;
 - the host and plugin must each contain exactly `arm64-v8a` native code, while
   the androidTest APK must contain no native ABI;
 - `apksigner verify --print-certs` must report exactly one signer for each APK,
@@ -53,11 +53,11 @@ pwsh -NoProfile -File tools/python/verify-r2-current-tree-partial-bundle.ps1 `
   -ReliablePipeEvidence build/reports/python/diagnostics/r2-reliable-pipe.json `
   -StagingTimeoutEvidence build/reports/python/diagnostics/r2-staging-timeout.json `
   -BlockingRetirementEvidence build/reports/python/diagnostics/r2-blocking-retirement.json `
-  -HostApk app/build/outputs/apk/app/debug/autojs6-v6.8.0-alpha7-arm64-v8a.apk `
+  -HostApk app/build/outputs/apk/app/debug/idlefish6-v6.8.0-alpha7-arm64-v8a.apk `
   -HostSha256 <64-hex-host-sha256> `
   -TestApk app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk `
   -TestSha256 <64-hex-androidTest-sha256> `
-  -PluginApk D:/idea-projects/AutoJs6-Plugin-Python-Runtime/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk `
+  -PluginApk D:/idea-projects/Idlefish6-Plugin-Python-Runtime/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk `
   -PluginSha256 <64-hex-plugin-sha256> `
   -Aapt2Path E:/.android/sdk/build-tools/36.1.0/aapt2.exe `
   -ApkSignerPath E:/.android/sdk/build-tools/36.1.0/apksigner.bat

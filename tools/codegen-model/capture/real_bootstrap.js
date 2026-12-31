@@ -5,7 +5,7 @@
 let boot = new java.io.File(engines.myEngine().getSource().getFullPath()).getParent() + "/";
 let config = JSON.parse(files.read(boot + "config.json"));
 if (config.format !== 1 || !/^[a-f0-9]{32}$/.test(config.runId) ||
-    !boot.endsWith("/Download/autojs6-codegen-bootstrap/" + config.runId + "/")) {
+    !boot.endsWith("/Download/idlefish6-codegen-bootstrap/" + config.runId + "/")) {
     throw new Error("Invalid bootstrap configuration");
 }
 let directory = new java.io.File(context.getExternalFilesDir(null), "codegen-real/" + config.runId);

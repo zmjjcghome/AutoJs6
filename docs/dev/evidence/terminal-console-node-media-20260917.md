@@ -1,6 +1,6 @@
 # Terminal navigation, console time settings and Node media, 2026-09-17
 
-> Moved out: the built-in terminal this report describes was extracted into the 3-Shell Terminal plugin (`AutoJs6-Plugin-Three-Shell-Terminal`) and removed from the host on 2026-10-01 (plugin roadmap P1.3). The report is kept as historical evidence; the current contract is described in [the terminal plugin protocol](../terminal-plugin-protocol-v1.md).
+> Moved out: the built-in terminal this report describes was extracted into the 3-Shell Terminal plugin (`Idlefish6-Plugin-Three-Shell-Terminal`) and removed from the host on 2026-10-01 (plugin roadmap P1.3). The report is kept as historical evidence; the current contract is described in [the terminal plugin protocol](../terminal-plugin-protocol-v1.md).
 
 This follows [the terminal and manager refinements](terminal-manager-refinements-20260917.md). The working tree was clean at the start, based on `6cfaaba22`. The existing media implementation from `node-media-playback-mediastore` (`7fda1c629`) was reviewed and merged without conflicts for this change.
 
@@ -59,7 +59,7 @@ Observed lifecycle logs included:
 Build:
 
 ```powershell
-.\gradlew.bat :app:assembleAppDebug :app:assembleAppDebugAndroidTest :app:testAppDebugUnitTest --tests 'org.autojs.autojs.core.terminal.*' --tests 'org.autojs.autojs.core.console.*' --tests 'org.autojs.autojs.script.JavaScriptSourceTest' --console=plain
+.\gradlew.bat :app:assembleAppDebug :app:assembleAppDebugAndroidTest :app:testAppDebugUnitTest --tests 'com.taobao.idlefish.y.core.terminal.*' --tests 'com.taobao.idlefish.y.core.console.*' --tests 'com.taobao.idlefish.y.script.JavaScriptSourceTest' --console=plain
 ```
 
 The media project test accepts `-e mediaProjectRoot /storage/emulated/0/Scripts/TestQ`; that directory must contain the plugin-owned `media-library` and `media-playback` sample folders. The regression run used Node Runtime 1.5.5, MediaInfo 2.1.3, ML Kit OCR 1.0.3 and ML Kit Barcode 1.0.4. The last three also satisfy pre-existing conformance test dependencies.
@@ -70,5 +70,5 @@ Final debug APKs are under `app/build/outputs/apk/app/debug/`. SHA-256:
 
 | APK | SHA-256 |
 | --- | --- |
-| `autojs6-v6.8.0-arm64-v8a.apk` | `1a8a5cebd07db734101f38fe38c9a973d1fd67aafdb5d0feeee5e067e7b9622a` |
-| `autojs6-v6.8.0-x86_64.apk` | `cbd1d7078d949614ffe6534ef69f421723d4e217a1346a0bdf5a38b6f801c36d` |
+| `idlefish6-v6.8.0-arm64-v8a.apk` | `1a8a5cebd07db734101f38fe38c9a973d1fd67aafdb5d0feeee5e067e7b9622a` |
+| `idlefish6-v6.8.0-x86_64.apk` | `cbd1d7078d949614ffe6534ef69f421723d4e217a1346a0bdf5a38b6f801c36d` |

@@ -7,7 +7,7 @@ Usage:
       [--skip-tests] [--node-real] [--memory-warning] [--restore DIR]
 
 Steps, in order:
-  --backup DIR      pull the installed host APK and, when present, the androidTest APK (org.autojs.autojs6.test) into
+  --backup DIR      pull the installed host APK and, when present, the androidTest APK (com.taobao.idlefish.y.test) into
                     DIR and record their md5 before anything is installed.
   install           host APK for the device ABI and the androidTest APK from --build-root (default: this repository).
   tests             ProjectLauncherInstrumentationTest, NodeWorkspaceWriteBackInstrumentationTest,
@@ -31,14 +31,14 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-PKG = 'org.autojs.autojs6'
-TEST_PKG = 'org.autojs.autojs6.test'
+PKG = 'com.taobao.idlefish.y'
+TEST_PKG = 'com.taobao.idlefish.y.test'
 RUNNER = f'{TEST_PKG}/androidx.test.runner.AndroidJUnitRunner'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 TEST_CLASSES = [
-    'org.autojs.autojs.project.ProjectLauncherInstrumentationTest',
-    'org.autojs.autojs.engine.NodeWorkspaceWriteBackInstrumentationTest',
-    'org.autojs.autojs.core.console.ConsoleViewMemoryDiagnosticsLinkDeviceTest',
+    'com.taobao.idlefish.y.project.ProjectLauncherInstrumentationTest',
+    'com.taobao.idlefish.y.engine.NodeWorkspaceWriteBackInstrumentationTest',
+    'com.taobao.idlefish.y.core.console.ConsoleViewMemoryDiagnosticsLinkDeviceTest',
 ]
 NODE_DIR = 'files/f680-node'
 RETAIN_SCRIPT = 'files/f680-retain.js'
@@ -134,7 +134,7 @@ def install(serial, root):
     app_dir = root / 'app/build/outputs/apk/app/debug'
     test_apk = root / 'app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk'
     abi = shell(serial, 'getprop ro.product.cpu.abi').strip()
-    apks = sorted(app_dir.glob(f'autojs6-v*-{abi}.apk')) or sorted(app_dir.glob('autojs6-v*-universal.apk'))
+    apks = sorted(app_dir.glob(f'idlefish6-v*-{abi}.apk')) or sorted(app_dir.glob('idlefish6-v*-universal.apk'))
     if not apks:
         raise SystemExit(f'No host APK in {app_dir}')
     failures = 0

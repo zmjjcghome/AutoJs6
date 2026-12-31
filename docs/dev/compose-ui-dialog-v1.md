@@ -3,7 +3,7 @@
 F.3 adds a separately negotiated `dialog-v1` presentation factory. The contract
 version remains 1; no V1 catalog, Parcel field, value kind or F.2 AndroidView
 interface changes. All 206 previously retained class files are byte-identical.
-The added classes live in `org.autojs.plugin.compose.api.dialog`.
+The added classes live in `com.taobao.idlefish.y.plugin.compose.api.dialog`.
 
 The base factory advertises the feature and `dialogFactoryV1` class-name string.
 Only a host that recognizes the feature resolves the optional factory class.

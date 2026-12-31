@@ -16,9 +16,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 APK = ROOT / "plugin-api/plugin-tool-api/build/outputs/apk/androidTest/debug/plugin-tool-api-debug-androidTest.apk"
-PACKAGE = "org.autojs.plugin.tool.api.test"
+PACKAGE = "com.taobao.idlefish.y.plugin.tool.api.test"
 RUNNER = f"{PACKAGE}/androidx.test.runner.AndroidJUnitRunner"
-TEST_PACKAGE = "org.autojs.plugin.tool.api"
+TEST_PACKAGE = "com.taobao.idlefish.y.plugin.tool.api"
 LOG_TAG = "ToolResultTransport"
 
 

@@ -35,7 +35,7 @@ afterEvaluate {
                 pom {
                     name.set(mavenName)
                     description.set(mavenDescription)
-                    url.set("https://github.com/SuperMonster003/AutoJs6")
+                    url.set("https://github.com/SuperMonster003/Idlefish6")
                     licenses {
                         license {
                             name.set("Mozilla Public License 2.0")
@@ -50,9 +50,9 @@ afterEvaluate {
                         }
                     }
                     scm {
-                        url.set("https://github.com/SuperMonster003/AutoJs6")
-                        connection.set("scm:git:https://github.com/SuperMonster003/AutoJs6.git")
-                        developerConnection.set("scm:git:ssh://git@github.com/SuperMonster003/AutoJs6.git")
+                        url.set("https://github.com/SuperMonster003/Idlefish6")
+                        connection.set("scm:git:https://github.com/SuperMonster003/Idlefish6.git")
+                        developerConnection.set("scm:git:ssh://git@github.com/SuperMonster003/Idlefish6.git")
                     }
                 }
             }

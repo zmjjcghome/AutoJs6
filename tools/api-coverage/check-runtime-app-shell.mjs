@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 import {EventEmitter} from 'node:events';
 import * as streams from 'node:stream';
 import {hostExports} from './host-exports.mjs';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), node = resolve(root, '../AutoJs6-Plugin-NodeJs-Runtime');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), node = resolve(root, '../Idlefish6-Plugin-NodeJs-Runtime');
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const source = read(resolve(node, 'app/src/main/cpp/node_bridge_sources.cpp'));
 const part = (first, last) => {
@@ -19,17 +19,17 @@ const part = (first, last) => {
   assert(a >= 0 && z > a, first.trim());
   return source.slice(a, z);
 };
-const createShell = new Function('return (' + part('  function __autojs6_create_shell(', '  // Main-thread shell facade;') + ')')();
-const createApp = new Function('return (' + part('  function __autojs6_create_app(', '\n  function __autojs6_limited_app() {') + ')')();
+const createShell = new Function('return (' + part('  function __idlefish6_create_shell(', '  // Main-thread shell facade;') + ')')();
+const createApp = new Function('return (' + part('  function __idlefish6_create_app(', '\n  function __idlefish6_limited_app() {') + ')')();
 // Members are only inspected; a spawned process exits at once.
 const call = async (module, method) => method === 'spawn' ? {id: 'p1', pid: 1, mode: 'sh'} : method === 'drain' ? [{type: 'exit', code: 0}] : null;
 const {shell, shizuku} = createShell(call, EventEmitter, streams, Buffer, () => [], undefined, () => '', () => ({width: 0, height: 0}));
-const app = createApp(call, () => ({packageName: 'org.autojs.autojs6', versionName: '6.8.0', versionCode: 1}), message => new Error(message),
+const app = createApp(call, () => ({packageName: 'com.taobao.idlefish.y', versionName: '6.8.0', versionCode: 1}), message => new Error(message),
   () => undefined, () => ({}), () => shell, () => []);
 const process = shell.spawn('true');
 await process.waitFor();
 
-const types = name => read(resolve(node, `docs/nodejs/types/autojs6-node/${name}.d.ts`));
+const types = name => read(resolve(node, `docs/nodejs/types/idlefish6-node/${name}.d.ts`));
 const body = (text, head) => {
   const start = text.indexOf(head);
   assert(start >= 0, head);
@@ -41,8 +41,8 @@ const declarations = {
 };
 const declared = (where, name) => new RegExp(`(^|[^\\w$])(readonly )?${name}\\??(\\(|:)`, 'm').test(declarations[where]);
 const exported = hostExports(), records = JSON.parse(readFileSync(exported.file, 'utf8')).records;
-// app.autojs follows the autojs module of P3.1b (Q93); the shizuku status functions are Q18 prototype rows.
-const SKIPPED = {app: ['autojs']}, PROTOTYPE = {shizuku: ['isInstalled', 'hasService', 'isRunning', 'hasPermission', 'isOperational']};
+// app.idlefish follows the idlefish module of P3.1b (Q93); the shizuku status functions are Q18 prototype rows.
+const SKIPPED = {app: ['idlefish']}, PROTOTYPE = {shizuku: ['isInstalled', 'hasService', 'isRunning', 'hasPermission', 'isOperational']};
 const objects = {app, shell, shizuku};
 let members = 0;
 const check = (where, name, kind) => {
@@ -68,13 +68,13 @@ for (const member of exported.returnedObject('ShellProcess').members) {
 }
 
 // Workers build app from the shared factory and list its members.
-assert(/function __autojs6_worker_host_modules\([^)]*, createApp[,)]/.test(source), 'Worker host modules take createApp');
-assert(source.includes('__autojs6_create_app.toString()'), 'Worker preload receives the app factory');
-assert(source.includes('app:Object.keys(__autojs6_limited_app())'), 'Worker table entry app');
-assert(source.includes('appMissing:__autojs6_bridge_missing_capabilities('), 'Worker app capability constants');
+assert(/function __idlefish6_worker_host_modules\([^)]*, createApp[,)]/.test(source), 'Worker host modules take createApp');
+assert(source.includes('__idlefish6_create_app.toString()'), 'Worker preload receives the app factory');
+assert(source.includes('app:Object.keys(__idlefish6_limited_app())'), 'Worker table entry app');
+assert(source.includes('appMissing:__idlefish6_bridge_missing_capabilities('), 'Worker app capability constants');
 
 // Host routes of the read-only app methods and their capabilities (D-4, Q89).
-const engine = name => read(resolve(root, 'app/src/main/java/org/autojs/autojs/engine', name));
+const engine = name => read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/engine', name));
 const routes = engine('NodeBridgeProtocol.kt').match(/val appMethods = setOf\(([^)]*)\)/)[1];
 const manifest = engine('NodeBridgePermissionManifest.kt');
 const QUERY = ['resolvePackage', 'getUserProfiles', 'getInstalledPackages', 'getApkInfo', 'getAppByAlias'];

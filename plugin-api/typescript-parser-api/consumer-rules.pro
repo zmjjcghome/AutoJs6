@@ -1,1 +1,1 @@
--keep class org.autojs.plugin.typescript.parser.** { *; }
+-keep class com.taobao.idlefish.y.plugin.typescript.parser.** { *; }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plugin fleet helper for the SDK 37 roadmap (D21): scan, plan and apply the SDK bump per repository.
 
-`scan` is read-only: for every `AutoJs6-Plugin-*` sibling of the host checkout it records the SDK values
+`scan` is read-only: for every `Idlefish6-Plugin-*` sibling of the host checkout it records the SDK values
 in `version.properties`, hardcoded `compileSdk` / `targetSdk` literals in Gradle scripts, whether build
 scripts consume the shared `versions.sdkVersion*` accessors, manifest exposure (permissions, services,
 foreground service types, accessibility services), git dirtiness and the last commit. `table` renders
@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 
 HOST_ROOT = Path(__file__).resolve().parents[2]
 PROJECTS = HOST_ROOT.parent
-PREFIX = "AutoJs6-Plugin-"
+PREFIX = "Idlefish6-Plugin-"
 TOOLS_NS = "{http://schemas.android.com/tools}"
 ANDROID_NS = "{http://schemas.android.com/apk/res/android}"
 SDK_LITERAL = re.compile(r"\b(compileSdk|targetSdk|compileSdkVersion|targetSdkVersion)\s*=\s*(\d{2})\b")
@@ -564,19 +564,19 @@ def main():
         if (stream.encoding or "").lower().replace("-", "") != "utf8":
             stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--projects", type=Path, default=PROJECTS, help="Directory containing the AutoJs6-Plugin-* checkouts")
+    parser.add_argument("--projects", type=Path, default=PROJECTS, help="Directory containing the Idlefish6-Plugin-* checkouts")
     sub = parser.add_subparsers(dest="action", required=True)
     scan_parser = sub.add_parser("scan")
     scan_parser.add_argument("--output", type=Path, help="Write the JSON report here")
     sub.add_parser("table")
     sub.add_parser("plan")
     apply_parser = sub.add_parser("apply")
-    apply_parser.add_argument("repo", help="Repository name without the AutoJs6-Plugin- prefix")
+    apply_parser.add_argument("repo", help="Repository name without the Idlefish6-Plugin- prefix")
     apply_parser.add_argument("--compile", type=int)
     apply_parser.add_argument("--target", type=int)
     apply_parser.add_argument("--gradle", nargs="*", default=[], help="Gradle tasks to run afterwards, e.g. assembleDebug testDebugUnitTest")
     bump_parser = sub.add_parser("bump", help="SDK values + version + changelogs + generated docs + checks + build + device + commit for ONE clean repository")
-    bump_parser.add_argument("repo", help="Repository name without the AutoJs6-Plugin- prefix")
+    bump_parser.add_argument("repo", help="Repository name without the Idlefish6-Plugin- prefix")
     bump_parser.add_argument("--compile", type=int)
     bump_parser.add_argument("--target", type=int)
     bump_parser.add_argument("--version-name", help="Explicit new VERSION_NAME (default: next patch version)")

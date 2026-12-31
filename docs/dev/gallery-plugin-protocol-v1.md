@@ -2,15 +2,15 @@
 
 Status: V1 contract, frozen with the host contract module `plugin-api/gallery-api` (3-Maple Image
 plugin roadmap M6, item 10.1) and delivered by 3-Maple Image (package
-`io.github.supermonster003.autojs6.plugin.three.maple.image`, plugin id `three-maple-image`) from
+`io.github.supermonster003.idlefish6.plugin.three.maple.image`, plugin id `three-maple-image`) from
 3.4.0. The module carries the three AIDL interfaces, the Bundle keys, the JSON field names of a
 picked image, the closed value sets, the error vocabulary and the ceilings listed here;
 `GalleryAidlOrderTest` guards the transaction order and the `oneway` marker, `GalleryContractTest`
 snapshots the literals. Transaction numbers are frozen in declaration order; a later contract
 version may only append methods and optional keys. The host client lives in
-`org.autojs.autojs.core.plugin.gallery`, the script object `gallery` in
-`org.autojs.autojs.runtime.api.augment.gallery`; the script API itself is documented in
-AutoJs6-Documentation (`api/gallery.md`).
+`com.taobao.idlefish.y.core.plugin.gallery`, the script object `gallery` in
+`com.taobao.idlefish.y.runtime.api.augment.gallery`; the script API itself is documented in
+Idlefish6-Documentation (`api/gallery.md`).
 
 ## Decision
 
@@ -45,10 +45,10 @@ The service and its Activity live in the plugin package next to its Explorer Act
 
 | Service | Action | Category | `PluginInfo.engine` |
 | --- | --- | --- | --- |
-| `ExplorerActionService` (and the directory service) | `org.autojs.plugin.EXPLORER_ACTION` | - | `explorer-action` |
-| `GalleryPluginService` | `org.autojs.plugin.GALLERY` | `gallery` | `gallery` (this document) |
+| `ExplorerActionService` (and the directory service) | `com.taobao.idlefish.y.plugin.EXPLORER_ACTION` | - | `explorer-action` |
+| `GalleryPluginService` | `com.taobao.idlefish.y.plugin.GALLERY` | `gallery` | `gallery` (this document) |
 
-Both are protected by the signature permission `org.autojs.permission.PLUGIN` and share the
+Both are protected by the signature permission `com.taobao.idlefish.y.permission.PLUGIN` and share the
 plugin's `id`, `variant` (`default`), `versionName` and `versionCode`; only `engine` and
 `capabilities` differ, so the Plugin Center keeps one 3-Maple Image entry.
 
@@ -131,8 +131,8 @@ the modification time when the image has no capture time).
 
 1. The host opens a session with an `IGalleryCallback` and reads the token from `getState`.
 2. The host resolves the single exported Activity of the plugin package that answers
-   `org.autojs.plugin.GALLERY_SESSION_OPEN` (category `DEFAULT`) and starts it with an explicit
-   component and `org.autojs.plugin.gallery.extra.SESSION_TOKEN` as the only extra. Every start
+   `com.taobao.idlefish.y.plugin.GALLERY_SESSION_OPEN` (category `DEFAULT`) and starts it with an explicit
+   component and `com.taobao.idlefish.y.plugin.gallery.extra.SESSION_TOKEN` as the only extra. Every start
    opens a new task, so each session gets a new Activity and the token arrives in `onCreate`,
    never through `onNewIntent`, even while the Activity of an earlier session is still finishing
    or stays open under a viewer left to the user.
@@ -241,7 +241,7 @@ Explorer Action service.
 
 ## Script Object
 
-The global `gallery` (`org.autojs.autojs.runtime.api.augment.gallery.Gallery`, one
+The global `gallery` (`com.taobao.idlefish.y.runtime.api.augment.gallery.Gallery`, one
 `GalleryService` per script) maps the contract onto script calls; every method has an `Async`
 form that returns a Promise:
 

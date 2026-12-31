@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.mcp.server.api.** { *; }
--dontwarn org.autojs.plugin.mcp.server.api.**
+-keep class com.taobao.idlefish.y.plugin.mcp.server.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.mcp.server.api.**

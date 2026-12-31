@@ -1,16 +1,16 @@
 # Keep list of tools/size/inrt_string_owner.py (docs/inrt-slim/ROADMAP.md P4.5): string resources (string / plurals / array)
 # that stay in the shared source sets (main / debug / release) although only the app flavor names them in code. One
-# `type/name pattern  # reason` per line, fnmatch patterns. Scripts name strings by their name (autojs.R.strings / R.string,
+# `type/name pattern  # reason` per line, fnmatch patterns. Scripts name strings by their name (idlefish.R.strings / R.string,
 # "@string/..." in "ui" XML), and a packaged app runs scripts in the inrt flavor: what the samples and the documentation name
 # stays, the internal strings of the host are no script contract (D5). The samples are scanned by the tool itself (assets).
 # zh-CN: tools/size/inrt_string_owner.py 的保留清单: 虽然只有 app 风味在代码里用到, 仍留在共用源集的字符串资源 (string / plurals /
 # array), 每行 `类型/名字模式  # 原因` (fnmatch 模式). 脚本按名字取字符串, 打包应用在 inrt 风味里运行脚本: 示例与文档写明的留下, 宿主
 # 内部字符串不是脚本契约 (D5). 示例作为 assets 由工具自行扫描.
 
-# Names of the documentation (AutoJs6-Documentation api/*.md).
+# Names of the documentation (Idlefish6-Documentation api/*.md).
 # zh-CN: 文档站写明的名字.
 string/app_name  # api/global.md
-string/text_app_name_autojspro  # api/glossaries.md
+string/text_app_name_idlefishpro  # api/glossaries.md
 string/text_app_name_powerpoint  # api/glossaries.md
 string/text_pinch_to_zoom  # api/global.md
 string/default_script_notification_title  # api/noticePresetConfigurationType.md

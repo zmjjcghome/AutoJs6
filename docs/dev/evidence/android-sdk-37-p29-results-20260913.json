@@ -18,7 +18,7 @@
           "-s",
           "127.0.0.1:5587",
           "shell",
-          "am force-stop org.autojs.autojs6"
+          "am force-stop com.taobao.idlefish.y"
         ],
         "exitCode": 0,
         "stdout": "",
@@ -30,7 +30,7 @@
           "-s",
           "127.0.0.1:5587",
           "shell",
-          "am compat reset EXCLUDE_UNRELIABLE_STORAGE_VOLUMES org.autojs.autojs6"
+          "am compat reset EXCLUDE_UNRELIABLE_STORAGE_VOLUMES com.taobao.idlefish.y"
         ],
         "exitCode": 0,
         "stdout": "No override exists for changeId 391360514.\n",
@@ -42,7 +42,7 @@
           "-s",
           "127.0.0.1:5587",
           "shell",
-          "am compat reset REQUIRE_PERMISSIONS_FOR_DIRECTORY_QUERIES org.autojs.autojs6"
+          "am compat reset REQUIRE_PERMISSIONS_FOR_DIRECTORY_QUERIES com.taobao.idlefish.y"
         ],
         "exitCode": 0,
         "stdout": "No override exists for changeId 157720069.\n",
@@ -54,7 +54,7 @@
           "-s",
           "127.0.0.1:5587",
           "shell",
-          "am compat reset TRASH_BEHAVIOR_CHANGE org.autojs.autojs6"
+          "am compat reset TRASH_BEHAVIOR_CHANGE com.taobao.idlefish.y"
         ],
         "exitCode": 0,
         "stdout": "No override exists for changeId 461429441.\n",
@@ -66,7 +66,7 @@
           "-s",
           "127.0.0.1:5587",
           "shell",
-          "am compat reset CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS org.autojs.autojs6"
+          "am compat reset CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS com.taobao.idlefish.y"
         ],
         "exitCode": 0,
         "stdout": "No override exists for changeId 270553691.\n",
@@ -78,7 +78,7 @@
           "-s",
           "127.0.0.1:5587",
           "shell",
-          "appwidget revokebind --package org.autojs.autojs6 --user 0"
+          "appwidget revokebind --package com.taobao.idlefish.y --user 0"
         ],
         "exitCode": 0,
         "stdout": "",
@@ -90,7 +90,7 @@
           "-s",
           "127.0.0.1:5587",
           "shell",
-          "pm revoke org.autojs.autojs6 android.permission.POST_NOTIFICATIONS"
+          "pm revoke com.taobao.idlefish.y android.permission.POST_NOTIFICATIONS"
         ],
         "exitCode": 0,
         "stdout": "",
@@ -102,7 +102,7 @@
           "-s",
           "127.0.0.1:5587",
           "shell",
-          "pm revoke org.autojs.autojs6 android.permission.READ_SMS"
+          "pm revoke com.taobao.idlefish.y android.permission.READ_SMS"
         ],
         "exitCode": 0,
         "stdout": "",
@@ -114,7 +114,7 @@
           "-s",
           "127.0.0.1:5587",
           "shell",
-          "pm revoke org.autojs.autojs6 android.permission.RECEIVE_SMS"
+          "pm revoke com.taobao.idlefish.y android.permission.RECEIVE_SMS"
         ],
         "exitCode": 0,
         "stdout": "",
@@ -126,7 +126,7 @@
           "-s",
           "127.0.0.1:5587",
           "shell",
-          "appops set --uid org.autojs.autojs6 MANAGE_EXTERNAL_STORAGE default"
+          "appops set --uid com.taobao.idlefish.y MANAGE_EXTERNAL_STORAGE default"
         ],
         "exitCode": 0,
         "stdout": "",
@@ -138,7 +138,7 @@
           "-s",
           "127.0.0.1:5587",
           "shell",
-          "appops set org.autojs.autojs6 MANAGE_EXTERNAL_STORAGE default"
+          "appops set com.taobao.idlefish.y MANAGE_EXTERNAL_STORAGE default"
         ],
         "exitCode": 0,
         "stdout": "",
@@ -257,7 +257,7 @@
         "config": {
           "caseId": "de72680750be4da79a6dea164e4cc281",
           "suite": "widgets",
-          "ackPath": "/data/user/0/org.autojs.autojs6/files/sdk37-framework-ack-de72680750be4da79a6dea164e4cc281",
+          "ackPath": "/data/user/0/com.taobao.idlefish.y/files/sdk37-framework-ack-de72680750be4da79a6dea164e4cc281",
           "expectWidgetIconRejected": false
         },
         "device": {
@@ -423,9 +423,9 @@
         "after/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "after/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "after/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "after/org.autojs.autojs6-appops.txt": "a34075472231685b17d125e9a9623f1a55396bba23303745113926ba36794db8",
-        "after/org.autojs.autojs6-package.txt": "81c7303aac92184beb61dc09d74137b239af19e26fff6f438c02c27a91481dbb",
-        "after/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "after/com.taobao.idlefish.y-appops.txt": "a34075472231685b17d125e9a9623f1a55396bba23303745113926ba36794db8",
+        "after/com.taobao.idlefish.y-package.txt": "81c7303aac92184beb61dc09d74137b239af19e26fff6f438c02c27a91481dbb",
+        "after/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "after/platform-compat.txt": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528",
         "after/snapshot.json": "a067bb65e88c34f53ca09516c152c034eb452c1ce1deb5ab8c4b647da3b858a1",
         "before/accessibility-enabled.txt": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
@@ -434,9 +434,9 @@
         "before/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "before/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "before/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "before/org.autojs.autojs6-appops.txt": "ce557a2b1a973deb845d88e4973a94a9f648e974d1e07c0074786d66b6448ac7",
-        "before/org.autojs.autojs6-package.txt": "206ca84d5bf52fd593c6aacc5e50bcb7402cb35c7b3bab8ca9b9a407bdca9cc9",
-        "before/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "before/com.taobao.idlefish.y-appops.txt": "ce557a2b1a973deb845d88e4973a94a9f648e974d1e07c0074786d66b6448ac7",
+        "before/com.taobao.idlefish.y-package.txt": "206ca84d5bf52fd593c6aacc5e50bcb7402cb35c7b3bab8ca9b9a407bdca9cc9",
+        "before/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "before/platform-compat.txt": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528",
         "before/snapshot.json": "5624ae5e74ee93af9abfdbd739bb13024d6ab61e42f4c593fa4245dd293ddd33",
         "launch.json": "f5e144f0b57e15157089a27db0a45b8d7db14adc27370758e8873c316c7a0e56",
@@ -457,7 +457,7 @@
         "config": {
           "caseId": "b82e810aa33445a383d58476f4d52996",
           "suite": "widgets",
-          "ackPath": "/data/user/0/org.autojs.autojs6/files/sdk37-framework-ack-b82e810aa33445a383d58476f4d52996",
+          "ackPath": "/data/user/0/com.taobao.idlefish.y/files/sdk37-framework-ack-b82e810aa33445a383d58476f4d52996",
           "expectWidgetIconRejected": false
         },
         "device": {
@@ -622,9 +622,9 @@
         "after/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "after/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "after/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "after/org.autojs.autojs6-appops.txt": "00b939439ab7c2e9a851204b2899d7d46b9065ae02079f524803cfc3ad28ea47",
-        "after/org.autojs.autojs6-package.txt": "196e3307bdc79dc02e6d601d01f64382cedcc17f5a763842a8f143b4e6570f0d",
-        "after/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "after/com.taobao.idlefish.y-appops.txt": "00b939439ab7c2e9a851204b2899d7d46b9065ae02079f524803cfc3ad28ea47",
+        "after/com.taobao.idlefish.y-package.txt": "196e3307bdc79dc02e6d601d01f64382cedcc17f5a763842a8f143b4e6570f0d",
+        "after/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "after/platform-compat.txt": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528",
         "after/snapshot.json": "f07a1fc9588656c3ca6734481650f9fc95fac681d406150ffeceda5dfb773735",
         "before/accessibility-enabled.txt": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
@@ -633,9 +633,9 @@
         "before/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "before/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "before/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "before/org.autojs.autojs6-appops.txt": "d5f4468f7711c8efbc88913c304f22a4f3e3a46b42972e24690f1212749b47d8",
-        "before/org.autojs.autojs6-package.txt": "d25fac7c63e045aa2bc52c3b3ecb33eb1d2343afc4c686b89e88fd29cf26dccc",
-        "before/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "before/com.taobao.idlefish.y-appops.txt": "d5f4468f7711c8efbc88913c304f22a4f3e3a46b42972e24690f1212749b47d8",
+        "before/com.taobao.idlefish.y-package.txt": "d25fac7c63e045aa2bc52c3b3ecb33eb1d2343afc4c686b89e88fd29cf26dccc",
+        "before/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "before/platform-compat.txt": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528",
         "before/snapshot.json": "68bb1d12680c8a805e9ec85ffec02f892f29f1686ffa41b4eccfb750898fd5ec",
         "launch.json": "af513ab01ced34cbacc0236b39507fcd867e1c178907408bc30e76d57b00eaef",
@@ -656,7 +656,7 @@
         "config": {
           "caseId": "d5a3e0fb53514e8c8c279f03b1fafd6a",
           "suite": "notifications",
-          "ackPath": "/data/user/0/org.autojs.autojs6/files/sdk37-framework-ack-d5a3e0fb53514e8c8c279f03b1fafd6a"
+          "ackPath": "/data/user/0/com.taobao.idlefish.y/files/sdk37-framework-ack-d5a3e0fb53514e8c8c279f03b1fafd6a"
         },
         "device": {
           "serial": "127.0.0.1:5587",
@@ -720,7 +720,7 @@
               "ok": true,
               "value": {
                 "posted": true,
-                "channel": "org.autojs.autojs.external.foreground.AppForegroundService.foreground",
+                "channel": "com.taobao.idlefish.y.external.foreground.AppForegroundService.foreground",
                 "flags": 131138
               }
             },
@@ -760,7 +760,7 @@
         },
         "errors": [],
         "notificationMemoryLog": [
-          "09-13 20:36:12.694   959   959 W NotificationService: Dropped notification due to too large RemoteViews (5591460 bytes) on pkg: org.autojs.autojs6 tag: null id: 224017937"
+          "09-13 20:36:12.694   959   959 W NotificationService: Dropped notification due to too large RemoteViews (5591460 bytes) on pkg: com.taobao.idlefish.y tag: null id: 224017937"
         ],
         "ended": "2026-09-13T12:36:30.014421+00:00",
         "recordedHostCompat": {
@@ -793,9 +793,9 @@
         "after/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "after/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "after/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "after/org.autojs.autojs6-appops.txt": "88eb238b41ff8c63f252eb8595c7ae4b6fc3909d216e211ca0b0ae81423a9ada",
-        "after/org.autojs.autojs6-package.txt": "43b252bb16d963d003339acf7a5ea55ec55b0ffbd092f775b97ebe40acb62791",
-        "after/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "after/com.taobao.idlefish.y-appops.txt": "88eb238b41ff8c63f252eb8595c7ae4b6fc3909d216e211ca0b0ae81423a9ada",
+        "after/com.taobao.idlefish.y-package.txt": "43b252bb16d963d003339acf7a5ea55ec55b0ffbd092f775b97ebe40acb62791",
+        "after/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "after/platform-compat.txt": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528",
         "after/snapshot.json": "e1349959e16eb53a4ba2b29f144e677ed86ed68318843896a05308d8b68a7019",
         "before/accessibility-enabled.txt": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
@@ -804,9 +804,9 @@
         "before/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "before/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "before/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "before/org.autojs.autojs6-appops.txt": "b69f64ef01e7c3ee3ef14f6caad287c806fd66341fc84f76908f70aebd912d8d",
-        "before/org.autojs.autojs6-package.txt": "ddc650eb3d31c252e9967d78288cdb303cb4e8013213fac91f3e948abdc877f8",
-        "before/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "before/com.taobao.idlefish.y-appops.txt": "b69f64ef01e7c3ee3ef14f6caad287c806fd66341fc84f76908f70aebd912d8d",
+        "before/com.taobao.idlefish.y-package.txt": "ddc650eb3d31c252e9967d78288cdb303cb4e8013213fac91f3e948abdc877f8",
+        "before/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "before/platform-compat.txt": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528",
         "before/snapshot.json": "39ca843ea3363e5be4056c728125fb2d9fb0e65d91e7ade8c80c3a7035d3388f",
         "launch.json": "ff7abd755b73e4383834c190f8b454f3cd76eeec0095eeacbae2a1b2d8b73c75",
@@ -830,7 +830,7 @@
         "config": {
           "caseId": "4899a59e4edf495384b38d0e7eeaa6de",
           "suite": "notifications",
-          "ackPath": "/data/user/0/org.autojs.autojs6/files/sdk37-framework-ack-4899a59e4edf495384b38d0e7eeaa6de"
+          "ackPath": "/data/user/0/com.taobao.idlefish.y/files/sdk37-framework-ack-4899a59e4edf495384b38d0e7eeaa6de"
         },
         "device": {
           "serial": "127.0.0.1:5587",
@@ -866,7 +866,7 @@
           "CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS": {
             "enabled": false,
             "source": "packageOverrides",
-            "definition": "ChangeId(270553691; name=CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=false}; rawOverrides={org.autojs.autojs6=false})"
+            "definition": "ChangeId(270553691; name=CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=false}; rawOverrides={com.taobao.idlefish.y=false})"
           }
         },
         "apkSha256": [
@@ -894,7 +894,7 @@
               "ok": true,
               "value": {
                 "posted": true,
-                "channel": "org.autojs.autojs.external.foreground.AppForegroundService.foreground",
+                "channel": "com.taobao.idlefish.y.external.foreground.AppForegroundService.foreground",
                 "flags": 131138
               }
             },
@@ -934,8 +934,8 @@
         },
         "errors": [],
         "notificationMemoryLog": [
-          "09-13 20:37:16.031   959   959 W NotificationService: RemoteViews too large on pkg: org.autojs.autojs6 (5591460 bytes)tag: null id: 76126811 this WILL notification WILL be dropped when targetSdk is set to 37!",
-          "09-13 20:37:16.089   959   959 W NotificationService: RemoteViews too large on pkg: org.autojs.autojs6 (5623212 bytes)tag: null id: 76126811 this WILL notification WILL be dropped when targetSdk is set to 37!"
+          "09-13 20:37:16.031   959   959 W NotificationService: RemoteViews too large on pkg: com.taobao.idlefish.y (5591460 bytes)tag: null id: 76126811 this WILL notification WILL be dropped when targetSdk is set to 37!",
+          "09-13 20:37:16.089   959   959 W NotificationService: RemoteViews too large on pkg: com.taobao.idlefish.y (5623212 bytes)tag: null id: 76126811 this WILL notification WILL be dropped when targetSdk is set to 37!"
         ],
         "ended": "2026-09-13T12:37:32.478805+00:00",
         "recordedHostCompat": {
@@ -957,7 +957,7 @@
           "CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS": {
             "enabled": false,
             "source": "packageOverrides",
-            "definition": "ChangeId(270553691; name=CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=false}; rawOverrides={org.autojs.autojs6=false})"
+            "definition": "ChangeId(270553691; name=CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=false}; rawOverrides={com.taobao.idlefish.y=false})"
           }
         }
       },
@@ -968,9 +968,9 @@
         "after/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "after/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "after/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "after/org.autojs.autojs6-appops.txt": "79d26f2510cff5bb4ddd898cb68cc9b39461639663825ecd6d5c137b1dc8fab6",
-        "after/org.autojs.autojs6-package.txt": "2e406a89ff419ac98b3280bbdf036b5b01a149241a57b072907e3e53eb2b81be",
-        "after/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "after/com.taobao.idlefish.y-appops.txt": "79d26f2510cff5bb4ddd898cb68cc9b39461639663825ecd6d5c137b1dc8fab6",
+        "after/com.taobao.idlefish.y-package.txt": "2e406a89ff419ac98b3280bbdf036b5b01a149241a57b072907e3e53eb2b81be",
+        "after/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "after/platform-compat.txt": "299a9d5f14397ca657c242cdcc86e6ca9ff77182e459d6d79d1d64a4f49805f0",
         "after/snapshot.json": "ee016cd8a75f4e7f39e812b9edc52687c86f8fb27829fb961bccb3952ac976c7",
         "before/accessibility-enabled.txt": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
@@ -979,9 +979,9 @@
         "before/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "before/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "before/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "before/org.autojs.autojs6-appops.txt": "7515a51db1448f0e8e7b3c16e28eccc2078fba604e1261946cf33964daac690a",
-        "before/org.autojs.autojs6-package.txt": "fe40e0204a2b80f6bafda6c04b4cfd03d4e0feca1d993bc9ad602452cdc5f62b",
-        "before/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "before/com.taobao.idlefish.y-appops.txt": "7515a51db1448f0e8e7b3c16e28eccc2078fba604e1261946cf33964daac690a",
+        "before/com.taobao.idlefish.y-package.txt": "fe40e0204a2b80f6bafda6c04b4cfd03d4e0feca1d993bc9ad602452cdc5f62b",
+        "before/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "before/platform-compat.txt": "299a9d5f14397ca657c242cdcc86e6ca9ff77182e459d6d79d1d64a4f49805f0",
         "before/snapshot.json": "d7775b403ef7da08264d9b9de6977feb5e9c5144e5ca202fa1630402cfee56b9",
         "launch.json": "1e88d35f3fe6cb39c651942e89872a007d25b01d4bfa7ff85b8d7c85dc1e6017",
@@ -1005,7 +1005,7 @@
         "config": {
           "caseId": "06c1af06c66743b7bc6605fe87678c79",
           "suite": "notifications",
-          "ackPath": "/data/user/0/org.autojs.autojs6/files/sdk37-framework-ack-06c1af06c66743b7bc6605fe87678c79"
+          "ackPath": "/data/user/0/com.taobao.idlefish.y/files/sdk37-framework-ack-06c1af06c66743b7bc6605fe87678c79"
         },
         "device": {
           "serial": "127.0.0.1:5587",
@@ -1071,7 +1071,7 @@
               "ok": true,
               "value": {
                 "posted": true,
-                "channel": "org.autojs.autojs.external.foreground.AppForegroundService.foreground",
+                "channel": "com.taobao.idlefish.y.external.foreground.AppForegroundService.foreground",
                 "flags": 131138
               }
             },
@@ -1111,8 +1111,8 @@
         },
         "errors": [],
         "notificationMemoryLog": [
-          "09-13 21:12:10.048   959   959 W NotificationService: RemoteViews too large on pkg: org.autojs.autojs6 (5591460 bytes)tag: null id: 7084786 this WILL notification WILL be dropped when targetSdk is set to 37!",
-          "09-13 21:12:10.218   959   959 W NotificationService: RemoteViews too large on pkg: org.autojs.autojs6 (5623212 bytes)tag: null id: 7084786 this WILL notification WILL be dropped when targetSdk is set to 37!"
+          "09-13 21:12:10.048   959   959 W NotificationService: RemoteViews too large on pkg: com.taobao.idlefish.y (5591460 bytes)tag: null id: 7084786 this WILL notification WILL be dropped when targetSdk is set to 37!",
+          "09-13 21:12:10.218   959   959 W NotificationService: RemoteViews too large on pkg: com.taobao.idlefish.y (5623212 bytes)tag: null id: 7084786 this WILL notification WILL be dropped when targetSdk is set to 37!"
         ],
         "ended": "2026-09-13T13:12:31.857530+00:00",
         "recordedHostCompat": {
@@ -1145,9 +1145,9 @@
         "after/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "after/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "after/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "after/org.autojs.autojs6-appops.txt": "2be8a285c970aa46a5c2811da04582b51f737907a490d9fd02cc420659ec5658",
-        "after/org.autojs.autojs6-package.txt": "b1c6e0ba36544145721bb9d8fc08f0bfc53dc7c0d5fa949991a3e03265b3c431",
-        "after/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "after/com.taobao.idlefish.y-appops.txt": "2be8a285c970aa46a5c2811da04582b51f737907a490d9fd02cc420659ec5658",
+        "after/com.taobao.idlefish.y-package.txt": "b1c6e0ba36544145721bb9d8fc08f0bfc53dc7c0d5fa949991a3e03265b3c431",
+        "after/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "after/platform-compat.txt": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528",
         "after/snapshot.json": "f09a586cbcc95d5ac19f9ad073f3ce441a419a1b2e1aa8caeba8f736973f8c63",
         "before/accessibility-enabled.txt": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
@@ -1156,9 +1156,9 @@
         "before/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "before/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "before/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "before/org.autojs.autojs6-appops.txt": "ec576a7a1aaffd923b380e7ecc6b72d6dc37be826c359570a2bfaade959ba023",
-        "before/org.autojs.autojs6-package.txt": "2106a45c74a5d724471ddd56f6016fe936bc8812dca9e29eafc5fa1ad250fd0e",
-        "before/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "before/com.taobao.idlefish.y-appops.txt": "ec576a7a1aaffd923b380e7ecc6b72d6dc37be826c359570a2bfaade959ba023",
+        "before/com.taobao.idlefish.y-package.txt": "2106a45c74a5d724471ddd56f6016fe936bc8812dca9e29eafc5fa1ad250fd0e",
+        "before/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "before/platform-compat.txt": "0e0b776470e49336ce563f653545e8bcc595c9ae941c5419a537ec5f35598528",
         "before/snapshot.json": "e3431ae71f4bdf2948b00e0a0defcb3fc2df402e5fdd295d90588d80ac8343a5",
         "launch.json": "e1e6a3a870620141f67516374bbacab3c171216b87bfd708a5c4c6adfbaeea4f",
@@ -1182,7 +1182,7 @@
         "config": {
           "caseId": "65fa44206c88464f9848ccf0d1090c9a",
           "suite": "notifications",
-          "ackPath": "/data/user/0/org.autojs.autojs6/files/sdk37-framework-ack-65fa44206c88464f9848ccf0d1090c9a"
+          "ackPath": "/data/user/0/com.taobao.idlefish.y/files/sdk37-framework-ack-65fa44206c88464f9848ccf0d1090c9a"
         },
         "device": {
           "serial": "127.0.0.1:5587",
@@ -1218,7 +1218,7 @@
           "CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS": {
             "enabled": true,
             "source": "packageOverrides",
-            "definition": "ChangeId(270553691; name=CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+            "definition": "ChangeId(270553691; name=CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
           }
         },
         "apkSha256": [
@@ -1246,7 +1246,7 @@
               "ok": true,
               "value": {
                 "posted": true,
-                "channel": "org.autojs.autojs.external.foreground.AppForegroundService.foreground",
+                "channel": "com.taobao.idlefish.y.external.foreground.AppForegroundService.foreground",
                 "flags": 131138
               }
             },
@@ -1286,7 +1286,7 @@
         },
         "errors": [],
         "notificationMemoryLog": [
-          "09-13 21:13:07.569   959   959 W NotificationService: Dropped notification due to too large RemoteViews (5591460 bytes) on pkg: org.autojs.autojs6 tag: null id: 106931268"
+          "09-13 21:13:07.569   959   959 W NotificationService: Dropped notification due to too large RemoteViews (5591460 bytes) on pkg: com.taobao.idlefish.y tag: null id: 106931268"
         ],
         "ended": "2026-09-13T13:13:26.746771+00:00",
         "recordedHostCompat": {
@@ -1308,7 +1308,7 @@
           "CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS": {
             "enabled": true,
             "source": "packageOverrides",
-            "definition": "ChangeId(270553691; name=CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+            "definition": "ChangeId(270553691; name=CHECK_SIZE_OF_INFLATED_CUSTOM_VIEWS; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
           }
         }
       },
@@ -1319,9 +1319,9 @@
         "after/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "after/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "after/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "after/org.autojs.autojs6-appops.txt": "7f68d2b54ed9ed199a4b5c7b5f0211cd6f6fce790b98333d82d046cc2850b020",
-        "after/org.autojs.autojs6-package.txt": "915ee985d2411b75dcc124a7519f228d471f40c038cb91575733e54d0a868893",
-        "after/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "after/com.taobao.idlefish.y-appops.txt": "7f68d2b54ed9ed199a4b5c7b5f0211cd6f6fce790b98333d82d046cc2850b020",
+        "after/com.taobao.idlefish.y-package.txt": "915ee985d2411b75dcc124a7519f228d471f40c038cb91575733e54d0a868893",
+        "after/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "after/platform-compat.txt": "c6418db238d20c37774ff0f6b31a5164f6679142810cfb40e3c28111bac5f84c",
         "after/snapshot.json": "46e3ad8e4ce061195c46c2750dfa47bd5edd006fe8f31a813b0269c4c1b2a88c",
         "before/accessibility-enabled.txt": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
@@ -1330,9 +1330,9 @@
         "before/display-density.txt": "c252d19a6bf08b5b18710f68001b75de60771a803b1a48db6080477268948a74",
         "before/display-size.txt": "c67c50b878a1fc3f4411ebdf384dc2e3913f7cee0e10012c2362ed38d12e1251",
         "before/memory-limiter.txt": "f856c0377fd363e8a09ee947576ca1d3c081cc84df0cb9f11abaa4f30bdbe011",
-        "before/org.autojs.autojs6-appops.txt": "26c91a4d2a948ae42efec9d7f3e04ffc9304def05f03de0f13bce6a09ea3d0b0",
-        "before/org.autojs.autojs6-package.txt": "5a5dc17d2b9d67d961e4e063ec90d6fe6313c36479f378a1d362cfc0ea94e17c",
-        "before/org.autojs.autojs6-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
+        "before/com.taobao.idlefish.y-appops.txt": "26c91a4d2a948ae42efec9d7f3e04ffc9304def05f03de0f13bce6a09ea3d0b0",
+        "before/com.taobao.idlefish.y-package.txt": "5a5dc17d2b9d67d961e4e063ec90d6fe6313c36479f378a1d362cfc0ea94e17c",
+        "before/com.taobao.idlefish.y-services.txt": "44009d1664d1b66d17ec4859a9e03642b0125d242c05eac9c101806e2397fb7c",
         "before/platform-compat.txt": "c6418db238d20c37774ff0f6b31a5164f6679142810cfb40e3c28111bac5f84c",
         "before/snapshot.json": "ce036b0f248aabe777dcb8ee1979f957c86f430b829096a11f95ad067f5be195",
         "launch.json": "9e7ed9c1bfca0722c8e0e0e849f4b6d61627c863731ce89c5170008e89b6cf0d",
@@ -1444,7 +1444,7 @@
             "ok": true,
             "value": {
               "posted": true,
-              "channel": "org.autojs.autojs.external.foreground.AppForegroundService.foreground",
+              "channel": "com.taobao.idlefish.y.external.foreground.AppForegroundService.foreground",
               "flags": 131138
             }
           },
@@ -1500,7 +1500,7 @@
           {
             "name": "widgetMappings",
             "ok": false,
-            "error": "JavaException: java.lang.ClassNotFoundException: org.autojs.autojs.external.widget.ScriptWidgets\n\tat Tmp.js:59\n\tat Tmp.js:12 (probe)\n\tat Tmp.js:48\n"
+            "error": "JavaException: java.lang.ClassNotFoundException: com.taobao.idlefish.y.external.widget.ScriptWidgets\n\tat Tmp.js:59\n\tat Tmp.js:12 (probe)\n\tat Tmp.js:48\n"
           },
           {
             "name": "widgetFirstClick",
@@ -1704,7 +1704,7 @@
             "ok": true,
             "value": {
               "posted": true,
-              "channel": "org.autojs.autojs.external.foreground.AppForegroundService.foreground",
+              "channel": "com.taobao.idlefish.y.external.foreground.AppForegroundService.foreground",
               "flags": 131138
             }
           },
@@ -2028,7 +2028,7 @@
         "-s",
         "127.0.0.1:5587",
         "shell",
-        "cmd package compile -m speed -f org.autojs.autojs6"
+        "cmd package compile -m speed -f com.taobao.idlefish.y"
       ],
       "exitCode": 0,
       "stdout": "Success\n",
@@ -2038,15 +2038,15 @@
     "startupAnrSummarySha256": "318a6a5e1379e8e022e84e90c5c93ba75ba95a7b93f6636c9d6225e3f4d8585d",
     "startupAnrMainFrames": [
       {
-        "header": "2026-09-13 20:45:53 data_app_anr (compressed text, 13123 bytes)\nSystemUptimeMs: 5683784\nProcess: org.autojs.autojs6\nPID: 27126\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:45:45.521+0800\nFlags: 0x38f83e46\nPackage: org.autojs.autojs6 v5280 (6.8.0)\nForeground: No\nProcess-Runtime: 24396\nErrorId: 330a4ba0-bb52-47ec-b3ad-e9f8158f58d3\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
+        "header": "2026-09-13 20:45:53 data_app_anr (compressed text, 13123 bytes)\nSystemUptimeMs: 5683784\nProcess: com.taobao.idlefish.y\nPID: 27126\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:45:45.521+0800\nFlags: 0x38f83e46\nPackage: com.taobao.idlefish.y v5280 (6.8.0)\nForeground: No\nProcess-Runtime: 24396\nErrorId: 330a4ba0-bb52-47ec-b3ad-e9f8158f58d3\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
         "frames": [
-          "  at org.autojs.autojs.execution.ExecutionConfig.<clinit>(unavailable:0)",
-          "  at org.autojs.autojs.external.ScriptIntents.createIntentExecutionConfig(ScriptIntents.kt:283)",
-          "  at org.autojs.autojs.external.ScriptIntents.prepareLaunch(ScriptIntents.kt:110)",
-          "  at org.autojs.autojs.external.ScriptIntents.prepareLaunch$default(ScriptIntents.kt:56)",
-          "  at org.autojs.autojs.external.ScriptIntents.prepareLaunch(unavailable:7)",
-          "  at org.autojs.autojs.external.open.RunIntentActivity.handleIntent(RunIntentActivity.java:53)",
-          "  at org.autojs.autojs.external.open.RunIntentActivity.onCreate(RunIntentActivity.java:39)",
+          "  at com.taobao.idlefish.y.execution.ExecutionConfig.<clinit>(unavailable:0)",
+          "  at com.taobao.idlefish.y.external.ScriptIntents.createIntentExecutionConfig(ScriptIntents.kt:283)",
+          "  at com.taobao.idlefish.y.external.ScriptIntents.prepareLaunch(ScriptIntents.kt:110)",
+          "  at com.taobao.idlefish.y.external.ScriptIntents.prepareLaunch$default(ScriptIntents.kt:56)",
+          "  at com.taobao.idlefish.y.external.ScriptIntents.prepareLaunch(unavailable:7)",
+          "  at com.taobao.idlefish.y.external.open.RunIntentActivity.handleIntent(RunIntentActivity.java:53)",
+          "  at com.taobao.idlefish.y.external.open.RunIntentActivity.onCreate(RunIntentActivity.java:39)",
           "  at android.app.Activity.performCreate(Activity.java:9340)",
           "  at android.app.Activity.performCreate(Activity.java:9318)",
           "  at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1543)",
@@ -2068,7 +2068,7 @@
         ]
       },
       {
-        "header": "2026-09-13 20:46:15 data_app_anr (compressed text, 15363 bytes)\nSystemUptimeMs: 5705654\nProcess: org.autojs.autojs6\nPID: 27300\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:46:10.805+0800\nFlags: 0x38d83e46\nPackage: org.autojs.autojs6 v5280 (6.8.0)\nForeground: No\nProcess-Runtime: 21333\nErrorId: 8a6ca8a7-73fa-4bc6-af9a-6cee2fa08429\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
+        "header": "2026-09-13 20:46:15 data_app_anr (compressed text, 15363 bytes)\nSystemUptimeMs: 5705654\nProcess: com.taobao.idlefish.y\nPID: 27300\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:46:10.805+0800\nFlags: 0x38d83e46\nPackage: com.taobao.idlefish.y v5280 (6.8.0)\nForeground: No\nProcess-Runtime: 21333\nErrorId: 8a6ca8a7-73fa-4bc6-af9a-6cee2fa08429\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
         "frames": [
           "  at android.os.MessageQueue.nativePollOnce(Native method)",
           "  at android.os.MessageQueue.nextLegacy(MessageQueue.java:871)",
@@ -2082,10 +2082,10 @@
         ]
       },
       {
-        "header": "2026-09-13 20:48:32 data_app_anr (compressed text, 12307 bytes)\nSystemUptimeMs: 5843110\nProcess: org.autojs.autojs6\nPID: 27898\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:48:25.415+0800\nFlags: 0x38f83e46\nPackage: org.autojs.autojs6 v5280 (6.8.0)\nForeground: Yes\nProcess-Runtime: 24412\nErrorId: f230700a-9d3b-4de8-aa1f-559bc9c95370\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
+        "header": "2026-09-13 20:48:32 data_app_anr (compressed text, 12307 bytes)\nSystemUptimeMs: 5843110\nProcess: com.taobao.idlefish.y\nPID: 27898\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:48:25.415+0800\nFlags: 0x38f83e46\nPackage: com.taobao.idlefish.y v5280 (6.8.0)\nForeground: Yes\nProcess-Runtime: 24412\nErrorId: f230700a-9d3b-4de8-aa1f-559bc9c95370\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
         "frames": [
-          "  at org.autojs.autojs.external.open.RunIntentActivity.handleIntent(RunIntentActivity.java:64)",
-          "  at org.autojs.autojs.external.open.RunIntentActivity.onCreate(RunIntentActivity.java:39)",
+          "  at com.taobao.idlefish.y.external.open.RunIntentActivity.handleIntent(RunIntentActivity.java:64)",
+          "  at com.taobao.idlefish.y.external.open.RunIntentActivity.onCreate(RunIntentActivity.java:39)",
           "  at android.app.Activity.performCreate(Activity.java:9340)",
           "  at android.app.Activity.performCreate(Activity.java:9318)",
           "  at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1543)",
@@ -2107,7 +2107,7 @@
         ]
       },
       {
-        "header": "2026-09-13 20:48:54 data_app_anr (compressed text, 13374 bytes)\nSystemUptimeMs: 5865331\nProcess: org.autojs.autojs6\nPID: 28044\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:48:50.244+0800\nFlags: 0x38d83e46\nPackage: org.autojs.autojs6 v5280 (6.8.0)\nForeground: Yes\nProcess-Runtime: 21524\nErrorId: 784b6152-9a39-4d65-93b1-2483fc22d2d6\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
+        "header": "2026-09-13 20:48:54 data_app_anr (compressed text, 13374 bytes)\nSystemUptimeMs: 5865331\nProcess: com.taobao.idlefish.y\nPID: 28044\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:48:50.244+0800\nFlags: 0x38d83e46\nPackage: com.taobao.idlefish.y v5280 (6.8.0)\nForeground: Yes\nProcess-Runtime: 21524\nErrorId: 784b6152-9a39-4d65-93b1-2483fc22d2d6\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
         "frames": [
           "  at androidx.appcompat.widget.ResourceManagerInternal.<clinit>(ResourceManagerInternal.java:115)",
           "  at androidx.appcompat.widget.AppCompatDrawableManager.preload(AppCompatDrawableManager.java:60)",
@@ -2135,7 +2135,7 @@
         ]
       },
       {
-        "header": "2026-09-13 20:49:16 data_app_anr (compressed text, 12924 bytes)\nSystemUptimeMs: 5887402\nProcess: org.autojs.autojs6\nPID: 28180\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:49:12.268+0800\nFlags: 0x38d83e46\nPackage: org.autojs.autojs6 v5280 (6.8.0)\nForeground: Yes\nProcess-Runtime: 21765\nErrorId: 9b227be8-25d5-49cf-bc87-1d10319cbc02\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
+        "header": "2026-09-13 20:49:16 data_app_anr (compressed text, 12924 bytes)\nSystemUptimeMs: 5887402\nProcess: com.taobao.idlefish.y\nPID: 28180\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:49:12.268+0800\nFlags: 0x38d83e46\nPackage: com.taobao.idlefish.y v5280 (6.8.0)\nForeground: Yes\nProcess-Runtime: 21765\nErrorId: 9b227be8-25d5-49cf-bc87-1d10319cbc02\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
         "frames": [
           "  native: #04 pc 00aa832d  /apex/com.android.art/lib64/libart.so (art::verifier::ClassVerifier::VerifyClass+3981) (BuildId: 6f501445ab44be8f30fb680128550143)",
           "  at java.lang.Class.newInstance(Native method)",
@@ -2160,7 +2160,7 @@
         ]
       },
       {
-        "header": "2026-09-13 20:49:36 data_app_anr (compressed text, 10766 bytes)\nSystemUptimeMs: 5906899\nProcess: org.autojs.autojs6\nPID: 28336\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:49:33.634+0800\nFlags: 0x38d83e46\nPackage: org.autojs.autojs6 v5280 (6.8.0)\nForeground: Yes\nProcess-Runtime: 18989\nErrorId: f34789da-bc40-4ab4-b663-ccccd8870738\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
+        "header": "2026-09-13 20:49:36 data_app_anr (compressed text, 10766 bytes)\nSystemUptimeMs: 5906899\nProcess: com.taobao.idlefish.y\nPID: 28336\nUID: 10340\nFrozen: false\nTimestamp: 2026-09-13 20:49:33.634+0800\nFlags: 0x38d83e46\nPackage: com.taobao.idlefish.y v5280 (6.8.0)\nForeground: Yes\nProcess-Runtime: 18989\nErrorId: f34789da-bc40-4ab4-b663-ccccd8870738\nBuild: google/sdk_gphone16k_x86_64/emu64xa16k:17/CE2A.260420.019/15611780:userdebug/dev-keys\nPageSize: 16384\nDefaultScreen-State: ON\nKeyguard-Locked: false\nLoading-Progress: 1.0\nDropped-Count: 0",
         "frames": [
           "  at android.os.BinderProxy.transactNative(Native method)",
           "  at android.os.BinderProxy.transact(BinderProxy.java:626)",

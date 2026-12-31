@@ -1,6 +1,6 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
 }
 
@@ -9,7 +9,7 @@ plugins {
 // error codes. Protocol document: docs/dev/installer-plugin-protocol-v1.md.
 // zh-CN: 宿主与安装器插件 (3-Setup Installer) 的 Binder 契约: AIDL, 发现常量, 身份, 能力键, JSON 词汇, 上限与错误码.
 android {
-    namespace = "org.autojs.plugin.installer.api"
+    namespace = "com.taobao.idlefish.y.plugin.installer.api"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {

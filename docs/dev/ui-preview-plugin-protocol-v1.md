@@ -4,8 +4,8 @@ Status: V1, added 2026-10-15 for the 3-Block Compose designer's `"ui"` mode (XML
 roadmap P10.2, decisions D46 - D50); V2, appended the same day for the interactive preview (plugin roadmap
 P10.6, 3-Block Compose 1.7.0): `runScript` / `stopScript` and the `onConsole` / `onScriptError` /
 `onScriptExit` callbacks, see "Script runs (V2)". The host owns `plugin-api/ui-preview-api` (package
-`org.autojs.plugin.ui.preview`) and provides the service (`UiPreviewService`, action
-`org.autojs.plugin.ui.PREVIEW`, permission `org.autojs.permission.PLUGIN`); the 3-Block Compose plugin
+`com.taobao.idlefish.y.plugin.ui.preview`) and provides the service (`UiPreviewService`, action
+`com.taobao.idlefish.y.plugin.ui.PREVIEW`, permission `com.taobao.idlefish.y.permission.PLUGIN`); the 3-Block Compose plugin
 packages the module and is the first client. V3 (2026-10-16, plugin roadmap P11.H1, decision D65) appends no
 transaction: `setLayout` may carry the project's resources and `runScript` the whole project, each as a zip
 behind a read-only file descriptor, and diagnostics gain `ATTRIBUTE_IGNORED`; see "Project resources and
@@ -67,7 +67,7 @@ oneway interface IUiPreviewCallback {
   (`HASH`, the V2 digest) and `scriptRunSupported` from `getPreviewInfo()` before it uses the V2 transactions.
 - Bundles carry primitives, strings and string arrays, plus the `SurfacePackage` Parcelable, the
   `InputTransferToken` Parcelable and the host token Binder named below.
-- Every call checks `org.autojs.permission.PLUGIN` (signature level); the Manifest entry blocks binding for
+- Every call checks `com.taobao.idlefish.y.permission.PLUGIN` (signature level); the Manifest entry blocks binding for
   everybody else. A session belongs to the calling uid; other uids get `SESSION_NOT_FOUND` for it.
 - Callbacks are oneway: the host never waits for the client. Calls into the service run their session work on
   the host's main thread with a bounded wait on the Binder thread (`LAYOUT_TIMEOUT_MS` = 5000 for layouts,
@@ -216,7 +216,7 @@ the session). The call returns `outcome` = `applied` and `runId` once the engine
   inside it, such as `main.js`): the run uses the unpacked project as its working directory and that file as its
   path, so `ui.layoutFile('res/layout/main.xml')`, `files.*` relative paths and project resources resolve as in a
   run of the project. `scriptText` stays required and is what runs (the client's current, possibly unsaved text).
-- Diagnostics: `ERR_AUTOJS6_UI_PREVIEW_ATTRIBUTE_IGNORED` with `"o"` = `namespace`, `unsupported` or `unknown`
+- Diagnostics: `ERR_IDLEFISH6_UI_PREVIEW_ATTRIBUTE_IGNORED` with `"o"` = `namespace`, `unsupported` or `unknown`
   reports an attribute that had no effect while the layout went on (host roadmap
   `docs/dev/android-xml-attributes-roadmap.md`, A4).
 - A host that does not serve V3 ignores these keys; a client then sends the XML text alone and tells its user
@@ -247,7 +247,7 @@ the session). The call returns `outcome` = `applied` and `runId` once the engine
   `MAX_BUSY_WAIT_LIMIT_MS` = 60000, 0 off, absent `DEFAULT_BUSY_WAIT_LIMIT_MS` = 5000; other values are
   `INVALID_REQUEST`). A run executes on the host's main thread; when its script keeps that thread from returning
   to its looper for longer than the limit, the host stops it with `onScriptError` carrying `errorCode`
-  `ERR_AUTOJS6_UI_PREVIEW_BUSY_WAIT`, the running `line` and `elapsedMs`, then `onScriptExit` with `error`. The
+  `ERR_IDLEFISH6_UI_PREVIEW_BUSY_WAIT`, the running `line` and `elapsedMs`, then `onScriptExit` with `error`. The
   watch counts script instructions through Rhino's instruction observer and measures the main thread with a
   heartbeat on its looper, so timers and handlers that return in time never trip it, a native call that blocks
   is not interrupted, and a script `catch` cannot swallow the stop (`finally` blocks run). `stopScript`, a
@@ -262,7 +262,7 @@ the session). The call returns `outcome` = `applied` and `runId` once the engine
   `INVALID_REQUEST`. A `tsx` text still starts with the `"ui"` directive and is compiled by TypeScript Engine
   as one source file named after `scriptName` (`<name>.tsx`; path separators become `_`, a name that makes no
   file name becomes `ui-preview.tsx`), with the same compiler options and declarations as running a `.tsx` file
-  in AutoJs6 (`strict`, `noUnusedParameters`, `noEmitOnError`, the TSX runtime's `ui.layout(<...>)`).
+  in Idlefish6 (`strict`, `noUnusedParameters`, `noEmitOnError`, the TSX runtime's `ui.layout(<...>)`).
 - The compilation runs on a host thread after `runScript` returned `applied` with the `runId`; the run then
   starts on the main thread with the generated JavaScript, as a JS run would, and its console, errors, exit,
   lifecycle events and busy-wait limit work the same. The host task list shows it under the name without
@@ -270,10 +270,10 @@ the session). The call returns `outcome` = `applied` and `runId` once the engine
   its reason; the compiled result is dropped and nothing of the script runs.
 - A text that does not compile: every error diagnostic comes through `onConsole` at level 6
   (`<name>.tsx:<line>:<column> - error TS<code>: <text>`), then `onScriptError` with `errorCode`
-  `ERR_AUTOJS6_UI_PREVIEW_COMPILE_FAILED`, `errorMessage` `TS<code>: <text>`, `line` and `column` (1-based) of
+  `ERR_IDLEFISH6_UI_PREVIEW_COMPILE_FAILED`, `errorMessage` `TS<code>: <text>`, `line` and `column` (1-based) of
   the first one, then `onScriptExit` with `error`. Without a diagnostic (no compiler, a timeout, a text over
   the compiler's size limit) `line` and `column` are -1 and the message says why.
-- Lines: the `line` of an uncaught error and of `ERR_AUTOJS6_UI_PREVIEW_BUSY_WAIT` in a TSX run is a line of
+- Lines: the `line` of an uncaught error and of `ERR_IDLEFISH6_UI_PREVIEW_BUSY_WAIT` in a TSX run is a line of
   the TSX text, mapped through the compiler's source map (-1 when the generated line has no mapping).
 - A V4 client keeps working: it never sends `scriptDialect`, so its runs are JavaScript.
 

@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.nodejs.api.** { *; }
--dontwarn org.autojs.plugin.nodejs.api.**
+-keep class com.taobao.idlefish.y.plugin.nodejs.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.nodejs.api.**

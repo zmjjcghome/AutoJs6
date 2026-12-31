@@ -1,1 +1,1 @@
--keep class org.autojs.plugin.opencv.api.** { *; }
+-keep class com.taobao.idlefish.y.plugin.opencv.api.** { *; }

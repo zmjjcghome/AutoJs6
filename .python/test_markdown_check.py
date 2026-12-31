@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class MarkdownCheckTest(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="autojs6-markdown-check-")
+        temporary = tempfile.TemporaryDirectory(prefix="idlefish6-markdown-check-")
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         for directory in (".readme", ".changelog"):

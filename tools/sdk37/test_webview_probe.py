@@ -58,7 +58,7 @@ class WebViewEvidenceTest(unittest.TestCase):
 
     def test_docs_requires_actual_content_and_html_uses_its_own_expected_ua(self):
         self.assertTrue(validate_observation("docs", "default", True, self.receipt, self.dom, [], "fresh"))
-        self.dom.update(text="AutoJs6 documentation", linkCount=10)
+        self.dom.update(text="Idlefish6 documentation", linkCount=10)
         self.assertEqual([], validate_observation("docs", "default", True, self.receipt, self.dom, [], "fresh"))
         self.assertTrue(validate_observation("html", "default", False, self.receipt, self.dom, [], "fresh"))
         self.assertEqual([], validate_observation("html", "default", True, self.receipt, self.dom, [], "fresh"))

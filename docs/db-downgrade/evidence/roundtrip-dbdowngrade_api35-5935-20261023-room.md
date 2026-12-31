@@ -2,7 +2,7 @@
 
 由 `tools/db-downgrade-room/room_pages.py` 生成 (docs/db-downgrade/ROADMAP.md P2.3). 只含通过 / 失败与关键数值.
 
-## 2026-10-23 19:01 emulator-5620, API 35, org.autojs.autojs6: PASS
+## 2026-10-23 19:01 emulator-5620, API 35, com.taobao.idlefish.y: PASS
 
 | 项 | 结果 | 数值 |
 | --- | --- | --- |
@@ -35,7 +35,7 @@
 | keystore columns | PASS | KeyStore: 6 column(s), future column dropped |
 | keystore extra table | PASS | room_future_extra rows 1, rebuild leftovers 0 |
 
-## 2026-10-23 19:27 emulator-5620, API 35, org.autojs.autojs6: PASS
+## 2026-10-23 19:27 emulator-5620, API 35, com.taobao.idlefish.y: PASS
 
 | 项 | 结果 | 数值 |
 | --- | --- | --- |

@@ -4,11 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { parseProperties } from './utils/properties.mjs';
 
 const UTILS_DIR = path.dirname(fileURLToPath(import.meta.url));
-const AUTOJS6_DIR = path.resolve(UTILS_DIR, '..');
-const DATA_RELATIVE_DIR = path.join('src', 'main', 'resources', 'org', 'autojs', 'build', 'platform', 'data');
+const IDLEFISH6_DIR = path.resolve(UTILS_DIR, '..');
+const DATA_RELATIVE_DIR = path.join('src', 'main', 'resources', 'org', 'idlefish', 'build', 'platform', 'data');
 
-export const PLATFORM_VERSIONS_DIR_ENV = 'AUTOJS6_GRADLE_PLATFORM_VERSIONS_DIR';
-export const DEFAULT_PLATFORM_VERSIONS_DIR = path.resolve(AUTOJS6_DIR, '..', 'AutoJs6-Gradle-Platform-Versions');
+export const PLATFORM_VERSIONS_DIR_ENV = 'IDLEFISH6_GRADLE_PLATFORM_VERSIONS_DIR';
+export const DEFAULT_PLATFORM_VERSIONS_DIR = path.resolve(IDLEFISH6_DIR, '..', 'Idlefish6-Gradle-Platform-Versions');
 
 function requireString(value, field) {
     if (typeof value !== 'string' || !value.trim()) {
@@ -84,7 +84,7 @@ export function validateLatestStableMetadata(metadata, datasets) {
 
 export function buildUpdatedCommonJson(original, metadata) {
     if (!original || typeof original !== 'object' || Array.isArray(original)) {
-        throw new Error('Invalid AutoJs6 .readme/common.json root value');
+        throw new Error('Invalid Idlefish6 .readme/common.json root value');
     }
     const toGiB = (bytes) => `${(bytes / 1024 ** 3).toFixed(2)} GiB`;
     const { windowsExe, windowsZip, linuxTar } = metadata.downloads;
@@ -142,7 +142,7 @@ export async function loadLatestStableMetadata(platformVersionsDir) {
 export async function main() {
     const platformVersionsDir = resolvePlatformVersionsDir();
     const metadata = await loadLatestStableMetadata(platformVersionsDir);
-    const commonJsonPath = path.join(AUTOJS6_DIR, '.readme', 'common.json');
+    const commonJsonPath = path.join(IDLEFISH6_DIR, '.readme', 'common.json');
     const originalText = await fsp.readFile(commonJsonPath, 'utf8');
     const original = JSON.parse(originalText);
     const updated = buildUpdatedCommonJson(original, metadata);

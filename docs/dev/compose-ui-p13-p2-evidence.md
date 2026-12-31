@@ -14,7 +14,7 @@ The changelog announces installed-plugin management and the development preview 
 without claiming the P3 script global. This is a necessary wording correction to the roadmap's early
 script-API announcement, not an added or split implementation stage.
 
-The confirmed minimum host is AutoJs6 6.8.0 / 5316. Its version, ComposeUiIds constant, reviewed API
+The confirmed minimum host is Idlefish6 6.8.0 / 5316. Its version, ComposeUiIds constant, reviewed API
 snapshot, plugin Manifest/constants/tests and all generated minimum-version documentation agree.
 The staged release API AAR is 254418 bytes, SHA-256
 3ba7c215262e889034eef61e6ba0d5414839712a03284e3d009a96696cce5266 (MPL 2.0).
@@ -69,14 +69,14 @@ claim of general heap-leak or resource-exhaustion immunity.
 | Dependency gates | 51 host-shared components aligned in four host variants and both plugin variants; no host/API/Compose ownership drift |
 | Lint | Plugin debug clean; release 0 errors with 3 existing unused identity-resource warnings |
 | Generated assets | 36 Markdown artifacts consistent; icon check passes; CI comments now include renderer-local tests |
-| Final local release | autojs6-plugin-compose-ui-v1.0.0-6b41b408.apk, build 12, 1958242 bytes, CRC32 6b41b408 |
+| Final local release | idlefish6-plugin-compose-ui-v1.0.0-6b41b408.apk, build 12, 1958242 bytes, CRC32 6b41b408 |
 | DEX boundary | Debug 9344644 bytes / 13064 classes / 90360 method references; release 5808 classes / 37805 references; no bundled host API/shared class definitions |
 | Signing/native gate | Signed single APK, exact four graphics-path ABI entries, uncompressed and ELF/ZIP 16 KB aligned |
 
 Devices: clean compose_ui_p2_api24 AVD (emulator-5560, API24, x86) and Xiaomi Pad 6 Pro
 968e9f18 (API35, arm64). The first AVD start lacked room for its default 12 GB userdata image;
 only its own config was reduced to 2 GB and it then booted successfully. Existing AVDs were not
-changed. Test packages use the dedicated org.autojs.autojs6.compose.spike host and the plugin/test
+changed. Test packages use the dedicated com.taobao.idlefish.y.compose.spike host and the plugin/test
 packages, whose absence was checked before installation.
 
 The initial long-click test advanced synthetic event time but the renderer owns a real Android

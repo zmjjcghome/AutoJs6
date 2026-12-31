@@ -17,7 +17,7 @@
 // like Bitmap.copyPixelsFromBuffer does. The buffer is only read through its address, so threads copying the same plane at the same
 // time do not disturb each other. Returns COPY_OK, or one of the other codes when nothing was copied.
 JNIEXPORT jint JNICALL
-Java_org_autojs_autojs_core_image_ImagePlaneCopyNative_copyRowsInternal(
+Java_com_taobao_idlefish_y_core_image_ImagePlaneCopyNative_copyRowsInternal(
         JNIEnv *env, jclass clazz, jobject buffer, jint rowStride, jint pixelStride, jobject bitmap) {
     (void) clazz;
     const uint8_t *source = (const uint8_t *) (*env)->GetDirectBufferAddress(env, buffer);

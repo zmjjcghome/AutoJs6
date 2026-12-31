@@ -1,6 +1,6 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
 }
 
@@ -14,7 +14,7 @@ plugins {
 // 重试与合并下载. 宿主与官方插件 Ace Editor, 3-Macaw Speech, 3-Stone AI 共用同一份代码; 插件把 release AAR 放进 `libs/` 并以 SHA-256 锁定.
 // 只给官方插件用: 不发布到 Maven Central, 不背兼容承诺 (D26). 源码不用 Android 框架类, 没有资源; `org.json` 由平台提供.
 android {
-    namespace = "org.autojs.plugin.downloadkit"
+    namespace = "com.taobao.idlefish.y.plugin.downloadkit"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {

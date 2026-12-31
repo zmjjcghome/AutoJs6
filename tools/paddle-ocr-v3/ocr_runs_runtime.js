@@ -5,8 +5,8 @@
 // the run repeated in a Worker with the image handle of the main thread.
 // zh-CN: 在 Node.js 或 Bun 脚本中运行 ocr detect 并回报每个结果的 extras. 结果经控制台日志回传, 因为插件进程写不了宿主的外部文件目录.
 async function aj6Ocr(runtime) {
-    if (runtime === "node") return require("autojs6:ocr");
-    const { createHostClient } = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+    if (runtime === "node") return require("idlefish6:ocr");
+    const { createHostClient } = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
     return (await createHostClient()).ocr;
 }
 
@@ -55,7 +55,7 @@ function aj6WorkerResult(runtime, image, run) {
     let images;
     try {
         const ocr = await aj6Ocr(AJ6_RUNTIME);
-        images = AJ6_RUNTIME === "node" ? require("autojs6:images") : (await (await import(process.env.AUTOJS6_HOST_CLIENT_MODULE)).createHostClient()).images;
+        images = AJ6_RUNTIME === "node" ? require("idlefish6:images") : (await (await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE)).createHostClient()).images;
         for (const [file, data] of Object.entries(AJ6_CONFIG.images)) handles[file] = await images.fromBase64(data);
         for (let i = 0; i < AJ6_CONFIG.runs.length; i++) {
             const run = AJ6_CONFIG.runs[i];
@@ -67,7 +67,7 @@ function aj6WorkerResult(runtime, image, run) {
         }
         const worker = AJ6_CONFIG.runs.find(run => run.id === AJ6_CONFIG.worker);
         const image = handles[worker.file];
-        const size = { id: image.id, __autojs6ImageHandle: image.__autojs6ImageHandle, width: image.width, height: image.height };
+        const size = { id: image.id, __idlefish6ImageHandle: image.__idlefish6ImageHandle, width: image.width, height: image.height };
         aj6Emit(AJ6_RUN, AJ6_CONFIG.runs.length, { id: "worker", ...await aj6WorkerResult(AJ6_RUNTIME, size, worker) });
     } catch (e) {
         aj6Emit(AJ6_RUN, -2, { error: String(e && e.stack || e) });

@@ -69,7 +69,7 @@
 | 测试 | AVD_API_33 | AVD_API_24 |
 | --- | --- | --- |
 | `DialogWidgetColorsDeviceTest` (新, 21 例) | 21 / 21 | 21 / 21 |
-| `InrtDialogWidgetColorsDeviceTest` (新, 3 例), 打包应用模板包 (`org.autojs.autojs6.inrt`, 主题色 #263238) / 宿主包 | 3 / 3, 3 / 3 | 3 / 3, - |
+| `InrtDialogWidgetColorsDeviceTest` (新, 3 例), 打包应用模板包 (`com.taobao.idlefish.y.inrt`, 主题色 #263238) / 宿主包 | 3 / 3, 3 / 3 | 3 / 3, - |
 | `InrtStorageDialogDeviceTest`, 宿主包 / 打包应用模板包 | 2 / 2, 2 / 2 | 2 / 2, 2 / 2 |
 | `DialogActionColorsDeviceTest`, `DialogActionContrastDeviceTest` (按钮规则回归) | 15 / 15, 5 / 5 | 15 / 15, 5 / 5 |
 | `ColumnsDialogDeviceTest` | 11 / 11 | 11 / 11 |
@@ -101,7 +101,7 @@
 
 ## 7. 插件是否受影响
 
-不受影响. 官方插件里只有 AutoJs4 Runtime 自带一份 material-dialogs, 那是它自己的副本, 没有安装 `DefaultWidgetColorProvider`; 其余插件不使用这个库.
+不受影响. 官方插件里只有 Idlefish4 Runtime 自带一份 material-dialogs, 那是它自己的副本, 没有安装 `DefaultWidgetColorProvider`; 其余插件不使用这个库.
 
 ## 8. 给 ui-theme 的说明
 

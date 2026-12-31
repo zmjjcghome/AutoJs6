@@ -92,7 +92,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -135,7 +135,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -166,7 +166,7 @@
           "senderMode": "visible",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10340,
           "creatorTarget": 37,
           "senderOptions": {
@@ -194,7 +194,7 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:27:43.092   754  2331 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10340 (org.autojs.sdk37.balfixture) (realCallingUid=10342) (rr=174967899) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
+        "09-13 14:27:43.092   754  2331 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10340 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10342) (rr=174967899) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
       ],
       "rawHashes": {
         "37-result-visible/result.json": "832d70218e1802fbaffe78a30a3f4b7bf24e691e85b7832c6f9f9c9522848da0",
@@ -216,7 +216,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -259,7 +259,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -322,8 +322,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:45:08.041   766   794 I ActivityTaskManager: START u0 {xflg=0x5 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=47001237) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
-        "09-13 14:45:10.182   766  2072 I ActivityTaskManager: START u0 {xflg=0x4 cmp=org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=47001237) (BAL_ALLOW_FOREGROUND) result code=0"
+        "09-13 14:45:08.041   766   794 I ActivityTaskManager: START u0 {xflg=0x5 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=47001237) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
+        "09-13 14:45:10.182   766  2072 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=47001237) (BAL_ALLOW_FOREGROUND) result code=0"
       ],
       "rawHashes": {
         "small37-asm-allow-below/result.json": "10752bee598522d4f54dec9f6768df2524a5c9a136f83b8b1a95cbb6f16db336",
@@ -345,7 +345,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -406,8 +406,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:44:36.581   766  2168 I ActivityTaskManager: START u0 {xflg=0x5 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=132124994) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
-        "09-13 14:44:38.714   766  2120 I ActivityTaskManager: START u0 {xflg=0x4 cmp=org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=132124994) (BAL_ALLOW_FOREGROUND) result code=0"
+        "09-13 14:44:36.581   766  2168 I ActivityTaskManager: START u0 {xflg=0x5 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=132124994) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
+        "09-13 14:44:38.714   766  2120 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=132124994) (BAL_ALLOW_FOREGROUND) result code=0"
       ],
       "rawHashes": {
         "small37-asm-default/result.json": "59c0ae4fba2c2da421352d0e5eb8e97902d0228aa4beff85571b61a97f766039",
@@ -429,7 +429,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -493,8 +493,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:44:52.450   766  1435 I ActivityTaskManager: START u0 {xflg=0x5 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=117707919) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
-        "09-13 14:44:54.497   766  1124 I ActivityTaskManager: START u0 {xflg=0x4 cmp=org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=117707919) (BAL_ALLOW_FOREGROUND) result code=0"
+        "09-13 14:44:52.450   766  1435 I ActivityTaskManager: START u0 {xflg=0x5 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=117707919) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
+        "09-13 14:44:54.497   766  1124 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=117707919) (BAL_ALLOW_FOREGROUND) result code=0"
       ],
       "rawHashes": {
         "small37-asm-deny-below/result.json": "b2668fb2c73d5e645fff38501b1063b81a00d274b56a7a34e47d3996c754a22f",
@@ -516,7 +516,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -547,7 +547,7 @@
           "senderMode": "none",
           "sendImportance": 300,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {},
@@ -589,7 +589,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -625,12 +625,12 @@
           "senderMode": "none",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {},
           "sendReturned": true,
-          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in org.autojs.autojs6. PendingIntent was created in org.autojs.sdk37.balfixture. org.autojs.autojs6 could opt in to grant BAL privileges when sending. The intent would have started org.autojs.sdk37.balfixture/.TargetActivity",
+          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in com.taobao.idlefish.y. PendingIntent was created in com.taobao.idlefish.y.sdk37.balfixture. com.taobao.idlefish.y could opt in to grant BAL privileges when sending. The intent would have started com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity",
           "fixtureEvent": {},
           "completed": true
         },
@@ -640,12 +640,12 @@
       },
       "note": "The API 37 options overload remains blocked with null options even when COVER is disabled. Do not equate this overload with the legacy overload.",
       "compat": [
-        "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=false}; rawOverrides={org.autojs.autojs6=false})",
+        "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=false}; rawOverrides={com.taobao.idlefish.y=false})",
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:48:09.636   766  2346 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: BOUND_TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: org.autojs.autojs6; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 9602; realCallingUidHasVisibleActivity: true; realCallingUidHasVisibleNotPinnedActivity: true; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TOP; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{c096750 org.autojs.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{cd30994 9602:org.autojs.autojs6/u0a259}; realInVisibleTask: true; balAllowedByPiSender: BSP.ALLOW_FGS; resultIfPiSenderAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 14:48:09.660   766  2346 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=102"
+        "09-13 14:48:09.636   766  2346 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: BOUND_TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: com.taobao.idlefish.y; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 9602; realCallingUidHasVisibleActivity: true; realCallingUidHasVisibleNotPinnedActivity: true; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TOP; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{c096750 com.taobao.idlefish.y.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{cd30994 9602:com.taobao.idlefish.y/u0a259}; realInVisibleTask: true; balAllowedByPiSender: BSP.ALLOW_FGS; resultIfPiSenderAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 14:48:09.660   766  2346 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=102"
       ],
       "rawHashes": {
         "small37-cover-disabled/result.json": "4d54227218ddb1a5113faf3a71c66bee5d79dde761394ee64e8f896f2399169c",
@@ -667,7 +667,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -701,12 +701,12 @@
           "senderMode": "none",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {},
           "sendReturned": true,
-          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in org.autojs.autojs6. PendingIntent was created in org.autojs.sdk37.balfixture. org.autojs.autojs6 could opt in to grant BAL privileges when sending. The intent would have started org.autojs.sdk37.balfixture/.TargetActivity",
+          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in com.taobao.idlefish.y. PendingIntent was created in com.taobao.idlefish.y.sdk37.balfixture. com.taobao.idlefish.y could opt in to grant BAL privileges when sending. The intent would have started com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity",
           "fixtureEvent": {},
           "completed": true
         },
@@ -718,8 +718,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:48:31.476   766   794 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: BOUND_TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: org.autojs.autojs6; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 9847; realCallingUidHasVisibleActivity: true; realCallingUidHasVisibleNotPinnedActivity: true; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TOP; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{e237381 org.autojs.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{1b57371 9847:org.autojs.autojs6/u0a259}; realInVisibleTask: true; balAllowedByPiSender: BSP.ALLOW_FGS; resultIfPiSenderAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 14:48:31.489   766   794 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=102"
+        "09-13 14:48:31.476   766   794 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: BOUND_TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: com.taobao.idlefish.y; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 9847; realCallingUidHasVisibleActivity: true; realCallingUidHasVisibleNotPinnedActivity: true; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TOP; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{e237381 com.taobao.idlefish.y.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{1b57371 9847:com.taobao.idlefish.y/u0a259}; realInVisibleTask: true; balAllowedByPiSender: BSP.ALLOW_FGS; resultIfPiSenderAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 14:48:31.489   766   794 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=102"
       ],
       "rawHashes": {
         "small37-cover-reset/result.json": "261f1fef3d3b9ff9b9d2a0b19b36d6056e1d9a137c603145ed555ce7a8802b19",
@@ -741,7 +741,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -772,7 +772,7 @@
           "senderMode": "none",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {},
@@ -798,7 +798,7 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:36:34.294   766  2360 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (rr=107757001) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
+        "09-13 14:36:34.294   766  2360 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (rr=107757001) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
       ],
       "rawHashes": {
         "small37-result-none/result.json": "df201eb527d7d18915e2fb1c13dd25fe793ccf3f4fddc9e7cf58c89d8f2988c6",
@@ -820,7 +820,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -851,7 +851,7 @@
           "senderMode": "visible",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {
@@ -878,7 +878,7 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:38:14.323   766  1337 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (rr=183296321) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
+        "09-13 14:38:14.323   766  1337 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (rr=183296321) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
       ],
       "rawHashes": {
         "small37-result-visible/result.json": "82e48d98368972f04dc2f1f8483e8f77b498df6f85e19fba81e7ebfa564247af",
@@ -900,7 +900,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -946,7 +946,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -980,7 +980,7 @@
           "windowFocusAtSend": false,
           "fixtureEvent": {},
           "completed": true,
-          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: Activity start blocked. The intent would have started org.autojs.sdk37.balfixture/.TargetActivity",
+          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: Activity start blocked. The intent would have started com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity",
           "scriptCompleted": true,
           "scriptResult": "true"
         },
@@ -992,8 +992,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:43:15.015   766  2168 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.autojs6; callingPackageTargetSdk: 37; callingUid: 10259; callingPid: 8533; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: LAST_ACTIVITY; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 pkg=org.autojs.sdk37.balfixture cmp=org.autojs.sdk37.balfixture/.TargetActivity }; callerApp: ProcessRecord{e047c2e 8533:org.autojs.autojs6/u0a259}; inVisibleTask: false; balAllowedByPiCreator: BSP.ALLOW_BAL; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; hasRealCaller: true; isCallForResult: false; isPendingIntent: false; autoOptInReason: notPendingIntent; realCallingPackage: org.autojs.autojs6; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 8533; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: LAST_ACTIVITY; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: null; realCallerApp: ProcessRecord{e047c2e 8533:org.autojs.autojs6/u0a259}; realInVisibleTask: false; balAllowedByPiSender: BSP.ALLOW_BAL; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 14:43:15.037   766  2168 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 pkg=org.autojs.sdk37.balfixture cmp=org.autojs.sdk37.balfixture/.TargetActivity} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (BAL_BLOCK) result code=102"
+        "09-13 14:43:15.015   766  2168 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y; callingPackageTargetSdk: 37; callingUid: 10259; callingPid: 8533; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: LAST_ACTIVITY; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 pkg=com.taobao.idlefish.y.sdk37.balfixture cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity }; callerApp: ProcessRecord{e047c2e 8533:com.taobao.idlefish.y/u0a259}; inVisibleTask: false; balAllowedByPiCreator: BSP.ALLOW_BAL; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; hasRealCaller: true; isCallForResult: false; isPendingIntent: false; autoOptInReason: notPendingIntent; realCallingPackage: com.taobao.idlefish.y; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 8533; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: LAST_ACTIVITY; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: null; realCallerApp: ProcessRecord{e047c2e 8533:com.taobao.idlefish.y/u0a259}; realInVisibleTask: false; balAllowedByPiSender: BSP.ALLOW_BAL; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 14:43:15.037   766  2168 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 pkg=com.taobao.idlefish.y.sdk37.balfixture cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (BAL_BLOCK) result code=102"
       ],
       "rawHashes": {
         "small37-script-launch-background/result.json": "890ffaefab6def8630241ce98cf1e8d362835b0e876cc25371d74c5438204347",
@@ -1015,7 +1015,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1065,7 +1065,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1097,7 +1097,7 @@
           "senderMode": "none",
           "sendImportance": 400,
           "windowFocusAtSend": false,
-          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: Activity start blocked. The intent would have started org.autojs.sdk37.balfixture/.TargetActivity",
+          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: Activity start blocked. The intent would have started com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity",
           "scriptCompleted": true,
           "scriptResult": "org.mozilla.javascript.Undefined@b3ea860",
           "fixtureEvent": {},
@@ -1111,8 +1111,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:42:46.320   766   922 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.autojs6; callingPackageTargetSdk: 37; callingUid: 10259; callingPid: 8267; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: LAST_ACTIVITY; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { flg=0x10000000 xflg=0x5 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: ProcessRecord{734d473 8267:org.autojs.autojs6/u0a259}; inVisibleTask: false; balAllowedByPiCreator: BSP.ALLOW_BAL; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; hasRealCaller: true; isCallForResult: false; isPendingIntent: false; autoOptInReason: notPendingIntent; realCallingPackage: org.autojs.autojs6; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 8267; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: LAST_ACTIVITY; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: null; realCallerApp: ProcessRecord{734d473 8267:org.autojs.autojs6/u0a259}; realInVisibleTask: false; balAllowedByPiSender: BSP.ALLOW_BAL; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 14:42:46.338   766   922 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (BAL_BLOCK) result code=102"
+        "09-13 14:42:46.320   766   922 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y; callingPackageTargetSdk: 37; callingUid: 10259; callingPid: 8267; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: LAST_ACTIVITY; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { flg=0x10000000 xflg=0x5 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: ProcessRecord{734d473 8267:com.taobao.idlefish.y/u0a259}; inVisibleTask: false; balAllowedByPiCreator: BSP.ALLOW_BAL; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; hasRealCaller: true; isCallForResult: false; isPendingIntent: false; autoOptInReason: notPendingIntent; realCallingPackage: com.taobao.idlefish.y; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 8267; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: LAST_ACTIVITY; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: null; realCallerApp: ProcessRecord{734d473 8267:com.taobao.idlefish.y/u0a259}; realInVisibleTask: false; balAllowedByPiSender: BSP.ALLOW_BAL; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 14:42:46.338   766   922 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (BAL_BLOCK) result code=102"
       ],
       "rawHashes": {
         "small37-script-start-background/result.json": "9a2f99486f1e72e39f830871cf976b51e7302ac22a105490fe3538cb60af5eec",
@@ -1134,7 +1134,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1203,7 +1203,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1234,12 +1234,12 @@
           "senderMode": "none",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {},
           "sendReturned": true,
-          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in org.autojs.autojs6. PendingIntent was created in org.autojs.sdk37.balfixture. org.autojs.autojs6 could opt in to grant BAL privileges when sending. The intent would have started org.autojs.sdk37.balfixture/.TargetActivity",
+          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in com.taobao.idlefish.y. PendingIntent was created in com.taobao.idlefish.y.sdk37.balfixture. com.taobao.idlefish.y could opt in to grant BAL privileges when sending. The intent would have started com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity",
           "fixtureEvent": {},
           "completed": true
         },
@@ -1251,8 +1251,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:37:39.050   766  2584 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: org.autojs.autojs6; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 6293; realCallingUidHasVisibleActivity: true; realCallingUidHasVisibleNotPinnedActivity: true; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TOP; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{8a1ef44 org.autojs.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{ab47b24 6293:org.autojs.autojs6/u0a259}; realInVisibleTask: true; balAllowedByPiSender: BSP.ALLOW_FGS; resultIfPiSenderAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 14:37:39.131   766  2584 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=0"
+        "09-13 14:37:39.050   766  2584 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: com.taobao.idlefish.y; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 6293; realCallingUidHasVisibleActivity: true; realCallingUidHasVisibleNotPinnedActivity: true; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TOP; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{8a1ef44 com.taobao.idlefish.y.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{ab47b24 6293:com.taobao.idlefish.y/u0a259}; realInVisibleTask: true; balAllowedByPiSender: BSP.ALLOW_FGS; resultIfPiSenderAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 14:37:39.131   766  2584 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=0"
       ],
       "rawHashes": {
         "small37-sender-none/result.json": "4380aee7176ad54377e72fff8f2cfdbfdc3f66eccaa3d5a0b71268480f69fd67",
@@ -1274,7 +1274,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1305,7 +1305,7 @@
           "senderMode": "visible",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {
@@ -1330,7 +1330,7 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:37:57.015   766  2072 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
+        "09-13 14:37:57.015   766  2072 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
       ],
       "rawHashes": {
         "small37-sender-visible/result.json": "86d74ccff1fa858d581b5093775a76ae4a457099c4385587948ba0621eb3363f",
@@ -1352,7 +1352,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1383,7 +1383,7 @@
           "senderMode": "visible",
           "sendImportance": 400,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {
@@ -1391,7 +1391,7 @@
             "android.pendingIntent.backgroundActivityAllowed": 4
           },
           "sendReturned": true,
-          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in org.autojs.autojs6. PendingIntent was created in org.autojs.sdk37.balfixture. org.autojs.sdk37.balfixture could opt in to grant BAL privileges when creating.The intent would have started org.autojs.sdk37.balfixture/.TargetActivity",
+          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in com.taobao.idlefish.y. PendingIntent was created in com.taobao.idlefish.y.sdk37.balfixture. com.taobao.idlefish.y.sdk37.balfixture could opt in to grant BAL privileges when creating.The intent would have started com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity",
           "fixtureEvent": {},
           "completed": true
         },
@@ -1404,8 +1404,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:39:23.515   766  2105 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: true; callingUidHasVisibleNotPinnedActivity: true; callingUidHasNonAppVisibleWindow: false; callingUidProcState: TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: org.autojs.autojs6; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 7214; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: LAST_ACTIVITY; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{8fc1472 org.autojs.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{d9e9d01 7214:org.autojs.autojs6/u0a259}; realInVisibleTask: false; balAllowedByPiSender: BSP.ALLOW_BAL; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 14:39:23.535   766  2105 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=0"
+        "09-13 14:39:23.515   766  2105 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: true; callingUidHasVisibleNotPinnedActivity: true; callingUidHasNonAppVisibleWindow: false; callingUidProcState: TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: com.taobao.idlefish.y; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 7214; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: LAST_ACTIVITY; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{8fc1472 com.taobao.idlefish.y.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{d9e9d01 7214:com.taobao.idlefish.y/u0a259}; realInVisibleTask: false; balAllowedByPiSender: BSP.ALLOW_BAL; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 14:39:23.535   766  2105 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=0"
       ],
       "rawHashes": {
         "small37-sender-visible-background/result.json": "e3aae520f78024cb494655d9467f8e96eb2ef5e85869da3f1cf76fe2a081cb4f",
@@ -1427,7 +1427,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1463,7 +1463,7 @@
           "senderMode": "visible",
           "sendImportance": 400,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {
@@ -1471,7 +1471,7 @@
             "android.pendingIntent.backgroundActivityAllowed": 4
           },
           "sendReturned": true,
-          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in org.autojs.autojs6. PendingIntent was created in org.autojs.sdk37.balfixture. The intent would have started org.autojs.sdk37.balfixture/.TargetActivity",
+          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in com.taobao.idlefish.y. PendingIntent was created in com.taobao.idlefish.y.sdk37.balfixture. The intent would have started com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity",
           "fixtureEvent": {},
           "completed": true
         },
@@ -1483,8 +1483,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:44:11.604   766  2105 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: TRANSIENT_BACKGROUND; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: true; isPendingIntent: true; autoOptInReason: callForResult; realCallingPackage: org.autojs.autojs6; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 8806; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TRANSIENT_BACKGROUND; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{d98d0d2 org.autojs.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{e8e0f08 8806:org.autojs.autojs6/u0a259}; realInVisibleTask: false; balAllowedByPiSender: BSP.ALLOW_BAL; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 14:44:11.619   766  2105 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (rr=188871152) (BAL_BLOCK) result code=102"
+        "09-13 14:44:11.604   766  2105 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: TRANSIENT_BACKGROUND; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: true; isPendingIntent: true; autoOptInReason: callForResult; realCallingPackage: com.taobao.idlefish.y; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 8806; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TRANSIENT_BACKGROUND; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{d98d0d2 com.taobao.idlefish.y.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{e8e0f08 8806:com.taobao.idlefish.y/u0a259}; realInVisibleTask: false; balAllowedByPiSender: BSP.ALLOW_BAL; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 14:44:11.619   766  2105 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (rr=188871152) (BAL_BLOCK) result code=102"
       ],
       "rawHashes": {
         "small37-warm-result-background/result.json": "083d050a3b6903511ae7c14a40f0306c5e9d71d5a1242369d85a1b63b88aa2bd",
@@ -1506,7 +1506,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1541,7 +1541,7 @@
           "sendImportance": 400,
           "windowFocusAtSend": false,
           "installSession": 1345951798,
-          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in null. PendingIntent was created in org.autojs.autojs6. The intent would have started org.autojs.autojs6/org.autojs.autojs.ui.main.scripts.PackageInstallStatusActivity",
+          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in null. PendingIntent was created in com.taobao.idlefish.y. The intent would have started com.taobao.idlefish.y/com.taobao.idlefish.y.ui.main.scripts.PackageInstallStatusActivity",
           "fixtureEvent": {},
           "completed": true
         },
@@ -1553,8 +1553,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 15:08:34.929   766   902 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.autojs6; callingPackageTargetSdk: 36; callingUid: 10259; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: LAST_ACTIVITY; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { act=org.autojs.autojs.action.PACKAGE_INSTALL_STATUS dat=autojs6://package-install-status/... flg=0x50000000 xflg=0x4 cmp=org.autojs.autojs6/org.autojs.autojs.ui.main.scripts.PackageInstallStatusActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.ALLOW_BAL; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_ALWAYS; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: android.uid.system:1000; realCallingPackageTargetSdk: -1; realCallingUid: 1000; realCallingPid: 766; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: PERSISTENT; isRealCallingUidPersistentSystemProcess: true; originatingPendingIntent: PendingIntentRecord{c6112a7 org.autojs.autojs6 startActivity}; realCallerApp: null; balAllowedByPiSender: BSP.NONE; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 15:08:34.940   766   902 I ActivityTaskManager: START u0 {act=org.autojs.autojs.action.PACKAGE_INSTALL_STATUS dat=autojs6://package-install-status/... flg=0x50000000 xflg=0x4 cmp=org.autojs.autojs6/org.autojs.autojs.ui.main.scripts.PackageInstallStatusActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (realCallingUid=1000) (BAL_BLOCK) result code=102"
+        "09-13 15:08:34.929   766   902 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y; callingPackageTargetSdk: 36; callingUid: 10259; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: LAST_ACTIVITY; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { act=com.taobao.idlefish.y.action.PACKAGE_INSTALL_STATUS dat=idlefish6://package-install-status/... flg=0x50000000 xflg=0x4 cmp=com.taobao.idlefish.y/com.taobao.idlefish.y.ui.main.scripts.PackageInstallStatusActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.ALLOW_BAL; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_ALWAYS; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: android.uid.system:1000; realCallingPackageTargetSdk: -1; realCallingUid: 1000; realCallingPid: 766; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: PERSISTENT; isRealCallingUidPersistentSystemProcess: true; originatingPendingIntent: PendingIntentRecord{c6112a7 com.taobao.idlefish.y startActivity}; realCallerApp: null; balAllowedByPiSender: BSP.NONE; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 15:08:34.940   766   902 I ActivityTaskManager: START u0 {act=com.taobao.idlefish.y.action.PACKAGE_INSTALL_STATUS dat=idlefish6://package-install-status/... flg=0x50000000 xflg=0x4 cmp=com.taobao.idlefish.y/com.taobao.idlefish.y.ui.main.scripts.PackageInstallStatusActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (realCallingUid=1000) (BAL_BLOCK) result code=102"
       ],
       "confirmationActivityBlocked": true,
       "systemConfirmationStarted": false,
@@ -1578,7 +1578,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1612,7 +1612,7 @@
           "senderMode": "none",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {},
@@ -1634,7 +1634,7 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 15:07:05.960   766  1337 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
+        "09-13 15:07:05.960   766  1337 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
       ],
       "rawHashes": {
         "v2-36-legacy-default/result.json": "64e86c6380e562a70617849bfe57461c7ca1d4ae62e5190fa3e60be580fe8a9a",
@@ -1656,7 +1656,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1690,12 +1690,12 @@
           "senderMode": "none",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {},
           "sendReturned": true,
-          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in org.autojs.autojs6. PendingIntent was created in org.autojs.sdk37.balfixture. org.autojs.autojs6 could opt in to grant BAL privileges when sending. The intent would have started org.autojs.sdk37.balfixture/.TargetActivity",
+          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in com.taobao.idlefish.y. PendingIntent was created in com.taobao.idlefish.y.sdk37.balfixture. com.taobao.idlefish.y could opt in to grant BAL privileges when sending. The intent would have started com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity",
           "fixtureEvent": {},
           "completed": true
         },
@@ -1704,12 +1704,12 @@
         "errors": []
       },
       "compat": [
-        "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})",
+        "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})",
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 15:08:03.489   766   922 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: BOUND_TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: org.autojs.autojs6; realCallingPackageTargetSdk: 36; realCallingUid: 10259; realCallingPid: 14675; realCallingUidHasVisibleActivity: true; realCallingUidHasVisibleNotPinnedActivity: true; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TOP; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{dc87cdf org.autojs.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{dc229fe 14675:org.autojs.autojs6/u0a259}; realInVisibleTask: true; balAllowedByPiSender: BSP.ALLOW_FGS; resultIfPiSenderAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 15:08:03.511   766   922 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=102"
+        "09-13 15:08:03.489   766   922 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: BOUND_TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: com.taobao.idlefish.y; realCallingPackageTargetSdk: 36; realCallingUid: 10259; realCallingPid: 14675; realCallingUidHasVisibleActivity: true; realCallingUidHasVisibleNotPinnedActivity: true; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TOP; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{dc87cdf com.taobao.idlefish.y.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{dc229fe 14675:com.taobao.idlefish.y/u0a259}; realInVisibleTask: true; balAllowedByPiSender: BSP.ALLOW_FGS; resultIfPiSenderAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 15:08:03.511   766   922 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=102"
       ],
       "rawHashes": {
         "v2-36-legacy-enabled/result.json": "ac3dc824ed2018ac845221fb14f5a909ef8fbcfbb055711f082cc0077d1e23d1",
@@ -1731,7 +1731,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1799,8 +1799,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:55:26.185   766   922 I ActivityTaskManager: START u0 {xflg=0x5 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=33310197) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
-        "09-13 14:55:42.518   766  1412 I ActivityTaskManager: START u0 {xflg=0x4 cmp=org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=33310197) (BAL_ALLOW_FOREGROUND) result code=0"
+        "09-13 14:55:26.185   766   922 I ActivityTaskManager: START u0 {xflg=0x5 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=33310197) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
+        "09-13 14:55:42.518   766  1412 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=33310197) (BAL_ALLOW_FOREGROUND) result code=0"
       ],
       "rawHashes": {
         "v2-37-asm-default-deny/result.json": "b3d1b4e362063681dbd9e1df3e8c0bd8dac41429eac03bc803ea40d5d31574ed",
@@ -1822,7 +1822,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1883,11 +1883,11 @@
       },
       "compat": [
         "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37)",
-        "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=false, org.autojs.sdk37.balfixture=false}; rawOverrides={org.autojs.autojs6=false, org.autojs.sdk37.balfixture=false}; overridable)"
+        "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=false, com.taobao.idlefish.y.sdk37.balfixture=false}; rawOverrides={com.taobao.idlefish.y=false, com.taobao.idlefish.y.sdk37.balfixture=false}; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:57:06.616   766  2128 I ActivityTaskManager: START u0 {xflg=0x5 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=64892296) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
-        "09-13 14:57:21.137   766  1435 I ActivityTaskManager: START u0 {xflg=0x4 cmp=org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=64892296) (BAL_ALLOW_FOREGROUND) result code=0"
+        "09-13 14:57:06.616   766  2128 I ActivityTaskManager: START u0 {xflg=0x5 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=64892296) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
+        "09-13 14:57:21.137   766  1435 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=64892296) (BAL_ALLOW_FOREGROUND) result code=0"
       ],
       "rawHashes": {
         "v2-37-asm-disable/result.json": "88727a355f0ed3f45585cabf287327fbf796bba409a340076ade7a86b6c02a53",
@@ -1909,7 +1909,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -1972,11 +1972,11 @@
       },
       "compat": [
         "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37)",
-        "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true, org.autojs.sdk37.balfixture=true}; rawOverrides={org.autojs.autojs6=true, org.autojs.sdk37.balfixture=true}; overridable)"
+        "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true, com.taobao.idlefish.y.sdk37.balfixture=true}; rawOverrides={com.taobao.idlefish.y=true, com.taobao.idlefish.y.sdk37.balfixture=true}; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:56:34.336   766   904 I ActivityTaskManager: START u0 {xflg=0x5 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=146295085) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
-        "09-13 14:56:48.546   766   904 I ActivityTaskManager: START u0 {xflg=0x4 cmp=org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=146295085) (BAL_ALLOW_FOREGROUND) result code=0"
+        "09-13 14:56:34.336   766   904 I ActivityTaskManager: START u0 {xflg=0x5 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=146295085) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
+        "09-13 14:56:48.546   766   904 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchProbeLandingActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=146295085) (BAL_ALLOW_FOREGROUND) result code=0"
       ],
       "rawHashes": {
         "v2-37-asm-enable/result.json": "4c18b1abaf15437910ea1b40b0f6a4967793e08f05635a5ca6d0666fec97ee37",
@@ -1998,7 +1998,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -2035,7 +2035,7 @@
           "sendImportance": 400,
           "windowFocusAtSend": false,
           "installSession": 1414614009,
-          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in null. PendingIntent was created in org.autojs.autojs6. The intent would have started org.autojs.autojs6/org.autojs.autojs.ui.main.scripts.PackageInstallStatusActivity",
+          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in null. PendingIntent was created in com.taobao.idlefish.y. The intent would have started com.taobao.idlefish.y/com.taobao.idlefish.y.ui.main.scripts.PackageInstallStatusActivity",
           "fixtureEvent": {},
           "completed": true
         },
@@ -2047,8 +2047,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:58:56.890   766   902 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.autojs6; callingPackageTargetSdk: 37; callingUid: 10259; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: LAST_ACTIVITY; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { act=org.autojs.autojs.action.PACKAGE_INSTALL_STATUS dat=autojs6://package-install-status/... flg=0x50000000 xflg=0x4 cmp=org.autojs.autojs6/org.autojs.autojs.ui.main.scripts.PackageInstallStatusActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.ALLOW_BAL; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_ALWAYS; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: android.uid.system:1000; realCallingPackageTargetSdk: -1; realCallingUid: 1000; realCallingPid: 766; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: PERSISTENT; isRealCallingUidPersistentSystemProcess: true; originatingPendingIntent: PendingIntentRecord{92227b org.autojs.autojs6 startActivity}; realCallerApp: null; balAllowedByPiSender: BSP.NONE; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 14:58:56.919   766   902 I ActivityTaskManager: START u0 {act=org.autojs.autojs.action.PACKAGE_INSTALL_STATUS dat=autojs6://package-install-status/... flg=0x50000000 xflg=0x4 cmp=org.autojs.autojs6/org.autojs.autojs.ui.main.scripts.PackageInstallStatusActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (realCallingUid=1000) (BAL_BLOCK) result code=102"
+        "09-13 14:58:56.890   766   902 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y; callingPackageTargetSdk: 37; callingUid: 10259; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: LAST_ACTIVITY; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { act=com.taobao.idlefish.y.action.PACKAGE_INSTALL_STATUS dat=idlefish6://package-install-status/... flg=0x50000000 xflg=0x4 cmp=com.taobao.idlefish.y/com.taobao.idlefish.y.ui.main.scripts.PackageInstallStatusActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.ALLOW_BAL; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_ALWAYS; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: android.uid.system:1000; realCallingPackageTargetSdk: -1; realCallingUid: 1000; realCallingPid: 766; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: PERSISTENT; isRealCallingUidPersistentSystemProcess: true; originatingPendingIntent: PendingIntentRecord{92227b com.taobao.idlefish.y startActivity}; realCallerApp: null; balAllowedByPiSender: BSP.NONE; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 14:58:56.919   766   902 I ActivityTaskManager: START u0 {act=com.taobao.idlefish.y.action.PACKAGE_INSTALL_STATUS dat=idlefish6://package-install-status/... flg=0x50000000 xflg=0x4 cmp=com.taobao.idlefish.y/com.taobao.idlefish.y.ui.main.scripts.PackageInstallStatusActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (realCallingUid=1000) (BAL_BLOCK) result code=102"
       ],
       "confirmationActivityBlocked": true,
       "systemConfirmationStarted": false,
@@ -2072,7 +2072,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -2120,8 +2120,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 15:00:08.019   766   902 I ActivityTaskManager: START u0 {act=org.autojs.autojs.action.PACKAGE_INSTALL_STATUS dat=autojs6://package-install-status/... flg=0x50000000 xflg=0x4 cmp=org.autojs.autojs6/org.autojs.autojs.ui.main.scripts.PackageInstallStatusActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (realCallingUid=1000) (BAL_ALLOW_VISIBLE_WINDOW [onlyCaller]) result code=0",
-        "09-13 15:00:08.270   766  2072 I ActivityTaskManager: START u0 {act=android.content.pm.action.CONFIRM_INSTALL xflg=0x4 pkg=com.google.android.packageinstaller cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStart (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (sr=194046818) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
+        "09-13 15:00:08.019   766   902 I ActivityTaskManager: START u0 {act=com.taobao.idlefish.y.action.PACKAGE_INSTALL_STATUS dat=idlefish6://package-install-status/... flg=0x50000000 xflg=0x4 cmp=com.taobao.idlefish.y/com.taobao.idlefish.y.ui.main.scripts.PackageInstallStatusActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (realCallingUid=1000) (BAL_ALLOW_VISIBLE_WINDOW [onlyCaller]) result code=0",
+        "09-13 15:00:08.270   766  2072 I ActivityTaskManager: START u0 {act=android.content.pm.action.CONFIRM_INSTALL xflg=0x4 pkg=com.google.android.packageinstaller cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStart (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (sr=194046818) (BAL_ALLOW_VISIBLE_WINDOW) result code=0",
         "09-13 15:00:08.882   766  2072 I ActivityTaskManager: START u0 {act=android.content.pm.action.CONFIRM_INSTALL flg=0x2000000 xflg=0x4 pkg=com.google.android.packageinstaller cmp=com.google.android.packageinstaller/com.android.packageinstaller.v2.ui.InstallLaunch (has extras)} with LAUNCH_MULTIPLE from uid 10119 (com.google.android.packageinstaller) (sr=102547941) (BAL_ALLOW_VISIBLE_WINDOW) result code=0"
       ],
       "confirmationActivityBlocked": false,
@@ -2146,7 +2146,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -2180,12 +2180,12 @@
           "senderMode": "none",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {},
           "sendReturned": true,
-          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in org.autojs.autojs6. PendingIntent was created in org.autojs.sdk37.balfixture. org.autojs.autojs6 could opt in to grant BAL privileges when sending. The intent would have started org.autojs.sdk37.balfixture/.TargetActivity",
+          "strictMode": "android.os.strictmode.BackgroundActivityLaunchViolation: PendingIntent Activity start blocked in com.taobao.idlefish.y. PendingIntent was created in com.taobao.idlefish.y.sdk37.balfixture. com.taobao.idlefish.y could opt in to grant BAL privileges when sending. The intent would have started com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity",
           "fixtureEvent": {},
           "completed": true
         },
@@ -2197,8 +2197,8 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:53:21.253   766  1412 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: BOUND_TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: org.autojs.autojs6; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 10601; realCallingUidHasVisibleActivity: true; realCallingUidHasVisibleNotPinnedActivity: true; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TOP; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{8da3d2f org.autojs.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{8db2bd3 10601:org.autojs.autojs6/u0a259}; realInVisibleTask: true; balAllowedByPiSender: BSP.ALLOW_FGS; resultIfPiSenderAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 14:53:21.280   766  1412 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=102"
+        "09-13 14:53:21.253   766  1412 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: BOUND_TOP; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: com.taobao.idlefish.y; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 10601; realCallingUidHasVisibleActivity: true; realCallingUidHasVisibleNotPinnedActivity: true; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: TOP; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{8da3d2f com.taobao.idlefish.y.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{8db2bd3 10601:com.taobao.idlefish.y/u0a259}; realInVisibleTask: true; balAllowedByPiSender: BSP.ALLOW_FGS; resultIfPiSenderAllowsBal: BAL_ALLOW_VISIBLE_WINDOW; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 14:53:21.280   766  1412 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=102"
       ],
       "rawHashes": {
         "v2-37-legacy-default/result.json": "0987ee377e3bc8b80a0d5ab23f79338e4c3843a5435325ee4e1cb7e37f10a2ae",
@@ -2220,7 +2220,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -2254,7 +2254,7 @@
           "senderMode": "none",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {},
@@ -2272,11 +2272,11 @@
         "errors": []
       },
       "compat": [
-        "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=false}; rawOverrides={org.autojs.autojs6=false})",
+        "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=false}; rawOverrides={com.taobao.idlefish.y=false})",
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:53:39.469   766  2001 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
+        "09-13 14:53:39.469   766  2001 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
       ],
       "rawHashes": {
         "v2-37-legacy-disabled/result.json": "7b0e2c188017412341a8b5523f4de102ede9e0923253774a86323c352cc88829",
@@ -2298,7 +2298,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -2332,7 +2332,7 @@
           "senderMode": "visible",
           "sendImportance": 100,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {
@@ -2355,11 +2355,11 @@
         "errors": []
       },
       "compat": [
-        "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})",
+        "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})",
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:54:32.242   766  1412 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (rr=256890330) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
+        "09-13 14:54:32.242   766  1412 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (rr=256890330) (BAL_ALLOW_VISIBLE_WINDOW [realCaller]) result code=0"
       ],
       "rawHashes": {
         "v2-37-result-enabled/result.json": "21bb9ae13e2152d23bc74a70b22f835db5e73b07853fe52e9cbfcb5aad059207",
@@ -2381,7 +2381,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -2436,7 +2436,7 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:58:15.920   766  2486 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 pkg=org.autojs.sdk37.balfixture cmp=org.autojs.sdk37.balfixture/.TargetActivity} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (BAL_ALLOW_SAW_PERMISSION) result code=0"
+        "09-13 14:58:15.920   766  2486 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 pkg=com.taobao.idlefish.y.sdk37.balfixture cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (BAL_ALLOW_SAW_PERMISSION) result code=0"
       ],
       "rawHashes": {
         "v2-37-script-launch-overlay/result.json": "6188485d802726da41cc9cd9a26304fa658b59b21c3210641b707e4fc4efff7c",
@@ -2458,7 +2458,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -2513,7 +2513,7 @@
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:57:48.534   766  1337 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (org.autojs.autojs6) (BAL_ALLOW_SAW_PERMISSION) result code=0"
+        "09-13 14:57:48.534   766  1337 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10259 (com.taobao.idlefish.y) (BAL_ALLOW_SAW_PERMISSION) result code=0"
       ],
       "rawHashes": {
         "v2-37-script-start-overlay/result.json": "785f9ef55bd0d323102e8c8d627f2c77f354d58a12f92d53f390b71c17b211b0",
@@ -2535,7 +2535,7 @@
           "am",
           "start",
           "-n",
-          "org.autojs.autojs6/org.autojs.autojs.compat.ActivityLaunchCompatibilityProbeActivity",
+          "com.taobao.idlefish.y/com.taobao.idlefish.y.compat.ActivityLaunchCompatibilityProbeActivity",
           "-f",
           "0x18000000",
           "--es",
@@ -2571,7 +2571,7 @@
           "senderMode": "visible",
           "sendImportance": 400,
           "windowFocusAtSend": false,
-          "creatorPackage": "org.autojs.sdk37.balfixture",
+          "creatorPackage": "com.taobao.idlefish.y.sdk37.balfixture",
           "creatorUid": 10251,
           "creatorTarget": 37,
           "senderOptions": {
@@ -2586,12 +2586,12 @@
         "errors": []
       },
       "compat": [
-        "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})",
+        "ChangeId(405995292; name=COVER_INTENT_SENDER; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})",
         "ChangeId(230590090; name=ASM_RESTRICTIONS; enableSinceTargetSdk=37; overridable)"
       ],
       "platformEvents": [
-        "09-13 14:54:58.516   766  1412 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: org.autojs.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: LAST_ACTIVITY; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: org.autojs.autojs6; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 11175; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: LAST_ACTIVITY; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{7ee98d4 org.autojs.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{1b43e3d 11175:org.autojs.autojs6/u0a259}; realInVisibleTask: false; balAllowedByPiSender: BSP.ALLOW_BAL; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE; balDontBringExistingBackgroundTaskStackToFg: true]",
-        "09-13 14:54:58.646   766  1412 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=org.autojs.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (org.autojs.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=102"
+        "09-13 14:54:58.516   766  1412 E ActivityTaskManager: Background activity launch blocked! goo.gle/android-bal [callingPackage: com.taobao.idlefish.y.sdk37.balfixture; callingPackageTargetSdk: 37; callingUid: 10251; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasVisibleNotPinnedActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: LAST_ACTIVITY; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras) }; callerApp: null; balAllowedByPiCreator: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_DENIED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: com.taobao.idlefish.y; realCallingPackageTargetSdk: 37; realCallingUid: 10259; realCallingPid: 11175; realCallingUidHasVisibleActivity: false; realCallingUidHasVisibleNotPinnedActivity: false; realCallingUidHasNonAppVisibleWindow: false; realCallingUidProcState: LAST_ACTIVITY; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: PendingIntentRecord{7ee98d4 com.taobao.idlefish.y.sdk37.balfixture startActivity}; realCallerApp: ProcessRecord{1b43e3d 11175:com.taobao.idlefish.y/u0a259}; realInVisibleTask: false; balAllowedByPiSender: BSP.ALLOW_BAL; resultIfPiSenderAllowsBal: BAL_BLOCK; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE; balDontBringExistingBackgroundTaskStackToFg: true]",
+        "09-13 14:54:58.646   766  1412 I ActivityTaskManager: START u0 {dat=sdk37-bal://fixture/... xflg=0x4 cmp=com.taobao.idlefish.y.sdk37.balfixture/.TargetActivity (has extras)} with LAUNCH_MULTIPLE from uid 10251 (com.taobao.idlefish.y.sdk37.balfixture) (realCallingUid=10259) (BAL_BLOCK) result code=102"
       ],
       "rawHashes": {
         "v2-37-sender-background-enabled/result.json": "23f8f3d7b3f2693abc1c34abaf3bcfb91b65444a5a3dc792a12263762e53308c",
@@ -2601,13 +2601,13 @@
     }
   ],
   "actualPicker": {
-    "package": "io.github.supermonster003.autojs6.plugin.screencolorpicker",
+    "package": "io.github.supermonster003.idlefish6.plugin.screencolorpicker",
     "versionCode": 12,
     "targetSdk": 36,
     "apkSha256": "c55dd575cd331e24bd5a57326314bc4e133bc414501ddf0bd80d821532f55444",
     "foregroundInstallSession": 2123417489,
     "confirmedInstalledAt": "2026-09-13 15:01:07",
-    "installerPackage": "org.autojs.autojs6",
+    "installerPackage": "com.taobao.idlefish.y",
     "realDrawerReachedPermissionDialog": true,
     "permissionDialogCancelled": true,
     "fullScreenCaptureVerified": false,

@@ -13,7 +13,7 @@ function run(script, args = [], cwd = PROJECT_ROOT) {
   if (result.status !== 0) process.exit(result.status || 1);
 }
 if (!check) {
-  for (const script of ["generate-autojs6-indices-from-dts", "generate-autojs6-indices", "generate-dts"]) {
+  for (const script of ["generate-idlefish6-indices-from-dts", "generate-idlefish6-indices", "generate-dts"]) {
     run(`tools/ace-completion/${script}.mjs`);
   }
   run("tools/ace-lsp/generate-declarations.mjs", [
@@ -22,7 +22,7 @@ if (!check) {
     "--typescript", TYPESCRIPT_RUNTIME,
   ], EDITOR_PROJECT_ROOT);
 }
-for (const script of ["verify-autojs6-api-model", "verify-autojs6-indices", "verify-autojs6-dts", "verify-autojs6-pro-only"]) {
+for (const script of ["verify-idlefish6-api-model", "verify-idlefish6-indices", "verify-idlefish6-dts", "verify-idlefish6-pro-only"]) {
   run(`tools/ace-completion/${script}.mjs`);
 }
 run("tools/ace-lsp/verify-api-coverage.mjs", [], EDITOR_PROJECT_ROOT);

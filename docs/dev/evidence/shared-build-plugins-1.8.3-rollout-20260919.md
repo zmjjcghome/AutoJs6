@@ -1,6 +1,6 @@
 # Shared build plugins 1.8.3 publication and consumer rollout
 
-Date: 2026-09-19. Both shared plugin IDs are pinned to 1.8.3 in AutoJs6 and all
+Date: 2026-09-19. Both shared plugin IDs are pinned to 1.8.3 in Idlefish6 and all
 44 sibling Android plugin repositories. Consumer commits are local; this work
 published the shared Gradle plugin release only.
 
@@ -11,9 +11,9 @@ JVM test assemblies from APK verification) and `65501e1` (SDK XML v4 support
 while preserving AGP/AAPT2 identity). The annotated `v1.8.3` tag points at the
 latter commit.
 
-- [Publication workflow](https://github.com/SuperMonster003/AutoJs6-Gradle-Platform-Versions/actions/runs/35413646734): succeeded for Maven Central and Gradle Plugin Portal.
-- [CI workflow](https://github.com/SuperMonster003/AutoJs6-Gradle-Platform-Versions/actions/runs/35413646141): succeeded.
-- [GitHub release](https://github.com/SuperMonster003/AutoJs6-Gradle-Platform-Versions/releases/tag/v1.8.3): published.
+- [Publication workflow](https://github.com/SuperMonster003/Idlefish6-Gradle-Platform-Versions/actions/runs/35413646734): succeeded for Maven Central and Gradle Plugin Portal.
+- [CI workflow](https://github.com/SuperMonster003/Idlefish6-Gradle-Platform-Versions/actions/runs/35413646141): succeeded.
+- [GitHub release](https://github.com/SuperMonster003/Idlefish6-Gradle-Platform-Versions/releases/tag/v1.8.3): published.
 - Both public repositories returned HTTP 200 for the implementation POM/JAR and both plugin marker POMs. Exact URLs and checksums are in the adjacent JSON receipt.
 - The implementation JAR SHA-256 in both repositories is `d2498690b3e163ffae1f7aebc31d4749935d75c142b2324f2878ac79fd6e4e71`.
 - A fresh independent consumer using only public repositories and `--refresh-dependencies` built a real APK with resources, assembled JVM tests and passed 16 KB native alignment verification.
@@ -34,7 +34,7 @@ temporary command-line metadata, as prescribed by repository build guidance:
 -Didea.version=2026.2.3
 -Didea.vendor.name=JetBrains
 -Dandroid.studio.latest.known.compatible.agp.version=9.1.0
--Pautojs.gradle.build.number.auto.increment.enabled=false
+-Pidlefish.gradle.build.number.auto.increment.enabled=false
 ```
 
 These flags do not change the installed JDK, which remained 21.0.1. Each plugin
@@ -49,7 +49,7 @@ assembly retained native page alignment verification.
 The [verification init script](verify-platform-1.8.3.init.gradle) is retained
 beside this report. From each plugin repository, the Gradle invocation was
 `./gradlew.bat --no-daemon --max-workers=2 --console=plain --init-script
-<AutoJs6>/docs/dev/evidence/verify-platform-1.8.3.init.gradle
+<Idlefish6>/docs/dev/evidence/verify-platform-1.8.3.init.gradle
 verifyPlatformRollout`, together with the flags above and `JAVA_HOME` pointing
 at JDK 21. The DEX Compiler recheck additionally loaded its existing
 `scripts/r4-d8-upgrade/check-boot-classpath.init.gradle` regression script.
@@ -91,50 +91,50 @@ App JVM totals: 3590 discovered, 8 skipped, 0 failures, 0 errors.
 
 | Plugin repository | Upgrade commit | Upgrade build | App JVM tests | Skipped | Variant |
 | --- | --- | ---: | ---: | ---: | --- |
-| AutoJs6-Plugin-Accessibility-Compat | `f5ad173972` | 19 | 33 | 0 | Debug |
-| AutoJs6-Plugin-Ace-Editor | `903d626b01` | 103 | 169 | 0 | Debug |
-| AutoJs6-Plugin-Angus-Mail | `8f02dbdce6` | 21 | 31 | 0 | Debug |
-| AutoJs6-Plugin-APK-Builder-Template | `ff2250e456` | 45 | 38 | 0 | Debug |
-| AutoJs6-Plugin-APK-Inspector | `504bff9b0c` | 40 | 227 | 0 | Debug |
-| AutoJs6-Plugin-Archive-Manager | `4b0bf9dadf` | 108 | 233 | 8 | Debug |
-| AutoJs6-Plugin-Bun-Runtime | `b0e1a41752` | 115 | 59 | 0 | Debug |
-| AutoJs6-Plugin-DEX-Compiler | `82bd137429` | 46 | 90 | 0 | Debug |
-| AutoJs6-Plugin-File-Inspector | `f04fb8d1c4` | 18 | 61 | 0 | Debug |
-| AutoJs6-Plugin-HTML-Previewer | `85af267e23` | 24 | 70 | 0 | Debug |
-| AutoJs6-Plugin-Image-Quantization | `e514280641` | 25 | 4 | 0 | Debug |
-| AutoJs6-Plugin-Image-Tools | `3aa918e18c` | 15 | 101 | 0 | Debug |
-| AutoJs6-Plugin-Image-Viewer | `ee1b0ff003` | 14 | 53 | 0 | Debug |
-| AutoJs6-Plugin-ImGui | `5d84b5fa05` | 16 | 30 | 0 | Debug |
-| AutoJs6-Plugin-Java-Runtime | `d75c940b46` | 59 | 167 | 0 | Debug |
-| AutoJs6-Plugin-Kotlin-Runtime | `98c7b31657` | 29 | 154 | 0 | Debug |
-| AutoJs6-Plugin-Lua-Runtime | `a86dce7929` | 78 | 62 | 0 | ProviderDebug |
-| AutoJs6-Plugin-Markdown-Previewer | `973e0d6ff1` | 20 | 66 | 0 | Debug |
-| AutoJs6-Plugin-MCP-Server | `eb04106d96` | 67 | 235 | 0 | Debug |
-| AutoJs6-Plugin-MediaInfo | `b9b8596b28` | 52 | 29 | 0 | Debug |
-| AutoJs6-Plugin-MLKit-Barcode | `54ceceadc1` | 18 | 16 | 0 | Debug |
-| AutoJs6-Plugin-MLKit-OCR | `c95741d683` | 17 | 16 | 0 | Debug |
-| AutoJs6-Plugin-NodeJs-Runtime | `d9a27bff99` | 220 | 96 | 0 | Debug |
-| AutoJs6-Plugin-Offline-Docs | `ba149c354d` | 45 | 2 | 0 | Debug |
-| AutoJs6-Plugin-OpenCC | `3394b56aac` | 104 | 18 | 0 | Debug |
-| AutoJs6-Plugin-OpenCV | `35976c1cbd` | 23 | 10 | 0 | Debug |
-| AutoJs6-Plugin-Paddle-OCR-PP-OCRv3 | `70c3734770` | 23 | 16 | 0 | Debug |
-| AutoJs6-Plugin-Paddle-OCR-PP-OCRv4 | `0b33f1650a` | 23 | 16 | 0 | MobileDebug |
-| AutoJs6-Plugin-Paddle-OCR-PP-OCRv5 | `1a014152eb` | 25 | 16 | 0 | MobileDebug |
-| AutoJs6-Plugin-Paddle-OCR-PP-OCRv6 | `8073181aae` | 27 | 16 | 0 | SmallDebug |
-| AutoJs6-Plugin-Pinyin | `1989f3d204` | 19 | 13 | 0 | Debug |
-| AutoJs6-Plugin-Pinyin4j | `3f4753917f` | 26 | 17 | 0 | Debug |
-| AutoJs6-Plugin-Python-Runtime | `cd7faa4d14` | 111 | 56 | 0 | Debug |
-| AutoJs6-Plugin-QuickJS-Runtime | `c60d62124e` | 15 | 8 | 0 | Debug |
-| AutoJs6-Plugin-R8-Compiler | `888a945c52` | 21 | 56 | 0 | Debug |
-| AutoJs6-Plugin-Rapid-OCR-PP-OCRv3 | `cda5e5032d` | 26 | 16 | 0 | Debug |
-| AutoJs6-Plugin-Rapid-OCR-PP-OCRv6 | `ccdd3731e6` | 28 | 16 | 0 | Debug |
-| AutoJs6-Plugin-Readium-EPUB-Reader | `de0981655b` | 17 | 85 | 0 | Debug |
-| AutoJs6-Plugin-Screen-Color-Picker | `cfe757fd9e` | 16 | 42 | 0 | Debug |
-| AutoJs6-Plugin-Three-Ember-Player | `3eb743a6de` | 28 | 138 | 0 | Debug |
-| AutoJs6-Plugin-Three-Stone-AI | `4654e9759d` | 192 | 359 | 0 | Debug |
-| AutoJs6-Plugin-Three-Terra-Player | `34d2ae9449` | 38 | 104 | 0 | Debug |
-| AutoJs6-Plugin-TypeScript-Engine | `5d6f172936` | 82 | 534 | 0 | Debug |
-| AutoJs6-Plugin-Yolo-NCNN | `6e7ef6d34b` | 39 | 12 | 0 | Debug |
+| Idlefish6-Plugin-Accessibility-Compat | `f5ad173972` | 19 | 33 | 0 | Debug |
+| Idlefish6-Plugin-Ace-Editor | `903d626b01` | 103 | 169 | 0 | Debug |
+| Idlefish6-Plugin-Angus-Mail | `8f02dbdce6` | 21 | 31 | 0 | Debug |
+| Idlefish6-Plugin-APK-Builder-Template | `ff2250e456` | 45 | 38 | 0 | Debug |
+| Idlefish6-Plugin-APK-Inspector | `504bff9b0c` | 40 | 227 | 0 | Debug |
+| Idlefish6-Plugin-Archive-Manager | `4b0bf9dadf` | 108 | 233 | 8 | Debug |
+| Idlefish6-Plugin-Bun-Runtime | `b0e1a41752` | 115 | 59 | 0 | Debug |
+| Idlefish6-Plugin-DEX-Compiler | `82bd137429` | 46 | 90 | 0 | Debug |
+| Idlefish6-Plugin-File-Inspector | `f04fb8d1c4` | 18 | 61 | 0 | Debug |
+| Idlefish6-Plugin-HTML-Previewer | `85af267e23` | 24 | 70 | 0 | Debug |
+| Idlefish6-Plugin-Image-Quantization | `e514280641` | 25 | 4 | 0 | Debug |
+| Idlefish6-Plugin-Image-Tools | `3aa918e18c` | 15 | 101 | 0 | Debug |
+| Idlefish6-Plugin-Image-Viewer | `ee1b0ff003` | 14 | 53 | 0 | Debug |
+| Idlefish6-Plugin-ImGui | `5d84b5fa05` | 16 | 30 | 0 | Debug |
+| Idlefish6-Plugin-Java-Runtime | `d75c940b46` | 59 | 167 | 0 | Debug |
+| Idlefish6-Plugin-Kotlin-Runtime | `98c7b31657` | 29 | 154 | 0 | Debug |
+| Idlefish6-Plugin-Lua-Runtime | `a86dce7929` | 78 | 62 | 0 | ProviderDebug |
+| Idlefish6-Plugin-Markdown-Previewer | `973e0d6ff1` | 20 | 66 | 0 | Debug |
+| Idlefish6-Plugin-MCP-Server | `eb04106d96` | 67 | 235 | 0 | Debug |
+| Idlefish6-Plugin-MediaInfo | `b9b8596b28` | 52 | 29 | 0 | Debug |
+| Idlefish6-Plugin-MLKit-Barcode | `54ceceadc1` | 18 | 16 | 0 | Debug |
+| Idlefish6-Plugin-MLKit-OCR | `c95741d683` | 17 | 16 | 0 | Debug |
+| Idlefish6-Plugin-NodeJs-Runtime | `d9a27bff99` | 220 | 96 | 0 | Debug |
+| Idlefish6-Plugin-Offline-Docs | `ba149c354d` | 45 | 2 | 0 | Debug |
+| Idlefish6-Plugin-OpenCC | `3394b56aac` | 104 | 18 | 0 | Debug |
+| Idlefish6-Plugin-OpenCV | `35976c1cbd` | 23 | 10 | 0 | Debug |
+| Idlefish6-Plugin-Paddle-OCR-PP-OCRv3 | `70c3734770` | 23 | 16 | 0 | Debug |
+| Idlefish6-Plugin-Paddle-OCR-PP-OCRv4 | `0b33f1650a` | 23 | 16 | 0 | MobileDebug |
+| Idlefish6-Plugin-Paddle-OCR-PP-OCRv5 | `1a014152eb` | 25 | 16 | 0 | MobileDebug |
+| Idlefish6-Plugin-Paddle-OCR-PP-OCRv6 | `8073181aae` | 27 | 16 | 0 | SmallDebug |
+| Idlefish6-Plugin-Pinyin | `1989f3d204` | 19 | 13 | 0 | Debug |
+| Idlefish6-Plugin-Pinyin4j | `3f4753917f` | 26 | 17 | 0 | Debug |
+| Idlefish6-Plugin-Python-Runtime | `cd7faa4d14` | 111 | 56 | 0 | Debug |
+| Idlefish6-Plugin-QuickJS-Runtime | `c60d62124e` | 15 | 8 | 0 | Debug |
+| Idlefish6-Plugin-R8-Compiler | `888a945c52` | 21 | 56 | 0 | Debug |
+| Idlefish6-Plugin-Rapid-OCR-PP-OCRv3 | `cda5e5032d` | 26 | 16 | 0 | Debug |
+| Idlefish6-Plugin-Rapid-OCR-PP-OCRv6 | `ccdd3731e6` | 28 | 16 | 0 | Debug |
+| Idlefish6-Plugin-Readium-EPUB-Reader | `de0981655b` | 17 | 85 | 0 | Debug |
+| Idlefish6-Plugin-Screen-Color-Picker | `cfe757fd9e` | 16 | 42 | 0 | Debug |
+| Idlefish6-Plugin-Three-Ember-Player | `3eb743a6de` | 28 | 138 | 0 | Debug |
+| Idlefish6-Plugin-Three-Stone-AI | `4654e9759d` | 192 | 359 | 0 | Debug |
+| Idlefish6-Plugin-Three-Terra-Player | `34d2ae9449` | 38 | 104 | 0 | Debug |
+| Idlefish6-Plugin-TypeScript-Engine | `5d6f172936` | 82 | 534 | 0 | Debug |
+| Idlefish6-Plugin-Yolo-NCNN | `6e7ef6d34b` | 39 | 12 | 0 | Debug |
 
 ## Evidence boundaries
 

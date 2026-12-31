@@ -8,7 +8,7 @@
  * Returns 0 or an errno value.
  */
 JNIEXPORT jint JNICALL
-Java_org_autojs_autojs_runtime_api_shell_PtyTermios_setPipeLike(JNIEnv *env, jclass clazz, jint fd) {
+Java_com_taobao_idlefish_y_runtime_api_shell_PtyTermios_setPipeLike(JNIEnv *env, jclass clazz, jint fd) {
     (void) env;
     (void) clazz;
     struct termios t;

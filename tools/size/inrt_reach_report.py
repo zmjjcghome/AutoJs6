@@ -8,7 +8,7 @@ A list entry is a package or a top-level class; `!entry` takes a package or clas
 tools/size/inrt-host-ui-cluster.txt).
 
 Referrers fall into three kinds: kept code (outside the list), other listed packages, and the generated ViewBinding
-classes `org.autojs.autojs6.databinding.*` (they follow the layouts, so they are not roots of the reachability, but they
+classes `com.taobao.idlefish.y.databinding.*` (they follow the layouts, so they are not roots of the reachability, but they
 are real references while the layouts stay in main and are reported on their own).
 
 Report sections:
@@ -29,7 +29,7 @@ $JAVA_HOME/bin/jdeps, then `jdeps` on PATH (JDK 21: E:/.java/jdk-21.0.1/bin/jdep
 
 `--assert-no-package-refs PACKAGES` is the gate of the libraries and plugin API stubs the inrt flavor does not include
 (P6.9, tools/size/inrt-excluded-packages.txt): full Java package names, any package; it runs jdeps once more for those
-packages (or reads `--package-deps`, a saved `jdeps -v` output that is not limited to org.autojs) and exits with status 1
+packages (or reads `--package-deps`, a saved `jdeps -v` output that is not limited to com.taobao.idlefish.y) and exits with status 1
 when a compiled class of the variant references a class in one of them or below. release does not minify (D2), so a
 reference to a stub main compiles against with `compileOnly` would only fail at run time.
 
@@ -41,7 +41,7 @@ Kotlin 与 javac 输出目录) 与包名单 (tools/size/inrt-host-only-packages.
 
 名单条目可以是包或顶层类; `!条目` 把包或类从名单内的父包中排除 (P4.1, tools/size/inrt-host-ui-cluster.txt).
 
-引用方分三类: 保留代码 (名单外), 名单内的其他包, 生成的 ViewBinding 类 `org.autojs.autojs6.databinding.*` (随布局走,
+引用方分三类: 保留代码 (名单外), 名单内的其他包, 生成的 ViewBinding 类 `com.taobao.idlefish.y.databinding.*` (随布局走,
 不作为可达性的起点, 但布局还在 main 时是真实引用, 单独列出).
 
 报告: 可达性 (research-03); (b) 每个包单独移走的引用数 (research-06 move_cost); 每组与整份名单的切割 (research-06
@@ -49,7 +49,7 @@ cluster_cut) 以及 (a) 引用方 -> 被引类的明细. `--assert-no-refs 名�
 之外有类引用名单内的类时退出码为 1, 并输出这些引用.
 
 `--assert-no-package-refs 包名单` 是 inrt 风味不包含的库与插件 API 存根的门禁 (P6.9, tools/size/inrt-excluded-packages.txt): 完整的
-Java 包名, 不限于 org.autojs; 脚本为这些包再运行一次 jdeps (或读取 `--package-deps`, 即不限于 org.autojs 的 `jdeps -v` 输出), 变体的
+Java 包名, 不限于 com.taobao.idlefish.y; 脚本为这些包再运行一次 jdeps (或读取 `--package-deps`, 即不限于 com.taobao.idlefish.y 的 `jdeps -v` 输出), 变体的
 编译产物中有类引用这些包或其子包中的类时退出码为 1. release 不开 minify (D2), main 以 `compileOnly` 编译的存根若被引用, 只会在运行时失败.
 """
 from __future__ import annotations
@@ -69,8 +69,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import inrt_gate_hints as hints  # noqa: E402
 
-PREFIX = "org.autojs.autojs."
-BINDING = "org.autojs.autojs6.databinding."
+PREFIX = "com.taobao.idlefish.y."
+BINDING = "com.taobao.idlefish.y.databinding."
 KIB = 1024.0
 EDGE = re.compile(r"\s+(\S+)\s+->\s+(\S+)")
 
@@ -139,7 +139,7 @@ def find_jdeps(explicit):
 
 
 def run_jdeps(jdeps, dirs):
-    command = [jdeps, "-v", "-e", r"org\.autojs\..*", *[str(d) for d in dirs]]
+    command = [jdeps, "-v", "-e", r"org\.idlefish\..*", *[str(d) for d in dirs]]
     out = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if out.returncode != 0 and not out.stdout:
         raise SystemExit("jdeps failed (%d): %s" % (out.returncode, out.stderr.strip()[-500:]))
@@ -305,7 +305,7 @@ def build_report(model, source):
         if group not in groups:
             groups.append(group)
     report = {
-        "schema": "autojs.inrt-reach-report/v1",
+        "schema": "idlefish.inrt-reach-report/v1",
         "generatedAt": datetime.datetime.now().isoformat(timespec="seconds"),
         "source": source,
         "groups": {g: [p for p, pg in model.packages if pg == g] for g in groups},
@@ -323,7 +323,7 @@ def render(report):
     lines = ["# inrt 宿主专用包可达性报告", "", "生成时间: %s; 来源: %s" % (report["generatedAt"], report["source"] or "-"), "",
              "名单分组: " + "; ".join("%s %d 个包" % (g, len(ps)) for g, ps in report["groups"].items()) + ". "
              "按顶层类统计, 类字节为 .class 文件大小 (只作比例). 引用方分 保留 (名单外), 名单内其他包, ViewBinding "
-             "(`org.autojs.autojs6.databinding.*`, 不作为可达性起点) 三类.", "",
+             "(`com.taobao.idlefish.y.databinding.*`, 不作为可达性起点) 三类.", "",
              "## 可达性 (research-03 口径)", "",
              "- 顶层类 %d 个, 类字节 %.0f KiB; 名单内 %d 个, %.0f KiB (%.1f%%)" % (
                  reach["classes"], reach["bytes"] / KIB, reach["listedClasses"], reach["listedBytes"] / KIB, pct),
@@ -374,7 +374,7 @@ def main(argv=None):
     parser.add_argument("--allow-databinding", action="store_true", help="the gate ignores ViewBinding referrers")
     parser.add_argument("--assert-no-package-refs", metavar="PACKAGES",
                         help="exit 1 when a class of the variant references a class of these full Java packages (P6.9)")
-    parser.add_argument("--package-deps", help="a saved `jdeps -v` output for --assert-no-package-refs (not limited to org.autojs)")
+    parser.add_argument("--package-deps", help="a saved `jdeps -v` output for --assert-no-package-refs (not limited to com.taobao.idlefish.y)")
     args = parser.parse_args(argv)
 
     dirs = [Path(d) for d in args.classes] if args.classes else class_dirs(args.build, args.variant)

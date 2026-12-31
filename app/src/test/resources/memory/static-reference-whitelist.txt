@@ -1,6 +1,6 @@
 # Static reference guard whitelist (docs/memory/ROADMAP.md T7 / T8, P4.3; docs/memory-phase2/ROADMAP.md T7, P4.1)
 #
-# Read by app/src/test/java/org/autojs/autojs/memory/StaticReferenceGuardTest.kt (part of :app:testAppDebugUnitTest).
+# Read by app/src/test/java/com/taobao/idlefish/y/memory/StaticReferenceGuardTest.kt (part of :app:testAppDebugUnitTest).
 # Every process-level reference the guard finds in app/src/main/java and app/src/app/java needs a line here with a reason:
 #   field   a Java static field or a Kotlin object / companion object / top-level property whose type mentions
 #           ScriptRuntime, ScriptEngine, a Rhino Scriptable or Context, Activity, View, Fragment, Dialog, an Android
@@ -12,7 +12,7 @@
 #   manual  an appendix B.1 entry the text scan does not report (instance fields of process singletons, event buses);
 #           written by hand, the test only checks that the file still declares the name
 #
-# Columns: kind | path under org/autojs/autojs/ | name | detail | reason | note. The first four columns of field and
+# Columns: kind | path under com/taobao/idlefish/y/ | name | detail | reason | note. The first four columns of field and
 # call lines are generated. After adding, removing or retyping such a reference run
 #     py -3.12 -I tools/memory/static_audit.py --guard
 # It keeps the reason and note of every existing key, drops keys that are gone and adds new keys with the reason TODO;

@@ -6,24 +6,24 @@ Usage:
       [--host-apk APK [--uninstall-first]] [--samples DIR] [--large DIR] [--only NAME,...]
       [--ace-repo DIR --ace-ref REF] [--out DIR] [--timeout SEC] [--keep]
 
-  --host-apk APK      install this AutoJs6 APK first (adb install -r -d). Works with release builds: the driver, the
-                      samples and the results go to /sdcard/autojs6-p33, all-files access is granted with appops.
-  --uninstall-first   uninstall AutoJs6 before installing (emulators only; needed when the signature differs).
+  --host-apk APK      install this Idlefish6 APK first (adb install -r -d). Works with release builds: the driver, the
+                      samples and the results go to /sdcard/idlefish6-p33, all-files access is granted with appops.
+  --uninstall-first   uninstall Idlefish6 before installing (emulators only; needed when the signature differs).
   --samples DIR       small samples (default tools/feedback-680/p33-samples, made by p33_format_samples.py).
   --large DIR         large samples made by p33_format_samples.py --large-out DIR (optional).
   --only LIST         run only these sample file names (comma separated).
-  --engine            builtin (default): org.autojs.autojs.script.JsBeautifier, the class the built-in editor uses.
+  --engine            builtin (default): com.taobao.idlefish.y.script.JsBeautifier, the class the built-in editor uses.
                       ace: ace.js, mode-javascript.js and ext-beautify.js taken from --ace-repo at --ace-ref (the
-                      released tag of AutoJs6-Plugin-Ace-Editor), the same call as the plugin's bridge.
+                      released tag of Idlefish6-Plugin-Ace-Editor), the same call as the plugin's bridge.
   --timeout SEC       overall time limit (default 3600).
 
-When AutoJs6 dies during a sample (for example OutOfMemoryError on the formatter thread), the sample is recorded as
-"crash" with the first lines of the crash log and the runner starts AutoJs6 again with the remaining samples. The full
+When Idlefish6 dies during a sample (for example OutOfMemoryError on the formatter thread), the sample is recorded as
+"crash" with the first lines of the crash log and the runner starts Idlefish6 again with the remaining samples. The full
 result file and the formatted outputs of the small samples go to DIR/<label>-<engine>/. Nothing on the screen is tapped.
 
 zh-CN: feedback-680 P33 设备脚本: 用内置编辑器的格式化器 (JsBeautifier) 或 Ace 编辑器插件的格式化器 (WebView 里的
-ace/ext/beautify) 格式化 P33 样本, 每个样本输出一行. 支持 release 构建 (脚本, 样本与结果放在 /sdcard/autojs6-p33, 用
-appops 授予所有文件访问权限). 某个样本让 AutoJs6 崩溃时记为 crash 并附崩溃日志开头, 然后用剩下的样本重新启动. 不点击屏幕.
+ace/ext/beautify) 格式化 P33 样本, 每个样本输出一行. 支持 release 构建 (脚本, 样本与结果放在 /sdcard/idlefish6-p33, 用
+appops 授予所有文件访问权限). 某个样本让 Idlefish6 崩溃时记为 crash 并附崩溃日志开头, 然后用剩下的样本重新启动. 不点击屏幕.
 """
 import argparse
 import subprocess
@@ -32,10 +32,10 @@ import tempfile
 import time
 from pathlib import Path
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 HERE = Path(__file__).resolve().parent
-REMOTE = '/sdcard/autojs6-p33'
+REMOTE = '/sdcard/idlefish6-p33'
 DRIVERS = {
     'builtin': ('p33-format-builtin.js', 'builtin-result.txt', 'builtin-progress.txt', 'out-builtin'),
     'ace': ('p33-format-ace.js', 'ace-result.txt', 'ace-progress.txt', 'out-ace'),
@@ -115,7 +115,7 @@ def stage_ace(repo, ref, target):
         data = subprocess.run(['git', '-C', str(repo), 'show', f'{ref}:{ACE_DIR}/{name}'],
                               capture_output=True, check=True).stdout
         (target / name).write_bytes(data)
-    (target / 'VERSION.txt').write_text(f'AutoJs6-Plugin-Ace-Editor {ref} ({commit}), ace-builds 1.44.0\n',
+    (target / 'VERSION.txt').write_text(f'Idlefish6-Plugin-Ace-Editor {ref} ({commit}), ace-builds 1.44.0\n',
                                         encoding='utf-8')
     return commit
 
@@ -130,7 +130,7 @@ def main():
     ap.add_argument('--samples', default=str(HERE / 'p33-samples'))
     ap.add_argument('--large')
     ap.add_argument('--only')
-    ap.add_argument('--ace-repo', default='D:/idea-projects/AutoJs6-Plugin-Ace-Editor')
+    ap.add_argument('--ace-repo', default='D:/idea-projects/Idlefish6-Plugin-Ace-Editor')
     ap.add_argument('--ace-ref', default='v2.50.0')
     ap.add_argument('--out', default='.')
     ap.add_argument('--timeout', type=int, default=3600)
@@ -208,7 +208,7 @@ def main():
                         crashes['?'] = summary
                     break
             if '?' in crashes:
-                print(f"AutoJs6 died before the driver started: {crashes['?']}")
+                print(f"Idlefish6 died before the driver started: {crashes['?']}")
                 break
 
         local = Path(args.out) / f'{args.label}-{args.engine}'

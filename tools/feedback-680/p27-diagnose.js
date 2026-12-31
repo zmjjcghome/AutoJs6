@@ -1,17 +1,17 @@
 /**
- * AutoJs6 OpenCV 运行库诊断脚本 (feedback-680 P27.1).
+ * Idlefish6 OpenCV 运行库诊断脚本 (feedback-680 P27.1).
  *
- * 适用: AutoJs6 6.8.0 及以后, 手机与模拟器都可以运行.
- * 读取: 设备与进程的 ABI, 指令转译相关的系统属性, AutoJs6 与 OpenCV 插件的原生库目录,
+ * 适用: Idlefish6 6.8.0 及以后, 手机与模拟器都可以运行.
+ * 读取: 设备与进程的 ABI, 指令转译相关的系统属性, Idlefish6 与 OpenCV 插件的原生库目录,
  *       以及 images.initOpenCvIfNeeded() 的结果与完整异常链.
  * 不读取: 设备序列号, IMEI, Android ID 之类的设备标识, 账号, 已安装应用列表.
- * 用法: 在 AutoJs6 里新建一个脚本, 粘贴本文件的全部内容并运行.
+ * 用法: 在 Idlefish6 里新建一个脚本, 粘贴本文件的全部内容并运行.
  *       结果写到脚本所在目录的 p27-diagnose-result.txt (写不了时改写到其他位置), 控制台会给出路径.
  *       把这个文件 (或控制台里的全部输出) 发回群里即可.
  */
 (function () {
     var SCRIPT_VERSION = '2026-11-26';
-    var OPENCV_PACKAGE = 'io.github.supermonster003.autojs6.plugin.opencv';
+    var OPENCV_PACKAGE = 'io.github.supermonster003.idlefish6.plugin.opencv';
     var OPENCV_LIBRARY = 'libopencv_java4.so';
     var CXX_LIBRARY = 'libc++_shared.so';
     var RESULT_NAME = 'p27-diagnose-result.txt';
@@ -213,14 +213,14 @@
 
     var Build = android.os.Build;
 
-    lines.push('AutoJs6 OpenCV runtime diagnosis (feedback-680 P27.1), script ' + SCRIPT_VERSION);
+    lines.push('Idlefish6 OpenCV runtime diagnosis (feedback-680 P27.1), script ' + SCRIPT_VERSION);
     add('time', safe(function () {
         return new java.text.SimpleDateFormat('yyyy-MM-dd HH:mm', java.util.Locale.ROOT).format(new java.util.Date());
     }));
     add('android', safe(function () {
         return Build.VERSION.RELEASE + ' (API ' + Build.VERSION.SDK_INT + ')';
     }));
-    add('autojs6', safe(function () {
+    add('idlefish6', safe(function () {
         var info = packageInfo(context.getPackageName());
         return info.versionName + ' (' + info.versionCode + ')';
     }));
@@ -253,7 +253,7 @@
         return VMRuntime.getMethod('getCurrentInstructionSet').invoke(null);
     }));
     add('plugin center ABI order', safe(function () {
-        var utils = org.autojs.autojs.util.AndroidUtils;
+        var utils = com.taobao.idlefish.y.util.AndroidUtils;
         try {
             // 6.8.1+: process ABI first (feedback-680 P27, Q161).
             return utils.getProcessPreferredAbiList() + ' (process ABI first)';
@@ -263,7 +263,7 @@
         }
     }));
 
-    section('autojs6');
+    section('idlefish6');
     add('nativeLibraryDir', safe(function () { return context.getApplicationInfo().nativeLibraryDir; }));
     add('nativeLibraryDir instruction set', safe(function () {
         return instructionSetOf(context.getApplicationInfo().nativeLibraryDir);

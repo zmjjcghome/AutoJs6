@@ -3,11 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
-const host=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),bun=path.resolve(host,'../AutoJs6-Plugin-Bun-Runtime'),node=path.resolve(host,'../AutoJs6-Plugin-NodeJs-Runtime');
+const host=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),bun=path.resolve(host,'../Idlefish6-Plugin-Bun-Runtime'),node=path.resolve(host,'../Idlefish6-Plugin-NodeJs-Runtime');
 execFileSync(process.execPath,[path.join(bun,'tools/host-client/sync-automation.mjs'),'--check','--node-root',node],{stdio:'inherit'});
-const sdk=await import(pathToFileURL(path.join(bun,'app/src/main/assets/autojs6/host-client.mjs')));
-const source=fs.readFileSync(path.join(host,'app/src/main/java/org/autojs/autojs/engine/BunAutomationBridge.kt'),'utf8');
-const protocol=fs.readFileSync(path.join(host,'app/src/main/java/org/autojs/autojs/engine/NodeBridgeProtocol.kt'),'utf8');
+const sdk=await import(pathToFileURL(path.join(bun,'app/src/main/assets/idlefish6/host-client.mjs')));
+const source=fs.readFileSync(path.join(host,'app/src/main/java/com/taobao/idlefish/y/engine/BunAutomationBridge.kt'),'utf8');
+const protocol=fs.readFileSync(path.join(host,'app/src/main/java/com/taobao/idlefish/y/engine/NodeBridgeProtocol.kt'),'utf8');
 for(const [cap,key,module] of [['app.control','APP_CONTROL','app'],['accessibility.control','ACCESSIBILITY_CONTROL','accessibility'],['clipboard.control','CLIPBOARD_CONTROL','clipboard']]){
  const names=text=>[...text.matchAll(/"([A-Za-z]+)"/g)].map(x=>x[1]).sort();
  const actual=names(source.match(new RegExp(`Grants\\.${key} to setOf\\(([^)]*)\\)`))[1]);

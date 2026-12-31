@@ -2,7 +2,7 @@
 
 - 状态: 设计已确认 (2026-10-24, 子会话 augment-p4-3): Q100-Q103 维护者 2026-10-24 均选推荐项 (1), 按此实施.
 - 对应: roadmap P4.3, T11 (插件提供 JS 模块源), 附录 C Q5 / Q6 (已拍板迁出), P3.7 设计 `P3-7-require-design.md` (f) 节, P5.2 (删除 `assets/modules` 中的库与垫片).
-- 两个仓库: 新建 `AutoJs6-Plugin-Bundled-Libraries` (本地提交, 不建远端), 宿主 `AutoJs6`.
+- 两个仓库: 新建 `Idlefish6-Plugin-Bundled-Libraries` (本地提交, 不建远端), 宿主 `Idlefish6`.
 
 ## 0. 现状
 
@@ -24,7 +24,7 @@
 
 ## (a) 插件清单 `scriptModules`
 
-插件在 APK 的 `assets/script-modules.json` 声明, AndroidManifest 的 application 级 `<meta-data android:name="org.autojs.plugin.scriptModules.CATALOG" android:value="script-modules.json" />` 指向它. 宿主经 `PackageManager` 读 meta-data, 经 `createPackageContext(pkg, 0).assets` 读清单 (Q101), 两者都不启动插件进程.
+插件在 APK 的 `assets/script-modules.json` 声明, AndroidManifest 的 application 级 `<meta-data android:name="com.taobao.idlefish.y.plugin.scriptModules.CATALOG" android:value="script-modules.json" />` 指向它. 宿主经 `PackageManager` 读 meta-data, 经 `createPackageContext(pkg, 0).assets` 读清单 (Q101), 两者都不启动插件进程.
 
 ```json
 {
@@ -66,11 +66,11 @@
 
 - `ScriptModulePluginCatalog` (纯 Kotlin, JVM 可测): 解析 `script-modules.json`, 把 id 规范化为路径并查找拥有它的库. 解析失败的清单视为插件不可用 (诊断写 logcat), 不抛给脚本.
 - `ScriptModulePlugins` (进程级状态):
-  - 只认官方插件包 `io.github.supermonster003.autojs6.plugin.bundled.libraries` (插件中心 id `bundled.libraries`, engine `script-modules`), 授权按插件中心 (`PluginTrustManager.isAuthorized`).
+  - 只认官方插件包 `io.github.supermonster003.idlefish6.plugin.bundled.libraries` (插件中心 id `bundled.libraries`, engine `script-modules`), 授权按插件中心 (`PluginTrustManager.isAuthorized`).
   - 快照: (versionCode, lastUpdateTime, 插件级启用, 已启用的库集合, 清单). 由 `PackageManager` 与插件中心的 `PluginEnableStore` 得出, 不绑定服务, 不唤醒插件进程.
   - 失效: 首次使用时注册一次进程级 `PACKAGE_ADDED / REMOVED / REPLACED / CHANGED` 接收器 (按包名过滤) 与 `PluginStateChangeRegistry` 监听, 收到即作废快照; 下一次查询重建. 没有变化时查询是一次内存读取, 不做 IPC.
   - 文件: 首次需要某文件时经插件的 `AssetManager` 读入, 编译结果按 (包, versionCode, lastUpdateTime, 路径, 编译配置) 进程级软引用缓存, 与 `ProcessWideAssetModuleScriptProvider` 同法. 插件更新 (versionCode 或 lastUpdateTime 变化) 时旧键自然失配, 快照作废时一并清空.
-- 单库启用状态 (Q100 推荐项): 插件为每个库声明一个 `activity-alias` (目标为插件的 NoDisplay WakeActivity, action `org.autojs.plugin.SCRIPT_MODULE_LIBRARY`, meta-data `org.autojs.plugin.scriptModules.LIBRARY` = 库 id), 设置页的开关用 `setComponentEnabledSetting(..., DONT_KILL_APP)` 切换它; 宿主一次 `queryIntentActivities` 得到已启用的库. 开关会触发 `PACKAGE_CHANGED`, 宿主快照随之作废.
+- 单库启用状态 (Q100 推荐项): 插件为每个库声明一个 `activity-alias` (目标为插件的 NoDisplay WakeActivity, action `com.taobao.idlefish.y.plugin.SCRIPT_MODULE_LIBRARY`, meta-data `com.taobao.idlefish.y.plugin.scriptModules.LIBRARY` = 库 id), 设置页的开关用 `setComponentEnabledSetting(..., DONT_KILL_APP)` 切换它; 宿主一次 `queryIntentActivities` 得到已启用的库. 开关会触发 `PACKAGE_CHANGED`, 宿主快照随之作废.
 - `PluginModuleScriptProvider` (`engine/module/`, 每个引擎一个): 接在引擎 provider 链中, 位于 `ProcessWideAssetModuleScriptProvider` 之后 (本地优先), `SoftCaching(AssetAndUrl)` 之前. 对 id:
   1. 不是相对 id, 规范化后在清单中找到拥有它的库, 插件可用且库已启用: 返回 ModuleScript (URI `file:///android_asset/plugin-modules/bundled.libraries/<路径>`, 只作源名与缓存键; base 同 URI 目录).
   2. 插件未安装 (宿主内置的已知名称表, 见 (c)), 插件已禁用, 或库已禁用, 而 id 是已知名称: 抛安装 / 启用指引的 Error (见 (d)).
@@ -94,13 +94,13 @@
 | 已禁用 (单库: 插件设置页) | Error, 消息: 库 axios 已在插件设置中关闭 | 同左 | 已加载的模块不受影响; 未加载的同左 |
 | 卸载 | 同未安装 (快照随 `PACKAGE_REMOVED` 作废) | 同左 | - |
 
-- 消息 10 种语言 (宿主 `values*/strings_script_module_plugins.xml`, 新文件, 不改 `strings.xml`), ASCII 标点, 经 `ScriptMessages` 风格取资源, 没有 Context 时 (JVM) 用英文回退. 例 (en): `Cannot find module 'axios': it is provided by the official plugin "Bundled Libraries", which is not installed. Install it in AutoJs6 > Plugin Center.` 错误对象带 `code = 'MODULE_NOT_FOUND'` 与 `pluginId = 'bundled.libraries'`, `library = 'axios'`.
+- 消息 10 种语言 (宿主 `values*/strings_script_module_plugins.xml`, 新文件, 不改 `strings.xml`), ASCII 标点, 经 `ScriptMessages` 风格取资源, 没有 Context 时 (JVM) 用英文回退. 例 (en): `Cannot find module 'axios': it is provided by the official plugin "Bundled Libraries", which is not installed. Install it in Idlefish6 > Plugin Center.` 错误对象带 `code = 'MODULE_NOT_FOUND'` 与 `pluginId = 'bundled.libraries'`, `library = 'axios'`.
 - 开关生效时机: 插件中心开关与设置页开关都在下一次 require 未加载的模块时生效 (快照由广播作废, 不必重启脚本); 已在本脚本中加载的模块 (Rhino Require 每个运行时缓存) 到脚本结束前保持, 所以对用到它的脚本实际是 "下次运行生效".
 - getter 的 `by lazy`: 初始化抛出时 Kotlin 的 lazy 不记住结果, 启用插件后同一脚本再次读取会重新加载.
 
 ## (e) 插件仓库
 
-- 包名 `io.github.supermonster003.autojs6.plugin.bundled.libraries`, 插件中心 id `bundled.libraries`, engine (分类) `script-modules`, engineId `bundled-libraries`; 结构照 Offline Docs (只有资源, 无原生库, 无脚本 API 服务): INFO 服务 (`IPluginInfoProvider`, common-plugin-api.aar), WakeActivity, 设置页 (启动器入口, 插件中心 "启动页" 即它), 13 个 activity-alias.
+- 包名 `io.github.supermonster003.idlefish6.plugin.bundled.libraries`, 插件中心 id `bundled.libraries`, engine (分类) `script-modules`, engineId `bundled-libraries`; 结构照 Offline Docs (只有资源, 无原生库, 无脚本 API 服务): INFO 服务 (`IPluginInfoProvider`, common-plugin-api.aar), WakeActivity, 设置页 (启动器入口, 插件中心 "启动页" 即它), 13 个 activity-alias.
 - 设置页: 两节 (库 / Node 兼容垫片), 每个库一行 (名称, 版本, 许可证, 开关, 默认开); 平台 `Switch` 与 `DeviceDefault` 主题, 不引入 Compose / AppCompat.
 - `requiresHostVersion`: 实现 T11 的宿主构建号 (本地提交时的 VERSION_BUILD, 发布前按实际发布的宿主更新).
 - README / CHANGELOG / ROADMAP (ASCII 标点), 第三方许可证随附 (axios / cheerio / dayjs / banana-i18n / pangu / lodash 为 MIT, 垫片与 i18n.js 随宿主 MPL-2.0), `THIRD_PARTY_NOTICES.md` 写来源与版本.

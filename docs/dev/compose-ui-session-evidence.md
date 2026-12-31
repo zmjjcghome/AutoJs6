@@ -61,7 +61,7 @@ the user-facing module feature belongs to P1.3/P3 once the entry is available.
 | API 35 arm64 | Xiaomi Pad 6 Pro 968e9f18: 7/7 host tests with debug plugin; 2/2 counter/dispose + standalone INFO with minified release |
 | Plugin instrumentation | Xiaomi API 35, matching debug APK/test APK: 5/5 activation/discovery/native inventory tests |
 | Docs/icons | 36 generated Markdown artifacts consistent; 2 generated icon assets consistent |
-| Local release | autojs6-plugin-compose-ui-v1.0.0-dd04919c.apk, 1460582 bytes, CRC32 dd04919c; signature, exact native inventory and ELF/zip 16 KB alignment pass |
+| Local release | idlefish6-plugin-compose-ui-v1.0.0-dd04919c.apk, 1460582 bytes, CRC32 dd04919c; signature, exact native inventory and ELF/zip 16 KB alignment pass |
 | DEX boundary | debug 9255392 bytes / 88527 method references; release 1460582 bytes / 28245 references; no host API/shared AndroidX/coroutine definitions bundled |
 
 Device cases cover parent class identity, cache-hit gate rechecks, resource locale/density/night
@@ -83,10 +83,10 @@ test-owned counters and accessibility observations, not a claimed debugger trace
 ## Reproduction and limits
 
 Use the isolated host flag -PcomposeUiSpike=true, and suppress automatic build/time increments.
-Run :app:testAppDebugUnitTest --tests org.autojs.autojs.core.plugin.compose.*,
+Run :app:testAppDebugUnitTest --tests com.taobao.idlefish.y.core.plugin.compose.*,
 :plugin-api:compose-ui-api:testDebugUnitTest, :app:assembleAppDebug and
 :app:assembleAppDebugAndroidTest. Install the plugin debug APK before executing
-org.autojs.autojs.core.plugin.compose.ComposeUiLoaderTest from the dedicated host test package.
+com.taobao.idlefish.y.core.plugin.compose.ComposeUiLoaderTest from the dedicated host test package.
 For a release plugin, run activityCounterUsesV1TransactionsHostOwnersAndClosesComposition and
 standaloneInfoStillRunsWithoutTheHostProvidedApiClasses from that class. Always specify a serial.
 

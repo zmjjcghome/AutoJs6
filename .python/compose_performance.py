@@ -43,7 +43,7 @@ import uuid
 import zipfile
 import zlib
 
-TEST_CLASS = "org.autojs.autojs.runtime.api.modules.compose.ComposePerformanceDeviceTest"
+TEST_CLASS = "com.taobao.idlefish.y.runtime.api.modules.compose.ComposePerformanceDeviceTest"
 STATUS_PREFIX = "INSTRUMENTATION_STATUS: compose_perf_json="
 METHODS = {
     "cold": "coldUiFirstFrame",
@@ -361,7 +361,7 @@ def collect(args) -> Path:
         raise ValueError(f"Refusing to overwrite an existing run: {record_path}")
     if adb(args, "get-state").strip() != "device":
         raise RuntimeError("The explicitly selected device is not ready")
-    for name in (args.host_package, args.host_package + ".test", "io.github.supermonster003.autojs6.plugin.three.block.compose"):
+    for name in (args.host_package, args.host_package + ".test", "io.github.supermonster003.idlefish6.plugin.three.block.compose"):
         if not adb(args, "shell", "pm", "path", name).strip().startswith("package:"):
             raise RuntimeError(f"Required package is not installed: {name}")
     metadata = {"serial": args.serial, "runId": run_id, "hostPackage": args.host_package,
@@ -439,7 +439,7 @@ def main(argv=None) -> int:
     run.add_argument("--serial", required=True)
     run.add_argument("--output-dir", required=True, type=Path)
     run.add_argument("--adb", default="adb")
-    run.add_argument("--host-package", default="org.autojs.autojs6.compose.spike")
+    run.add_argument("--host-package", default="com.taobao.idlefish.y.compose.spike")
     run.add_argument("--run-id")
     run.add_argument("--sections", default="cold,warm,updates,list,memory")
     run.add_argument("--cold-samples", type=bounded_integer(1, 10), default=3)

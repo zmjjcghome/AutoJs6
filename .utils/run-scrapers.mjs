@@ -150,7 +150,7 @@ async function main() {
     const childEnv = {
         ...process.env,
         ...(opts.platformVersionsDir
-            ? { AUTOJS6_GRADLE_PLATFORM_VERSIONS_DIR: path.resolve(opts.platformVersionsDir) }
+            ? { IDLEFISH6_GRADLE_PLATFORM_VERSIONS_DIR: path.resolve(opts.platformVersionsDir) }
             : {}),
     };
 
@@ -168,7 +168,7 @@ async function main() {
     const exhibition = {
         UTILS_DIR: utilsDir,
         NODE_EXE: opts.nodePath,
-        PLATFORM_VERSIONS_DIR: childEnv.AUTOJS6_GRADLE_PLATFORM_VERSIONS_DIR || '<sibling repository>',
+        PLATFORM_VERSIONS_DIR: childEnv.IDLEFISH6_GRADLE_PLATFORM_VERSIONS_DIR || '<sibling repository>',
     };
     const exhibitionItems = (/* @IIFE */ () => {
         const maxKeyLength = Math.max(...Object.keys(exhibition).map(k => k.length));

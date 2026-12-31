@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.terminal.api.** { *; }
--dontwarn org.autojs.plugin.terminal.api.**
+-keep class com.taobao.idlefish.y.plugin.terminal.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.terminal.api.**

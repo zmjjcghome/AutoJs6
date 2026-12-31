@@ -1,9 +1,9 @@
 // Selector benchmark of one screen (ROADMAP selector P0.1, rerun by P2.4 / P3): driven by device_bench.py, which opens
 // the screen first and writes the prelude `var AJ6SEL = {...};` (scenario, expected package, rounds, output file).
 //
-// Scenarios: 'settings' (home page of the system settings), 'main' (AutoJs6 main screen), 'overlay' (a raw floaty window
+// Scenarios: 'settings' (home page of the system settings), 'main' (Idlefish6 main screen), 'overlay' (a raw floaty window
 // with a progress bar, a label and 300 TextViews above the home screen; searched through the window filter
-// { packageName: AutoJs6 }). Items, each [warmup] runs and then [rounds] timed runs (milliseconds):
+// { packageName: Idlefish6 }). Items, each [warmup] runs and then [rounds] timed runs (milliseconds):
 //   full      selector().find().size(), the whole tree
 //   miss      text('__aj6sel_none__').findOnce()
 //   missId    id('aj6sel_none').findOnce() (the framework fast path of P2.3 starts with id / text)
@@ -25,7 +25,7 @@
 // The result is written as JSON to AJ6SEL.out; the log has only progress marks, no node text.
 
 var CFG = typeof AJ6SEL === 'object' ? AJ6SEL : {};
-var PKG = 'org.autojs.autojs6';
+var PKG = 'com.taobao.idlefish.y';
 var SCENARIO = CFG.scenario || 'main';
 var EXPECT = CFG.expectPackage || (SCENARIO === 'settings' ? 'com.android.settings' : PKG);
 var ROUNDS = CFG.rounds || 10;
@@ -298,7 +298,7 @@ function lastUniqueText() {
 
 function bench() {
     if (!waitService()) {
-        result.errors.push('the accessibility service of AutoJs6 is not running');
+        result.errors.push('the accessibility service of Idlefish6 is not running');
         mark('service FAIL');
         return;
     }

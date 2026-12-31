@@ -52,7 +52,7 @@ sys.path.insert(0, str(HERE))
 import device_sample_a as sample  # noqa: E402
 
 HOST = sample.HOST
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
 DEVICE_DIR = "/sdcard/Download/aj6-bun-js-tools"
 CASES = "tools/host-client/js-tools/cases.js"
 GRANTS_FILE = "bun-js-tools-grants.json"
@@ -128,7 +128,7 @@ function aj6Env(host) {
 }
 async function aj6Run(env, emit) {
     const names = Object.keys(env), values = names.map(name => env[name]);
-    const javaInfo = v => v && typeof v === 'object' && typeof v.__autojs6JavaHandle === 'string' ? {className: v.className} : null;
+    const javaInfo = v => v && typeof v === 'object' && typeof v.__idlefish6JavaHandle === 'string' ? {className: v.className} : null;
     for (let i = 0; i < JS_TOOLS_CASES.length; i++) {
         const c = JS_TOOLS_CASES[i];
         const source = c.length > 2 ? c[2] : c[1];
@@ -166,7 +166,7 @@ def bun_script(cases, modes, run):
     worker = common + """
 self.onmessage = async () => {
     try {
-        const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+        const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
         await aj6Run(aj6Env(await createHostClient()), (i, r) => postMessage([i, r]));
     } catch (e) {
         postMessage([-2, String(e && e.stack || e)]);
@@ -178,7 +178,7 @@ self.onmessage = async () => {
 (async () => {
     const offset = {main: 0, worker: 100000};
     try {
-        const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+        const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
         if (AJ6_MODES.includes('main')) await aj6Run(aj6Env(await createHostClient()), (i, r) => aj6Emit(AJ6_RUN, offset.main + i, r));
         if (AJ6_MODES.includes('worker')) {
             await new Promise(resolve => {
@@ -202,7 +202,7 @@ self.onmessage = async () => {
 
 
 GRANT_JS = r"""
-var key = org.autojs.autojs.core.pref.keys.CredentialKeys.BUN_HOST_CAPABILITY_GRANT.key(AJ6_GRANT);
+var key = com.taobao.idlefish.y.core.pref.keys.CredentialKeys.BUN_HOST_CAPABILITY_GRANT.key(AJ6_GRANT);
 var before = key.storedOrNull();
 if (AJ6_VALUE === 'absent') key.set(null, true); else key.set(java.lang.Boolean.valueOf(AJ6_VALUE === 'true'), true);
 var after = key.storedOrNull();
@@ -475,7 +475,7 @@ def rhino(args):
     meta = results.get(-1, {})
     host = package_state(args.serial, HOST) or {}
     model = sample.sh(args.serial, "getprop ro.product.model")
-    expected = {"schema": "autojs6-js-tools-rhino-expected-v1", "host": {"versionCode": host.get("versionCode"), "versionName": host.get("versionName")},
+    expected = {"schema": "idlefish6-js-tools-rhino-expected-v1", "host": {"versionCode": host.get("versionCode"), "versionName": host.get("versionName")},
                 "device": {"model": model, "sdk": meta.get("sdk")}, "cases": {ids[i]: results[i] for i in range(len(ids)) if i in results}}
     out = args.out or args.state / f"rhino-{args.serial}.json"
     Path(out).parent.mkdir(parents=True, exist_ok=True)
@@ -561,14 +561,14 @@ def main():
     parser.add_argument("phase", choices=["record", "install", "restore", "verify", "rhino", "bun", "grant"])
     parser.add_argument("--serial", required=True)
     parser.add_argument("--state", type=Path, help="private state directory (APK copies, recorded grants, Rhino values)")
-    parser.add_argument("--bun", type=Path, default=HERE.parents[2] / "AutoJs6-Plugin-Bun-Runtime", help="Bun runtime checkout")
+    parser.add_argument("--bun", type=Path, default=HERE.parents[2] / "Idlefish6-Plugin-Bun-Runtime", help="Bun runtime checkout")
     parser.add_argument("--out", type=Path, help="rhino: expected values file (default <state>/rhino-<serial>.json)")
     parser.add_argument("--expected", type=Path, help="bun: expected values file")
     parser.add_argument("--cases", type=Path, help="rhino / bun: cases file used instead of the shared JS tools cases"
                         " (tools/api-coverage/device_bun_files_data_cases.js)")
     parser.add_argument("--node-groups", help="bun: instead of --cases, the P3.2b groups of the Node runtime to run"
                         f" ({','.join(NODE_GROUPS)}), compared with the Rhino values of its device_files_data.py rhino")
-    parser.add_argument("--node", type=Path, default=HERE.parents[2] / "AutoJs6-Plugin-NodeJs-Runtime", help="Node runtime checkout")
+    parser.add_argument("--node", type=Path, default=HERE.parents[2] / "Idlefish6-Plugin-NodeJs-Runtime", help="Node runtime checkout")
     parser.add_argument("--modes", default="main,worker", help="bun: main and / or worker")
     parser.add_argument("--denied", nargs="*", default=[], choices=sorted(GRANT_SOURCES), help="bun: grants that are off for this run")
     parser.add_argument("--report", type=Path, help="bun: write the counts and failures as JSON")

@@ -1,4 +1,4 @@
-# AutoJs6 Node.js Flake Policy
+# Idlefish6 Node.js Flake Policy
 
 Last reviewed: 2026-08-21.
 

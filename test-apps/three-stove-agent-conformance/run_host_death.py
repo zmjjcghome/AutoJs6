@@ -19,9 +19,9 @@ def main():
     if not args.serial.startswith('emulator-'):
         parser.error('An emulator serial is required; real phones must not be killed')
     adb = [args.adb, '-s', args.serial]
-    host = 'org.autojs.autojs6'
-    plugin = 'io.github.supermonster003.autojs6.plugin.three.stove.agent'
-    test = 'org.autojs.autojs.core.plugin.agent.ThreeStoveAgentPluginRoundTripTest'
+    host = 'com.taobao.idlefish.y'
+    plugin = 'io.github.supermonster003.idlefish6.plugin.three.stove.agent'
+    test = 'com.taobao.idlefish.y.core.plugin.agent.ThreeStoveAgentPluginRoundTripTest'
 
     def command(*parts):
         return subprocess.check_output(adb + list(parts), text=True, encoding='utf-8', errors='replace', timeout=20).strip()
@@ -36,8 +36,8 @@ def main():
 
     def instrument(phase):
         method = 'prepareHostDeathCheckpoint' if phase == 'prepare' else 'verifyHostDeathCheckpoint'
-        return adb + ['shell', 'am', 'instrument', '-w', '-r', '-e', 'autojs.agent.plugin', 'true',
-                      '-e', 'autojs.agent.lifecycle', 'true', '-e', 'autojs.agent.hostDeathPhase', phase,
+        return adb + ['shell', 'am', 'instrument', '-w', '-r', '-e', 'idlefish.agent.plugin', 'true',
+                      '-e', 'idlefish.agent.lifecycle', 'true', '-e', 'idlefish.agent.hostDeathPhase', phase,
                       '-e', 'class', f'{test}#{method}', f'{host}.test/androidx.test.runner.AndroidJUnitRunner']
 
     prepare = args.output / 'host-death-prepare.log'

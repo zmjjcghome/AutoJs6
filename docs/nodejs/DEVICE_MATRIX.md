@@ -1,4 +1,4 @@
-# AutoJs6 Node.js Device Matrix
+# Idlefish6 Node.js Device Matrix
 
 Last reviewed: 2026-08-21.
 

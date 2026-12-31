@@ -25,14 +25,14 @@
     }
   },
   "sibling": {
-    "path": "D:\\idea-projects\\AutoJs6-Plugin-Yolo-NCNN",
+    "path": "D:\\idea-projects\\Idlefish6-Plugin-Yolo-NCNN",
     "gitStateAtGate": "UNBORN:master",
     "checkpointCommit": "01b9093c55c7c1a78f39246c671e928df244483f",
     "checkpointTree": "2f63d991985ebdfa8241637529993b2c006ca374",
     "remotes": 0,
     "license": "MPL-2.0",
-    "applicationId": "io.github.supermonster003.autojs6.plugin.yolo.ncnn",
-    "providerId": "autojs6-yolo-ncnn",
+    "applicationId": "io.github.supermonster003.idlefish6.plugin.yolo.ncnn",
+    "providerId": "idlefish6-yolo-ncnn",
     "sourceSnapshot": {
       "scope": "git ls-files --others --exclude-standard",
       "sort": "ordinal relative path",
@@ -91,7 +91,7 @@
     "providerApk": {
       "length": 6072776,
       "sha256": "a595a0521b7025b67e6fff87cdf99328cdd3b8192ecdfd918ed3627e38aeebf7",
-      "nativeEntry": "lib/arm64-v8a/libautojs_yolo.so",
+      "nativeEntry": "lib/arm64-v8a/libidlefish_yolo.so",
       "containsModelOrImage": false
     },
     "instrumentationApk": {

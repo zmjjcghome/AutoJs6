@@ -4,7 +4,7 @@ Implementation, documentation/types/completion and local checks are complete. Xi
 
 ## Scope and behavior
 
-This batch implements the five registered AI core root names `ask`, `chat`, `stream`, `session` and `catalog` for Node.js main threads, CommonJS/ESM/nested Workers and Bun. The Node facade is callable, with `ai.ask === ai`, and is available as `ai`, `autojs6:ai` and explicit main-thread `$autojs.ai`. Bun uses `host.ai` behind the separate, default-off `ai.control` grant. Session `ask/chat/stream/close` and runtime `hasAccess/requestAccess/close` complete the portable core contract. `ai.agent` is deliberately outside this batch.
+This batch implements the five registered AI core root names `ask`, `chat`, `stream`, `session` and `catalog` for Node.js main threads, CommonJS/ESM/nested Workers and Bun. The Node facade is callable, with `ai.ask === ai`, and is available as `ai`, `idlefish6:ai` and explicit main-thread `$idlefish.ai`. Bun uses `host.ai` behind the separate, default-off `ai.control` grant. Session `ask/chat/stream/close` and runtime `hasAccess/requestAccess/close` complete the portable core contract. `ai.agent` is deliberately outside this batch.
 
 Inputs support JSON prompt, message, request, session and catalog forms through the existing host AI mapper and native provider runners. Streams expose `ready` and `result` Promises, typed open/chunk/delta/usage/done/error/cancelled events and cancellation. Bounded UTF-8 fragments preserve Unicode across bridge packets. Timeouts, late results, queue budgets, scoped sessions and Worker exit cleanup are covered. Terminal native resources remain owned until JavaScript acknowledges their result; aborting before acknowledgment can still close a just-created persistent session. Closing a session terminates its active turn.
 
@@ -12,7 +12,7 @@ Bun AI streaming is exempt from the ordinary 1024 cumulative bridge-call budget.
 
 ## Independently signed applications
 
-The original host uses the existing signature-protected provider entry. Generated applications declare the normal `org.autojs.permission.AI_RUNTIME` entry permission and must additionally receive explicit per-application consent inside 3-Stone AI. The permission declaration alone grants no model/account access. The status provider returns only the caller's own authorization bit and offers no public grant operation. The approval Activity derives the requesting application from Android's result caller, rather than caller-controlled extras.
+The original host uses the existing signature-protected provider entry. Generated applications declare the normal `com.taobao.idlefish.y.permission.AI_RUNTIME` entry permission and must additionally receive explicit per-application consent inside 3-Stone AI. The permission declaration alone grants no model/account access. The status provider returns only the caller's own authorization bit and offers no public grant operation. The approval Activity derives the requesting application from Android's result caller, rather than caller-controlled extras.
 
 Consent is bound to package name, UID, first-install time and current signing certificate hashes. Same-install updates retain it; reinstall, UID or signer changes cannot inherit it. The plugin settings page lists authorized applications and can revoke them. Revocation interrupts active runtime sessions, and subsequent calls are denied. The original and runtime services share admission limits, while cancellation and cleanup remain owner-scoped. An unavailable or disabled approval Activity safely declines the request.
 
@@ -24,7 +24,7 @@ After manual unlock, stage-labelled tests and temporary native lifecycle tracing
 
 ## Source and artifact identity
 
-The host worktree starts at `cfc55eef63111b44fb64761902ac4a402a65abb4`. Mutable primary files and later report commits are not substituted for the tested APKs. Full hashes, signer digests, source identities and raw output are retained under `AutoJs6/.bak/runtime-ai-core-20261021`.
+The host worktree starts at `cfc55eef63111b44fb64761902ac4a402a65abb4`. Mutable primary files and later report commits are not substituted for the tested APKs. Full hashes, signer digests, source identities and raw output are retained under `Idlefish6/.bak/runtime-ai-core-20261021`.
 
 | Component | Version | Tested source |
 |---|---|---|
@@ -40,7 +40,7 @@ The host worktree starts at `cfc55eef63111b44fb64761902ac4a402a65abb4`. Mutable 
 
 Redmi's earlier accepted AI 298 cohort uses `b52cae72e13d8c111ff6b713c5f78fc065e3abfb`; it is not evidence for the AI 299 admission fix. That fix changes provider scheduling without changing the public API, so Documentation 163, declarations 4.79.0 and Ace 326 remain synchronized. Provider release notes and generated README/changelog files are updated in all ten languages.
 
-The retained arm64 kit identity is `autojs6-runtime-v6.8.0+5835-43da3f16422fc474237da40df92c4afcf720d50d-arm64-v8a`. Its directory is `AutoJs6-Plugin-APK-Builder-Template/.bak/runtime-ai-core-20261021/kit-5835`. Earlier 5832/5833 candidates and the 5834 consent verification remain separate evidence, not the final kit.
+The retained arm64 kit identity is `idlefish6-runtime-v6.8.0+5835-43da3f16422fc474237da40df92c4afcf720d50d-arm64-v8a`. Its directory is `Idlefish6-Plugin-APK-Builder-Template/.bak/runtime-ai-core-20261021/kit-5835`. Earlier 5832/5833 candidates and the 5834 consent verification remain separate evidence, not the final kit.
 
 ## Local verification
 

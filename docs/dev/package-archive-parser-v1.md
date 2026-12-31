@@ -1,15 +1,15 @@
 # Shared Package Archive Parser (`plugin-api/package-archive-parser`)
 
 Status: module extracted on 2026-09-30 for plugin roadmap P1.1 of
-`AutoJs6-Plugin-Three-Setup-Installer` (decisions D10 / D28). It holds the code the host used to
-keep under `app/src/main/java/org/autojs/autojs/ui/main/scripts/` for reading Android package
+`Idlefish6-Plugin-Three-Setup-Installer` (decisions D10 / D28). It holds the code the host used to
+keep under `app/src/main/java/com/taobao/idlefish/y/ui/main/scripts/` for reading Android package
 archives; the host app and the installer plugin now consume the same classes. The plugin stages
 the release AAR under `libs/package-archive-parser.aar` with a SHA-256 lock, exactly like the
 Binder contract modules.
 
 ## Scope
 
-Package `org.autojs.plugin.packagearchive`, an Android library without AIDL, resources or
+Package `com.taobao.idlefish.y.plugin.packagearchive`, an Android library without AIDL, resources or
 `BuildConfig`; `Context` is used only by `PackageDeviceSpec.from(context)`.
 
 | Source | Content |
@@ -41,7 +41,7 @@ The six JVM tests moved with the sources (`AndroidPackageArchiveInspectorTest`,
 
 ## Relation to APK Inspector
 
-`AutoJs6-Plugin-APK-Inspector` still carries its own, diverged copy of the same six files
+`Idlefish6-Plugin-APK-Inspector` still carries its own, diverged copy of the same six files
 (`AndroidPackageArchive.kt` differs by about 700 lines, `ApkSignatureDetector.kt` by 90) plus
 inspector-only readers (signature verification, native library summary, 16 KB readiness, DEX
 summary, container validation, AAB bundle config and resource table decoders). Plugin roadmap

@@ -15,7 +15,7 @@ The Node-compatible Bun file and storage interfaces, documentation, declarations
 
 | Component | Candidate |
 | --- | --- |
-| AutoJs6 | 6.8.0, Android build 5579 |
+| Idlefish6 | 6.8.0, Android build 5579 |
 | Bun Runtime | 0.4.0, build 263 |
 | Node.js Runtime | 1.15.0, unchanged |
 | TypeScript declarations | 4.62.0 |
@@ -24,7 +24,7 @@ The Node-compatible Bun file and storage interfaces, documentation, declarations
 | Offline Docs | 6.8.19, build 171 |
 | APK Builder | 1.2.9, build 84, paired host 5579 |
 
-Documentation source is committed as `65951ff9e23bdf4de2f07da65bb3dd2225c1b650` and both Offline Docs provenance files pin it. The Runtime Kit is `autojs6-runtime-v6.8.0+5579-local-arm64-v8a`. Its `local` source label is a local development label, not a published source-commit attestation. Exact installed APK hashes, the SDK used by APK production and the template DEX bytes bind the tests to their local artifacts. No push, publication, registry upload or catalog deployment was performed. Node source/native payloads and Bun native payloads were not changed.
+Documentation source is committed as `65951ff9e23bdf4de2f07da65bb3dd2225c1b650` and both Offline Docs provenance files pin it. The Runtime Kit is `idlefish6-runtime-v6.8.0+5579-local-arm64-v8a`. Its `local` source label is a local development label, not a published source-commit attestation. Exact installed APK hashes, the SDK used by APK production and the template DEX bytes bind the tests to their local artifacts. No push, publication, registry upload or catalog deployment was performed. Node source/native payloads and Bun native payloads were not changed.
 
 Concurrent committed Shell and localization work remains in the current host/documentation bases. The initial unrelated Simplified Chinese source/draft hunks remain outside this task's host commit. Documentation synchronization uses the current canonical source, including the separately committed Shell documentation; it does not revert that work.
 
@@ -53,11 +53,11 @@ Ace's six physical tests ran with the normal/default completion configuration, i
 
 | JVM suite | Discovered | Skipped |
 | --- | ---: | ---: |
-| AutoJs6 | 4724 | 26 |
-| AutoJs6-Plugin-Bun-Runtime | 59 | 0 |
-| AutoJs6-Plugin-Ace-Editor | 187 | 0 |
-| AutoJs6-Plugin-APK-Builder-Template | 40 | 0 |
-| AutoJs6-Plugin-Offline-Docs | 2 | 0 |
+| Idlefish6 | 4724 | 26 |
+| Idlefish6-Plugin-Bun-Runtime | 59 | 0 |
+| Idlefish6-Plugin-Ace-Editor | 187 | 0 |
+| Idlefish6-Plugin-APK-Builder-Template | 40 | 0 |
+| Idlefish6-Plugin-Offline-Docs | 2 | 0 |
 
 Total: 5012 discovered, 4986 passed, 26 skipped, zero failures/errors. An initial desktop file-URL check exposed Windows-specific URL handling; the client now explicitly uses Android POSIX URL rules. The native file core accepts plain arguments so its actual filesystem behavior is testable without Android JSON stubs; malformed wire requests are additionally checked on the devices.
 

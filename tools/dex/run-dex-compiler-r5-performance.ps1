@@ -32,20 +32,20 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 
-$hostPackage = 'org.autojs.autojs6'
-$hostTestPackage = 'org.autojs.autojs6.test'
-$pluginPackage = 'io.github.supermonster003.autojs6.plugin.dexcompiler'
+$hostPackage = 'com.taobao.idlefish.y'
+$hostTestPackage = 'com.taobao.idlefish.y.test'
+$pluginPackage = 'io.github.supermonster003.idlefish6.plugin.dexcompiler'
 $pluginProcessName = "$pluginPackage`:compiler"
 $testRunner = "$hostTestPackage/androidx.test.runner.AndroidJUnitRunner"
-$testClass = 'org.autojs.autojs.core.plugin.dex.DexCompilerR5PerformanceAndroidTest'
-$enabledArgument = 'autojs.dexCompiler.r5.performance.enabled'
-$corpusArgument = 'autojs.dexCompiler.r5.performance.corpus'
-$routeArgument = 'autojs.dexCompiler.r5.performance.route'
-$cacheStateArgument = 'autojs.dexCompiler.r5.performance.cacheState'
-$sampleIndexArgument = 'autojs.dexCompiler.r5.performance.sampleIndex'
-$corpusStatusKey = 'autojs.dex.r5.performance.corpus'
-$managementStatusKey = 'autojs.dex.r5.performance.management'
-$sampleStatusKey = 'autojs.dex.r5.performance.sample'
+$testClass = 'com.taobao.idlefish.y.core.plugin.dex.DexCompilerR5PerformanceAndroidTest'
+$enabledArgument = 'idlefish.dexCompiler.r5.performance.enabled'
+$corpusArgument = 'idlefish.dexCompiler.r5.performance.corpus'
+$routeArgument = 'idlefish.dexCompiler.r5.performance.route'
+$cacheStateArgument = 'idlefish.dexCompiler.r5.performance.cacheState'
+$sampleIndexArgument = 'idlefish.dexCompiler.r5.performance.sampleIndex'
+$corpusStatusKey = 'idlefish.dex.r5.performance.corpus'
+$managementStatusKey = 'idlefish.dex.r5.performance.management'
+$sampleStatusKey = 'idlefish.dex.r5.performance.sample'
 $processQuiescenceTimeoutSeconds = 10
 $processQuiescencePollMilliseconds = 100
 $processQuiescenceRequiredAbsentPolls = 3
@@ -324,7 +324,7 @@ function Test-ProcessPresent {
 
 function Stop-BenchmarkProcesses {
     Invoke-AdbCapture -Arguments @('shell', 'am', 'force-stop', $hostPackage) `
-        -Label 'force-stop AutoJs6' | Out-Null
+        -Label 'force-stop Idlefish6' | Out-Null
     Invoke-AdbCapture -Arguments @('shell', 'am', 'force-stop', $pluginPackage) `
         -Label 'force-stop DEX compiler plugin' | Out-Null
 
@@ -339,7 +339,7 @@ function Stop-BenchmarkProcesses {
         } else {
             $consecutiveAbsentPolls = 0
             Invoke-AdbCapture -Arguments @('shell', 'am', 'force-stop', $hostPackage) `
-                -Label 'repeat force-stop AutoJs6 during process quiescence' | Out-Null
+                -Label 'repeat force-stop Idlefish6 during process quiescence' | Out-Null
             Invoke-AdbCapture -Arguments @('shell', 'am', 'force-stop', $pluginPackage) `
                 -Label 'repeat force-stop DEX compiler plugin during process quiescence' | Out-Null
         }
@@ -742,8 +742,8 @@ $script:ApkSigner = if ([string]::IsNullOrWhiteSpace($ApkSignerPath)) {
 $resolvedHostApk = Resolve-ExactFile -Path $HostApk -Label 'host APK'
 $resolvedHostTestApk = Resolve-ExactFile -Path $HostTestApk -Label 'host androidTest APK'
 $resolvedPluginApk = Resolve-ExactFile -Path $PluginApk -Label 'plugin APK'
-$hostArtifact = Get-ApkMetadata -Path $resolvedHostApk -ExpectedPackage $hostPackage -Label 'AutoJs6 host'
-$hostTestArtifact = Get-ApkMetadata -Path $resolvedHostTestApk -ExpectedPackage $hostTestPackage -Label 'AutoJs6 androidTest'
+$hostArtifact = Get-ApkMetadata -Path $resolvedHostApk -ExpectedPackage $hostPackage -Label 'Idlefish6 host'
+$hostTestArtifact = Get-ApkMetadata -Path $resolvedHostTestApk -ExpectedPackage $hostTestPackage -Label 'Idlefish6 androidTest'
 $pluginArtifact = Get-ApkMetadata -Path $resolvedPluginApk -ExpectedPackage $pluginPackage -Label 'DEX compiler plugin'
 $signers = @(@(
     $hostArtifact.signerCertificateSha256,
@@ -781,7 +781,7 @@ if (-not [IO.Directory]::Exists($outputDirectory)) {
 }
 
 $tempBase = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
-$snapshotRoot = [IO.Path]::GetFullPath((Join-Path $tempBase "autojs-dex-r5-$([guid]::NewGuid())"))
+$snapshotRoot = [IO.Path]::GetFullPath((Join-Path $tempBase "idlefish-dex-r5-$([guid]::NewGuid())"))
 if (-not $snapshotRoot.StartsWith($tempBase, [StringComparison]::OrdinalIgnoreCase)) {
     throw 'Generated package-snapshot path escaped the system temporary directory'
 }
@@ -926,7 +926,7 @@ if ($restorationErrors.Count -gt 0) { $status = 'BLOCKED' }
 elseif ($cleanupErrors.Count -gt 0 -and $status -ceq 'PASS') { $status = 'FAIL' }
 
 $report = [ordered]@{
-    schema = 'autojs.dex-compiler.r5-performance/v1'
+    schema = 'idlefish.dex-compiler.r5-performance/v1'
     campaignId = $campaignId
     status = $status
     benchmarkClassification = $(if ($MeasuredSamples -ge 10) { 'R5_BASELINE' } else { 'EXPLORATORY_SMOKE' })

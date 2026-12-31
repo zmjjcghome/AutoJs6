@@ -1,4 +1,4 @@
-package org.autojs.inrtslim;
+package com.taobao.idlefish.y.inrtslim;
 
 import android.content.Intent;
 import android.os.Build;
@@ -69,7 +69,7 @@ public final class LegacyDxHarness {
         File cases = new File(args[2]);
         if (!"dx".equals(mode) && !"d8".equals(mode) && !"warmup".equals(mode)) throw new IllegalArgumentException(mode);
         long start = System.nanoTime();
-        Class<?> dexer = Class.forName("org.autojs.autojs.rhino.ClassFileDexer");
+        Class<?> dexer = Class.forName("com.taobao.idlefish.y.rhino.ClassFileDexer");
         legacyDx = dexer.getMethod("convertWithLegacyDx", File.class, File.class);
         d8 = dexer.getMethod("convertToDexJar", File.class, File.class, File.class);
         System.out.println(P + "ENV|sdk=" + Build.VERSION.SDK_INT + "|release=" + Build.VERSION.RELEASE + "|model=" + Build.MODEL
@@ -78,7 +78,7 @@ public final class LegacyDxHarness {
         if ("warmup".equals(mode)) {
             Class.forName("com.legacy.android.dx.command.dexer.Main");
             Class.forName("com.android.tools.r8.D8");
-            Class.forName("org.autojs.autojs.engine.RuntimeJavaSubclassGenerator");
+            Class.forName("com.taobao.idlefish.y.engine.RuntimeJavaSubclassGenerator");
             System.out.println(P + "END|warmup|" + ms(System.nanoTime() - start));
             System.out.flush();
             System.exit(0);
@@ -199,11 +199,11 @@ public final class LegacyDxHarness {
     // RuntimeJavaSession (the Java bridge of the Node / Bun engines) defines these through ClassFileDexer.convertGeneratedToDexJar.
     // zh-CN: RuntimeJavaSession (Node / Bun 引擎的 Java 桥接) 经 ClassFileDexer.convertGeneratedToDexJar 定义这些类.
     static void bridgeCases() throws Exception {
-        Class<?> generator = Class.forName("org.autojs.autojs.engine.RuntimeJavaSubclassGenerator");
+        Class<?> generator = Class.forName("com.taobao.idlefish.y.engine.RuntimeJavaSubclassGenerator");
         final Object instance = generator.getField("INSTANCE").get(null);
         final Method methods = generator.getMethod("methods", Class.class, List.class, Set.class);
         final Method generate = generator.getMethod("generate", String.class, Class.class, List.class, List.class);
-        final Class<?> handlerType = Class.forName("org.autojs.autojs.engine.RuntimeJavaCallbackHandler");
+        final Class<?> handlerType = Class.forName("com.taobao.idlefish.y.engine.RuntimeJavaCallbackHandler");
 
         bridgeCase("bridgeAbstractListRunnable", instance, methods, generate, handlerType, java.util.AbstractList.class,
                 Collections.<Class<?>>singletonList(Runnable.class), new String[]{"get", "size", "run"}, "[b0, b1]|ran", new Check() {
@@ -220,7 +220,7 @@ public final class LegacyDxHarness {
                     @Override
                     public String run(Class<?> type, Object value, List<String> calls) throws Exception {
                         ((WebViewClient) value).onPageFinished(null, "https://example.com/");
-                        type.getMethod("__autojs6_super_0", WebView.class, String.class).invoke(value, null, "https://example.com/");
+                        type.getMethod("__idlefish6_super_0", WebView.class, String.class).invoke(value, null, "https://example.com/");
                         return calls.get(0) + "|super ok|" + (value instanceof WebViewClient);
                     }
                 });
@@ -229,7 +229,7 @@ public final class LegacyDxHarness {
                     @Override
                     public String run(Class<?> type, Object value, List<String> calls) throws Exception {
                         android.content.BroadcastReceiver receiver = (android.content.BroadcastReceiver) value;
-                        receiver.onReceive(null, new Intent("org.autojs.inrtslim.TEST"));
+                        receiver.onReceive(null, new Intent("com.taobao.idlefish.y.inrtslim.TEST"));
                         return calls.get(0) + "|" + receiver.isOrderedBroadcast();
                     }
                 });
@@ -285,7 +285,7 @@ public final class LegacyDxHarness {
         new Api().begin(name);
         try {
             final List<Method> selected = (List<Method>) methods.invoke(instance, base, interfaces, new HashSet<String>(Arrays.asList(handlers)));
-            String className = "org.autojs.runtime.generated.Adapter_inrt_slim_" + name;
+            String className = "com.taobao.idlefish.y.runtime.generated.Adapter_inrt_slim_" + name;
             byte[] bytes = (byte[]) generate.invoke(instance, className, base, interfaces, selected);
             ConvertingLoader loader = new ConvertingLoader(LegacyDxHarness.class.getClassLoader());
             Class<?> type = loader.defineClass(className, bytes);

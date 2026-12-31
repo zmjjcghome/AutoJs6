@@ -5,8 +5,8 @@
     let JsBridge = (function () {
         let ResultAdapter = require('result-adapter');
 
-        let EVENT_REQUEST = '$autojs:internal:request';
-        let EVENT_RESPONSE = '$autojs:internal:response';
+        let EVENT_REQUEST = '$idlefish:internal:request';
+        let EVENT_RESPONSE = '$idlefish:internal:response';
 
         function JavaScriptBridgeImpl(webview) {
             let self = this;
@@ -123,7 +123,7 @@
     })();
 
     /**
-     * @param {org.autojs.autojs.core.ui.widget.JsWebView} webview
+     * @param {com.taobao.idlefish.y.core.ui.widget.JsWebView} webview
      */
     function initWebView(webview) {
         webview.jsBridge = new JsBridge(webview);

@@ -5,7 +5,7 @@
 ## 结论
 
 - issue #4 / #9 (Android 7.x 上 UI 模式 `text` 元素异常) 的根因不在布局 / 主题 / 属性侧, 而在 Rhino 反射 Java 成员的方式: appcompat 1.1+ 的 `AppCompatTextView` / `AppCompatEditText` 声明了 `setTextClassifier(android.view.textclassifier.TextClassifier)`, 该参数类型自 API 26 起才存在; Rhino 为脚本包装任意实例时对整个类做一次成员反射, `Method.getParameterTypes()` 在 API 24 / 25 上对该方法抛 `NoClassDefFoundError`, 整个类的反射失败, 于是任何 `AppCompatTextView` 子类都无法从脚本使用. 旧版 appcompat 1.0.2 没有这个方法, 所以 `JsTextViewLegacy` 当年 "修复" 了症状.
-- 修复落在 Rhino 分支 `Rhino-For-AutoJs6` (提交 `43767f337`): `JavaMembers.registerMethod` 捕获 `NoClassDefFoundError | TypeNotPresentException` 后跳过该方法 (与 6.7.0 Alpha13 的 `ExecutableBox` 泛型签名回退同一思路). 这类方法在当前系统上本来就不可能被调用, 跳过没有功能损失.
+- 修复落在 Rhino 分支 `Rhino-For-Idlefish6` (提交 `43767f337`): `JavaMembers.registerMethod` 捕获 `NoClassDefFoundError | TypeNotPresentException` 后跳过该方法 (与 6.7.0 Alpha13 的 `ExecutableBox` 泛型签名回退同一思路). 这类方法在当前系统上本来就不可能被调用, 跳过没有功能损失.
 - 宿主移除 `libs/androidx-appcompat-1_0_2` 模块 (整套 appcompat 1.0.2 类与资源), `JsTextViewLegacy` 及 4 个配套文件, 4 处 `SDK_INT < O` 分支; `text` 标签在所有 API 级别映射 `JsTextView` (appcompat 1.7.1).
 - universal APK 33,136,742 -> 32,906,264 字节 (-230,478 字节 = -0.22 MiB; 对基线 -8,239,791 字节 = -7.86 MiB, -20.0%), 条目 3923 -> 3829, DEX 定义方法 308,453 -> 304,553, `androidx.appcompatlegacy` 归属 0.33 MiB -> 0.
 - 证据等级 E3: AVD API 24 + AVD API 25 + Sony G8441 API 28 + Redmi 22120RN86C API 33 脚本验证, JVM 全量单测.
@@ -17,7 +17,7 @@
 | 用例 | 结果 |
 | --- | --- |
 | `<text>` 标签 (映射 `JsTextViewLegacy`) | OK |
-| `<org.autojs.autojs.core.ui.widget.JsTextView>` FQN 标签 (appcompat 1.7.1) | `NoClassDefFoundError: android.view.textclassifier.TextClassifier` |
+| `<com.taobao.idlefish.y.core.ui.widget.JsTextView>` FQN 标签 (appcompat 1.7.1) | `NoClassDefFoundError: android.view.textclassifier.TextClassifier` |
 | `<androidx.appcompat.widget.AppCompatTextView>` FQN 标签 | 同上 |
 | `new Packages.androidx.appcompat.widget.AppCompatTextView(activity)` / `AppCompatEditText` / `new JsTextView(activity)` | 同上, 脚本被终止 (Java `Error` 不可被 JS `catch` 捕获) |
 | `<input>` (`JsEditText` 继承平台 `EditText`), `<button>`, `<checkbox>`, `<img>`, `<spinner>`, `new android.widget.TextView(activity)` | 全部 OK |
@@ -37,10 +37,10 @@ java.lang.NoClassDefFoundError: android.view.textclassifier.TextClassifier
     at org.mozilla.javascript.JavaMembers.discoverAccessibleMethods(JavaMembers.java:376)
     at org.mozilla.javascript.JavaMembers.reflect(JavaMembers.java:456)
     at org.mozilla.javascript.NativeJavaObject.initMembers(NativeJavaObject.java:100)
-    at org.autojs.autojs.core.ui.nativeview.NativeView.<init>(NativeView.java:41)
-    at org.autojs.autojs.core.ui.ViewExtras.getNativeView(ViewExtras.java:51)
-    at org.autojs.autojs.runtime.api.augment.ui.UI$UIProxyLayoutInflaterDelegate.afterInflateView(UI.kt:358)
-    at org.autojs.autojs.core.ui.inflater.DynamicLayoutInflater.doInflation(DynamicLayoutInflater.kt:468)
+    at com.taobao.idlefish.y.core.ui.nativeview.NativeView.<init>(NativeView.java:41)
+    at com.taobao.idlefish.y.core.ui.ViewExtras.getNativeView(ViewExtras.java:51)
+    at com.taobao.idlefish.y.runtime.api.augment.ui.UI$UIProxyLayoutInflaterDelegate.afterInflateView(UI.kt:358)
+    at com.taobao.idlefish.y.core.ui.inflater.DynamicLayoutInflater.doInflation(DynamicLayoutInflater.kt:468)
 ```
 
 issue #4 (6.0.1, 雷电 / 逍遥模拟器 Android 7.1) 记录的 "Wrapped android.view.InflateException: java.lang.IllegalArgumentException: Cannot add a null child view to a ViewGroup" 是同一异常在旧版 `ui.js` 模块里被吞掉后的下游表现. issue #9 无细节, 同类.
@@ -50,7 +50,7 @@ issue #4 (6.0.1, 雷电 / 逍遥模拟器 Android 7.1) 记录的 "Wrapped androi
 ## (b) 根因与修复
 
 - 为什么只有 Rhino 出错: 平台 `LayoutInflater` 与 Kotlin 代码只调用具体方法, 从不枚举成员; Rhino 的 `JavaMembers.reflect` 对每个首次包装的类执行 `getMethods()` / `getDeclaredMethods()` 并为每个方法构造 `MethodSignature` (`getParameterTypes()`), ART 在解析 dex cache 中不存在的类型时抛 `NoClassDefFoundError`. 6.7.0 Alpha13 已让 `ExecutableBox` 在泛型签名解析失败时回退到原始类型, 但 `registerMethod` 在更早一步就失败了.
-- 修复 (`Rhino-For-AutoJs6` `rhino/src/main/java/org/mozilla/javascript/JavaMembers.java`): `registerMethod` 包裹 `try { ... } catch (NoClassDefFoundError | TypeNotPresentException e) { return null; }`, 调用处 `discoverAccessibleMethods` 对 `null` 不再调用 `setAccessible`. 重建 `rhino-all` fat jar (`./gradlew :rhino-all:shadowJar`, JDK 21, 需联网取 JLine 3.30.6) 并复制为 `libs/org-mozilla-rhino-2_0_0-SNAPSHOT.jar`: 1186 个条目与原 jar 一一对应, 仅 `JavaMembers` / `JavaMembers$MethodSignature` / `BeanProperty` / `FieldAndMethods` / `MemberBox$1` / `MemberBox$2` 6 个 class 内容变化 (后 4 个为同一编译单元的重新编译), JLine 版本不变 (宿主的 `slimRhinoJar` 仍剔除 `org/jline/**`).
+- 修复 (`Rhino-For-Idlefish6` `rhino/src/main/java/org/mozilla/javascript/JavaMembers.java`): `registerMethod` 包裹 `try { ... } catch (NoClassDefFoundError | TypeNotPresentException e) { return null; }`, 调用处 `discoverAccessibleMethods` 对 `null` 不再调用 `setAccessible`. 重建 `rhino-all` fat jar (`./gradlew :rhino-all:shadowJar`, JDK 21, 需联网取 JLine 3.30.6) 并复制为 `libs/org-mozilla-rhino-2_0_0-SNAPSHOT.jar`: 1186 个条目与原 jar 一一对应, 仅 `JavaMembers` / `JavaMembers$MethodSignature` / `BeanProperty` / `FieldAndMethods` / `MemberBox$1` / `MemberBox$2` 6 个 class 内容变化 (后 4 个为同一编译单元的重新编译), JLine 版本不变 (宿主的 `slimRhinoJar` 仍剔除 `org/jline/**`).
 - 副作用评估: 被跳过的方法在该系统上本来无法调用 (其参数类型不可加载); 在 API 26+ 上 `TextClassifier` 存在, 行为不变 (验证脚本在 API 28 / 33 上 `setTextClassifier` 仍可见).
 
 ## (c) 宿主改动

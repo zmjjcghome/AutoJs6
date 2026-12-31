@@ -1,7 +1,7 @@
 # Memory gate Android SDK built for x86 (5620) 20261020
 
 - Device: Google Android SDK built for x86, API 24, serial emulator-5580
-- Host: org.autojs.autojs6 versionCode 5620 (6.8.0), debuggable
+- Host: com.taobao.idlefish.y versionCode 5620 (6.8.0), debuggable
 - Run: Android_SDK_built_for_x86-5620-20261020181439, label baseline, 2026-10-20T08:37:51.417676+00:00 -> 2026-10-20T10:24:17.057584+00:00
 - Device state at start: {'batteryLevel': 100, 'powered': ['AC'], 'wakefulness': 'Awake'}
 - Merged runs: Android_SDK_built_for_x86-5620-20261020163751 (all); Android_SDK_built_for_x86-5620-20261020181439 (S4a)
@@ -54,23 +54,23 @@
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S1 F: 2 exited runtimes in the dump, dump 14260 ms, analysis 2817 ms
@@ -80,23 +80,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S2 N: 22 exited runtimes in the dump, dump 28243 ms, analysis 20899 ms
@@ -109,51 +109,51 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.looper.LooperHelper.sLoopers (static)
+  com.taobao.idlefish.y.core.looper.LooperHelper.sLoopers (static)
   java.util.concurrent.ConcurrentHashMap[]
-  org.autojs.autojs.runtime.api.Threads$Companion$TimerThread.target
-  org.autojs.autojs.util.RhinoUtils$$ExternalSyntheticLambda18.f$0
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.Threads$Companion$TimerThread.target
+  com.taobao.idlefish.y.util.RhinoUtils$$ExternalSyntheticLambda18.f$0
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS (second pass ignoring java.lang.Thread.target)
-  org.autojs.autojs.core.looper.LooperHelper.sLoopers (static)
+  com.taobao.idlefish.y.core.looper.LooperHelper.sLoopers (static)
   java.util.concurrent.ConcurrentHashMap[]
   android.os.Looper.mQueue
   android.os.MessageQueue.mIdleHandlers
   java.util.ArrayList[]
-  org.autojs.autojs.core.looper.Loopers.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.looper.Loopers.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS (second pass ignoring java.lang.Thread.target)
-  org.autojs.autojs.core.looper.LooperHelper.sLoopers (static)
+  com.taobao.idlefish.y.core.looper.LooperHelper.sLoopers (static)
   java.util.concurrent.ConcurrentHashMap[]
   android.os.Looper.mQueue
   android.os.MessageQueue.mIdleHandlers
   java.util.ArrayList[]
-  org.autojs.autojs.core.looper.Loopers.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.looper.Loopers.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS (second pass ignoring java.lang.Thread.target)
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S2 F: 22 exited runtimes in the dump, dump 21170 ms, analysis 6698 ms
@@ -163,7 +163,7 @@ STICKY_CLASS (second pass ignoring java.lang.Thread.target)
 ```
 NATIVE_STACK
   java.lang.Object[][]
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S3 N: 22 exited runtimes in the dump, dump 8415 ms, analysis 10664 ms
@@ -175,40 +175,40 @@ NATIVE_STACK
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.looper.LooperHelper.sLoopers (static)
+  com.taobao.idlefish.y.core.looper.LooperHelper.sLoopers (static)
   java.util.concurrent.ConcurrentHashMap[]
-  org.autojs.autojs.runtime.api.Threads$Companion$TimerThread.target
-  org.autojs.autojs.util.RhinoUtils$$ExternalSyntheticLambda18.f$0
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.Threads$Companion$TimerThread.target
+  com.taobao.idlefish.y.util.RhinoUtils$$ExternalSyntheticLambda18.f$0
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS (second pass ignoring java.lang.Thread.target)
-  org.autojs.autojs.core.looper.LooperHelper.sLoopers (static)
+  com.taobao.idlefish.y.core.looper.LooperHelper.sLoopers (static)
   java.util.concurrent.ConcurrentHashMap[]
   android.os.Looper.mQueue
   android.os.MessageQueue.mIdleHandlers
   java.util.ArrayList[]
-  org.autojs.autojs.core.looper.Loopers.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.looper.Loopers.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS (second pass ignoring java.lang.Thread.target)
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S3 F: 22 exited runtimes in the dump, dump 13383 ms, analysis 10765 ms
@@ -220,40 +220,40 @@ STICKY_CLASS (second pass ignoring java.lang.Thread.target)
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.looper.LooperHelper.sLoopers (static)
+  com.taobao.idlefish.y.core.looper.LooperHelper.sLoopers (static)
   java.util.concurrent.ConcurrentHashMap[]
-  org.autojs.autojs.runtime.api.Threads$Companion$TimerThread.target
-  org.autojs.autojs.util.RhinoUtils$$ExternalSyntheticLambda18.f$0
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.Threads$Companion$TimerThread.target
+  com.taobao.idlefish.y.util.RhinoUtils$$ExternalSyntheticLambda18.f$0
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS (second pass ignoring java.lang.Thread.target)
-  org.autojs.autojs.core.looper.LooperHelper.sLoopers (static)
+  com.taobao.idlefish.y.core.looper.LooperHelper.sLoopers (static)
   java.util.concurrent.ConcurrentHashMap[]
   android.os.Looper.mQueue
   android.os.MessageQueue.mIdleHandlers
   java.util.ArrayList[]
-  org.autojs.autojs.core.looper.Loopers.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.looper.Loopers.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS (second pass ignoring java.lang.Thread.target)
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S4a N: 2 exited runtimes in the dump, dump 18104 ms, analysis 3678 ms
@@ -263,23 +263,23 @@ STICKY_CLASS (second pass ignoring java.lang.Thread.target)
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S4a F: 3 exited runtimes in the dump, dump 9798 ms, analysis 5930 ms
@@ -290,32 +290,32 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 THREAD_OBJECT
   jackpal.androidterm.emulatorview.TermSession$2 <local>
   android.os.Message.callback
-  org.autojs.autojs.engine.LoopBasedJavaScriptEngine$$ExternalSyntheticLambda0.f$0
-  org.autojs.autojs.engine.LoopBasedJavaScriptEngine.mRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine$$ExternalSyntheticLambda0.f$0
+  com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine.mRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S4b N: 2 exited runtimes in the dump, dump 12141 ms, analysis 2866 ms
@@ -325,23 +325,23 @@ THREAD_OBJECT
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S4b F: 3 exited runtimes in the dump, dump 20605 ms, analysis 9546 ms
@@ -352,32 +352,32 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 THREAD_OBJECT
   jackpal.androidterm.emulatorview.TermSession$2 <local>
   android.os.Message.callback
-  org.autojs.autojs.engine.LoopBasedJavaScriptEngine$$ExternalSyntheticLambda0.f$0
-  org.autojs.autojs.engine.LoopBasedJavaScriptEngine.mRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine$$ExternalSyntheticLambda0.f$0
+  com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine.mRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S4c N: 2 exited runtimes in the dump, dump 10737 ms, analysis 3265 ms
@@ -387,23 +387,23 @@ THREAD_OBJECT
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S4c F: 3 exited runtimes in the dump, dump 15147 ms, analysis 4371 ms
@@ -414,32 +414,32 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 THREAD_OBJECT
   jackpal.androidterm.emulatorview.TermSession$2 <local>
   android.os.Message.callback
-  org.autojs.autojs.engine.LoopBasedJavaScriptEngine$$ExternalSyntheticLambda0.f$0
-  org.autojs.autojs.engine.LoopBasedJavaScriptEngine.mRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine$$ExternalSyntheticLambda0.f$0
+  com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine.mRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S4d N: 2 exited runtimes in the dump, dump 17620 ms, analysis 3386 ms
@@ -449,23 +449,23 @@ THREAD_OBJECT
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S4d F: 3 exited runtimes in the dump, dump 12584 ms, analysis 4623 ms
@@ -476,32 +476,32 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 THREAD_OBJECT
   jackpal.androidterm.emulatorview.TermSession$2 <local>
   android.os.Message.callback
-  org.autojs.autojs.engine.LoopBasedJavaScriptEngine$$ExternalSyntheticLambda0.f$0
-  org.autojs.autojs.engine.LoopBasedJavaScriptEngine.mRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine$$ExternalSyntheticLambda0.f$0
+  com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine.mRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S4e N: 22 exited runtimes in the dump, dump 30405 ms, analysis 21228 ms
@@ -513,40 +513,40 @@ THREAD_OBJECT
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.looper.LooperHelper.sLoopers (static)
+  com.taobao.idlefish.y.core.looper.LooperHelper.sLoopers (static)
   java.util.concurrent.ConcurrentHashMap[]
-  org.autojs.autojs.runtime.api.Threads$Companion$TimerThread.target
-  org.autojs.autojs.util.RhinoUtils$$ExternalSyntheticLambda18.f$0
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.Threads$Companion$TimerThread.target
+  com.taobao.idlefish.y.util.RhinoUtils$$ExternalSyntheticLambda18.f$0
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS (second pass ignoring java.lang.Thread.target)
-  org.autojs.autojs.core.looper.LooperHelper.sLoopers (static)
+  com.taobao.idlefish.y.core.looper.LooperHelper.sLoopers (static)
   java.util.concurrent.ConcurrentHashMap[]
   android.os.Looper.mQueue
   android.os.MessageQueue.mIdleHandlers
   java.util.ArrayList[]
-  org.autojs.autojs.core.looper.Loopers.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.looper.Loopers.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS (second pass ignoring java.lang.Thread.target)
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S4e F: 22 exited runtimes in the dump, dump 20524 ms, analysis 15356 ms
@@ -558,40 +558,40 @@ STICKY_CLASS (second pass ignoring java.lang.Thread.target)
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.looper.LooperHelper.sLoopers (static)
+  com.taobao.idlefish.y.core.looper.LooperHelper.sLoopers (static)
   java.util.concurrent.ConcurrentHashMap[]
-  org.autojs.autojs.runtime.api.Threads$Companion$TimerThread.target
-  org.autojs.autojs.util.RhinoUtils$$ExternalSyntheticLambda18.f$0
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.Threads$Companion$TimerThread.target
+  com.taobao.idlefish.y.util.RhinoUtils$$ExternalSyntheticLambda18.f$0
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS (second pass ignoring java.lang.Thread.target)
-  org.autojs.autojs.core.looper.LooperHelper.sLoopers (static)
+  com.taobao.idlefish.y.core.looper.LooperHelper.sLoopers (static)
   java.util.concurrent.ConcurrentHashMap[]
   android.os.Looper.mQueue
   android.os.MessageQueue.mIdleHandlers
   java.util.ArrayList[]
-  org.autojs.autojs.core.looper.Loopers.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.looper.Loopers.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS (second pass ignoring java.lang.Thread.target)
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S5 N: 2 exited runtimes in the dump, dump 15115 ms, analysis 3989 ms
@@ -601,23 +601,23 @@ STICKY_CLASS (second pass ignoring java.lang.Thread.target)
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S5 F: 2 exited runtimes in the dump, dump 15315 ms, analysis 3465 ms
@@ -627,23 +627,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S6 N: 2 exited runtimes in the dump, dump 15362 ms, analysis 2759 ms
@@ -653,23 +653,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S6 F: 2 exited runtimes in the dump, dump 18673 ms, analysis 3450 ms
@@ -679,23 +679,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S7 N: 2 exited runtimes in the dump, dump 15482 ms, analysis 2934 ms
@@ -705,23 +705,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S7 F: 2 exited runtimes in the dump, dump 9649 ms, analysis 3073 ms
@@ -731,23 +731,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S8 N: 2 exited runtimes in the dump, dump 9393 ms, analysis 3180 ms
@@ -757,23 +757,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S8 F: 2 exited runtimes in the dump, dump 21212 ms, analysis 3243 ms
@@ -783,23 +783,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S9 N: 2 exited runtimes in the dump, dump 15555 ms, analysis 2960 ms
@@ -809,23 +809,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S9 F: 2 exited runtimes in the dump, dump 14847 ms, analysis 4181 ms
@@ -835,23 +835,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S10 N: 2 exited runtimes in the dump, dump 12902 ms, analysis 3230 ms
@@ -861,23 +861,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S10 F: 21 exited runtimes in the dump, dump 11059 ms, analysis 9543 ms
@@ -890,32 +890,32 @@ STICKY_CLASS
 THREAD_OBJECT
   java.lang.Thread <local>
   okhttp3.internal.ws.RealWebSocket.listener
-  org.autojs.autojs.core.web.WebSocket$WebSocketMessageListener.this$0
-  org.autojs.autojs.core.web.WebSocket.mBridges
-  org.autojs.autojs.runtime.ScriptBridges.engine
-  org.autojs.autojs.engine.LoopBasedJavaScriptEngine.mRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.web.WebSocket$WebSocketMessageListener.this$0
+  com.taobao.idlefish.y.core.web.WebSocket.mBridges
+  com.taobao.idlefish.y.runtime.ScriptBridges.engine
+  com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine.mRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S11 N: 2 exited runtimes in the dump, dump 16866 ms, analysis 3871 ms
@@ -925,23 +925,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S11 F: 2 exited runtimes in the dump, dump 22170 ms, analysis 3847 ms
@@ -951,23 +951,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S12 N: 2 exited runtimes in the dump, dump 18835 ms, analysis 5008 ms
@@ -977,23 +977,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ### S12 F: 2 exited runtimes in the dump, dump 20766 ms, analysis 4107 ms
@@ -1003,23 +1003,23 @@ STICKY_CLASS
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.core.accessibility.AccessibilityService.defaultBridge (static)
-  org.autojs.autojs.core.accessibility.AccessibilityBridgeImpl.tap
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
-  org.autojs.autojs.core.accessibility.SimpleActionAutomator.scriptRuntime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.core.accessibility.AccessibilityService.defaultBridge (static)
+  com.taobao.idlefish.y.core.accessibility.AccessibilityBridgeImpl.tap
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator$$ExternalSyntheticLambda4.f$0
+  com.taobao.idlefish.y.core.accessibility.SimpleActionAutomator.scriptRuntime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 ```
 STICKY_CLASS
-  org.autojs.autojs.runtime.api.augment.util.VersionCodesInfo.obj (static)
+  com.taobao.idlefish.y.runtime.api.augment.util.VersionCodesInfo.obj (static)
   org.mozilla.javascript.NativeObject.parentScopeObject
-  org.autojs.autojs.rhino.TopLevelScope.associatedValues
+  com.taobao.idlefish.y.rhino.TopLevelScope.associatedValues
   java.util.HashMap[]
-  org.autojs.autojs.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
-  org.autojs.autojs.runtime.api.augment.compose.Compose$2.receiver
-  org.autojs.autojs.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
-  -> org.autojs.autojs.runtime.ScriptRuntime
+  com.taobao.idlefish.y.runtime.api.augment.compose.ComposeJsErrors$Localizer.format
+  com.taobao.idlefish.y.runtime.api.augment.compose.Compose$2.receiver
+  com.taobao.idlefish.y.runtime.api.augment.compose.AndroidComposeScriptPlatform.runtime
+  -> com.taobao.idlefish.y.runtime.ScriptRuntime
 ```
 
 

@@ -15,11 +15,11 @@ unknown, or documented with another value.
 ## Decision
 
 The debug adapter is a separate plugin APK (3-Probe Debugger,
-`io.github.supermonster003.autojs6.plugin.three.probe.debugger`) with its own UID and process.
+`io.github.supermonster003.idlefish6.plugin.three.probe.debugger`) with its own UID and process.
 The DAP listener (default port 8347), the Node.js Inspector relay (default port 8348), the
 pairing store and the DAP state machine live in that plugin and are never loaded into the
-AutoJs6 process. The host contributes one debug broker Binder per opened server. The broker
-maps a small set of methods onto the host debug core (`org.autojs.autojs.core.debug`) and
+Idlefish6 process. The host contributes one debug broker Binder per opened server. The broker
+maps a small set of methods onto the host debug core (`com.taobao.idlefish.y.core.debug`) and
 pushes debug events through its own oneway event sink (roadmap T3), because the generic
 `host-capability-api` broker only has request / response.
 
@@ -46,7 +46,7 @@ argument and answers with the wait that applies.
 
 ## V1 Binder Surface
 
-Package `org.autojs.plugin.debug.adapter.api`:
+Package `com.taobao.idlefish.y.plugin.debug.adapter.api`:
 
 ```aidl
 interface IDebugAdapterPlugin {
@@ -92,18 +92,18 @@ oneway interface IDebugHostEventSink { void onEvent(in Bundle event); }
 
 | DebugAdapterActions | Value | Meaning |
 |---|---|---|
-| `INFO` | `org.autojs.plugin.INFO` | Generic plugin-discovery action of the `IPluginInfoProvider` service |
-| `SERVICE_ACTION` | `org.autojs.plugin.DEBUG_ADAPTER` | Action of the `IDebugAdapterPlugin` service (roadmap T1) |
+| `INFO` | `com.taobao.idlefish.y.plugin.INFO` | Generic plugin-discovery action of the `IPluginInfoProvider` service |
+| `SERVICE_ACTION` | `com.taobao.idlefish.y.plugin.DEBUG_ADAPTER` | Action of the `IDebugAdapterPlugin` service (roadmap T1) |
 | `SERVICE_CATEGORY` | `debug-adapter` | Category paired with the service action |
-| `PLUGIN_PERMISSION` | `org.autojs.permission.PLUGIN` | Signature permission every plugin entry point requires |
-| `OPEN_SETTINGS` | `org.autojs.plugin.debug.adapter.action.OPEN_SETTINGS` | Parameterless settings activity, behind the permission |
+| `PLUGIN_PERMISSION` | `com.taobao.idlefish.y.permission.PLUGIN` | Signature permission every plugin entry point requires |
+| `OPEN_SETTINGS` | `com.taobao.idlefish.y.plugin.debug.adapter.action.OPEN_SETTINGS` | Parameterless settings activity, behind the permission |
 
 | DebugAdapterIds | Value | Meaning |
 |---|---|---|
 | `PLUGIN_ID` | `three-probe-debugger` | `PluginInfo` id |
 | `ENGINE` | `debug-adapter` | `PluginInfo` engine |
 | `VARIANT_DEFAULT` | `default` | `PluginInfo` variant |
-| `DEFAULT_PACKAGE_NAME` | `io.github.supermonster003.autojs6.plugin.three.probe.debugger` | Only this package is bound |
+| `DEFAULT_PACKAGE_NAME` | `io.github.supermonster003.idlefish6.plugin.three.probe.debugger` | Only this package is bound |
 | `REQUIRED_HOST_VERSION_CODE` | `6641` | Smallest host `versionCode` the plugin may require (6.8.1, roadmap T28) |
 
 | DebugAdapterCapabilityKeys | Value | Meaning |
@@ -531,7 +531,7 @@ With `stopAllThreads` (default, roadmap D8) one stop pauses every thread of the 
 next JS line and `allThreadsStopped` is true; otherwise only the hitting thread stops. A stop on
 the UI thread sets `uiThread` and `uiThreadPauseRemainingMs`; after `uiThreadPauseTimeoutMs`
 (default `DEFAULT_UI_THREAD_PAUSE_TIMEOUT_MS`, 0 = never) the host continues it with reason
-`ui_thread_timeout` (roadmap D9). A frontend that keeps the UI thread running (the AutoJs6
+`ui_thread_timeout` (roadmap D9). A frontend that keeps the UI thread running (the Idlefish6
 editor, Q111 B; not a contract argument) gets each stop of that thread with
 `uiThreadPauseRemainingMs` 0 and `allThreadsStopped` false, followed at once by `continued` with
 reason `ui_thread_kept_running` (Q143 B, T178), so `ui_thread_timeout` only reports that the time
@@ -845,9 +845,9 @@ continues.
 
 ## Development Connection Tunnel
 
-The AutoJs6 side of the tunnel and of the debug requests on the development connection
+The Idlefish6 side of the tunnel and of the debug requests on the development connection
 (roadmap P2.4, T18, T105, T106). The editor side of the same messages (VSCode extension, later
-the JetBrains plugin) is written down in `AutoJs6-VSCode-Extension/protocol.md` (roadmap P5.5);
+the JetBrains plugin) is written down in `Idlefish6-VSCode-Extension/protocol.md` (roadmap P5.5);
 the two documents refer to each other, and this section is the reference for the host.
 
 - Feature: a host that can reach 3-Probe Debugger adds `dap` to `features` in its protocol v2

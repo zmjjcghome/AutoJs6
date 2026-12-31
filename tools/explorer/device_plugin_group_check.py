@@ -1,19 +1,19 @@
 """Device check of plugin first-level menus given as cases (docs/explorer/ROADMAP.md P8.1 / P8.2, D21, T24).
 
-    py -3.12 -I tools/explorer/device_plugin_group_check.py SERIAL [--package org.autojs.autojs6] [--values values-zh]
-        --case "APK Inspector|检查 Android 软件包|p8.apk" [--case ...] [--autojs4 [--autojs4-run]] [--shots DIR]
+    py -3.12 -I tools/explorer/device_plugin_group_check.py SERIAL [--package com.taobao.idlefish.y] [--values values-zh]
+        --case "APK Inspector|检查 Android 软件包|p8.apk" [--case ...] [--idlefish4 [--idlefish4-run]] [--shots DIR]
         [--prefix p8a-tablet]
 
 Each --case is "<first-level menu name>|<action label>|<row>": the row is a file name created in <working
 directory>/p8acheck (an empty file of that name) or, when it ends with "/", a directory. The check opens the row's menu
 and expects the plugin's first-level menu (before "More", the action itself not at the first level), opens it and
-expects the action in the submenu (screenshot <prefix>-<slug of the menu name>.png). --autojs4 also checks the
-AutoJs4 Runtime group (the T24 shim of the host with AutoJs4 Runtime 1.0.1, or the plugin's own catalog items from 1.1.0
-on, P8.2): "AutoJs4" once in the menu of p8acheck/f01.js with exactly the two items "Run with AutoJs4" and "Run with
-AutoJs4 and compare" (<prefix>-autojs4.png); both sources show the same names, so one group of two items also shows that
-the items are not shown twice. --autojs4-run then runs both items on f01.js (console.log("p8c-autojs4 " + (1 + 2))):
-"Run with AutoJs4" must print "p8c-autojs4 3" to the console (logcat tag GlobalConsole), "Run with AutoJs4 and compare"
-must open the comparison page with identical output (<prefix>-autojs4-compare.png).
+expects the action in the submenu (screenshot <prefix>-<slug of the menu name>.png). --idlefish4 also checks the
+Idlefish4 Runtime group (the T24 shim of the host with Idlefish4 Runtime 1.0.1, or the plugin's own catalog items from 1.1.0
+on, P8.2): "Idlefish4" once in the menu of p8acheck/f01.js with exactly the two items "Run with Idlefish4" and "Run with
+Idlefish4 and compare" (<prefix>-idlefish4.png); both sources show the same names, so one group of two items also shows that
+the items are not shown twice. --idlefish4-run then runs both items on f01.js (console.log("p8c-idlefish4 " + (1 + 2))):
+"Run with Idlefish4" must print "p8c-idlefish4 3" to the console (logcat tag GlobalConsole), "Run with Idlefish4 and compare"
+must open the comparison page with identical output (<prefix>-idlefish4-compare.png).
 
 tools/explorer/device_plugin_menu_check.py (explorer-p8b) covers the six Three plugins with sample files of real
 formats; this check only needs the extension of a row, so it takes the expected names and labels as arguments.
@@ -59,8 +59,8 @@ def to_check_dir(serial, package):
     return base.enter(serial, CHECK_DIR)
 
 
-AUTOJS4_SCRIPT = 'console.log("p8c-autojs4 " + (1 + 2));'
-AUTOJS4_OUTPUT = "p8c-autojs4 3"
+IDLEFISH4_SCRIPT = 'console.log("p8c-idlefish4 " + (1 + 2));'
+IDLEFISH4_OUTPUT = "p8c-idlefish4 3"
 
 
 def console_has(serial, text, timeout):
@@ -72,24 +72,24 @@ def console_has(serial, text, timeout):
     return False
 
 
-def run_autojs4(serial, shots, prefix, expected, t):
-    """Runs both AutoJs4 items on f01.js; true when the run prints the expected line and the comparison is identical."""
+def run_idlefish4(serial, shots, prefix, expected, t):
+    """Runs both Idlefish4 items on f01.js; true when the run prints the expected line and the comparison is identical."""
     base.shell(serial, "logcat -c")
     menu.open_row_menu(serial, "f01.js")
-    menu.open_entry(serial, "AutoJs4", expected[0])
+    menu.open_entry(serial, "Idlefish4", expected[0])
     tapped = menu.tap_entry(serial, expected[0])
-    ran = tapped and console_has(serial, AUTOJS4_OUTPUT, 40)
-    base.report(f"f01.js: \"{expected[0]}\" prints \"{AUTOJS4_OUTPUT}\"", ran, f"tapped {tapped}")
+    ran = tapped and console_has(serial, IDLEFISH4_OUTPUT, 40)
+    base.report(f"f01.js: \"{expected[0]}\" prints \"{IDLEFISH4_OUTPUT}\"", ran, f"tapped {tapped}")
     menu.close_menus(serial)
 
     menu.open_row_menu(serial, "f01.js")
-    menu.open_entry(serial, "AutoJs4", expected[1])
+    menu.open_entry(serial, "Idlefish4", expected[1])
     tapped = menu.tap_entry(serial, expected[1])
-    identical = t("text_autojs4_comparison_identical")
+    identical = t("text_idlefish4_comparison_identical")
     # The summary line and the durations share one TextView. zh-CN: 结论行与耗时在同一个 TextView 中.
     node = base.wait_node(serial, timeout=120, text=identical, contains=True) if tapped else None
     time.sleep(0.5)
-    base.screenshot(serial, shots, f"{prefix}-autojs4-compare.png")
+    base.screenshot(serial, shots, f"{prefix}-idlefish4-compare.png")
     compared = node is not None
     base.report(f"f01.js: \"{expected[1]}\" shows \"{identical}\"", compared, f"tapped {tapped}")
     if compared:
@@ -100,15 +100,15 @@ def run_autojs4(serial, shots, prefix, expected, t):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("serial")
-    parser.add_argument("--package", default="org.autojs.autojs6")
+    parser.add_argument("--package", default="com.taobao.idlefish.y")
     parser.add_argument("--values", default="values")
     parser.add_argument("--case", action="append", default=[])
-    parser.add_argument("--autojs4", action="store_true")
-    parser.add_argument("--autojs4-run", action="store_true")
+    parser.add_argument("--idlefish4", action="store_true")
+    parser.add_argument("--idlefish4-run", action="store_true")
     parser.add_argument("--shots")
     parser.add_argument("--prefix", default="p8a")
     args = parser.parse_args()
-    args.autojs4 = args.autojs4 or args.autojs4_run
+    args.idlefish4 = args.idlefish4 or args.idlefish4_run
     serial, package, shots, prefix = args.serial, args.package, args.shots, args.prefix
     t = lambda name: wide.text(args.values, name)  # noqa: E731
     cases = [tuple(c.split("|")) for c in args.case]
@@ -117,13 +117,13 @@ def main():
 
     root = wide.working_directory(serial, package)
     check_dir = f"{root}/{CHECK_DIR}"
-    rows = sorted({row for _, _, row in cases} | ({"f01.js"} if args.autojs4 else set()))
+    rows = sorted({row for _, _, row in cases} | ({"f01.js"} if args.idlefish4 else set()))
     directories = [r.rstrip("/") for r in rows if r.endswith("/")]
     files = [r for r in rows if not r.endswith("/")]
     command = f"mkdir -p '{check_dir}'" + "".join(f" '{check_dir}/{d}'" for d in directories)
     command += f" && cd '{check_dir}'" + "".join(f" && touch '{f}'" for f in files)
-    if args.autojs4_run:
-        command += f" && echo '{AUTOJS4_SCRIPT}' > f01.js"
+    if args.idlefish4_run:
+        command += f" && echo '{IDLEFISH4_SCRIPT}' > f01.js"
     base.shell(serial, command)
     print(f"     working directory {root}, rows {', '.join(rows)}")
     more = t("text_explorer_menu_more")
@@ -146,20 +146,20 @@ def main():
             base.report(f"{row} menu: \"{name}\" lists \"{label}\"", sub_ok, " | ".join(sub))
             failures += (not first_ok) + (not sub_ok)
             menu.close_menus(serial)
-        if args.autojs4:
-            expected = [t("text_run_with_autojs4"), t("text_compare_with_autojs4")]
+        if args.idlefish4:
+            expected = [t("text_run_with_idlefish4"), t("text_compare_with_idlefish4")]
             items = menu.open_row_menu(serial, "f01.js")
-            first_ok = items.count("AutoJs4") == 1 and not any(i in items for i in expected)
-            base.report("f01.js menu: first-level \"AutoJs4\" once", first_ok, f"{len(items)} entries")
-            sub = menu.open_entry(serial, "AutoJs4", expected[0])
+            first_ok = items.count("Idlefish4") == 1 and not any(i in items for i in expected)
+            base.report("f01.js menu: first-level \"Idlefish4\" once", first_ok, f"{len(items)} entries")
+            sub = menu.open_entry(serial, "Idlefish4", expected[0])
             time.sleep(0.5)
-            base.screenshot(serial, shots, f"{prefix}-autojs4.png")
+            base.screenshot(serial, shots, f"{prefix}-idlefish4.png")
             sub_ok = sub == expected
-            base.report("f01.js menu: \"AutoJs4\" lists the two items", sub_ok, " | ".join(sub))
+            base.report("f01.js menu: \"Idlefish4\" lists the two items", sub_ok, " | ".join(sub))
             failures += (not first_ok) + (not sub_ok)
             menu.close_menus(serial)
-        if args.autojs4_run:
-            failures += not run_autojs4(serial, shots, prefix, expected, t)
+        if args.idlefish4_run:
+            failures += not run_idlefish4(serial, shots, prefix, expected, t)
     finally:
         # The dump and screenshot helpers delete their device files after each read.
         base.shell(serial, f"rm -rf '{check_dir}'")

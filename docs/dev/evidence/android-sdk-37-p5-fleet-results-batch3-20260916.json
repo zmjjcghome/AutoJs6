@@ -22,14 +22,14 @@
         "detail": "ode\\app\\build\\reports\\native-alignment\\Debug.json\n\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 19s\n81 actionable tasks: 26 executed, 55 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-mlkit-barcode-v1.0.4-universal.apk",
+        "name": "device install idlefish6-plugin-mlkit-barcode-v1.0.4-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.mlkit.barcode badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.mlkit.barcode badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (1 test) (io.github.supermonster003.autojs6.plugin.mlkit.barcode.test)"
+        "detail": "OK (1 test) (io.github.supermonster003.idlefish6.plugin.mlkit.barcode.test)"
       },
       {
         "name": "git diff --check",
@@ -74,14 +74,14 @@
         "detail": "sk :app:mergeProjectDexDebugAndroidTest UP-TO-DATE\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 11s\n87 actionable tasks: 35 executed, 52 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-html-previewer-v1.1.2.apk",
+        "name": "device install idlefish6-plugin-html-previewer-v1.1.2.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.htmlpreviewer badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.htmlpreviewer badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (42 tests) (io.github.supermonster003.autojs6.plugin.htmlpreviewer.test)"
+        "detail": "OK (42 tests) (io.github.supermonster003.idlefish6.plugin.htmlpreviewer.test)"
       },
       {
         "name": "git diff --check",
@@ -118,17 +118,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "===\n\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\AutoJs6-Plugin-Markdown-Previewer\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 40s\n85 actionable tasks: 23 executed, 62 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
+        "detail": "===\n\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\Idlefish6-Plugin-Markdown-Previewer\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 40s\n85 actionable tasks: 23 executed, 62 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-markdown-previewer-v1.2.2.apk",
+        "name": "device install idlefish6-plugin-markdown-previewer-v1.2.2.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.markdownpreviewer badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.markdownpreviewer badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (28 tests) (io.github.supermonster003.autojs6.plugin.markdownpreviewer.test)"
+        "detail": "OK (28 tests) (io.github.supermonster003.idlefish6.plugin.markdownpreviewer.test)"
       },
       {
         "name": "git diff --check",
@@ -182,7 +182,7 @@
       {
         "name": "readme stale SDK mentions",
         "ok": true,
-        "detail": "lang_ko.json:145: \"p_instruction_backend\": \"같은 APK를 AutoJs6 없이 오프라인 변환 앱으로 직접 실행할 수도 있습니다. 독립 편집기와 이 플러그인 항목은 공식 OpenCC {{ opencc_version ; lang_ru.json:145: \"p_instruction_backend\": \"Тот же APK можно запускать напрямую как автономное приложение преобразования без AutoJs6. Реда"
+        "detail": "lang_ko.json:145: \"p_instruction_backend\": \"같은 APK를 Idlefish6 없이 오프라인 변환 앱으로 직접 실행할 수도 있습니다. 독립 편집기와 이 플러그인 항목은 공식 OpenCC {{ opencc_version ; lang_ru.json:145: \"p_instruction_backend\": \"Тот же APK можно запускать напрямую как автономное приложение преобразования без Idlefish6. Реда"
       },
       {
         "name": "git diff --check",
@@ -217,14 +217,14 @@
         "detail": "tor\\app\\build\\reports\\native-alignment\\Debug.json\n\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 14s\n83 actionable tasks: 28 executed, 55 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-ace-editor-v1.7.2-universal.apk",
+        "name": "device install idlefish6-plugin-ace-editor-v1.7.2-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.ace.editor badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.ace.editor badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "va:89)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat io.github.supermonster003.autojs6.plugin.ace.editor.core.AceLuaSemanticSmokeTest.bundledLuaLanguageServerPassesSemanticRecoveryAndReleaseGate(AceLuaSemanticSmokeTest.kt:250)\n\nFAILURES!!!\nTests run: 23,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.ace.editor.test)"
+        "detail": "va:89)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat io.github.supermonster003.idlefish6.plugin.ace.editor.core.AceLuaSemanticSmokeTest.bundledLuaLanguageServerPassesSemanticRecoveryAndReleaseGate(AceLuaSemanticSmokeTest.kt:250)\n\nFAILURES!!!\nTests run: 23,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.ace.editor.test)"
       },
       {
         "name": "git diff --check",
@@ -246,7 +246,7 @@
       {
         "name": "readme stale SDK mentions",
         "ok": true,
-        "detail": "lang_ko.json:145: \"p_instruction_backend\": \"같은 APK를 AutoJs6 없이 오프라인 변환 앱으로 직접 실행할 수도 있습니다. 독립 편집기와 이 플러그인 항목은 공식 OpenCC {{ opencc_version ; lang_ru.json:145: \"p_instruction_backend\": \"Тот же APK можно запускать напрямую как автономное приложение преобразования без AutoJs6. Реда"
+        "detail": "lang_ko.json:145: \"p_instruction_backend\": \"같은 APK를 Idlefish6 없이 오프라인 변환 앱으로 직접 실행할 수도 있습니다. 독립 편집기와 이 플러그인 항목은 공식 OpenCC {{ opencc_version ; lang_ru.json:145: \"p_instruction_backend\": \"Тот же APK можно запускать напрямую как автономное приложение преобразования без Idlefish6. Реда"
       },
       {
         "name": "generate_markdown",
@@ -261,17 +261,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "p:assembleDebug\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\AutoJs6-Plugin-OpenCC\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 9s\n155 actionable tasks: 23 executed, 132 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
+        "detail": "p:assembleDebug\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\Idlefish6-Plugin-OpenCC\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 9s\n155 actionable tasks: 23 executed, 132 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
         "name": "device install app-universal-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.opencc badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.opencc badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "eUiTest.assertExplicitClipboardActions(OpenccStandaloneUiTest.kt:161)\n\tat io.github.supermonster003.autojs6.plugin.opencc.OpenccStandaloneUiTest.allStandaloneActionsRemainExplicitCancellableAndRestorable(OpenccStandaloneUiTest.kt:55)\n\nFAILURES!!!\nTests run: 9,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.opencc.test)"
+        "detail": "eUiTest.assertExplicitClipboardActions(OpenccStandaloneUiTest.kt:161)\n\tat io.github.supermonster003.idlefish6.plugin.opencc.OpenccStandaloneUiTest.allStandaloneActionsRemainExplicitCancellableAndRestorable(OpenccStandaloneUiTest.kt:55)\n\nFAILURES!!!\nTests run: 9,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.opencc.test)"
       },
       {
         "name": "git diff --check",
@@ -306,14 +306,14 @@
         "detail": "gningConfigVersions UP-TO-DATE\n> Task :app:packageDebugAndroidTest UP-TO-DATE\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest UP-TO-DATE\n\nBUILD SUCCESSFUL in 1s\n83 actionable tasks: 1 executed, 82 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-ace-editor-v1.7.2-universal.apk",
+        "name": "device install idlefish6-plugin-ace-editor-v1.7.2-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.ace.editor badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.ace.editor badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (23 tests) (io.github.supermonster003.autojs6.plugin.ace.editor.test)"
+        "detail": "OK (23 tests) (io.github.supermonster003.idlefish6.plugin.ace.editor.test)"
       },
       {
         "name": "git diff --check",
@@ -340,7 +340,7 @@
       {
         "name": "readme stale SDK mentions",
         "ok": true,
-        "detail": "lang_ko.json:145: \"p_instruction_backend\": \"같은 APK를 AutoJs6 없이 오프라인 변환 앱으로 직접 실행할 수도 있습니다. 독립 편집기와 이 플러그인 항목은 공식 OpenCC {{ opencc_version ; lang_ru.json:145: \"p_instruction_backend\": \"Тот же APK можно запускать напрямую как автономное приложение преобразования без AutoJs6. Реда"
+        "detail": "lang_ko.json:145: \"p_instruction_backend\": \"같은 APK를 Idlefish6 없이 오프라인 변환 앱으로 직접 실행할 수도 있습니다. 독립 편집기와 이 플러그인 항목은 공식 OpenCC {{ opencc_version ; lang_ru.json:145: \"p_instruction_backend\": \"Тот же APK можно запускать напрямую как автономное приложение преобразования без Idlefish6. Реда"
       },
       {
         "name": "generate_markdown",
@@ -360,12 +360,12 @@
       {
         "name": "device install app-universal-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.opencc badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.opencc badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (8 tests) (io.github.supermonster003.autojs6.plugin.opencc.test, -e notClass io.github.supermonster003.autojs6.plugin.opencc.OpenccStandaloneUiTest#allStandaloneActionsRemainExplicitCancellableAndRestorable)"
+        "detail": "OK (8 tests) (io.github.supermonster003.idlefish6.plugin.opencc.test, -e notClass io.github.supermonster003.idlefish6.plugin.opencc.OpenccStandaloneUiTest#allStandaloneActionsRemainExplicitCancellableAndRestorable)"
       },
       {
         "name": "git diff --check",

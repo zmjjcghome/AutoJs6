@@ -1,6 +1,6 @@
 # P6.1 media3 -> 平台播放器证据 (2026-09-18)
 
-决策 D11 (Q2): `ScriptMusicService` 改用 `android.media.MediaPlayer` + 平台 `android.media.session.MediaSession` + `Notification.MediaStyle`, 不引入新依赖; 回归清单为脚本 `media` 模块的公开行为与 [android-sdk-37-media3-20260914.md](android-sdk-37-media3-20260914.md) 记录的前台服务 / 通知 / 焦点用例 (`app/src/androidTest/java/org/autojs/autojs/core/media/ScriptMusicDeviceTest.kt`, 11 项, 后端无关: 它经通知的 `EXTRA_MEDIA_SESSION` 令牌用平台 `MediaController` 驱动会话).
+决策 D11 (Q2): `ScriptMusicService` 改用 `android.media.MediaPlayer` + 平台 `android.media.session.MediaSession` + `Notification.MediaStyle`, 不引入新依赖; 回归清单为脚本 `media` 模块的公开行为与 [android-sdk-37-media3-20260914.md](android-sdk-37-media3-20260914.md) 记录的前台服务 / 通知 / 焦点用例 (`app/src/androidTest/java/com/taobao/idlefish/y/core/media/ScriptMusicDeviceTest.kt`, 11 项, 后端无关: 它经通知的 `EXTRA_MEDIA_SESSION` 令牌用平台 `MediaController` 驱动会话).
 
 ## 实现
 
@@ -31,7 +31,7 @@
 | 通知 (`dumpsys` 等价的 `activeNotifications`) | 标题为文件名, 动作 [Pause, Stop], `android.mediaSession` 存在, 模板 `MediaStyle` | 同左 |
 | `pauseMusic` -> `musicSeekTo(2000)` -> `resumeMusic` | false / 2000 / true 2210 | false / 2000 / true 2302 |
 | 通知动作 PAUSE intent / PLAY intent | 暂停 (动作变为 [Play, Stop]) / 恢复 (动作变回 [Pause, Stop]) | 同左 |
-| adb `KEYCODE_MEDIA_PAUSE` (平台媒体按键 -> `MediaSession`) | 暂停 | 暂停 (logcat `MediaSessionService: Media button session is changed to org.autojs.autojs6/ScriptMusicService`, 按键送达后 500 ms 内 `isMusicPlaying` 由 true 变 false) |
+| adb `KEYCODE_MEDIA_PAUSE` (平台媒体按键 -> `MediaSession`) | 暂停 | 暂停 (logcat `MediaSessionService: Media button session is changed to com.taobao.idlefish.y/ScriptMusicService`, 按键送达后 500 ms 内 `isMusicPlaying` 由 true 变 false) |
 | 通知动作 STOP intent | 停止: playing=false, pos=-1, dur=0, 通知消失 | 同左 |
 | 停止后再播放 + `stopMusic` | 通过, 通知消失 | 通过 |
 | 非循环自然完成 (定位到 4700) -> `resumeMusic` | pos=5000 dur=5000 -> 从头 (pos 182) | pos=5000 -> 从头 (pos 253) |

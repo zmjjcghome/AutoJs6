@@ -59,7 +59,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import device_xlsx_runtimes_check as base  # noqa: E402
 
-REMOTE = "/sdcard/Download/autojs6-xlsx-contract2-check"
+REMOTE = "/sdcard/Download/idlefish6-xlsx-contract2-check"
 base.REMOTE = REMOTE  # set_bun_grant writes its answer under base.REMOTE
 
 COMMON_JS = """
@@ -328,7 +328,7 @@ async function main() {
     await step("renderFile", async () => { const res = await xlsx.renderImage(CH, D + "/r.png"); return { format: res.format, width: res.width, height: res.height }; });
     await step("renderImage", async () => {
         const img = await xlsx.renderImageAsync([["a", 1], ["b", 2]]);
-        const v = { width: img.width, height: img.height, frozen: Object.isFrozen(img), handle: typeof img.__autojs6ImageHandle };
+        const v = { width: img.width, height: img.height, frozen: Object.isFrozen(img), handle: typeof img.__idlefish6ImageHandle };
         await images.recycle(img);
         return v;
     });
@@ -348,15 +348,15 @@ async function main() {
 """
 
 NODE_PRELUDE = """
-    xlsx = require("autojs6:xlsx");
-    images = require("autojs6:images");
+    xlsx = require("idlefish6:xlsx");
+    images = require("idlefish6:images");
 """
 NODE_TAIL = """
 main().catch(e => out("fatal", String((e && e.stack) || e).slice(0, 300))).then(() => out("done", true));
 """
 BUN_PRELUDE = """
-    const sdk = process.env.AUTOJS6_HOST_CLIENT_MODULE;
-    if (!sdk) throw new Error("AUTOJS6_HOST_CLIENT_MODULE is not set (Bun host capability bridge off)");
+    const sdk = process.env.IDLEFISH6_HOST_CLIENT_MODULE;
+    if (!sdk) throw new Error("IDLEFISH6_HOST_CLIENT_MODULE is not set (Bun host capability bridge off)");
     const { createHostClient } = await import(sdk);
     const host = await createHostClient();
     xlsx = host.xlsx;

@@ -10,7 +10,7 @@ $repositoryRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $runner = Join-Path $PSScriptRoot 'run-r2-real-plugin-timeout-rebind-diagnostic.ps1'
 $testSource = Join-Path `
     $repositoryRoot `
-    'app/src/androidTest/java/org/autojs/autojs/core/plugin/python/PythonRuntimeRealPluginTimeoutRebindDiagnosticTest.kt'
+    'app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/python/PythonRuntimeRealPluginTimeoutRebindDiagnosticTest.kt'
 foreach ($requiredFile in @($runner, $testSource)) {
     if (-not (Test-Path -LiteralPath $requiredFile -PathType Leaf)) {
         throw "Missing R2 timeout/rebind diagnostic source: $requiredFile"
@@ -40,12 +40,12 @@ $requiredRunnerContracts = @(
     '[string] $PluginSha256',
     '[switch] $ConfirmDeviceMutation',
     '$PSNativeCommandUseErrorActionPreference = $false',
-    '''org.autojs.autojs6''',
-    '''org.autojs.autojs6.test''',
-    '''io.github.supermonster003.autojs6.plugin.python.runtime''',
-    '''org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginTimeoutRebindDiagnosticTest''',
+    '''com.taobao.idlefish.y''',
+    '''com.taobao.idlefish.y.test''',
+    '''io.github.supermonster003.idlefish6.plugin.python.runtime''',
+    '''com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginTimeoutRebindDiagnosticTest''',
     '''providerTimeoutFailsBeforeOldBinderDeathThenExactRebindRunsFiniteRequest''',
-    '''autojs.python.r2.timeoutRebind.enabled''',
+    '''idlefish.python.r2.timeoutRebind.enabled''',
     '@(''-s'', $script:ExactSerial) + $AdbArguments',
     '@(''install'', ''--user'', ''0'', ''-t'', $Artifact.Path)',
     '@(''shell'', ''pm'', ''list'', ''users'')',
@@ -106,9 +106,9 @@ if ($missingRunnerContracts.Count -gt 0) {
 $requiredTestContracts = @(
     'class PythonRuntimeRealPluginTimeoutRebindDiagnosticTest',
     'fun providerTimeoutFailsBeforeOldBinderDeathThenExactRebindRunsFiniteRequest()',
-    'ARG_ENABLED = "autojs.python.r2.timeoutRebind.enabled"',
+    'ARG_ENABLED = "idlefish.python.r2.timeoutRebind.enabled"',
     '"true",',
-    'REAL_PLUGIN_PACKAGE = "io.github.supermonster003.autojs6.plugin.python.runtime"',
+    'REAL_PLUGIN_PACKAGE = "io.github.supermonster003.idlefish6.plugin.python.runtime"',
     'PythonCancellationMode.PROCESS_RESTART_ONLY',
     'fun executeUntilProviderTimeout(',
     'timeoutMillis = PROVIDER_TIMEOUT_MILLIS',
@@ -169,7 +169,7 @@ foreach ($entry in $forbiddenRunnerRegexes.GetEnumerator()) {
         $violations.Add($entry.Key)
     }
 }
-if ($test.Contains('org.autojs.plugin.python.runtime.fake', [StringComparison]::Ordinal)) {
+if ($test.Contains('com.taobao.idlefish.y.plugin.python.runtime.fake', [StringComparison]::Ordinal)) {
     $violations.Add('real-plugin timeout instrumentation references the fake provider')
 }
 

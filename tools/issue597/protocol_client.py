@@ -1,4 +1,4 @@
-"""A minimal client of the AutoJs6 dev protocol (VSCode extension protocol.md) for device checks, shared by
+"""A minimal client of the Idlefish6 dev protocol (VSCode extension protocol.md) for device checks, shared by
 tools/issue597 and tools/issue600.
 
 What it does:
@@ -9,7 +9,7 @@ What it does:
     keeps log lines, sends v1 commands and v2 requests.
 
 Nothing here prints tokens, device ids or screen text.
-zh-CN: AutoJs6 开发协议 (VSCode 扩展 protocol.md) 的最小客户端, 供 tools/issue597 与 tools/issue600 的设备检查共用:
+zh-CN: Idlefish6 开发协议 (VSCode 扩展 protocol.md) 的最小客户端, 供 tools/issue597 与 tools/issue600 的设备检查共用:
 adb 辅助, 经 RunIntentActivity 运行宿主脚本启动 / 停止服务端模式 (需要可调试的宿主以便 run-as), 以及经 `adb forward`
 连接 7347 端口, 像扩展一样应答 hello 与 ping, 收集日志行, 发送 v1 命令与 v2 请求的 Peer. 不打印令牌, 设备 ID 或屏幕文字.
 """
@@ -20,18 +20,18 @@ import struct
 import subprocess
 import time
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 SERVER_PORT = 7347
 TYPE_JSON = 1
 TYPE_BYTES = 2
 
 HELPER_MARKER = 'AJ6DEVPROTO'
 
-# DevPluginService is reached through AutoJs.getInstance(); its getter is internal in Kotlin (the name carries the
-# module suffix), so it is found by prefix. zh-CN: AutoJs.devPluginService 为 Kotlin internal, getter 名带模块后缀, 按前缀查找.
+# DevPluginService is reached through Idlefish.getInstance(); its getter is internal in Kotlin (the name carries the
+# module suffix), so it is found by prefix. zh-CN: Idlefish.devPluginService 为 Kotlin internal, getter 名带模块后缀, 按前缀查找.
 HELPER_SCRIPT = """
-let host = org.autojs.autojs.AutoJs.getInstance();
+let host = com.taobao.idlefish.y.Idlefish.getInstance();
 let getters = host.getClass().getMethods();
 let svc = null;
 for (let i = 0; i < getters.length; i++) {
@@ -39,7 +39,7 @@ for (let i = 0; i < getters.length; i++) {
 }
 let mode = '%MODE%';
 let warn = 'unknown';
-try { warn = String(org.autojs.autojs.runtime.memory.MemoryDiagnostics.INSTANCE.isUnreclaimedWarningEnabled()); } catch (e) {}
+try { warn = String(com.taobao.idlefish.y.runtime.memory.MemoryDiagnostics.INSTANCE.isUnreclaimedWarningEnabled()); } catch (e) {}
 if (mode === 'start') {
     let before = svc.isServerSocketConnected();
     if (!before) {

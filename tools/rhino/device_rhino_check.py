@@ -3,7 +3,7 @@
 Usage: py -3.12 -I -u tools/rhino/device_rhino_check.py -s SERIAL [-s SERIAL ...] [--install] [--class NAME ...] [--inrt]
        [--callback-fixtures DIR]
 
-Meant for a Rhino jar update (Rhino-For-AutoJs6 AGENTS.md, section 5): the production script engine, block scoping and
+Meant for a Rhino jar update (Rhino-For-Idlefish6 AGENTS.md, section 5): the production script engine, block scoping and
 the Uint8Array Base64 / hex methods (RhinoConstScopingDeviceTest), class syntax and classes that extend Java classes
 (RhinoClassSyntaxDeviceTest), async functions on a real looper (RhinoAsyncDeviceTest), Unicode property escapes, ui XML bindings, Java reflection and class loading, images.resize
 arguments, the class file converters and the desugared java.nio.file (ClassFileDexerDeviceTest, JavaNioDesugarDeviceTest),
@@ -44,25 +44,25 @@ CASES = ROOT / "app/src/androidTest/assets/rhino/class-syntax-cases.js"
 ASYNC_CASES = ROOT / "app/src/androidTest/assets/rhino/async-cases.js"
 UI_CASE = ROOT / "app/src/androidTest/assets/rhino/class-syntax-ui-case.js"
 BUILD_TOOLS = pathlib.Path(os.environ.get("ANDROID_HOME", "E:/.android/sdk")) / "build-tools/37.0.0"
-INRT_PACKAGE = "org.autojs.autojs6.inrt"
+INRT_PACKAGE = "com.taobao.idlefish.y.inrt"
 INRT_TAG = "RhinoClassCase"
 INRT_TIMEOUT_SECONDS = 180
-APP_PACKAGE = "org.autojs.autojs6"
+APP_PACKAGE = "com.taobao.idlefish.y"
 CALLBACK_FIXTURES = f"/sdcard/Android/data/{APP_PACKAGE}/files/java-callback-fixtures"
-RUNNER = "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
-LOOPER = "org.autojs.autojs.core.looper.ScriptLooperCompatibilityDeviceTest"
-JAVA_CALLBACKS = "org.autojs.autojs.engine.RuntimeJavaCallbacksNativeTest"
+RUNNER = "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
+LOOPER = "com.taobao.idlefish.y.core.looper.ScriptLooperCompatibilityDeviceTest"
+JAVA_CALLBACKS = "com.taobao.idlefish.y.engine.RuntimeJavaCallbacksNativeTest"
 DEFAULT_CLASSES = [
-    "org.autojs.autojs.engine.RhinoConstScopingDeviceTest",
-    "org.autojs.autojs.engine.RhinoClassSyntaxDeviceTest",
-    "org.autojs.autojs.engine.RhinoAsyncDeviceTest",
-    "org.autojs.autojs.engine.RhinoUnicodePropertyEscapeDeviceTest",
-    "org.autojs.autojs.core.ui.widget.JsListViewDataBindingDeviceTest",
-    "org.autojs.autojs.runtime.api.modules.images.ImagesResizeRhinoInstrumentationTest",
-    "org.autojs.autojs.rhino.KotlinReflectionDeviceTest",
-    "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest",
-    "org.autojs.autojs.rhino.ClassFileDexerDeviceTest",
-    "org.autojs.autojs.rhino.JavaNioDesugarDeviceTest",
+    "com.taobao.idlefish.y.engine.RhinoConstScopingDeviceTest",
+    "com.taobao.idlefish.y.engine.RhinoClassSyntaxDeviceTest",
+    "com.taobao.idlefish.y.engine.RhinoAsyncDeviceTest",
+    "com.taobao.idlefish.y.engine.RhinoUnicodePropertyEscapeDeviceTest",
+    "com.taobao.idlefish.y.core.ui.widget.JsListViewDataBindingDeviceTest",
+    "com.taobao.idlefish.y.runtime.api.modules.images.ImagesResizeRhinoInstrumentationTest",
+    "com.taobao.idlefish.y.rhino.KotlinReflectionDeviceTest",
+    "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest",
+    "com.taobao.idlefish.y.rhino.ClassFileDexerDeviceTest",
+    "com.taobao.idlefish.y.rhino.JavaNioDesugarDeviceTest",
     f"{JAVA_CALLBACKS}#typeNamesMatchThePlatformFromApi26",
     f"{JAVA_CALLBACKS}#superCallsResolveArrayAndNestedParameterTypes",
 ] + [
@@ -166,7 +166,7 @@ threads.start(function () {{
 }});
 """
     config = {
-        "name": "AutoJs6 Rhino class cases", "packageName": INRT_PACKAGE, "versionName": "1.0.0", "versionCode": 1,
+        "name": "Idlefish6 Rhino class cases", "packageName": INRT_PACKAGE, "versionName": "1.0.0", "versionCode": 1,
         "main": "main.js", "build": {"id": f"rhino-class-{int(time.time())}", "number": 1, "time": 0},
         "launchConfig": {"requiresSharedStorage": False, "splashVisible": False, "logsVisible": False,
                          "launcherVisible": True, "runOnBoot": False},

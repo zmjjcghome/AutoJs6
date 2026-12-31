@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(autojs6_jackpal LANGUAGES CXX)
+project(idlefish6_jackpal LANGUAGES CXX)
 
 if(NOT DEFINED JACKPAL_SOURCE)
     message(FATAL_ERROR "Set JACKPAL_SOURCE to the locked upstream checkout")

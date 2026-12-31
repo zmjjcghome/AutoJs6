@@ -34,15 +34,15 @@ HINTS = {
     ),
     "shared-source": (
         "Shared code (src/main, src/debug, src/release, src/inrt*) names a declaration that only the app flavor declares, so "
-        "the packaged app template does not compile (`Unresolved reference`), although the AutoJs6 build passes. Either move "
-        "the referring code to src/app/java as well (when only AutoJs6 uses it), or reach the host feature through a "
+        "the packaged app template does not compile (`Unresolved reference`), although the Idlefish6 build passes. Either move "
+        "the referring code to src/app/java as well (when only Idlefish6 uses it), or reach the host feature through a "
         "registration point: the registration point lives in src/main with the packaged app behavior as its default, and "
-        "src/app/java/org/autojs/autojs/FlavorRegistrations.kt registers the AutoJs6 implementation (existing ones: "
+        "src/app/java/com/taobao/idlefish/y/FlavorRegistrations.kt registers the Idlefish6 implementation (existing ones: "
         + REGISTRATION_POINTS + "). A feature scripts cannot use in packaged apps reports PackagedAppUnavailable "
         "(script modules: error code PACKAGED_APP_UNAVAILABLE); it never fails silently.",
-        "共用代码 (src/main, src/debug, src/release, src/inrt*) 用到了只有 app 风味声明的类或函数: AutoJs6 能构建, 打包应用模板却编译不过 "
-        "(`Unresolved reference`). 改法二选一: 只有 AutoJs6 用的代码连同引用方一起移到 src/app/java; 或者经登记点接入: 登记点放在 "
-        "src/main, 默认值就是打包应用的行为, 由 src/app/java/org/autojs/autojs/FlavorRegistrations.kt 注册 AutoJs6 的实现 (已有的登记点: "
+        "共用代码 (src/main, src/debug, src/release, src/inrt*) 用到了只有 app 风味声明的类或函数: Idlefish6 能构建, 打包应用模板却编译不过 "
+        "(`Unresolved reference`). 改法二选一: 只有 Idlefish6 用的代码连同引用方一起移到 src/app/java; 或者经登记点接入: 登记点放在 "
+        "src/main, 默认值就是打包应用的行为, 由 src/app/java/com/taobao/idlefish/y/FlavorRegistrations.kt 注册 Idlefish6 的实现 (已有的登记点: "
         + REGISTRATION_POINTS + "). 打包应用里用不了的脚本功能报 PackagedAppUnavailable (脚本模块用错误码 PACKAGED_APP_UNAVAILABLE), "
         "不允许静默失败.",
     ),
@@ -59,11 +59,11 @@ HINTS = {
         "这个文件里既有名单内的顶层声明, 也有名单外的. 先拆分: 名单内的声明放到 src/app/java 下的新文件, 其余留在共用源集.",
     ),
     "string-move": (
-        "Strings only AutoJs6 uses are in src/main/res. Move them with `py -3.12 -I tools/size/inrt_string_owner.py --apply` "
-        "(all 11 values directories, sorted by name; it stages only its own changes). New AutoJs6-only strings go straight "
+        "Strings only Idlefish6 uses are in src/main/res. Move them with `py -3.12 -I tools/size/inrt_string_owner.py --apply` "
+        "(all 11 values directories, sorted by name; it stages only its own changes). New Idlefish6-only strings go straight "
         "to src/app/res/values*/strings.xml.",
-        "只有 AutoJs6 用的字符串在 src/main/res 里. 用 `py -3.12 -I tools/size/inrt_string_owner.py --apply` 搬走 (11 个 values 目录, "
-        "按 name 升序, 只暂存它自己的改动). 新增的 AutoJs6 专用文案直接写进 src/app/res/values*/strings.xml.",
+        "只有 Idlefish6 用的字符串在 src/main/res 里. 用 `py -3.12 -I tools/size/inrt_string_owner.py --apply` 搬走 (11 个 values 目录, "
+        "按 name 升序, 只暂存它自己的改动). 新增的 Idlefish6 专用文案直接写进 src/app/res/values*/strings.xml.",
     ),
     "string-broken": (
         "Shared code or a shared resource names a string that only src/app/res declares, so the packaged app template does "
@@ -73,9 +73,9 @@ HINTS = {
         "或者把引用它的代码或资源也移到 app 风味.",
     ),
     "res-move": (
-        "Resources only AutoJs6 uses are in src/main/res. Move them with `py -3.12 -I tools/size/inrt_res_owner.py --apply`. "
-        "New AutoJs6-only layouts, menus, xml files, drawables, raw files and colors go straight to src/app/res.",
-        "只有 AutoJs6 用的资源在 src/main/res 里. 用 `py -3.12 -I tools/size/inrt_res_owner.py --apply` 搬走. 新增的 AutoJs6 专用布局, "
+        "Resources only Idlefish6 uses are in src/main/res. Move them with `py -3.12 -I tools/size/inrt_res_owner.py --apply`. "
+        "New Idlefish6-only layouts, menus, xml files, drawables, raw files and colors go straight to src/app/res.",
+        "只有 Idlefish6 用的资源在 src/main/res 里. 用 `py -3.12 -I tools/size/inrt_res_owner.py --apply` 搬走. 新增的 Idlefish6 专用布局, "
         "菜单, xml, drawable, raw 与 color 直接放 src/app/res.",
     ),
     "res-broken": (
@@ -105,23 +105,23 @@ HINTS = {
     ),
     "manifest": (
         "The packaged app template declares a component (activity, activity-alias, service, receiver, provider) or an "
-        "intent-filter action that tools/size/inrt-manifest-allowlist.txt does not allow. AutoJs6-only components belong in "
+        "intent-filter action that tools/size/inrt-manifest-allowlist.txt does not allow. Idlefish6-only components belong in "
         "app/src/app/AndroidManifest.xml (debug probes in app/src/appDebug/AndroidManifest.xml); src/main and src/inrt "
         "declare only what packaged apps use. If packaged apps need it, add the line `--suggest` prints to the allowlist and "
         "give the reason in the commit message.",
         "打包应用模板声明了允许名单 tools/size/inrt-manifest-allowlist.txt 之外的组件 (activity, activity-alias, service, receiver, "
-        "provider) 或 intent-filter action. AutoJs6 专用的组件声明在 app/src/app/AndroidManifest.xml (debug 探针放 "
+        "provider) 或 intent-filter action. Idlefish6 专用的组件声明在 app/src/app/AndroidManifest.xml (debug 探针放 "
         "app/src/appDebug/AndroidManifest.xml); src/main 与 src/inrt 只声明打包应用要用的. 打包应用确实需要时, 把 `--suggest` 打印的"
         "行加进允许名单, 并在提交说明里写明理由.",
     ),
     "size": (
         "The packaged app template grew more than the limit since the baseline of tools/size/inrt-size-budget.json. Read "
-        "the tables above: AutoJs6-only code, libraries or resources in the shared source sets (new packages are the usual "
+        "the tables above: Idlefish6-only code, libraries or resources in the shared source sets (new packages are the usual "
         "suspects) go to the app flavor (src/app/java, src/app/res, `appImplementation` with its packages in "
         "tools/size/inrt-excluded-packages.txt). If the growth is intended, update the baseline in the same commit with "
         "`py -3.12 -I tools/size/inrt_size_gate.py --update --source \"<commit and build>\"` and give the reason in the "
         "commit message.",
-        "打包应用模板比 tools/size/inrt-size-budget.json 的基线涨得超过了上限. 看上面的表: 误入共用源集的 AutoJs6 专用代码, 库或资源 "
+        "打包应用模板比 tools/size/inrt-size-budget.json 的基线涨得超过了上限. 看上面的表: 误入共用源集的 Idlefish6 专用代码, 库或资源 "
         "(新出现的包最可疑) 移到 app 风味 (src/app/java, src/app/res, 库用 `appImplementation` 并把包名写进 "
         "tools/size/inrt-excluded-packages.txt). 增长是有意的, 就在同一个提交里用 "
         "`py -3.12 -I tools/size/inrt_size_gate.py --update --source \"<提交与构建>\"` 更新基线, 并在提交说明里写明原因.",

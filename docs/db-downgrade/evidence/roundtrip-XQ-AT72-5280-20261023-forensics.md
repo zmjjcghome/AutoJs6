@@ -4,7 +4,7 @@
 - 脚本: `tools/db-downgrade/roundtrip.py` (ROADMAP P0.3, T6); 代码版本 TimedTask 5 / IntentTask 4
 - 每节一次运行, 只记通过 / 失败与关键数值 (R4)
 
-## 18:45:57 forensics org.autojs.autojs6.inrt INFO
+## 18:45:57 forensics com.taobao.idlefish.y.inrt INFO
 
 - 只读取证: dumpsys package / dropbox / activity processes / jobscheduler / alarm, logcat -b events; 未装包, 未改设置
 
@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | package | - | versionCode 5280, versionName 6.8.0, installer -, flags [DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA LARGE_HEAP] |
 | install times | - | first 2026-09-14 18:07:47, last update 2026-10-22 17:33:09 |
-| provider authorities | - | org.autojs.autojs6.inrt.androidx-startup, org.autojs.autojs6.inrt.com.twofortyfouram.spackle.internal.default, org.autojs.autojs6.inrt.deviceid.provider, org.autojs.autojs6.inrt.explorer_action_output, org.autojs.autojs6.inrt.fileprovider, org.autojs.autojs6.inrt.plugin.settings, org.autojs.autojs6.inrt.shizuku |
+| provider authorities | - | com.taobao.idlefish.y.inrt.androidx-startup, com.taobao.idlefish.y.inrt.com.twofortyfouram.spackle.internal.default, com.taobao.idlefish.y.inrt.deviceid.provider, com.taobao.idlefish.y.inrt.explorer_action_output, com.taobao.idlefish.y.inrt.fileprovider, com.taobao.idlefish.y.inrt.plugin.settings, com.taobao.idlefish.y.inrt.shizuku |
 | resolver entries | - | receiver 47, service 5 |
 | dropbox data_app_crash | - | no entry for the package (rotated or never written) |
 | dropbox window | - | 75 entries of all tags, oldest 2026-10-20 15:34:59 |

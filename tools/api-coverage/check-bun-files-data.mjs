@@ -14,12 +14,12 @@ import {resolve, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {hostExports} from './host-exports.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), workspace = resolve(root, '..');
-const bun = resolve(workspace, 'AutoJs6-Plugin-Bun-Runtime');
+const bun = resolve(workspace, 'Idlefish6-Plugin-Bun-Runtime');
 const read = path => readFileSync(path, 'utf8');
 const sync = (script, ...args) => execFileSync(process.execPath, [resolve(bun, 'tools/host-client', script), '--check', ...args], {stdio: 'inherit'});
 sync('sync-mediainfo.mjs');
-sync('sync-axios.mjs', '--libraries-root', resolve(workspace, 'AutoJs6-Plugin-Bundled-Libraries'));
-const {createHostClient, HOST_API_METHODS} = await import(pathToFileURL(resolve(bun, 'app/src/main/assets/autojs6/host-client.mjs')));
+sync('sync-axios.mjs', '--libraries-root', resolve(workspace, 'Idlefish6-Plugin-Bundled-Libraries'));
+const {createHostClient, HOST_API_METHODS} = await import(pathToFileURL(resolve(bun, 'app/src/main/assets/idlefish6/host-client.mjs')));
 // A client without any grant: building the members must not reach the host.
 const host = await createHostClient({socket: 'coverage', fetch: async url => {
   assert(url.endsWith('/info'), 'Coverage inspection must not call the host');
@@ -60,10 +60,10 @@ for (const name of ['Color', 'open', 'axios', 'dayjs', 'pangu', 'cheerio', 'i18n
 // mediainfo: the registered exports, the host's Node bridge methods and the grant.
 const mediainfo = exported.names('mediainfo');
 assert.deepEqual(sorted(Object.keys(host.mediainfo)), mediainfo, 'host.mediainfo differs from the Rhino mediainfo exports');
-const protocol = read(resolve(root, 'app/src/main/java/org/autojs/autojs/engine/NodeBridgeProtocol.kt'));
+const protocol = read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/engine/NodeBridgeProtocol.kt'));
 const methods = sorted([...protocol.match(/val mediainfoMethods = setOf\(([^)]*)\)/)[1].matchAll(/"(\w+)"/g)].map(match => match[1]));
 assert.deepEqual(sorted(HOST_API_METHODS['mediainfo.control']), methods, 'mediainfo.control: Bun client / host drift');
-const grants = read(resolve(root, 'app/src/main/java/org/autojs/autojs/core/plugin/bun/BunHostCapabilityGrants.kt'));
+const grants = read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/core/plugin/bun/BunHostCapabilityGrants.kt'));
 assert(grants.includes('const val MEDIAINFO_CONTROL = "mediainfo.control"'), 'BunHostCapabilityGrants lacks mediainfo.control');
 assert((grants.match(/MEDIAINFO_CONTROL/g) || []).length >= 5, 'mediainfo.control is not granted, listed and validated like the other grants');
 const settings = read(resolve(root, 'app/src/main/res/xml/fragment_plugin_settings_preferences_official.xml'));
@@ -75,7 +75,7 @@ for (const language of languages) {
 }
 
 // Declarations and documentation.
-const declarations = read(resolve(bun, 'app/src/main/assets/autojs6/host-client.d.mts'));
+const declarations = read(resolve(bun, 'app/src/main/assets/idlefish6/host-client.d.mts'));
 assert(/export type HostCapability = [^;]*"mediainfo\.control"/.test(declarations), 'HostCapability lacks mediainfo.control');
 assert(declarations.includes('readonly mediainfo: RuntimeMediainfo.MediainfoModule;'), 'HostClient does not declare mediainfo');
 for (const declared of ['readonly colors: RuntimeColors.ColorsModule;', 'readonly zip: RuntimeZip.ZipModule;', 'readonly mime: RuntimeMime.MimeModule;', 'readonly recorder:'])

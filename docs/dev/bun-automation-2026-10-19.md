@@ -49,7 +49,7 @@ During the initial batch, the installed host package's service remained UNBOUND 
 
 The separate unavailable-service gate verifies both Node and Bun report `isEnabled() == false` and reject a real selector operation. Bun returns `HOST_UNAVAILABLE` instead of returning an empty or successful action result. Enabling a system switch alone is not proof that the service is operational. These negative results and the failed positive-gate logs remain archived as evidence of the earlier state.
 
-On 2026-10-19, after the user reported disabling and re-enabling AutoJs6 accessibility, the follow-up saved a fresh device snapshot and reinstalled the exact archived candidates: host `45e70d5d63f0`, host test `36d605a0316c`, Node `5adefeb7a5e5` and Bun `14db8ec89c0c` (SHA-256 prefixes). Full hashes were checked against the installed APKs before accepting the result. Android then reported the host service bound, with no pending binding or crashed services. `BunAutomationDeviceTest#accessibilityAndIntentsReachAnotherUid` passed in **39.988 seconds**, and its owned JSON proof contains successful Node and Bun action/Intent results, including the 10000 ms Bun gesture.
+On 2026-10-19, after the user reported disabling and re-enabling Idlefish6 accessibility, the follow-up saved a fresh device snapshot and reinstalled the exact archived candidates: host `45e70d5d63f0`, host test `36d605a0316c`, Node `5adefeb7a5e5` and Bun `14db8ec89c0c` (SHA-256 prefixes). Full hashes were checked against the installed APKs before accepting the result. Android then reported the host service bound, with no pending binding or crashed services. `BunAutomationDeviceTest#accessibilityAndIntentsReachAnotherUid` passed in **39.988 seconds**, and its owned JSON proof contains successful Node and Bun action/Intent results, including the 10000 ms Bun gesture.
 
 No production or test source changed for this recheck, and no reboot was performed by the test driver. The pass closes the outstanding Redmi host action gate; it does not establish the root cause of the earlier binding failure. Supplementary APK receipts, full service-state snapshots, test output, JSON proof and their hashes are retained in `.bak/bun-automation-redmi-20261019/`, separately from the initial batch's immutable evidence.
 
@@ -64,11 +64,11 @@ No production or test source changed for this recheck, and no reboot was perform
 
 | JVM suite | Discovered | Skipped |
 | --- | ---: | ---: |
-| AutoJs6 | 4721 | 26 |
-| AutoJs6-Plugin-Bun-Runtime | 59 | 0 |
-| AutoJs6-Plugin-Ace-Editor | 187 | 0 |
-| AutoJs6-Plugin-APK-Builder-Template | 40 | 0 |
-| AutoJs6-Plugin-Offline-Docs | 2 | 0 |
+| Idlefish6 | 4721 | 26 |
+| Idlefish6-Plugin-Bun-Runtime | 59 | 0 |
+| Idlefish6-Plugin-Ace-Editor | 187 | 0 |
+| Idlefish6-Plugin-APK-Builder-Template | 40 | 0 |
+| Idlefish6-Plugin-Offline-Docs | 2 | 0 |
 
 Total: 5009 discovered, 4983 passed, 26 skipped, zero failures/errors.
 
@@ -80,6 +80,6 @@ The candidate Runtime Kit uses verified host base `c1aea044d5726141309f0eac0222e
 
 At the end of the initial batch, original installed APK hashes, camera/microphone grants and flags, accessibility service settings, media volume and rotation were restored on both phones. Clipboard restoration runs in test finally blocks. Task-only apps, generated device APKs and owned fixture preferences were removed; the previous SDK fixture file was restored. Verified original APK backup copies are removed only after successful restoration. Tested APKs, exact receipts, JSON proofs, failed attempts, signatures and DEX hashes remain in ignored `.bak/bun-automation-20261019/` folders.
 
-After the supplementary Redmi run, all four APKs were restored to their freshly captured original SHA-256 values, volume and rotation were restored, and owned fixture data was removed. The user's latest choice to keep AutoJs6 accessibility enabled was retained together with the other original enabled services. The restored host was confirmed bound, with no pending binding or crashed services. Fresh original backup copies were removed only after verification; the separate supplementary evidence and restoration receipt remain archived. Xiaomi was not changed during this recheck, and no audio was played.
+After the supplementary Redmi run, all four APKs were restored to their freshly captured original SHA-256 values, volume and rotation were restored, and owned fixture data was removed. The user's latest choice to keep Idlefish6 accessibility enabled was retained together with the other original enabled services. The restored host was confirmed bound, with no pending binding or crashed services. Fresh original backup copies were removed only after verification; the separate supplementary evidence and restoration receipt remain archived. Xiaomi was not changed during this recheck, and no audio was played.
 
 This adds the three Bun automation families, not full Rhino or Node API parity. Coordinate click retains the current Node provider restriction; use an explicitly granted single-point gesture. Java objects, privileged/dual-app operations and the remaining storage/database/sensor/scheduling and specialized runtime modules still need their own coverage decisions.

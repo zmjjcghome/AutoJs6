@@ -2,7 +2,7 @@
 
 Usage: py -3.12 -I tools/settings/device_seal_check.py -s SERIAL [-s SERIAL] --out DIR [--wait SECONDS]
 
-On every device, device/seal_check.js (run inside AutoJs6) captures the credentials and appearance categories, writes
+On every device, device/seal_check.js (run inside Idlefish6) captures the credentials and appearance categories, writes
 them as the export wizard does (SettingsExporter with the device key of the app) and reads the archive back with that
 key: both categories must read, with the entries the manifest lists. The archive is pulled to DIR/<serial>.zip and
 checked with archive_inspect.py (credentials sealed, structure). With two devices, each archive is then read on the

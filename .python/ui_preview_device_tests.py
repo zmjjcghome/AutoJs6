@@ -20,8 +20,8 @@ import sys
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RUNNER = "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
-TEST = "org.autojs.autojs.core.ui.preview.UiPreviewServiceTest"
+RUNNER = "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
+TEST = "com.taobao.idlefish.y.core.ui.preview.UiPreviewServiceTest"
 # am instrument status codes: 1 start, 0 ok, -1 error, -2 failure, -3 ignored, -4 assumption failure.
 RESULTS = {"0": "PASS", "-1": "FAIL", "-2": "FAIL", "-3": "SKIP", "-4": "SKIP"}
 
@@ -33,7 +33,7 @@ def adb(serial: str, *args: str, timeout: float | None = None) -> str:
 def install(serial: str) -> None:
     abi = adb(serial, "shell", "getprop", "ro.product.cpu.abi").strip()
     outputs = ROOT / "app" / "build" / "outputs" / "apk"
-    apks = sorted((outputs / "app" / "debug").glob(f"autojs6-v*-{abi}.apk")) or sorted((outputs / "app" / "debug").glob("autojs6-v*-universal.apk"))
+    apks = sorted((outputs / "app" / "debug").glob(f"idlefish6-v*-{abi}.apk")) or sorted((outputs / "app" / "debug").glob("idlefish6-v*-universal.apk"))
     if not apks:
         sys.exit(f"no host debug APK for {abi}; build :app:assembleAppDebug first")
     for apk, flags in ((apks[-1], ["-r", "-d", "-t"]), (outputs / "androidTest" / "app" / "debug" / "app-app-debug-androidTest.apk", ["-r", "-t"])):

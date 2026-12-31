@@ -10,7 +10,7 @@
 在仓库根目录执行:
 
 ```powershell
-.\gradlew.bat --no-daemon --no-parallel --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx12g -XX:+UseG1GC -Dfile.encoding=UTF-8' '-Pautojs.sdk.lint.verify=true' :app:lintAppDebug
+.\gradlew.bat --no-daemon --no-parallel --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx12g -XX:+UseG1GC -Dfile.encoding=UTF-8' '-Pidlefish.sdk.lint.verify=true' :app:lintAppDebug
 ```
 
 保留 `app/build/reports/lint-results-appDebug.xml` 和命令日志后再修改代码。
@@ -38,7 +38,7 @@ python -m unittest discover -s tools/lint_audit -p 'test_*.py' -v
 `--fail-on-new-errors` 仅检查新增 Error/Fatal, 不代表已有错误归零。
 消失的诊断也可能来自明确说明理由的局部注解或其他任务的修改, 应结合源码差异判断。
 
-## 冻结的 AutoJs4 兼容范围
+## 冻结的 Idlefish4 兼容范围
 
 `app/lint.xml` 使用 `issue id="all"` 下的 `ignore path` 排除:
 
@@ -61,7 +61,7 @@ Android lint 配置与路径规则参见 [官方 lint 配置说明](https://goog
 4. **资源整理**: `UnusedResources` 和图标告警不能直接转换成删除或重命名操作。脚本资源解析器支持通过名称访问宿主资源, 须先核对动态访问和兼容契约。
 5. **依赖与建议用法**: 依赖升级、布局重构、批量采用 KTX 等应在独立变更中验证。
 
-资源动态访问的入口包括 `runtime/api/augment/autojs/Autojs.kt` 的资源代理,
+资源动态访问的入口包括 `runtime/api/augment/idlefish/Idlefish.kt` 的资源代理,
 以及 `core/ui/inflater/AndroidResourceResolver.kt` 的名称解析。静态引用为空不足以证明资源可以删除。
 `CheckResult` 需区分界面订阅和独立的一次性后台操作; 例如 `MailTriggerReceiver` 使用
 `goAsync()` 并在订阅的完成/失败路径调用 `finish()`, 不能为了消除告警就在 `onReceive` 返回时取消操作。

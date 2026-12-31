@@ -83,12 +83,12 @@ Gradle version: 9.5.0
 > Task :app:assembleRelease
 
 > Task :app:verifyReleaseNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Screen-Color-Picker\app\build\reports\native-alignment\Release.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-Screen-Color-Picker\app\build\reports\native-alignment\Release.json
 
 > Task :app:verifySignedReleaseArtifacts
 
 > Task :app:appendDigestToReleasedFiles
-Destination: D:\idea-projects\AutoJs6-Plugin-Screen-Color-Picker\app\releases
+Destination: D:\idea-projects\Idlefish6-Plugin-Screen-Color-Picker\app\releases
 
 BUILD SUCCESSFUL in 14s
 53 actionable tasks: 7 executed, 46 up-to-date

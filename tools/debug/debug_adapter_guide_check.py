@@ -6,7 +6,7 @@ Usage:
   py -3.12 -I tools/debug/debug_adapter_guide_check.py SERIAL --case lift [--out DIR]
   py -3.12 -I tools/debug/debug_adapter_guide_check.py SERIAL --case stopped [--out DIR]
 
-Needs the debuggable AutoJs6 app build and its instrumentation package (`:app:assembleAppDebug`,
+Needs the debuggable Idlefish6 app build and its instrumentation package (`:app:assembleAppDebug`,
 `:app:assembleAppDebugAndroidTest`) and 3-Probe Debugger installed.
 
 --case warning runs `aWarningOfThePluginShowsOnTheDrawerItem`: the switch opens the listener, the background restriction
@@ -16,7 +16,7 @@ Needs the debuggable AutoJs6 app build and its instrumentation package (`:app:as
   restriction (`RUN_ANY_IN_BACKGROUND`), which HyperOS lifts while the plugin is on screen and restores about a minute
   after it left; elsewhere pass --inject, and the test feeds the same text of the plugin to the owner.
 --case lift runs `aLiftedRestrictionClearsTheWarning` and needs someone at the device: with the warning shown the test
-  opens the app info of the plugin, the person sets its battery use to "No restrictions" and goes back to AutoJs6, and
+  opens the app info of the plugin, the person sets its battery use to "No restrictions" and goes back to Idlefish6, and
   the warning leaves the drawer item without a toast (up to 3 minutes). Uninstalling the plugin afterwards resets it.
 --case stopped runs `aPluginForceStoppedWhileOnIsRecoveredThenExplained`: the plugin is force-stopped while the switch is
   on and comes back by itself, a second force-stop within the backoff shows "Force-stopped, activation required" with the
@@ -32,10 +32,10 @@ import subprocess
 import sys
 import time
 
-PKG = 'org.autojs.autojs6'
-PLUGIN_PKG = 'io.github.supermonster003.autojs6.plugin.three.probe.debugger'
+PKG = 'com.taobao.idlefish.y'
+PLUGIN_PKG = 'io.github.supermonster003.idlefish6.plugin.three.probe.debugger'
 RUNNER = f'{PKG}.test/androidx.test.runner.AndroidJUnitRunner'
-TEST = 'org.autojs.autojs.app.tool.DebugAdapterToolDeviceTest'
+TEST = 'com.taobao.idlefish.y.app.tool.DebugAdapterToolDeviceTest'
 TAG = 'DebugAdapterToolDeviceTest'
 CASES = {
     'warning': 'aWarningOfThePluginShowsOnTheDrawerItem',
@@ -125,7 +125,7 @@ def main():
     if args.case in ('warning', 'lift'):
         print(f'INFO RUN_ANY_IN_BACKGROUND of the plugin before the run: {background_mode(serial)}')
     if args.case == 'lift':
-        print('INFO when the app info of 3-Probe Debugger opens: set its battery use to "No restrictions", then go back to AutoJs6')
+        print('INFO when the app info of 3-Probe Debugger opens: set its battery use to "No restrictions", then go back to Idlefish6')
     # A listener left over from an earlier run would be adopted without reporting its warnings again; the test activates
     # the plugin, so its listener starts anew. zh-CN: 先前运行留下的监听会被接管而不再报告警告; 测试会激活插件, 使其监听重新启动.
     shell(serial, f'am force-stop {PLUGIN_PKG}')

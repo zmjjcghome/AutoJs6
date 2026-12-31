@@ -32,7 +32,7 @@ drawable-mdpi/ic_menu_view.png,827,680,147,LA,32,32
 drawable-mdpi/ic_schedule_black_48dp.png,687,584,103,LA,48,48
 drawable-mdpi/ic_settings_ethernet_white_24dp.png,269,208,61,LA,24,24
 drawable-mdpi/ic_zoom_out_map_white_24dp.png,235,170,65,LA,24,24
-drawable-night/autojs6.png,4811,1586,3225,RGBA,300,90
+drawable-night/idlefish6.png,4811,1586,3225,RGBA,300,90
 drawable-night/ic_add_48dp.png,2367,64,2303,RGBA,192,192
 drawable-night/ic_edit_smaller.png,2603,450,2153,LA,96,96
 drawable-night/ic_media_menu.png,5764,1514,4250,RGBA,512,512
@@ -1089,11 +1089,11 @@ drawable-xxxhdpi/ic_settings_ethernet_white_24dp.png,930,738,192,LA,96,96
 drawable-xxxhdpi/ic_zoom_out_map_white_24dp.png,584,410,174,LA,96,96
 drawable/arrow_down.png,1328,196,1132,RGBA,22,15
 drawable/arrow_up.png,1304,194,1110,RGBA,22,15
-drawable/autojs.png,4604,1880,2724,RGBA,270,90
-drawable/autojs6.png,3854,1588,2266,RGBA,300,90
-drawable/autojs6_material.png,45565,22548,23017,RGBA,256,256
-drawable/autojs6_status_bar_icon.png,3608,1184,2424,RGBA,96,96
-drawable/autojs_material.png,59390,22126,37264,RGBA,256,256
+drawable/idlefish.png,4604,1880,2724,RGBA,270,90
+drawable/idlefish6.png,3854,1588,2266,RGBA,300,90
+drawable/idlefish6_material.png,45565,22548,23017,RGBA,256,256
+drawable/idlefish6_status_bar_icon.png,3608,1184,2424,RGBA,96,96
+drawable/idlefish_material.png,59390,22126,37264,RGBA,256,256
 drawable/avatar_developer.png,40637,20664,19973,RGBA,256,256
 drawable/download.png,6009,2116,3893,RGBA,200,200
 drawable/downvote.png,3032,1178,1854,RGBA,135,135

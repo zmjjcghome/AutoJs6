@@ -5,7 +5,7 @@
 ## 被测版本与工具
 
 - 宿主: 隔离克隆 `E:/.cache/companion-p10-close` (master `9f290c3c0`, 含 `37c92fcc9` 的 `plugins` 能力与全部伴生包提交) 的 debug 构建, versionName 6.8.1; 克隆内把 VERSION_BUILD 临时改为 6643 (共享工作区未改), 以便覆盖安装真机上的 6641. `assembleAppDebug` + `assembleAppDebugAndroidTest` (`--no-daemon`, in-process Kotlin) 18 分钟成功: universal 53231700 字节, x86_64 51915500 字节, 测试包 7517516 字节. 本次回归没有改宿主代码 (只修正一处 KDoc, 见 "发现").
-- 命令行: AutoJs6-Companion-CLI `788ef49` (1.1.0), Node.js 24.15.0.
+- 命令行: Idlefish6-Companion-CLI `788ef49` (1.1.0), Node.js 24.15.0.
 - 设备脚本: `tools/companion/device_pack_check.py` (导出, 制作的包的向导应用), `device_deploy_matrix.py` (多台部署, 核对, 还原), `device_unattended_check.py` (反向检查, 口令), `pack_inspect.py`. 本次对脚本的三处修正见 "工具修正".
 
 | 设备 | 系统 | 序列号 | 用途 |
@@ -44,7 +44,7 @@
 核对 (`check`, 每台设备逐项, 全部 PASS):
 
 - 插件: 版本与来源同包和测前快照相符 (内嵌 / ABI 不符改下载 / 同版本跳过 / 仅清单从索引), 其他插件未改动; 再次部署全部 `INSTALLED_SAME / SKIPPED`.
-- 权限: 10 项授予 (9 项 + 无障碍) 都为 GRANTED, 设备读数 (`appops`, `dumpsys package`, `deviceidle`, 通知监听, 无障碍设置) 与 AutoJs6 自己的读取一致; 10 s 后无障碍服务仍开启 (结果 `ALREADY_ON`); 宿主结果 `missing` 为空.
+- 权限: 10 项授予 (9 项 + 无障碍) 都为 GRANTED, 设备读数 (`appops`, `dumpsys package`, `deviceidle`, 通知监听, 无障碍设置) 与 Idlefish6 自己的读取一致; 10 s 后无障碍服务仍开启 (结果 `ALREADY_ON`); 宿主结果 `missing` 为空.
 - 设置: 轮 A 三台只导入 console (左出 28 个分类, 0 个插件设置), `undo` 可用; 轮 B 模拟器导入 28 个分类 + MCP Server 插件设置 (written 18, changed 16), `password used`.
 - 文件: 轮 A 4 个 WRITTEN (`/sdcard/Scripts/p5-fixture`), 轮 B / C 4 个 UNCHANGED.
 - 两个 inbox 都已清空; 部署后没有对话框留在前台.
@@ -61,8 +61,8 @@
 
 | 设备 | 测前 | 测后 |
 | --- | --- | --- |
-| Redmi | AutoJs6 6641 (md5 85e234f4), 59 个插件, 无障碍 1 个服务 (不含 AutoJs6), appops / pm / deviceidle / 通知监听如快照, 无测试目录 | 相同 (`same as before`); 卸载 3-Color Picker, 3-Prism Camera, 3-Stamp Mail |
-| OnePlus | AutoJs6 6641 (md5 91844af8), 33 个插件, 无障碍 0 个服务, 其余如快照, 无测试目录 | 相同 (`same as before`); 卸载同上三个 |
+| Redmi | Idlefish6 6641 (md5 85e234f4), 59 个插件, 无障碍 1 个服务 (不含 Idlefish6), appops / pm / deviceidle / 通知监听如快照, 无测试目录 | 相同 (`same as before`); 卸载 3-Color Picker, 3-Prism Camera, 3-Stamp Mail |
+| OnePlus | Idlefish6 6641 (md5 91844af8), 33 个插件, 无障碍 0 个服务, 其余如快照, 无测试目录 | 相同 (`same as before`); 卸载同上三个 |
 
 设置的 console 导入 0 项改动, 且已由维护者撤销. 两台的宿主数据保留.
 
@@ -71,10 +71,10 @@
 制作 (命令行 1.1.0):
 
 ```shell
-autojs6-companion build p10-built.aj6pack --plugins-file plugins.txt --abi x86_64 --settings p5-sample.aj6pack --permissions p5-sample.aj6pack --files-dir files --name "P10 build check"
+idlefish6-companion build p10-built.aj6pack --plugins-file plugins.txt --abi x86_64 --settings p5-sample.aj6pack --permissions p5-sample.aj6pack --files-dir files --name "P10 build check"
 ```
 
-`plugins.txt` 为 `three.color.picker`, `mcp.server`, `pinyin4j@40`, `three.stamp.mail manifest-only`; 设置与权限取自链路一的导出包 (加密部分带口令槽); 文件 4 个 (`p10-build/`, 含非 ASCII 文件名). 结果 4417095 字节, 自检 2.5 s; 宿主一栏为 `NAMED` 6.8.1 (6643, 取自设置归档, T45), 来源设备 `autojs6-companion 1.1.0` / x86_64; 命令行 `inspect` 与 `pack_inspect.py` 都为 `structure: PASS (0 problems)`.
+`plugins.txt` 为 `three.color.picker`, `mcp.server`, `pinyin4j@40`, `three.stamp.mail manifest-only`; 设置与权限取自链路一的导出包 (加密部分带口令槽); 文件 4 个 (`p10-build/`, 含非 ASCII 文件名). 结果 4417095 字节, 自检 2.5 s; 宿主一栏为 `NAMED` 6.8.1 (6643, 取自设置归档, T45), 来源设备 `idlefish6-companion 1.1.0` / x86_64; 命令行 `inspect` 与 `pack_inspect.py` 都为 `structure: PASS (0 problems)`.
 
 向导应用 (emulator-5810, 即导出端, 设备密钥保留; 仪器测试 `CompanionPackDeviceTest.applyWithoutSystemConfirmations`, 不点按):
 
@@ -89,7 +89,7 @@ autojs6-companion build p10-built.aj6pack --plugins-file plugins.txt --abi x86_6
 
 上一批 (P9.1) 在单台模拟器上应用同一设备导出的包, 任务几百毫秒完成, busy / info-shows-task / cancel / interrupted 没有测到. 本次在 emulator-5812 上 `-wipe-data` 后只装宿主 6643 (授予所有文件访问), 源包换成命令行制作的大包: 链路一导出包的设置归档 (加密, 口令) 加两个 300 MB 随机文件, 629347299 字节 (`build --settings ... --files-dir ...`, 自检 40.1 s). 瘦身包仍带这 600 MB 文件, 任务的整包校验持续数秒.
 
-结果 22 / 22 PASS: `apply-no-arg`, `apply-bad-name`, `apply-unknown-extra`, `apply-bad-policy`, `apply-int-extra`, `apply-bad-plugins`, `apply-plugins-without-settings` (以上 BAD_ARGUMENT), `apply-missing-pack` (NOT_FOUND), `apply-missing-password-file` (PASSWORD_FILE_MISSING), `unknown-method` (UNKNOWN_METHOD), `status-unknown-task` (NO_TASK), `status-bad-id`, `status-bad-wait`, `cancel-no-id` (BAD_ARGUMENT), `apply-empty-password` (PASSWORD_EMPTY, 口令文件已删), `apply-invalid-pack` (INVALID_PACK, MANIFEST_NOT_FIRST), `task-invalid-pack` (任务 failed INVALID_PACK, HASH_MISMATCH), 以及上一批未测到的 `busy` (STARTED 后第二个 apply 得到 BUSY 且 taskId 相同), `info-shows-task` (info 列出该任务, phase verify), `cancel` (cancelRequested true, 任务在 verify 中结束为 cancelled / CANCELLED), `cancel-finished` (已结束的任务 cancelRequested false), `interrupted` (任务运行 1 s 后 `am force-stop`, status 为 failed / INTERRUPTED, "The process of AutoJs6 ended during verify").
+结果 22 / 22 PASS: `apply-no-arg`, `apply-bad-name`, `apply-unknown-extra`, `apply-bad-policy`, `apply-int-extra`, `apply-bad-plugins`, `apply-plugins-without-settings` (以上 BAD_ARGUMENT), `apply-missing-pack` (NOT_FOUND), `apply-missing-password-file` (PASSWORD_FILE_MISSING), `unknown-method` (UNKNOWN_METHOD), `status-unknown-task` (NO_TASK), `status-bad-id`, `status-bad-wait`, `cancel-no-id` (BAD_ARGUMENT), `apply-empty-password` (PASSWORD_EMPTY, 口令文件已删), `apply-invalid-pack` (INVALID_PACK, MANIFEST_NOT_FIRST), `task-invalid-pack` (任务 failed INVALID_PACK, HASH_MISMATCH), 以及上一批未测到的 `busy` (STARTED 后第二个 apply 得到 BUSY 且 taskId 相同), `info-shows-task` (info 列出该任务, phase verify), `cancel` (cancelRequested true, 任务在 verify 中结束为 cancelled / CANCELLED), `cancel-finished` (已结束的任务 cancelRequested false), `interrupted` (任务运行 1 s 后 `am force-stop`, status 为 failed / INTERRUPTED, "The process of Idlefish6 ended during verify").
 
 脚本的 `negative` 共有上列 22 项检查; P9.1 证据记为 "19 / 23", 与脚本的项数不符 (该轮未测到的仍是这 4 项). 至此 22 项都有通过的结果. `secrets` 4 / 4 PASS (logcat 11037857 字节, 任务记录 3 条, 私有 inbox 无口令文件).
 

@@ -2,9 +2,9 @@
 
 更新日期: 2026-10-23 (P3 立项: Q5 / Q6 / Q7 拍板为 D14 / D15 / D16; 2026-10-22 立项, 同日 P0 完成, Q1 / Q2 拍板为 D10 / D11)
 
-本文是 GitHub issue #474 "shizuku-service-autojs6 僵尸进程导致 oom" 的可执行状态表. 它记录立项时查明的事实 (第 1 节), 维护者 2026-10-22 经三轮选择题确认的 9 项决策 (第 2 节), 派生技术决策 (第 3 节), 红线 (第 4 节), 阶段任务 (第 5 节) 与附录 (决策记录, 证据数字, 待决事项, 文件地图). 内存路线图 `docs/memory/ROADMAP.md` 附录 C Q4 决定该 issue 不纳入内存路线图, Q52 决定单独立项, 位置即本文.
+本文是 GitHub issue #474 "shizuku-service-idlefish6 僵尸进程导致 oom" 的可执行状态表. 它记录立项时查明的事实 (第 1 节), 维护者 2026-10-22 经三轮选择题确认的 9 项决策 (第 2 节), 派生技术决策 (第 3 节), 红线 (第 4 节), 阶段任务 (第 5 节) 与附录 (决策记录, 证据数字, 待决事项, 文件地图). 内存路线图 `docs/memory/ROADMAP.md` 附录 C Q4 决定该 issue 不纳入内存路线图, Q52 决定单独立项, 位置即本文.
 
-核心目标一句话: 宿主经 Shizuku 启动的用户服务进程 (`org.autojs.autojs6:shizuku-service-for-autojs6`) 在宿主退出, 被杀, 更新, Shizuku 服务端重启等任何情形下都随之退出并带走它启动的子进程, 不再堆积; 存活期间占用的内存降到与它的职责相称的水平; 以上由仓库内可复用的真机探针证明.
+核心目标一句话: 宿主经 Shizuku 启动的用户服务进程 (`com.taobao.idlefish.y:shizuku-service-for-idlefish6`) 在宿主退出, 被杀, 更新, Shizuku 服务端重启等任何情形下都随之退出并带走它启动的子进程, 不再堆积; 存活期间占用的内存降到与它的职责相称的水平; 以上由仓库内可复用的真机探针证明.
 
 使用方式:
 
@@ -30,7 +30,7 @@
 
 ### 1.1 issue #474
 
-- 报告者 (otokaze, 2025-12-23): 用绿色守护把 AutoJs6 进程自动休眠 (相当于 force-stop), 再用 Tasker 定时唤醒 AutoJs6 执行目标脚本. 截图 (`top`): 22 个 `org.autojs.autojs6:shizuku-service-for-autojs6` 进程, 用户 `shell` (Shizuku 以 adb 身份运行), 每个 RES 114-115 MB, 各占 1.0% 内存; 设备 11357 MB 总内存只剩 147 MB, 4095 MB swap 用满.
+- 报告者 (otokaze, 2025-12-23): 用绿色守护把 Idlefish6 进程自动休眠 (相当于 force-stop), 再用 Tasker 定时唤醒 Idlefish6 执行目标脚本. 截图 (`top`): 22 个 `com.taobao.idlefish.y:shizuku-service-for-idlefish6` 进程, 用户 `shell` (Shizuku 以 adb 身份运行), 每个 RES 114-115 MB, 各占 1.0% 内存; 设备 11357 MB 总内存只剩 147 MB, 4095 MB swap 用满.
 - 维护者回复 (2025-12-25): 根因是 `UserService.destroy()` 只打日志不结束进程; 修复为 `Process.killProcess(Process.myPid())` + `exitProcess(0)`.
 - 修复提交 `489a8d3a70` (2025-12-25, "6.7.0 - Alpha12 - 修复 Shizuku 用户服务进程未能正常结束导致进程堆积的问题"), 随 v6.7.0 (2026-03-14) 发布; `app/src/main/assets-app/doc/CHANGELOG-zh-Hans.md` 6.7.0 段已有条目. issue 仍为 open, 标签 Accepted / Bug / Deferred (2026-10-01 标签迁移), 报告者未确认.
 
@@ -45,7 +45,7 @@
 
 - `core/shizuku/UserService.kt`: `destroy()` / `exit()` 已含退出代码 (1.1); `execCommand` 每次 `Runtime.exec("sh")` 跑完即 `destroy()`; `newShellProcess` 返回 `RemoteShellProcessHolder`, 它对宿主传来的 client token `linkToDeath` -> 结束子进程. 但 `destroy()` 退出前不清理仍存活的 holder 子进程与 pty 进程, 进程被 SIGKILL 后这些子进程成为孤儿 (待 P0.3(e) 实测).
 - `runtime/api/WrappedShizuku.kt`: 绑定是懒触发的 (`connectedService` / `getServiceOrNull` / 授权结果监听; P0 更正: 开启 "音量键控制" 时宿主启动约 1.2 秒后即经 `InputEventObserver` 绑定, 见 1.5); `connectedService` 等 10 秒无服务时 `unbindUserService(remove = true)` 再重绑 (针对更新后旧记录); `onDestroy` 只在应用主动退出 (`IntentUtils.exit`) 时调用. 宿主侧没有向服务传递自身存活令牌的通道 (`newShellProcess` 的 client 只对该子进程有效).
-- (P0.4 实测不成立, 见 1.5: 宿主 `App` 不在用户服务进程里运行, 本条只是代码静态推断) `App.onCreate` 在用户服务进程里走 "主进程" 分支的大部分: `setUpDebugEnvironment`, `setUpLeakCanary`, `AutoJs.initInstance`, `AccessibilityCompanionSync.install`, `GlobalKeyObserver.initIfNeeded`, `setupDrawableImageLoader`, `TimedTaskScheduler.init`, `initDynamicBroadcastReceivers`, `Toaster.init`, `ThemeColorManager.init`, `setUpDefaultNightMode`, `scheduleDeferredMaintenance`; 只有 `getProcessNameCompat() == applicationInfo.processName` 守卫的几项被跳过. 这是单个用户服务进程 RES 约 115 MB 的来源 (P0.4 画像后确认). 已有 `:crash_report` 进程后缀分支可作瘦身分支的样板.
+- (P0.4 实测不成立, 见 1.5: 宿主 `App` 不在用户服务进程里运行, 本条只是代码静态推断) `App.onCreate` 在用户服务进程里走 "主进程" 分支的大部分: `setUpDebugEnvironment`, `setUpLeakCanary`, `Idlefish.initInstance`, `AccessibilityCompanionSync.install`, `GlobalKeyObserver.initIfNeeded`, `setupDrawableImageLoader`, `TimedTaskScheduler.init`, `initDynamicBroadcastReceivers`, `Toaster.init`, `ThemeColorManager.init`, `setUpDefaultNightMode`, `scheduleDeferredMaintenance`; 只有 `getProcessNameCompat() == applicationInfo.processName` 守卫的几项被跳过. 这是单个用户服务进程 RES 约 115 MB 的来源 (P0.4 画像后确认). 已有 `:crash_report` 进程后缀分支可作瘦身分支的样板.
 
 ### 1.4 测试设备快照 (2026-10-22 20:15, 只读 `pm list packages` / `ps -A`)
 
@@ -63,12 +63,12 @@
 ### 1.5 P0 实测更正与新发现 (2026-10-22, 子会话 shizuku-oom-p0)
 
 - 宿主 `App` 不在用户服务进程里运行 (更正 1.2 第 4 条, 1.3 第 3 条, T5): Shizuku-API `server-shared` 的 `UserService.create` 调用 `LoadedApk.makeApplication(true, null)`, `forceDefaultAppClass = true` 只建默认 `android.app.Application`, instrumentation 为 null 也不调用其 onCreate. 实测 G8441 服务进程的日志从启动器第一行 (`ShizukuServiceStarter: starting service`) 起没有 `App attachBaseContext |` / `App onCreate |`, 构造函数收到的是 `ContextImpl`; XQ-AT72 同样为 0 行 (附录 B.3). 因此 D6 / P1.4 "在 `App.onCreate` 加用户服务进程分支" 没有可跳过的初始化, 见附录 C Q2.
-- 用户服务进程的内存构成 (P0.4, 附录 B.3, XQ-AT72 shell 身份, 单位 MB): (1) HEAD debug 包 RSS 209.8 / PSS 131.2, 其中 82.5 是 APK 里 38 个压缩存放的 `classesN.dex` 被运行时 "extracted in memory" 到匿名内存. 原因是 Android 12 上 `adb install` 的 debug 包安装时没有 dexopt (`dumpsys package` 为 `status=run-from-apk`, 原包 5835 同样); 正式版 v6.6.4 用同一命令安装则立即 dexopt (`status=verify, reason=install`). (2) 对 debug 包执行 `cmd package compile -m speed-profile -f org.autojs.autojs6` (没有 profile, 实得 `verify`; vdex 80.7, odex 0.5, shell 按文件名可读, 不必删除) 后 RSS 143.6 / PSS 49.6, `.dex mmap` 私有脏页 82.9 -> 0.4, 解压的 dex 为 0; 余下的 RSS 多为 vdex 的干净文件页 (可共享, 可回收). (3) v6.6.4 正式版的服务进程 RSS 130.1 / PSS 39.5 (10 轮里每个约 126, 与报告者截图的 114-115 同量级). (4) 三者都有 20.0 的 boot image 私有脏页 (`.art mmap`, dumpsys 把它计入 Java 堆; app_process 不经 zygote 启动, 不能共享), 真正的 Java 堆与 native 合计不到 5. G8441 (root, Android 9) 上 debug 5835 RSS 约 65 / PSS 约 22, `.dex mmap` 约 5 且几乎全为干净页 (安装时已 dexopt). 结论: 正式版用户的服务进程已没有可由宿主削减的大块, 报告者的问题来自进程数量 (P1.1 / P1.2); P1.4 的形态见附录 C Q3.
+- 用户服务进程的内存构成 (P0.4, 附录 B.3, XQ-AT72 shell 身份, 单位 MB): (1) HEAD debug 包 RSS 209.8 / PSS 131.2, 其中 82.5 是 APK 里 38 个压缩存放的 `classesN.dex` 被运行时 "extracted in memory" 到匿名内存. 原因是 Android 12 上 `adb install` 的 debug 包安装时没有 dexopt (`dumpsys package` 为 `status=run-from-apk`, 原包 5835 同样); 正式版 v6.6.4 用同一命令安装则立即 dexopt (`status=verify, reason=install`). (2) 对 debug 包执行 `cmd package compile -m speed-profile -f com.taobao.idlefish.y` (没有 profile, 实得 `verify`; vdex 80.7, odex 0.5, shell 按文件名可读, 不必删除) 后 RSS 143.6 / PSS 49.6, `.dex mmap` 私有脏页 82.9 -> 0.4, 解压的 dex 为 0; 余下的 RSS 多为 vdex 的干净文件页 (可共享, 可回收). (3) v6.6.4 正式版的服务进程 RSS 130.1 / PSS 39.5 (10 轮里每个约 126, 与报告者截图的 114-115 同量级). (4) 三者都有 20.0 的 boot image 私有脏页 (`.art mmap`, dumpsys 把它计入 Java 堆; app_process 不经 zygote 启动, 不能共享), 真正的 Java 堆与 native 合计不到 5. G8441 (root, Android 9) 上 debug 5835 RSS 约 65 / PSS 约 22, `.dex mmap` 约 5 且几乎全为干净页 (安装时已 dexopt). 结论: 正式版用户的服务进程已没有可由宿主削减的大块, 报告者的问题来自进程数量 (P1.1 / P1.2); P1.4 的形态见附录 C Q3.
 - 宿主启动即绑定用户服务 (更正 1.3 第 2 条): 开启 "音量键控制" 时 `App.onCreate` 的 `GlobalKeyObserver.initIfNeeded` 在 1200 ms 后调用 `InputEventObserver.ensureObservedAsync`, Shizuku 可用时进 `observeByShizuku`, 线程 "InputEventObserver-Shizuku" 循环执行 `WrappedShizuku.execCommand("getevent -t -c 1")`. G8441 日志: 宿主 `App onCreate` 后 1.26 秒即新建服务记录. 所以报告者场景 (Tasker 定时唤醒宿主) 即使脚本不用 Shizuku, 每次唤醒也会拉起用户服务.
 - 第二类残留 (P1.1 范围): 宿主被强停时, 用户服务正在执行的 `getevent -t -c 1` (`ProcessShell.execCommand` 的 `Runtime.exec("sh")` 及其子进程) 随服务死亡被 init 收养, 直到下一个实体输入事件才退出 (`input` 注入的事件不经 evdev, 不能让它退出). G8441 (root) 静置一晚累积 32 对 `sh` + `getevent`, RSS 合计约 115 MB (多为共享页). 探针把它记为 stray (不参与判定), shell 身份的会被探针结束.
 - 10 秒超时重绑 (P0.3(d)) 在 G8441 装包后首次启动时自然发生: 新装 APK 冷加载 dex, 第一个服务进程从启动到构造约 19 秒, 宿主 10 秒后 `unbindUserService(remove = true)` 再绑, 第二个进程启动; 两者同时构造完成后, 记录已被移除的旧进程交付 binder 失败, 启动器 `System.exit(1)` 退出, 新进程正常服务; Shizuku 30 秒后报旧记录 "is not started in 30000 ms". 结果: 无永久残留, 约 19 秒内两个服务进程 (各约 65 MB) 并存. 日志摘录在共享笔记 `shizuku-oom-p0-g8441-rebind.md`.
 - 负对照里宿主崩溃 (P0.2, 附录 C Q4): v6.6.4 覆盖装在 6.8.0 的数据上, 宿主初始化时抛 `SQLiteException: Can't downgrade database from version 5 to 3` 崩溃, 系统随即重启宿主 (每轮最多 3 次, 之后不再重启, 直到探针强停). v6.6.4 在宿主进程初始化 (`handleBindApplication`) 期间同步调用 `WrappedShizuku.execCommand` 等待用户服务 (日志 "Unable to use Shizuku service", 5 秒), 所以每个宿主进程都拉起一个服务, 崩溃与强停后都不退出: 每轮残留 +1 到 +3, 测试脚本的标记文件一轮也没写出. 堆积机制与报告者相同 (服务不随宿主死亡退出), 堆积速度等于宿主进程的启动次数. 没有在干净数据上重跑 (需要清宿主数据).
-- 打包应用的降级崩溃循环 (P0.3(c) 附带发现, 附录 C Q7, D16 不在本主题处理): XQ-AT72 上他人安装的 `org.autojs.autojs6.inrt` 在 Shizuku 服务端重启后被唤醒, 初始化时数据库 4 -> 3 降级崩溃, 系统反复重启 (P0 期间 123 次, `am force-stop` 止住). 与上一条的宿主崩溃同类 (旧版本装在新版本数据上). 维护者另立主题 db-downgrade 排查; 该机上的 inrt 包保留作复现样本, 不要卸载. 摘录在共享笔记 `shizuku-oom-p0-xq-at72-findings.md`.
+- 打包应用的降级崩溃循环 (P0.3(c) 附带发现, 附录 C Q7, D16 不在本主题处理): XQ-AT72 上他人安装的 `com.taobao.idlefish.y.inrt` 在 Shizuku 服务端重启后被唤醒, 初始化时数据库 4 -> 3 降级崩溃, 系统反复重启 (P0 期间 123 次, `am force-stop` 止住). 与上一条的宿主崩溃同类 (旧版本装在新版本数据上). 维护者另立主题 db-downgrade 排查; 该机上的 inrt 包保留作复现样本, 不要卸载. 摘录在共享笔记 `shizuku-oom-p0-xq-at72-findings.md`.
 - P1 附带发现, 修前即有 (附录 C Q6, D15 在 P3 修复): (1) 宿主启动时 "音量键控制" (运行与录制两项) 都关闭, `App.onCreate` 的 `GlobalKeyObserver.initIfNeeded` 不创建单例, 设置变化的监听又挂在单例上, 之后打开开关无人响应, 只有悬浮按钮菜单 (`CircularMenu`) 会创建单例, 否则要重启宿主; (2) `TouchRecorder(Context)` 在构造时自建 `InputEventObserver` 并立即 `observe()`, 而 `GlobalActionRecorder` 单例复用该 `TouchRecorder`, 所以自第一次录制起, 它的 getevent 进程 (Shizuku 或 Root) 一直运行到宿主死亡 (自 6.6.0; P1.1 之后由用户服务在宿主死亡时结束).
 
 ---
@@ -102,7 +102,7 @@
 
 | 编号 | 决策 | 推翻点 |
 | --- | --- | --- |
-| T1 | 探针 `tools/shizuku-oom/zombie_probe.py` (py -3.12 -I): 参数 `--serial`, `--rounds N`, `--mode {force-stop, kill9, bind-kill:<秒>, update, server-restart, spawn-orphan}`, `--report-dir`; 每轮: 启动宿主并运行一个只调用 `shizuku('id')` 后 `exit()` 的最小脚本, 等服务进程出现, 按模式结束宿主, 等 3 秒, 统计 `ps -A -o PID,USER,RSS,NAME` 里 `shizuku-service-for-autojs6` 的进程数与 RSS 合计, 以及 `spawn-orphan` 模式下的 `sleep` 子进程; 输出 JSON + md, 每轮一行 (轮次, 残留数, RSS 合计), 末尾 PASS / FAIL | P0.1 完成 |
+| T1 | 探针 `tools/shizuku-oom/zombie_probe.py` (py -3.12 -I): 参数 `--serial`, `--rounds N`, `--mode {force-stop, kill9, bind-kill:<秒>, update, server-restart, spawn-orphan}`, `--report-dir`; 每轮: 启动宿主并运行一个只调用 `shizuku('id')` 后 `exit()` 的最小脚本, 等服务进程出现, 按模式结束宿主, 等 3 秒, 统计 `ps -A -o PID,USER,RSS,NAME` 里 `shizuku-service-for-idlefish6` 的进程数与 RSS 合计, 以及 `spawn-orphan` 模式下的 `sleep` 子进程; 输出 JSON + md, 每轮一行 (轮次, 残留数, RSS 合计), 末尾 PASS / FAIL | P0.1 完成 |
 | T2 | 残留定义: 宿主被结束后 3 秒, 用户服务进程数应为 0 (daemon(false) 的服务随宿主退出); 负对照预期每轮 +1. 启动脚本的方式复用 `tools/memory/run_gate.py` 已验证的宿主脚本启动途径 (子会话核对), 不自造 | P0.1 完成 |
 | T3 | 退出原因统一出口: `UserService.shutdown(reason)` 先结束登记的 `RemoteShellProcessHolder` 与在途 `execCommand` 进程 (`ProcessTree.terminate`), 再 `killProcess` + `exitProcess`; 打一行 `UserService exit: <reason>` (destroy / exit / host-died / no-host-attached), 探针用 logcat 核对原因 | P1.1 实现时 |
 | T4 | `attachHost` 的宿主令牌由 `WrappedShizuku` 持有一个进程级 `Binder` (静态, 与宿主进程同生命周期); `onServiceConnected` 后立即调用; 旧宿主连新服务与新宿主连旧服务都被 version 替换排除, 不需要兼容分支. 30 秒看门狗用服务进程主线程 Handler 实现, 附着后取消 | P1.2 实现时 |
@@ -119,7 +119,7 @@
 - R3 探针与报告不打印完整进程清单与令牌, 只保留每轮残留数, RSS 合计与 PASS / FAIL.
 - R4 AIDL 变更 (D5) 必须同步 `version(+ 6)`; 不改既有方法的事务号.
 - R5 瘦身 (P1.4) 不得改变 Shizuku 功能行为; 7 项回归 (T6) 任一失败即回退该项初始化.
-- R6 不下载来历不明的文件: 负对照 APK 只从 `SuperMonster003/AutoJs6` 的 GitHub Release v6.6.4 取, 放独立目录, 校验签名与宿主正式签名一致后再装.
+- R6 不下载来历不明的文件: 负对照 APK 只从 `SuperMonster003/Idlefish6` 的 GitHub Release v6.6.4 取, 放独立目录, 校验签名与宿主正式签名一致后再装.
 
 ---
 
@@ -272,11 +272,11 @@ XQ-AT72 复跑 (shell 身份, 最终构建 arm64; 报告 `probe-XQ-AT72-5935-for
 | --- | --- | --- | --- |
 | Q1 | 宿主启动即绑定与在途 getevent 孤儿 (1.5 第 3, 4 条) 怎么纳入 P1? A (推荐): P1.1 照原文清理在途 `execCommand` 进程, 验收追加 "开启音量键控制时 force-stop 20 轮 stray 为 0" (XQ-AT72 由探针核对, G8441 root 身份在 P2.1 复核), 不改绑定时机; 返工: 无. B: A 之外把 `InputEventObserver` 的 Shizuku 分支改为一个常驻 `newShellProcess` (client 令牌 linkToDeath, 宿主死即结束), 不再每个按键事件起一对 sh + getevent; 多改 `InputEventObserver` 并在 T6 加 "音量键控制" 1 项回归, 约多半个会话. C: 不处理, stray 只报告 | P1.1, P1.5, P2.1, T6 | 已决 (2026-10-22 22:40, 维护者选 B, 记为 D10) |
 | Q2 | P1.4 瘦身前提不成立 (1.5 第 1, 2 条): 宿主 `App` 不在用户服务进程运行, 体积来自 dex 解压进内存与 boot image 私有页. A (推荐): P0.4 加 oat 实验 (`cmd package compile` 后重测, 并量 v6.6.4 正式包) 再定 P1.4 形态, D6 的 40 MB 目标作废. B: 取消 P1.4 (返工: 删条目). C: 保留 40 MB 另找途径 (返工: 1-2 个会话) | D6, T5, P1.4, P2.2 | 已决 (2026-10-22 22:40, 维护者选 A, 记为 D11) |
-| Q3 | P1.4 的最终形态 (D11; 数字见 1.5 与 B.3): 正式版安装时即 dexopt, 用户服务 RSS 约 130 / PSS 约 40 MB, 其中 20 MB 是 boot image 私有页 (app_process 不经 zygote, 宿主无法消除), 解压 dex 为 0; 只有安装时跳过 dexopt 的包 (实测为 Android 12 上 adb 安装的 debug 包) 是 RSS 210 / PSS 131 MB, 手动编译后 PSS 降到 50 MB. A (推荐): 取消 P1.4 的代码改动, 结论留在 1.5 与 B.3, P2.2 不写 improvement 条目; 内存: 正式版保持 RSS 约 130 / PSS 约 40 MB, adb 安装的 debug 包保持 210 / 131 MB; 返工: 无. B: 只作文档提示, A 之外在 `tools/shizuku-oom/README.md` 加一句给开发者的提示 (debug 包的用户服务约 210 MB, 可执行 `adb shell cmd package compile -m speed-profile -f org.autojs.autojs6`); 内存: 正式版不变, debug 包在开发者手动执行后降到 RSS 144 / PSS 50 MB (实测 143.6 / 49.6); 约 0.1 个会话. C: 宿主经 Shizuku 在安装 / 更新后检测到自身为 `run-from-apk` 时自动触发一次 dexopt (`cmd package compile -m verify`, 实测约 8 秒, vdex 约 80 MB 存储); 内存: 正式版不变 (安装时已 dexopt), debug 包自动降到约 144 / 50 MB; 约 0.5-1 个会话, 主要只惠及 debug 构建, 需处理与安装并发及失败回退, 进 changelog `improvement` | P1.4, P2.2 | 已决 (2026-10-23 00:20, 维护者选 A, 记为 D12) |
+| Q3 | P1.4 的最终形态 (D11; 数字见 1.5 与 B.3): 正式版安装时即 dexopt, 用户服务 RSS 约 130 / PSS 约 40 MB, 其中 20 MB 是 boot image 私有页 (app_process 不经 zygote, 宿主无法消除), 解压 dex 为 0; 只有安装时跳过 dexopt 的包 (实测为 Android 12 上 adb 安装的 debug 包) 是 RSS 210 / PSS 131 MB, 手动编译后 PSS 降到 50 MB. A (推荐): 取消 P1.4 的代码改动, 结论留在 1.5 与 B.3, P2.2 不写 improvement 条目; 内存: 正式版保持 RSS 约 130 / PSS 约 40 MB, adb 安装的 debug 包保持 210 / 131 MB; 返工: 无. B: 只作文档提示, A 之外在 `tools/shizuku-oom/README.md` 加一句给开发者的提示 (debug 包的用户服务约 210 MB, 可执行 `adb shell cmd package compile -m speed-profile -f com.taobao.idlefish.y`); 内存: 正式版不变, debug 包在开发者手动执行后降到 RSS 144 / PSS 50 MB (实测 143.6 / 49.6); 约 0.1 个会话. C: 宿主经 Shizuku 在安装 / 更新后检测到自身为 `run-from-apk` 时自动触发一次 dexopt (`cmd package compile -m verify`, 实测约 8 秒, vdex 约 80 MB 存储); 内存: 正式版不变 (安装时已 dexopt), debug 包自动降到约 144 / 50 MB; 约 0.5-1 个会话, 主要只惠及 debug 构建, 需处理与安装并发及失败回退, 进 changelog `improvement` | P1.4, P2.2 | 已决 (2026-10-23 00:20, 维护者选 A, 记为 D12) |
 | Q4 | P0.2 负对照不是 "健康宿主被强停": v6.6.4 在 6.8.0 数据上启动即崩溃 (数据库 5 -> 3 降级), 每轮残留 +1 到 +3 (1.5). A (推荐, 已先行): 接受现结果, 堆积已证明探针有效且机制与报告者相同, B.1 注明崩溃; 返工: 无. B: 维护者提供一台没有 6.8.0 数据的设备 (或同意在某台测试机上备份后清空宿主数据, 测后还原) 再跑 10 轮, 预期每轮 +1; 约 20 分钟, 需维护者在手机上授权 Shizuku. C: 改用临时 AVD 装 Shizuku 与 v6.6.4 重跑; 约半个会话, Shizuku 授权同样要维护者点按 | P0.2, 附录 B.1 | 已决 (2026-10-23 00:20, 维护者选 A, 记为 D13) |
 | Q5 | T6 (8) 的 RootAutomator 冒烟在 XQ-AT72 上不可测: 该机 (Android 12) SELinux 不允许 shell 身份写任何 `/dev/input` 节点, RootAutomator 的 Shizuku 后端 (自 6.7.0 未改, P1 未触及) 如实报告 "cannot access a writable input device"; G8441 为 root 身份, 不跑 (8). A (推荐, 已先行): 记为不适用, P2.1 视为通过 ((8) 其余 4 个调用点已通过); 返工: 无. B: 另找一台 Shizuku 以 shell 身份运行且 shell 可写 `/dev/input` 的设备 (多为 Android 9-11 的非 root 机) 补跑 `regression.py --items 8`; 约 20 分钟, 需维护者在手机上授权 Shizuku | P2.1, 发布门 | 已决 (2026-10-23 06:50, 维护者选 B, 记为 D14, 由 P3.3 执行) |
 | Q6 | (调度会话出题) P1 附带发现两处 (1.5 末条) 怎么处理: 宿主启动后才打开 "音量键控制" 时无人创建 `GlobalKeyObserver` (要重启宿主); `TouchRecorder(Context)` 自建的 `InputEventObserver` 自 6.6.0 起从不回收. A (推荐): 只记录. B: 本主题新增 P3 修掉. C: 转 memory 主题 | 新增 P3.1 / P3.2 / P3.4 / P3.5, changelog fix | 已决 (2026-10-23 06:50, 维护者选 B, 记为 D15) |
-| Q7 | (调度会话出题) P0 附带发现 `org.autojs.autojs6.inrt` 被 Shizuku 服务端重启唤醒后数据库 4 -> 3 降级崩溃循环 (1.5). A (推荐): 不处理只记录. B: 卸掉 XQ-AT72 上的 inrt. C: 立项排查降级崩溃 | 本主题只记录 | 已决 (2026-10-23 06:50, 维护者选 C, 记为 D16; 新主题 db-downgrade 由维护者立项) |
+| Q7 | (调度会话出题) P0 附带发现 `com.taobao.idlefish.y.inrt` 被 Shizuku 服务端重启唤醒后数据库 4 -> 3 降级崩溃循环 (1.5). A (推荐): 不处理只记录. B: 卸掉 XQ-AT72 上的 inrt. C: 立项排查降级崩溃 | 本主题只记录 | 已决 (2026-10-23 06:50, 维护者选 C, 记为 D16; 新主题 db-downgrade 由维护者立项) |
 | Q8 | (shizuku-oom-p3 登记) P3.3 补跑结果 (附录 B.4): 真机都不满足, 临时 AVD (Android 9, Shizuku shell 身份, shell 可写触摸屏节点) 上 (8) 仍 FAIL. 原因不在 Shizuku 后端: `InputDevices.touchDeviceId` 读不到 `/proc/bus/input/devices` (shell 身份 Permission denied), 触摸屏节点为空; 预设节点缓存后 (8) PASS. 所以 6.7.0 起 RootAutomator 的 Shizuku 后端只在缓存已有节点号 (例如曾经用 Root 解析过) 时可用, 只用 Shizuku 的用户 (Android 9 及以下, 或 SELinux 放开 `/dev/input` 的机型) 实例化总是失败. 同一缺陷的另一面: 解析失败不写缓存, 所以每次开始录制 (`InputEventToAutoFileRecorder` / `InputEventToRootAutomatorRecorder` 的构造函数) 都在主线程上经 Shizuku 再执行一次该命令, 宿主刚启动, 用户服务未连上时主线程等待 10 s (重绑后再 10 s); AVD 上 (11) 首跑即因此超过 10 s (`tools/shizuku-oom/README.md` (11)), 用户可能遇到 ANR. A (推荐, 未先行: 新增条目与源码改动需拍板, 同 Q6): 本主题新增 P3.6, `/proc` 读不到时改用 `getevent -pl` 按设备名找节点 (只改 `InputDevices.touchDeviceId` 的解析, 解析成功即缓存, 之后开始录制不再在主线程上执行命令; JVM 单测覆盖输出解析; 验收: AVD 不预设缓存跑 (8) PASS, XQ-AT72 仍如实报告不可写, G8441 Root 路径不变), changelog fix 1 条; 约 0.5 个会话, 本会话的 AVD (已授权 Shizuku) 保留到拍板, 可直接复测. B: 只记录, P3.3 以对照实验为结论 (后端可用, 节点解析为既有缺陷), 修复转后续版本或独立主题; 返工: 无, 选 B 后删除 AVD. C: 维护者另备真机: 修复前真机结果与 AVD 相同 (FAIL), 只在 A 之后作为补充覆盖才有意义; 约 20 分钟, 需维护者在手机上授权 Shizuku | P3.3, (新) P3.6, 发布门, changelog | 已决 (2026-10-23 10:45, 维护者选 A, 记为 D17; 同源的 Q8b (主线程等待用户服务的 ANR 风险) 也选 A, 记为 D18, 并入 P3.6) |
 
 ## 附录 D 文件地图
@@ -286,23 +286,23 @@ XQ-AT72 复跑 (shell 身份, 最终构建 arm64; 报告 `probe-XQ-AT72-5935-for
 | `docs/shizuku-oom/ROADMAP.md` | 本文 | 立项 |
 | `docs/shizuku-oom/evidence/` | 探针与回归报告 | P0-P2 |
 | `tools/shizuku-oom/zombie_probe.py`, `tools/shizuku-oom/README.md` | 残留探针 | P0.1 |
-| `app/src/main/aidl/org/autojs/autojs/core/shizuku/IUserService.aidl` | `attachHost` | P1.2 |
-| `app/src/main/java/org/autojs/autojs/core/shizuku/UserService.kt` | shutdown 统一出口, 子进程登记, 看门狗 | P1.1 / P1.2 |
-| `app/src/main/java/org/autojs/autojs/core/shizuku/RemoteShellProcessHolder.kt` | 向 `UserService` 登记 / 注销 | P1.1 |
-| `app/src/main/java/org/autojs/autojs/runtime/api/WrappedShizuku.kt` | 宿主令牌, `attachHost` 调用, `version(+ 6)`, 后缀常量 | P1.2 / P1.4 |
-| `app/src/main/java/org/autojs/autojs/core/inputevent/InputEventObserver.java` | Shizuku 分支改常驻 `newShellProcess` | P1.5 |
-| `app/src/main/java/org/autojs/autojs/App.kt` | (原 P1.4 用户服务进程分支, 已因 D11 作废) | - |
-| `app/src/test/java/org/autojs/autojs/core/shizuku/` | T7 单测 | P1.1 / P1.2 |
+| `app/src/main/aidl/com/taobao/idlefish/y/core/shizuku/IUserService.aidl` | `attachHost` | P1.2 |
+| `app/src/main/java/com/taobao/idlefish/y/core/shizuku/UserService.kt` | shutdown 统一出口, 子进程登记, 看门狗 | P1.1 / P1.2 |
+| `app/src/main/java/com/taobao/idlefish/y/core/shizuku/RemoteShellProcessHolder.kt` | 向 `UserService` 登记 / 注销 | P1.1 |
+| `app/src/main/java/com/taobao/idlefish/y/runtime/api/WrappedShizuku.kt` | 宿主令牌, `attachHost` 调用, `version(+ 6)`, 后缀常量 | P1.2 / P1.4 |
+| `app/src/main/java/com/taobao/idlefish/y/core/inputevent/InputEventObserver.java` | Shizuku 分支改常驻 `newShellProcess` | P1.5 |
+| `app/src/main/java/com/taobao/idlefish/y/App.kt` | (原 P1.4 用户服务进程分支, 已因 D11 作废) | - |
+| `app/src/test/java/com/taobao/idlefish/y/core/shizuku/` | T7 单测 | P1.1 / P1.2 |
 | `.changelog/lang_zh-Hans.json` | changelog | P2.2 |
 | `docs/dev/6.8.0-release-gate.md` | 发布门一行 | P2.3 |
 | `docs/memory/ROADMAP.md` 附录 C Q4 / Q52 | 去向指向本文 | 立项 |
-| `app/src/main/java/org/autojs/autojs/event/VolumeControlSettings.kt` | 两项音量键设置的读取与监听, 一次性 "开启即创建" 订阅 | P3.1 |
-| `app/src/main/java/org/autojs/autojs/event/GlobalKeyObserver.java` | `initIfNeeded` 在两项都关闭时登记订阅 | P3.1 |
-| `app/src/main/java/org/autojs/autojs/core/record/inputevent/TouchRecorder.java` | 自建观察器随录制开始 / 结束启停 | P3.2 |
+| `app/src/main/java/com/taobao/idlefish/y/event/VolumeControlSettings.kt` | 两项音量键设置的读取与监听, 一次性 "开启即创建" 订阅 | P3.1 |
+| `app/src/main/java/com/taobao/idlefish/y/event/GlobalKeyObserver.java` | `initIfNeeded` 在两项都关闭时登记订阅 | P3.1 |
+| `app/src/main/java/com/taobao/idlefish/y/core/record/inputevent/TouchRecorder.java` | 自建观察器随录制开始 / 结束启停 | P3.2 |
 | `tools/shizuku-oom/regression.py` (10) / (11) | 运行中开启音量键控制, 录制后回收 getevent | P3.1 / P3.2 |
-| `app/src/main/java/org/autojs/autojs/core/inputevent/InputDevices.kt` | 触摸屏节点解析: `/proc` 读不到时用 `getevent -pl`, 按标准输出判断, 每次解析只判断一次 Root | P3.6 (D17 / D18) |
-| `app/src/main/java/org/autojs/autojs/engine/RootAutomatorEngine.kt` | 只缓存解析成功的触摸屏节点; `getTouchDeviceIdForRecorder` 在主线程上只取已知节点, 未知时后台解析 | P3.6 (D17 / D18) |
-| `app/src/main/java/org/autojs/autojs/core/record/inputevent/InputEventToAutoFileRecorder.kt`, `InputEventToRootAutomatorRecorder.java` | 构造时改用 `getTouchDeviceIdForRecorder` | P3.6 (D18) |
-| `app/src/main/java/org/autojs/autojs/runtime/api/WrappedShizuku.kt` | 主线程上不等待用户服务, 也不重绑 | P3.6 (D18) |
-| `app/src/test/java/org/autojs/autojs/core/inputevent/InputDevicesTouchDeviceTest.kt` | 解析三种情况与缓存, 录制器在主线程上不解析 | P3.6 |
+| `app/src/main/java/com/taobao/idlefish/y/core/inputevent/InputDevices.kt` | 触摸屏节点解析: `/proc` 读不到时用 `getevent -pl`, 按标准输出判断, 每次解析只判断一次 Root | P3.6 (D17 / D18) |
+| `app/src/main/java/com/taobao/idlefish/y/engine/RootAutomatorEngine.kt` | 只缓存解析成功的触摸屏节点; `getTouchDeviceIdForRecorder` 在主线程上只取已知节点, 未知时后台解析 | P3.6 (D17 / D18) |
+| `app/src/main/java/com/taobao/idlefish/y/core/record/inputevent/InputEventToAutoFileRecorder.kt`, `InputEventToRootAutomatorRecorder.java` | 构造时改用 `getTouchDeviceIdForRecorder` | P3.6 (D18) |
+| `app/src/main/java/com/taobao/idlefish/y/runtime/api/WrappedShizuku.kt` | 主线程上不等待用户服务, 也不重绑 | P3.6 (D18) |
+| `app/src/test/java/com/taobao/idlefish/y/core/inputevent/InputDevicesTouchDeviceTest.kt` | 解析三种情况与缓存, 录制器在主线程上不解析 | P3.6 |
 | `tools/shizuku-oom/regression.py` (12) | 冷启动后立即录制的主线程耗时, 用户服务连上后解析并缓存节点 | P3.6 |

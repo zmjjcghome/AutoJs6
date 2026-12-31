@@ -228,7 +228,7 @@ def node_reviewed(rows, table):
 
 
 def runtime_report(baseline, matrix, node_root, typescript, output, table=None):
-    """Q186 (a): compares the Node runtime declarations (autojs6-node d.ts) of the rows the matrix covers in Node main
+    """Q186 (a): compares the Node runtime declarations (idlefish6-node d.ts) of the rows the matrix covers in Node main
     (bridged / local-shim with a module and member) with the same Kotlin types; return values are compared awaited. Writes output/runtime-types.json and returns its summary (reported only)."""
     import subprocess
     node_of = {row['id']: row['node_main'] for row in matrix['rows']

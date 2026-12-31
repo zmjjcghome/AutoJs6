@@ -37,7 +37,7 @@ After the items the host is force-stopped once more and the user service process
 processes (new since the start, reparented to init) are counted; both must be 0.
 
 Scripts start through RunIntentActivity like zombie_probe.py; the instrumented items run `am instrument` against the test
-package already installed (org.autojs.autojs6.test, built by :app:assembleAppDebugAndroidTest; back up the original one
+package already installed (com.taobao.idlefish.y.test, built by :app:assembleAppDebugAndroidTest; back up the original one
 first). `am instrument` and the force-stops make Android drop the host from enabled_accessibility_services; entries the
 host had before are put back at the end, and items 5, 7, 8, 10 and 12 put back the settings and volumes they change. The script
 never taps the screen. Temporary files live in /sdcard/Download/aj6-shizuku-oom/ and are removed at the end.
@@ -62,9 +62,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
 from zombie_probe import DEVICE_DIR, ROOT, Device, Probe, ProbeError  # noqa: E402
 
-TEST_PACKAGE = "org.autojs.autojs6.test"
+TEST_PACKAGE = "com.taobao.idlefish.y.test"
 RUNNER = "androidx.test.runner.AndroidJUnitRunner"
-USHER = "org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+USHER = "com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
 SETTINGS_PACKAGE = "com.android.settings"
 ITEMS = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12")
 SERVER_UIDS = {"shell": 2000, "root": 0}
@@ -72,14 +72,14 @@ SERVER_UIDS = {"shell": 2000, "root": 0}
 CREATED_ON_TURN_ON = "volume control turned on, creating the observer"
 
 FILE_MANAGER_TESTS = (
-    "org.autojs.autojs.model.explorer.PrivilegedExplorerDeviceTest#alreadyAuthorizedShizukuCanReadSystemWithoutChangingPermissions",
-    "org.autojs.autojs.model.explorer.PrivilegedExplorerDeviceTest#userServicePagesAStableSnapshotAndReleasesIt",
-    "org.autojs.autojs.model.explorer.PrivilegedEditSessionsDeviceTest#authorizedSessionWritesTheOriginalTwiceAndProviderCannotBypassSaveChecks",
-    "org.autojs.autojs.ui.edit.editor.PrivilegedEditorSaveDeviceTest#editorWritesBackToAnUnreadableOriginalAndCanSaveAgain",
+    "com.taobao.idlefish.y.model.explorer.PrivilegedExplorerDeviceTest#alreadyAuthorizedShizukuCanReadSystemWithoutChangingPermissions",
+    "com.taobao.idlefish.y.model.explorer.PrivilegedExplorerDeviceTest#userServicePagesAStableSnapshotAndReleasesIt",
+    "com.taobao.idlefish.y.model.explorer.PrivilegedEditSessionsDeviceTest#authorizedSessionWritesTheOriginalTwiceAndProviderCannotBypassSaveChecks",
+    "com.taobao.idlefish.y.ui.edit.editor.PrivilegedEditorSaveDeviceTest#editorWritesBackToAnUnreadableOriginalAndCanSaveAgain",
 )
 TOP_ACTIVITY_TESTS = (
-    "org.autojs.autojs.runtime.api.WrappedShizukuTopActivityInstrumentationTest",
-    "org.autojs.autojs.ui.floating.CircularMenuMoreDialogInstrumentationTest#rowsKeepTheirPositionsAfterTheMenuAppears",
+    "com.taobao.idlefish.y.runtime.api.WrappedShizukuTopActivityInstrumentationTest",
+    "com.taobao.idlefish.y.ui.floating.CircularMenuMoreDialogInstrumentationTest#rowsKeepTheirPositionsAfterTheMenuAppears",
 )
 # AndroidJUnitRunner status codes. zh-CN: AndroidJUnitRunner 的状态码.
 TEST_STATUS = {0: "pass", -1: "error", -2: "failure", -3: "ignored", -4: "assumption"}
@@ -123,8 +123,8 @@ JS_SHELL = r"""
 """
 
 JS_A11Y = r"""
-var store = new org.autojs.autojs.core.accessibility.control.ShizukuEnabledServicesStore(context, function (m) { out.log = String(m).slice(0, 160); });
-var tool = new org.autojs.autojs.core.accessibility.AccessibilityTool(context);
+var store = new com.taobao.idlefish.y.core.accessibility.control.ShizukuEnabledServicesStore(context, function (m) { out.log = String(m).slice(0, 160); });
+var tool = new com.taobao.idlefish.y.core.accessibility.AccessibilityTool(context);
 var usher = context.getPackageName() + '/' + USHER;
 var raw = store.read();
 var list = raw == null || String(raw) == 'null' ? [] : String(raw).split(':').filter(function (e) { return e; });
@@ -162,7 +162,7 @@ out.ok = true;
 """
 
 JS_POINTER = r"""
-var tool = org.autojs.autojs.app.tool.PointerLocationTool.Companion;
+var tool = com.taobao.idlefish.y.app.tool.PointerLocationTool.Companion;
 out.enabled = tool.setPointerLocationEnabled(context);
 out.afterEnable = tool.getPointerLocationResult(context);
 out.disabled = tool.setPointerLocationDisabled(context);
@@ -170,15 +170,15 @@ out.afterDisable = tool.getPointerLocationResult(context);
 """
 
 JS_LAUNCHER = r"""
-var controller = org.autojs.autojs.core.plugin.center.PluginLauncherIconController.INSTANCE;
+var controller = com.taobao.idlefish.y.core.plugin.center.PluginLauncherIconController.INSTANCE;
 var method = controller.getClass().getDeclaredMethods().filter(function (m) {
     return String(m.getName()).indexOf('command') == 0 && m.getParameterTypes().length == 3;
 })[0];
 method.setAccessible(true);
 var command = method.invoke(controller, context, context.getPackageName(), new java.util.HashMap());
-var r = org.autojs.autojs.runtime.api.WrappedShizuku.INSTANCE.execCommand(context, command);
+var r = com.taobao.idlefish.y.runtime.api.WrappedShizuku.INSTANCE.execCommand(context, command);
 out.code = r.code;
-out.ok = String(r.result).indexOf('AUTOJS_LAUNCHER_OK') >= 0;
+out.ok = String(r.result).indexOf('IDLEFISH_LAUNCHER_OK') >= 0;
 """
 
 JS_ANDROID_ID = r"""
@@ -198,8 +198,8 @@ out.topAfter = String(shizuku.currentPackage());
 # commit (a force-stop right after an apply may lose it). zh-CN: 读取两项音量键控制设置, 给出 VALUES 时以 commit 写入
 # (apply 后立即强停可能丢失写入).
 JS_VOLUME_SETTINGS = r"""
-var keys = [org.autojs.autojs.core.pref.keys.RunningKeys.USE_VOLUME_CONTROL_RUNNING,
-    org.autojs.autojs.core.pref.keys.RecordKeys.USE_VOLUME_CONTROL_RECORD];
+var keys = [com.taobao.idlefish.y.core.pref.keys.RunningKeys.USE_VOLUME_CONTROL_RUNNING,
+    com.taobao.idlefish.y.core.pref.keys.RecordKeys.USE_VOLUME_CONTROL_RECORD];
 function read() { return keys.map(function (k) { return String(k.get()) == 'true'; }); }
 out.before = read();
 if (VALUES) keys.forEach(function (k, i) { k.getSettingsStore().put(k.getName(), VALUES[i], true); });
@@ -214,7 +214,7 @@ out.after = read();
 # 解析触摸屏设备, 未缓存设备时经 Shizuku 用户服务执行命令; 宿主刚启动时要等待服务 (10 秒, 重绑后再 10 秒), 所以每步最多等 30 秒,
 # 并记录耗时.
 JS_RECORD = r"""
-var recorder = org.autojs.autojs.core.record.GlobalActionRecorder.getSingleton(context);
+var recorder = com.taobao.idlefish.y.core.record.GlobalActionRecorder.getSingleton(context);
 var handler = new android.os.Handler(android.os.Looper.getMainLooper());
 out.mainMs = [];
 function onMain(f) {
@@ -232,7 +232,7 @@ function step(state) {
 }
 // The host may have just started: wait for the user service, then let the runner take the baseline.
 // zh-CN: 宿主可能刚启动: 先等待用户服务, 再由运行端记录基线.
-org.autojs.autojs.runtime.api.WrappedShizuku.INSTANCE.execCommand(context, 'true');
+com.taobao.idlefish.y.runtime.api.WrappedShizuku.INSTANCE.execCommand(context, 'true');
 step('ready');
 out.states = [];
 for (var i = 0; i < ROUNDS; i++) {
@@ -248,7 +248,7 @@ for (var i = 0; i < ROUNDS; i++) {
 # The cached touch screen node (MiscStateKeys.ROOT_AUTOMATOR_TOUCH_DEVICE, -1 for none); when VALUE is given, written
 # with commit first. zh-CN: 缓存的触摸屏节点 (无缓存为 -1); 给出 VALUE 时先以 commit 写入.
 JS_TOUCH_DEVICE_CACHE = r"""
-var m = org.autojs.autojs.core.pref.keys.MiscStateKeys;
+var m = com.taobao.idlefish.y.core.pref.keys.MiscStateKeys;
 var k = m.ROOT_AUTOMATOR_TOUCH_DEVICE || m.INSTANCE.ROOT_AUTOMATOR_TOUCH_DEVICE;
 out.before = Number(k.get());
 if (VALUE !== null) k.getSettingsStore().put(k.getName(), java.lang.Integer.valueOf(VALUE), true);
@@ -261,10 +261,10 @@ out.after = Number(k.get());
 # zh-CN: 冷启动后用户服务连上之前, 在主线程上开始并丢弃一次录制, 其间在主线程上解析触摸屏节点 (D18: 不等待用户服务);
 # 之后在非主线程上等待用户服务并再次解析 (D17: /proc 被拒时用 getevent -pl; 解析成功即缓存).
 JS_RECORD_COLD = r"""
-var shizukuApi = org.autojs.autojs.runtime.api.WrappedShizuku.INSTANCE;
-var m = org.autojs.autojs.core.pref.keys.MiscStateKeys;
+var shizukuApi = com.taobao.idlefish.y.runtime.api.WrappedShizuku.INSTANCE;
+var m = com.taobao.idlefish.y.core.pref.keys.MiscStateKeys;
 var k = m.ROOT_AUTOMATOR_TOUCH_DEVICE || m.INSTANCE.ROOT_AUTOMATOR_TOUCH_DEVICE;
-var recorder = org.autojs.autojs.core.record.GlobalActionRecorder.getSingleton(context);
+var recorder = com.taobao.idlefish.y.core.record.GlobalActionRecorder.getSingleton(context);
 var handler = new android.os.Handler(android.os.Looper.getMainLooper());
 out.mainMs = [];
 function onMain(f) {
@@ -284,7 +284,7 @@ out.states.push(Number(recorder.getState()));
 out.serviceAfterMain = shizukuApi.hasService();
 shizukuApi.execCommand(context, 'true');
 var t0 = Date.now();
-out.resolved = Number(org.autojs.autojs.engine.RootAutomatorEngine.Companion.getTouchDeviceId(context));
+out.resolved = Number(com.taobao.idlefish.y.engine.RootAutomatorEngine.Companion.getTouchDeviceId(context));
 out.resolveMs = Date.now() - t0;
 out.cached = Number(k.get());
 """
@@ -746,7 +746,7 @@ def main():
     parser.add_argument("--items", type=items_type, default=None, help="'all' (default: 1-12, item 8 only for a shell server) or e.g. 1,2,3")
     parser.add_argument("--report-dir", default="docs/shizuku-oom/evidence", help="relative paths are resolved against the repository root")
     parser.add_argument("--label", help="suffix of the report names, e.g. p1")
-    parser.add_argument("--package", default="org.autojs.autojs6")
+    parser.add_argument("--package", default="com.taobao.idlefish.y")
     parser.add_argument("--settle", type=float, default=3.0, help="seconds between ending something and counting")
     parser.add_argument("--wait", type=float, default=45.0, help="seconds to wait for a script result")
     parser.add_argument("--no-wake", action="store_true", help="do not send KEYCODE_WAKEUP before the run")

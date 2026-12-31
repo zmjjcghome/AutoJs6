@@ -23,10 +23,10 @@ import threading
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RUNNER = "org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
-TEST = "org.autojs.autojs.runtime.api.EventsDispatchDeviceTest"
-PACKAGE = "org.autojs.autojs6"
-SERVICE = PACKAGE + "/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+RUNNER = "com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
+TEST = "com.taobao.idlefish.y.runtime.api.EventsDispatchDeviceTest"
+PACKAGE = "com.taobao.idlefish.y"
+SERVICE = PACKAGE + "/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
 # am instrument status codes: 1 start, 0 ok, -1 error, -2 failure, -3 ignored, -4 assumption failure.
 RESULTS = {"0": "PASS", "-1": "FAIL", "-2": "FAIL", "-3": "SKIP", "-4": "SKIP"}
 
@@ -38,7 +38,7 @@ def adb(serial: str, *args: str, timeout: float | None = None) -> str:
 def install(serial: str) -> None:
     abi = adb(serial, "shell", "getprop", "ro.product.cpu.abi").strip()
     outputs = ROOT / "app" / "build" / "outputs" / "apk"
-    apks = sorted((outputs / "app" / "debug").glob(f"autojs6-v*-{abi}.apk")) or sorted((outputs / "app" / "debug").glob("autojs6-v*-universal.apk"))
+    apks = sorted((outputs / "app" / "debug").glob(f"idlefish6-v*-{abi}.apk")) or sorted((outputs / "app" / "debug").glob("idlefish6-v*-universal.apk"))
     if not apks:
         sys.exit(f"no host debug APK for {abi}; build :app:assembleAppDebug first")
     for apk, flags in ((apks[-1], ["-r", "-d", "-t"]), (outputs / "androidTest" / "app" / "debug" / "app-app-debug-androidTest.apk", ["-r", "-t"])):
@@ -49,7 +49,7 @@ def install(serial: str) -> None:
 def host_service_bound(serial: str) -> bool:
     for line in adb(serial, "shell", "dumpsys", "accessibility").splitlines():
         if line.strip().startswith("Bound services:"):
-            return "label=AutoJs6" in line
+            return "label=Idlefish6" in line
     return False
 
 

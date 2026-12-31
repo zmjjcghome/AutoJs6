@@ -8,12 +8,12 @@ The capability provider is real for permission enforcement, accessibility query 
 
 | Case | Required result |
 | --- | --- |
-| Method outside grant | `ERR_AUTOJS6_BRIDGE_PERMISSION_DENIED`, category `capability-denied`; provider not called |
-| Extra permission token | `ERR_AUTOJS6_BRIDGE_CAPABILITY_NOT_DECLARED`; provider not called |
-| Omitting permission declarations | Actual Android provider rejects with `ERR_AUTOJS6_BRIDGE_CAPABILITY_NOT_DECLARED` |
-| Grant byte ceiling / multibyte UTF-8 / 512 KiB global ceiling | `ERR_AUTOJS6_BRIDGE_RESOURCE_LIMIT`; provider not called; valid subsequent request succeeds |
-| Two accessibility queries within a one-query/second grant | `ERR_AUTOJS6_BRIDGE_RATE_LIMITED`; a query after the window succeeds |
-| Pending-call concurrency ceiling | `ERR_AUTOJS6_BRIDGE_RESOURCE_LIMIT`; revocation terminates the pending request and later calls with `ERR_AUTOJS6_BRIDGE_PROCESS_DEAD` |
+| Method outside grant | `ERR_IDLEFISH6_BRIDGE_PERMISSION_DENIED`, category `capability-denied`; provider not called |
+| Extra permission token | `ERR_IDLEFISH6_BRIDGE_CAPABILITY_NOT_DECLARED`; provider not called |
+| Omitting permission declarations | Actual Android provider rejects with `ERR_IDLEFISH6_BRIDGE_CAPABILITY_NOT_DECLARED` |
+| Grant byte ceiling / multibyte UTF-8 / 512 KiB global ceiling | `ERR_IDLEFISH6_BRIDGE_RESOURCE_LIMIT`; provider not called; valid subsequent request succeeds |
+| Two accessibility queries within a one-query/second grant | `ERR_IDLEFISH6_BRIDGE_RATE_LIMITED`; a query after the window succeeds |
+| Pending-call concurrency ceiling | `ERR_IDLEFISH6_BRIDGE_RESOURCE_LIMIT`; revocation terminates the pending request and later calls with `ERR_IDLEFISH6_BRIDGE_PROCESS_DEAD` |
 | Foreign UID for capability info/dispatch/destroy and model info/list/generate/cancel/destroy | All eight throw `SecurityException`; brokers stay usable by the correct owner |
 | Model input UTF-8 bytes exceed the grant | `QUOTA_EXCEEDED` before catalog/generation; exactly bounded input succeeds |
 | Model calls/minute exceeded | `QUOTA_EXCEEDED`; no extra generation |
@@ -39,7 +39,7 @@ Host version: 6.8.0 / 5295. The fix and its 10-language changelog belong to the 
 - Host debug APK, instrumentation APK and conformance APK assembled. Host native libraries passed 16 KiB alignment verification. No runtime dependency or release/R8 change was needed.
 - Conformance APK lint: 0 errors, 2 warnings (`DataExtractionRules`, `MissingApplicationIcon`, for the test-only application). The first full host lint attempt had an Android-test analysis failure and its other analyses were still active after nearly 10 minutes; this session's single-use daemon was stopped. An isolated serial Android-test analysis then passed in 1m 27s, without source suppressions. The full serial host lint result is recorded below.
 - Both copies of the test control AIDL are byte-identical. The host changelog renderer was reused without refreshing unrelated online metadata. The public production contract modules and Agent API AARs are untouched.
-- AVD `AVD_API_37.1_16K` was started with no window or snapshots, without wiping user data. Before closing it, the test driver APK was uninstalled and all three captured settings were restored and verified: screen timeout 2147483647, the original AutoJs6 accessibility component, and accessibility_enabled=1. No real device was operated on. Host 5295 and its test APK were installed only in this AVD.
+- AVD `AVD_API_37.1_16K` was started with no window or snapshots, without wiping user data. Before closing it, the test driver APK was uninstalled and all three captured settings were restored and verified: screen timeout 2147483647, the original Idlefish6 accessibility component, and accessibility_enabled=1. No real device was operated on. Host 5295 and its test APK were installed only in this AVD.
 
 Full serial host lint remains incomplete. A second, single-worker invocation was still in `:app:lintAnalyzeAppDebug` after 10.52 minutes, without a complete report, and this session stopped its own single-use daemon. The resulting "daemon disappeared" message records that deliberate stop, not an Android app crash. No lint rule, source set or source warning was suppressed. The isolated Android-test analysis passed, but that does not establish a clean whole-host lint report or pass the P7/P8 gate. Final packaging is checked separately from this unfinished broader analysis.
 

@@ -2,7 +2,7 @@
 
 3-Tally Sheet roadmap P1.4. The host answers the `xlsx` module of the Node and Bun bridges with the method tables,
 argument rules, outputs and per-client service of Rhino's `xlsx` (P1.3). This document records the host contract as of
-the P1.4 commit. The JavaScript facades (`autojs6:xlsx`, `$autojs.xlsx`, Bun `host.xlsx`), their declarations and the
+the P1.4 commit. The JavaScript facades (`idlefish6:xlsx`, `$idlefish.xlsx`, Bun `host.xlsx`), their declarations and the
 device scripts of both bridges belong to the Node / Bun Runtime repositories and the facade card (Q24); they are not part
 of this change.
 
@@ -57,7 +57,7 @@ The family uses the generic operation client of `RuntimeOperationClients`:
 
 Event types: `resolve` (the answer), `reject` (`{ code, message }`, the `XlsxErrorCodes` of Rhino's `XlsxError`),
 `progress` (the object of Rhino's `onProgress`), `rows` for `sheet.eachRow` and `event` for `view`. A failure of the
-bridge call itself carries `ERR_AUTOJS6_XLSX_<code>`. Progress events are dropped while 1024 events of the operation are
+bridge call itself carries `ERR_IDLEFISH6_XLSX_<code>`. Progress events are dropped while 1024 events of the operation are
 undrained (`MAX_PENDING_EVENTS`); there is no default timeout.
 
 Dates travel as `{ "$d": epochMillis }` both ways (D31): in arguments, rows, cells and results. Any other value is
@@ -117,7 +117,7 @@ declares `files`, `files.write` and `ui` when `xlsx.control` is granted; these d
 `BunAutomationBridge.nodeCapabilities`, so flow tools and packaged builds do not gain file access through
 `xlsx.control`. A cancelled or abandoned Bun `open` closes its client like the other streaming families.
 
-Packaged builds (Q20 (b)): the shell gains `org.autojs.plugin.xlsx.permission.RUNTIME`, the normal permission of the
+Packaged builds (Q20 (b)): the shell gains `com.taobao.idlefish.y.plugin.xlsx.permission.RUNTIME`, the normal permission of the
 packaged 3-Tally Sheet entry, when a Bun project declares `xlsx.control`, when a Node project may read files (its
 manifest is not enforced, or it declares `files`), and for a Rhino project always (Q86 (a), 2026-11-14, as pdf Q150 (a);
 `RemoteApkBuildRequestPreparer.requiresXlsxPackagedPermission`), so a packaged Rhino app needs no `permissions` entry in

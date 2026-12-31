@@ -26,7 +26,7 @@ const baseline = JSON.parse(read(options.exports));
 const queries = baseline.queries;
 if (!Array.isArray(queries) || !queries.length) throw new Error("No public API queries");
 const lock = JSON.parse(read(path.join(options.ace, "tools/ace-lsp/ace-builds-lock.json")));
-const assets = path.join(options.ace, lock.assetRoot, "autojs6");
+const assets = path.join(options.ace, lock.assetRoot, "idlefish6");
 const require = createRequire(import.meta.url);
 const ts = require(options.typescript || path.join(assets, "typescript/typescript.js"));
 const queryFile = path.join(options.output, "__coverage_query__.ts");
@@ -39,7 +39,7 @@ const host = ts.createCompilerHost(compilerOptions);
 const readFile = host.readFile.bind(host), exists = host.fileExists.bind(host);
 host.readFile = file => path.resolve(file) === queryFile ? queryText : readFile(file);
 host.fileExists = file => path.resolve(file) === queryFile || exists(file);
-const program = ts.createProgram([path.join(options.declarations, "declarations/autojs6/index.d.ts"), queryFile], compilerOptions, host);
+const program = ts.createProgram([path.join(options.declarations, "declarations/idlefish6/index.d.ts"), queryFile], compilerOptions, host);
 const checker = program.getTypeChecker();
 const source = program.getSourceFile(queryFile);
 const globals = new Map(checker.getSymbolsInScope(source, ts.SymbolFlags.Value).map(symbol => [symbol.name, symbol]));
@@ -110,31 +110,31 @@ try {
     if (!options.skipAce) {
         // Always generate into a fresh temporary directory. Never audit a stale
         // previous build or update the checked-in/plugin build assets here.
-        temp = fs.mkdtempSync(path.join(os.tmpdir(), "autojs6-api-coverage-"));
+        temp = fs.mkdtempSync(path.join(os.tmpdir(), "idlefish6-api-coverage-"));
         const generator = spawnSync(process.execPath, [path.join(options.ace, "tools/ace-lsp/generate-declarations.mjs"), "--source", path.join(assets, "types"), "--output", temp, "--typescript", path.join(assets, "typescript/typescript.js")], {encoding: "utf8"});
         if (generator.status !== 0) throw new Error(`LSP declaration generation failed:\n${generator.stdout}\n${generator.stderr}`);
-        const generated = path.join(temp, "editor", path.basename(path.dirname(assets)), "autojs6/types/generated");
+        const generated = path.join(temp, "editor", path.basename(path.dirname(assets)), "idlefish6/types/generated");
         const context = {console, performance, setTimeout, clearTimeout};
         context.window = context;
         vm.createContext(context);
-        const optionalDetector = path.join(assets, "autojs6_jsox_extensions.js");
+        const optionalDetector = path.join(assets, "idlefish6_jsox_extensions.js");
         if (fs.existsSync(optionalDetector)) vm.runInContext(read(optionalDetector), context, {filename: optionalDetector});
-        for (const file of ["typescript/typescript.js", "autojs6_ts_language_service.js", "autojs6_indices.js", "autojs6_local_symbols.js", "autojs6_completer.js"]) {
+        for (const file of ["typescript/typescript.js", "idlefish6_ts_language_service.js", "idlefish6_indices.js", "idlefish6_local_symbols.js", "idlefish6_completer.js"]) {
             vm.runInContext(read(path.join(assets, file)), context, {filename: file});
         }
         const libraries = {};
         for (const file of fs.readdirSync(path.join(assets, "typescript")).filter(name => /^lib\..+\.d\.ts$/.test(name))) {
-            libraries[`file:///autojs6/typescript/${file}`] = read(path.join(assets, "typescript", file));
+            libraries[`file:///idlefish6/typescript/${file}`] = read(path.join(assets, "typescript", file));
         }
         for (const file of fs.readdirSync(generated).filter(name => name.endsWith(".d.ts"))) {
-            libraries[`file:///autojs6/types/generated/${file}`] = read(path.join(generated, file));
+            libraries[`file:///idlefish6/types/generated/${file}`] = read(path.join(generated, file));
         }
-        libraries["file:///autojs6/types/lib.autojs6.extra.d.ts"] = read(path.join(assets, "types/lib.autojs6.extra.d.ts"));
-        const factory = context.AutoJsAceTsLanguageService;
-        const defaults = factory.create({documentUri: "file:///autojs6/editor/coverage.js", libraryTextByUri: libraries, completionLimit: 3000});
-        const all = factory.create({documentUri: "file:///autojs6/editor/coverage-all.js", libraryTextByUri: libraries,
-            libraryUris: [...factory.constants.defaultLibraryUris, ...["android", "libraries", "resources", "main-app"].map(group => `file:///autojs6/types/generated/lib.autojs6.${group}.d.ts`)], completionLimit: 3000});
-        const fallback = context.AutoJsAceCompleter.createCompleter(context.AutoJsAceIndices);
+        libraries["file:///idlefish6/types/lib.idlefish6.extra.d.ts"] = read(path.join(assets, "types/lib.idlefish6.extra.d.ts"));
+        const factory = context.IdlefishAceTsLanguageService;
+        const defaults = factory.create({documentUri: "file:///idlefish6/editor/coverage.js", libraryTextByUri: libraries, completionLimit: 3000});
+        const all = factory.create({documentUri: "file:///idlefish6/editor/coverage-all.js", libraryTextByUri: libraries,
+            libraryUris: [...factory.constants.defaultLibraryUris, ...["android", "libraries", "resources", "main-app"].map(group => `file:///idlefish6/types/generated/lib.idlefish6.${group}.d.ts`)], completionLimit: 3000});
+        const fallback = context.IdlefishAceCompleter.createCompleter(context.IdlefishAceIndices);
         const returnProbe = api => api.includes(".().") || api.includes(".new().") || api.includes(".await.") || api.includes(".[].");
         for (const row of rows) {
             // `Canvas.new().drawLine` is typed as `new Canvas().drawLine`, `ai.session.().await.ask` as `(await ai.session()).ask`,
@@ -146,7 +146,7 @@ try {
             row.aceAllGroups = completionNames(all, text, prefix).some(item => item.caption === prefix);
             if (!returnProbe(row.api)) {
                 row.aceStatic = completionNames(fallback, text, prefix, true).some(item =>
-                    item.caption === prefix && (!row.api.includes(".") || item.autojs6MemberContext));
+                    item.caption === prefix && (!row.api.includes(".") || item.idlefish6MemberContext));
             }
         }
         defaults.dispose?.();
@@ -167,7 +167,7 @@ try {
 } finally {
     if (temp) {
         const resolved = path.resolve(temp);
-        if (path.dirname(resolved) !== path.resolve(os.tmpdir()) || !path.basename(resolved).startsWith("autojs6-api-coverage-")) {
+        if (path.dirname(resolved) !== path.resolve(os.tmpdir()) || !path.basename(resolved).startsWith("idlefish6-api-coverage-")) {
             throw new Error(`Refusing to remove unexpected temporary path: ${resolved}`);
         }
         fs.rmSync(resolved, {recursive: true, force: true});

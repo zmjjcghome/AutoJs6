@@ -2,8 +2,8 @@
 
 import com.android.build.api.artifact.SingleArtifact
 import com.android.build.api.variant.FilterConfiguration
-import org.autojs.build.alignment.ElfLoadAlignment
-import org.autojs.build.alignment.VerifyNativePageAlignment
+import com.taobao.idlefish.y.build.alignment.ElfLoadAlignment
+import com.taobao.idlefish.y.build.alignment.VerifyNativePageAlignment
 import org.gradle.kotlin.dsl.support.uppercaseFirstChar
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -13,34 +13,31 @@ import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 
 plugins {
-    id("org.autojs.build.utils")
-    id("org.autojs.build.versions")
-    id("org.autojs.build.signs")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.utils")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.signs")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.application")
     id("io.github.supermonster003.autojs6-native-alignment")
     id("com.google.devtools.ksp")
     id("idea")
 }
 
-val globalApplicationId = "org.autojs.autojs6"
+// Branch "z": the namespace and the application id are both com.taobao.idlefish.y. The legacy brand token was renamed
+// in every source: packages -> com.taobao.idlefish.y.*, JNI symbols, resources, assets and build ids.
+// zh-CN: 分支 "z": 命名空间与应用包名均为 com.taobao.idlefish.y; 源码中的旧项目代号已全部改名
+// (包名 -> com.taobao.idlefish.y.*, 含 JNI 符号, 资源, 资产及构建标识).
+val globalApplicationId = "com.taobao.idlefish.y"
+val appApplicationId = globalApplicationId
+val idlefishPluginPermission = "com.taobao.idlefish.y.permission.PLUGIN"
 
-// Branch "y" (custom build): a distinct application id, base package name com.taobao.idlefish plus ".y", so this build
-// installs beside the official AutoJs6 (org.autojs.autojs6). The code namespace stays globalApplicationId, so the sources,
-// the generated R class and the plugin contracts do not move; only the installed package id (and the authorities derived
-// from it) changes.
-// zh-CN: 分支 "y" (自定义构建): 独立的 application id, 基础包名 com.taobao.idlefish 加 ".y", 可与官方 AutoJs6 (org.autojs.autojs6) 并存安装.
-// 代码命名空间仍为 globalApplicationId, 因此源码, 生成的 R 类及插件契约均不变, 仅变更已安装的包名 (及其派生的 authority).
-val appApplicationId = "com.taobao.idlefish.y"
-val autojsPluginPermission = "org.autojs.permission.PLUGIN"
-
-// A non-official application id (branch "y") declares its own PLUGIN permission, so it can be installed beside the
-// official AutoJs6 (which declares org.autojs.permission.PLUGIN): two packages defining the same signature permission
-// with different certificates fail to install together (see commit 2f181b9a6, "Route plugin permission declaration by app id").
-// zh-CN: 非官方 application id (分支 "y") 声明自己的 PLUGIN 权限, 以便与官方 AutoJs6 (声明 org.autojs.permission.PLUGIN) 并存安装:
-// 两个使用不同证书的包声明同名 signature 权限时无法同时安装 (参见提交 2f181b9a6).
-fun autojsPluginPermissionDeclarationFor(applicationId: String) =
-    if (applicationId == globalApplicationId) autojsPluginPermission else "$applicationId.permission.PLUGIN"
+// The app declares its own PLUGIN permission (applicationId + ".permission.PLUGIN"), matching the components that
+// require it in the manifests; two packages defining the same signature permission with different certificates cannot
+// be installed together (see commit 2f181b9a6, "Route plugin permission declaration by app id").
+// zh-CN: 应用声明自己的 PLUGIN 权限 (applicationId + ".permission.PLUGIN"), 与清单中要求该权限的组件一致;
+// 不同证书的包声明同名 signature 权限时无法同时安装 (参见提交 2f181b9a6).
+fun idlefishPluginPermissionDeclarationFor(applicationId: String) =
+    if (applicationId == globalApplicationId) idlefishPluginPermission else "$applicationId.permission.PLUGIN"
 
 // The FileProvider authority of each build goes into the manifest placeholder "authorities" and into this
 // BuildConfig field from the same value, so AppFileProvider builds Uris for the provider the app declares.
@@ -49,7 +46,7 @@ val buildConfigFieldNameFileProviderAuthority = "FILE_PROVIDER_AUTHORITY"
 apply(from = "compose-shared-classpath.gradle.kts")
 if (providers.gradleProperty("composeUiSpike").orNull == "true") {
     android.buildTypes.named("debug") {
-        val authorities = "org.autojs.autojs6.compose.spike.fileprovider"
+        val authorities = "com.taobao.idlefish.y.compose.spike.fileprovider"
         applicationIdSuffix = ".compose.spike"
         manifestPlaceholders["authorities"] = authorities
         // AppFileProvider.AUTHORITY reads this field; a build type field overrides the flavor's one.
@@ -63,10 +60,10 @@ val flavorNameApp = "app"
 val flavorNameInrt = "inrt"
 val buildTypeDebug = "debug"
 val buildTypeRelease = "release"
-val sdkLintVerification = providers.gradleProperty("autojs.sdk.lint.verify")
+val sdkLintVerification = providers.gradleProperty("idlefish.sdk.lint.verify")
     .map { value ->
         value.trim().toBooleanStrictOrNull()
-            ?: throw GradleException("autojs.sdk.lint.verify must be true or false; was '$value'")
+            ?: throw GradleException("idlefish.sdk.lint.verify must be true or false; was '$value'")
     }
     .orElse(false)
     .get()
@@ -108,7 +105,7 @@ val apkBuilderTemplateDistributionTaskName = "assembleApkBuilderTemplateDistribu
 val imageQuantNativeLibraryFileName = "libpngquant_bridge.so"
 val openCvNativeLibraryFileName = "libopencv_java4.so"
 val openCvJavaApiAar = rootDir.resolve("libs/org-opencv-java-4_8_0/opencv-java-4.8.0.aar")
-val apkBuilderIncludeBuiltInTemplateProperty = "autojs.apkBuilder.includeBuiltInTemplate"
+val apkBuilderIncludeBuiltInTemplateProperty = "idlefish.apkBuilder.includeBuiltInTemplate"
 val apkBuilderTemplateDistributionRequested = providers.provider {
     gradle.startParameter.taskNames.any { taskName ->
         taskName.substringAfterLast(':').equals(apkBuilderTemplateDistributionTaskName, ignoreCase = true)
@@ -128,10 +125,10 @@ val apkBuilderIncludeBuiltInTemplate = providers.provider {
 }
 // LeakCanary is included in debug builds by default (docs/memory/ROADMAP.md D5 / T5); release builds never include it.
 // zh-CN: debug 构建默认包含 LeakCanary (docs/memory/ROADMAP.md D5 / T5); release 构建从不包含.
-val leakCanaryEnabled = providers.gradleProperty("autojs.leakcanary.enabled").orElse("true").get()
+val leakCanaryEnabled = providers.gradleProperty("idlefish.leakcanary.enabled").orElse("true").get()
     .trim()
     .let { it.equals("true", ignoreCase = true) || it.equals("yes", ignoreCase = true) || it == "1" }
-val jvmSourceExperimentalEnabled = providers.gradleProperty("autojs.jvmSource.experimental")
+val jvmSourceExperimentalEnabled = providers.gradleProperty("idlefish.jvmSource.experimental")
     .map { value -> value.trim().lowercase() in setOf("true", "1", "yes", "on") }
     .orElse(false)
 
@@ -174,9 +171,9 @@ fun verifyOpenCvPluginSeparation(
         }
     }
     if (violations.isNotEmpty()) {
-        throw GradleException("AutoJs6 host APKs still package OpenCV JNI: $violations")
+        throw GradleException("Idlefish6 host APKs still package OpenCV JNI: $violations")
     }
-    println("Verified ${apkFiles.size} AutoJs6 host APK(s) without $nativeLibraryFileName")
+    println("Verified ${apkFiles.size} Idlefish6 host APK(s) without $nativeLibraryFileName")
 }
 
 fun verifyImageQuantPluginSeparation(
@@ -207,9 +204,9 @@ fun verifyImageQuantPluginSeparation(
         }
     }
     if (violations.isNotEmpty()) {
-        throw GradleException("AutoJs6 host APKs still package Image Quantization JNI or private libpng payloads: $violations")
+        throw GradleException("Idlefish6 host APKs still package Image Quantization JNI or private libpng payloads: $violations")
     }
-    println("Verified ${apkFiles.size} AutoJs6 host APK(s) without Image Quantization native payloads")
+    println("Verified ${apkFiles.size} Idlefish6 host APK(s) without Image Quantization native payloads")
 }
 
 fun verifyOfflineDocsPluginSeparation(apkDirectory: File) {
@@ -233,9 +230,9 @@ fun verifyOfflineDocsPluginSeparation(apkDirectory: File) {
         }
     }
     if (violations.isNotEmpty()) {
-        throw GradleException("AutoJs6 host APKs still package Offline Docs assets: $violations")
+        throw GradleException("Idlefish6 host APKs still package Offline Docs assets: $violations")
     }
-    println("Verified ${apkFiles.size} AutoJs6 host APK(s) without assets/docs")
+    println("Verified ${apkFiles.size} Idlefish6 host APK(s) without assets/docs")
 }
 
 val resourcePickFirstPatterns = listOf(
@@ -271,7 +268,7 @@ val resourceExcludePatterns = listOf(
     "DebugProbesKt.bin",
     // Script module metadata generated by ksp-script-modules-processor for the d.ts / documentation tools; not read at runtime.
     // zh-CN: ksp-script-modules-processor 为 d.ts / 文档工具生成的脚本模块元数据, 运行时不读取.
-    "autojs6/script-modules.json",
+    "idlefish6/script-modules.json",
 )
 
 // Only the zh-Hans and en release histories ship inside the APK (size roadmap P6.5, D14); the other
@@ -306,7 +303,7 @@ val inrtMergedAssetPruneIncludes = listOf(
     "project/**/*",
     "sample/**/*",
     "stored-locales/**/*",
-    "autojs.keystore",
+    "idlefish.keystore",
 )
 
 private fun String.asGradleTaskNamePart(): String =
@@ -471,7 +468,7 @@ private fun writeDigestManifestJson(
 private fun writePublicApiText(output: File, entries: List<RuntimeKitDigestEntry>) {
     output.writeText(
         buildString {
-            appendLine("AutoJs6 Runtime Kit public API manifest")
+            appendLine("Idlefish6 Runtime Kit public API manifest")
             appendLine("schemaVersion=1")
             appendLine("hash=${combinedDigest(entries)}")
             appendLine()
@@ -572,8 +569,8 @@ ksp {
     // Room schema snapshots (every Room database has exportSchema = true) for migration regression tests and RoomDowngrade.
     // zh-CN: Room schema 快照 (各 Room 库均已开启 exportSchema), 用于迁移回归测试与 RoomDowngrade.
     arg("room.schemaLocation", "$projectDir/schemas")
-    // Source locations in the generated autojs6/script-modules.json are written relative to the repository root.
-    // zh-CN: 生成的 autojs6/script-modules.json 中的源码位置相对于仓库根目录.
+    // Source locations in the generated idlefish6/script-modules.json are written relative to the repository root.
+    // zh-CN: 生成的 idlefish6/script-modules.json 中的源码位置相对于仓库根目录.
     arg("scriptModules.projectDir", rootDir.path)
 }
 
@@ -853,8 +850,8 @@ dependencies /* Unclassified */ {
     implementation(project(":plugin-api:bun-runtime-api"))
 
     // Plugin API: QuickJS Runtime API: the shared code uses only its constants (plugin center), which are inlined; the Lua,
-    // QuickJS and AutoJs4 Runtime clients are in the app flavor (flavored block below).
-    // zh-CN: Plugin API: QuickJS Runtime API: 共用代码只用到它的常量 (插件中心), 编译时内联; Lua, QuickJS 与 AutoJs4 Runtime 的客户端
+    // QuickJS and Idlefish4 Runtime clients are in the app flavor (flavored block below).
+    // zh-CN: Plugin API: QuickJS Runtime API: 共用代码只用到它的常量 (插件中心), 编译时内联; Lua, QuickJS 与 Idlefish4 Runtime 的客户端
     // 在 app 风味中 (见下方的风味依赖块).
     compileOnly(project(":plugin-api:quickjs-runtime-api"))
 
@@ -906,8 +903,8 @@ dependencies /* Unclassified */ {
     implementation(project(":plugin-api:rapid-ocr-engine"))
 
     // Plugin API: YOLO API: the shared code uses only its constants, which are inlined; the host packs it with the other
-    // plugin modules only AutoJs6 has (flavored block below, inrt-slim P6.25, D63).
-    // zh-CN: Plugin API: YOLO API: 共用代码只用到它的常量 (编译时内联); 宿主与其他只在 AutoJs6 中的插件模块一起打包它
+    // plugin modules only Idlefish6 has (flavored block below, inrt-slim P6.25, D63).
+    // zh-CN: Plugin API: YOLO API: 共用代码只用到它的常量 (编译时内联); 宿主与其他只在 Idlefish6 中的插件模块一起打包它
     // (见下方的风味依赖块, inrt-slim P6.25, D63).
     compileOnly(project(":plugin-api:yolo-api"))
 
@@ -1092,7 +1089,7 @@ dependencies /* Auto.js Extensions */ {
 
     // Auto.js APK Builder
     // @Integrated by SuperMonster003 on Mar 30, 2023.
-    //  # implementation(project(":libs:Autojs-ApkBuilder-1_0_3"))
+    //  # implementation(project(":libs:Idlefish-ApkBuilder-1_0_3"))
 
     // Extracted from com.github.hyb1996:MutableTheme:1.0.0
     implementation(libs.recyclerview)
@@ -1137,11 +1134,11 @@ dependencies /* Archived */ {
     // implementation("javax.ws.rs:javax.ws.rs-api:2.1.1")
 
     // @Hint by SuperMonster003 on Jan 11, 2026.
-    //  ! The AutoJs6 core project has deprecated the Local Broadcast Manager library,
+    //  ! The Idlefish6 core project has deprecated the Local Broadcast Manager library,
     //  ! replaced by LiveData and SharedFlow.
     //  ! It is only retained for dependencies of certain libraries (such as MQTT).
     //  ! zh-CN:
-    //  ! AutoJs6 核心项目已弃用 Local Broadcast Manager 库,
+    //  ! Idlefish6 核心项目已弃用 Local Broadcast Manager 库,
     //  ! 由 LiveData 及 SharedFlow 替代.
     //  ! 仅用于某些库 (如 MQTT) 的依赖而保留.
     // Local Broadcast Manager
@@ -1252,7 +1249,7 @@ android {
                     "intentCategory" to "android.intent.category.LAUNCHER",
                     "intentCategoryInrt" to "android.intent.category.DEFAULT",
                     "authorities" to authorities,
-                    "autojsPluginPermissionDeclaration" to autojsPluginPermissionDeclarationFor(appApplicationId),
+                    "idlefishPluginPermissionDeclaration" to idlefishPluginPermissionDeclarationFor(appApplicationId),
                     "icon" to "@mipmap/ic_app_launcher_adaptive",
                 )
             )
@@ -1279,7 +1276,7 @@ android {
                     "intentCategory" to "android.intent.category.DEFAULT",
                     "intentCategoryInrt" to "android.intent.category.LAUNCHER",
                     "authorities" to authorities,
-                    "autojsPluginPermissionDeclaration" to autojsPluginPermissionDeclarationFor("$appApplicationId.$flavorNameInrt"),
+                    "idlefishPluginPermissionDeclaration" to idlefishPluginPermissionDeclarationFor("$appApplicationId.$flavorNameInrt"),
                     "icon" to "@mipmap/ic_launcher",
                 )
             )
@@ -1460,10 +1457,10 @@ dependencies /* Flavored (after the android block, which creates the flavor conf
     "appImplementation"(project(":libs:android-plugin-client-sdk-for-locale-9_0_0"))
 
     // Libraries only the host's own pages use, which packaged apps no longer include (docs/inrt-slim/ROADMAP.md D43, D44, P6.9).
-    // A script in a packaged app that uses one of their classes gets the "only available in AutoJs6" notice
+    // A script in a packaged app that uses one of their classes gets the "only available in Idlefish6" notice
     // (PluginJavaPackageCatalog.HOST_ONLY); tools/size/inrt-excluded-packages.txt keeps the inrt bytecode free of them.
     // zh-CN: 只被宿主自身页面使用的库, 打包应用不再包含 (docs/inrt-slim/ROADMAP.md D43, D44, P6.9). 打包应用中的脚本用到其中的类时
-    // 得到 "只在 AutoJs6 中可用" 的说明 (PluginJavaPackageCatalog.HOST_ONLY); tools/size/inrt-excluded-packages.txt 保证 inrt 字节码不引用它们.
+    // 得到 "只在 Idlefish6 中可用" 的说明 (PluginJavaPackageCatalog.HOST_ONLY); tools/size/inrt-excluded-packages.txt 保证 inrt 字节码不引用它们.
     // Licenses Dialog (about page)
     "appImplementation"(libs.licensesdialog)
     // JDeferred (menu of the floating button)
@@ -1541,18 +1538,18 @@ dependencies /* Flavored (after the android block, which creates the flavor conf
     "appImplementation"(project(":plugin-api:dex-compiler-api"))
     "appImplementation"(project(":libs:r8-compiler-api-0_2_0"))
 
-    // Plugin API stubs of the script engines only AutoJs6 has (D40, D53; P6.12, P6.23): their clients are in the app flavor, and
-    // a packaged app that reaches one of these engines gets the "only available in AutoJs6" message (P6.10).
-    // zh-CN: 只有 AutoJs6 才有的脚本引擎的插件 API 存根 (D40, D53; P6.12, P6.23): 客户端在 app 风味中, 打包应用走到这些引擎时
-    // 得到 "只在 AutoJs6 中可用" 的消息 (P6.10).
+    // Plugin API stubs of the script engines only Idlefish6 has (D40, D53; P6.12, P6.23): their clients are in the app flavor, and
+    // a packaged app that reaches one of these engines gets the "only available in Idlefish6" message (P6.10).
+    // zh-CN: 只有 Idlefish6 才有的脚本引擎的插件 API 存根 (D40, D53; P6.12, P6.23): 客户端在 app 风味中, 打包应用走到这些引擎时
+    // 得到 "只在 Idlefish6 中可用" 的消息 (P6.10).
     "appImplementation"(project(":plugin-api:lua-runtime-api"))
     "appImplementation"(project(":plugin-api:quickjs-runtime-api"))
-    "appImplementation"(project(":plugin-api:autojs4-runtime-api"))
+    "appImplementation"(project(":plugin-api:idlefish4-runtime-api"))
 
     // The JVM source engine (D58, P6.27): its client of the Java Runtime and Kotlin Runtime plugins is in the app flavor, and a
-    // packaged app that runs a .java / .kt file gets the "only available in AutoJs6" message (PackagedAppFeature.JVM_SOURCE).
+    // packaged app that runs a .java / .kt file gets the "only available in Idlefish6" message (PackagedAppFeature.JVM_SOURCE).
     // zh-CN: JVM 源码引擎 (D58, P6.27): 其 Java Runtime 与 Kotlin Runtime 插件的客户端在 app 风味中, 打包应用运行 .java / .kt 文件时
-    // 得到 "只在 AutoJs6 中可用" 的消息 (PackagedAppFeature.JVM_SOURCE).
+    // 得到 "只在 Idlefish6 中可用" 的消息 (PackagedAppFeature.JVM_SOURCE).
     "appImplementation"(project(":plugin-api:jvm-source-api"))
 
     // The camera, gallery, terminal, yolo, installer and plugins.tools modules with their plugin hosts and bridges (D63, P6.25):
@@ -1571,11 +1568,11 @@ dependencies /* Flavored (after the android block, which creates the flavor conf
 
     // The plugin parts of alarms, video / audio, files.batchRename and ai.agent with their plugin hosts (D55, P6.26): the API
     // stubs of 3-Chime Alarm, 3-Slate Studio, Batch Rename and 3-Stove Agent. A packaged app keeps alarms.system, the
-    // recordings, the empty batch rename journal and the Agent of Node / Bun delegated to AutoJs6, and answers the plugin members
+    // recordings, the empty batch rename journal and the Agent of Node / Bun delegated to Idlefish6, and answers the plugin members
     // with PACKAGED_APP_UNAVAILABLE (ScriptPluginBackends / NodeBridgePluginModules defaults); the shared code compiles against
     // three of the stubs for their constants only.
     // zh-CN: alarms, video / audio, files.batchRename 与 ai.agent 的插件部分及其插件宿主 (D55, P6.26): 3-Chime Alarm, 3-Slate Studio,
-    // Batch Rename 与 3-Stove Agent 的 API 存根. 打包应用保留 alarms.system, 录制, 空的批量重命名日志与委托给 AutoJs6 的 Node / Bun
+    // Batch Rename 与 3-Stove Agent 的 API 存根. 打包应用保留 alarms.system, 录制, 空的批量重命名日志与委托给 Idlefish6 的 Node / Bun
     // Agent, 插件成员以 PACKAGED_APP_UNAVAILABLE 应答 (ScriptPluginBackends / NodeBridgePluginModules 的默认实现); 共用代码只为常量在编译时
     // 引用其中三个存根.
     "appImplementation"(project(":plugin-api:alarm-api"))
@@ -1650,9 +1647,9 @@ androidComponents {
 
             output.reflectedOutputFileNameProperty()?.set(
                 variant.applicationId.zip(output.versionName) { appId, versionName ->
-                    val autojs = appId.substringAfterLast('.')
+                    val idlefish = appId.substringAfterLast('.')
                     val version = versionName.replace("\\s".toRegex(), "-")
-                    "$autojs-v$version-$architecture.$apkFileExtension".lowercase()
+                    "$idlefish-v$version-$architecture.$apkFileExtension".lowercase()
                 }
             )
         }
@@ -1774,27 +1771,27 @@ afterEvaluate {
 
 tasks.register("generateRuntimeKit") {
     group = "build"
-    description = "Builds the AutoJs6 Runtime Kit consumed by the standalone APK Builder template plugin."
+    description = "Builds the Idlefish6 Runtime Kit consumed by the standalone APK Builder template plugin."
     dependsOn("assembleInrtRelease", "verifyInrtReleaseNativePageAlignment", buildRuntimeKitDexCompilerAddon)
 
     val runtimeKitVersionName = versions.appVersionName
     val runtimeKitVersionCode = versions.appVersionCode
     val runtimeKitCompatibilityMinHostVersionCode = providers
-        .gradleProperty("autojs.runtimeKit.compatibility.minHostVersionCode")
+        .gradleProperty("idlefish.runtimeKit.compatibility.minHostVersionCode")
         .map { value ->
             value.toIntOrNull()
                 ?: throw IllegalArgumentException("Invalid Runtime Kit minimum host versionCode: $value")
         }
         .orElse(runtimeKitVersionCode)
     val runtimeKitCompatibilityMaxHostVersionCode = providers
-        .gradleProperty("autojs.runtimeKit.compatibility.maxHostVersionCode")
+        .gradleProperty("idlefish.runtimeKit.compatibility.maxHostVersionCode")
         .map { value ->
             value.toIntOrNull()
                 ?: throw IllegalArgumentException("Invalid Runtime Kit maximum host versionCode: $value")
         }
         .orElse(runtimeKitVersionCode)
     val runtimeKitAllowPatchVersionMismatch = providers
-        .gradleProperty("autojs.runtimeKit.compatibility.allowPatchVersionMismatch")
+        .gradleProperty("idlefish.runtimeKit.compatibility.allowPatchVersionMismatch")
         .map { value ->
             when (value.trim().lowercase()) {
                 "true", "1", "yes", "on" -> true
@@ -1806,7 +1803,7 @@ tasks.register("generateRuntimeKit") {
         }
         .orElse(false)
     val normalizedRuntimeKitVersion = normalizeRuntimeKitVersion(runtimeKitVersionName)
-    val runtimeKitGitSha = providers.gradleProperty("autojs.git.sha")
+    val runtimeKitGitSha = providers.gradleProperty("idlefish.git.sha")
         .orElse(providers.environmentVariable("GITHUB_SHA"))
         .orElse("local")
     val runtimeKitSourceRepository = providers.environmentVariable("GITHUB_REPOSITORY")
@@ -1828,7 +1825,7 @@ tasks.register("generateRuntimeKit") {
     val runtimeApiSourceRoots = listOf(
         rootDir.resolve("app/src/main/assets/declarations"),
         rootDir.resolve("app/src/main/assets/modules"),
-        rootDir.resolve("app/src/main/java/org/autojs/autojs/runtime/api"),
+        rootDir.resolve("app/src/main/java/com/taobao/idlefish/y/runtime/api"),
         rootDir.resolve("plugin-api/apk-builder-template/src/main"),
         rootDir.resolve("plugin-api/common-plugin-api/src/main"),
     )
@@ -1887,7 +1884,7 @@ tasks.register("generateRuntimeKit") {
             relativePaths = listOf(
                 "app/src/main/assets/declarations",
                 "app/src/main/assets/modules",
-                "app/src/main/java/org/autojs/autojs/runtime/api",
+                "app/src/main/java/com/taobao/idlefish/y/runtime/api",
                 "plugin-api/apk-builder-template/src/main",
                 "plugin-api/common-plugin-api/src/main",
             ),
@@ -1921,7 +1918,7 @@ tasks.register("generateRuntimeKit") {
             val supportedAbisJson = supportedAbis.joinToString(prefix = "[", postfix = "]") {
                 it.toJsonLiteral()
             }
-            val kitBaseName = "autojs6-runtime-kit-v$normalizedVersion+$versionCode-$variantSlug"
+            val kitBaseName = "idlefish6-runtime-kit-v$normalizedVersion+$versionCode-$variantSlug"
             val kitDir = outputRoot.resolve(kitBaseName)
             kitDir.mkdirs()
 
@@ -2034,7 +2031,7 @@ tasks.register("generateRuntimeKit") {
 
             val apkBuilderProtocolVersion = 2
             val remoteBuildProtocolVersion = 3
-            val runtimeKitId = "autojs6-runtime-v$versionName+$versionCode-$gitSha-$variantSlug"
+            val runtimeKitId = "idlefish6-runtime-v$versionName+$versionCode-$gitSha-$variantSlug"
 
             kitDir.resolve("build-contract.json").writeText(
                 buildString {

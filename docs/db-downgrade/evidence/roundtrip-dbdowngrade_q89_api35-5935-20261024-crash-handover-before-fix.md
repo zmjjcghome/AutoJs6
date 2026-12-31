@@ -4,9 +4,9 @@
 - 脚本: `tools/db-downgrade/crash_handover.py` (ROADMAP P1.5, D10); 构建带临时崩溃注入 (README, 不提交)
 - 每节一次运行, 只记通过 / 失败与关键数值 (R4)
 
-## 11:18:06 foreground org.autojs.autojs6 FAIL
+## 11:18:06 foreground com.taobao.idlefish.y FAIL
 
-- 桌面入口启动 (org.autojs.autojs6/org.autojs.autojs.launcher.AdaptiveIconAlias), 首个 Activity 恢复后 3 s 主线程抛出 (注入), 观察 45 s
+- 桌面入口启动 (com.taobao.idlefish.y/com.taobao.idlefish.y.launcher.AdaptiveIconAlias), 首个 Activity 恢复后 3 s 主线程抛出 (注入), 观察 45 s
 
 | 项 | 结果 | 数值 |
 | --- | --- | --- |
@@ -17,14 +17,14 @@
 | crashed process | PASS | ended; main processes at the end 1 (started after the crash) |
 | process starts | - | am_proc_start 2 (next-top-activity AdaptiveIconAlias 1, service SystemJobService 1) |
 
-## 11:23:58 background org.autojs.autojs6 FAIL
+## 11:23:58 background com.taobao.idlefish.y FAIL
 
 - 每 5 s 发一次显式广播 (roundtrip.py --start broadcast 同款), 共 60 s; App.onCreate 抛出 (注入)
 
 | 项 | 结果 | 数值 |
 | --- | --- | --- |
 | bad mark before | PASS | none |
-| crashes | PASS | 5 of 5 start(s) crashed; java.lang.RuntimeException: Unable to create application org.autojs.autojs.App: java.lang.IllegalStateException: db-downgrade P1.5 injected startup crash |
+| crashes | PASS | 5 of 5 start(s) crashed; java.lang.RuntimeException: Unable to create application com.taobao.idlefish.y.App: java.lang.IllegalStateException: db-downgrade P1.5 injected startup crash |
 | am_crash | FAIL | 0 |
 | crashed too many times | FAIL | am_process_crashed_too_much 0, log 0; - |
 | bad process | FAIL | am_proc_bad 0, listed at the end no |

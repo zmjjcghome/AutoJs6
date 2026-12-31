@@ -4,11 +4,11 @@ import hashlib
 
 
 ACTIVITIES = {
-    "script": "org.autojs.autojs.execution.ScriptExecuteActivity",
-    "main": "org.autojs.autojs.ui.main.MainActivity",
-    "edit-native": "org.autojs.autojs.ui.edit.EditActivity",
-    "edit-ace": "org.autojs.autojs.ui.edit.EditActivity",
-    "log": "org.autojs.autojs.ui.log.LogActivity",
+    "script": "com.taobao.idlefish.y.execution.ScriptExecuteActivity",
+    "main": "com.taobao.idlefish.y.ui.main.MainActivity",
+    "edit-native": "com.taobao.idlefish.y.ui.edit.EditActivity",
+    "edit-ace": "com.taobao.idlefish.y.ui.edit.EditActivity",
+    "log": "com.taobao.idlefish.y.ui.log.LogActivity",
 }
 
 

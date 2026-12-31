@@ -1,6 +1,6 @@
-# AutoJs6 16 KB 页大小 (Support 16 KB page sizes) 适配 Roadmap
+# Idlefish6 16 KB 页大小 (Support 16 KB page sizes) 适配 Roadmap
 
-本文是 AutoJs6 宿主, APK 打包链路, 共享构建插件, 官方插件索引以及同目录全部官方插件仓库的 16 KB 页大小适配可执行状态表.
+本文是 Idlefish6 宿主, APK 打包链路, 共享构建插件, 官方插件索引以及同目录全部官方插件仓库的 16 KB 页大小适配可执行状态表.
 以 2026-09-11 的本地代码快照 (宿主 `master@3507afdda`, `VERSION_NAME=6.8.0`, `VERSION_BUILD=5279`) 与同日对 44 个同目录仓库的 APK / ELF 扫描结果为起点,
 每个条目均可独立 Check 并落地. 第 3 节保留部署前基线, 当前部署与验收状态见第 5 节及 [2026-09-11 验证记录](evidence/page-size-16kb-20260911.md). 全部剩余事项, 执行默认值, 手动验收与发布注意事项集中见 [维护者收尾清单](page-size-16kb-maintainer-checklist.md).
 
@@ -23,21 +23,21 @@
 | D1 | 宿主与 inrt 模板保持压缩打包, 只修 ELF 对齐 | `app/build.gradle.kts:1073` 的 `jniLibs.useLegacyPackaging = true` 保持不变 (`.so` 以 DEFLATED 打包, `extractNativeLibs=true`, 安装时解压). 由此 APK-Builder-Template 插件现有的 zip 写入逻辑 (全部条目 DEFLATED, 不改写 `extractNativeLibs`) 无需改动, 用户生成的 APK 只需满足 ELF `PT_LOAD` 对齐即合规. "现代打包" (未压缩 + 16 KB zip 对齐) 列为附录 B 的后续评估项 B2, 不在本 Roadmap 实施. |
 | D2 | jackpal 终端模拟器原生库从上游源码用 NDK r28.2 重编 | `libs/jackpal-androidterm-libtermexec-1_0/libtermexec-release.aar` 内的 `libjackpal-androidterm5.so` / `libjackpal-termexec2.so` (4 ABI 均 4 KB, 仓库无 C 源码) 以上游 jackpal/Android-Terminal-Emulator 的 JNI 源码重编, 产物以新 AAR 替换, 仓库内保留可复现的构建脚本与 provenance / lock 文件 (参照 OpenCV / MediaInfo 插件的做法); 宿主日常构建与 CI 不引入 NDK. |
 | D3 | NDK 下限 r28.2.13676358, 低于者升级, 高于者保留, 全部补显式链接标志 | Paddle v3 (r21), Rapid v3/v6 (r23), ImGui / Image-Quantization (r26) 升到 r28.2; MediaInfo / Yolo / Ace 的 r29 保留. 所有自编原生库的 CMake 补 `-Wl,-z,max-page-size=16384` 与 `-Wl,-z,common-page-size=16384`, 不依赖 NDK 默认值 (防止 NDK 回退时静默回归). NDK 版本记入各仓库 `version.properties`. |
-| D4 | 16 KB 验证门禁以共享 Gradle 插件任务提供 | 在 `AutoJs6-Gradle-Platform-Versions` 仓库新增 (同仓库发布的) 项目级插件与任务 `verifyNativePageAlignment` (命名与实现细节见附录 A 与待决 Q1), 解析 APK 内每个 `.so` 的 ELF `PT_LOAD` 对齐与未压缩条目的 zip 数据偏移, 失败即构建失败; 自动挂到 `assemble*` 与 CI. 已有门禁的仓库 (OpenCV / MediaInfo / OpenCC / QuickJS / Lua / Bun) 保留自身门禁并叠加统一任务. |
+| D4 | 16 KB 验证门禁以共享 Gradle 插件任务提供 | 在 `Idlefish6-Gradle-Platform-Versions` 仓库新增 (同仓库发布的) 项目级插件与任务 `verifyNativePageAlignment` (命名与实现细节见附录 A 与待决 Q1), 解析 APK 内每个 `.so` 的 ELF `PT_LOAD` 对齐与未压缩条目的 zip 数据偏移, 失败即构建失败; 自动挂到 `assemble*` 与 CI. 已有门禁的仓库 (OpenCV / MediaInfo / OpenCC / QuickJS / Lua / Bun) 保留自身门禁并叠加统一任务. |
 | D5 | 设备验证 = ps16k 模拟器 + 原生 16 KB 真机各跑一遍 | 每个改动仓库在 `google_apis_ps16k` 模拟器 (本机已装 `android-36` 与 `android-37.0` 的 x86_64 镜像) 上验证 `getconf PAGE_SIZE == 16384`, 安装与启动无 16 KB 兼容模式警告, 冒烟脚本通过; 宿主与被宿主进程加载的插件 (OpenCV / Image-Quantization) 以及仅提供 arm64 的插件 (Yolo) 额外在原生 16 KB 的 arm64 真机 (Node / Bun 插件验收用过的 Samsung SM-A566B 类设备) 上验收, 由维护者执行并回填证据. |
-| D6 | 宿主加载前校验 + 明确错误 + 官方索引新增字段 + 插件中心标记 | 宿主在 staging 插件 `.so` 时解析 ELF `PT_LOAD` 对齐, 设备页大小为 16 KB 且库仅 4 KB 对齐时抛出结构化错误 (新增错误码 + 多语言文案) 而非 `dlopen` 崩溃; `AutoJs6-Official-Plugins-Index` 的条目新增原生库页对齐字段; 插件中心在 16 KB 设备上对不兼容版本显示标记 / 警告. |
+| D6 | 宿主加载前校验 + 明确错误 + 官方索引新增字段 + 插件中心标记 | 宿主在 staging 插件 `.so` 时解析 ELF `PT_LOAD` 对齐, 设备页大小为 16 KB 且库仅 4 KB 对齐时抛出结构化错误 (新增错误码 + 多语言文案) 而非 `dlopen` 崩溃; `Idlefish6-Official-Plugins-Index` 的条目新增原生库页对齐字段; 插件中心在 16 KB 设备上对不兼容版本显示标记 / 警告. |
 | D7 | 第三方预编译库全部修复, 不设 `pageSizeCompat` | Rapid-OCR v3/v6 把 RapidAI/OnnxruntimeBuilder 的预编译 `libonnxruntime.so` 换为 Maven `com.microsoft.onnxruntime:onnxruntime-android:1.21.1` (Paddle v4-v6 已在用, 实测 `0x4000`), `libRapidOcr.so` 用 r28.2 重编; Paddle v3 的 `libNative.so` 用 r28.2 重编, Paddle-Lite 携带的旧 `libc++_shared.so` 换为 r28.2 副本 (Paddle-Lite 本体实测 `0x10000` 已合规). 任何仓库都不设置 `android:pageSizeCompat` (见 D10). |
 | D8 | 门禁只强制 arm64-v8a / x86_64, 32 位顺带修但不作为验收条件 | 16 KB 页只存在于 64 位设备, Play 要求也只针对 64 位, NDK r28+ 默认只对 64 位启用 16 KB 对齐. 自编库的显式标志对全部 ABI 生效 (32 位随之对齐), 但 MLKit / ORT / Chaquopy / NDK `libc++_shared.so` 等第三方 32 位库不追. 不借机削减任何仓库的 ABI 产物. |
 | D9 | Roadmap 位于宿主 `docs/dev/page-size-16kb-roadmap.md` | 与仓库内既有 roadmap 的位置与风格一致 (a11y Roadmap 的 D3 先例). 插件仓库自身的 ROADMAP / README 在其条目落地时追加一行指向本文的记录. |
 | D10 | 任何仓库都不设置 `android:pageSizeCompat` | 该属性无论取 `enabled` 还是 `disabled` 都会关闭系统的兼容模式警告, 会掩盖回归; 系统兼容模式 (backcompat) 只作为验证阶段的诊断手段 (通过 adb 属性开关, 见附录 E), 不作为交付形态. |
-| D11 | `AutoJs6-QuickJS-Host` 不单独跟踪 | 该目录是宿主 6.8.0 的验证分叉, 本 Roadmap 不为其单列条目. 2026-09-11 已由维护者将关联分支合并到宿主 master 并解决冲突 (`d17d12578`), 工作树与目录均已移除; 原定 rebase 收尾由该合并完成. |
+| D11 | `Idlefish6-QuickJS-Host` 不单独跟踪 | 该目录是宿主 6.8.0 的验证分叉, 本 Roadmap 不为其单列条目. 2026-09-11 已由维护者将关联分支合并到宿主 master 并解决冲突 (`d17d12578`), 工作树与目录均已移除; 原定 rebase 收尾由该合并完成. |
 | D12 | P0-P6 不引入 JS 公开 API 变更 | 主阶段不触发文档 / d.ts / LSP 声明同步. 附录 B 的 B3 于 2026-09-13 由维护者单独启动, 按 `AGENTS.md` 完成关联项目同步. |
 
 由 D1 / D6 派生的硬约束:
 
-- `app/src/main/jniLibs/*/libc++_shared.so` 必须保留: 宿主在加载 OpenCV 插件运行时之前先 `System.loadLibrary("c++_shared")` (`core/plugin/opencv/OpenCvPluginHost.kt:219`), OpenCV 插件的 AAR 有意不携带 libc++ (`AutoJs6-Plugin-OpenCV/NATIVE_BUILD.md`), 由宿主提供进程级唯一的 C++ 运行时. 因此宿主的 libc++ 版本必须不低于所有被宿主进程加载的插件所用的 NDK (P1.1 后为 r28.2, 高于 OpenCV 的 r26b 与 Image-Quantization 升级后的 r28.2).
+- `app/src/main/jniLibs/*/libc++_shared.so` 必须保留: 宿主在加载 OpenCV 插件运行时之前先 `System.loadLibrary("c++_shared")` (`core/plugin/opencv/OpenCvPluginHost.kt:219`), OpenCV 插件的 AAR 有意不携带 libc++ (`Idlefish6-Plugin-OpenCV/NATIVE_BUILD.md`), 由宿主提供进程级唯一的 C++ 运行时. 因此宿主的 libc++ 版本必须不低于所有被宿主进程加载的插件所用的 NDK (P1.1 后为 r28.2, 高于 OpenCV 的 r26b 与 Image-Quantization 升级后的 r28.2).
 - APK-Builder-Template 的 zip 写入逻辑 (`RemoteApkLightweightBuilder.kt:490-518`) 不得改为 STORED: 在 D1 的压缩打包前提下, 未压缩但未按 16 KB 对齐的 `.so` 反而会触发系统兼容模式. P1.6 为此增加回归守卫.
-- `com/stardust/**` 兼容包全程冻结 (与 a11y Roadmap 相同; 2026-10-12 起分布在 `compat/stardust/` 与 `app/` 两处). (2026-10-13 更新: 兼容包副本已按 autojs4-runtime-plugin-roadmap P7.3 方案 3 移除, `com.stardust` 类名改由 `rhino/StardustClassAliases` 映射到宿主类)
+- `com/stardust/**` 兼容包全程冻结 (与 a11y Roadmap 相同; 2026-10-12 起分布在 `compat/stardust/` 与 `app/` 两处). (2026-10-13 更新: 兼容包副本已按 idlefish4-runtime-plugin-roadmap P7.3 方案 3 移除, `com.stardust` 类名改由 `rhino/StardustClassAliases` 映射到宿主类)
 
 ---
 
@@ -45,17 +45,17 @@
 
 范围内 (按阶段归属):
 
-- 宿主 `AutoJs6`: `app/src/main/jniLibs/**`, `libs/jackpal-androidterm-libtermexec-1_0/**`, `app/build.gradle.kts` (packaging / splits / `generateRuntimeKit`), `core/plugin/opencv/OpenCvPluginHost.kt`, `core/plugin/imagequant/ImageQuantPluginHost.kt`, `apkbuilder/**` (打包链路的原生库收集与警告), `core/plugin/center/**` (插件中心标记), `.github/workflows/{android,release-runtime-kit}.yml`, `tools/16kb/**`.
-- 打包链路: `AutoJs6-Plugin-APK-Builder-Template` (仅回归守卫与 CI 门禁, 不改写入逻辑), 宿主 `generateRuntimeKit` 产出的 Runtime Kit 清单.
-- 共享构建插件: `AutoJs6-Gradle-Platform-Versions` (新增门禁插件 / 任务).
-- 官方索引: `AutoJs6-Official-Plugins-Index` (生成器与 JSON 字段).
+- 宿主 `Idlefish6`: `app/src/main/jniLibs/**`, `libs/jackpal-androidterm-libtermexec-1_0/**`, `app/build.gradle.kts` (packaging / splits / `generateRuntimeKit`), `core/plugin/opencv/OpenCvPluginHost.kt`, `core/plugin/imagequant/ImageQuantPluginHost.kt`, `apkbuilder/**` (打包链路的原生库收集与警告), `core/plugin/center/**` (插件中心标记), `.github/workflows/{android,release-runtime-kit}.yml`, `tools/16kb/**`.
+- 打包链路: `Idlefish6-Plugin-APK-Builder-Template` (仅回归守卫与 CI 门禁, 不改写入逻辑), 宿主 `generateRuntimeKit` 产出的 Runtime Kit 清单.
+- 共享构建插件: `Idlefish6-Gradle-Platform-Versions` (新增门禁插件 / 任务).
+- 官方索引: `Idlefish6-Official-Plugins-Index` (生成器与 JSON 字段).
 - 含原生代码的官方插件 (23 个): OpenCV, Image-Quantization, Paddle-OCR v3 / v4 / v5 / v6, Rapid-OCR v3 / v6, MLKit-Barcode, MLKit-OCR, Yolo-NCNN, ImGui, TypeScript-Engine, Lua-Runtime, NodeJs-Runtime, QuickJS-Runtime, OpenCC, MediaInfo, Ace-Editor, Bun-Runtime, Python-Runtime, Three-Stone-AI, Archive-Manager.
 - 纯 JVM 官方插件 (18 个, 仅 "断言无原生库" 的门禁, 随各自下次发布顺带): Accessibility-Compat, APK-Inspector, DEX-Compiler, File-Inspector, HTML-Previewer, Image-Tools, Image-Viewer, Java-Runtime, Kotlin-Runtime, MCP-Server, Markdown-Previewer, Offline-Docs, Pinyin, Pinyin4j, R8-Compiler, Screen-Color-Picker, Three-Ember-Player, Three-Terra-Player.
 
 非目标:
 
-- `AutoJs6-QuickJS-Host` (D11), 以及 `.a6-*`, `AutoJs6-m9-*`, `AutoJs6-M5-Retest`, `AutoJs6-Archive-Ui-Verify`, `AutoJs6-Node24-Validation`, `AutoJs4`, `AutoX*`, `Rhino-For-AutoJs6`, `TempApplication`, `Auto.js-SDK-Plugins-Garage` 等归档 / 验证 / 第三方目录.
-- Bun 运行时在 x86_64 16 KB 设备上的 JSC 崩溃 (上游 WebKit `CeilingOnPageSize` 问题, `AutoJs6-Plugin-Bun-Runtime/ROADMAP.md:243-266`): 属运行时页大小假设而非打包对齐, 记入附录 B 的 B1.
+- `Idlefish6-QuickJS-Host` (D11), 以及 `.a6-*`, `Idlefish6-m9-*`, `Idlefish6-M5-Retest`, `Idlefish6-Archive-Ui-Verify`, `Idlefish6-Node24-Validation`, `Idlefish4`, `AutoX*`, `Rhino-For-Idlefish6`, `TempApplication`, `Auto.js-SDK-Plugins-Garage` 等归档 / 验证 / 第三方目录.
+- Bun 运行时在 x86_64 16 KB 设备上的 JSC 崩溃 (上游 WebKit `CeilingOnPageSize` 问题, `Idlefish6-Plugin-Bun-Runtime/ROADMAP.md:243-266`): 属运行时页大小假设而非打包对齐, 记入附录 B 的 B1.
 - 现代打包 (未压缩 + 16 KB zip 对齐) 与 APK-Builder-Template 写入逻辑改造 (D1, 附录 B 的 B2).
 - 第三方 32 位库的对齐 (D8).
 - P0-P6 之外的 JS 公开 API (D12); 单独启动的 `device.pageSize` 见附录 B 的 B3.
@@ -72,7 +72,7 @@
 | --- | --- |
 | Google Play: 所有 targetSdk >= 35 的应用必须在 64 位设备上支持 16 KB 页; 自 2027-02-01 起不支持 16 KB 的更新无法发布 | 宿主 targetSdk 36, 插件均为 36; 即便主要经 GitHub 分发, 也以 Play 合规为标准 |
 | 16 KB 设备上, 若 `.so` 的 `PT_LOAD` 对齐为 4 KB, 或未压缩 `.so` 在 zip 内只按 4 KB 对齐, 包管理器以 "16 KB backcompat 模式" 运行应用, 首次启动显示警告; Android 17 可用 `bionic.linker.16kb.app_compat.enabled=fatal` 让不兼容的二进制直接中止 | 验证阶段用 "关闭兼容模式 / fatal" 得到确定性结论 (附录 E); D10 决定不设 `pageSizeCompat` |
-| AGP >= 8.5.1 自动把未压缩 `.so` 按 16 KB zip 对齐; `useLegacyPackaging=true` (压缩) 时 zip 对齐不适用, 只需 ELF 对齐 | 宿主 AGP 9.4.0 (由 `autojs6-platform-versions` 1.7.5 自动选定, Gradle 9.7.1, Kotlin 2.4.0, KSP 2.3.12); D1 选择压缩打包 |
+| AGP >= 8.5.1 自动把未压缩 `.so` 按 16 KB zip 对齐; `useLegacyPackaging=true` (压缩) 时 zip 对齐不适用, 只需 ELF 对齐 | 宿主 AGP 9.4.0 (由 `idlefish6-platform-versions` 1.7.5 自动选定, Gradle 9.7.1, Kotlin 2.4.0, KSP 2.3.12); D1 选择压缩打包 |
 | NDK r28+ 默认 16 KB 对齐 (仅 64 位); r27 及以下需 `-Wl,-z,max-page-size=16384` (推荐同时 `-Wl,-z,common-page-size=16384`); r27+ 在 16 KB 模式下不再定义 `PAGE_SIZE` 宏 | D3 的下限与显式标志; 自编 C/C++ 中若引用 `PAGE_SIZE` 需改用 `getpagesize()` / `sysconf(_SC_PAGESIZE)` (本次审计的自编代码未见此类引用, 各条目落地时复核) |
 | NDK r26 及以下的 `libc++_shared.so` 未对齐; 本机实测: r26.1 全部 ABI `0x1000`; r27.0 / r28.2 / r29.0 的 arm64 与 x86_64 为 `0x4000`, 32 位仍 `0x1000` | P1.1 用 r28.2 副本替换宿主 libc++; 32 位按 D8 接受 |
 | `zipalign -c -P 16 -v 4 app.apk` 需 build-tools >= 35.0.0; `llvm-readelf -lW lib.so` 的 LOAD `Align` 应为 `0x4000`; 使用 r27 以下工具链时还需检查 RELRO: `(VirtAddr + MemSiz) % 0x4000 == 0` | 本机 build-tools 35.0.0 ~ 37.0.0, NDK r26.1 / r27.0 / r28.2 / r29.0 均已安装 |
@@ -82,11 +82,11 @@
 
 | 问题 | 锚点 |
 | --- | --- |
-| 宿主 APK 内全部 3 个 `.so` 只对齐到 4 KB: `libc++_shared.so` (1.3 MB, 来自旧 NDK, `c5e8b6e54` / `441e02754` 时期加入) 与 `libjackpal-androidterm5.so` / `libjackpal-termexec2.so` (预编译 AAR, 无源码) | `app/src/main/jniLibs/{arm64-v8a,armeabi-v7a,x86,x86_64}/libc++_shared.so` (4 个均 `0x1000`); `libs/jackpal-androidterm-libtermexec-1_0/libtermexec-release.aar` (`jni/*/` 8 个均 `0x1000`); 扫描对象 `app/build/outputs/apk/app/debug/autojs6-v6.8.0-arm64-v8a.apk` (2026-09-11) |
+| 宿主 APK 内全部 3 个 `.so` 只对齐到 4 KB: `libc++_shared.so` (1.3 MB, 来自旧 NDK, `c5e8b6e54` / `441e02754` 时期加入) 与 `libjackpal-androidterm5.so` / `libjackpal-termexec2.so` (预编译 AAR, 无源码) | `app/src/main/jniLibs/{arm64-v8a,armeabi-v7a,x86,x86_64}/libc++_shared.so` (4 个均 `0x1000`); `libs/jackpal-androidterm-libtermexec-1_0/libtermexec-release.aar` (`jni/*/` 8 个均 `0x1000`); 扫描对象 `app/build/outputs/apk/app/debug/idlefish6-v6.8.0-arm64-v8a.apk` (2026-09-11) |
 | jackpal 两个库被 APK 打包器默认写进每一个用户 APK, 因此宿主的不合规会传播到全部用户生成的应用 | `apkbuilder/ApkBuilder.kt:366` (`defaultLibsToInclude = TERMINAL_EMULATOR.libsToInclude`); `apkbuilder/template/RemoteApkBuildRequestPreparer.kt:571-660` (从宿主 APK / `nativeLibraryDir` 复制) |
 | 宿主把插件 `.so` staging 到自身目录后 `System.load` 进宿主进程: OpenCV (`libopencv_java4.so`, 已 16 KB) 与 Image-Quantization (`libpngquant_bridge.so`, 当前 4 KB). 插件不对齐时崩溃的是宿主进程, 且错误形态为 `LinkageError` 而非可解释的错误码 | `core/plugin/opencv/OpenCvPluginHost.kt:219-226, 266`; `core/plugin/imagequant/ImageQuantPluginHost.kt:226, 323` |
 | OCR 引擎 (`plugin-api/rapid-ocr-engine`, `plugin-api/paddle-ocr-engine`) 以 `System.loadLibrary("onnxruntime" / "RapidOcr" / "Native")` 加载, 库不在宿主 APK 内; 运行于插件进程, 或被打包进 inrt 用户 APK 后运行于该应用进程 | `plugin-api/rapid-ocr-engine/.../OcrEngine.kt:17-18`; `plugin-api/paddle-ocr-engine/.../OCRPredictorNative.java:44`; `runtime/api/OcrRapid.kt:87` |
-| 打包链路: 宿主把所需 `.so` (宿主自带 + 所选插件的) 收集为一个 DEFLATED zip 交给 APK-Builder-Template 插件; 插件用 `java.util.zip.ZipOutputStream` 把全部条目 (含 `lib/**/*.so`) 以 DEFLATED 写出, 无任何对齐逻辑, `extractNativeLibs` 直接继承模板 (`configureManifest` 只改名称 / 包名 / 版本 / 权限 / 启动主题); 内置的 apksig 虽有 `LIBRARY_PAGE_ALIGNMENT_BYTES = 16384`, 但只对 STORED 条目有意义 | `RemoteApkBuildRequestPreparer.kt:1070-1090`; `AutoJs6-Plugin-APK-Builder-Template/app/src/main/java/org/autojs/plugin/apkbuilder/template/impl/RemoteApkLightweightBuilder.kt:198-213, 490-518, 535-549`; 宿主 `modules/apk-signer/src/main/java/com/android/apksig/{Constants.java:46, ApkSigner.java:765-799, 1279-1280}` |
+| 打包链路: 宿主把所需 `.so` (宿主自带 + 所选插件的) 收集为一个 DEFLATED zip 交给 APK-Builder-Template 插件; 插件用 `java.util.zip.ZipOutputStream` 把全部条目 (含 `lib/**/*.so`) 以 DEFLATED 写出, 无任何对齐逻辑, `extractNativeLibs` 直接继承模板 (`configureManifest` 只改名称 / 包名 / 版本 / 权限 / 启动主题); 内置的 apksig 虽有 `LIBRARY_PAGE_ALIGNMENT_BYTES = 16384`, 但只对 STORED 条目有意义 | `RemoteApkBuildRequestPreparer.kt:1070-1090`; `Idlefish6-Plugin-APK-Builder-Template/app/src/main/java/com/taobao/idlefish/y/plugin/apkbuilder/template/impl/RemoteApkLightweightBuilder.kt:198-213, 490-518, 535-549`; 宿主 `modules/apk-signer/src/main/java/com/android/apksig/{Constants.java:46, ApkSigner.java:765-799, 1279-1280}` |
 | `generateRuntimeKit` 产出的 `native-libs.json` 只记录 `lib/**/*.so` 的摘要, 不记录对齐; `build-contract.json` 无页对齐字段 | `app/build.gradle.kts:1318-1322, 1326-1339` |
 | 宿主 CI 与 Runtime Kit 发布流程没有任何对齐检查; CI 安装的 CMake 3.10.2 已无对应的原生构建 (宿主无 CMake 工程, `.git/modules/app/src/main/cpp` 为 `881c7f7b2` 把 Node 桥迁出后遗留的本地元数据) | `.github/workflows/android.yml:43-53`; `.github/workflows/release-runtime-kit.yml:51-60` |
 | 宿主 manifest 未声明 `extractNativeLibs` / `pageSizeCompat` (由 AGP 依 `useLegacyPackaging` 写入 `extractNativeLibs=true`) | `app/src/main/AndroidManifest.xml` |
@@ -102,12 +102,12 @@
 | Paddle-OCR v4 / v5 / v6 | Maven `com.microsoft.onnxruntime:onnxruntime-android:1.21.1` + OpenCV 4.8.0 AAR + 自带 `libc++_shared.so` (`libs/ppocrvN-plugin-runtime/src/main/jniLibs`) | 64 位全部 OK (`libonnxruntime*.so` `0x4000`, libc++ / opencv `0x10000`); armeabi-v7a 三库 `0x1000` | 压缩 | 无 (无自编) | - | 无 / 无 CI | 插件进程; 或打包进用户 APK | P2.5 |
 | Rapid-OCR v3 / v6 | CMake `libRapidOcr.so` + RapidAI/OnnxruntimeBuilder 预编译 `libonnxruntime.so` (v3 1.14.0, v6 1.18.0, `version.properties`) + opencv-mobile 4.5.3 静态 | `libRapidOcr.so` `0x1000`, `libonnxruntime.so` `0x1000` (arm64 与 x86_64 均如此) | 压缩 | r23.1 (`RAPID_OCR_NDK_VERSION`) | 无 | 无 / 无 CI | 插件进程; 或打包进用户 APK | P2.4 |
 | MLKit-Barcode / MLKit-OCR | Maven `com.google.mlkit:barcode-scanning:17.3.0` / `text-recognition-chinese:16.0.1` | 64 位 `0x4000`; 32 位 `0x1000` | 压缩 | - | - | 无 / 无 CI | 插件进程 | P4.4 |
-| Yolo-NCNN | CMake `libautojs_yolo.so` + ncnn 20260526 静态 (仅 arm64) | `0x4000` (仅靠 r29 默认值) | 压缩 | r29.0 | 无 | 无 / 无 CI; 现有证据为 4 KB 设备 (`docs/evidence/r9-*-4k-*.json`) | `:provider` 进程 | P3.8 |
-| ImGui | CMake Dear ImGui -> `libautojs6_imgui.so` | x86_64 `0x1000` (arm64 同因, 待扫描确认) | 压缩 | r26.1 (`version.properties` `IMGUI_NDK_VERSION`) | 无 | `android.yml` 只 assemble | 插件进程 (`:privilege_broker` 为 Binder) | P3.1 |
-| TypeScript-Engine | CMake 单文件 JNI -> `libautojs6_r2_fd_flags.so` (4 ABI, 无 abiFilters) | 64 位 `0x4000`; 32 位 `0x1000` | 未压缩 (AGP 默认) | r28.2 (`NDK_VERSION`) | 无 | `verifyR2FileDescriptorNativeBridgeInApk` 只查库存 (`app/build.gradle.kts:1428-1444`); 无 CI | `:typescript_*` 进程 | P3.2 |
-| Lua-Runtime | CMake Lua 5.4.8 -> `libautojs_lua_runtime.so` (arm64 + x86_64) | OK | 未压缩 | r28.2 | 无 | `tools/verify_{debug,release_candidate}_artifacts.ps1` (zipalign -P 16 + LOAD >= 16384) + `ci.yml:82`; API 37 模拟器 16 KB 证据 (`ROADMAP-R5.md:77,142,166`) | `:lua_runtime` | P3.3 |
-| NodeJs-Runtime | 预编译 `libnode.so` (Node 24.21.0 源码容器重编, `LDFLAGS=-Wl,-z,max-page-size=16384`, LFS) + CMake `libautojs6-node.so` 桥 | OK | 压缩 | lock 记 r28.2, `container/Dockerfile` 仍写 26.1 | libnode 有, 桥无 | `tools/nodejs/runtime-build/verify-source-runtime.py:41`; `build.yml` 无对齐步骤 (`restore-native` 只查 ELF 魔数); SM-A566B 16 KB 验收 (`docs/ARM64-16KB-ACCEPTANCE-20260910.md`) | `:nodejs_runtime` | P3.4 |
-| QuickJS-Runtime | CMake QuickJS 2026-06-04 -> `libautojs_quickjs_runtime.so` | OK | 未压缩 | r28.2 | 有 | `tools/quickjs/verify_apk_variants.py` (ELF + zip 偏移) + `build.yml` `verify-16kb` 作业 (API 35 16 KB 模拟器) | `:quickjs_runtime` | P3.5 (参考实现) |
+| Yolo-NCNN | CMake `libidlefish_yolo.so` + ncnn 20260526 静态 (仅 arm64) | `0x4000` (仅靠 r29 默认值) | 压缩 | r29.0 | 无 | 无 / 无 CI; 现有证据为 4 KB 设备 (`docs/evidence/r9-*-4k-*.json`) | `:provider` 进程 | P3.8 |
+| ImGui | CMake Dear ImGui -> `libidlefish6_imgui.so` | x86_64 `0x1000` (arm64 同因, 待扫描确认) | 压缩 | r26.1 (`version.properties` `IMGUI_NDK_VERSION`) | 无 | `android.yml` 只 assemble | 插件进程 (`:privilege_broker` 为 Binder) | P3.1 |
+| TypeScript-Engine | CMake 单文件 JNI -> `libidlefish6_r2_fd_flags.so` (4 ABI, 无 abiFilters) | 64 位 `0x4000`; 32 位 `0x1000` | 未压缩 (AGP 默认) | r28.2 (`NDK_VERSION`) | 无 | `verifyR2FileDescriptorNativeBridgeInApk` 只查库存 (`app/build.gradle.kts:1428-1444`); 无 CI | `:typescript_*` 进程 | P3.2 |
+| Lua-Runtime | CMake Lua 5.4.8 -> `libidlefish_lua_runtime.so` (arm64 + x86_64) | OK | 未压缩 | r28.2 | 无 | `tools/verify_{debug,release_candidate}_artifacts.ps1` (zipalign -P 16 + LOAD >= 16384) + `ci.yml:82`; API 37 模拟器 16 KB 证据 (`ROADMAP-R5.md:77,142,166`) | `:lua_runtime` | P3.3 |
+| NodeJs-Runtime | 预编译 `libnode.so` (Node 24.21.0 源码容器重编, `LDFLAGS=-Wl,-z,max-page-size=16384`, LFS) + CMake `libidlefish6-node.so` 桥 | OK | 压缩 | lock 记 r28.2, `container/Dockerfile` 仍写 26.1 | libnode 有, 桥无 | `tools/nodejs/runtime-build/verify-source-runtime.py:41`; `build.yml` 无对齐步骤 (`restore-native` 只查 ELF 魔数); SM-A566B 16 KB 验收 (`docs/ARM64-16KB-ACCEPTANCE-20260910.md`) | `:nodejs_runtime` | P3.4 |
+| QuickJS-Runtime | CMake QuickJS 2026-06-04 -> `libidlefish_quickjs_runtime.so` | OK | 未压缩 | r28.2 | 有 | `tools/quickjs/verify_apk_variants.py` (ELF + zip 偏移) + `build.yml` `verify-16kb` 作业 (API 35 16 KB 模拟器) | `:quickjs_runtime` | P3.5 (参考实现) |
 | OpenCC | CMake OpenCC 静态 -> `libopencc_jni.so` | OK | 未压缩 (AGP 默认) | r28.2 | 有 (max + common) | `opencc-release.yml:399-402` `zipalign -c -P 16 -v 4`; `build.yml:163-195` `verify-16kb` 作业 | 插件进程 | P3.6 (参考实现) |
 | MediaInfo | CMake MediaInfoLib 26.05 + ZenLib 0.4.41 子模块 -> `libmediainfo.so` | OK | 压缩 | r29.0 | 有 | `scripts/verify_native_build.py:209,233-237` (`elfMaxPageSize` 来自 `native/upstream.lock.json`) + `build.yml` | 插件进程 | P3.7 (参考实现) |
 | Ace-Editor | 预编译 LuaLS 3.18.2 (`tools/ace-lsp/build-luals-android.ps1`, r29 luamake, lock 记 sha256 / bytes) | 64 位 `0x4000`; armeabi-v7a `0x1000` | 压缩 + `extractNativeLibs="true"` (LuaLS 以可执行文件 exec) | r29.0 | 仅 x86 stub 有 (`:252`) | lock 无对齐字段; 无 CI | 独立 OS 进程 (exec) | P3.9 |
@@ -163,17 +163,17 @@
 
 ### P0.2 共享门禁插件 (D4)
 
-仓库: `AutoJs6-Gradle-Platform-Versions`. 设计草案见附录 A, 命名见待决 Q1.
+仓库: `Idlefish6-Gradle-Platform-Versions`. 设计草案见附录 A, 命名见待决 Q1.
 
-- [x] 新增项目级插件 (与 `autojs6-platform-versions` 同仓库发布, 建议 id `io.github.supermonster003.autojs6-native-alignment`) 与任务 `verifyNativePageAlignment`: 输入为已装配变体的 APK 文件 (按文件扫描 `build/outputs/apk/**`, 或经反射读取 AGP `androidComponents` 的 APK 产物, 二选一见 Q1), 对 `strictAbis` (默认 `arm64-v8a`, `x86_64`) 内每个 `.so` 断言 `PT_LOAD` 最小对齐 >= `pageSize` (默认 16384); 条目未压缩时断言数据偏移 % 16384 == 0; 可选 RELRO 末端对齐检查; 输出 `build/reports/native-alignment/<variant>.json` 与失败摘要. (JVM: 插件仓库单元测试, 用合成的最小 ELF 头与 zip 夹具覆盖 ELF32 / ELF64 / 压缩 / 未压缩 / 缺失 APK 四类分支)
+- [x] 新增项目级插件 (与 `idlefish6-platform-versions` 同仓库发布, 建议 id `io.github.supermonster003.autojs6-native-alignment`) 与任务 `verifyNativePageAlignment`: 输入为已装配变体的 APK 文件 (按文件扫描 `build/outputs/apk/**`, 或经反射读取 AGP `androidComponents` 的 APK 产物, 二选一见 Q1), 对 `strictAbis` (默认 `arm64-v8a`, `x86_64`) 内每个 `.so` 断言 `PT_LOAD` 最小对齐 >= `pageSize` (默认 16384); 条目未压缩时断言数据偏移 % 16384 == 0; 可选 RELRO 末端对齐检查; 输出 `build/reports/native-alignment/<variant>.json` 与失败摘要. (JVM: 插件仓库单元测试, 用合成的最小 ELF 头与 zip 夹具覆盖 ELF32 / ELF64 / 压缩 / 未压缩 / 缺失 APK 四类分支)
 - [x] 扩展 DSL `nativeAlignment { strictAbis; pageSize; expectNoNativeLibraries; alsoScan(files) }`: `expectNoNativeLibraries = true` 供纯 JVM 插件断言 "没有任何 `.so`" (P4.5); `alsoScan` 供 Python 插件扫描 assets 内的 ELF 归档 (P4.1).
-- [x] 自动挂接: 应用插件后 `assemble<Variant>` `finalizedBy` 对应的验证任务; 提供 `-Pautojs.nativeAlignment.skip=true` 的逃生口 (仅本地, CI 禁止).
+- [x] 自动挂接: 应用插件后 `assemble<Variant>` `finalizedBy` 对应的验证任务; 提供 `-Pidlefish.nativeAlignment.skip=true` 的逃生口 (仅本地, CI 禁止).
 - [x] 消费样例与文档: 插件仓库 README 增加用法; `sample/` 增加一个含 4 KB `.so` 的负样例工程, 断言任务失败. (JVM + ANDROID_BUILD: 样例工程 `assembleDebug` 失败于预期错误)
 - [x] 发布新版本 (建议 1.8.0), 宿主与各插件仓库在各自条目中升级 `settings.gradle.kts` 的插件版本并应用门禁.
 
 ### P0.3 宿主工具与验证清单 (完成 2026-09-11)
 
-- [x] `tools/16kb/scan_alignment.py` 入库: 项目根目录与 SDK 路径可由 `AUTOJS6_PROJECTS_ROOT` / `ANDROID_HOME` 覆盖, 输出目录默认 `build/tmp-16kb/`; 用法写在脚本头部. (SOURCE)
+- [x] `tools/16kb/scan_alignment.py` 入库: 项目根目录与 SDK 路径可由 `IDLEFISH6_PROJECTS_ROOT` / `ANDROID_HOME` 覆盖, 输出目录默认 `build/tmp-16kb/`; 用法写在脚本头部. (SOURCE)
 - [x] `tools/16kb/verify_device.sh <serial> <package>`: 输出 `getconf PAGE_SIZE`, 目标包的 `dumpsys package` 中与页大小 / 兼容模式相关的行, 安装后首个启动的 logcat 中 `16 KB` / `page size` 关键行, 以及 Android 17 上开关 fatal 属性的子命令 (附录 E 的命令集脚本化). (SOURCE; DEVICE-16K: 在 ps16k 模拟器上跑通)
 - [x] 创建 ps16k AVD 的命令与命名约定写入附录 E (`aj6-ps16k-36-x86_64`, `aj6-ps16k-37-x86_64`), 并在维护者机器上创建一次. (DEVICE-16K)
 
@@ -218,7 +218,7 @@ P0 验收: 共享门禁插件发布且负样例失败; `verify_device.sh` 在 ps
 
 ### P1.6 APK-Builder-Template 回归守卫
 
-仓库: `AutoJs6-Plugin-APK-Builder-Template`.
+仓库: `Idlefish6-Plugin-APK-Builder-Template`.
 
 - [x] JVM 测试: 用一个含 `lib/arm64-v8a/x.so` 的模板夹具走 `RemoteApkLightweightBuilder`, 断言输出 APK 中 `.so` 条目为 DEFLATED 且 manifest `extractNativeLibs` 与模板一致 (D1 的硬约束); 断言不存在 STORED 的 `.so`. (JVM)
 - [x] CI (`build-from-runtime-kit.yml`): 对 `runtime-kit/template.apk` 执行 ELF 对齐门禁 (复用 P0.2 插件的 `alsoScan` 或 `scan_alignment.py`), 对构建产物执行 `zipalign -c -P 16 -v 4` 仅作为信息 (压缩打包下不要求通过, 记录即可). (ANDROID_BUILD)
@@ -227,7 +227,7 @@ P0 验收: 共享门禁插件发布且负样例失败; `verify_device.sh` 在 ps
 ### P1.7 文档与收尾
 
 - [x] 宿主 `.changelog` (10 语言) 与 README 重新生成; 本文 P1 条目回填证据. (DOCS)
-- [x] `AutoJs6-QuickJS-Host` 关联分支已由维护者合并到宿主 master 并解决冲突 (`d17d12578`), 工作树与目录均已移除. D11 收尾完成, 无需再次 rebase. (DOCS; `git worktree list --porcelain`)
+- [x] `Idlefish6-QuickJS-Host` 关联分支已由维护者合并到宿主 master 并解决冲突 (`d17d12578`), 工作树与目录均已移除. D11 收尾完成, 无需再次 rebase. (DOCS; `git worktree list --porcelain`)
 
 P1 验收: 宿主 universal / arm64-v8a / x86_64 / inrt 模板 APK 通过门禁 (`ELF` 全 `0x4000` 或以上); ps16k 模拟器 (API 36) 上安装宿主无兼容模式警告, `verify_device.sh` 输出 `16384`, 冒烟脚本 (`sample/accessibility/smoke-legacy-api.js` + 终端 + OpenCV 插件 `images.*`) 通过; 原生 16 KB 真机同样通过; 用 P2.1 之前的 Image-Quantization APK 触发 P1.5 的结构化错误; CI 绿; changelog 已写.
 
@@ -313,8 +313,8 @@ P4 验收: 上述仓库门禁报告存在且通过; Python 的 assets 内 ELF �
 
 ## P5: 索引, 插件中心与文档 (D6)
 
-- [x] P5.1 插件契约: `plugin-api/common-plugin-api` 新增 meta-data 键常量 `org.autojs.plugin.contract.NATIVE_PAGE_ALIGNMENT` (值为十进制字节, 如 `16384`; 无原生库的插件不声明或声明 `0`); 各含原生库的插件在 manifest 声明, 共享门禁校验声明值 <= 实测最小对齐, 不一致即失败. (SOURCE; JVM)
-- [x] P5.2 官方索引: `AutoJs6-Official-Plugins-Index/tools/generate_official_plugin_index.py` 为每个 release 计算 `nativePageAlignment` (优先从发布资产 APK 实测 ELF, 结果按 sha 缓存; 无法下载时回退到 meta-data 声明), 条目级别取各 release 中最新版本的值; 字段名与语义见待决 Q2; `test_generate_official_plugin_index.py` 补用例; 重新生成 `plugins.official.generated.json`. (JVM: 生成器测试; DOCS)
+- [x] P5.1 插件契约: `plugin-api/common-plugin-api` 新增 meta-data 键常量 `com.taobao.idlefish.y.plugin.contract.NATIVE_PAGE_ALIGNMENT` (值为十进制字节, 如 `16384`; 无原生库的插件不声明或声明 `0`); 各含原生库的插件在 manifest 声明, 共享门禁校验声明值 <= 实测最小对齐, 不一致即失败. (SOURCE; JVM)
+- [x] P5.2 官方索引: `Idlefish6-Official-Plugins-Index/tools/generate_official_plugin_index.py` 为每个 release 计算 `nativePageAlignment` (优先从发布资产 APK 实测 ELF, 结果按 sha 缓存; 无法下载时回退到 meta-data 声明), 条目级别取各 release 中最新版本的值; 字段名与语义见待决 Q2; `test_generate_official_plugin_index.py` 补用例; 重新生成 `plugins.official.generated.json`. (JVM: 生成器测试; DOCS)
 - [x] P5.3 宿主插件中心: `core/plugin/center/{PluginIndexEntry,PluginCenterItem,InstalledPluginMetadataStore}.kt` 解析索引字段与已安装插件的 meta-data; 设备页大小为 16 KB 时, 对 `nativePageAlignment < 16384` 的版本显示标记并在安装 / 选择前警告 (文案 x 11); `PluginCenterItemAdapter` 展示; P1.5 与本条共用 `NativePageSize`. changelog `feature`. (JVM: semantics 测试; DEVICE-16K: ps16k 上用一个故意保留 4 KB 的旧插件 APK 验证标记)
 - [x] P5.4 文档: 宿主 README 的插件章节说明 16 KB 标记含义; 各插件仓库 README / changelog 在其条目落地时已写 (核对清单); 本文各阶段回填. (DOCS)
 
@@ -374,7 +374,7 @@ P5 验收: 索引 JSON 含全部官方插件的页对齐字段; 插件中心标�
   5. 可选 (`declaredAlignmentMetaData`): manifest meta-data 声明值 <= 实测值 (P5.1).
 - 输出: `build/reports/native-alignment/<variant>.json` (`{apk, extractNativeLibs, entries: [{name, abi, size, compressed, dataOffset, minLoadAlign, ok, reasons[]}], summary}`), 控制台失败摘要按 ABI 分组; 退出即 `GradleException`.
 - 实现要点: 纯 Kotlin / JDK 解析, 不依赖 NDK 或 build-tools (CI 可另加 `zipalign -c -P 16 -v 4` 作为第二意见); 只读每个条目前 64 KB (程序头紧随 ELF 头); 大文件 (libnode / libpython) 不解压整体.
-- 与 AGP 的耦合: 两种方案, 待决 Q1. (a) 文件扫描: 任务在 `assemble<Variant>` 之后按约定路径 `build/outputs/apk/**` 与变体名匹配, 零 AGP 类型依赖, 与 `autojs6-platform-versions` 的 "反射访问 AGP" 原则一致; (b) `androidComponents.onVariants { artifacts.get(SingleArtifact.APK) }`: 精确, 但需要 `compileOnly` 某版本 AGP 且各消费仓库 AGP 由平台插件动态决定.
+- 与 AGP 的耦合: 两种方案, 待决 Q1. (a) 文件扫描: 任务在 `assemble<Variant>` 之后按约定路径 `build/outputs/apk/**` 与变体名匹配, 零 AGP 类型依赖, 与 `idlefish6-platform-versions` 的 "反射访问 AGP" 原则一致; (b) `androidComponents.onVariants { artifacts.get(SingleArtifact.APK) }`: 精确, 但需要 `compileOnly` 某版本 AGP 且各消费仓库 AGP 由平台插件动态决定.
 
 ## 附录 B: Backlog (不阻塞 P0-P6)
 
@@ -382,8 +382,8 @@ P5 验收: 索引 JSON 含全部官方插件的页对齐字段; 插件中心标�
 - B2 现代打包评估 (D1 的替代路径): 2026-09-12 实测宿主 / inrt 每个 ABI 仅 3 个原生库 (1.3 MB 未压缩, 0.4 MB 压缩, 约 APK 的 1%), 改 `useLegacyPackaging=false` 的收益不足以抵消 APK-Builder-Template 的 STORED + 16 KB 对齐写入改造, 维持 D1; 仅当宿主原生库体量显著增长时重新评估 ([记录](evidence/page-size-16kb-backlog-20260912.md)).
 - [x] B3 在 `device` 模块暴露只读 `pageSize` (2026-09-13): 返回当前系统的内存页大小 (字节), 复用 `NativePageSize.current()`, 支持 `$device.pageSize`; `DevicePageSizeInstrumentationTest` 在 4 KB arm64 真机与 16 KB x86_64 模拟器各 1/1 通过. 文档 / 离线插件, d.ts 4.11.0 / Ace 1.1.27 与 LSP 均按 `AGENTS.md` 同步, 版本递增, 多语言日志与生成物已更新 (ANDROID_BUILD + DEVICE-4K + DEVICE-16K; [证据](evidence/page-size-16kb-b3-20260913.md)).
 - B4 已完成: 宿主 CI 的无用 CMake 3.10.2 / Ninja 安装步骤已移除, 构建本地通过.
-- B5 32 位第三方库 (MLKit / ORT / Chaquopy / NDK libc++) 的对齐, 仅当上游提供时跟进. 2026-09-12 全仓扫描: 64 位 0 项不合规, 32 位 14 项 (armeabi-v7a 的 NDK libc++, ORT JNI, Paddle-Lite, 以及 Ace Editor 自编 `libautojs6_luals.so` 的 armeabi-v7a / x86); 16 KB 设备只运行 64 位代码, 无运行时影响 ([清单](evidence/page-size-16kb-backlog-20260912.md)).
-- B6 `AutoJs6-Plugin-APK-Inspector` 增加 "APK 是否 16 KB 就绪" 的检查视图: 2026-09-12 已实现 (v1.1.1, `f9ff8f5`): 只读取 64 位库的 ELF 头 / 程序头表判定 `PT_LOAD` 对齐, `extractNativeLibs="false"` 时核对 ZIP 数据偏移, 结论进入原生库分区 / 宿主文件信息摘要 / 发现分区, 11 项单元测试; `test-fixtures/bundletool-selection` 的 16 KB 夹具未加 (单元测试以合成 ELF 覆盖) ([记录](evidence/page-size-16kb-backlog-20260912.md)).
+- B5 32 位第三方库 (MLKit / ORT / Chaquopy / NDK libc++) 的对齐, 仅当上游提供时跟进. 2026-09-12 全仓扫描: 64 位 0 项不合规, 32 位 14 项 (armeabi-v7a 的 NDK libc++, ORT JNI, Paddle-Lite, 以及 Ace Editor 自编 `libidlefish6_luals.so` 的 armeabi-v7a / x86); 16 KB 设备只运行 64 位代码, 无运行时影响 ([清单](evidence/page-size-16kb-backlog-20260912.md)).
+- B6 `Idlefish6-Plugin-APK-Inspector` 增加 "APK 是否 16 KB 就绪" 的检查视图: 2026-09-12 已实现 (v1.1.1, `f9ff8f5`): 只读取 64 位库的 ELF 头 / 程序头表判定 `PT_LOAD` 对齐, `extractNativeLibs="false"` 时核对 ZIP 数据偏移, 结论进入原生库分区 / 宿主文件信息摘要 / 发现分区, 11 项单元测试; `test-fixtures/bundletool-selection` 的 16 KB 夹具未加 (单元测试以合成 ELF 覆盖) ([记录](evidence/page-size-16kb-backlog-20260912.md)).
 - B7 Paddle v3 的 Paddle-Lite 预编译库 (`libpaddle_light_api_shared.so`) 崩溃已于 2026-09-12 修复 (v1.0.3, `d48dac1`): 真正的触发条件是进程首次检测输入较矮 (1000x320 -> 256x960, 640x320 等), 先跑过大形状后任何尺寸都正常; JNI 侧在首次检测前用 960x960 空白图预热检测器, Xiaomi Pad / Redmi 4 KB 上原崩溃尺寸全部通过, 原生 16 KB arm64 复验待下一个 Samsung 时段 ([记录](evidence/page-size-16kb-backlog-20260912.md); 旧的尺寸扫描见 [第二轮证据](evidence/page-size-16kb-round2-20260912.md)).
 
 ## 附录 C: 本次采用的执行默认值
@@ -424,7 +424,7 @@ Q1-Q4 没有收到新的明确回答. 本次根据部署授权采用下列推荐
 
 - 官方说明: https://developer.android.com/guide/practices/page-sizes (Play 要求, backcompat 模式, AGP / NDK 版本, 检查与测试方法).
 - 静态检查:
-  - `python tools/16kb/scan_alignment.py` (全仓库巡检; `AUTOJS6_PROJECTS_ROOT` / `ANDROID_HOME` / `MAX_APKS` 可覆盖).
+  - `python tools/16kb/scan_alignment.py` (全仓库巡检; `IDLEFISH6_PROJECTS_ROOT` / `ANDROID_HOME` / `MAX_APKS` 可覆盖).
   - `%ANDROID_HOME%/build-tools/35.0.0/zipalign -c -P 16 -v 4 app.apk` (最后一行 `Verification successful`).
   - `%ANDROID_HOME%/ndk/28.2.13676358/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf -lW lib.so | findstr LOAD` (`Align` 列应为 `0x4000`).
 - 模拟器: `avdmanager create avd -n aj6-ps16k-36-x86_64 -k "system-images;android-36;google_apis_ps16k;x86_64"`; `aj6-ps16k-37-x86_64` 同理 (`android-37.0`); `adb shell getconf PAGE_SIZE` 应为 `16384`.

@@ -40,12 +40,12 @@
     "temporaryAvdStarted": false
   },
   "provider": {
-    "component": "io.github.supermonster003.autojs6.plugin.yolo.ncnn/.provider.YoloProviderService",
+    "component": "io.github.supermonster003.idlefish6.plugin.yolo.ncnn/.provider.YoloProviderService",
     "sameSigner": true,
     "separateUid": true
   },
   "script": {
-    "engineClass": "org.autojs.autojs.engine.LoopBasedJavaScriptEngine",
+    "engineClass": "com.taobao.idlefish.y.engine.LoopBasedJavaScriptEngine",
     "sha256": "4beea2bd192726d86c0d07da809a88565d2b0163614c1252013bc045beb14d14",
     "publicApiPresent": true,
     "idempotentClose": true,
@@ -53,21 +53,21 @@
   },
   "apks": {
     "host": {
-      "path": "E:\\AutoJs6-Worktree-Yolo\\app\\build\\outputs\\apk\\app\\debug\\autojs6-v6.8.0-alpha7-arm64-v8a.apk",
+      "path": "E:\\Idlefish6-Worktree-Yolo\\app\\build\\outputs\\apk\\app\\debug\\idlefish6-v6.8.0-alpha7-arm64-v8a.apk",
       "sha256": "ad44abd5b95176612a6c55fb00e9052531adfee3ccbca40525ca52da950d3700",
       "signerSha256": "2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8",
       "modelFree": true,
       "pluginNativeAbsent": true
     },
     "provider": {
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-Yolo-NCNN\\app\\build\\outputs\\apk\\debug\\autojs6-plugin-yolo-ncnn-v0.1.0-arm64-v8a.apk",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-Yolo-NCNN\\app\\build\\outputs\\apk\\debug\\idlefish6-plugin-yolo-ncnn-v0.1.0-arm64-v8a.apk",
       "sha256": "a595a0521b7025b67e6fff87cdf99328cdd3b8192ecdfd918ed3627e38aeebf7",
       "signerSha256": "2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8",
       "modelFree": true,
       "arm64NativePresent": true
     },
     "instrumentation": {
-      "path": "E:\\AutoJs6-Worktree-Yolo\\app\\build\\outputs\\apk\\androidTest\\app\\debug\\app-app-debug-androidTest.apk",
+      "path": "E:\\Idlefish6-Worktree-Yolo\\app\\build\\outputs\\apk\\androidTest\\app\\debug\\app-app-debug-androidTest.apk",
       "sha256": "db881332ccb21f72b454fea1836f7b342b2f1ea639d4e5dd7402109a267736fb",
       "signerSha256": "2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8",
       "modelFree": true,
@@ -103,7 +103,7 @@
   },
   "instrumentation": {
     "runner": "androidx.test.runner.AndroidJUnitRunner",
-    "class": "org.autojs.autojs.runtime.api.augment.yolo.YoloRhinoR3AndroidTest",
+    "class": "com.taobao.idlefish.y.runtime.api.augment.yolo.YoloRhinoR3AndroidTest",
     "method": "publicYoloApiRunsProductionRhinoThroughExactRemoteProvider",
     "singleMethodOnly": true,
     "passedTests": 1

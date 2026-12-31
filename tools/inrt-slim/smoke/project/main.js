@@ -79,8 +79,8 @@ function expectUndeclaredError(name, body) {
     }
 }
 
-var A11Y_DECLARED = serviceDeclared('org.autojs.autojs.core.accessibility.AccessibilityServiceUsher');
-var LISTENER_DECLARED = serviceDeclared('org.autojs.autojs.core.notification.NotificationListenerService');
+var A11Y_DECLARED = serviceDeclared('com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher');
+var LISTENER_DECLARED = serviceDeclared('com.taobao.idlefish.y.core.notification.NotificationListenerService');
 result.declared = { accessibility: A11Y_DECLARED, notificationListener: LISTENER_DECLARED };
 
 function waitUntil(test, timeout) {
@@ -98,7 +98,7 @@ function waitUntil(test, timeout) {
 // with error null after a success. zh-CN: 经引擎服务以执行监听器运行 [source], 最多等 15 秒: { error, detail }, 成功时 error 为 null.
 function launchSource(source) {
     var outcome = null;
-    var listener = new Packages.org.autojs.autojs.execution.ScriptExecutionListener({
+    var listener = new Packages.com.taobao.idlefish.y.execution.ScriptExecutionListener({
         onStart: function (execution) {
         },
         onSuccess: function (execution, value) {
@@ -108,8 +108,8 @@ function launchSource(source) {
             outcome = { error: e };
         },
     });
-    Packages.org.autojs.autojs.engine.ScriptEngineService.getInstance()
-        .execute(source, listener, new Packages.org.autojs.autojs.execution.ExecutionConfig());
+    Packages.com.taobao.idlefish.y.engine.ScriptEngineService.getInstance()
+        .execute(source, listener, new Packages.com.taobao.idlefish.y.execution.ExecutionConfig());
     if (!waitUntil(function () {
         return outcome !== null;
     }, 15000)) {
@@ -123,12 +123,12 @@ function launchSource(source) {
 // zh-CN: 把 [name] 写进缓存目录并像 engines.execScriptFile 那样启动; 结果背后的 PackagedAppUnavailableException 的 feature (没有时为
 // 'none'), 以及它是否在创建启动源时抛出.
 function launchFile(name, text) {
-    var type = Packages.org.autojs.autojs.runtime.exception.PackagedAppUnavailableException;
+    var type = Packages.com.taobao.idlefish.y.runtime.exception.PackagedAppUnavailableException;
     var file = new java.io.File(context.getCacheDir(), name);
     files.write(file.getAbsolutePath(), text);
     var source;
     try {
-        source = Packages.org.autojs.autojs.script.ScriptLaunchSourceFactory.createPathLaunch(file.getAbsolutePath()).getSource();
+        source = Packages.com.taobao.idlefish.y.script.ScriptLaunchSourceFactory.createPathLaunch(file.getAbsolutePath()).getSource();
     } catch (e) {
         var thrown = causeOf(e, type);
         return { sync: true, source: null, feature: thrown ? String(thrown.getFeature()) : 'none', detail: thrown ? thrown.getFeature() + ': ' + thrown.getMessage() : String(e) };
@@ -200,7 +200,7 @@ threads.start(function () {
         // zh-CN: 放在项目根目录: MIUI 拒绝 `adb push` 到 Android/data 下的多级目录.
         var jar = files.path('./inrt-slim-smoke.jar');
         runtime.loadJar(jar);
-        var value = String(new Packages.org.autojs.inrtslim.SmokeJar().echo('ok'));
+        var value = String(new Packages.com.taobao.idlefish.y.inrtslim.SmokeJar().echo('ok'));
         record('loadJar', value === 'smoke-jar:ok', value);
     });
 
@@ -208,7 +208,7 @@ threads.start(function () {
     // zh-CN: runtime.loadAar 加载项目内的 AAR (打包时把其中的 classes.jar 转换为 DEX, P2.5).
     attempt('loadAar', function () {
         runtime.loadAar(files.path('./inrt-slim-smoke.aar'));
-        var value = String(new Packages.org.autojs.inrtslim.SmokeAar().echo('ok'));
+        var value = String(new Packages.com.taobao.idlefish.y.inrtslim.SmokeAar().echo('ok'));
         record('loadAar', value === 'smoke-aar:ok', value);
     });
 
@@ -216,19 +216,19 @@ threads.start(function () {
     // compilation"), refused with the error that names the file where it has not (docs/inrt-slim/ROADMAP.md P2.2).
     // zh-CN: runtime.loadJar 加载运行时才出现的含 class 文件的 jar: 应用带 D8 ("运行时 DEX 编译") 时加载成功, 不带时以给出该文件的错误拒绝.
     attempt('loadJarRuntime', function () {
-        var d8 = Packages.org.autojs.autojs.rhino.ClassFileDexer.isD8Available();
+        var d8 = Packages.com.taobao.idlefish.y.rhino.ClassFileDexer.isD8Available();
         var jar = new java.io.File(context.getCacheDir(), 'inrt-slim-smoke-runtime.jar');
         files.copy(files.path('./inrt-slim-smoke-runtime.bin'), jar.getAbsolutePath());
         try {
             runtime.loadJar(jar.getAbsolutePath());
         } catch (e) {
             var cause = e.javaException && e.javaException.getCause();
-            var refused = cause instanceof Packages.org.autojs.autojs.rhino.RuntimeDexCompilationUnavailableException
+            var refused = cause instanceof Packages.com.taobao.idlefish.y.rhino.RuntimeDexCompilationUnavailableException
                 && String(cause.getMessage()).indexOf(String(jar.getAbsolutePath())) >= 0;
             record('loadJarRuntime', !d8 && refused, 'D8 ' + (d8 ? 'present' : 'absent') + ', refused: ' + (cause ? cause.getMessage() : e));
             return;
         }
-        var loaded = String(new Packages.org.autojs.inrtslim.SmokeRuntimeJar().echo('ok'));
+        var loaded = String(new Packages.com.taobao.idlefish.y.inrtslim.SmokeRuntimeJar().echo('ok'));
         record('loadJarRuntime', d8 && loaded === 'smoke-runtime-jar:ok', 'D8 ' + (d8 ? 'present' : 'absent') + ', loaded: ' + loaded);
     });
 
@@ -241,7 +241,7 @@ threads.start(function () {
     // 在本地编译程序 jar, 与 P6.13 之前相同 (此后打包应用没有 DEX 编译插件客户端); 不带时以给出程序 jar 的错误拒绝 (docs/inrt-slim/ROADMAP.md P6.13).
     // classpath jar 只是编译期输入, 不会被加载, 所以程序类只用它被内联的常量 (jar-src/SmokeClasspathProgram.java).
     attempt('loadJarWithClasspath', function () {
-        var d8 = Packages.org.autojs.autojs.rhino.ClassFileDexer.isD8Available();
+        var d8 = Packages.com.taobao.idlefish.y.rhino.ClassFileDexer.isD8Available();
         var base = new java.io.File(context.getCacheDir(), 'inrt-slim-smoke-cp-base.jar');
         var program = new java.io.File(context.getCacheDir(), 'inrt-slim-smoke-cp-program.jar');
         files.copy(files.path('./inrt-slim-smoke-cp-base.bin'), base.getAbsolutePath());
@@ -249,24 +249,24 @@ threads.start(function () {
         try {
             runtime.loadJarWithClasspath(program.getAbsolutePath(), base.getAbsolutePath());
         } catch (e) {
-            var refusal = causeOf(e, Packages.org.autojs.autojs.rhino.RuntimeDexCompilationUnavailableException);
+            var refusal = causeOf(e, Packages.com.taobao.idlefish.y.rhino.RuntimeDexCompilationUnavailableException);
             var refused = refusal !== null && String(refusal.getMessage()).indexOf(String(program.getAbsolutePath())) >= 0;
             record('loadJarWithClasspath', !d8 && refused, 'D8 ' + (d8 ? 'present' : 'absent') + ', refused: ' + (refusal ? refusal.getMessage() : e));
             return;
         }
-        var loaded = String(new Packages.org.autojs.inrtslim.SmokeClasspathProgram().echo('ok'));
+        var loaded = String(new Packages.com.taobao.idlefish.y.inrtslim.SmokeClasspathProgram().echo('ok'));
         record('loadJarWithClasspath', d8 && loaded === 'smoke-classpath-jar:ok', 'D8 ' + (d8 ? 'present' : 'absent') + ', loaded: ' + loaded);
     });
 
-    // runtime.loadJarWithR8 and runtime.retraceR8Stack throw "only available in AutoJs6" with the R8_COMPILER feature: the R8
-    // compiler plugin client is in AutoJs6 only (docs/inrt-slim/ROADMAP.md P6.13, D39).
-    // zh-CN: runtime.loadJarWithR8 与 runtime.retraceR8Stack 抛出带 R8_COMPILER 的 "只在 AutoJs6 中可用": R8 编译插件的客户端只在 AutoJs6 中
+    // runtime.loadJarWithR8 and runtime.retraceR8Stack throw "only available in Idlefish6" with the R8_COMPILER feature: the R8
+    // compiler plugin client is in Idlefish6 only (docs/inrt-slim/ROADMAP.md P6.13, D39).
+    // zh-CN: runtime.loadJarWithR8 与 runtime.retraceR8Stack 抛出带 R8_COMPILER 的 "只在 Idlefish6 中可用": R8 编译插件的客户端只在 Idlefish6 中
     // (docs/inrt-slim/ROADMAP.md P6.13, D39).
     attempt('r8Unavailable', function () {
         var jar = files.path('./inrt-slim-smoke.jar');
         var calls = {
             loadJarWithR8: function () {
-                runtime.loadJarWithR8(jar, ['-keep class org.autojs.inrtslim.** { *; }']);
+                runtime.loadJarWithR8(jar, ['-keep class com.taobao.idlefish.y.inrtslim.** { *; }']);
             },
             retraceR8Stack: function () {
                 runtime.retraceR8Stack('at a.a(SourceFile:1)', files.path('./mapping.txt'), files.path('./retrace-metadata.json'));
@@ -280,7 +280,7 @@ threads.start(function () {
                 ok = false;
                 details.push(name + ' returned');
             } catch (e) {
-                var error = causeOf(e, Packages.org.autojs.autojs.runtime.exception.PackagedAppUnavailableException);
+                var error = causeOf(e, Packages.com.taobao.idlefish.y.runtime.exception.PackagedAppUnavailableException);
                 var feature = error ? String(error.getFeature()) : 'none';
                 ok = ok && feature === 'R8_COMPILER';
                 details.push(name + ': ' + feature + (error ? '' : ' (' + e + ')'));
@@ -292,11 +292,11 @@ threads.start(function () {
         record('r8Unavailable', ok, details.join('; '));
     });
 
-    // A JVM source file (`.java`) launched like engines.execScriptFile launches it ends with "only available in AutoJs6" and
+    // A JVM source file (`.java`) launched like engines.execScriptFile launches it ends with "only available in Idlefish6" and
     // the JVM_SOURCE feature, reported to the execution listener, instead of failing silently or crashing: the JVM source
-    // engine is in AutoJs6 only (docs/inrt-slim/ROADMAP.md P6.27, D58). The driver expects it with --jvm-source.
-    // zh-CN: 像 engines.execScriptFile 那样启动的 JVM 源码文件 (`.java`) 以带 JVM_SOURCE 的 "只在 AutoJs6 中可用" 结束, 并报给执行监听器,
-    // 而不是静默失败或崩溃: JVM 源码引擎只在 AutoJs6 中 (docs/inrt-slim/ROADMAP.md P6.27, D58). 驱动脚本在 --jvm-source 时要求通过.
+    // engine is in Idlefish6 only (docs/inrt-slim/ROADMAP.md P6.27, D58). The driver expects it with --jvm-source.
+    // zh-CN: 像 engines.execScriptFile 那样启动的 JVM 源码文件 (`.java`) 以带 JVM_SOURCE 的 "只在 Idlefish6 中可用" 结束, 并报给执行监听器,
+    // 而不是静默失败或崩溃: JVM 源码引擎只在 Idlefish6 中 (docs/inrt-slim/ROADMAP.md P6.27, D58). 驱动脚本在 --jvm-source 时要求通过.
     attempt('jvmSourceUnavailable', function () {
         // `.kt` as well since docs/inrt-slim/ROADMAP.md P6.20. zh-CN: P6.20 起也检查 `.kt`.
         var cases = [
@@ -306,19 +306,19 @@ threads.start(function () {
         var ok = true;
         var details = cases.map(function (item) {
             var outcome = launchFile(item[0], item[1]);
-            var isJvm = outcome.source instanceof Packages.org.autojs.autojs.script.JvmFileSource;
+            var isJvm = outcome.source instanceof Packages.com.taobao.idlefish.y.script.JvmFileSource;
             ok = ok && isJvm && outcome.feature === 'JVM_SOURCE';
             return item[0] + ' (' + (outcome.source ? outcome.source.getClass().getSimpleName() : 'no source') + '): ' + outcome.detail;
         });
         record('jvmSourceUnavailable', ok, details.join('; '));
     });
 
-    // The engines and the runtime compilation only AutoJs6 has (docs/inrt-slim/ROADMAP.md P6.12, P6.13, P6.23; checked
+    // The engines and the runtime compilation only Idlefish6 has (docs/inrt-slim/ROADMAP.md P6.12, P6.13, P6.23; checked
     // since P6.20): a Python file, a Lua file, a "quickjs" directive and a TypeScript file launched like
-    // engines.execScriptFile launches them end with "only available in AutoJs6" and their feature, either when the launch
+    // engines.execScriptFile launches them end with "only available in Idlefish6" and their feature, either when the launch
     // source is made or reported to the execution listener. The driver expects them with --packaged-unavailable.
-    // zh-CN: 只有 AutoJs6 才有的引擎与运行时编译 (docs/inrt-slim/ROADMAP.md P6.12, P6.13, P6.23; P6.20 起检查): 像
-    // engines.execScriptFile 那样启动的 Python 文件, Lua 文件, "quickjs" 指令与 TypeScript 文件以 "只在 AutoJs6 中可用" 与各自的 feature
+    // zh-CN: 只有 Idlefish6 才有的引擎与运行时编译 (docs/inrt-slim/ROADMAP.md P6.12, P6.13, P6.23; P6.20 起检查): 像
+    // engines.execScriptFile 那样启动的 Python 文件, Lua 文件, "quickjs" 指令与 TypeScript 文件以 "只在 Idlefish6 中可用" 与各自的 feature
     // 结束, 在创建启动源时抛出, 或报给执行监听器. 驱动脚本在 --packaged-unavailable 时要求通过.
     [
         ['pythonUnavailable', 'inrt-slim.py', 'print("inrt-slim")\n', 'PYTHON'],
@@ -333,9 +333,9 @@ threads.start(function () {
     });
 
     // ApkBuilder (a global class) cannot build in a packaged app (docs/inrt-slim/ROADMAP.md P6.11, D38): every build step
-    // throws "only available in AutoJs6" with the APK_BUILDER feature before it touches anything; creating and finishing a
+    // throws "only available in Idlefish6" with the APK_BUILDER feature before it touches anything; creating and finishing a
     // builder do not throw. zh-CN: ApkBuilder (全局类) 在打包应用中不能构建 (docs/inrt-slim/ROADMAP.md P6.11, D38): 每个构建步骤在
-    // 动用任何东西之前抛出带 APK_BUILDER 的 "只在 AutoJs6 中可用"; 创建与结束构建器不抛出.
+    // 动用任何东西之前抛出带 APK_BUILDER 的 "只在 Idlefish6 中可用"; 创建与结束构建器不抛出.
     attempt('apkBuilderUnavailable', function () {
         var dir = new java.io.File(context.getCacheDir(), 'inrt-slim-apk-builder');
         var builder = new ApkBuilder(null, new java.io.File(dir, 'out.apk'), dir.getAbsolutePath());
@@ -346,7 +346,7 @@ threads.start(function () {
                 ok = false;
                 return step + ' returned';
             } catch (e) {
-                var error = causeOf(e, Packages.org.autojs.autojs.runtime.exception.PackagedAppUnavailableException);
+                var error = causeOf(e, Packages.com.taobao.idlefish.y.runtime.exception.PackagedAppUnavailableException);
                 var feature = error ? String(error.getFeature()) : 'none';
                 ok = ok && feature === 'APK_BUILDER';
                 return step + ': ' + feature + (error ? '' : ' (' + e + ')');
@@ -362,18 +362,18 @@ threads.start(function () {
         record('apkBuilderUnavailable', ok, details.join('; '));
     });
 
-    // A script that names a class of a library only AutoJs6 includes fails, and the console line after the error names
-    // the library and says it is only available in AutoJs6 (docs/inrt-slim/ROADMAP.md D49; P6.9, P6.11, P6.15, P6.16,
+    // A script that names a class of a library only Idlefish6 includes fails, and the console line after the error names
+    // the library and says it is only available in Idlefish6 (docs/inrt-slim/ROADMAP.md D49; P6.9, P6.11, P6.15, P6.16,
     // P6.17): one child script per library, the line read back from the global console.
-    // zh-CN: 脚本引用只有 AutoJs6 包含的库中的类时失败, 错误之后的控制台行写明该库只在 AutoJs6 中可用 (docs/inrt-slim/ROADMAP.md D49;
+    // zh-CN: 脚本引用只有 Idlefish6 包含的库中的类时失败, 错误之后的控制台行写明该库只在 Idlefish6 中可用 (docs/inrt-slim/ROADMAP.md D49;
     // P6.9, P6.11, P6.15, P6.16, P6.17): 每个库一个子脚本, 从全局控制台读回该行.
     attempt('hostOnlyPackages', function () {
         var names = ['com.journeyapps.barcodescanner.BarcodeEncoder', 'com.android.apksig.ApkVerifier', 'io.noties.markwon.Markwon',
             'retrofit2.Retrofit', 'com.wdullaer.materialdatetimepicker.date.DatePickerDialog'];
-        var service = Packages.org.autojs.autojs.engine.ScriptEngineService.getInstance();
+        var service = Packages.com.taobao.idlefish.y.engine.ScriptEngineService.getInstance();
         var ok = true;
         var details = names.map(function (name, index) {
-            var outcome = launchSource(new Packages.org.autojs.autojs.script.StringScriptSource('inrt-slim-host-only-' + index,
+            var outcome = launchSource(new Packages.com.taobao.idlefish.y.script.StringScriptSource('inrt-slim-host-only-' + index,
                 'new Packages.' + name + '();'));
             // The guidance is printed by the engine service's own failure listener, which may run after this one: read
             // the console for up to 3 s. LogEntry.content is a field. zh-CN: 说明由引擎服务自己的失败监听器打印, 它可能在
@@ -383,7 +383,7 @@ threads.start(function () {
                 lines = service.getGlobalConsole().snapshotLogEntries().toArray().map(function (entry) {
                     return String(entry.content);
                 }).filter(function (line) {
-                    return line.indexOf(name) >= 0 && line.indexOf('AutoJs6') >= 0 && !/^(TypeError|ReferenceError|Wrapped|org\.mozilla)/.test(line);
+                    return line.indexOf(name) >= 0 && line.indexOf('Idlefish6') >= 0 && !/^(TypeError|ReferenceError|Wrapped|org\.mozilla)/.test(line);
                 });
                 return lines.length > 0;
             }, 3000);
@@ -418,7 +418,7 @@ threads.start(function () {
     if (files.exists('./libs/core-3.4.1.jar')) {
         attempt('zxing', function () {
             runtime.loadJar('./libs/core-3.4.1.jar');
-            var matrix = new com.google.zxing.MultiFormatWriter().encode('AutoJs6', com.google.zxing.BarcodeFormat.QR_CODE, 240, 240);
+            var matrix = new com.google.zxing.MultiFormatWriter().encode('Idlefish6', com.google.zxing.BarcodeFormat.QR_CODE, 240, 240);
             record('zxing', matrix.getWidth() === 240 && matrix.getHeight() === 240, matrix.getWidth() + ' x ' + matrix.getHeight());
         });
     }
@@ -484,14 +484,14 @@ threads.start(function () {
             member.setAccessible(true);
             return member;
         };
-        var windowsField = accessible(loader.loadClass('org.autojs.autojs.ui.enhancedfloaty.FloatyService').getDeclaredField('windows'));
-        var boundsClass = loader.loadClass('org.autojs.autojs.ui.floating.layoutinspector.LayoutBoundsFloatyWindow');
-        var layoutClass = loader.loadClass('org.autojs.autojs.ui.floating.LayoutFloatyWindow');
+        var windowsField = accessible(loader.loadClass('com.taobao.idlefish.y.ui.enhancedfloaty.FloatyService').getDeclaredField('windows'));
+        var boundsClass = loader.loadClass('com.taobao.idlefish.y.ui.floating.layoutinspector.LayoutBoundsFloatyWindow');
+        var layoutClass = loader.loadClass('com.taobao.idlefish.y.ui.floating.LayoutFloatyWindow');
         var actionsGetter = accessible(layoutClass.getDeclaredMethod('getPopMenuActions'));
         var menuGetter = accessible(layoutClass.getDeclaredMethod('getBubblePopMenu'));
         var contextField = accessible(layoutClass.getDeclaredField('context'));
-        var listField = accessible(loader.loadClass('org.autojs.autojs.ui.widget.BubblePopupMenu').getDeclaredField('mRecyclerView'));
-        var dataField = accessible(loader.loadClass('org.autojs.autojs.ui.widget.SimpleRecyclerViewAdapter').getDeclaredField('mDataList'));
+        var listField = accessible(loader.loadClass('com.taobao.idlefish.y.ui.widget.BubblePopupMenu').getDeclaredField('mRecyclerView'));
+        var dataField = accessible(loader.loadClass('com.taobao.idlefish.y.ui.widget.SimpleRecyclerViewAdapter').getDeclaredField('mDataList'));
         var findWindow = function () {
             var windows = windowsField.get(null);
             var iterator = windows == null ? null : windows.iterator();
@@ -635,7 +635,7 @@ threads.start(function () {
             }
             return false;
         }, 8000);
-        record('startActivitySettings', opened && top === 'org.autojs.autojs.inrt.SettingsActivity', 'top ' + top);
+        record('startActivitySettings', opened && top === 'com.taobao.idlefish.y.inrt.SettingsActivity', 'top ' + top);
     });
 
     // Last: it leaves this activity. The driver checks the activity on top. zh-CN: 最后一项, 会离开本页面; 由驱动脚本核对顶层活动.

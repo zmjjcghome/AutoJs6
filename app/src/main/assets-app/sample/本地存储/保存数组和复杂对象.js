@@ -2,7 +2,7 @@ var storage = storages.create('Auto.js例子:复杂数据');
 var arr = [ 1, 4, 2, 5 ];
 var obj = {
     name: 'Auto.js',
-    url: 'www.autojs.org',
+    url: 'www.idlefish.org',
 };
 // 保存
 storage.put('arr', arr);

@@ -21,18 +21,18 @@ def result(scenario, status, reasons=()):
 
 
 METADATA = {"elements": [
-    {"type": "UNIVERSAL", "filters": [], "versionCode": 5835, "outputFile": "autojs6-v6.8.0-universal.apk"},
+    {"type": "UNIVERSAL", "filters": [], "versionCode": 5835, "outputFile": "idlefish6-v6.8.0-universal.apk"},
     {"type": "ONE_OF_MANY", "filters": [{"filterType": "ABI", "value": "x86_64"}], "versionCode": 5835,
-     "outputFile": "autojs6-v6.8.0-x86_64.apk"},
+     "outputFile": "idlefish6-v6.8.0-x86_64.apk"},
     {"type": "ONE_OF_MANY", "filters": [{"filterType": "ABI", "value": "arm64-v8a"}], "versionCode": 5835,
-     "outputFile": "autojs6-v6.8.0-arm64-v8a.apk"},
+     "outputFile": "idlefish6-v6.8.0-arm64-v8a.apk"},
 ]}
 
 
 class SelectionTest(unittest.TestCase):
     def test_host_apk_follows_the_first_device_abi_with_a_split(self):
-        self.assertEqual(("autojs6-v6.8.0-x86_64.apk", 5835), ci_gate.host_apk_name(METADATA, ["x86_64", "arm64-v8a"]))
-        self.assertEqual(("autojs6-v6.8.0-universal.apk", 5835), ci_gate.host_apk_name(METADATA, ["riscv64"]))
+        self.assertEqual(("idlefish6-v6.8.0-x86_64.apk", 5835), ci_gate.host_apk_name(METADATA, ["x86_64", "arm64-v8a"]))
+        self.assertEqual(("idlefish6-v6.8.0-universal.apk", 5835), ci_gate.host_apk_name(METADATA, ["riscv64"]))
         single = {"elements": [{"type": "SINGLE", "filters": [], "versionCode": 0, "outputFile": "app-app-debug-androidTest.apk"}]}
         self.assertEqual("app-app-debug-androidTest.apk", ci_gate.host_apk_name(single, [])[0])
 
@@ -101,7 +101,7 @@ class WorkflowTest(unittest.TestCase):
             prefix = WORKFLOW_PLUGIN_ENV[name]
             self.assertRegex(self.text, rf"\n\s+{prefix}_PLUGIN_TAG: v\d+\.\d+\.\d+\S*\n", name)
             self.assertRegex(self.text, rf"\n\s+{prefix}_PLUGIN_SHA256: [0-9a-f]{{64}}\n", name)
-            self.assertRegex(self.text, rf"\n\s+fetch AutoJs6-Plugin-\S+ \S+ \"\${prefix}_PLUGIN_TAG\" \"\${prefix}_PLUGIN_SHA256\"", name)
+            self.assertRegex(self.text, rf"\n\s+fetch Idlefish6-Plugin-\S+ \S+ \"\${prefix}_PLUGIN_TAG\" \"\${prefix}_PLUGIN_SHA256\"", name)
 
     def test_allowed_skips_of_both_suites(self):
         match = re.search(r"GATE_ALLOW_SKIP: \$\{\{ inputs\.suite == 'bridge' && '([^']*)' \|\| '([^']*)' }}", self.text)

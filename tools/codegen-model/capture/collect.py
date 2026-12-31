@@ -1,4 +1,4 @@
-"""Collect controlled fixture task groups through the installed AutoJs6 accessibility service.
+"""Collect controlled fixture task groups through the installed Idlefish6 accessibility service.
 
 Run from tools/codegen-model with python -m capture.collect --help. No real applications are read.
 """
@@ -19,8 +19,8 @@ from .join import AssociatedTarget, associate
 
 FAMILIES = ("login", "list", "settings", "grid", "tabs", "dialog", "nested-scroll", "no-id")
 MUTATIONS = ("shuffle", "insert", "delete", "retext", "locale", "strip-ids", "rename-ids", "wrap", "sibling")
-FIXTURE = "org.autojs.test.codegen.fixture"
-HOST = "org.autojs.autojs6"
+FIXTURE = "com.taobao.idlefish.y.test.codegen.fixture"
+HOST = "com.taobao.idlefish.y"
 SAFE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,95}\Z")
 
 
@@ -163,7 +163,7 @@ class CaptureWorker:
         self.adb.shell("mkdir", "-p", self.control)
         self.adb.push_json(self.control + "/config.json", {"format": 1, "runId": self.run_id, "fixturePackage": FIXTURE})
         self.adb.run("push", str(Path(__file__).with_name("capture.js")), self.control + "/capture.js")
-        result = self.adb.shell("am", "start", "-W", "-n", HOST + "/org.autojs.autojs.external.open.RunIntentActivity",
+        result = self.adb.shell("am", "start", "-W", "-n", HOST + "/com.taobao.idlefish.y.external.open.RunIntentActivity",
                                "-a", "android.intent.action.VIEW", "-d", "file://" + self.control + "/capture.js")
         if "Error:" in result:
             raise RuntimeError(result)

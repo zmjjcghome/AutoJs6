@@ -30,7 +30,7 @@ remain unchanged. There is no microphone or system-audio track, simultaneous
 screenshot stream, or mid-file resolution change.
 
 Node CJS, ESM and nested Workers now import `pinyin`, `pinyin4j`, `console` and
-`screen_metrics`, including their `autojs6:` aliases and `node:console`. Public
+`screen_metrics`, including their `idlefish6:` aliases and `node:console`. Public
 asynchronous calls reuse the parent wrappers. Numeric pinyin constants remain
 numbers, callable entry points work, text coercion precedes structured clone, and
 conversion matrices regain their asynchronous `compact()` method locally.

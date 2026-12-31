@@ -2,22 +2,22 @@
 
 <div align="center">
   <p>
-    <img src="https://s1.imagehub.cc/images/2023/03/07/af8ed087c9d354b9ab6142aae7bbafb6.png" alt="autojs6-banner_800×224" border="0" width="704" />
+    <img src="https://s1.imagehub.cc/images/2023/03/07/af8ed087c9d354b9ab6142aae7bbafb6.png" alt="idlefish6-banner_800×224" border="0" width="704" />
   </p>
 
-  <p>{{ text_autojs6_synopsis }}</p>
+  <p>{{ text_idlefish6_synopsis }}</p>
 
   <p>
-    <a href="https://github.com/SuperMonster003/AutoJs6/releases"><img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/SuperMonster003/AutoJs6?label=Release"/></a>
-    <a href="https://github.com/SuperMonster003/AutoJs6/issues"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues/SuperMonster003/AutoJs6?color=A24232&label=Issues"/></a>
-    <a href="https://github.com/SuperMonster003/AutoJs6/commit/99a1d8490fac5b6d55f6f183db59ad833a2064ed"><img alt="Created" src="https://img.shields.io/date/1636632233?color=2e7d32&label=Created"/></a>
+    <a href="https://github.com/SuperMonster003/Idlefish6/releases"><img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/SuperMonster003/Idlefish6?label=Release"/></a>
+    <a href="https://github.com/SuperMonster003/Idlefish6/issues"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues/SuperMonster003/Idlefish6?color=A24232&label=Issues"/></a>
+    <a href="https://github.com/SuperMonster003/Idlefish6/commit/99a1d8490fac5b6d55f6f183db59ad833a2064ed"><img alt="Created" src="https://img.shields.io/date/1636632233?color=2e7d32&label=Created"/></a>
     <br>
     <a href="https://developer.android.com/studio/archive"><img alt="Android Studio" src="https://img.shields.io/badge/Android%20Studio-2023.3+-B64FC8"/></a>
     <a href="https://www.jetbrains.com/idea/download/other.html"><img alt="IntelliJ IDEA" src="https://img.shields.io/badge/IntelliJ%20IDEA-2023.3+-EE4677"/></a>
     <br>
     <a href="https://github.com/mozilla/rhino"><img alt="Rhino" src="https://img.shields.io/badge/Rhino-2.0.0--SNAPSHOT-795548"/></a>
-    <a href="https://www.jetbrains.com/?from=AutoJs6"><img alt="JetBrains supporter" src="https://img.shields.io/badge/Supporter-JetBrains-AA2786"/></a>
-    <a href="https://github.com/SuperMonster003/AutoJs6/blob/master/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/SuperMonster003/AutoJs6?color=534BAE&label=License"/></a>
+    <a href="https://www.jetbrains.com/?from=Idlefish6"><img alt="JetBrains supporter" src="https://img.shields.io/badge/Supporter-JetBrains-AA2786"/></a>
+    <a href="https://github.com/SuperMonster003/Idlefish6/blob/master/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/SuperMonster003/Idlefish6?color=534BAE&label=License"/></a>
   </p>
 </div>
 
@@ -37,27 +37,27 @@
 
 ******
 
-{{ p_introduction_autojs_definition }}.
+{{ p_introduction_idlefish_definition }}.
 
-{{ p_introduction_autojs_released_information }}.
+{{ p_introduction_idlefish_released_information }}.
 
-{{ p_introduction_autojs6_is_based_on_autojs }}.
+{{ p_introduction_idlefish6_is_based_on_idlefish }}.
 
-{{ p_introduction_autojs6_end_of_maintenance }}.
+{{ p_introduction_idlefish6_end_of_maintenance }}.
 
-{{ p_introduction_related_autojs_table_announce }}:
+{{ p_introduction_related_idlefish_table_announce }}:
 
-| <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_autojs_project }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_autojs_app_name }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_autojs_main_developers }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_autojs_development_start_date }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_autojs_development_end_date }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_autojs_active_maintenance_phase_with_unit }}</span> |
+| <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_idlefish_project }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_idlefish_app_name }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_idlefish_main_developers }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_idlefish_development_start_date }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_idlefish_development_end_date }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_introduction_related_idlefish_active_maintenance_phase_with_unit }}</span> |
 |:------:|:------:|:------:|:------:|:------:|:------:|
-{{ placeholder_related_autojs_table_rows }}
+{{ placeholder_related_idlefish_table_rows }}
 
-{{ p_introduction_related_autojs_table_data_updated_on }}.
+{{ p_introduction_related_idlefish_table_data_updated_on }}.
 
-{{ p_introduction_related_autojs_table_data_entries_sorted_by_recent_active }}.
+{{ p_introduction_related_idlefish_table_data_entries_sorted_by_recent_active }}.
 
-{{ p_introduction_related_autojs_table_date_is_estimated }}.
+{{ p_introduction_related_idlefish_table_date_is_estimated }}.
 
-{{ p_introduction_related_autojs_table_app_is_free_or_not }}.
+{{ p_introduction_related_idlefish_table_app_is_free_or_not }}.
 
 ******
 
@@ -65,7 +65,7 @@
 
 ******
 
-{{ p_related_projects_autojs4_intro }}.
+{{ p_related_projects_idlefish4_intro }}.
 
 {{ p_related_projects_baseline_principle }}.
 
@@ -75,11 +75,11 @@
 
 | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_related_projects_project }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_related_projects_description }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_related_projects_links }}</span> |
 |:------:|:------|:------:|
-| <span style="word-break:keep-all;white-space:nowrap">[AutoJs6](https://github.com/SuperMonster003/AutoJs6)</span> | {{ li_related_projects_autojs6_description }} ({{ text_related_projects_current }}) | <span style="word-break:keep-all;white-space:nowrap">[{{ text_related_projects_link_documentation }}](https://github.com/SuperMonster003/AutoJs6-Documentation) / [{{ text_related_projects_link_read_online }}](https://supermonster003.github.io/AutoJs6-Documentation)</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[AutoJs4](https://github.com/SuperMonster003/AutoJs4)</span> | {{ li_related_projects_autojs4_description }} | <span style="word-break:keep-all;white-space:nowrap">[{{ text_related_projects_link_documentation }}](https://github.com/SuperMonster003/AutoJs4-Documentation)</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[AutoJs6-Documentation](https://github.com/SuperMonster003/AutoJs6-Documentation)</span> | {{ li_related_projects_autojs6_documentation_description }} | <span style="word-break:keep-all;white-space:nowrap">[{{ text_related_projects_link_application }}](https://github.com/SuperMonster003/AutoJs6) / [{{ text_related_projects_link_read_online }}](https://supermonster003.github.io/AutoJs6-Documentation)</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[AutoJs4-Documentation](https://github.com/SuperMonster003/AutoJs4-Documentation)</span> | {{ li_related_projects_autojs4_documentation_description }} | <span style="word-break:keep-all;white-space:nowrap">[{{ text_related_projects_link_application }}](https://github.com/SuperMonster003/AutoJs4)</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[AutoJs6-Plugin-AutoJs4-Runtime](https://github.com/SuperMonster003/AutoJs6-Plugin-AutoJs4-Runtime)</span> | {{ li_related_projects_autojs4_runtime_description }} | <span style="word-break:keep-all;white-space:nowrap">[{{ text_related_projects_link_application }}](https://github.com/SuperMonster003/AutoJs6) / [AutoJs4](https://github.com/SuperMonster003/AutoJs4)</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[Idlefish6](https://github.com/SuperMonster003/Idlefish6)</span> | {{ li_related_projects_idlefish6_description }} ({{ text_related_projects_current }}) | <span style="word-break:keep-all;white-space:nowrap">[{{ text_related_projects_link_documentation }}](https://github.com/SuperMonster003/Idlefish6-Documentation) / [{{ text_related_projects_link_read_online }}](https://supermonster003.github.io/Idlefish6-Documentation)</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[Idlefish4](https://github.com/SuperMonster003/Idlefish4)</span> | {{ li_related_projects_idlefish4_description }} | <span style="word-break:keep-all;white-space:nowrap">[{{ text_related_projects_link_documentation }}](https://github.com/SuperMonster003/Idlefish4-Documentation)</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[Idlefish6-Documentation](https://github.com/SuperMonster003/Idlefish6-Documentation)</span> | {{ li_related_projects_idlefish6_documentation_description }} | <span style="word-break:keep-all;white-space:nowrap">[{{ text_related_projects_link_application }}](https://github.com/SuperMonster003/Idlefish6) / [{{ text_related_projects_link_read_online }}](https://supermonster003.github.io/Idlefish6-Documentation)</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[Idlefish4-Documentation](https://github.com/SuperMonster003/Idlefish4-Documentation)</span> | {{ li_related_projects_idlefish4_documentation_description }} | <span style="word-break:keep-all;white-space:nowrap">[{{ text_related_projects_link_application }}](https://github.com/SuperMonster003/Idlefish4)</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[Idlefish6-Plugin-Idlefish4-Runtime](https://github.com/SuperMonster003/Idlefish6-Plugin-Idlefish4-Runtime)</span> | {{ li_related_projects_idlefish4_runtime_description }} | <span style="word-break:keep-all;white-space:nowrap">[{{ text_related_projects_link_application }}](https://github.com/SuperMonster003/Idlefish6) / [Idlefish4](https://github.com/SuperMonster003/Idlefish4)</span> |
 
 ******
 
@@ -126,8 +126,8 @@
 
 ******
 
-* [{{ li_manual_documentation }}](https://supermonster003.github.io/AutoJs6-Documentation)
-* [{{ li_manual_troubleshooting }}](https://supermonster003.github.io/AutoJs6-Documentation/#/qa)
+* [{{ li_manual_documentation }}](https://supermonster003.github.io/Idlefish6-Documentation)
+* [{{ li_manual_troubleshooting }}](https://supermonster003.github.io/Idlefish6-Documentation/#/qa)
 * [{{ h3_project_compilation_and_build }}](#project-compilation-and-build)
 * [{{ h3_script_development_assistance }}](#script-development-assistance)
 
@@ -137,7 +137,7 @@
 
 ******
 
-{{ p_major_changes_autojs6_version_updates }}:
+{{ p_major_changes_idlefish6_version_updates }}:
 
 * {{ li_major_changes_shizuku_adb_privileges_support }}
 * {{ li_major_changes_websocket_support }}
@@ -273,43 +273,43 @@
 {{ p_jdk_preparation_download_new_jdk }}.  
 {{ p_jdk_preparation_add_existing_jdk }}.
 
-#### {{ h4_autojs6_resources_cloning }}
+#### {{ h4_idlefish6_resources_cloning }}
 
-{{ p_autojs6_resources_cloning_clone_from_vcs }}.  
-{{ p_autojs6_resources_cloning_fill_url }},  
-{{ p_autojs6_resources_cloning_fill_directory }}.  
-{{ p_autojs6_resources_cloning_click_clone_button }}.
+{{ p_idlefish6_resources_cloning_clone_from_vcs }}.  
+{{ p_idlefish6_resources_cloning_fill_url }},  
+{{ p_idlefish6_resources_cloning_fill_directory }}.  
+{{ p_idlefish6_resources_cloning_click_clone_button }}.
 
-> {{ bq_annotation_autojs6_resources_cloning_install_git_note }}.
+> {{ bq_annotation_idlefish6_resources_cloning_install_git_note }}.
 
-#### {{ h4_autojs6_project_building }}
+#### {{ h4_idlefish6_project_building }}
 
-{{ p_autojs6_project_cloning_autobuild_dependencies }}.
+{{ p_idlefish6_project_cloning_autobuild_dependencies }}.
 
-> {{ bq_annotation_autojs6_project_cloning_retry_clone }}.
+> {{ bq_annotation_idlefish6_project_cloning_retry_clone }}.
 
-{{ p_autojs6_project_building_if_failed }}:
+{{ p_idlefish6_project_building_if_failed }}:
 
 - {{ li_project_build_step_toolbar }}
 - {{ li_project_build_step_click_build_project }}
 - {{ li_project_build_step_wait_build_success }}
 
-{{ p_autojs6_project_building_failed }}.
+{{ p_idlefish6_project_building_failed }}.
 
-> {{ bq_annotation_autojs6_project_building_reference }}
+> {{ bq_annotation_idlefish6_project_building_reference }}
 
-#### {{ h4_autojs6_project_deploy_run }}
+#### {{ h4_idlefish6_project_deploy_run }}
 
-{{ p_autojs6_project_deploy_run_overview }}.
+{{ p_idlefish6_project_deploy_run_overview }}.
 
 - {{ li_deploy_run_step_select_app }}
 - {{ li_deploy_run_step_select_device }}
 - {{ li_deploy_run_step_click_run }}
 - {{ li_deploy_run_step_wait_install }}
 
-#### {{ h4_autojs6_project_deploy_apk }}
+#### {{ h4_idlefish6_project_deploy_apk }}
 
-{{ p_autojs6_project_deploy_apk_overview }}:
+{{ p_idlefish6_project_deploy_apk_overview }}:
 
 - {{ step_debug_version_path }}
     - {{ step_generate_debug_apk }} {{ symbol_pipe }} `Build Bundle(s) / APK(s)` {{ symbol_pipe }} `Build APK(s)`
@@ -321,15 +321,15 @@
     - {{ step_prepare_signing_file }}
     - {{ step_example_release_path }}
 
-> {{ bq_annotation_autojs6_project_deploy_apk }}
+> {{ bq_annotation_idlefish6_project_deploy_apk }}
 
-#### {{ h4_autojs6_gradle_tasks }}
+#### {{ h4_idlefish6_gradle_tasks }}
 
-{{ p_autojs6_gradle_tasks_intro }}.
+{{ p_idlefish6_gradle_tasks_intro }}.
 
-{{ p_autojs6_gradle_tasks_overview }}.
+{{ p_idlefish6_gradle_tasks_overview }}.
 
-- AutoJs6 [inrt:assemble]
+- Idlefish6 [inrt:assemble]
 
 {{ p_gradle_task_inrt_summary }}.
 
@@ -337,13 +337,13 @@
 
 > {{ bq_annotation_gradle_task_inrt_built_in_template }}
 
-- AutoJs6 [app:bundle]
+- Idlefish6 [app:bundle]
 
 {{ p_gradle_task_app_bundle_summary }}.
 
 {{ p_gradle_task_app_bundle_description }}.
 
-- AutoJs6 [app:digest]
+- Idlefish6 [app:digest]
 
 {{ p_gradle_task_app_digest_summary }}.
 
@@ -351,22 +351,22 @@
 
 ```text
 {{ label_before }}:
-autojs6-v6.8.0-arm64-v8a.apk
+idlefish6-v6.8.0-arm64-v8a.apk
 {{ label_after }}:
-autojs6-v6.8.0-arm64-v8a-818d75bb.apk
+idlefish6-v6.8.0-arm64-v8a-818d75bb.apk
 ```
 
 > {{ text_reference }}: [Android Docs](https://developer.android.com/studio/run?hl=zh-cn)
 
-#### {{ h4_autojs6_fork_notes }}
+#### {{ h4_idlefish6_fork_notes }}
 
-{{ p_autojs6_fork_notes_build_without_signing_file }}.
+{{ p_idlefish6_fork_notes_build_without_signing_file }}.
 
-{{ p_autojs6_fork_notes_vendored_jitpack_libraries }}.
+{{ p_idlefish6_fork_notes_vendored_jitpack_libraries }}.
 
-{{ p_autojs6_fork_notes_official_plugin_signer }}.
+{{ p_idlefish6_fork_notes_official_plugin_signer }}.
 
-{{ p_autojs6_fork_notes_plugin_contract_libraries }}.
+{{ p_idlefish6_fork_notes_plugin_contract_libraries }}.
 
 ******
 
@@ -374,29 +374,29 @@ autojs6-v6.8.0-arm64-v8a-818d75bb.apk
 
 ******
 
-{{ li_development_assistance_develop_scripts_for_autojs6 }}:
+{{ li_development_assistance_develop_scripts_for_idlefish6 }}:
 
 - [VSCode](https://code.visualstudio.com/download) / [WebStorm](https://www.jetbrains.com/webstorm/download/) / [HBuilderX](https://www.dcloud.io/hbuilderx.html) ...
 
 {{ li_development_assistance_vscode_plugin_pc_script_development }}:
 
-- {{ li_development_assistance_project_autojs6_vscode_extension }}
+- {{ li_development_assistance_project_idlefish6_vscode_extension }}
 
 {{ li_development_assistance_code_completion_assist_development }}:
 
-- {{ li_development_assistance_project_autojs6_typescript_declarations }}
+- {{ li_development_assistance_project_idlefish6_typescript_declarations }}
 
-{{ li_development_assistance_autojs6_api_reference_docs }}:
+{{ li_development_assistance_idlefish6_api_reference_docs }}:
 
-- {{ li_development_assistance_project_autojs6_documentation }}
+- {{ li_development_assistance_project_idlefish6_documentation }}
 
 {{ li_development_assistance_existing_projects_inspiration }}:
 
 - {{ li_development_assistance_projects_inspiration_ant_forest_tonyjiangwj }}
 - {{ li_development_assistance_projects_inspiration_ant_forest_supermonster003 }}
-- {{ li_development_assistance_projects_inspiration_autojs_util_scripts_e1399579 }}
-- {{ li_development_assistance_projects_inspiration_autojs_demo_snailuncle }}
-- {{ li_development_assistance_projects_inspiration_autojs_related_repos }}
+- {{ li_development_assistance_projects_inspiration_idlefish_util_scripts_e1399579 }}
+- {{ li_development_assistance_projects_inspiration_idlefish_demo_snailuncle }}
+- {{ li_development_assistance_projects_inspiration_idlefish_related_repos }}
 
 ******
 
@@ -408,21 +408,21 @@ autojs6-v6.8.0-arm64-v8a-818d75bb.apk
 
 | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_contribution_contributors }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_contribution_number_of_commits }}</span> | <span style="word-break:keep-all;white-space:nowrap">{{ table_header_contribution_recent_submissions }}</span> |
 |:------:|:------:|:------:|
-| <span style="word-break:keep-all;white-space:nowrap">[X&#x2011;SCI&#x2011;TECH](https://github.com/X-SCI-TECH) `(X.Tech)`</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+author%3AX-SCI-TECH)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/11/14`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[DeanTMaxim](https://github.com/DeanTMaxim) `(DeanT.Maxim)`</span> | <span style="word-break:keep-all;white-space:nowrap">[2](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+author%3ADeanTMaxim)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/08/21`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[djbclark](https://github.com/djbclark) `(Daniel JB Clark)`</span> | <span style="word-break:keep-all;white-space:nowrap">[5](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+author%3Adjbclark)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/07/14`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[M17764017422](https://github.com/M17764017422)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3AM17764017422)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/03/16`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[iamsanjaymalakar](https://github.com/iamsanjaymalakar) `(Sanjay Malakar)`</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Aiamsanjaymalakar)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/03/09`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[Willie169](https://github.com/Willie169)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3AWillie169)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/03/03`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[LYS86](https://github.com/LYS86) `(Lin)`</span> | <span style="word-break:keep-all;white-space:nowrap">[4](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3ALYS86)</span> | <span style="word-break:keep-all;white-space:nowrap">`2025/12/26`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[wirsnow](https://github.com/wirsnow)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Awirsnow)</span> | <span style="word-break:keep-all;white-space:nowrap">`2025/05/19`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[TonyJiangWJ](https://github.com/TonyJiangWJ)</span> | <span style="word-break:keep-all;white-space:nowrap">[4](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3ATonyJiangWJ)</span> | <span style="word-break:keep-all;white-space:nowrap">`2025/04/24`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[luckyloogn](https://github.com/luckyloogn)</span> | <span style="word-break:keep-all;white-space:nowrap">[3](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Aluckyloogn)</span> | <span style="word-break:keep-all;white-space:nowrap">`2024/12/31`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[kvii](https://github.com/kvii)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Akvii)</span> | <span style="word-break:keep-all;white-space:nowrap">`2024/10/16`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[chenguangming](https://github.com/chenguangming) `(Tom)`</span> | <span style="word-break:keep-all;white-space:nowrap">[2](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Achenguangming)</span> | <span style="word-break:keep-all;white-space:nowrap">`2024/05/14`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[LZX284](https://github.com/LZX284) `(AI)`</span> | <span style="word-break:keep-all;white-space:nowrap">[7](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3ALZX284)</span> | <span style="word-break:keep-all;white-space:nowrap">`2023/11/15`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[kojoe&#x2011;code](https://github.com/kojoe-code) `(抠脚本人)`</span> | <span style="word-break:keep-all;white-space:nowrap">[12](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Akojoe-code)</span> | <span style="word-break:keep-all;white-space:nowrap">`2023/07/12`</span> |
-| <span style="word-break:keep-all;white-space:nowrap">[aiselp](https://github.com/aiselp)</span> | <span style="word-break:keep-all;white-space:nowrap">[6](https://github.com/SuperMonster003/AutoJs6/pulls?q=is%3Apr+is%3Amerged+author%3Aaiselp)</span> | <span style="word-break:keep-all;white-space:nowrap">`2023/06/14`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[X&#x2011;SCI&#x2011;TECH](https://github.com/X-SCI-TECH) `(X.Tech)`</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+author%3AX-SCI-TECH)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/11/14`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[DeanTMaxim](https://github.com/DeanTMaxim) `(DeanT.Maxim)`</span> | <span style="word-break:keep-all;white-space:nowrap">[2](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+author%3ADeanTMaxim)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/08/21`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[djbclark](https://github.com/djbclark) `(Daniel JB Clark)`</span> | <span style="word-break:keep-all;white-space:nowrap">[5](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+author%3Adjbclark)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/07/14`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[M17764017422](https://github.com/M17764017422)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3AM17764017422)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/03/16`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[iamsanjaymalakar](https://github.com/iamsanjaymalakar) `(Sanjay Malakar)`</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3Aiamsanjaymalakar)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/03/09`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[Willie169](https://github.com/Willie169)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3AWillie169)</span> | <span style="word-break:keep-all;white-space:nowrap">`2026/03/03`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[LYS86](https://github.com/LYS86) `(Lin)`</span> | <span style="word-break:keep-all;white-space:nowrap">[4](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3ALYS86)</span> | <span style="word-break:keep-all;white-space:nowrap">`2025/12/26`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[wirsnow](https://github.com/wirsnow)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3Awirsnow)</span> | <span style="word-break:keep-all;white-space:nowrap">`2025/05/19`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[TonyJiangWJ](https://github.com/TonyJiangWJ)</span> | <span style="word-break:keep-all;white-space:nowrap">[4](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3ATonyJiangWJ)</span> | <span style="word-break:keep-all;white-space:nowrap">`2025/04/24`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[luckyloogn](https://github.com/luckyloogn)</span> | <span style="word-break:keep-all;white-space:nowrap">[3](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3Aluckyloogn)</span> | <span style="word-break:keep-all;white-space:nowrap">`2024/12/31`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[kvii](https://github.com/kvii)</span> | <span style="word-break:keep-all;white-space:nowrap">[1](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3Akvii)</span> | <span style="word-break:keep-all;white-space:nowrap">`2024/10/16`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[chenguangming](https://github.com/chenguangming) `(Tom)`</span> | <span style="word-break:keep-all;white-space:nowrap">[2](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3Achenguangming)</span> | <span style="word-break:keep-all;white-space:nowrap">`2024/05/14`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[LZX284](https://github.com/LZX284) `(AI)`</span> | <span style="word-break:keep-all;white-space:nowrap">[7](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3ALZX284)</span> | <span style="word-break:keep-all;white-space:nowrap">`2023/11/15`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[kojoe&#x2011;code](https://github.com/kojoe-code) `(抠脚本人)`</span> | <span style="word-break:keep-all;white-space:nowrap">[12](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3Akojoe-code)</span> | <span style="word-break:keep-all;white-space:nowrap">`2023/07/12`</span> |
+| <span style="word-break:keep-all;white-space:nowrap">[aiselp](https://github.com/aiselp)</span> | <span style="word-break:keep-all;white-space:nowrap">[6](https://github.com/SuperMonster003/Idlefish6/pulls?q=is%3Apr+is%3Amerged+author%3Aaiselp)</span> | <span style="word-break:keep-all;white-space:nowrap">`2023/06/14`</span> |
 
 {{ p_contribution_table_data_updated_on }}.
 
@@ -436,18 +436,18 @@ autojs6-v6.8.0-arm64-v8a-818d75bb.apk
     # --------------------------------------------------------------#
     - $projectDir/version.properties
         - Remove the part like [ alpha / beta / ... ] of VERSION_NAME
-        - Builds no longer update VERSION_BUILD or BUILD_TIME [ gradle.properties: autojs.gradle.build.*.enabled=false ], so set both by hand in the release commit:
+        - Builds no longer update VERSION_BUILD or BUILD_TIME [ gradle.properties: idlefish.gradle.build.*.enabled=false ], so set both by hand in the release commit:
           VERSION_BUILD = versionCode = commit count of the release commit plus 1652 [ git rev-list --count HEAD, plus 1, plus the commits removed by the 2026-10 history cleanup ],
           BUILD_TIME = build time in milliseconds
     - $projectDir/.changelog/lang_zh-Hans.json
-        - Update version name and released date [ the "Last Active" cell of the AutoJs6 row in the related projects table follows this date ]
+        - Update version name and released date [ the "Last Active" cell of the Idlefish6 row in the related projects table follows this date ]
         - Translate into other languages, then run .python/check_translations.py --record-sync after the review
         - Credit ported or superseded pull requests with "by" and "pr #" references
     - $projectDir/.utils [ link: aj6scrapers ]
         - Run single scripts with node instead of run-scrapers.bat when only README data is needed; npm ci first, GITHUB_TOKEN goes in .utils/.env
         - scrape-and-update-readme-template-contributors-table.mjs: contribution table and var_date_contribution_table_data_updated;
-          pull requests credited without a GitHub merge go into CREDITED_PULL_REQUESTS of fetch-and-parse-autojs6-merged-pr-commits-statistics.mjs
-        - sync-platform-version-data.mjs: Android Studio download links and version names [ reads ../AutoJs6-Gradle-Platform-Versions, run its scrapers first if stale ]
+          pull requests credited without a GitHub merge go into CREDITED_PULL_REQUESTS of fetch-and-parse-idlefish6-merged-pr-commits-statistics.mjs
+        - sync-platform-version-data.mjs: Android Studio download links and version names [ reads ../Idlefish6-Gradle-Platform-Versions, run its scrapers first if stale ]
         - scrape-and-inject-rhino-engine-data.mjs: Rhino badge and var_date_rhino_engine_latest_committed
         - Skip the Gradle wrapper, foojay resolver and Android version code scrapers at release time, they change build inputs
         - The scrapers drop the trailing newline of .readme/common.json, restore it
@@ -456,11 +456,11 @@ autojs6-v6.8.0-arm64-v8a-818d75bb.apk
         - Android Studio and IntelliJ IDEA badges follow MIN_SUPPORTED_*_IDE_VERSION in version.properties when present
     - Related repositories
         - Documentation: re-generate only when its sources changed after the last generation [ link: aj6docgen ];
-          push AutoJs6-Documentation and AutoJs6-Plugin-Offline-Docs after the host release is public
+          push Idlefish6-Documentation and Idlefish6-Plugin-Offline-Docs after the host release is public
         - VSCode extension: check the two-way versions, VSCODE_EXT_REQUIRED_VERSION in version.properties against the Marketplace version
           and requiredClientVersionCode of the extension against the host versionCode; publish the extension to Microsoft only if needed
     - Build
-        - Skip app:assembleInrtRelease: app APKs do not bundle the inrt template [ autojs.apkBuilder.includeBuiltInTemplate=false ],
+        - Skip app:assembleInrtRelease: app APKs do not bundle the inrt template [ idlefish.apkBuilder.includeBuiltInTemplate=false ],
           the Release Runtime Kit workflow builds it from the pushed tag
         - Build signed APKs from a clean checkout of the release commit with app:assembleAppRelease and sign.properties
           [ arm64-v8a, armeabi-v7a, x86, x86_64, universal ]
@@ -470,10 +470,10 @@ autojs6-v6.8.0-arm64-v8a-818d75bb.apk
         - Run prepush_check.py, push master, then check Android CI and Markdown integrity
         - Create the GitHub release with tag vX.Y.Z on the release commit: title "X.Y.Z @ YYYY/MM/DD", notes from the zh-Hans changelog of that version
           with the dependency entries folded into one CHANGELOG.md link [ same as the latest release history in README ], assets from app/app/releases
-        - The tag runs .github/workflows/release-runtime-kit.yml, which uploads autojs6-runtime-kit-*.zip to the same tag release
-          of SuperMonster003/AutoJs6-Runtime-Kits [ never to the AutoJs6 release, users mistook the zip files for the app ]
-          and dispatches the APK Builder Template plugin repository; check both runs and that the AutoJs6 release holds only APKs
-        - The upload token is AUTOJS6_RUNTIME_KIT_REPO_TOKEN, else AUTOJS6_PLUGIN_REPO_TOKEN [ Contents: write on AutoJs6-Runtime-Kits ];
+        - The tag runs .github/workflows/release-runtime-kit.yml, which uploads idlefish6-runtime-kit-*.zip to the same tag release
+          of SuperMonster003/Idlefish6-Runtime-Kits [ never to the Idlefish6 release, users mistook the zip files for the app ]
+          and dispatches the APK Builder Template plugin repository; check both runs and that the Idlefish6 release holds only APKs
+        - The upload token is IDLEFISH6_RUNTIME_KIT_REPO_TOKEN, else IDLEFISH6_PLUGIN_REPO_TOKEN [ Contents: write on Idlefish6-Runtime-Kits ];
           to republish the template for an older tag, run its build-from-runtime-kit.yml instead of rerunning this tag workflow
         - Close the issues that the release notes or comments promised to close after the release
 )

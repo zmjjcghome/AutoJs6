@@ -59,7 +59,7 @@ A protocol-23 client must:
 ## First consumer
 
 3-Shell Terminal 1.1.0 declares the overflow action `three-shell-terminal.open-directory`
-("Open in terminal"). Its exported Activity is protected by `org.autojs.permission.PLUGIN`,
+("Open in terminal"). Its exported Activity is protected by `com.taobao.idlefish.y.permission.PLUGIN`,
 validates the request and opens the plugin terminal in that directory, falling back to the
 terminal home directory with a notice when the plugin lacks the storage permission. With this
 action in place, the host no longer hard-codes "Open in terminal" in the directory menu; the

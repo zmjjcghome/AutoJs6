@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.gallery.api.** { *; }
--dontwarn org.autojs.plugin.gallery.api.**
+-keep class com.taobao.idlefish.y.plugin.gallery.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.gallery.api.**

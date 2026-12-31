@@ -1,4 +1,4 @@
-"""Release check of the AutoJs6 host on a 16 KB page size phone, over a plain or proxied adb connection.
+"""Release check of the Idlefish6 host on a 16 KB page size phone, over a plain or proxied adb connection.
 
 Written for rented phones reached through a remote debugging proxy (Samsung Remote Test Lab), where
 release builds cannot use run-as, long-running shell commands drop the connection, and shell streams
@@ -43,9 +43,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import scan_alignment  # noqa: E402
 
-PACKAGE = "org.autojs.autojs6"
-RUN_INTENT = f"{PACKAGE}/org.autojs.autojs.external.open.RunIntentActivity"
-DEVICE_DIR = "/sdcard/Download/autojs6-release-check"
+PACKAGE = "com.taobao.idlefish.y"
+RUN_INTENT = f"{PACKAGE}/com.taobao.idlefish.y.external.open.RunIntentActivity"
+DEVICE_DIR = "/sdcard/Download/idlefish6-release-check"
 SCRIPT_DIR = Path(__file__).resolve().parent
 STEPS = ("info", "static", "fresh", "cold", "webview", "upgrade", "basic")
 # Shell commands the proxy closes the stream for; checked before every call so a rehearsal catches them.
@@ -253,7 +253,7 @@ class Check:
             name = rec["name"] or "?"
             owner = ("host" if name.startswith(PACKAGE) else
                      "webview" if "sandboxed_process" in name or "webview" in name.lower() else "other")
-            host_frames = sum(1 for f in rec["frames"] if PACKAGE in f or "libautojs6" in f)
+            host_frames = sum(1 for f in rec["frames"] if PACKAGE in f or "libidlefish6" in f)
             # Crashed in the system WebView's own code: the top frame is in its libraries and no frame is the host's.
             webview_top = bool(rec["frames"]) and host_frames == 0 and bool(WEBVIEW_CODE.search(rec["frames"][0]))
             if rec["kind"] == "java":

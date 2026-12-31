@@ -48,7 +48,7 @@ lint 报告取自 `app/build/reports/lint-results-appDebug.xml` (2026-09-14 19:3
 | `drawable-ldpi` | 3 | 3,271 | 2,338 | 933 |
 | 合计 | 1264 | 1,790,772 | 886,822 | 903,950 |
 
-节省最多的文件: `drawable/autojs_material` 59,390 -> 22,126, `drawable/ic_color_library_cloned` 33,303 -> 8,644, `drawable/autojs6_material` 45,565 -> 22,548, `drawable-xhdpi/ic_build_apk` 25,679 -> 4,888, `drawable/ic_filter_bigger` 31,410 -> 10,778; 最少的 `ic_remove_white_24dp` 82 -> 46. APK 内 PNG 经 aapt2 压缩后本就小于源文件 (1546 个 PNG 条目 1,910,765 字节), 因此 APK 实际节省 (位图 -490,567 字节) 小于源文件节省 (-903,950 字节).
+节省最多的文件: `drawable/idlefish_material` 59,390 -> 22,126, `drawable/ic_color_library_cloned` 33,303 -> 8,644, `drawable/idlefish6_material` 45,565 -> 22,548, `drawable-xhdpi/ic_build_apk` 25,679 -> 4,888, `drawable/ic_filter_bigger` 31,410 -> 10,778; 最少的 `ic_remove_white_24dp` 82 -> 46. APK 内 PNG 经 aapt2 压缩后本就小于源文件 (1546 个 PNG 条目 1,910,765 字节), 因此 APK 实际节省 (位图 -490,567 字节) 小于源文件节省 (-903,950 字节).
 
 ## 验证
 
@@ -58,19 +58,19 @@ lint 报告取自 `app/build/reports/lint-results-appDebug.xml` (2026-09-14 19:3
 
 | 检查项 | 结果 (两台一致, 括号为 API 24 / API 33 的像素值) |
 | --- | --- |
-| `BitmapFactory.decodeResource` (`inScaled=false`) 四个已转换资源 | `autojs_material` 256x256, `ic_build_apk` 128x128, `ic_filter` 640x640, `avatar_developer` 256x256, 尺寸与源 PNG 一致, `hasAlpha=true`, 中心像素两台相同 (`0xec85c221` / `0xff1a1a1a` / `0x0` / `0xff643d21`) |
+| `BitmapFactory.decodeResource` (`inScaled=false`) 四个已转换资源 | `idlefish_material` 256x256, `ic_build_apk` 128x128, `ic_filter` 640x640, `avatar_developer` 256x256, 尺寸与源 PNG 一致, `hasAlpha=true`, 中心像素两台相同 (`0xec85c221` / `0xff1a1a1a` / `0x0` / `0xff643d21`) |
 | `getDrawable` 密度缩放 (`drawable-xhdpi/ic_build_apk` 128 px) | BitmapDrawable 224x224 / 128x128, 等于 128 x density / 2 |
-| 12 个 `drawable-night` 变体 | 白天 / 夜间配置上下文分别渲染, 全部 `nightDiffers=true`, 尺寸随密度 (如 `autojs6` 1050x315 / 600x180) |
+| 12 个 `drawable-night` 变体 | 白天 / 夜间配置上下文分别渲染, 全部 `nightDiffers=true`, 尺寸随密度 (如 `idlefish6` 1050x315 / 600x180) |
 | `mipmap/ic_launcher` (未转换) | BitmapDrawable 1519x1519 / 868x868 |
 | `ui.inflate` 按名字引用 `bg="@drawable/ic_volume_high"` 与 `src="@drawable/ic_build_apk"` | bg BitmapDrawable 1792x1792 / 1024x1024, img RoundedDrawable 224x224 / 128x128 |
-| `"ui"` 模式 `ui.layout` 四个 `<img src="@drawable/...">` + `<frame bg="@drawable/ic_download_thicker">` | 全部得到 Drawable 且尺寸正确; 把 `autojs_material` 的 ImageView 绘制到位图, 中心像素 `0xed80be20` / `0xee86c421` (缩放滤波后与解码值 `0xec85c221` 相近) |
+| `"ui"` 模式 `ui.layout` 四个 `<img src="@drawable/...">` + `<frame bg="@drawable/ic_download_thicker">` | 全部得到 Drawable 且尺寸正确; 把 `idlefish_material` 的 ImageView 绘制到位图, 中心像素 `0xed80be20` / `0xee86c421` (缩放滤波后与解码值 `0xec85c221` 相近) |
 
 首轮脚本发现两处与本改动无关的坑, 记录备查: `ui.inflate` 的根节点写 `w` / `h` 会在 `ViewAttributes.setWidth` 上 NPE (根视图无 LayoutParams), 需包一层父容器; `BitmapFactory.decodeResource` 对 vector 白天变体返回 null, 夜间比对改用 `getDrawable` + Canvas 绘制.
 
 ### 其它
 
 - `:app:assembleAppRelease` 通过 (转换与删除后无残留引用).
-- `:app:testAppDebugUnitTest`: 全量 2952 项, 2 失败均在并行会话未提交的 `org.autojs.autojs.core.plugin.mail` 单测 (`MailAttachmentSinkTest` / `MailSessionClientTest`, 与本项无关, 该会话已认领), 其余 0 失败, 5 跳过. 首轮因该会话的 `MailSessionClient.kt` 编译错误未能运行, 稍后重跑通过编译.
+- `:app:testAppDebugUnitTest`: 全量 2952 项, 2 失败均在并行会话未提交的 `com.taobao.idlefish.y.core.plugin.mail` 单测 (`MailAttachmentSinkTest` / `MailSessionClientTest`, 与本项无关, 该会话已认领), 其余 0 失败, 5 跳过. 首轮因该会话的 `MailSessionClient.kt` 编译错误未能运行, 稍后重跑通过编译.
 - 体积 ([apk-size-p6-6-20260918.md](apk-size-p6-6-20260918.md)):
 
 | 指标 | P6.5 | P6.6 | 差 |
@@ -106,7 +106,7 @@ lint 报告取自 `app/build/reports/lint-results-appDebug.xml` (2026-09-14 19:3
 | `"ui"` 脚本 4 个 `textswitcher` (`slide_in_left` / `slide_out_right`, `dialog_enter` / `dialog_exit`, `@android:anim/fade_in` / `fade_out`, `anim="from bottom"`) | 4 个均得到 in / out 动画, `setText` 后动画启动 | 同 | 同 (首轮以 `activity_open_enter` 亦通过) |
 
 - 4 个 `activity_close_enter` / `activity_close_exit` / `activity_open_enter` / `activity_open_exit` 使用 `<extend>` 元素 (Android 12 起支持), 在 API 24 / 28 上加载抛 RuntimeException; 首轮 Sony 的 UI 脚本用了 `activity_open_enter`, 整个 `ui.layout` 因 InflateException 失败, 文档据此注明 "API 31+" 与 "引用不可加载的资源会使整个布局解析失败".
-- 文档: AutoJs6-Documentation `a0234d0` 在 `api/uiAttributes.md` 新增「动画资源」一节 (131 个名称按 9 组列出, `animIn` / `animOut` 行指向该节), `python auto-generate.py uiAttributes` 重新生成 `docs/uiAttributes.html` 与 `json/uiAttributes.json`; 生成脚本 `build/tmp-size/p6_6_anim_docs.py` (`normalize-markdown.py` 会把「」改为半角引号, 先跑一次再生成).
+- 文档: Idlefish6-Documentation `a0234d0` 在 `api/uiAttributes.md` 新增「动画资源」一节 (131 个名称按 9 组列出, `animIn` / `animOut` 行指向该节), `python auto-generate.py uiAttributes` 重新生成 `docs/uiAttributes.html` 与 `json/uiAttributes.json`; 生成脚本 `build/tmp-size/p6_6_anim_docs.py` (`normalize-markdown.py` 会把「」改为半角引号, 先跑一次再生成).
 - 体积不变 (无资源改动); 新增或删除 `res/anim` 视图动画时同步该清单 (维护者清单第 2 节).
 
 ## lint 复核 (2026-09-18 15:34 报告)

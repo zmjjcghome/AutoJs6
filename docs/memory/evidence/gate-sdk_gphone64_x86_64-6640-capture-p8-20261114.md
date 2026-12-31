@@ -1,7 +1,7 @@
 # Memory gate sdk_gphone64_x86_64 (6640) 20261114
 
 - Device: Google sdk_gphone64_x86_64, API 35, serial emulator-5764
-- Host: org.autojs.autojs6 versionCode 6640 (6.8.1), debuggable
+- Host: com.taobao.idlefish.y versionCode 6640 (6.8.1), debuggable
 - Run: sdk_gphone64_x86_64-6640-20261114212501, label capture-p8, 2026-11-14T13:25:01.663070+00:00 -> 2026-11-14T13:29:39.806124+00:00
 - Device state at start: {'batteryLevel': 100, 'powered': ['AC'], 'wakefulness': 'Awake'}
 - PROJECT_MEDIA app-op (ROADMAP Q3): `allow` during S4a normal, S4a force, S4f normal, S4f force, S4h normal, S4h force, before `allow`, afterwards `default`

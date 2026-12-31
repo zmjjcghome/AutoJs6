@@ -4,7 +4,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { getLatestCommitDate } from './utils/fetch.mjs';
 
-const URL = 'https://raw.githubusercontent.com/SuperMonster003/Rhino-For-AutoJs6/refs/heads/master/gradle.properties';
+const URL = 'https://raw.githubusercontent.com/SuperMonster003/Rhino-For-Idlefish6/refs/heads/master/gradle.properties';
 
 /**
  * @param {string} latestVersion
@@ -43,10 +43,10 @@ async function updateCommonJsonWithRhinoData(latestVersion, linenoOfLatestVersio
     const commonRaw = fs.readFileSync(commonJsonPath, 'utf8');
     const commonObj = JSON.parse(commonRaw);
 
-    const addressPrefix = 'https://github.com/SuperMonster003/Rhino-For-AutoJs6/blob/master/gradle.properties';
+    const addressPrefix = 'https://github.com/SuperMonster003/Rhino-For-Idlefish6/blob/master/gradle.properties';
     const addressSuffix = linenoOfLatestVersion > 0 ? `#L${linenoOfLatestVersion}` : '';
     const addressJsonValue = `[v${latestVersion}](${addressPrefix}${addressSuffix})`;
-    const latestCommitValue = await getLatestCommitDate('SuperMonster003', 'Rhino-For-AutoJs6');
+    const latestCommitValue = await getLatestCommitDate('SuperMonster003', 'Rhino-For-Idlefish6');
 
     const toUpdateKeys = {
         address: 'latest_rhino_engine_name_with_github_lineno_address',

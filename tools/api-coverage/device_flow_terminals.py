@@ -93,12 +93,12 @@ EMIT
 ASYNC_BODY
 const {Worker} = require('node:worker_threads');
 (async () => {
-    aj6Emit(AJ6_RUN, 0, await aj6Checks(require('autojs6:flow')));
+    aj6Emit(AJ6_RUN, 0, await aj6Checks(require('idlefish6:flow')));
     aj6Emit(AJ6_RUN, 1, await new Promise((resolve, reject) => {
         const worker = new Worker(`
 const {parentPort} = require('node:worker_threads');
 const aj6Checks = ${aj6Checks};
-aj6Checks(require('autojs6:flow')).then(value => parentPort.postMessage(value), e => parentPort.postMessage({error: String(e && e.stack || e)}));
+aj6Checks(require('idlefish6:flow')).then(value => parentPort.postMessage(value), e => parentPort.postMessage({error: String(e && e.stack || e)}));
 `, {eval: true});
         worker.on('message', resolve);
         worker.on('error', reject);
@@ -112,14 +112,14 @@ const AJ6_RUN = 'RUN';
 EMIT
 ASYNC_BODY
 (async () => {
-    const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+    const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
     const host = await createHostClient();
     aj6Emit(AJ6_RUN, 0, await aj6Checks(host.flow));
     const worker = new Worker(URL.createObjectURL(new Blob([`
 BODY_TEXT
 self.onmessage = async () => {
     try {
-        const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+        const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
         const host = await createHostClient();
         postMessage(await aj6Checks(host.flow));
     } catch (e) {
@@ -265,9 +265,9 @@ def verdicts(report, runtime, forms, results):
 
 
 # Rhino's await() needs the continuation feature, which reaches the engine only through a project launch.
-RHINO_PROJECT = json.dumps({"name": "flow-terminals", "versionName": "1.0.0", "versionCode": 1, "packageName": "org.autojs.flowterminals",
+RHINO_PROJECT = json.dumps({"name": "flow-terminals", "versionName": "1.0.0", "versionCode": 1, "packageName": "com.taobao.idlefish.y.flowterminals",
                             "main": "main.js", "useFeatures": ["continuation"]}).encode("utf-8")
-RHINO_LAUNCH = ("-e", "path", base.DEVICE_DIR, "-e", "source_kind", "autojs_project_v1", "-e", "project_root", base.DEVICE_DIR)
+RHINO_LAUNCH = ("-e", "path", base.DEVICE_DIR, "-e", "source_kind", "idlefish_project_v1", "-e", "project_root", base.DEVICE_DIR)
 
 
 def phase_flow(serial, report, runtimes):

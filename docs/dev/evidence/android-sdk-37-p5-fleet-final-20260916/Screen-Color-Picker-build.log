@@ -106,7 +106,7 @@ Gradle version: 9.5.0
 > Task :app:assembleDebug
 
 > Task :app:verifyDebugNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Screen-Color-Picker\app\build\reports\native-alignment\Debug.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-Screen-Color-Picker\app\build\reports\native-alignment\Debug.json
 
 > Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
 > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
@@ -166,8 +166,8 @@ Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Sc
 > Task :app:lintAnalyzeDebug
 
 > Task :app:lintReportDebug
-Wrote HTML report to file:///D:/idea-projects/AutoJs6-Plugin-Screen-Color-Picker/app/build/reports/lint-results-debug.html
-Wrote SARIF report to file:///D:/idea-projects/AutoJs6-Plugin-Screen-Color-Picker/app/build/reports/lint-results-debug.sarif
+Wrote HTML report to file:///D:/idea-projects/Idlefish6-Plugin-Screen-Color-Picker/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///D:/idea-projects/Idlefish6-Plugin-Screen-Color-Picker/app/build/reports/lint-results-debug.sarif
 
 > Task :app:lintDebug
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -192,12 +192,12 @@ Wrote SARIF report to file:///D:/idea-projects/AutoJs6-Plugin-Screen-Color-Picke
 > Task :app:assembleRelease
 
 > Task :app:verifyReleaseNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Screen-Color-Picker\app\build\reports\native-alignment\Release.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-Screen-Color-Picker\app\build\reports\native-alignment\Release.json
 
 > Task :app:verifySignedReleaseArtifacts
 
 > Task :app:appendDigestToReleasedFiles
-Destination: D:\idea-projects\AutoJs6-Plugin-Screen-Color-Picker\app\releases
+Destination: D:\idea-projects\Idlefish6-Plugin-Screen-Color-Picker\app\releases
 
 BUILD SUCCESSFUL in 1m 25s
 138 actionable tasks: 48 executed, 90 up-to-date

@@ -65,9 +65,9 @@ $PSNativeCommandUseErrorActionPreference = $false
 $expectedSerial = 'QV710AF65F'
 $expectedDeviceAbi = 'arm64-v8a'
 $expectedSignerSha256 = '2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8'
-$hostPackage = 'org.autojs.autojs6'
-$testPackage = 'org.autojs.autojs6.test'
-$pluginPackage = 'io.github.supermonster003.autojs6.plugin.python.runtime'
+$hostPackage = 'com.taobao.idlefish.y'
+$testPackage = 'com.taobao.idlefish.y.test'
+$pluginPackage = 'io.github.supermonster003.idlefish6.plugin.python.runtime'
 $maximumEvidenceBytes = 1MB
 
 function Resolve-ExactFile {
@@ -682,10 +682,10 @@ $specs = @(
         ObservationProperty = 'observations'
         IdentifierProperty = 'Selector'
         ExpectedIdentifiers = @(
-            'org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginExecutionMatrixDiagnosticTest#systemExitReturnsBoundedExitCode',
-            'org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginExecutionMatrixDiagnosticTest#syntaxErrorReturnsStructuredProjectTraceback',
-            'org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginExecutionMatrixDiagnosticTest#runtimeExceptionReturnsStructuredProjectTraceback',
-            'org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginExecutionMatrixDiagnosticTest#outputLimitFailsAfterDeliveringOnlyBudgetedChunks'
+            'com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginExecutionMatrixDiagnosticTest#systemExitReturnsBoundedExitCode',
+            'com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginExecutionMatrixDiagnosticTest#syntaxErrorReturnsStructuredProjectTraceback',
+            'com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginExecutionMatrixDiagnosticTest#runtimeExceptionReturnsStructuredProjectTraceback',
+            'com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginExecutionMatrixDiagnosticTest#outputLimitFailsAfterDeliveringOnlyBudgetedChunks'
         )
     },
     [pscustomobject]@{
@@ -716,7 +716,7 @@ $specs = @(
         UserRestoration = 'VERIFIED_UNCHANGED'
         ObservationProperty = 'observation'
         IdentifierProperty = 'Selector'
-        ExpectedIdentifiers = @('org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginReliablePipeDiagnosticTest#producerErrorRejectsBeforeCpythonThenExactRebindExecutesFiniteSource')
+        ExpectedIdentifiers = @('com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginReliablePipeDiagnosticTest#producerErrorRejectsBeforeCpythonThenExactRebindExecutesFiniteSource')
     },
     [pscustomobject]@{
         Name = 'stagingTimeout'
@@ -726,7 +726,7 @@ $specs = @(
         UserRestoration = $null
         ObservationProperty = 'observation'
         IdentifierProperty = 'Selector'
-        ExpectedIdentifiers = @('org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginStagingTimeoutDiagnosticTest#stagingDeadlineFailsBeforeOldBinderDeathThenExactRebindRunsFiniteReliablePipeOnce')
+        ExpectedIdentifiers = @('com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginStagingTimeoutDiagnosticTest#stagingDeadlineFailsBeforeOldBinderDeathThenExactRebindRunsFiniteReliablePipeOnce')
     },
     [pscustomobject]@{
         Name = 'blockingRetirement'

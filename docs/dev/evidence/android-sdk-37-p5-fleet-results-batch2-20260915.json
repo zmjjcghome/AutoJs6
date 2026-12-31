@@ -24,7 +24,7 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "sk :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\AutoJs6-Plugin-Lua-Runtime\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 48s\n203 actionable tasks: 144 executed, 38 from cache, 21 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html"
+        "detail": "sk :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\Idlefish6-Plugin-Lua-Runtime\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 48s\n203 actionable tasks: 144 executed, 38 from cache, 21 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html"
       },
       {
         "name": "device install",
@@ -98,17 +98,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "n 34s\n93 actionable tasks: 44 executed, 49 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html\nNote: D:\\idea-projects\\AutoJs6-Plugin-Yolo-NCNN\\app\\src\\main\\java\\org\\autojs\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "n 34s\n93 actionable tasks: 44 executed, 49 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html\nNote: D:\\idea-projects\\Idlefish6-Plugin-Yolo-NCNN\\app\\src\\main\\java\\org\\idlefish\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-yolo-ncnn-v0.1.3-universal.apk",
+        "name": "device install idlefish6-plugin-yolo-ncnn-v0.1.3-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.yolo.ncnn badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.yolo.ncnn badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (5 tests) (io.github.supermonster003.autojs6.plugin.yolo.ncnn.test)"
+        "detail": "OK (5 tests) (io.github.supermonster003.idlefish6.plugin.yolo.ncnn.test)"
       },
       {
         "name": "git diff --check",
@@ -362,12 +362,12 @@
       {
         "name": "device install app-provider-universal-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.lua.runtime badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.lua.runtime badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (5 tests) (io.github.supermonster003.autojs6.plugin.lua.runtime.test)"
+        "detail": "OK (5 tests) (io.github.supermonster003.idlefish6.plugin.lua.runtime.test)"
       },
       {
         "name": "git diff --check",
@@ -404,17 +404,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "s6-Plugin-MLKit-OCR\\app\\src\\main\\java\\org\\autojs\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\AutoJs6-Plugin-MLKit-OCR\\app\\src\\androidTest\\java\\org\\autojs\\plugin\\runtime\\PluginBinderContractTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "s6-Plugin-MLKit-OCR\\app\\src\\main\\java\\org\\idlefish\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\Idlefish6-Plugin-MLKit-OCR\\app\\src\\androidTest\\java\\org\\idlefish\\plugin\\runtime\\PluginBinderContractTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-mlkit-ocr-v1.0.3-universal.apk",
+        "name": "device install idlefish6-plugin-mlkit-ocr-v1.0.3-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.mlkitocr badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.mlkitocr badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (1 test) (io.github.supermonster003.autojs6.plugin.mlkitocr.test)"
+        "detail": "OK (1 test) (io.github.supermonster003.idlefish6.plugin.mlkitocr.test)"
       },
       {
         "name": "git diff --check",
@@ -456,17 +456,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "-PP-OCRv3\\app\\src\\main\\java\\org\\autojs\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\AutoJs6-Plugin-Paddle-OCR-PP-OCRv3\\app\\src\\androidTest\\java\\org\\autojs\\plugin\\runtime\\PluginBinderContractTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "-PP-OCRv3\\app\\src\\main\\java\\org\\idlefish\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\Idlefish6-Plugin-Paddle-OCR-PP-OCRv3\\app\\src\\androidTest\\java\\org\\idlefish\\plugin\\runtime\\PluginBinderContractTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-paddle-ocr-pp-ocrv3-v1.0.5-universal.apk",
+        "name": "device install idlefish6-plugin-paddle-ocr-pp-ocrv3-v1.0.5-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.paddleocr.v3 badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.paddleocr.v3 badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (1 test) (io.github.supermonster003.autojs6.plugin.paddleocr.v3.test)"
+        "detail": "OK (1 test) (io.github.supermonster003.idlefish6.plugin.paddleocr.v3.test)"
       },
       {
         "name": "git diff --check",
@@ -508,17 +508,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "cuted, 4 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html\nNote: D:\\idea-projects\\AutoJs6-Plugin-Paddle-OCR-PP-OCRv4\\libs\\ppocrv4-plugin-runtime\\src\\main\\java\\org\\autojs\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "cuted, 4 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html\nNote: D:\\idea-projects\\Idlefish6-Plugin-Paddle-OCR-PP-OCRv4\\libs\\ppocrv4-plugin-runtime\\src\\main\\java\\org\\idlefish\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.4-mobile-universal.apk",
+        "name": "device install idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.4-mobile-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (1 test) (io.github.supermonster003.autojs6.plugin.paddleocr.v4.mobile.test)"
+        "detail": "OK (1 test) (io.github.supermonster003.idlefish6.plugin.paddleocr.v4.mobile.test)"
       },
       {
         "name": "git diff --check",
@@ -555,12 +555,12 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "cuted, 4 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html\nNote: D:\\idea-projects\\AutoJs6-Plugin-Paddle-OCR-PP-OCRv5\\libs\\ppocrv5-plugin-runtime\\src\\main\\java\\org\\autojs\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "cuted, 4 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html\nNote: D:\\idea-projects\\Idlefish6-Plugin-Paddle-OCR-PP-OCRv5\\libs\\ppocrv5-plugin-runtime\\src\\main\\java\\org\\idlefish\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-paddle-ocr-pp-ocrv5-v1.0.4-arabic-universal.apk",
+        "name": "device install idlefish6-plugin-paddle-ocr-pp-ocrv5-v1.0.4-arabic-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.paddleocr.v5.arabic badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.paddleocr.v5.arabic badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "git diff --check",
@@ -597,12 +597,12 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "cuted, 4 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html\nNote: D:\\idea-projects\\AutoJs6-Plugin-Paddle-OCR-PP-OCRv6\\libs\\ppocrv6-plugin-runtime\\src\\main\\java\\org\\autojs\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "cuted, 4 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html\nNote: D:\\idea-projects\\Idlefish6-Plugin-Paddle-OCR-PP-OCRv6\\libs\\ppocrv6-plugin-runtime\\src\\main\\java\\org\\idlefish\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-paddle-ocr-pp-ocrv6-v1.0.4-medium-universal.apk",
+        "name": "device install idlefish6-plugin-paddle-ocr-pp-ocrv6-v1.0.4-medium-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.paddleocr.v6.medium badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.paddleocr.v6.medium badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "git diff --check",
@@ -644,17 +644,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "R-PP-OCRv3\\app\\src\\main\\java\\org\\autojs\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\AutoJs6-Plugin-Rapid-OCR-PP-OCRv3\\app\\src\\androidTest\\java\\org\\autojs\\plugin\\runtime\\PluginBinderContractTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "R-PP-OCRv3\\app\\src\\main\\java\\org\\idlefish\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\Idlefish6-Plugin-Rapid-OCR-PP-OCRv3\\app\\src\\androidTest\\java\\org\\idlefish\\plugin\\runtime\\PluginBinderContractTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-rapid-ocr-pp-ocrv3-v1.0.5-universal.apk",
+        "name": "device install idlefish6-plugin-rapid-ocr-pp-ocrv3-v1.0.5-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3 badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3 badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (1 test) (io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv3.test)"
+        "detail": "OK (1 test) (io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv3.test)"
       },
       {
         "name": "git diff --check",
@@ -691,7 +691,7 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": false,
-        "detail": "ibopencv_java4.so' to ZIP 'D:\\idea-projects\\AutoJs6-Plugin-Rapid-OCR-PP-OCRv6\\libs\\rapidocr\\build\\outputs\\aar\\rapidocr-debug.aar'.\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights from a Build Scan (powered by Develocity).\n> Get more help at https://help.gradle.org.\n\nBUILD FAILED in 30s"
+        "detail": "ibopencv_java4.so' to ZIP 'D:\\idea-projects\\Idlefish6-Plugin-Rapid-OCR-PP-OCRv6\\libs\\rapidocr\\build\\outputs\\aar\\rapidocr-debug.aar'.\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights from a Build Scan (powered by Develocity).\n> Get more help at https://help.gradle.org.\n\nBUILD FAILED in 30s"
       },
       {
         "name": "git diff --check",
@@ -726,14 +726,14 @@
         "detail": "sk :app:mergeProjectDexDebugAndroidTest UP-TO-DATE\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 22s\n87 actionable tasks: 40 executed, 47 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-html-previewer-v1.1.1.apk",
+        "name": "device install idlefish6-plugin-html-previewer-v1.1.1.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.htmlpreviewer badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.htmlpreviewer badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "org.junit.Assert.assertEquals(Assert.java:146)\n\tat io.github.supermonster003.autojs6.plugin.htmlpreviewer.PluginContractInstrumentationTest.manifestRequestsNoAdditionalPermissionForPdfExport(PluginContractInstrumentationTest.kt:157)\n\nFAILURES!!!\nTests run: 42,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.htmlpreviewer.test)"
+        "detail": "org.junit.Assert.assertEquals(Assert.java:146)\n\tat io.github.supermonster003.idlefish6.plugin.htmlpreviewer.PluginContractInstrumentationTest.manifestRequestsNoAdditionalPermissionForPdfExport(PluginContractInstrumentationTest.kt:157)\n\nFAILURES!!!\nTests run: 42,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.htmlpreviewer.test)"
       },
       {
         "name": "git diff --check",
@@ -768,14 +768,14 @@
         "detail": "idTest\n> Task :app:mergeProjectDexDebugAndroidTest\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 38s\n85 actionable tasks: 41 executed, 44 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-markdown-previewer-v1.2.1.apk",
+        "name": "device install idlefish6-plugin-markdown-previewer-v1.2.1.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.markdownpreviewer badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.markdownpreviewer badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (28 tests) (io.github.supermonster003.autojs6.plugin.markdownpreviewer.test)"
+        "detail": "OK (28 tests) (io.github.supermonster003.idlefish6.plugin.markdownpreviewer.test)"
       },
       {
         "name": "git diff --check",
@@ -817,12 +817,12 @@
       {
         "name": "device install app-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.screencolorpicker badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.screencolorpicker badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "a:366)\n\tat io.github.supermonster003.autojs6.plugin.screencolorpicker.ScreenColorPickerPluginInstrumentedTest.overlayExplanationSurvivesActivityRecreationAndCancelRestoresInactiveState(ScreenColorPickerPluginInstrumentedTest.kt:306)\n\nFAILURES!!!\nTests run: 10,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.screencolorpicker.test)"
+        "detail": "a:366)\n\tat io.github.supermonster003.idlefish6.plugin.screencolorpicker.ScreenColorPickerPluginInstrumentedTest.overlayExplanationSurvivesActivityRecreationAndCancelRestoresInactiveState(ScreenColorPickerPluginInstrumentedTest.kt:306)\n\nFAILURES!!!\nTests run: 10,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.screencolorpicker.test)"
       },
       {
         "name": "git diff --check",
@@ -854,7 +854,7 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Three-Ember-Player\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Three-Ember-Player\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
@@ -891,7 +891,7 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Three-Terra-Player\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Three-Terra-Player\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
@@ -899,14 +899,14 @@
         "detail": "sk :app:mergeProjectDexDebugAndroidTest UP-TO-DATE\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 25s\n87 actionable tasks: 58 executed, 29 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-three-terra-player-v1.6.1.apk",
+        "name": "device install idlefish6-plugin-three-terra-player-v1.6.1.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.audioplayer badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.audioplayer badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (48 tests) (io.github.supermonster003.autojs6.plugin.audioplayer.test)"
+        "detail": "OK (48 tests) (io.github.supermonster003.idlefish6.plugin.audioplayer.test)"
       },
       {
         "name": "git diff --check",
@@ -921,7 +921,7 @@
       {
         "name": "check_repository",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Three-Terra-Player\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Three-Terra-Player\",\n  \"errors\": []\n}"
       }
     ],
     "committed": "da4ef76",
@@ -953,12 +953,12 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Three-Stone-AI\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Three-Stone-AI\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": false,
-        "detail": " completed, 1 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':app:testDebugUnitTest'.\n> There were failing tests. See the report at: file:///D:/idea-projects/AutoJs6-Plugin-Three-Stone-AI/app/build/reports/tests/testDebugUnitTest/index.html\n\n* Try:\n> Run with --scan to get full insights from a Build Scan (powered by Develocity).\n\nBUILD FAILED in 29s"
+        "detail": " completed, 1 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':app:testDebugUnitTest'.\n> There were failing tests. See the report at: file:///D:/idea-projects/Idlefish6-Plugin-Three-Stone-AI/app/build/reports/tests/testDebugUnitTest/index.html\n\n* Try:\n> Run with --scan to get full insights from a Build Scan (powered by Develocity).\n\nBUILD FAILED in 29s"
       },
       {
         "name": "git diff --check",
@@ -998,14 +998,14 @@
         "detail": "erDebugAndroidTest\n> Task :app:mergeProjectDexDebugAndroidTest\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 43s\n83 actionable tasks: 78 executed, 5 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-ace-editor-v1.7.1-universal.apk",
+        "name": "device install idlefish6-plugin-ace-editor-v1.7.1-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.ace.editor badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.ace.editor badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (23 tests) (io.github.supermonster003.autojs6.plugin.ace.editor.test)"
+        "detail": "OK (23 tests) (io.github.supermonster003.idlefish6.plugin.ace.editor.test)"
       },
       {
         "name": "git diff --check",
@@ -1042,17 +1042,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "n-MLKit-Barcode\\app\\src\\main\\java\\org\\autojs\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\AutoJs6-Plugin-MLKit-Barcode\\app\\src\\androidTest\\java\\org\\autojs\\plugin\\runtime\\PluginBinderContractTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "n-MLKit-Barcode\\app\\src\\main\\java\\org\\idlefish\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\Idlefish6-Plugin-MLKit-Barcode\\app\\src\\androidTest\\java\\org\\idlefish\\plugin\\runtime\\PluginBinderContractTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-mlkit-barcode-v1.0.3-universal.apk",
+        "name": "device install idlefish6-plugin-mlkit-barcode-v1.0.3-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.mlkit.barcode badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.mlkit.barcode badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (1 test) (io.github.supermonster003.autojs6.plugin.mlkit.barcode.test)"
+        "detail": "OK (1 test) (io.github.supermonster003.idlefish6.plugin.mlkit.barcode.test)"
       },
       {
         "name": "git diff --check",
@@ -1089,17 +1089,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": ": Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\AutoJs6-Plugin-NodeJs-Runtime\\app\\src\\test\\java\\io\\github\\supermonster003\\autojs6\\plugin\\nodejs\\NodeRuntimeExecutionGateTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: Some input files use or override a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": ": Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\Idlefish6-Plugin-NodeJs-Runtime\\app\\src\\test\\java\\io\\github\\supermonster003\\idlefish6\\plugin\\nodejs\\NodeRuntimeExecutionGateTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: Some input files use or override a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-nodejs-runtime-v1.5.2-universal.apk",
+        "name": "device install idlefish6-plugin-nodejs-runtime-v1.5.2-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.nodejs badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.nodejs badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (61 tests) (io.github.supermonster003.autojs6.plugin.nodejs.test)"
+        "detail": "OK (61 tests) (io.github.supermonster003.idlefish6.plugin.nodejs.test)"
       },
       {
         "name": "git diff --check",
@@ -1144,14 +1144,14 @@
         "detail": "t incompatible with Gradle 10.\n\nYou can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\n\nFor more on this, please refer to https://docs.gradle.org/9.5.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\n\nBUILD SUCCESSFUL in 20s\n94 actionable tasks: 40 executed, 54 up-to-date"
       },
       {
-        "name": "device install autojs6-plugin-python-runtime-v0.5.3-universal.apk",
+        "name": "device install idlefish6-plugin-python-runtime-v0.5.3-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.python.runtime badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.python.runtime badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (1 test) (io.github.supermonster003.autojs6.plugin.python.runtime.test)"
+        "detail": "OK (1 test) (io.github.supermonster003.idlefish6.plugin.python.runtime.test)"
       },
       {
         "name": "git diff --check",
@@ -1183,7 +1183,7 @@
       {
         "name": "readme stale SDK mentions",
         "ok": true,
-        "detail": "lang_ko.json:145: \"p_instruction_backend\": \"같은 APK를 AutoJs6 없이 오프라인 변환 앱으로 직접 실행할 수도 있습니다. 독립 편집기와 이 플러그인 항목은 공식 OpenCC {{ opencc_version ; lang_ru.json:145: \"p_instruction_backend\": \"Тот же APK можно запускать напрямую как автономное приложение преобразования без AutoJs6. Реда"
+        "detail": "lang_ko.json:145: \"p_instruction_backend\": \"같은 APK를 Idlefish6 없이 오프라인 변환 앱으로 직접 실행할 수도 있습니다. 독립 편집기와 이 플러그인 항목은 공식 OpenCC {{ opencc_version ; lang_ru.json:145: \"p_instruction_backend\": \"Тот же APK можно запускать напрямую как автономное приложение преобразования без Idlefish6. Реда"
       },
       {
         "name": "generate_markdown",
@@ -1203,12 +1203,12 @@
       {
         "name": "device install app-universal-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.opencc badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.opencc badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "eUiTest.assertExplicitClipboardActions(OpenccStandaloneUiTest.kt:161)\n\tat io.github.supermonster003.autojs6.plugin.opencc.OpenccStandaloneUiTest.allStandaloneActionsRemainExplicitCancellableAndRestorable(OpenccStandaloneUiTest.kt:55)\n\nFAILURES!!!\nTests run: 9,  Failures: 5\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.opencc.test)"
+        "detail": "eUiTest.assertExplicitClipboardActions(OpenccStandaloneUiTest.kt:161)\n\tat io.github.supermonster003.idlefish6.plugin.opencc.OpenccStandaloneUiTest.allStandaloneActionsRemainExplicitCancellableAndRestorable(OpenccStandaloneUiTest.kt:55)\n\nFAILURES!!!\nTests run: 9,  Failures: 5\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.opencc.test)"
       },
       {
         "name": "git diff --check",
@@ -1245,22 +1245,22 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Three-Stone-AI\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Three-Stone-AI\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "=========\n\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\AutoJs6-Plugin-Three-Stone-AI\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 8s\n80 actionable tasks: 6 executed, 74 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
+        "detail": "=========\n\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\Idlefish6-Plugin-Three-Stone-AI\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 8s\n80 actionable tasks: 6 executed, 74 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-three-stone-ai-v1.1.3-universal.apk",
+        "name": "device install idlefish6-plugin-three-stone-ai-v1.1.3-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.threestoneai badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.threestoneai badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "assertTrue(Assert.java:42)\n\tat io.github.supermonster003.autojs6.plugin.threestoneai.LiteRtRealModelInferenceInstrumentationTest.stagedRealModelIsCatalogedInitializedAndGeneratesText(LiteRtRealModelInferenceInstrumentationTest.kt:67)\n\nFAILURES!!!\nTests run: 3,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.threestoneai.test)"
+        "detail": "assertTrue(Assert.java:42)\n\tat io.github.supermonster003.idlefish6.plugin.threestoneai.LiteRtRealModelInferenceInstrumentationTest.stagedRealModelIsCatalogedInitializedAndGeneratesText(LiteRtRealModelInferenceInstrumentationTest.kt:67)\n\nFAILURES!!!\nTests run: 3,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.threestoneai.test)"
       },
       {
         "name": "git diff --check",
@@ -1342,7 +1342,7 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-R8-Compiler\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-R8-Compiler\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
@@ -1352,12 +1352,12 @@
       {
         "name": "device install app-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.r8compiler badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.r8compiler badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "m/lib64, /system_ext/lib64]]\n\tat dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:248)\n\tat java.lang.ClassLoader.loadClass(ClassLoader.java:644)\n\tat java.lang.ClassLoader.loadClass(ClassLoader.java:580)\n\t... 23 more\n\nFAILURES!!!\nTests run: 2,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.r8compiler.test)"
+        "detail": "m/lib64, /system_ext/lib64]]\n\tat dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:248)\n\tat java.lang.ClassLoader.loadClass(ClassLoader.java:644)\n\tat java.lang.ClassLoader.loadClass(ClassLoader.java:580)\n\t... 23 more\n\nFAILURES!!!\nTests run: 2,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.r8compiler.test)"
       },
       {
         "name": "git diff --check",
@@ -1389,17 +1389,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "R-PP-OCRv6\\app\\src\\main\\java\\org\\autojs\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\AutoJs6-Plugin-Rapid-OCR-PP-OCRv6\\app\\src\\androidTest\\java\\org\\autojs\\plugin\\runtime\\PluginBinderContractTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
+        "detail": "R-PP-OCRv6\\app\\src\\main\\java\\org\\idlefish\\plugin\\runtime\\InstalledPackageIdentity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nNote: D:\\idea-projects\\Idlefish6-Plugin-Rapid-OCR-PP-OCRv6\\app\\src\\androidTest\\java\\org\\idlefish\\plugin\\runtime\\PluginBinderContractTest.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details."
       },
       {
-        "name": "device install autojs6-plugin-rapid-ocr-pp-ocrv6-v1.0.5-universal.apk",
+        "name": "device install idlefish6-plugin-rapid-ocr-pp-ocrv6-v1.0.5-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6 badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6 badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (1 test) (io.github.supermonster003.autojs6.plugin.rapidocr.ppocrv6.test)"
+        "detail": "OK (1 test) (io.github.supermonster003.idlefish6.plugin.rapidocr.ppocrv6.test)"
       },
       {
         "name": "git diff --check",
@@ -1439,14 +1439,14 @@
         "detail": ".json\n\n> Task :app:mergeProjectDexDebugAndroidTest\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 12s\n87 actionable tasks: 31 executed, 56 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-html-previewer-v1.1.1.apk",
+        "name": "device install idlefish6-plugin-html-previewer-v1.1.1.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.htmlpreviewer badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.htmlpreviewer badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (42 tests) (io.github.supermonster003.autojs6.plugin.htmlpreviewer.test)"
+        "detail": "OK (42 tests) (io.github.supermonster003.idlefish6.plugin.htmlpreviewer.test)"
       },
       {
         "name": "git diff --check",
@@ -1483,7 +1483,7 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Three-Ember-Player\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Three-Ember-Player\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
@@ -1491,14 +1491,14 @@
         "detail": "sk :app:mergeProjectDexDebugAndroidTest UP-TO-DATE\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 25s\n86 actionable tasks: 27 executed, 59 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-three-ember-player-v3.1.1.apk",
+        "name": "device install idlefish6-plugin-three-ember-player-v3.1.1.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.videoplayer badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.videoplayer badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (35 tests) (io.github.supermonster003.autojs6.plugin.videoplayer.test)"
+        "detail": "OK (35 tests) (io.github.supermonster003.idlefish6.plugin.videoplayer.test)"
       },
       {
         "name": "git diff --check",
@@ -1513,7 +1513,7 @@
       {
         "name": "check_repository",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Three-Ember-Player\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Three-Ember-Player\",\n  \"errors\": []\n}"
       }
     ],
     "committed": "fcfea36",
@@ -1545,12 +1545,12 @@
       {
         "name": "device install app-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.screencolorpicker badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.screencolorpicker badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (10 tests) (io.github.supermonster003.autojs6.plugin.screencolorpicker.test)"
+        "detail": "OK (10 tests) (io.github.supermonster003.idlefish6.plugin.screencolorpicker.test)"
       },
       {
         "name": "git diff --check",
@@ -1592,7 +1592,7 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Three-Stone-AI\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Three-Stone-AI\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
@@ -1600,14 +1600,14 @@
         "detail": "gningConfigVersions UP-TO-DATE\n> Task :app:packageDebugAndroidTest UP-TO-DATE\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest UP-TO-DATE\n\nBUILD SUCCESSFUL in 5s\n80 actionable tasks: 2 executed, 78 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-three-stone-ai-v1.1.3-universal.apk",
+        "name": "device install idlefish6-plugin-three-stone-ai-v1.1.3-universal.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.threestoneai badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.threestoneai badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (2 tests) (io.github.supermonster003.autojs6.plugin.threestoneai.test, -e notClass io.github.supermonster003.autojs6.plugin.threestoneai.LiteRtRealModelInferenceInstrumentationTest)"
+        "detail": "OK (2 tests) (io.github.supermonster003.idlefish6.plugin.threestoneai.test, -e notClass io.github.supermonster003.idlefish6.plugin.threestoneai.LiteRtRealModelInferenceInstrumentationTest)"
       },
       {
         "name": "git diff --check",
@@ -1622,7 +1622,7 @@
       {
         "name": "check_repository",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-Three-Stone-AI\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-Three-Stone-AI\",\n  \"errors\": []\n}"
       }
     ],
     "committed": "9666466",
@@ -1644,7 +1644,7 @@
       {
         "name": "readme stale SDK mentions",
         "ok": true,
-        "detail": "lang_ko.json:145: \"p_instruction_backend\": \"같은 APK를 AutoJs6 없이 오프라인 변환 앱으로 직접 실행할 수도 있습니다. 독립 편집기와 이 플러그인 항목은 공식 OpenCC {{ opencc_version ; lang_ru.json:145: \"p_instruction_backend\": \"Тот же APK можно запускать напрямую как автономное приложение преобразования без AutoJs6. Реда"
+        "detail": "lang_ko.json:145: \"p_instruction_backend\": \"같은 APK를 Idlefish6 없이 오프라인 변환 앱으로 직접 실행할 수도 있습니다. 독립 편집기와 이 플러그인 항목은 공식 OpenCC {{ opencc_version ; lang_ru.json:145: \"p_instruction_backend\": \"Тот же APK можно запускать напрямую как автономное приложение преобразования без Idlefish6. Реда"
       },
       {
         "name": "generate_markdown",
@@ -1664,12 +1664,12 @@
       {
         "name": "device install app-universal-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.opencc badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.opencc badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (6 tests) (io.github.supermonster003.autojs6.plugin.opencc.test, -e notClass io.github.supermonster003.autojs6.plugin.opencc.OpenccDocumentationScreenshotTest,io.github.supermonster003.autojs6.plugin.opencc.OpenccEntryResourceTest,io.github.supermonster003.autojs6.plugin.opencc.OpenccResourceRestartTest)"
+        "detail": "OK (6 tests) (io.github.supermonster003.idlefish6.plugin.opencc.test, -e notClass io.github.supermonster003.idlefish6.plugin.opencc.OpenccDocumentationScreenshotTest,io.github.supermonster003.idlefish6.plugin.opencc.OpenccEntryResourceTest,io.github.supermonster003.idlefish6.plugin.opencc.OpenccResourceRestartTest)"
       },
       {
         "name": "git diff --check",
@@ -1756,7 +1756,7 @@
       {
         "name": "check_repository --pending-commit",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-R8-Compiler\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-R8-Compiler\",\n  \"errors\": []\n}"
       },
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
@@ -1766,12 +1766,12 @@
       {
         "name": "device install app-debug.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.r8compiler badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.r8compiler badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (3 tests) (io.github.supermonster003.autojs6.plugin.r8compiler.test)"
+        "detail": "OK (3 tests) (io.github.supermonster003.idlefish6.plugin.r8compiler.test)"
       },
       {
         "name": "git diff --check",
@@ -1786,7 +1786,7 @@
       {
         "name": "check_repository",
         "ok": true,
-        "detail": "{\n  \"repository\": \"AutoJs6-Plugin-R8-Compiler\",\n  \"errors\": []\n}"
+        "detail": "{\n  \"repository\": \"Idlefish6-Plugin-R8-Compiler\",\n  \"errors\": []\n}"
       }
     ],
     "committed": "a2f4f75",
@@ -1813,17 +1813,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "======\n\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\AutoJs6-Plugin-Archive-Manager\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 11s\n93 actionable tasks: 23 executed, 70 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
+        "detail": "======\n\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\Idlefish6-Plugin-Archive-Manager\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 11s\n93 actionable tasks: 23 executed, 70 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-archive-manager-v2.22.3-arm64-v8a.apk",
+        "name": "device install idlefish6-plugin-archive-manager-v2.22.3-arm64-v8a.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.archivemanager badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.archivemanager badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "ert.failNotEquals(Assert.java:835)\n\tat org.junit.Assert.assertEquals(Assert.java:120)\n\tat org.junit.Assert.assertEquals(Assert.java:146)\n\tat org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:87)\n\t... 38 more\n\nFAILURES!!!\nTests run: 179,  Failures: 2\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.archivemanager.test)"
+        "detail": "ert.failNotEquals(Assert.java:835)\n\tat org.junit.Assert.assertEquals(Assert.java:120)\n\tat org.junit.Assert.assertEquals(Assert.java:146)\n\tat org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:87)\n\t... 38 more\n\nFAILURES!!!\nTests run: 179,  Failures: 2\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.archivemanager.test)"
       },
       {
         "name": "git diff --check",
@@ -1863,14 +1863,14 @@
         "detail": "sk :app:mergeProjectDexDebugAndroidTest UP-TO-DATE\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 18s\n78 actionable tasks: 26 executed, 52 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-mcp-server-v1.0.1.apk",
+        "name": "device install idlefish6-plugin-mcp-server-v1.0.1.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.mcp.server badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.mcp.server badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": false,
-        "detail": "server.McpServerIdleStopTest.await(McpServerIdleStopTest.kt:112)\n\tat io.github.supermonster003.autojs6.plugin.mcp.server.McpServerIdleStopTest.aListenerWithoutRequestsStopsItselfAfterTheConfiguredMinutes(McpServerIdleStopTest.kt:74)\n\nFAILURES!!!\nTests run: 35,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.autojs6.plugin.mcp.server.test)"
+        "detail": "server.McpServerIdleStopTest.await(McpServerIdleStopTest.kt:112)\n\tat io.github.supermonster003.idlefish6.plugin.mcp.server.McpServerIdleStopTest.aListenerWithoutRequestsStopsItselfAfterTheConfiguredMinutes(McpServerIdleStopTest.kt:74)\n\nFAILURES!!!\nTests run: 35,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1 (io.github.supermonster003.idlefish6.plugin.mcp.server.test)"
       },
       {
         "name": "git diff --check",
@@ -1902,17 +1902,17 @@
       {
         "name": "gradle assembleDebug testDebugUnitTest assembleDebugAndroidTest",
         "ok": true,
-        "detail": "=======\n\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\AutoJs6-Plugin-Archive-Manager\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 7s\n93 actionable tasks: 15 executed, 78 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
+        "detail": "=======\n\n\n> Task :app:verifyDebugNativePageAlignment\nNative page alignment verified (16384 bytes): D:\\idea-projects\\Idlefish6-Plugin-Archive-Manager\\app\\build\\reports\\native-alignment\\Debug.json\n\nBUILD SUCCESSFUL in 7s\n93 actionable tasks: 15 executed, 78 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-archive-manager-v2.22.3.apk",
+        "name": "device install idlefish6-plugin-archive-manager-v2.22.3.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.archivemanager badging target 37, installed target 37, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.archivemanager badging target 37, installed target 37, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (178 tests) (io.github.supermonster003.autojs6.plugin.archivemanager.test, -e notClass io.github.supermonster003.autojs6.plugin.archivemanager.ArchiveIntentPolicyInstrumentationTest#manageArchiveRejectsZipContainerAliases)"
+        "detail": "OK (178 tests) (io.github.supermonster003.idlefish6.plugin.archivemanager.test, -e notClass io.github.supermonster003.idlefish6.plugin.archivemanager.ArchiveIntentPolicyInstrumentationTest#manageArchiveRejectsZipContainerAliases)"
       },
       {
         "name": "git diff --check",
@@ -1957,14 +1957,14 @@
         "detail": "sk :app:mergeProjectDexDebugAndroidTest UP-TO-DATE\n> Task :app:packageDebugAndroidTest\n> Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebugAndroidTest\n\nBUILD SUCCESSFUL in 10s\n78 actionable tasks: 24 executed, 54 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html"
       },
       {
-        "name": "device install autojs6-plugin-mcp-server-v1.0.1.apk",
+        "name": "device install idlefish6-plugin-mcp-server-v1.0.1.apk",
         "ok": true,
-        "detail": "io.github.supermonster003.autojs6.plugin.mcp.server badging target 36, installed target 36, serial emulator-5600"
+        "detail": "io.github.supermonster003.idlefish6.plugin.mcp.server badging target 36, installed target 36, serial emulator-5600"
       },
       {
         "name": "device instrumentation",
         "ok": true,
-        "detail": "OK (34 tests) (io.github.supermonster003.autojs6.plugin.mcp.server.test, -e notClass io.github.supermonster003.autojs6.plugin.mcp.server.McpServerIdleStopTest#aListenerWithoutRequestsStopsItselfAfterTheConfiguredMinutes)"
+        "detail": "OK (34 tests) (io.github.supermonster003.idlefish6.plugin.mcp.server.test, -e notClass io.github.supermonster003.idlefish6.plugin.mcp.server.McpServerIdleStopTest#aListenerWithoutRequestsStopsItselfAfterTheConfiguredMinutes)"
       },
       {
         "name": "git diff --check",

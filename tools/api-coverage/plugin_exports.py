@@ -237,7 +237,7 @@ def resolve_root(host, config):
 
 
 def relative(host, path):
-    """Path relative to the host, a sibling checkout included (`../AutoJs6-Plugin-ImGui/...`), absolute on another drive."""
+    """Path relative to the host, a sibling checkout included (`../Idlefish6-Plugin-ImGui/...`), absolute on another drive."""
     try:
         return Path(os.path.relpath(Path(path).resolve(), Path(host).resolve())).as_posix()
     except ValueError:

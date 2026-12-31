@@ -18,8 +18,8 @@ The current machine-readable records are:
   10,135 bytes, SHA-256
   `2332dea508750806341fd45d1fc615357b6a75348ff1c14e845f518ea7748cc9`.
 - Accepted raw campaign ID: `4acd2687-e372-4f9f-8428-265a2c34dd86`.
-- Raw schema: `autojs.dex-compiler.r5-performance/v1`; evaluation schema:
-  `autojs.dex-compiler.r5-performance-evaluation/v1`.
+- Raw schema: `idlefish.dex-compiler.r5-performance/v1`; evaluation schema:
+  `idlefish.dex-compiler.r5-performance-evaluation/v1`.
 
 The original API 31 physical-device baseline and evaluation remain immutable at
 [the original raw baseline](./dex-compiler-r5-performance-baseline-2026-08-27.json)
@@ -137,14 +137,14 @@ visible Java environment rather than a host-side compilation step.
 
 | Artifact | Identity | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| AutoJs6 x86_64 benchmark host | `org.autojs.autojs6`, 6.8.0 build 5276 | 43,221,999 | `5051a55d1a9136032e20ba84d4584f75a2a1f4e5b1d267a4a936face3c6780ca` |
-| AutoJs6 instrumentation | `org.autojs.autojs6.test` | 1,711,930 | `fa6be30475620b50aadba51af0782e9a86142856f89f3db3e6490ae8c81b12f7` |
-| DEX Compiler non-debuggable Release | `io.github.supermonster003.autojs6.plugin.dexcompiler`, 1.0.0 build 4 | 6,638,094 | `3b9418227d90fccac495519f61552a78ef8ece5946602930a9100f7ba77981ad` |
+| Idlefish6 x86_64 benchmark host | `com.taobao.idlefish.y`, 6.8.0 build 5276 | 43,221,999 | `5051a55d1a9136032e20ba84d4584f75a2a1f4e5b1d267a4a936face3c6780ca` |
+| Idlefish6 instrumentation | `com.taobao.idlefish.y.test` | 1,711,930 | `fa6be30475620b50aadba51af0782e9a86142856f89f3db3e6490ae8c81b12f7` |
+| DEX Compiler non-debuggable Release | `io.github.supermonster003.idlefish6.plugin.dexcompiler`, 1.0.0 build 4 | 6,638,094 | `3b9418227d90fccac495519f61552a78ef8ece5946602930a9100f7ba77981ad` |
 
 All three APKs have the same V2 signer certificate SHA-256:
 `31a681fcfffb3e428420cae280ded89292b12a3b0f59e19b7a73e32a8ae4c213`.
 The host and instrumentation APKs were built from isolated worktree `C:\r5p`,
-so unrelated live TypeScript and Explorer changes in the primary AutoJs6
+so unrelated live TypeScript and Explorer changes in the primary Idlefish6
 checkout were not included.
 
 ## Fixed Corpus And Measurement Contract
@@ -167,7 +167,7 @@ completion or structural DEX parsing.
 
 The corrected contract is:
 
-- Routes: current AutoJs6 built-in compiler and the paired production plugin.
+- Routes: current Idlefish6 built-in compiler and the paired production plugin.
 - States: a fresh miss (`COLD`) and a proven pre-existing persistent-cache hit
   (`CACHE_HIT`).
 - Timing boundary: immediately before `runtime.loadJar` through class
@@ -306,8 +306,8 @@ The preferred physical device `QV710AF65F` disconnected during both
 bounded-parallelism attempts and is still absent from ADB. Run-owned recovery
 snapshots are therefore intentionally retained at:
 
-- `C:\Users\wu2du\AppData\Local\Temp\autojs-dex-r5-9531b61a-ded9-4e3a-8f4a-99ce9a04c062`;
-- `C:\Users\wu2du\AppData\Local\Temp\autojs-dex-r5-fce973f0-7a47-4e76-bcd3-f2db9a0a73d4`.
+- `C:\Users\wu2du\AppData\Local\Temp\idlefish-dex-r5-9531b61a-ded9-4e3a-8f4a-99ce9a04c062`;
+- `C:\Users\wu2du\AppData\Local\Temp\idlefish-dex-r5-fce973f0-7a47-4e76-bcd3-f2db9a0a73d4`.
 
 The device was manually restored after the first disconnect before the retry,
 but both snapshots are retained conservatively. When the serial reconnects, the
@@ -319,7 +319,7 @@ before either recovery directory is removed.
 ## Reproduction
 
 Build the paired host, instrumentation, and non-debuggable plugin Release APKs,
-then run from the AutoJs6 repository:
+then run from the Idlefish6 repository:
 
 ```powershell
 ./tools/dex/run-dex-compiler-r5-performance.ps1 `

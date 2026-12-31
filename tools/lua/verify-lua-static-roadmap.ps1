@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string] $RepositoryRoot = (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)),
-    [string] $PluginRoot = (Join-Path (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))) "AutoJs6-Plugin-Lua-Runtime"),
+    [string] $PluginRoot = (Join-Path (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))) "Idlefish6-Plugin-Lua-Runtime"),
     [switch] $RequireR3
 )
 
@@ -71,21 +71,21 @@ function Android-Attribute($Node, [string] $Name) {
     return $Node.GetAttribute($Name, "http://schemas.android.com/apk/res/android")
 }
 
-$root = Resolve-RequiredDirectory $RepositoryRoot "AutoJs6 repository"
+$root = Resolve-RequiredDirectory $RepositoryRoot "Idlefish6 repository"
 
 $requiredHostFiles = @(
     "docs/lua/ROADMAP.md",
     "docs/dev/lua-runtime-protocol-v1.md",
     "docs/dev/lua-runtime-conformance.md",
-    "plugin-api/lua-runtime-api/src/main/aidl/org/autojs/plugin/lua/runtime/api/ILuaRuntimeProvider.aidl",
-    "app/src/main/java/org/autojs/autojs/core/plugin/lua/LuaBoundedBinderCallLane.kt",
-    "app/src/main/java/org/autojs/autojs/engine/LuaPluginScriptEngine.kt",
-    "app/src/main/java/org/autojs/autojs/engine/LuaSourceSnapshot.kt",
-    "app/src/main/java/org/autojs/autojs/script/LuaScriptSource.kt",
-    "app/src/main/java/org/autojs/autojs/script/LuaFileSource.kt",
-    "app/src/test/java/org/autojs/autojs/core/plugin/lua/LuaServiceEnabledStateTest.kt",
-    "app/src/test/java/org/autojs/autojs/util/LuaRestartRoutingTest.kt",
-    "app/src/androidTest/java/org/autojs/autojs/core/plugin/lua/RawLuaRuntimeProviderClient.kt"
+    "plugin-api/lua-runtime-api/src/main/aidl/com/taobao/idlefish/y/plugin/lua/runtime/api/ILuaRuntimeProvider.aidl",
+    "app/src/main/java/com/taobao/idlefish/y/core/plugin/lua/LuaBoundedBinderCallLane.kt",
+    "app/src/main/java/com/taobao/idlefish/y/engine/LuaPluginScriptEngine.kt",
+    "app/src/main/java/com/taobao/idlefish/y/engine/LuaSourceSnapshot.kt",
+    "app/src/main/java/com/taobao/idlefish/y/script/LuaScriptSource.kt",
+    "app/src/main/java/com/taobao/idlefish/y/script/LuaFileSource.kt",
+    "app/src/test/java/com/taobao/idlefish/y/core/plugin/lua/LuaServiceEnabledStateTest.kt",
+    "app/src/test/java/com/taobao/idlefish/y/util/LuaRestartRoutingTest.kt",
+    "app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/lua/RawLuaRuntimeProviderClient.kt"
 )
 $requiredHostFiles | ForEach-Object { [void](Require-File $root $_) }
 
@@ -97,7 +97,7 @@ $appBuild = Read-RequiredText $root "app/build.gradle.kts"
 Require-Pattern $appBuild 'project\(":plugin-api:lua-runtime-api"\)' "App depends on lua-runtime-api"
 Require-Pattern $appBuild '(?s)buildFeatures\s*\{.*?aidl\s*=\s*true' "App AIDL generation is enabled"
 
-$androidTransport = Read-RequiredText $root "app/src/main/java/org/autojs/autojs/core/plugin/lua/AndroidLuaRuntimeProviderTransport.kt"
+$androidTransport = Read-RequiredText $root "app/src/main/java/com/taobao/idlefish/y/core/plugin/lua/AndroidLuaRuntimeProviderTransport.kt"
 Require-Pattern $androidTransport 'getComponentEnabledSetting' "Lua discovery reads component enabled overrides"
 Require-Pattern $androidTransport '(?s)queryServices\(Intent\(LuaPluginActions\.INFO\)\)\s*\.filter\(::isServiceEffectivelyEnabled\)' "Lua INFO discovery admits only effectively enabled services"
 Require-Pattern $androidTransport '(?s)queryServices\(runtimeIntent\)\s*\.filter\(::isServiceEffectivelyEnabled\)' "Lua runtime discovery admits only effectively enabled services"
@@ -119,11 +119,11 @@ Require-Pattern $faultRecoveryEvidence 'LuaRuntimeFaultRecoveryInstrumentationTe
 Require-Pattern $faultRecoveryEvidence 'LuaRuntimeFaultRecoveryInstrumentationTest#nativeWedgeIsKilledByWatchdogAndRecoversInANewProcess' "R3 fault report pins the wedge selector"
 Require-Pattern $faultRecoveryEvidence 'e8ed2bdc4d72d06314354aefb1e1a5f36b8343d5' "R3 fault report pins the canonical sibling revision"
 
-$restartRouting = Read-RequiredText $root "app/src/main/java/org/autojs/autojs/util/IntentUtils.kt"
+$restartRouting = Read-RequiredText $root "app/src/main/java/com/taobao/idlefish/y/util/IntentUtils.kt"
 Require-Pattern $restartRouting 'resolveRestartScriptFile' "Restart recovery uses one source resolver"
 Require-Pattern $restartRouting 'LuaScriptSource\.isLuaFileName\(script\)' "Restart recovery preserves Lua extensions"
 
-$fileUtils = Read-RequiredText $root "app/src/main/java/org/autojs/autojs/util/FileUtils.kt"
+$fileUtils = Read-RequiredText $root "app/src/main/java/com/taobao/idlefish/y/util/FileUtils.kt"
 Require-Pattern $fileUtils 'val LUA = TypeData\(IconData\("L"\), TYPE\.IDENTITY_EXECUTABLE or TYPE\.IDENTITY_TEXT_EDITABLE\)' ".lua has an executable and editable identity after the R1 proxy gate"
 Require-Pattern $fileUtils 'LUA\("lua",\s*TypeDataHolder\.LUA\)' ".lua uses the gated Lua executable identity"
 
@@ -133,7 +133,7 @@ if ($null -ne $appManifestPath) {
     if ($null -ne $appManifest) {
         $namespace = [System.Xml.XmlNamespaceManager]::new($appManifest.NameTable)
         $namespace.AddNamespace("android", "http://schemas.android.com/apk/res/android")
-        foreach ($action in @("org.autojs.plugin.INFO", "org.autojs.plugin.lua.RUNTIME")) {
+        foreach ($action in @("com.taobao.idlefish.y.plugin.INFO", "com.taobao.idlefish.y.plugin.lua.RUNTIME")) {
             $escaped = $action.Replace("'", "&apos;")
             $node = $appManifest.SelectSingleNode("/manifest/queries/intent/action[@android:name='$escaped']", $namespace)
             if ($null -eq $node) {
@@ -149,12 +149,12 @@ $fixtureFiles = @(
     "test-apps/lua-runtime-conformance/build.gradle.kts",
     "test-apps/lua-runtime-conformance/README.md",
     "test-apps/lua-runtime-conformance/src/main/AndroidManifest.xml",
-    "test-apps/lua-runtime-conformance/src/main/aidl/org/autojs/plugin/lua/runtime/fake/control/IFakeLuaConformanceControl.aidl",
-    "test-apps/lua-runtime-conformance/src/main/java/org/autojs/plugin/lua/runtime/fake/FakeLuaConformanceState.kt",
-    "test-apps/lua-runtime-conformance/src/main/java/org/autojs/plugin/lua/runtime/fake/FakeLuaRuntimeScenario.kt",
-    "test-apps/lua-runtime-conformance/src/main/java/org/autojs/plugin/lua/runtime/fake/service/FakeLuaConformanceControlService.kt",
-    "test-apps/lua-runtime-conformance/src/main/java/org/autojs/plugin/lua/runtime/fake/service/FakeLuaPluginInfoService.kt",
-    "test-apps/lua-runtime-conformance/src/main/java/org/autojs/plugin/lua/runtime/fake/service/FakeLuaRuntimeService.kt"
+    "test-apps/lua-runtime-conformance/src/main/aidl/com/taobao/idlefish/y/plugin/lua/runtime/fake/control/IFakeLuaConformanceControl.aidl",
+    "test-apps/lua-runtime-conformance/src/main/java/com/taobao/idlefish/y/plugin/lua/runtime/fake/FakeLuaConformanceState.kt",
+    "test-apps/lua-runtime-conformance/src/main/java/com/taobao/idlefish/y/plugin/lua/runtime/fake/FakeLuaRuntimeScenario.kt",
+    "test-apps/lua-runtime-conformance/src/main/java/com/taobao/idlefish/y/plugin/lua/runtime/fake/service/FakeLuaConformanceControlService.kt",
+    "test-apps/lua-runtime-conformance/src/main/java/com/taobao/idlefish/y/plugin/lua/runtime/fake/service/FakeLuaPluginInfoService.kt",
+    "test-apps/lua-runtime-conformance/src/main/java/com/taobao/idlefish/y/plugin/lua/runtime/fake/service/FakeLuaRuntimeService.kt"
 )
 $fixtureFiles | ForEach-Object { [void](Require-File $root $_) }
 
@@ -188,24 +188,24 @@ if (Test-Path -LiteralPath $fixtureManifestPath -PathType Leaf) {
             if ((Android-Attribute $service "exported") -ne "true") {
                 Add-Failure "$name is not explicitly exported"
             }
-            if ((Android-Attribute $service "permission") -ne "org.autojs.permission.PLUGIN") {
+            if ((Android-Attribute $service "permission") -ne "com.taobao.idlefish.y.permission.PLUGIN") {
                 Add-Failure "$name is not protected by the plugin permission"
             }
         }
 
         $infoServices = @($services | Where-Object {
             @($_.SelectNodes("intent-filter/action")) | Where-Object {
-                (Android-Attribute $_ "name") -eq "org.autojs.plugin.INFO"
+                (Android-Attribute $_ "name") -eq "com.taobao.idlefish.y.plugin.INFO"
             }
         })
         $runtimeServices = @($services | Where-Object {
             @($_.SelectNodes("intent-filter/action")) | Where-Object {
-                (Android-Attribute $_ "name") -eq "org.autojs.plugin.lua.RUNTIME"
+                (Android-Attribute $_ "name") -eq "com.taobao.idlefish.y.plugin.lua.RUNTIME"
             }
         })
         $controlServices = @($services | Where-Object {
             @($_.SelectNodes("intent-filter/action")) | Where-Object {
-                (Android-Attribute $_ "name") -eq "org.autojs.plugin.lua.runtime.fake.CONTROL"
+                (Android-Attribute $_ "name") -eq "com.taobao.idlefish.y.plugin.lua.runtime.fake.CONTROL"
             }
         })
         if ($infoServices.Count -eq 2 -and $runtimeServices.Count -eq 14 -and $controlServices.Count -eq 1) {
@@ -256,7 +256,7 @@ if (Test-Path -LiteralPath $fixtureManifestPath -PathType Leaf) {
         )
         $scenarioValues = @($services | ForEach-Object {
             @($_.SelectNodes("meta-data")) | Where-Object {
-                (Android-Attribute $_ "name") -eq "org.autojs.plugin.lua.runtime.fake.SCENARIO"
+                (Android-Attribute $_ "name") -eq "com.taobao.idlefish.y.plugin.lua.runtime.fake.SCENARIO"
             } | ForEach-Object { Android-Attribute $_ "value" }
         } | Sort-Object -Unique)
         $missingScenarios = @($expectedScenarios | Where-Object { $_ -notin $scenarioValues })
@@ -270,7 +270,7 @@ if (Test-Path -LiteralPath $fixtureManifestPath -PathType Leaf) {
         $metadataIsUnique = $runtimeServices.Count -eq 14
         foreach ($service in $runtimeServices) {
             $scenarioNodes = @($service.SelectNodes("meta-data") | Where-Object {
-                (Android-Attribute $_ "name") -eq "org.autojs.plugin.lua.runtime.fake.SCENARIO"
+                (Android-Attribute $_ "name") -eq "com.taobao.idlefish.y.plugin.lua.runtime.fake.SCENARIO"
             })
             if ($scenarioNodes.Count -ne 1) {
                 $metadataIsUnique = $false
@@ -283,10 +283,10 @@ if (Test-Path -LiteralPath $fixtureManifestPath -PathType Leaf) {
         }
 
         $scenarioSource = Get-Content -Raw -LiteralPath (
-            Join-Path $root "test-apps/lua-runtime-conformance/src/main/java/org/autojs/plugin/lua/runtime/fake/FakeLuaRuntimeScenario.kt"
+            Join-Path $root "test-apps/lua-runtime-conformance/src/main/java/com/taobao/idlefish/y/plugin/lua/runtime/fake/FakeLuaRuntimeScenario.kt"
         )
         $selectorSource = Get-Content -Raw -LiteralPath (
-            Join-Path $root "test-apps/lua-runtime-conformance/src/main/java/org/autojs/plugin/lua/runtime/fake/service/FakeLuaConformanceControlService.kt"
+            Join-Path $root "test-apps/lua-runtime-conformance/src/main/java/com/taobao/idlefish/y/plugin/lua/runtime/fake/service/FakeLuaConformanceControlService.kt"
         )
         $enumNames = @([regex]::Matches(
             $scenarioSource,
@@ -304,13 +304,13 @@ if (Test-Path -LiteralPath $fixtureManifestPath -PathType Leaf) {
     }
 }
 
-$fixtureControl = Read-RequiredText $root "test-apps/lua-runtime-conformance/src/main/aidl/org/autojs/plugin/lua/runtime/fake/control/IFakeLuaConformanceControl.aidl"
-$hostControlPath = "app/src/androidTest/aidl/org/autojs/plugin/lua/runtime/fake/control/IFakeLuaConformanceControl.aidl"
+$fixtureControl = Read-RequiredText $root "test-apps/lua-runtime-conformance/src/main/aidl/com/taobao/idlefish/y/plugin/lua/runtime/fake/control/IFakeLuaConformanceControl.aidl"
+$hostControlPath = "app/src/androidTest/aidl/com/taobao/idlefish/y/plugin/lua/runtime/fake/control/IFakeLuaConformanceControl.aidl"
 $hostControl = Read-RequiredText $root $hostControlPath
-$hostControlClient = Read-RequiredText $root "app/src/androidTest/java/org/autojs/autojs/core/plugin/lua/FakeLuaConformanceControlClient.kt"
-$hostConformance = Read-RequiredText $root "app/src/androidTest/java/org/autojs/autojs/core/plugin/lua/LuaRuntimeAndroidConformanceTest.kt"
+$hostControlClient = Read-RequiredText $root "app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/lua/FakeLuaConformanceControlClient.kt"
+$hostConformance = Read-RequiredText $root "app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/lua/LuaRuntimeAndroidConformanceTest.kt"
 $rawSourceClient = Get-Content -Raw -LiteralPath (
-    Join-Path $root "app/src/androidTest/java/org/autojs/autojs/core/plugin/lua/RawLuaRuntimeProviderClient.kt"
+    Join-Path $root "app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/lua/RawLuaRuntimeProviderClient.kt"
 )
 foreach ($method in @(
     "reset",
@@ -331,8 +331,8 @@ if ($fixtureControl -ceq $hostControl) {
     Add-Failure "Fixture and host control AIDL files differ"
 }
 Require-Pattern $hostControlClient 'Intent\(\)\.setComponent\(CONTROL_COMPONENT\)' "Host binds the fixture control by exact component"
-Require-Pattern $hostConformance 'autojs\.luaRuntime\.conformance\.enabled' "Android conformance is opt-in"
-Require-Pattern $hostConformance 'autojs\.luaRuntime\.conformance\.freshProcess' "Hostile Android cases require fresh-process admission"
+Require-Pattern $hostConformance 'idlefish\.luaRuntime\.conformance\.enabled' "Android conformance is opt-in"
+Require-Pattern $hostConformance 'idlefish\.luaRuntime\.conformance\.freshProcess' "Hostile Android cases require fresh-process admission"
 if ($hostConformance -match 'executeShellCommand|UiAutomation|killProcess|forceStopPackage') {
     Add-Failure "Lua Android conformance must not mutate or kill the fixture through shell/process control"
 } else {
@@ -340,7 +340,7 @@ if ($hostConformance -match 'executeShellCommand|UiAutomation|killProcess|forceS
 }
 
 $fixtureRuntime = Get-Content -Raw -LiteralPath (
-    Join-Path $root "test-apps/lua-runtime-conformance/src/main/java/org/autojs/plugin/lua/runtime/fake/service/FakeLuaRuntimeService.kt"
+    Join-Path $root "test-apps/lua-runtime-conformance/src/main/java/com/taobao/idlefish/y/plugin/lua/runtime/fake/service/FakeLuaRuntimeService.kt"
 )
 $androidTestCount = [regex]::Matches($hostConformance, '(?m)^\s*@Test\s*$').Count
 $rawSourceTestMethods = @(
@@ -371,7 +371,7 @@ if ($androidTestCount -eq 19 -and $rawSourceTestsPresent -and $rawSourceClientIs
 }
 
 $fixtureState = Get-Content -Raw -LiteralPath (
-    Join-Path $root "test-apps/lua-runtime-conformance/src/main/java/org/autojs/plugin/lua/runtime/fake/FakeLuaConformanceState.kt"
+    Join-Path $root "test-apps/lua-runtime-conformance/src/main/java/com/taobao/idlefish/y/plugin/lua/runtime/fake/FakeLuaConformanceState.kt"
 )
 $counterConstants = @(
     "PLUGIN_INFO_CALLS", "PLUGIN_INFO_EXITS", "RUNTIME_INFO_CALLS", "RUNTIME_INFO_EXITS",
@@ -439,42 +439,42 @@ if (Test-Path -LiteralPath $PluginRoot -PathType Container) {
         "app/build.gradle.kts",
         "app/src/main/AndroidManifest.xml",
         "app/src/debug/AndroidManifest.xml",
-        "app/src/debug/java/io/github/supermonster003/autojs6/plugin/lua/runtime/debug/LuaRuntimeFaultService.kt",
-        "app/src/debug/java/io/github/supermonster003/autojs6/plugin/lua/runtime/debug/NativeLuaFaults.kt",
-        "app/src/androidTest/java/io/github/supermonster003/autojs6/plugin/lua/runtime/LuaRuntimeFaultRecoveryInstrumentationTest.kt",
+        "app/src/debug/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/debug/LuaRuntimeFaultService.kt",
+        "app/src/debug/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/debug/NativeLuaFaults.kt",
+        "app/src/androidTest/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/LuaRuntimeFaultRecoveryInstrumentationTest.kt",
         "app/src/main/cpp/vendor/vendor-lock.json",
         "app/src/main/cpp/lua_runtime_jni.cpp",
         "docs/native-execution-core.md",
-        "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/NativeLuaRuntime.kt",
-        "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaCallbackDeliveryGate.kt",
-        "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaExecutionRunner.kt",
-        "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaExecutionSessionController.kt",
-        "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaSerialExecutionWorker.kt",
-        "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaSourceVerifier.kt",
-        "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/RetainedExecutionGate.kt",
-        "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/SingleActiveExecutionGate.kt",
-        "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/service/LuaRuntimeExecutionManager.kt",
-        "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/service/LuaRuntimeService.kt",
-        "app/src/test/java/io/github/supermonster003/autojs6/plugin/lua/runtime/NativeLuaRuntimeBoundaryTest.kt",
-        "app/src/test/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaCallbackDeliveryGateTest.kt",
-        "app/src/test/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaExecutionSessionControllerTest.kt",
-        "app/src/test/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaSourceVerifierTest.kt",
+        "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/NativeLuaRuntime.kt",
+        "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaCallbackDeliveryGate.kt",
+        "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaExecutionRunner.kt",
+        "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaExecutionSessionController.kt",
+        "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaSerialExecutionWorker.kt",
+        "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaSourceVerifier.kt",
+        "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/RetainedExecutionGate.kt",
+        "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/SingleActiveExecutionGate.kt",
+        "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/service/LuaRuntimeExecutionManager.kt",
+        "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/service/LuaRuntimeService.kt",
+        "app/src/test/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/NativeLuaRuntimeBoundaryTest.kt",
+        "app/src/test/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaCallbackDeliveryGateTest.kt",
+        "app/src/test/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaExecutionSessionControllerTest.kt",
+        "app/src/test/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaSourceVerifierTest.kt",
         "tools/verify_repository.py",
         "tools/verify_fault_harness_artifacts.ps1"
     )) {
         [void](Require-File $resolvedPlugin $file)
     }
     $pluginProperties = Read-RequiredText $resolvedPlugin "gradle.properties"
-    Require-Pattern $pluginProperties '(?m)^autojs\.lua\.native\.enabled=false\s*$' "R3 native build remains default-off"
-    Require-Pattern $pluginProperties '(?m)^autojs\.lua\.provider\.enabled=false\s*$' "R3 provider discovery remains default-off"
-    Require-Pattern $pluginProperties '(?m)^autojs\.lua\.faultHarness\.enabled=false\s*$' "R3 fault harness remains default-off"
+    Require-Pattern $pluginProperties '(?m)^idlefish\.lua\.native\.enabled=false\s*$' "R3 native build remains default-off"
+    Require-Pattern $pluginProperties '(?m)^idlefish\.lua\.provider\.enabled=false\s*$' "R3 provider discovery remains default-off"
+    Require-Pattern $pluginProperties '(?m)^idlefish\.lua\.faultHarness\.enabled=false\s*$' "R3 fault harness remains default-off"
 
     $pluginBuild = Read-RequiredText $resolvedPlugin "app/build.gradle.kts"
     Require-Pattern $pluginBuild 'luaProviderEnabled\.get\(\)\s*&&\s*!luaNativeEnabled\.get\(\)' "R3 rejects provider enablement without native enablement"
     Require-Pattern $pluginBuild 'luaFaultHarnessEnabled\.get\(\)\s*&&\s*\(!luaNativeEnabled\.get\(\)\s*\|\|\s*luaProviderEnabled\.get\(\)\)' "R3 admits the fault harness only with native=true and provider=false"
     Require-Pattern $pluginBuild 'resValue\("bool",\s*"lua_runtime_provider_enabled",\s*luaProviderEnabled\.get\(\)\.toString\(\)\)' "R3 manifest enablement is generated from the provider gate"
     Require-Pattern $pluginBuild 'buildConfigField\("boolean",\s*"LUA_FAULT_HARNESS_ENABLED",\s*"false"\)' "R3 release BuildConfig hard-disables the fault harness"
-    Require-Pattern $pluginBuild 'arguments\s*\+=\s*"-DAUTOJS_LUA_DEBUG_FAULT_HARNESS=OFF"' "R3 release native build hard-excludes fault JNI"
+    Require-Pattern $pluginBuild 'arguments\s*\+=\s*"-DIDLEFISH_LUA_DEBUG_FAULT_HARNESS=OFF"' "R3 release native build hard-excludes fault JNI"
     Require-Pattern $pluginBuild 'testInstrumentationRunner\s*=\s*"androidx\.test\.runner\.AndroidJUnitRunner"' "R3 declares the native Android test runner"
 
     $pluginManifestPath = Join-Path $resolvedPlugin "app/src/main/AndroidManifest.xml"
@@ -494,7 +494,7 @@ if (Test-Path -LiteralPath $PluginRoot -PathType Container) {
             if ((Android-Attribute $service "process") -ne ":lua_runtime") {
                 Add-Failure "$name is not isolated in the R3 :lua_runtime process"
             }
-            if ((Android-Attribute $service "permission") -ne "org.autojs.permission.PLUGIN") {
+            if ((Android-Attribute $service "permission") -ne "com.taobao.idlefish.y.permission.PLUGIN") {
                 Add-Failure "$name is not protected by the plugin permission"
             }
         }
@@ -521,30 +521,30 @@ if (Test-Path -LiteralPath $PluginRoot -PathType Container) {
         }
     }
 
-    $runtimeService = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/service/LuaRuntimeService.kt"
+    $runtimeService = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/service/LuaRuntimeService.kt"
     Require-Pattern $runtimeService 'override\s+fun\s+onBind\(intent:\s*Intent\?\):\s*IBinder\s*=\s*binder' "R3 runtime accepts actionless explicit binding"
     Require-Pattern $runtimeService 'NativeLuaRuntime\.requireReady\(\)' "R3 runtime rechecks the native/provider gate inside Binder entrypoints"
     Require-Pattern $runtimeService 'runner\s*=\s*selectLuaExecutionRunner\(BuildConfig\.LUA_NATIVE_ENABLED\)' "R3 service selects native execution only through the native build gate"
 
-    $executionWorker = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaSerialExecutionWorker.kt"
+    $executionWorker = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaSerialExecutionWorker.kt"
     Require-Pattern $executionWorker 'ThreadPoolExecutor\(\s*1,\s*1,' "R3 execution worker has exactly one thread"
     Require-Pattern $executionWorker 'SynchronousQueue\(\)' "R3 execution worker has no backlog"
     Require-Pattern $executionWorker '(?s)^(?!.*prestartCoreThread).*executor\.execute\(task\)' "R3 first task starts the zero-backlog worker without a prestart race"
 
-    $sourceVerifier = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaSourceVerifier.kt"
+    $sourceVerifier = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaSourceVerifier.kt"
     Require-Pattern $sourceVerifier 'sourceLengthBytes' "R3 source verifier consumes the declared byte length"
     Require-Pattern $sourceVerifier 'input\.read\(\)\s*!=\s*-1' "R3 source verifier rejects trailing bytes"
     Require-Pattern $sourceVerifier 'LuaSha256\.digest\(source\)\s*!=\s*request\.sourceSha256' "R3 source verifier checks SHA-256"
     Require-Pattern $sourceVerifier 'CodingErrorAction\.REPORT' "R3 source verifier requires strict UTF-8"
 
-    $executionManager = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/service/LuaRuntimeExecutionManager.kt"
+    $executionManager = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/service/LuaRuntimeExecutionManager.kt"
     Require-Pattern $executionManager 'private\s+object\s+ProcessExecutionResources' "R3 process owns one shared execution admission boundary"
     Require-Pattern $executionManager 'SingleActiveExecutionGate<Any>\(\)' "R3 process admits one active execution"
     Require-Pattern $executionManager 'RetainedExecutionGate\(MAX_RETAINED_SESSIONS\)' "R3 process bounds retained sessions"
     Require-Pattern $executionManager 'MAX_RETAINED_SESSIONS\s*=\s*2\b' "R3 retained-session ceiling is two"
     Require-Pattern $executionManager 'minOf\(request\.timeoutMillis,\s*MAX_START_LEASE_MILLIS\)' "R3 unstarted sessions have a bounded lease"
 
-    $sessionController = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaExecutionSessionController.kt"
+    $sessionController = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaExecutionSessionController.kt"
     Require-Pattern $sessionController 'cleanupStarted\.compareAndSet\(false,\s*true\)' "R3 session cleanup has one owner"
     Require-Pattern $sessionController 'runnerTimeoutMillis\s*=\s*remainingTimeoutMillis\(\)' "R3 runner receives only its remaining deadline"
     Require-Pattern $sessionController 'LuaRuntimeContract\.MAX_OUTSTANDING_OUTPUT_CREDITS' "R3 output-credit accounting is bounded"
@@ -556,23 +556,23 @@ if (Test-Path -LiteralPath $PluginRoot -PathType Container) {
         Add-Pass "R3 session holds no callback monitor across Binder"
     }
 
-    $callbackGate = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaCallbackDeliveryGate.kt"
+    $callbackGate = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaCallbackDeliveryGate.kt"
     Require-Pattern $callbackGate 'AtomicReference\(State\.OPEN\)' "R3 callback delivery is atomically claimed"
     Require-Pattern $callbackGate 'State\.CLOSE_PENDING' "R3 callback close waits for the in-flight delivery owner"
 
-    $executionWatchdog = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/execution/LuaExecutionWatchdog.kt"
+    $executionWatchdog = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/execution/LuaExecutionWatchdog.kt"
     Require-Pattern $executionWatchdog 'execution\.token\s*!==\s*token' "R3 watchdog actions are bound to the active execution token"
     Require-Pattern $executionWatchdog '(?s)immediateTermination\s*=\s*when\s*\{.*?poisonIfOwned\(execution\).*?return@synchronized\s+false' "R3 watchdog rejects dispatch when its deadline or stop grace already expired"
 
-    $processWatchdog = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/autojs6/plugin/lua/runtime/service/LuaRuntimeProcessWatchdog.kt"
+    $processWatchdog = Read-RequiredText $resolvedPlugin "app/src/main/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/service/LuaRuntimeProcessWatchdog.kt"
     Require-Pattern $processWatchdog '(?s)Process\.killProcess\(pid\).*?Runtime\.getRuntime\(\)\.halt' "R3 process watchdog has kill and fail-stop fallback paths"
 
-    $nativeAndroidTest = Read-RequiredText $resolvedPlugin "app/src/androidTest/java/io/github/supermonster003/autojs6/plugin/lua/runtime/NativeLuaRuntimeInstrumentationTest.kt"
+    $nativeAndroidTest = Read-RequiredText $resolvedPlugin "app/src/androidTest/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/NativeLuaRuntimeInstrumentationTest.kt"
     Require-Pattern $nativeAndroidTest '(?s)\A(?!.*bindService\().*assertTrue\(BuildConfig\.LUA_NATIVE_ENABLED\).*assertFalse\(BuildConfig\.LUA_PROVIDER_ENABLED\)' "R3 native Android gate keeps the provider disabled and never binds it"
     Require-Pattern $nativeAndroidTest 'fun\s+infiniteLoopIsCancelledByHook\(\)' "R3 native Android gate exercises hook cancellation"
     Require-Pattern $nativeAndroidTest 'fun\s+allocatorLimitFailsClosedAndTheProcessRemainsReusable\(\)' "R3 native Android gate exercises allocator failure and same-process reuse"
 
-    $faultService = Read-RequiredText $resolvedPlugin "app/src/debug/java/io/github/supermonster003/autojs6/plugin/lua/runtime/debug/LuaRuntimeFaultService.kt"
+    $faultService = Read-RequiredText $resolvedPlugin "app/src/debug/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/debug/LuaRuntimeFaultService.kt"
     Require-Pattern $faultService 'BuildConfig\.DEBUG\s*&&\s*BuildConfig\.LUA_FAULT_HARNESS_ENABLED' "R3 fault service rechecks its debug opt-in"
     Require-Pattern $faultService 'BuildConfig\.LUA_NATIVE_ENABLED\s*&&\s*!BuildConfig\.LUA_PROVIDER_ENABLED' "R3 fault service keeps production discovery disabled"
     Require-Pattern $faultService 'LuaRuntimeExecutionManager\(' "R3 fault service uses the production execution manager"
@@ -580,7 +580,7 @@ if (Test-Path -LiteralPath $PluginRoot -PathType Container) {
     Require-Pattern $faultService 'executionManager\.create\(' "R3 fault provider uses the production session creation path"
     Require-Pattern $faultService 'NativeLuaExecutionRunner\.execute\(request\)' "R3 fault runner recovers through the real native adapter"
 
-    $faultAndroidTest = Read-RequiredText $resolvedPlugin "app/src/androidTest/java/io/github/supermonster003/autojs6/plugin/lua/runtime/LuaRuntimeFaultRecoveryInstrumentationTest.kt"
+    $faultAndroidTest = Read-RequiredText $resolvedPlugin "app/src/androidTest/java/io/github/supermonster003/idlefish6/plugin/lua/runtime/LuaRuntimeFaultRecoveryInstrumentationTest.kt"
     Require-Pattern $faultAndroidTest 'ParcelFileDescriptor\.open\(snapshot,\s*ParcelFileDescriptor\.MODE_READ_ONLY\)' "R3 fault client sends a read-only source PFD"
     Require-Pattern $faultAndroidTest 'provider\.createExecution\(' "R3 fault client creates a session through remote AIDL"
     Require-Pattern $faultAndroidTest 'session\.start\(\)' "R3 fault client explicitly starts the remote session"

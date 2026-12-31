@@ -4,7 +4,7 @@
 
 ## 结论
 
-- `log4j:log4j:1.2.17` (5 个已知 CVE) 与 `de.mindpipe.android:android-logging-log4j:1.0.3` 已从宿主删除, 由新增包 `app/src/main/java/org/autojs/autojs/core/console/log/` 提供同等能力.
+- `log4j:log4j:1.2.17` (5 个已知 CVE) 与 `de.mindpipe.android:android-logging-log4j:1.0.3` 已从宿主删除, 由新增包 `app/src/main/java/com/taobao/idlefish/y/core/console/log/` 提供同等能力.
 - 脚本可见行为不变: `console.setGlobalLogConfig` 全部文档化选项 (file / maxFileSize / maxBackupSize / rootLevel / filePattern / immediateFlush / resetConfiguration), `console.resetGlobalLogConfig`, 以及 `global.md` 列出的三个全局代理类 `LogConfigurator` / `Level` / `LogManager` (D17: 同名, 自有实现, 覆盖文档化用法).
 - universal APK 33,312,764 -> 33,136,742 字节 (-176,022 字节 = -0.17 MiB, 对基线 -8,009,313 字节 = -7.64 MiB, -19.5%), DEX 定义方法 310,704 -> 308,453, `org.apache.log4j` 归属 0.23 MiB -> 0.
 - 证据等级 E3: JVM 单测 + AVD API 24 + Sony G8441 API 28 + Redmi 22120RN86C API 33 脚本冒烟.
@@ -25,7 +25,7 @@
 
 ### 改接
 
-- `core/console/GlobalConsole.kt` 与兼容层 `com/stardust/autojs/core/console/GlobalConsole.java`: `Logger.getLogger(GlobalConsole::class.java)` 改为自有 `Logger`, `toLog4jLevel` 改名 `toLogLevel` (Android `Log` 级别 -> `Level` 映射不变: VERBOSE / DEBUG -> DEBUG, INFO, WARN, ERROR, ASSERT -> FATAL).
+- `core/console/GlobalConsole.kt` 与兼容层 `com/stardust/idlefish/core/console/GlobalConsole.java`: `Logger.getLogger(GlobalConsole::class.java)` 改为自有 `Logger`, `toLog4jLevel` 改名 `toLogLevel` (Android `Log` 级别 -> `Level` 映射不变: VERBOSE / DEBUG -> DEBUG, INFO, WARN, ERROR, ASSERT -> FATAL).
 - `runtime/api/augment/console/Console.kt`: `setGlobalLogConfig` 改用自有 `LogConfigurator`, `rootLevel` 由反射 `Level` 字段改为 `Level.valueOf(大写名称)`, 未知级别报错而非 `NoSuchFieldException`; 默认 `file` `android-log4j.log` (相对脚本目录), 默认 `filePattern` `%m%n`, 512 KiB / 5 备份不变. `resetGlobalLogConfig` 改调自有 `LogManager.getLoggerRepository().resetConfiguration()`.
 - `runtime/api/augment/global/Classes.kt`: `LogConfigurator` / `Level` / `LogManager` 三个代理指向自有类.
 - `app/build.gradle.kts`: 删除 `implementation(libs.log4j)` / `implementation(libs.android.logging.log4j)` 与 2024-08-14 的 CVE FIXME 注释块; `gradle/libs.versions.toml`: 删除 `log4j` / `android-logging-log4j` 版本与库条目.
@@ -37,9 +37,9 @@
 
 ## 验证
 
-### JVM 单测 (`app/src/test/java/org/autojs/autojs/core/console/log/`, 23 项)
+### JVM 单测 (`app/src/test/java/com/taobao/idlefish/y/core/console/log/`, 23 项)
 
-- `PatternLayoutTest` (7): 默认 `%m%n`; 旧默认文件格式逐字符匹配 `1970-01-01 01:02:03,456 - [INFO::org.autojs...GlobalConsole::org.autojs...GlobalConsole] - hello`; `%d` 具名 / 自定义 / 非法回落; `%p` `%t` `%r`; `%c{n}` / `%C{n}` 精度; 宽度修饰; `%%` / 未知转换符 / 孤立 `%` / `%F` `%L` `%X{}` `%x`.
+- `PatternLayoutTest` (7): 默认 `%m%n`; 旧默认文件格式逐字符匹配 `1970-01-01 01:02:03,456 - [INFO::com.taobao.idlefish.y...GlobalConsole::com.taobao.idlefish.y...GlobalConsole] - hello`; `%d` 具名 / 自定义 / 非法回落; `%p` `%t` `%r`; `%c{n}` / `%C{n}` 精度; 宽度修饰; `%%` / 未知转换符 / 孤立 `%` / `%F` `%L` `%X{}` `%x`.
 - `RollingFileAppenderTest` (6): 追加与建目录; 20 字节阈值 6 行 -> `file` 空, `file.1` = 5-6 行, `file.2` = 3-4 行, 无 `file.3`; 现有字节 + UTF-8 中文计数触发分卷; `maxBackupIndex` 0 清空; `immediateFlush=false` 缓冲到 `flush` / `close`; 关闭后丢弃.
 - `LogConfiguratorTest` (10): 默认值同 android-logging-log4j; 根级别过滤 + `%c{1}`; console 风格配置 (`%m%n`, 12 字节阈值, 1 备份, `Level.valueOf("ALL")`) 分卷; `OFF` 全静默; `resetConfiguration` 关闭 appender / 恢复根级别 / 清日志器级别; `resetConfiguration=false` 叠加 appender; 日志器级别覆盖根级别 (`setLevel` 需在 `configure()` 之后, 同 log4j); `useFileAppender=false`; `Level` 查找与序; 日志器按名缓存.
 - `:app:testAppDebugUnitTest` 全量: 2880 项, 0 失败, 5 跳过 (P6.1 时 2857 + 本次 23).
@@ -66,5 +66,5 @@
 
 ## 后续
 
-- P7.2: 文档 `console.md` 的 `filePattern` 默认值写为 `'%d - [%p::%c::%C] - %m%n'` 而 `console.setGlobalLogConfig` 实际默认为 `%m%n` (历史即如此), PatternLayout 链接可改为指向本实现支持的子集; `global.md` "OkHttp 和 Log4j 类代理" 一节的三个代理改为自有实现说明; d.ts `aj6-int-init.d.ts` 的 `Level` / `LogConfigurator` / `LogManager` 基类与 `aj6-int-console.d.ts` 示例改为 `org.autojs.autojs.core.console.log.*`.
+- P7.2: 文档 `console.md` 的 `filePattern` 默认值写为 `'%d - [%p::%c::%C] - %m%n'` 而 `console.setGlobalLogConfig` 实际默认为 `%m%n` (历史即如此), PatternLayout 链接可改为指向本实现支持的子集; `global.md` "OkHttp 和 Log4j 类代理" 一节的三个代理改为自有实现说明; d.ts `aj6-int-init.d.ts` 的 `Level` / `LogConfigurator` / `LogManager` 基类与 `aj6-int-console.d.ts` 示例改为 `com.taobao.idlefish.y.core.console.log.*`.
 - `tools/size/apk_size_report.py` 的关注包列表保留 `org.apache.log4j` 以便报告持续显示 0.

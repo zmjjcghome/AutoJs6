@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const HOST_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 // The editor assets live in the separately checked out Ace editor plugin; keep legacy host layouts usable.
-const PROJECT_ROOT = process.env.AUTOJS6_ACE_EDITOR_ROOT
-  ? path.resolve(process.env.AUTOJS6_ACE_EDITOR_ROOT)
+const PROJECT_ROOT = process.env.IDLEFISH6_ACE_EDITOR_ROOT
+  ? path.resolve(process.env.IDLEFISH6_ACE_EDITOR_ROOT)
   : HOST_ROOT;
 const SIGNATURE_HELP_PATH = path.join(
   PROJECT_ROOT,
@@ -18,8 +18,8 @@ const SIGNATURE_HELP_PATH = path.join(
   "assets",
   "editor",
   "ace-builds-1.4.12",
-  "autojs6",
-  "autojs6_signature_help.js",
+  "idlefish6",
+  "idlefish6_signature_help.js",
 );
 const HTML_PATH = path.join(
   PROJECT_ROOT,
@@ -29,7 +29,7 @@ const HTML_PATH = path.join(
   "assets",
   "editor",
   "ace-builds-1.4.12",
-  "autojs6_editor.html",
+  "idlefish6_editor.html",
 );
 const CSS_PATH = path.join(
   PROJECT_ROOT,
@@ -39,8 +39,8 @@ const CSS_PATH = path.join(
   "assets",
   "editor",
   "ace-builds-1.4.12",
-  "autojs6",
-  "autojs6.css",
+  "idlefish6",
+  "idlefish6.css",
 );
 const BRIDGE_PATH = path.join(
   PROJECT_ROOT,
@@ -50,8 +50,8 @@ const BRIDGE_PATH = path.join(
   "assets",
   "editor",
   "ace-builds-1.4.12",
-  "autojs6",
-  "autojs6_ace_bridge.js",
+  "idlefish6",
+  "idlefish6_ace_bridge.js",
 );
 
 function createSandbox() {
@@ -177,9 +177,9 @@ function assertSignature(api, text, offset, expected) {
 }
 
 const sandbox = createSandbox();
-const api = sandbox.window.AutoJsAceSignatureHelp;
+const api = sandbox.window.IdlefishAceSignatureHelp;
 
-assert(api, "AutoJsAceSignatureHelp should be installed");
+assert(api, "IdlefishAceSignatureHelp should be installed");
 
 let source = "Function.prototype.apply(";
 let help = assertSignature(api, source, source.length, {
@@ -392,7 +392,7 @@ const overloadController = api.createController({
 assert(overloadController.isVisible() === false, "Overload controller should start hidden");
 assert(overloadController.cycleSignature(1) === false, "Cycling while hidden should be a no-op");
 assert(overloadController.showAtPosition({ row: 0, column: 12 }, { force: true }) === true, "Overload controller should show");
-const tooltipElements = sandbox.window.document.body.children.filter((it) => it.className === "autojs6_signature_tooltip");
+const tooltipElements = sandbox.window.document.body.children.filter((it) => it.className === "idlefish6_signature_tooltip");
 assert(tooltipElements.length === 1, `Expected one live signature tooltip, found ${tooltipElements.length}`);
 const tooltipElement = tooltipElements[0];
 const headerElement = tooltipElement.children[0];
@@ -407,10 +407,10 @@ assert(overloadState.signatureCount === 2, `Unexpected signatureCount: ${overloa
 assert(overloadState.activeSignature === 1, `Unexpected activeSignature: ${overloadState.activeSignature}`);
 assert(overloadState.pinnedSignature === false, "Provider-selected overload should not count as pinned");
 assert(overloadController.getSignatureCount() === 2, "getSignatureCount should report both overloads");
-assert(navElement.className.includes("autojs6_signature_tooltip_nav_visible"), "Overload nav should be visible for two signatures");
+assert(navElement.className.includes("idlefish6_signature_tooltip_nav_visible"), "Overload nav should be visible for two signatures");
 assert(navCounter.textContent === "2/2", `Unexpected overload counter: ${navCounter.textContent}`);
 assert(
-  signatureElement.innerHTML.includes('<span class="autojs6_signature_tooltip_active">...items: any[]</span>'),
+  signatureElement.innerHTML.includes('<span class="idlefish6_signature_tooltip_active">...items: any[]</span>'),
   `Rest parameter should be highlighted for extra arguments: ${signatureElement.innerHTML}`,
 );
 assert(summaryElement.textContent === "Elements to insert.", `Parameter documentation should win: ${summaryElement.textContent}`);
@@ -420,7 +420,7 @@ overloadState = overloadController.getState();
 assert(overloadState.activeSignature === 0 && overloadState.pinnedSignature === true, `Cycling should pin overload 0: ${JSON.stringify(overloadState)}`);
 assert(navCounter.textContent === "1/2", `Unexpected overload counter after cycling: ${navCounter.textContent}`);
 assert(overloadState.signature === "splice(start: number, deleteCount?: number): any[]", `Unexpected cycled signature: ${overloadState.signature}`);
-assert(!signatureElement.innerHTML.includes("autojs6_signature_tooltip_active"), "Non-variadic overload should not highlight an out-of-range parameter");
+assert(!signatureElement.innerHTML.includes("idlefish6_signature_tooltip_active"), "Non-variadic overload should not highlight an out-of-range parameter");
 assert(summaryElement.textContent === "Removes elements.", `Function documentation should be the fallback: ${summaryElement.textContent}`);
 
 assert(overloadController.showAtPosition({ row: 0, column: 13 }) === true, "Re-showing the same call should succeed");
@@ -433,7 +433,7 @@ assert(overloadController.cycleSignature(-1) === true && overloadController.getS
 
 providerHelp = { caption: "apply", signature: "apply(thisArg: any, argArray?: any): any", parameters: ["thisArg: any", "argArray?: any"], activeParameter: 0 };
 assert(overloadController.showAtPosition({ row: 0, column: 4 }) === true, "Single-signature help should still show");
-assert(!navElement.className.includes("autojs6_signature_tooltip_nav_visible"), "Overload nav should hide for a single signature");
+assert(!navElement.className.includes("idlefish6_signature_tooltip_nav_visible"), "Overload nav should hide for a single signature");
 assert(overloadController.cycleSignature(1) === false, "Cycling a single signature should be a no-op");
 overloadController.hide();
 assert(overloadController.isVisible() === false && overloadController.getSignatureCount() === 0, "Hidden controller should report no signatures");
@@ -550,22 +550,22 @@ assert(policyContainer.listenerCount("touchend") === 0, "Controller should remov
 
 const html = fs.readFileSync(HTML_PATH, "utf8");
 assert(
-  html.indexOf("autojs6_signature_help.js") > html.indexOf("autojs6_tooltip.js") &&
-    html.indexOf("autojs6_signature_help.js") < html.indexOf("autojs6_ace_bridge.js"),
+  html.indexOf("idlefish6_signature_help.js") > html.indexOf("idlefish6_tooltip.js") &&
+    html.indexOf("idlefish6_signature_help.js") < html.indexOf("idlefish6_ace_bridge.js"),
   "Signature help should load after tooltip and before bridge",
 );
 
 const css = fs.readFileSync(CSS_PATH, "utf8");
-assert(css.includes(".autojs6_signature_tooltip"), "Signature tooltip CSS is missing");
+assert(css.includes(".idlefish6_signature_tooltip"), "Signature tooltip CSS is missing");
 assert(css.includes("pointer-events: auto"), "Signature tooltip should receive touch input");
 assert(css.includes("overflow: auto"), "Signature tooltip should be scrollable");
 assert(css.includes("-webkit-overflow-scrolling: touch"), "Signature tooltip should use momentum touch scrolling");
-assert(css.includes("autojs6_signature_tooltip_compact"), "Signature tooltip compact fallback CSS is missing");
+assert(css.includes("idlefish6_signature_tooltip_compact"), "Signature tooltip compact fallback CSS is missing");
 
 const bridge = fs.readFileSync(BRIDGE_PATH, "utf8");
 for (const expected of [
   "var signatureHelpController = null;",
-  "global.AutoJsAceSignatureHelp.install",
+  "global.IdlefishAceSignatureHelp.install",
   "getSignatureHelp: function(row, column)",
   "showSignatureHelp: function(row, column)",
   "getSignatureHelpState: function()",
@@ -573,15 +573,15 @@ for (const expected of [
   "triggerSmartHint: triggerSmartHint,",
   "triggerSignatureHelp: triggerSignatureHelp,",
   "triggerSymbolDocumentation: triggerSymbolDocumentation,",
-  'name: "autojs6SmartHint"',
-  'name: "autojs6SignatureHelp"',
-  'name: "autojs6ShowHover"',
+  'name: "idlefish6SmartHint"',
+  'name: "idlefish6SignatureHelp"',
+  'name: "idlefish6ShowHover"',
   "signatureHelpVisible: isSignatureHelpVisible(),",
   "signatureCount: getSignatureHelpCount(),",
   "setSmartHintOptions: function(options)",
   "getSmartHintOptions: function()",
-  'name: "autojs6OverloadUp"',
-  'name: "autojs6OverloadDown"',
+  'name: "idlefish6OverloadUp"',
+  'name: "idlefish6OverloadDown"',
   "function scheduleLiveCompletion()",
   "enableLiveAutocompletion: false,",
   "arrowOverloadCycling",
@@ -589,8 +589,8 @@ for (const expected of [
 ]) {
   assert(bridge.includes(expected), `Bridge is missing ${expected}`);
 }
-assert(css.includes(".autojs6_signature_tooltip_nav_button"), "Overload nav button CSS is missing");
-assert(css.includes(".autojs6_signature_tooltip_nav_visible"), "Overload nav visibility CSS is missing");
+assert(css.includes(".idlefish6_signature_tooltip_nav_button"), "Overload nav button CSS is missing");
+assert(css.includes(".idlefish6_signature_tooltip_nav_visible"), "Overload nav visibility CSS is missing");
 
 const sourceCode = fs.readFileSync(SIGNATURE_HELP_PATH, "utf8");
 assert(!sourceCode.includes("fetch("), "Signature help must not fetch resources");

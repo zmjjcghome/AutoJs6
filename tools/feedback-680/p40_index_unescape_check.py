@@ -6,7 +6,7 @@ Usage: py -3 -I tools/feedback-680/p40_index_unescape_check.py -s SERIAL --host 
   1. Live index (PC side): equal to --expect (the generated file pushed in P40.2) when given, and no backslash in any
      description or instruction of items / deferredItems.
   2. Fresh install of the 6.8.0 host, so it has no index cache; the plugins checked here are not installed.
-  3. fr-FR: the Plugin Center rows of AutoJs4 Runtime and 3-Color Picker (not installed) show the French synopsis of
+  3. fr-FR: the Plugin Center rows of Idlefish4 Runtime and 3-Color Picker (not installed) show the French synopsis of
      the index: no backslash, the apostrophe is there.
   4. zh-CN / en-US: Bun Runtime (not installed). The host's own index cache, written by the Plugin Center in that
      locale, holds the instruction with "bun" in double quotes and no backslash; the host's instruction page opened
@@ -20,7 +20,7 @@ broadcast). The index is fetched by the host itself when the Plugin Center opens
 CDN keeps a file for up to 5 minutes); the fresh install guarantees there is no older local cache.
 
 zh-CN: 官方索引文字修正 (feedback-680 P40.3) 的设备检查, 公开的 6.8.0 宿主 + 模拟器. 1 线上索引 (电脑端): 给了 --expect 时与 P40.2 推送的
-生成文件相同, items / deferredItems 的简介与说明里没有反斜杠. 2 重新安装 6.8.0 宿主 (没有索引缓存), 被检查的插件都未安装. 3 fr-FR: AutoJs4 Runtime
+生成文件相同, items / deferredItems 的简介与说明里没有反斜杠. 2 重新安装 6.8.0 宿主 (没有索引缓存), 被检查的插件都未安装. 3 fr-FR: Idlefish4 Runtime
 与 3-Color Picker (未安装) 的插件中心行显示索引里的法语简介, 没有反斜杠, 单引号在. 4 zh-CN / en-US: Bun Runtime (未安装): 插件中心在该语言下写入的
 宿主索引缓存里, 使用说明的 bun 两侧是双引号, 没有反斜杠; 用这个值打开宿主的使用说明页, 显示相同. 6.8.0 只在已安装插件的设置页提供使用说明页 (未安装时
 行的设置按钮不可用), 已安装的官方插件读的是 APK 自己的 raw 资源, 所以这里用宿主缓存的值直接打开该页. 每项只输出通过 / 失败与关键数值; 只用 adb 安装与卸载,
@@ -37,13 +37,13 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-HOST = "org.autojs.autojs6"
-RUNNER = f"{HOST}/org.autojs.autojs.external.open.RunIntentActivity"
+HOST = "com.taobao.idlefish.y"
+RUNNER = f"{HOST}/com.taobao.idlefish.y.external.open.RunIntentActivity"
 HOST_FILES = f"/sdcard/Android/data/{HOST}/files"
-AUTOJS4 = "io.github.supermonster003.autojs6.plugin.autojs4.runtime"
-COLOR_PICKER = "io.github.supermonster003.autojs6.plugin.three.color.picker"
-BUN = "io.github.supermonster003.autojs6.plugin.bun.runtime"
-CENTER = "org.autojs.autojs.core.plugin.center"
+IDLEFISH4 = "io.github.supermonster003.idlefish6.plugin.idlefish4.runtime"
+COLOR_PICKER = "io.github.supermonster003.idlefish6.plugin.three.color.picker"
+BUN = "io.github.supermonster003.idlefish6.plugin.bun.runtime"
+CENTER = "com.taobao.idlefish.y.core.plugin.center"
 BACKSLASH = chr(92)
 BIDI_CONTROLS = dict.fromkeys(map(ord, chr(0x2066) + chr(0x2067) + chr(0x2068) + chr(0x2069)))
 UI_DUMP = "/sdcard/Download/p40ui.xml"
@@ -57,7 +57,7 @@ CACHE_SCRIPT = r'''
 var out = new java.io.File(context.getExternalFilesDir(null), "p40-cache-__LABEL__.json").getAbsolutePath();
 var r = {label: "__LABEL__"};
 try {
-    var f = new java.io.File(context.getFilesDir(), "plugin_center/autojs6_plugin_index_v11.json");
+    var f = new java.io.File(context.getFilesDir(), "plugin_center/idlefish6_plugin_index_v11.json");
     r.exists = Boolean(f.exists());
     if (r.exists) {
         r.ageMs = Number(java.lang.System.currentTimeMillis() - f.lastModified());
@@ -72,8 +72,8 @@ try {
             }
         }
         if (r.instruction && __OPEN__) {
-            Packages.org.autojs.autojs.core.plugin.center.PluginInstructionActivity.Companion.launch(context, "__PKG__",
-                String(r.title), Packages.org.autojs.autojs.core.plugin.center.PluginIndexSource.OFFICIAL,
+            Packages.com.taobao.idlefish.y.core.plugin.center.PluginInstructionActivity.Companion.launch(context, "__PKG__",
+                String(r.title), Packages.com.taobao.idlefish.y.core.plugin.center.PluginIndexSource.OFFICIAL,
                 String(r.instruction), null);
             r.opened = true;
         }
@@ -210,7 +210,7 @@ def main():
     parser.add_argument("--host", required=True, help="the public 6.8.0 host APK (x86_64 for the emulator)")
     parser.add_argument("--expect", default=None, help="plugins.official.generated.json pushed in P40.2")
     parser.add_argument("--index-url", default="https://raw.githubusercontent.com/SuperMonster003/"
-                        "AutoJs6-Official-Plugins-Index/refs/heads/main/plugins.official.generated.json")
+                        "Idlefish6-Official-Plugins-Index/refs/heads/main/plugins.official.generated.json")
     parser.add_argument("--shots", default=None)
     args = parser.parse_args()
     if not args.serial.startswith("emulator-"):
@@ -229,20 +229,20 @@ def main():
     by_package = {item["packageName"]: item for key in ("items", "deferredItems") for item in live.get(key, [])}
 
     # 2. Fresh 6.8.0 host, plugins not installed. zh-CN: 重新安装 6.8.0 宿主, 插件都未安装.
-    for package in (AUTOJS4, COLOR_PICKER, BUN, HOST):
+    for package in (IDLEFISH4, COLOR_PICKER, BUN, HOST):
         adb(s, "uninstall", package)
     out = adb(s, "install", "-r", "-g", args.host)
     version = re.search(r"versionName=(\S+)", adb(s, "shell", "dumpsys", "package", HOST))
-    missing = [p for p in (AUTOJS4, COLOR_PICKER, BUN) if f"Package [{p}]" in adb(s, "shell", "dumpsys", "package", p)]
+    missing = [p for p in (IDLEFISH4, COLOR_PICKER, BUN) if f"Package [{p}]" in adb(s, "shell", "dumpsys", "package", p)]
     report("fresh 6.8.0 host, checked plugins not installed", "Success" in out and not missing,
            f"host {version and version.group(1)}, installed plugins: {missing or 'none'}")
     # Warm-up: the first launch after the install, with a per-app locale set before it, drew the rows in English once
     # (2026-11-28; a user's device has its system locale from the start). zh-CN: 预热: 安装后第一次启动 (启动前设了应用语言)
     # 时行曾以英文显示一次 (2026-11-28; 用户设备一开始就是系统语言).
-    open_center(s, "en-US", AUTOJS4, by_package[AUTOJS4]["title"])
+    open_center(s, "en-US", IDLEFISH4, by_package[IDLEFISH4]["title"])
 
     # 3. fr-FR synopsis of two plugins. zh-CN: 两个插件的法语简介.
-    for package, shot_name in ((AUTOJS4, "p40-fr-autojs4.png"), (COLOR_PICKER, None)):
+    for package, shot_name in ((IDLEFISH4, "p40-fr-idlefish4.png"), (COLOR_PICKER, None)):
         item = by_package[package]
         expected = item["localizedDescriptions"]["values-fr"]
         nodes = open_center(s, "fr-FR", package, item["title"], expected=expected)

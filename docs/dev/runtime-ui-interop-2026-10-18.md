@@ -37,7 +37,7 @@ Node/Bun project APKs produced by the APK Builder plugin. Nothing was published.
 
 | Repository | Development version |
 | --- | --- |
-| AutoJs6 | 6.8.0, build 3910, Android versionCode 5562 |
+| Idlefish6 | 6.8.0, build 3910, Android versionCode 5562 |
 | Node.js Runtime | 1.8.0, build 256 |
 | Bun Runtime | 0.2.7, build 254 |
 | TypeScript Declarations | 4.53.0 |

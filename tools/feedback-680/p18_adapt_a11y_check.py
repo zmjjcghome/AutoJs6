@@ -3,12 +3,12 @@
 Usage: py -3.12 -I tools/feedback-680/p18_adapt_a11y_check.py -s SERIAL --scenario force-stop|kill
        --capability none|secure-settings [--target com.android.settings] [--json OUT] [--verbose]
 
-The device needs the plugin (io.github.supermonster003.autojs6.plugin.three.adapt.a11y, policy "follow AutoJs6" as
-installed) and AutoJs6. The script enables the AutoJs6 service and the compatibility service by writing
+The device needs the plugin (io.github.supermonster003.idlefish6.plugin.three.adapt.a11y, policy "follow Idlefish6" as
+installed) and Idlefish6. The script enables the Idlefish6 service and the compatibility service by writing
 enabled_accessibility_services (adb shell settings put, no screen is touched), then runs these phases and records for
 each one the setting, the bound / binding / crashed services of dumpsys accessibility, the plugin process, its stopped
-flag and its settings watcher job, and a sample taken by a script running in AutoJs6 (RunIntentActivity): the services
-the accessibility manager reports to an app process (what a target app sees) and the number of nodes the AutoJs6
+flag and its settings watcher job, and a sample taken by a script running in Idlefish6 (RunIntentActivity): the services
+the accessibility manager reports to an app process (what a target app sees) and the number of nodes the Idlefish6
 service gets from the active window of the target app (an ordinary app, Settings by default):
 
   baseline        both services enabled and bound
@@ -36,15 +36,15 @@ import time
 import urllib.parse
 import uuid
 
-PLUGIN = "io.github.supermonster003.autojs6.plugin.three.adapt.a11y"
+PLUGIN = "io.github.supermonster003.idlefish6.plugin.three.adapt.a11y"
 PLUGIN_CLASS = "com.google.android.accessibility.selecttospeak.SelectToSpeakService"
 PLUGIN_SERVICE = PLUGIN + "/" + PLUGIN_CLASS
 PLUGIN_MAIN = PLUGIN + "/.MainActivity"
-HOST = "org.autojs.autojs6"
-HOST_CLASS = "org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+HOST = "com.taobao.idlefish.y"
+HOST_CLASS = "com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
 HOST_SERVICE = HOST + "/" + HOST_CLASS
-HOST_MAIN = HOST + "/org.autojs.autojs.ui.main.MainActivity"
-RUN_ACTIVITY = HOST + "/org.autojs.autojs.external.open.RunIntentActivity"
+HOST_MAIN = HOST + "/com.taobao.idlefish.y.ui.main.MainActivity"
+RUN_ACTIVITY = HOST + "/com.taobao.idlefish.y.external.open.RunIntentActivity"
 WSS = "android.permission.WRITE_SECURE_SETTINGS"
 WATCH_JOB_ID = "2577"  # CompatServiceSync.WATCH_JOB_ID = 0x0A11
 DEVICE_DIR = "/sdcard/Download/aj6-p18"
@@ -65,7 +65,7 @@ function hostService() {
     var s = null;
     try { s = auto.service; } catch (e) {}
     if (!s) {
-        try { s = Packages.org.autojs.autojs.core.accessibility.AccessibilityService.Companion.getInstance(); } catch (e) {}
+        try { s = Packages.com.taobao.idlefish.y.core.accessibility.AccessibilityService.Companion.getInstance(); } catch (e) {}
     }
     return s;
 }
@@ -154,7 +154,7 @@ PROBE = ("echo @@enabled; settings get secure enabled_accessibility_services; "
          "echo @@job; dumpsys jobscheduler " + PLUGIN + " | grep -E 'JOB #u[0-9]+a[0-9]+/" + WATCH_JOB_ID + ":'; "
          "echo @@a11y; dumpsys accessibility | grep -E 'Bound services|Enabled services|Binding services|"
          "Crashed services|label='")
-HOST_LABEL = "label=AutoJs6,"
+HOST_LABEL = "label=Idlefish6,"
 PLUGIN_LABEL = "label=3-Adapt A11y,"
 
 
@@ -192,7 +192,7 @@ def in_component_set(segment, package, cls):
 
 
 def host_sample(serial, target, accept, work):
-    """Runs the sampler in AutoJs6 while the target app is in front; returns the keys the script reported."""
+    """Runs the sampler in Idlefish6 while the target app is in front; returns the keys the script reported."""
     run = uuid.uuid4().hex[:8]
     out = DEVICE_DIR + "/out_" + run + ".txt"
     remote = DEVICE_DIR + "/p18_sample_" + run + ".js"
@@ -202,7 +202,7 @@ def host_sample(serial, target, accept, work):
     local.write_text(script, encoding="utf-8")
     adb(serial, "push", str(local), remote)
     local.unlink()
-    # RunIntentActivity runs reliably only with AutoJs6 in front first (API 35 freezing, see tools/augment).
+    # RunIntentActivity runs reliably only with Idlefish6 in front first (API 35 freezing, see tools/augment).
     adb(serial, "shell", "am", "start", "-n", HOST_MAIN)
     time.sleep(1.5)
     adb(serial, "shell", "am", "start", "-n", RUN_ACTIVITY, "-e", "path", remote)

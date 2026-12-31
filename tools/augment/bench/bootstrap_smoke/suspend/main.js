@@ -7,7 +7,7 @@
 var MARK = 'AJ6P32S';
 ui.layout(
     <frame>
-        <text text="AutoJs6 P3.2 smoke" textSize="18sp" layout_gravity="center"/>
+        <text text="Idlefish6 P3.2 smoke" textSize="18sp" layout_gravity="center"/>
     </frame>,
 );
 console.log(MARK + ' enabled ' + continuation.enabled + ' ui ' + ui.isUiThread());
@@ -51,7 +51,7 @@ continuation.delay(100);
 console.log(MARK + ' thread then delay ' + (resumed === 'thread' && Date.now() - t >= 90 && ui.isUiThread()));
 
 continuation.delay(100);
-var dialog = dialogs.build({ title: 'AutoJs6 P3.2', content: 'This dialog closes by itself.' });
+var dialog = dialogs.build({ title: 'Idlefish6 P3.2', content: 'This dialog closes by itself.' });
 var dismissed = new Promise(function (resolve) {
     dialog.on('dismiss', function () {
         resolve('dismissed');

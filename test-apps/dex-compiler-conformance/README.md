@@ -1,6 +1,6 @@
 # DEX compiler conformance test app
 
-This Android application is a test-only Binder conformance fixture for the DEX Compiler protocol V1. It is not a production compiler, a host fallback, or source shared with the independent `AutoJs6-Plugin-DEX-Compiler` project.
+This Android application is a test-only Binder conformance fixture for the DEX Compiler protocol V1. It is not a production compiler, a host fallback, or source shared with the independent `Idlefish6-Plugin-DEX-Compiler` project.
 
 The fixture intentionally keeps a distinct fake package and deterministic hostile services for invalid callback order, duplicate terminals, invalid output, unnegotiated DEX versions, and stalls. Those behaviors must not be added to the production D8 provider merely to test the host.
 

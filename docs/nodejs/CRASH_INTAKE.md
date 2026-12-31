@@ -2,12 +2,12 @@
 
 Last reviewed: 2026-08-21.
 
-First determine which process failed. AutoJs6 owns routing and host API dispatch;
+First determine which process failed. Idlefish6 owns routing and host API dispatch;
 the runtime plugin owns Node/V8/libuv and native crashes.
 
 ## Required Information
 
-- AutoJs6 version name, version code, build type, and ABI.
+- Idlefish6 version name, version code, build type, and ABI.
 - Runtime-plugin package version and whether it is installed, enabled, and authorized.
 - Minimal project or script, with secrets removed.
 - Exact launch surface and whether cancellation or timeout was involved.

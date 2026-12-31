@@ -3,14 +3,14 @@
 Usage: py -3.12 -I -u tools/feedback-680/server_mode_switch_check.py -s SERIAL --case CASE [--watch 6] [--shots DIR]
 
 Each case stops the host, prepares the state below, starts MainActivity, opens the drawer and taps the switch of the
-"Server mode" row (AutoJs6's own switch; windows of other apps are never tapped). For --watch seconds it then samples the
-switch, the front window (the system permission request is another app), an AutoJs6 dialog (by its title resource),
+"Server mode" row (Idlefish6's own switch; windows of other apps are never tapped). For --watch seconds it then samples the
+switch, the front window (the system permission request is another app), an Idlefish6 dialog (by its title resource),
 a toast window and port 7347 (LISTEN in /proc/net/tcp*), and counts the logcat lines of the P7Probe tag (probe builds).
   normal    the permission granted or not required: the tap must turn the server on, a second tap must turn it off
-  h1        API 37, ACCESS_LOCAL_NETWORK revoked: the tap must reach the system request or an AutoJs6 dialog; on an
+  h1        API 37, ACCESS_LOCAL_NETWORK revoked: the tap must reach the system request or an Idlefish6 dialog; on an
             emulator the script then grants the permission with pm grant and closes the request with BACK, and the
             server must start (a real device waits for the maintainer)
-  h1-fixed  API 37, revoked and user-fixed (the system refuses at once): the tap must show the AutoJs6 dialog about the
+  h1-fixed  API 37, revoked and user-fixed (the system refuses at once): the tap must show the Idlefish6 dialog about the
             local network permission, the switch must be off afterwards and the last error row of the server mode
             manager must name the permission
   h2        port 7347 held by a shell listener: the tap must show the "port in use" dialog; after the listener ends,
@@ -19,7 +19,7 @@ a toast window and port 7347 (LISTEN in /proc/net/tcp*), and counts the logcat l
   h4        restore on launch on, server left on, permission revoked: cold start, tap at once, then tap again; neither
             tap may end silently (off with no request, dialog or toast)
   perm-item API 37, revoked: tap the server mode switch, close what it opens, then tap the switch of the drawer row
-            "Local network permission"; that tap must reach the system request or an AutoJs6 dialog
+            "Local network permission"; that tap must reach the system request or an Idlefish6 dialog
   flip      the server on: tap off and on again within 0.3 s; the server must listen afterwards
 The preferences changed for a case are written back at the end. Prints one line per observation and PASS / FAIL against
 the fixed behaviour; screen text is not printed (dialogs are named by their string resource).
@@ -41,7 +41,7 @@ from ui_leak_walk import App, Device, PACKAGE, RES, WalkError, Walker, label, lo
 
 PORT = 7347
 PERMISSION = "android.permission.ACCESS_LOCAL_NETWORK"
-PREFS = "shared_prefs/org.autojs.autojs6_preferences.xml"
+PREFS = "shared_prefs/com.taobao.idlefish.y_preferences.xml"
 TMP_PREFS = "/data/local/tmp/aj6-p7-prefs.xml"
 NSD_PROBE = "files/p7-nsd-throw"
 KEYS = {
@@ -427,8 +427,8 @@ class Check:
             self.report(step, seen, visible)
             if seen["foreign"]:
                 self.dev.key("KEYCODE_BACK", pause=2)
-                # Closing the request is a denial: AutoJs6 explains it in its own dialog.
-                # zh-CN: 关闭申请即为拒绝: AutoJs6 用自己的对话框说明.
+                # Closing the request is a denial: Idlefish6 explains it in its own dialog.
+                # zh-CN: 关闭申请即为拒绝: Idlefish6 用自己的对话框说明.
                 after = self.dialog(self.dev.dump())
                 log(f"INFO {step}: after the request was closed, dialog {after or 'no'}")
                 if after:

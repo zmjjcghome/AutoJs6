@@ -4,12 +4,12 @@ Date: 2026-10-29 (Asia/Taipei). Batch: api-coverage P3.1a (app with the D-4 priv
 
 ## Runtime behavior
 
-The Node.js Runtime plugin (5afd8b02, device fixes 30f05398) builds app from one shared factory (`__autojs6_create_app`) for the main thread and Workers (CJS, ESM, nested); Workers had no app module before (R8). shell, shizuku and the ShellProcess members come from the shared shell factory (`__autojs6_create_shell`). Entries follow Q6 (a): `autojs6:app` / `autojs6:shell` / `autojs6:shizuku` and `$autojs.<module>`, with no new globals. The Bun runtime syncs both factories (P4.1a).
+The Node.js Runtime plugin (5afd8b02, device fixes 30f05398) builds app from one shared factory (`__idlefish6_create_app`) for the main thread and Workers (CJS, ESM, nested); Workers had no app module before (R8). shell, shizuku and the ShellProcess members come from the shared shell factory (`__idlefish6_create_shell`). Entries follow Q6 (a): `idlefish6:app` / `idlefish6:shell` / `idlefish6:shizuku` and `$idlefish.<module>`, with no new globals. The Bun runtime syncs both factories (P4.1a).
 
-- D-4 (Q89-Q92, all (a)): the dual-user helpers (launchDual* / openDualAppSetting(s) / startDualActivity / openDualUrl / uninstallDual / isDualInstalled / killDual) and kill run the same commands as Rhino through Shizuku, then Root, then the ordinary shell, and need the same declarations (`shell` plus `shell.shizuku` / `shell.root`) together with the app sub-capability of the non-dual call. A missing declaration rejects with `ERR_AUTOJS6_BRIDGE_CAPABILITY_NOT_DECLARED` and `missingCapabilities` (the existing Node code for undeclared capabilities, noted at Q90 in appendix C). Without another user the helpers behave as in Rhino (launchDual* / killDual true, isDualInstalled false, the rest silent). startActivity / startService / sendBroadcast accept Rhino's `root` / `shizuku` / `dual` options.
+- D-4 (Q89-Q92, all (a)): the dual-user helpers (launchDual* / openDualAppSetting(s) / startDualActivity / openDualUrl / uninstallDual / isDualInstalled / killDual) and kill run the same commands as Rhino through Shizuku, then Root, then the ordinary shell, and need the same declarations (`shell` plus `shell.shizuku` / `shell.root`) together with the app sub-capability of the non-dual call. A missing declaration rejects with `ERR_IDLEFISH6_BRIDGE_CAPABILITY_NOT_DECLARED` and `missingCapabilities` (the existing Node code for undeclared capabilities, noted at Q90 in appendix C). Without another user the helpers behave as in Rhino (launchDual* / killDual true, isDualInstalled false, the rest silent). startActivity / startService / sendBroadcast accept Rhino's `root` / `shizuku` / `dual` options.
 - New read-only host routes (host 257807691): resolvePackage, getUserProfiles, getInstalledPackages, getApkInfo and getAppByAlias need `app.query`, sendLocalBroadcastSync needs `app.activity`; getAccess reports shizukuInstalled / shizukuHasService / shizukuOperational. getInstalledPackages answers in pages of about 200k JSON characters (host 720a9eae9).
 - shell.execCommand follows Rhino's `shell(cmd, args?, withRoot?)` and returns `{code, result, error, timedOut, truncated}`; shizuku.isInstalled and the other status functions, shizuku.state and the current* functions return Promises (Q93, decided (a)). The remaining differences from Rhino are listed in the plugin's HOST-API ("应用与 shell 族的 Rhino 对照"): Promise results, shizuku.current* through dumpsys instead of the Shizuku user service's getRunningTasks, the KeyCode name table of API 36, fromIntent / intentToShell quoting the data and omitting a zero `-f`, getApkInfo limited to the script's working directory.
-- app.autojs stays pending; it follows the autojs module of P3.1b (Q93 (2)).
+- app.idlefish stays pending; it follows the idlefish module of P3.1b (Q93 (2)).
 
 ## Rhino values and cases
 
@@ -23,13 +23,13 @@ Device: Redmi 22120RN86C, serial `bek749scrwv4wo8h`, Android 13 / API 33, arm64-
 
 | Package | Before | During | After |
 |---|---|---|---|
-| org.autojs.autojs6 | 6.8.0 (5935), base.apk md5 `6624bd371b1b64c1d9189f4c8a5397c9` | 6.8.0 (5935) debug arm64 built from host 67ef4c1a5 + 720a9eae9, md5 `54a5d601ac95074dc540485b5cf4e981` | reinstalled from the saved APK, md5 verified |
+| com.taobao.idlefish.y | 6.8.0 (5935), base.apk md5 `6624bd371b1b64c1d9189f4c8a5397c9` | 6.8.0 (5935) debug arm64 built from host 67ef4c1a5 + 720a9eae9, md5 `54a5d601ac95074dc540485b5cf4e981` | reinstalled from the saved APK, md5 verified |
 | Node.js Runtime plugin | 1.31.0 (291), md5 `a8811d17a2d96bd7cb2c4bb0a103e9a1` | 1.32.0 (307) debug arm64 built from Node 30f05398, md5 `a85c7b6f91f240b7d07d0315765e2aa8` | reinstalled from the saved APK, md5 verified |
 | Bun runtime plugin | 0.20.0 (293), md5 `bbfca1f67936a60a0700ec1a12e216eb` | unchanged | unchanged |
 
 `device_app_shell.py verify` against the recorded state reported the same packages and APK md5. The run directory (`/sdcard/Download/aj6-p31a`) was removed. Shizuku keeps running on the device until it restarts, and the restored host keeps the Shizuku permission granted for this run (it can be revoked in the Shizuku app).
 
-The Node debug build was made in an export with `AUTOJS6_NODE_RUNTIME_SLOT` set to `node24_21`: the Node HEAD carries the Node 26.13 bridge headers of M25.2b, which do not link against the Node 24.21 `libnode.so` in LFS (Node roadmap Q7). `node_bridge_sources.cpp` of the build is byte-identical to 30f05398.
+The Node debug build was made in an export with `IDLEFISH6_NODE_RUNTIME_SLOT` set to `node24_21`: the Node HEAD carries the Node 26.13 bridge headers of M25.2b, which do not link against the Node 24.21 `libnode.so` in LFS (Node roadmap Q7). `node_bridge_sources.cpp` of the build is byte-identical to 30f05398.
 
 | Check | Shizuku not running | Shizuku running and granted |
 |---|---|---|

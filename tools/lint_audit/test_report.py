@@ -17,7 +17,7 @@ class ReportTest(unittest.TestCase):
     def test_legacy_path_filter_keeps_modern_code_and_secondary_references_checked(self):
         paths = ["app/src/main/java/com/stardust/**"]
         old = Issue("NewApi", "Error", "call", ("app/src/main/java/com/stardust/a/A.kt",))
-        modern = Issue("NewApi", "Error", "call", ("app/src/main/java/org/autojs/A.kt", old.locations[0]))
+        modern = Issue("NewApi", "Error", "call", ("app/src/main/java/com/taobao/idlefish/y/A.kt", old.locations[0]))
         lookalike = Issue("NewApi", "Error", "call", ("app/src/main/java/com/stardust2/A.kt",))
         self.assertTrue(legacy(old, paths))
         self.assertFalse(legacy(modern, paths))

@@ -29,7 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 REMOTE = "/data/local/tmp/inrt-slim-dx"
-MAIN = "org.autojs.inrtslim.LegacyDxHarness"
+MAIN = "com.taobao.idlefish.y.inrtslim.LegacyDxHarness"
 PREFIX = "LDX|"
 
 

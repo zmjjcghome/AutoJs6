@@ -9,12 +9,12 @@ import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {hostExports} from './host-exports.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), workspace = resolve(root, '..');
-const node = resolve(workspace, 'AutoJs6-Plugin-NodeJs-Runtime');
+const node = resolve(workspace, 'Idlefish6-Plugin-NodeJs-Runtime');
 const read = path => readFileSync(path, 'utf8');
 const source = read(resolve(node, 'app/src/main/cpp/node_bridge_sources.cpp'));
 const first = source.indexOf('  // Shared JS tools core.'), last = source.indexOf('  // End shared JS tools core.', first);
 assert(first >= 0 && last > first, 'Shared JS tools core section');
-const create = new Function(source.slice(first, last) + ';return __autojs6_create_js_tools;')();
+const create = new Function(source.slice(first, last) + ';return __idlefish6_create_js_tools;')();
 const host = {device: {sdkInt: 33, density: 2, densityDpi: 320, scaledDensity: 2}, log() {}, warn() {}, java() { throw Error('Coverage inspection must not call the host'); }};
 const main = create({...host, axios: () => ({})}), worker = create(host);
 const exported = hostExports();
@@ -28,7 +28,7 @@ const groups = [
   ['jsox', main.jsox], ['Mathx', main['jsox.mathx']], ['Arrayx', main['jsox.arrayx']], ['Numberx', main['jsox.numberx']],
   ['cvt.bytes', main.converter.bytes], ['fmt.bytes', main.formatter.bytes],
 ];
-const types = ['util', 'species', 'global', 's13n', 'jsox', 'converter', 'formatter'].map(name => read(resolve(node, `docs/nodejs/types/autojs6-node/${name}.d.ts`))).join('\n');
+const types = ['util', 'species', 'global', 's13n', 'jsox', 'converter', 'formatter'].map(name => read(resolve(node, `docs/nodejs/types/idlefish6-node/${name}.d.ts`))).join('\n');
 // A member name may be quoted in the declaration ("var"(...values)).
 const declared = name => new RegExp(`(^|[^\\w$])["']?${name.replace(/\$/g, '\\$')}["']?\\??(\\(|:|<)`).test(types);
 let members = 0;
@@ -61,5 +61,5 @@ const workerGlobals = JSON.parse(/global: (\[[^\]]*\])/.exec(table)[1]);
 assert.deepEqual([...workerGlobals].sort(), [...GLOBALS, 'axios', ...LATER].sort(), 'Worker table global list');
 const hostApi = read(resolve(node, 'docs/HOST-API.md'));
 const local = hostApi.split('## 四.')[1].split('由插件本地实现')[0];
-for (const name of ['autojs6:util', 'species', 'autojs6:global', 's13n', 'jsox']) assert(local.includes('`' + name + '`'), `HOST-API section 4 lists ${name}`);
+for (const name of ['idlefish6:util', 'species', 'idlefish6:global', 's13n', 'jsox']) assert(local.includes('`' + name + '`'), `HOST-API section 4 lists ${name}`);
 console.log(JSON.stringify({hostMembers: members, globals: GLOBALS.length, workerTable: true, hostApiLocal: true, mainAxios: true}));

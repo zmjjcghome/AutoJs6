@@ -6,7 +6,7 @@ Usage:
       [--background-after S] [--return-after S] [--timeout S] [--stall S] [--log-dir DIR] [--restore DIR]
 
 Steps, in order:
-  --backup DIR        pull the installed host (org.autojs.autojs6) and APK Builder plugin APKs into DIR and record
+  --backup DIR        pull the installed host (com.taobao.idlefish.y) and APK Builder plugin APKs into DIR and record
                       their versionCode and md5 before anything is installed (real devices only).
   --fresh             uninstall host and plugin first, so both start from a fresh install (no drawer permission, no
                       plugin data, wizard never shown: the build page is opened directly).
@@ -41,14 +41,14 @@ import sys
 import time
 from pathlib import Path
 
-HOST = 'org.autojs.autojs6'
-PLUGIN = 'org.autojs.plugin.apkbuilder.template'
-RUN_INTENT = f'{HOST}/org.autojs.autojs.external.open.RunIntentActivity'
-BUILD_ACTIVITY = 'org.autojs.autojs.ui.project.BuildActivity'
-LOG_ACTIVITY = 'org.autojs.autojs.ui.log.LogActivity'
+HOST = 'com.taobao.idlefish.y'
+PLUGIN = 'com.taobao.idlefish.y.plugin.apkbuilder.template'
+RUN_INTENT = f'{HOST}/com.taobao.idlefish.y.external.open.RunIntentActivity'
+BUILD_ACTIVITY = 'com.taobao.idlefish.y.ui.project.BuildActivity'
+LOG_ACTIVITY = 'com.taobao.idlefish.y.ui.log.LogActivity'
 SDCARD_DIR = '/storage/emulated/0/脚本'
 SDCARD_PROJECT = SDCARD_DIR + '/f680p10'
-PROJECT_JSON = '{"name":"F680P10","packageName":"org.autojs.f680p10","versionName":"1.0.0","versionCode":1,"main":"main.js"}'
+PROJECT_JSON = '{"name":"F680P10","packageName":"com.taobao.idlefish.y.f680p10","versionName":"1.0.0","versionCode":1,"main":"main.js"}'
 MAIN_JS = 'toast("f680 p10");\n'
 OUTPUT_NAME = 'F680P10_v1.0.0.apk'
 UI_DUMP = '/sdcard/f680_p10_ui.xml'
@@ -105,7 +105,7 @@ TRIGGER_JS = r'''
         if (!onUi(function () { return ok('checkInputs') && ok('checkAbis'); })) {
             Log.w(TAG, 'TRIGGER FAIL inputs'); return;
         }
-        var resolver = ctx.getClassLoader().loadClass('org.autojs.autojs.apkbuilder.template.TemplateApkResolver');
+        var resolver = ctx.getClassLoader().loadClass('com.taobao.idlefish.y.apkbuilder.template.TemplateApkResolver');
         var decision = resolver.getField('INSTANCE').get(null).resolveBlocking(act);
         if (!decision.getCanBuild()) { Log.w(TAG, 'TRIGGER FAIL template unavailable'); return; }
         var field = cls.getDeclaredField('mTemplateApkSource');

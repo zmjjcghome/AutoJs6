@@ -1,0 +1,55 @@
+package com.taobao.idlefish.y.permission
+
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import ezy.assist.compat.SettingsCompat
+import com.taobao.idlefish.y.ui.main.drawer.PermissionItemHelper
+import com.taobao.idlefish.y.util.IntentUtils
+import com.taobao.idlefish.y.util.RhinoUtils.isMainThread
+import com.taobao.idlefish.y.util.ThreadUtils
+import com.taobao.idlefish.y.util.ViewUtils
+import com.taobao.idlefish.y.R
+
+/**
+ * Created by Stardust on Jan 30, 2018.
+ * Modified by SuperMonster003 as of Apr 10, 2022.
+ * Transformed by SuperMonster003 on Jun 21, 2022.
+ */
+class DisplayOverOtherAppsPermission(override val context: Context) : PermissionItemHelper {
+
+    override fun has() = SettingsCompat.canDrawOverlays(context)
+
+    override fun request() = false.also { config() }
+
+    override fun revoke() = false.also { config() }
+
+    fun config() {
+        try {
+            SettingsCompat.manageDrawOverlays(context)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            IntentUtils.launchAppDetailsSettings(context)
+        }
+    }
+
+    @Throws(InterruptedException::class)
+    fun waitFor() {
+        if (has()) {
+            return
+        }
+        val r = Runnable {
+            toggle()
+            ViewUtils.showToast(context, R.string.error_no_display_over_other_apps_permission)
+        }
+        if (!isMainThread()) {
+            Handler(Looper.getMainLooper()).post(r)
+        } else {
+            r.run()
+        }
+        if (!ThreadUtils.wait({ has() }, 60 * 1000)) {
+            ViewUtils.showToast(context, R.string.text_failed_to_grant_draw_overlays_permission, true)
+        }
+    }
+
+}

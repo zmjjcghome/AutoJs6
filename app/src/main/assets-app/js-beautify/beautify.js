@@ -2249,7 +2249,7 @@ function Tokenizer(input_string, opts) {
     var digit_bin = /[01]/;
     var digit_oct = /[01234567]/;
     var digit_hex = /[0123456789abcdefABCDEF]/;
-    // AutoJs6 (feedback-680 P33.2): numeric separators (1_000) stay inside the number literal.
+    // Idlefish6 (feedback-680 P33.2): numeric separators (1_000) stay inside the number literal.
     // zh-CN: 数字分隔符 (1_000) 留在数字字面量内.
     var digit_sep = /[0-9_]/;
     var digit_bin_sep = /[01_]/;
@@ -2438,7 +2438,7 @@ function Tokenizer(input_string, opts) {
                 }
             }
 
-            // AutoJs6 (feedback-680 P33.2): the BigInt suffix (10n, 0x1Fn) stays on the number literal.
+            // Idlefish6 (feedback-680 P33.2): the BigInt suffix (10n, 0x1Fn) stays on the number literal.
             // zh-CN: BigInt 后缀 (10n, 0x1Fn) 留在数字字面量上.
             if (input.peek() === 'n') {
                 c += input.next();
@@ -2718,7 +2718,7 @@ function Tokenizer(input_string, opts) {
                 return [sharp, 'TK_WORD'];
             }
 
-            // AutoJs6 (feedback-680 P33.2): private class members (#count, this.#count, #count in obj) are one word.
+            // Idlefish6 (feedback-680 P33.2): private class members (#count, this.#count, #count in obj) are one word.
             // zh-CN: 类的私有成员 (#count, this.#count, #count in obj) 作为一个单词.
             if (input.hasNext() && acorn.isIdentifierStart(input.peekCharCode())) {
                 while (input.hasNext() && acorn.isIdentifierChar(input.peekCharCode())) {

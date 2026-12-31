@@ -26,12 +26,12 @@ Record for full_user=0
   OnMediaKeyEventSessionChangedListener: added 1 listener(s)
     from com.google.android.bluetooth
   Last MediaButtonReceiver: null
-  Media button session is io.github.supermonster003.autojs6.plugin.videoplayer/androidx.media3.session.id.background-audio-86e6875f-d3c5-4957-ba72-42702de8e409/16 (userId=0)
+  Media button session is io.github.supermonster003.idlefish6.plugin.videoplayer/androidx.media3.session.id.background-audio-86e6875f-d3c5-4957-ba72-42702de8e409/16 (userId=0)
   Sessions Stack - have 1 sessions:
-    androidx.media3.session.id.background-audio-86e6875f-d3c5-4957-ba72-42702de8e409 io.github.supermonster003.autojs6.plugin.videoplayer/androidx.media3.session.id.background-audio-86e6875f-d3c5-4957-ba72-42702de8e409/16 (userId=0)
+    androidx.media3.session.id.background-audio-86e6875f-d3c5-4957-ba72-42702de8e409 io.github.supermonster003.idlefish6.plugin.videoplayer/androidx.media3.session.id.background-audio-86e6875f-d3c5-4957-ba72-42702de8e409/16 (userId=0)
       ownerPid=14119, ownerUid=10258, userId=0
-      package=io.github.supermonster003.autojs6.plugin.videoplayer
-      launchIntent=PendingIntent{30a8170: PendingIntentRecord{45187f0 io.github.supermonster003.autojs6.plugin.videoplayer startActivity (allowlist: d3bb59f:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+      package=io.github.supermonster003.idlefish6.plugin.videoplayer
+      launchIntent=PendingIntent{30a8170: PendingIntentRecord{45187f0 io.github.supermonster003.idlefish6.plugin.videoplayer startActivity (allowlist: d3bb59f:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
       mediaButtonReceiver=null
       active=true
       flags=7
@@ -43,7 +43,7 @@ Record for full_user=0
       metadata: size=5, description=fixture.mp4, null, null
       queueTitle=null, size=1
 Audio playback (lastly played comes first)
-  uid=10258 packages=io.github.supermonster003.autojs6.plugin.videoplayer
+  uid=10258 packages=io.github.supermonster003.idlefish6.plugin.videoplayer
 Media session config:
   media_session_calback_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]
   media_session_callback_fgs_while_in_use_temp_allow_duration_ms: [cur: 10000, def: 10000]

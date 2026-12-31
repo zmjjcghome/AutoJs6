@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string] $SiblingPath = "D:\idea-projects\AutoJs6-Plugin-Yolo-NCNN",
+    [string] $SiblingPath = "D:\idea-projects\Idlefish6-Plugin-Yolo-NCNN",
 
     [Parameter(Mandatory = $true)]
     [ValidateNotNullOrEmpty()]
@@ -14,9 +14,9 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$providerApplicationId = "io.github.supermonster003.autojs6.plugin.yolo.ncnn"
-$hostApplicationId = "org.autojs.autojs6"
-$providerNativeEntry = "lib/arm64-v8a/libautojs_yolo.so"
+$providerApplicationId = "io.github.supermonster003.idlefish6.plugin.yolo.ncnn"
+$hostApplicationId = "com.taobao.idlefish.y"
+$providerNativeEntry = "lib/arm64-v8a/libidlefish_yolo.so"
 $supportedAbi = "arm64-v8a"
 $apkSignerDigestPattern = '(?im)^(?:Signer #[0-9]+|V[0-9.]+ Signer(?: #[0-9]+)?)\s*:?\s*certificate SHA-256 digest:\s*([0-9a-f]{64})\s*$'
 $expectedNcnn = [ordered]@{
@@ -690,7 +690,7 @@ Assert-YoloR5PackagingCondition (
     [System.IO.Path]::GetFullPath((Split-Path -Parent $tempRoot)) -ceq $tempBase
 ) "R5 packaging temporary directory escaped its fixed build directory"
 $null = New-Item -ItemType Directory -Path $tempRoot -Force
-$extractedSo = Join-Path $tempRoot "libautojs_yolo.so"
+$extractedSo = Join-Path $tempRoot "libidlefish_yolo.so"
 $temporaryDirectoryRemoved = $false
 try {
     $providerZip = Get-YoloR5ProviderZipEvidence -ApkPath $providerApkPath -SiblingRoot $siblingRoot -ExtractedSoPath $extractedSo

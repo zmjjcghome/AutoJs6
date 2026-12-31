@@ -1,9 +1,9 @@
 // Java direct access (core/plugin/javapackage): the classes of org.apache.commons.lang3, org.apache.commons.io and
-// com.fasterxml.jackson from the Java Libraries plugin, used as before AutoJs6 6.8.0.
+// com.fasterxml.jackson from the Java Libraries plugin, used as before Idlefish6 6.8.0.
 // Run by tools/augment/device_java_packages_check.py with the plugin available. Prints "AJ6JP <item> <json>".
 // Values are compared as strings, so a Java Boolean or Integer reads the same however Rhino wraps it.
 
-var PLUGIN = 'io.github.supermonster003.autojs6.plugin.java.libraries';
+var PLUGIN = 'io.github.supermonster003.idlefish6.plugin.java.libraries';
 
 function mark(item, value) {
     console.log('AJ6JP ' + item + ' ' + JSON.stringify(value));

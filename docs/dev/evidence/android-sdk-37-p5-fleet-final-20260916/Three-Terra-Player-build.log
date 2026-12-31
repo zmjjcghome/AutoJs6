@@ -132,7 +132,7 @@ MARKDOWN_OK languages=10 artifacts=36 mode=check
 > Task :app:assembleDebug
 
 =====================================================================
-Version information for autojs6-plugin-three-terra-player app library
+Version information for idlefish6-plugin-three-terra-player app library
 ---------------------------------------------------------------------
 Version name: 1.6.2
 Version code: 37
@@ -143,7 +143,7 @@ Java version: 21
 
 
 > Task :app:verifyDebugNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Three-Terra-Player\app\build\reports\native-alignment\Debug.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-Three-Terra-Player\app\build\reports\native-alignment\Debug.json
 
 > Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:bundleDebugClassesToCompileJar
@@ -165,10 +165,10 @@ Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Th
 > Task :app:generateDebugUnitTestLintModel
 
 > Task :app:compileReleaseKotlin
-w: file:///D:/idea-projects/AutoJs6-Plugin-Three-Terra-Player/app/src/main/java/io/github/supermonster003/autojs6/plugin/threeterraplayer/AudioPlayerActivity.kt:1068:25 Unnecessary safe call on a non-null receiver of type 'Bundle'.
-w: file:///D:/idea-projects/AutoJs6-Plugin-Three-Terra-Player/app/src/main/java/io/github/supermonster003/autojs6/plugin/threeterraplayer/AudioPlayerActivity.kt:1071:30 Unnecessary safe call on a non-null receiver of type 'Bundle'.
-w: file:///D:/idea-projects/AutoJs6-Plugin-Three-Terra-Player/app/src/main/java/io/github/supermonster003/autojs6/plugin/threeterraplayer/AudioPlayerActivity.kt:1074:33 Unnecessary safe call on a non-null receiver of type 'Bundle'.
-w: file:///D:/idea-projects/AutoJs6-Plugin-Three-Terra-Player/app/src/main/java/io/github/supermonster003/autojs6/plugin/threeterraplayer/settings/SettingsActivity.kt:268:9 Check for instance is always 'true'.
+w: file:///D:/idea-projects/Idlefish6-Plugin-Three-Terra-Player/app/src/main/java/io/github/supermonster003/idlefish6/plugin/threeterraplayer/AudioPlayerActivity.kt:1068:25 Unnecessary safe call on a non-null receiver of type 'Bundle'.
+w: file:///D:/idea-projects/Idlefish6-Plugin-Three-Terra-Player/app/src/main/java/io/github/supermonster003/idlefish6/plugin/threeterraplayer/AudioPlayerActivity.kt:1071:30 Unnecessary safe call on a non-null receiver of type 'Bundle'.
+w: file:///D:/idea-projects/Idlefish6-Plugin-Three-Terra-Player/app/src/main/java/io/github/supermonster003/idlefish6/plugin/threeterraplayer/AudioPlayerActivity.kt:1074:33 Unnecessary safe call on a non-null receiver of type 'Bundle'.
+w: file:///D:/idea-projects/Idlefish6-Plugin-Three-Terra-Player/app/src/main/java/io/github/supermonster003/idlefish6/plugin/threeterraplayer/settings/SettingsActivity.kt:268:9 Check for instance is always 'true'.
 
 > Task :app:lintAnalyzeDebugAndroidTest
 > Task :app:lintAnalyzeDebug
@@ -193,8 +193,8 @@ w: file:///D:/idea-projects/AutoJs6-Plugin-Three-Terra-Player/app/src/main/java/
 > Task :app:minifyReleaseWithR8
 
 > Task :app:lintReportDebug
-Wrote HTML report to file:///D:/idea-projects/AutoJs6-Plugin-Three-Terra-Player/app/build/reports/lint-results-debug.html
-Wrote SARIF report to file:///D:/idea-projects/AutoJs6-Plugin-Three-Terra-Player/app/build/reports/lint-results-debug.sarif
+Wrote HTML report to file:///D:/idea-projects/Idlefish6-Plugin-Three-Terra-Player/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///D:/idea-projects/Idlefish6-Plugin-Three-Terra-Player/app/build/reports/lint-results-debug.sarif
 
 > Task :app:lintDebug
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -218,7 +218,7 @@ Wrote SARIF report to file:///D:/idea-projects/AutoJs6-Plugin-Three-Terra-Player
 > Task :app:assembleRelease
 
 > Task :app:verifyReleaseNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Three-Terra-Player\app\build\reports\native-alignment\Release.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-Three-Terra-Player\app\build\reports\native-alignment\Release.json
 
 > Task :app:appendDigestToReleasedFiles
 

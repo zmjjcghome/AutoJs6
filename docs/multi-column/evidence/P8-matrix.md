@@ -6,8 +6,8 @@
 
 - 最终构建 (下称 "构建 09"): 隔离克隆, 起点为共享工作区当时的 HEAD `c9a3a53fc` (含 P1 - P7 全部提交与 inrt-slim P6.26 等其他主题的提交), 加上本批的三处修复 (T60, T61, T62), 测试与脚本; 经构建闸门在工作机上运行 `:app:assembleAppDebug :app:assembleAppDebugAndroidTest`. 本批提交里的被测代码与这份构建一致 (测试另有 test10 / test11 的修正, 见下一条; 另加文档). 宿主 6.8.1, versionCode 6642; AVD API 24 用 x86 分包, 其余 AVD 用 x86_64 分包, XQ-AT72 用 arm64-v8a 分包.
 - 测试包: 模拟器上手机尺寸的前 36 个类用构建 09 的测试包 (test09), 之后的运行都用 test10 (只多出 `MultiColumnBarDeviceTest` 拖动时的一处修正, 见第 6 节); XQ-AT72 的矩阵用 test09, 浮动条用例用 test10 复跑. 阿拉伯语一轮 (3.4) 用 test11 (再多出 `PluginCenterPanesDeviceTest` 与 `MultiColumnBarDeviceTest` 在从右到左时的测试修正, 见第 6 节), 并用 test11 在三种尺寸下复跑这两个类 (从左到右), 各 19 / 19.
-- 单元测试: `:app:testAppDebugUnitTest --tests 'org.autojs.autojs.ui.explorer.*'` 37 个类 241 / 241 通过 (含 T62 新增的 `ExplorerNavigationLayoutTest` 用例).
-- 提交前的复核 (2026-11-28): 共享工作区的 HEAD 又前进了 15 笔 (inrt-slim P6.20 等, 到 `6681649f9`; 其中 46 个搬迁都在 `core/debug/` 下, 与本批的文件不重叠). 本批改动快进到 `6681649f9` 之上后: 经构建闸门在工作机上重新编译 `:app:assembleAppDebug :app:assembleAppDebugAndroidTest` 成功 (第一次把编译与单测两条构建同时排在同一个镜像上, 工作机上的 Kotlin 守护进程连不上, 回退为进程内编译后 Gradle 堆不足, 由本会话结束; 改为一次一条, `-Pkotlin.compiler.execution.strategy=in-process` 与 12 GB 堆, 编译 8 分钟), 单元测试 `org.autojs.autojs.ui.explorer.*` 37 个类 241 / 241 通过; 用这份构建在平板尺寸复跑 `device_panel_check.py` 35 / 35 (第 5 节). 提交前 HEAD 又多了 4 笔只改文档的提交 (inrt-slim 与 feedback-680 的 roadmap, 到 `bbcc74f15`), 不涉及本批文件, 没有再构建; 在 `bbcc74f15` 上重跑了 changelog 检查, 设置清单 `--check`, 附录 C 的路径核对与 `inrt_gates.py source`, 都通过; changelog 重新生成与检查无变化, 设置清单重新生成后只有文件头的日期与基线变化 (未提交), 附录 C 的路径核对重做.
+- 单元测试: `:app:testAppDebugUnitTest --tests 'com.taobao.idlefish.y.ui.explorer.*'` 37 个类 241 / 241 通过 (含 T62 新增的 `ExplorerNavigationLayoutTest` 用例).
+- 提交前的复核 (2026-11-28): 共享工作区的 HEAD 又前进了 15 笔 (inrt-slim P6.20 等, 到 `6681649f9`; 其中 46 个搬迁都在 `core/debug/` 下, 与本批的文件不重叠). 本批改动快进到 `6681649f9` 之上后: 经构建闸门在工作机上重新编译 `:app:assembleAppDebug :app:assembleAppDebugAndroidTest` 成功 (第一次把编译与单测两条构建同时排在同一个镜像上, 工作机上的 Kotlin 守护进程连不上, 回退为进程内编译后 Gradle 堆不足, 由本会话结束; 改为一次一条, `-Pkotlin.compiler.execution.strategy=in-process` 与 12 GB 堆, 编译 8 分钟), 单元测试 `com.taobao.idlefish.y.ui.explorer.*` 37 个类 241 / 241 通过; 用这份构建在平板尺寸复跑 `device_panel_check.py` 35 / 35 (第 5 节). 提交前 HEAD 又多了 4 笔只改文档的提交 (inrt-slim 与 feedback-680 的 roadmap, 到 `bbcc74f15`), 不涉及本批文件, 没有再构建; 在 `bbcc74f15` 上重跑了 changelog 检查, 设置清单 `--check`, 附录 C 的路径核对与 `inrt_gates.py source`, 都通过; changelog 重新生成与检查无变化, 设置清单重新生成后只有文件头的日期与基线变化 (未提交), 附录 C 的路径核对重做.
 - 升级检查的旧版本是 `07465950a` (P1.1 之前的提交) 的 debug 构建, 在另一个隔离克隆里构建, 与最终构建同一签名.
 - 此前的构建 05 (起点 `f2f6304a0`, 只有 T60) 上跑过一轮完整的手机与平板矩阵与升级检查 (手机 41 / 41, 平板 38 / 41, 升级 3 x 8 / 8); 平板的 3 个失败是测试设计问题 (第 6 节), 那一轮还发现了 T61 / T62. 下面只列构建 09 的结果.
 
@@ -269,7 +269,7 @@
 
 失败项的判定 (都不是本主题的缺陷, 没有改被测代码):
 
-1. 列数脚本横屏的 3 项 ("narrow rows: no file rows found" 两项, "file chooser: could not open"): 只读 AVD 上的宿主数据是新的, 主页底部一直显示设置向导的 "Welcome to AutoJs6" 欢迎条 (`MiscStateKeys.SETUP_WIZARD_WELCOME_DONE` 为 false); 横屏只有 411dp 高, 欢迎条占去约五分之一, 六个文件夹之后的文件行被挤到可见部分之下 (截图可见). 脚本假定欢迎条已经答过 (P6 最终回归时的模拟器如此). 用路径菜单脚本的 `dismiss_welcome` 关掉欢迎条后复跑 24 / 24. 属环境状态; 以后在新数据的模拟器上运行这个脚本, 先关掉欢迎条.
+1. 列数脚本横屏的 3 项 ("narrow rows: no file rows found" 两项, "file chooser: could not open"): 只读 AVD 上的宿主数据是新的, 主页底部一直显示设置向导的 "Welcome to Idlefish6" 欢迎条 (`MiscStateKeys.SETUP_WIZARD_WELCOME_DONE` 为 false); 横屏只有 411dp 高, 欢迎条占去约五分之一, 六个文件夹之后的文件行被挤到可见部分之下 (截图可见). 脚本假定欢迎条已经答过 (P6 最终回归时的模拟器如此). 用路径菜单脚本的 `dismiss_welcome` 关掉欢迎条后复跑 24 / 24. 属环境状态; 以后在新数据的模拟器上运行这个脚本, 先关掉欢迎条.
 2. 跨栏脚本第一次运行时, `ExplorerCrossPaneActionsDeviceTest` 的第一个用例遇到宿主 "Input dispatching timed out" (等待焦点事件 5 秒, 当时工作机上同时有 4 - 5 台模拟器), 仪器测试进程被结束, 用例的 tearDown 没有运行, 文件页留在 "分栏" 两栏. 之后平板的宽布局脚本 (期望平铺单列, 截图显示两栏), 面板脚本 (多选工具栏是跨栏按钮) 因此失败; 面板脚本的收藏夹几项还因为收藏夹里多出 `d05`, `p3check` 两条, "记录文件夹" 是关着的而失败, 这也是此前某一步留下的状态 (来源没有查清, 复跑时已不在). 偏好恢复为默认后复跑, 宽布局 15 / 15; 跨栏脚本复跑通过.
 3. 面板脚本在状态恢复之后的两次复跑 (33 / 35, 32 / 35) 中, 失败的是收藏夹页滑动固定 / 删除后点 "撤销" 的几项: 脚本找到 snackbar 时已过了 5 秒以上, snackbar 已消失 ("undo not tapped 5.2 s after the release"), 之后的几项跟着出错; 两次失败的项不同. 当时工作机正在运行本批的两条构建 (快进 15 笔后整体重编). 之后把在 `6681649f9` 上重新编译的构建装到重新启动的模拟器上 (工作机上已没有本批的构建) 再跑: 第一次是全新安装后冷开机的首次运行, setup 打不开测试目录 (2 / 11), 第二次 35 / 35, 与 P5 证据中平板的 35 / 35 一致. 属工作机负载下的时序问题.
 4. 主页 "插件" 标签的网格检查第一次运行时宿主崩溃: `IllegalStateException: Fragment PluginFragment ... has not been attached yet`, 堆栈自下而上是 `MainActivity` 的 Fragment 实例化监听 (pos == currentItem 时调用), `PluginFragment.onPageShow`, `PluginFragment.findPluginCenterFragment`. 这条路径来自 `5c39949d6` / `5e7862701` (2026-07 / 10), 本主题改 `PluginFragment` 的 3 笔提交 (`a24648afe`, `72fa826f6`, `e40bd0f13`) 不涉及它; 之后连续 3 次 "tab + grid" 都没有复现. 列为后续 (不在本主题修).
@@ -305,5 +305,5 @@
 
 - 冷启动目录脚本 (`device_cold_start_check.py`), 手机与平板尺寸, 浅色与深色 (`cmd uimode night yes`) 各一轮, 每轮 3 张 (工作目录, 自定义目录, 上次的目录): 各栏路径行都停在当前目录一段 (T61 修复后; 修复前第 1 栏停在 "Internal Storage" 一侧, 看不到 "work"); 活动栏的路径行底色与底部主题色线在浅色与深色下都看得出; 栏间分隔线从路径行一直到列表底部, 深色下可见而不突兀.
 - 宽布局脚本 (`device_wide_layout_check.py`) 第一次运行的竖屏截图显示页面处于 "分栏" 两栏, 由此查出前一步留下的分栏模式 (第 5 节).
-- 列数脚本 (`device_columns_check.py`) 横屏截图显示底部的 "Welcome to AutoJs6" 欢迎条占去约五分之一的高度, 文件行被挤出可见部分, 由此查出横屏两项失败的原因 (第 5 节).
+- 列数脚本 (`device_columns_check.py`) 横屏截图显示底部的 "Welcome to Idlefish6" 欢迎条占去约五分之一的高度, 文件行被挤出可见部分, 由此查出横屏两项失败的原因 (第 5 节).
 - 观感类 (动画, 闪烁, 双指缩放的手感, 厂商系统手势) 截图看不出, 留在手测清单.

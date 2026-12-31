@@ -26,7 +26,7 @@ plugin.
 
 ## Canonical plugin
 
-- Canonical path: `D:\idea-projects\AutoJs6-Plugin-Lua-Runtime`
+- Canonical path: `D:\idea-projects\Idlefish6-Plugin-Lua-Runtime`
 - Closeout revision: `49020f1e830ac9587718c7f8641d3a454c2aa951`
 - The redundant detached plugin reproduction worktree contained no unique
   tracked or untracked source and was removed before the canonical repository
@@ -41,14 +41,14 @@ not evidence for the closeout revision or the integrated host HEAD.
 
 ## Recoverable archive
 
-- `.bak/AutoJs6-Lua-Worktree-20260813-work-lua-66faf0da.bundle`
+- `.bak/Idlefish6-Lua-Worktree-20260813-work-lua-66faf0da.bundle`
   - bytes: `240134`
   - SHA-256:
     `7bd278ee04d072b6ecb7088c1d4504bbc74bf8c1f6ead7f5c4496604bfcfe580`
   - contains `refs/heads/work-lua` at `66faf0da4d55cad00082b0b6852910018664295e`
   - prerequisite: `8af5ec658d6d78ce080672c1c734b21a47b4f0c7`
   - `git bundle verify` passed after worktree and branch removal
-- `.bak/AutoJs6-Lua-Auxiliary-Evidence-20260810/`
+- `.bak/Idlefish6-Lua-Auxiliary-Evidence-20260810/`
   - retains the two small device APK snapshots, the pinned Lua 5.4.8 upstream
     archive, and two Gradle daemon logs
   - its README records byte sizes, SHA-256 hashes, provenance, and evidence
@@ -63,7 +63,7 @@ location but was not counted as reclaimed space.
 
 After the merge and archive verification:
 
-- the linked `E:\AutoJs6-Worktree-Lua` entry was removed and pruned;
+- the linked `E:\Idlefish6-Worktree-Lua` entry was removed and pruned;
 - local branch `work-lua` was deleted after proving it was merged;
 - no worktree row or local branch ref containing `lua` remains in the host
   repository;

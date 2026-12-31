@@ -2,21 +2,21 @@
 
 ## Purpose
 
-The alarm plugin (`AutoJs6-Plugin-Three-Chime-Alarm`, display name 3-Chime Alarm) gives AutoJs6 its own alarms,
-timers, a stopwatch, holiday-aware repetition, `beforeRing` decisions and dismiss challenges. AutoJs6 offers it as the
+The alarm plugin (`Idlefish6-Plugin-Three-Chime-Alarm`, display name 3-Chime Alarm) gives Idlefish6 its own alarms,
+timers, a stopwatch, holiday-aware repetition, `beforeRing` decisions and dismiss challenges. Idlefish6 offers it as the
 script module `alarms`; the system clock intents (`alarms.system`) need no plugin and are not part of this contract.
 
 Division of work (plugin roadmap D20, T11 - T13, T15, T24, T25):
 
 - The plugin owns the alarms (storage, scheduling with exact alarms, ringing, the notification and the full-screen
-  screen, ringtones, holiday data). Alarms keep ringing when AutoJs6 is not running, force-stopped or uninstalled.
+  screen, ringtones, holiday data). Alarms keep ringing when Idlefish6 is not running, force-stopped or uninstalled.
 - The host discovers and binds the plugin, normalizes and checks every script argument first, opens the script's
   ringtone files itself, keeps the script bindings (alarm id -> script path) and starts bound scripts when the plugin
   reports an event. The plugin never learns a script path.
 - Requests and answers are `Bundle`s keyed by `AlarmOptionKeys` / `AlarmResultKeys` / `AlarmEventKeys` (T24). Version 1
   declares every method of plugin 1.0.0 - 1.3.0 at once; the plugin lists the implemented ones in `alarmFeatures` (T25).
 
-The contract lives in the host module `plugin-api/alarm-api` (package `org.autojs.plugin.alarm.api`); its literals are
+The contract lives in the host module `plugin-api/alarm-api` (package `com.taobao.idlefish.y.plugin.alarm.api`); its literals are
 frozen by `AlarmContractTest`, its transaction order by `AlarmAidlOrderTest`, and its codecs are checked by
 `AlarmCodecTest`. The host client is `core/plugin/alarm` (`AlarmPluginHost`, `AlarmBindingStore`,
 `AlarmTriggerReceiver`, `AlarmTriggerDispatcher`, `AlarmRemovalGrace`).
@@ -25,13 +25,13 @@ frozen by `AlarmContractTest`, its transaction order by `AlarmAidlOrderTest`, an
 
 | Item | Value |
 | --- | --- |
-| Capability service | action `org.autojs.plugin.ALARM`, category `alarm` |
-| Info service | action `org.autojs.plugin.INFO`, category `three-chime-alarm` |
-| Permission | `org.autojs.permission.PLUGIN` (signature) on every exported entry except the `OPEN` activity, the launcher entries and the clock intent activity (protected by `com.android.alarm.permission.SET_ALARM`, as the AOSP clock) |
+| Capability service | action `com.taobao.idlefish.y.plugin.ALARM`, category `alarm` |
+| Info service | action `com.taobao.idlefish.y.plugin.INFO`, category `three-chime-alarm` |
+| Permission | `com.taobao.idlefish.y.permission.PLUGIN` (signature) on every exported entry except the `OPEN` activity, the launcher entries and the clock intent activity (protected by `com.android.alarm.permission.SET_ALARM`, as the AOSP clock) |
 | Identity | id `three-chime-alarm`, engine `alarm`, variant `default` |
-| Package | `io.github.supermonster003.autojs6.plugin.three.chime.alarm` |
-| Host trigger | broadcast action `org.autojs.autojs6.action.ALARM_TRIGGER`, receiver `AlarmTriggerReceiver` |
-| Plugin screens | activity action `org.autojs.plugin.alarm.OPEN`, string extra `page`: `alarms` (default), `timers`, `stopwatch`, `permissions`, `settings` |
+| Package | `io.github.supermonster003.idlefish6.plugin.three.chime.alarm` |
+| Host trigger | broadcast action `com.taobao.idlefish.y.action.ALARM_TRIGGER`, receiver `AlarmTriggerReceiver` |
+| Plugin screens | activity action `com.taobao.idlefish.y.plugin.alarm.OPEN`, string extra `page`: `alarms` (default), `timers`, `stopwatch`, `permissions`, `settings` |
 
 Any package that answers the capability query with engine `alarm` and variant `default` may be selected; the Plugin
 Center lists the official package once, under its INFO identity, and probes it through the capability service.
@@ -353,7 +353,7 @@ alarm.
 ### `ALARM_TRIGGER`
 
 The plugin sends an explicit ordered broadcast to the host package (`sendOrderedBroadcast` with receiver permission
-`org.autojs.permission.PLUGIN`). The host declares `AlarmTriggerReceiver` in its Manifest only, exported and protected
+`com.taobao.idlefish.y.permission.PLUGIN`). The host declares `AlarmTriggerReceiver` in its Manifest only, exported and protected
 by the same signature permission; no dynamic receiver ever registers the action (T11, as `MailTriggerReceiver`).
 
 | Extra | Type | Meaning |
@@ -645,7 +645,7 @@ All values are in `AlarmLimits`; both sides check them and the plugin's answer i
   landed, and 6640 is also the baseline build without them, so the first build that can carry them is 6641.
 - Host registration (roadmap P1.3): both discovery tables of `InstalledPluginRepository`, the engine map of the Plugin
   Center, the install wizard (tools), the manifest queries of the package, the ALARM service and the system clock
-  intents of `alarms.system`, and the `AlarmTriggerReceiver` entry behind `org.autojs.permission.PLUGIN`.
+  intents of `alarms.system`, and the `AlarmTriggerReceiver` entry behind `com.taobao.idlefish.y.permission.PLUGIN`.
 - The release AAR (`plugin-api/alarm-api/build/outputs/aar/alarm-api-release.aar`) is copied to the plugin's
   `libs/alarm-api.aar` and locked in `locks/host-api-aars.lock` (roadmap P2).
 - Dismiss challenges (roadmap P9): the host parts (the `dismiss` option and its feature gate, `Ringing.challenge`, the

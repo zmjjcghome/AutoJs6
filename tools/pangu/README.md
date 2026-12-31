@@ -1,14 +1,14 @@
 # Bundled pangu.js
 
-The Bundled Libraries plugin (AutoJs6-Plugin-Bundled-Libraries) carries the text API from
+The Bundled Libraries plugin (Idlefish6-Plugin-Bundled-Libraries) carries the text API from
 [pangu.js 10.1.0](https://github.com/vinta/pangu.js/tree/v10.1.0),
 published as [pangu 10.1.0 on npm](https://www.npmjs.com/package/pangu/v/10.1.0).
-Since augment P5.2 the AutoJs6 APK no longer has it; this build writes the
+Since augment P5.2 the Idlefish6 APK no longer has it; this build writes the
 module to the plugin's `app/src/main/assets/modules`, where the plugin's Rhino
 module tests (`PanguModuleTest`) read it (augment appendix C Q182).
 The output directory is, in this order, the one given by `--out <dir>`, the
-`AUTOJS6_BUNDLED_LIBRARIES_MODULES` environment variable, or
-`../../../AutoJs6-Plugin-Bundled-Libraries/app/src/main/assets/modules`
+`IDLEFISH6_BUNDLED_LIBRARIES_MODULES` environment variable, or
+`../../../Idlefish6-Plugin-Bundled-Libraries/app/src/main/assets/modules`
 (a checkout of the plugin next to this repository).
 `package-lock.json` pins the npm tarball integrity and the build tools.
 
@@ -31,7 +31,7 @@ From this directory:
 npm ci --ignore-scripts
 npm run build
 npm run check
-npm run build -- --out D:/work/AutoJs6-Plugin-Bundled-Libraries/app/src/main/assets/modules
+npm run build -- --out D:/work/Idlefish6-Plugin-Bundled-Libraries/app/src/main/assets/modules
 ```
 
 The plugin's Gradle build consumes the committed files and does not need npm or a

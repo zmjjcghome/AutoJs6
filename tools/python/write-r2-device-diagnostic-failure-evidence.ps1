@@ -56,8 +56,8 @@ $ErrorActionPreference = 'Stop'
 # This source-only helper consumes an already-finished diagnostic transcript.
 # It does not invoke a runner, Gradle, ADB, or any device operation, and it can
 # only emit non-acceptance failure evidence under its selected output directory.
-$evidenceKind = 'AUTOJS6_PYTHON_R2_DEVICE_DIAGNOSTIC_FAILURE'
-$manifestKind = 'AUTOJS6_PYTHON_R2_FAILURE_HASH_MANIFEST_ENTRY'
+$evidenceKind = 'IDLEFISH6_PYTHON_R2_DEVICE_DIAGNOSTIC_FAILURE'
+$manifestKind = 'IDLEFISH6_PYTHON_R2_FAILURE_HASH_MANIFEST_ENTRY'
 $zeroSha256 = '0' * 64
 $utf8 = [Text.UTF8Encoding]::new($false, $true)
 

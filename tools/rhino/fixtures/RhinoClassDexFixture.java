@@ -1,4 +1,4 @@
-package org.autojs.rhino.fixture;
+package com.taobao.idlefish.y.rhino.fixture;
 
 /**
  * Superclass of a script class, loaded with runtime.loadDex. Regenerate the Base64 in

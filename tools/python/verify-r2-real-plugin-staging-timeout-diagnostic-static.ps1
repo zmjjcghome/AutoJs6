@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $runner = Join-Path $PSScriptRoot 'run-r2-real-plugin-staging-timeout-diagnostic.ps1'
 $testSource = Join-Path `
     (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) `
-    'app/src/androidTest/java/org/autojs/autojs/core/plugin/python/PythonRuntimeRealPluginStagingTimeoutDiagnosticTest.kt'
+    'app/src/androidTest/java/com/taobao/idlefish/y/core/plugin/python/PythonRuntimeRealPluginStagingTimeoutDiagnosticTest.kt'
 foreach ($path in @($runner, $testSource)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Missing staging-timeout diagnostic source: $path"
@@ -30,9 +30,9 @@ $requiredRunner = @(
     '$expectedDeviceAbi = ''arm64-v8a''',
     '$expectedUserIds = @(''0'', ''10'')',
     '$expectedSignerSha256 = ''2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8''',
-    '''org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginStagingTimeoutDiagnosticTest''',
+    '''com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginStagingTimeoutDiagnosticTest''',
     '''stagingDeadlineFailsBeforeOldBinderDeathThenExactRebindRunsFiniteReliablePipeOnce''',
-    '''autojs.python.r2.stagingTimeout.enabled''',
+    '''idlefish.python.r2.stagingTimeout.enabled''',
     '@(''-s'', $script:ExactSerial) + $AdbArguments',
     '@(''install'', ''--user'', ''0'', ''-t'', $Artifact.Path)',
     '@(''shell'', ''pm'', ''list'', ''users'')',
@@ -76,7 +76,7 @@ $requiredRunner = @(
 $requiredTest = @(
     'class PythonRuntimeRealPluginStagingTimeoutDiagnosticTest',
     'fun stagingDeadlineFailsBeforeOldBinderDeathThenExactRebindRunsFiniteReliablePipeOnce()',
-    'ARG_ENABLED = "autojs.python.r2.stagingTimeout.enabled"',
+    'ARG_ENABLED = "idlefish.python.r2.stagingTimeout.enabled"',
     'ParcelFileDescriptor.createReliablePipe()',
     'check(source.isNotEmpty())',
     'declaredLengthBytes = source.size.toLong()',

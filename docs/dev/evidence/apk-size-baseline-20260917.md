@@ -4,9 +4,9 @@
 
 压缩 / 原始均为 MiB. DEX 包大小为 apkanalyzer `dex packages` 归属到包的原始字节 (不含共享的字符串池 / 类型表), 与 DEX 文件原始大小不等; DEX 文件在 APK 中约按 0.39 倍压缩, 移除一个包的 APK 收益以 0.39 倍归属字节为保守下限.
 
-## autojs6-v6.8.0-universal.apk
+## idlefish6-v6.8.0-universal.apk
 
-- 路径: `D:/idea-projects/AutoJs6/app/build/outputs/apk/app/release/autojs6-v6.8.0-universal.apk`
+- 路径: `D:/idea-projects/Idlefish6/app/build/outputs/apk/app/release/idlefish6-v6.8.0-universal.apk`
 - SHA-256: `074e67bfa1725a7de1429708accb854afc9b1f5f010fab3a6dc213fb5ae6ed50`
 
 | 指标 | 值 |
@@ -56,8 +56,8 @@
 | --- | ---: | ---: |
 | org | 162,178 | 15.86 |
 | com | 148,393 | 13.39 |
-| org.autojs | 94,176 | 9.52 |
-| org.autojs.autojs | 85,173 | 8.48 |
+| com.taobao.idlefish.y | 94,176 | 9.52 |
+| com.taobao.idlefish.y | 85,173 | 8.48 |
 | com.android | 76,688 | 7.30 |
 | com.android.tools.r8 | 70,320 | 6.59 |
 | androidx | 66,373 | 6.29 |
@@ -155,9 +155,9 @@
 | 0.05 | 0.05 | assets/sample/σ¢╛σâÅΣ╕ÄΘó£Φë▓/µë╛σ¢╛/super_mario.jpg |
 | 0.05 | 0.48 | assets/indices/all_android_classes.json |
 
-## autojs6-v6.8.0-arm64-v8a.apk
+## idlefish6-v6.8.0-arm64-v8a.apk
 
-- 路径: `D:/idea-projects/AutoJs6/app/build/outputs/apk/app/release/autojs6-v6.8.0-arm64-v8a.apk`
+- 路径: `D:/idea-projects/Idlefish6/app/build/outputs/apk/app/release/idlefish6-v6.8.0-arm64-v8a.apk`
 - SHA-256: `98bb9faf5cfdda8357ea8bfb63f5f660392f0ddb3b6d4570151e1b2215953375`
 
 | 指标 | 值 |
@@ -204,8 +204,8 @@
 | --- | ---: | ---: |
 | org | 162,178 | 15.86 |
 | com | 148,393 | 13.39 |
-| org.autojs | 94,176 | 9.52 |
-| org.autojs.autojs | 85,173 | 8.48 |
+| com.taobao.idlefish.y | 94,176 | 9.52 |
+| com.taobao.idlefish.y | 85,173 | 8.48 |
 | com.android | 76,688 | 7.30 |
 | com.android.tools.r8 | 70,320 | 6.59 |
 | androidx | 66,373 | 6.29 |

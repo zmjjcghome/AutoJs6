@@ -4,11 +4,11 @@ Usage:
   py -3.12 -I -u tools/jetbrains-p7/dev_client_identity_check.py -s SERIAL [--out DIR] [--cases server,client]
 
 The host must be a debuggable build containing P7.1 (run-as and the DevClientIdentity class). Steps:
-  server  server mode (the IDE connects to AutoJs6, adb forward to 7347): a hello without `client` (VSCode extension)
+  server  server mode (the IDE connects to Idlefish6, adb forward to 7347): a hello without `client` (VSCode extension)
           and a hello with `client: "jetbrains"` + `ide` connect side by side; checks the identities the host keeps,
           captures the connect toasts, the server mode manager (one row per client, JetBrains icon) and the
           disconnect toast of the JetBrains client.
-  client  client mode (AutoJs6 connects to the IDE, adb reverse to a port on this PC): a JetBrains client that first
+  client  client mode (Idlefish6 connects to the IDE, adb reverse to a port on this PC): a JetBrains client that first
           answers `pending` (approval hint names the IDE) and then accepts, with the client mode manager captured;
           a JetBrains client 0.9.0 and a VSCode extension 1.0.12 that the host must reject (dialog captured); a
           VSCode extension 1.3.0 without `client` that is accepted as before.
@@ -44,7 +44,7 @@ JETBRAINS = {'client': 'jetbrains', 'clientVersion': '1.0.0', 'ide': 'WebStorm 2
 # Host script run by RunIntentActivity. "ui" gives it an Activity, so the managers and the rejection dialog can show.
 # zh-CN: 由 RunIntentActivity 运行的宿主脚本. "ui" 模式提供 Activity, 管理器与拒绝对话框得以显示.
 PROBE = r'''%UI%
-let host = org.autojs.autojs.AutoJs.getInstance();
+let host = com.taobao.idlefish.y.Idlefish.getInstance();
 let methods = host.getClass().getMethods();
 let svc = null;
 for (let i = 0; i < methods.length; i++) {
@@ -57,11 +57,11 @@ let describe = function (tag, conn) {
     out(tag + ' kind=' + id.getKind() + ' display=' + id.getDisplayName() + ' | description=' + id.getDescription()
         + ' | version=' + id.getDisplayVersion() + ' protocol=' + conn.getPeerProtocolVersion() + ' name=' + conn.getPeerName());
 };
-let notify = org.autojs.autojs.core.pref.keys.ConnectionKeys.SERVER_MODE_NOTIFY_CONNECTION_CHANGES;
+let notify = com.taobao.idlefish.y.core.pref.keys.ConnectionKeys.SERVER_MODE_NOTIFY_CONNECTION_CHANGES;
 if (mode === 'state') {
     let conns = svc.getServerConnections();
     out('state notify=' + notify.get() + ' server=' + conns.size()
-        + ' clientNormally=' + org.autojs.autojs.pluginclient.JsonSocketClient.Companion.isClientSocketNormallyClosed());
+        + ' clientNormally=' + com.taobao.idlefish.y.pluginclient.JsonSocketClient.Companion.isClientSocketNormallyClosed());
     for (let i = 0; i < conns.size(); i++) describe('server', conns.get(i));
     out('state end');
 } else if (mode === 'notify') {
@@ -69,15 +69,15 @@ if (mode === 'state') {
     notify.set(arg === 'true');
     out('notify before=' + before + ' now=' + notify.get());
 } else if (mode === 'client-normally') {
-    org.autojs.autojs.pluginclient.JsonSocketClient.Companion.setClientSocketNormallyClosed(arg === 'true');
-    out('notify clientNormally=' + org.autojs.autojs.pluginclient.JsonSocketClient.Companion.isClientSocketNormallyClosed());
+    com.taobao.idlefish.y.pluginclient.JsonSocketClient.Companion.setClientSocketNormallyClosed(arg === 'true');
+    out('notify clientNormally=' + com.taobao.idlefish.y.pluginclient.JsonSocketClient.Companion.isClientSocketNormallyClosed());
 } else if (mode === 'server-manager') {
-    let tool = new org.autojs.autojs.app.tool.JsonSocketServerTool(activity);
-    let dialog = org.autojs.autojs.ui.devplugin.ServerModeManagerDialog.Companion.show(activity, tool);
+    let tool = new com.taobao.idlefish.y.app.tool.JsonSocketServerTool(activity);
+    let dialog = com.taobao.idlefish.y.ui.devplugin.ServerModeManagerDialog.Companion.show(activity, tool);
     out('manager shown');
     setTimeout(function () { dialog.dismiss(); out('manager closed'); activity.finish(); exit(); }, hold * 1000);
 } else if (mode === 'client') {
-    let Client = org.autojs.autojs.pluginclient.JsonSocketClient;
+    let Client = com.taobao.idlefish.y.pluginclient.JsonSocketClient;
     svc.connectToRemoteServer(activity, arg, false).subscribe(function () {}, function (e) { out('client error ' + e); });
     threads.start(function () {
         let deadline = Date.now() + 15000;
@@ -94,8 +94,8 @@ if (mode === 'state') {
         ui.run(function () {
             let dialog = null;
             if (svc.isJsonSocketClientConnected()) {
-                let tool = new org.autojs.autojs.app.tool.JsonSocketClientTool(activity);
-                dialog = org.autojs.autojs.ui.devplugin.ClientModeManagerDialog.Companion.show(activity, tool);
+                let tool = new com.taobao.idlefish.y.app.tool.JsonSocketClientTool(activity);
+                dialog = com.taobao.idlefish.y.ui.devplugin.ClientModeManagerDialog.Companion.show(activity, tool);
                 out('manager shown');
             }
             setTimeout(function () {

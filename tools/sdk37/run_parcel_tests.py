@@ -13,13 +13,13 @@ import sys
 from physical_device import Device, package_name, parse_instrumentation, snapshot, utc_now, write_json
 
 
-HOST = "org.autojs.autojs6"
-PREFIX = "org.autojs.autojs."
+HOST = "com.taobao.idlefish.y"
+PREFIX = "com.taobao.idlefish.y."
 CONTROL_CLASS = PREFIX + "compat.ParcelCompatibilityDeviceTest"
 PLUGIN_CLASS = PREFIX + "compat.ParcelPluginRoundTripDeviceTest"
 CONTROLS = [CONTROL_CLASS + "#" + name for name in (
     "underReadingParcelableMatchesTheLocalCompatPolicy", "underReadingParcelableMatchesTheRemoteCompatPolicy")]
-PLUGIN_PREFIX = "io.github.supermonster003.autojs6.plugin."
+PLUGIN_PREFIX = "io.github.supermonster003.idlefish6.plugin."
 PLUGINS = {
     "opencv": ("opencv", PREFIX + "core.plugin.opencv.OpenCvPluginHostDeviceTest#installedOpenCvPluginLoadsAndRunsThroughHostJavaAbi"),
     "imagequant": ("imagequant", PREFIX + "core.plugin.imagequant.ImageQuantPluginHostDeviceTest#installedPluginLoadsAndProducesIndexedPng"),
@@ -124,7 +124,7 @@ def main():
         command = ["am", "instrument", "-w", "-r", "-e", "class", ",".join(expected),
                    "-e", "sdk37.parcelHardening", args.hardening,
                    "-e", "sdk37.pluginPackages", ",".join(packages),
-                   "-e", "autojs.luaRuntime.officialProvider.enabled", "true",
+                   "-e", "idlefish.luaRuntime.officialProvider.enabled", "true",
                    "-e", "yoloR2Enabled", "true",
                    HOST + ".test/androidx.test.runner.AndroidJUnitRunner"]
         device_time = device.shell("date", "+%m-%d %H:%M:%S.000")

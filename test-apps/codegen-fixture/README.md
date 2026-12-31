@@ -3,10 +3,10 @@
 This debug-only View application supplies reproducible screens and an independent oracle for the layout-code-generation dataset. It is never a host dependency or production distribution. Build with `:test-apps:codegen-fixture:assembleDebug`; install the APK with `adb install -t -r`.
 
 ```
-adb shell am start -S -n org.autojs.test.codegen.fixture/.MainActivity --es screen list --el seed 42 --es mutations shuffle,retext --es stateId list-42-s1 --es runId capture-42
-adb exec-out run-as org.autojs.test.codegen.fixture cat files/ready.json
-adb exec-out run-as org.autojs.test.codegen.fixture cat files/truth/list-42-s1.json
-adb exec-out run-as org.autojs.test.codegen.fixture cat files/receipts.jsonl
+adb shell am start -S -n com.taobao.idlefish.y.test.codegen.fixture/.MainActivity --es screen list --el seed 42 --es mutations shuffle,retext --es stateId list-42-s1 --es runId capture-42
+adb exec-out run-as com.taobao.idlefish.y.test.codegen.fixture cat files/ready.json
+adb exec-out run-as com.taobao.idlefish.y.test.codegen.fixture cat files/truth/list-42-s1.json
+adb exec-out run-as com.taobao.idlefish.y.test.codegen.fixture cat files/receipts.jsonl
 ```
 
 `screen` is one of `login`, `list`, `settings`, `grid`, `tabs`, `dialog`, `nested-scroll`, `no-id`. The list uses RecyclerView; nested scroll panels start between their limits so either scroll action is available. Six tagged controls per family remain present after every mutation. Untagged filler rows supply deletion and insertion cases. All target bounds must be fully visible before readiness is published.
@@ -52,7 +52,7 @@ Stable target suffixes (each prefixed by `screen + "."`):
 
 The fixture unit tests exercise all eight families, 48 seeds, target retention, deterministic ordered mutations, honest no-op reporting, and input rejection. Device collection should additionally compare oracle bytes across two launches and associate all targets with captured accessibility nodes for every family and mutation.
 
-Run the repeatable device smoke from the repository root (the device must have the debug fixture and an enabled AutoJs6 accessibility service):
+Run the repeatable device smoke from the repository root (the device must have the debug fixture and an enabled Idlefish6 accessibility service):
 
 ```
 python test-apps/codegen-fixture/tools/smoke.py --adb /path/to/adb --serial DEVICE_SERIAL --output build/codegen-model/fixture-smoke

@@ -2,9 +2,9 @@
 
 <!DOCTYPE resources [
 
-    <!ENTITY url_github_autojs6 "https://github.com/SuperMonster003/AutoJs6">
+    <!ENTITY url_github_idlefish6 "https://github.com/SuperMonster003/Idlefish6">
 
-    <!ENTITY url_github_autojs6_vscode_extension "https://github.com/SuperMonster003/AutoJs6-VSCode-Extension">
+    <!ENTITY url_github_idlefish6_vscode_extension "https://github.com/SuperMonster003/Idlefish6-VSCode-Extension">
 
     ]>
 
@@ -22,7 +22,7 @@
     <string name="entry_timed_task_backend_alarm" translatable="false">AlarmManager</string>
     <string name="entry_timed_task_backend_job" translatable="false">JobScheduler</string>
     <string name="entry_timed_task_backend_work" translatable="false">WorkManager</string>
-    <string name="format_default_package_name" formatted="true" translatable="false">org.autojs.autojs6.%s</string>
+    <string name="format_default_package_name" formatted="true" translatable="false">com.taobao.idlefish.y.%s</string>
     <string name="id_launcher_shortcut_docs" translatable="false">shortcut_$_docs</string>
     <string name="id_launcher_shortcut_log" translatable="false">shortcut_$_log</string>
     <string name="id_launcher_shortcut_plugin_center" translatable="false">shortcut_$_plugin_center</string>
@@ -46,7 +46,7 @@
     <string name="symbol_middle_dot" translatable="false">·</string>
     <string name="symbol_pipe" translatable="false">|</string>
     <string name="text_ace_editor_font_unknown_size" translatable="false">-- KiB</string>
-    <string name="text_autojs4" translatable="false">AutoJs4</string>
+    <string name="text_idlefish4" translatable="false">Idlefish4</string>
     <string name="text_bks" translatable="false">BKS</string>
     <string name="text_broadcast_action_prefix" translatable="false">android.intent.action.</string>
     <string name="text_clear_updates_checked_states_description" translatable="false">NoNewer, Postponed, Check, AutoCheck</string>
@@ -66,7 +66,7 @@
     <string name="text_sample_string" translatable="false">Sample string</string>
     <string name="text_str_colon_space_str_formatter" translatable="false">%s: %s</string>
     <string name="text_three_stove_agent" translatable="false">3-Stove Agent</string>
-    <string name="uri_autojs6_download_link" translatable="false">https://github.com/SuperMonster003/AutoJs6/releases</string>
-    <string name="url_github_autojs6_issues" translatable="false">&url_github_autojs6;/issues</string>
+    <string name="uri_idlefish6_download_link" translatable="false">https://github.com/SuperMonster003/Idlefish6/releases</string>
+    <string name="url_github_idlefish6_issues" translatable="false">&url_github_idlefish6;/issues</string>
 
 </resources>

@@ -21,17 +21,17 @@ matrix and not a claim about every Android build, vendor, ABI, or device.
 
 - Host commit: `b276708646b127e64b7f43af4ede94839004d0c9` (`test(dex): expand R5 classpath device coverage`).
 - Plugin release-source commit: `e5804757d926d45db219fc2eb4b2b128714b4160`.
-- Host build: AutoJs6 6.8.0, `versionCode=5276`, minSdk 24, targetSdk 36.
+- Host build: Idlefish6 6.8.0, `versionCode=5276`, minSdk 24, targetSdk 36.
 - Host and androidTest APKs were produced in the clean detached worktree
-  `D:\idea-projects\AutoJs6-R5-Classpath` with
+  `D:\idea-projects\Idlefish6-R5-Classpath` with
   `.\gradlew.bat :app:assembleAppDebug :app:assembleAppDebugAndroidTest --offline --no-daemon --console=plain`;
   the build completed successfully with 680 tasks.
 - Plugin artifact: DEX Compiler v1.1.0 (`versionCode=5`), D8/R8 8.13.22.
 
 | Role | Bytes | SHA-256 |
 |---|---:|---|
-| AutoJs6 universal Debug | 43,975,067 | `24f4ee855174b994d9e37472b48120b2059cc82f3e64507c447799b95dfcaa8f` |
-| AutoJs6 androidTest | 1,508,760 | `2b82aabf644cc1c2cc2983faf902d57ca93975bfb59197245fca9e34eea2fdcb` |
+| Idlefish6 universal Debug | 43,975,067 | `24f4ee855174b994d9e37472b48120b2059cc82f3e64507c447799b95dfcaa8f` |
+| Idlefish6 androidTest | 1,508,760 | `2b82aabf644cc1c2cc2983faf902d57ca93975bfb59197245fca9e34eea2fdcb` |
 | DEX Compiler v1.1.0 Release | 6,642,158 | `a8fe8b64723c0bae58c94a3129ce58043ea2cb2ef5a8b168b0a861f8d11b9205` |
 
 All three APKs passed APK Signature Scheme v2 verification and have the same complete signer
@@ -53,7 +53,7 @@ accepted exactly these three reports and emitted `passed=true`, `cellCount=3`, w
 API 24/25 emulator, API 26+ emulator, and arm64 physical-device roles.
 
 - Aggregate Gate:
-  `D:\idea-projects\.bak\AutoJs6-DEX-R5-Evidence-20260827\matrix-gate-d9b97e77-84ad-41dd-a0f2-a8e08eef3fea.json`.
+  `D:\idea-projects\.bak\Idlefish6-DEX-R5-Evidence-20260827\matrix-gate-d9b97e77-84ad-41dd-a0f2-a8e08eef3fea.json`.
 - Aggregate Gate bytes / SHA-256: 2,378 /
   `e2f8c722e2c539e08dd119b39d56af7a2d79581c32c3f50136939ebe43e03a24`.
 - Cell runner SHA-256:
@@ -79,6 +79,6 @@ source commit.
   remained after postflight cleanup.
 
 Raw evidence is retained under
-`D:\idea-projects\.bak\AutoJs6-DEX-R5-Evidence-20260827\classpath-release-*`. Each cell directory contains
+`D:\idea-projects\.bak\Idlefish6-DEX-R5-Evidence-20260827\classpath-release-*`. Each cell directory contains
 the frozen APK copies, recorded command stdout/stderr, `report.json`, and a self-excluding
 `files.sha256.json` manifest.

@@ -21,7 +21,7 @@
 
 auto.waitFor();
 
-/* The selectors are limited to the Settings package, so the floating console of AutoJs6 never matches. zh-CN: 选择器限定在设置的包名内, 以免匹配到 AutoJs6 的悬浮控制台. */
+/* The selectors are limited to the Settings package, so the floating console of Idlefish6 never matches. zh-CN: 选择器限定在设置的包名内, 以免匹配到 Idlefish6 的悬浮控制台. */
 const settingsIntent = new android.content.Intent(android.provider.Settings.ACTION_SETTINGS);
 const settingsPackage = context.getPackageManager().resolveActivity(settingsIntent, 0).activityInfo.packageName;
 const anyText = className("android.widget.TextView").packageName(settingsPackage);

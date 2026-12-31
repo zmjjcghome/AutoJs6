@@ -4,11 +4,11 @@ Usage:
   py -3.12 -I tools/debug/p72_gate.py -s SERIAL [--baseline-loop MS --baseline-calls MS] [--memory-gate] [--label L]
                                       [--skip-dbp | --dbp-only] [--dbp-processes N --dbp-rounds N --dbp-tolerance T]
 
-Needs the debuggable AutoJs6 app build and its instrumentation package (`:app:assembleAppDebug`,
+Needs the debuggable Idlefish6 app build and its instrumentation package (`:app:assembleAppDebug`,
 `:app:assembleAppDebugAndroidTest`) installed. Measure on a debug host or a real release host, never on a debug build
 made non-debuggable (3-Probe notes cond-breakpoint-perf.md section 8); the instrumentation needs the debug host. Run the
-JVM part first (`gradlew :app:testAppDebugUnitTest --tests org.autojs.autojs.core.debug.DebugResidueTest
---tests org.autojs.autojs.memory.StaticReferenceGuardTest`), or pass --skip-jvm.
+JVM part first (`gradlew :app:testAppDebugUnitTest --tests com.taobao.idlefish.y.core.debug.DebugResidueTest
+--tests com.taobao.idlefish.y.memory.StaticReferenceGuardTest`), or pass --skip-jvm.
 
 Items, one PASS / FAIL line each with the key numbers:
   guard    the static reference guard whitelist is current (`tools/memory/static_audit.py --guard --check`; its scope
@@ -74,11 +74,11 @@ import sys
 import xml.etree.ElementTree as ElementTree
 
 ROOT = Path(__file__).resolve().parents[2]
-PKG = 'org.autojs.autojs6'
+PKG = 'com.taobao.idlefish.y'
 RUNNER = f'{PKG}.test/androidx.test.runner.AndroidJUnitRunner'
-TEST = 'org.autojs.autojs.core.debug.DebugOffGateDeviceTest'
+TEST = 'com.taobao.idlefish.y.core.debug.DebugOffGateDeviceTest'
 STATUS_KEY = 'p72_json'
-JVM_SUITES = ('org.autojs.autojs.core.debug.DebugResidueTest', 'org.autojs.autojs.memory.StaticReferenceGuardTest')
+JVM_SUITES = ('com.taobao.idlefish.y.core.debug.DebugResidueTest', 'com.taobao.idlefish.y.memory.StaticReferenceGuardTest')
 JVM_RESULTS = ROOT / 'app' / 'build' / 'test-results' / 'testAppDebugUnitTest'
 STATUS_LINE = re.compile(r'^INSTRUMENTATION_STATUS: ' + STATUS_KEY + r'=(\{.*\})\s*$', re.M)
 

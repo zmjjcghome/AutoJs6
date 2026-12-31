@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.pinyin4j.api.** { *; }
--dontwarn org.autojs.plugin.pinyin4j.api.**
+-keep class com.taobao.idlefish.y.plugin.pinyin4j.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.pinyin4j.api.**

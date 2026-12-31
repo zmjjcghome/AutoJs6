@@ -1,5 +1,5 @@
 // ROADMAP P2.5 smoke: automator.captureScreen, which waits through ResultAdapter.wait (Kotlin since P2.5); it needs the
-// AutoJs6 accessibility service and Android 11+. Run by device_bootstrap_check.py.
+// Idlefish6 accessibility service and Android 11+. Run by device_bootstrap_check.py.
 var MARK = 'AJ6P25A';
 try {
     var capture = automator.captureScreen();

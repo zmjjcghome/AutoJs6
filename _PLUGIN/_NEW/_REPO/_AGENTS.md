@@ -1,6 +1,6 @@
-# AutoJs6 新插件仓库 AGENTS.md 参考规范
+# Idlefish6 新插件仓库 AGENTS.md 参考规范
 
-本文件用于新建 `AutoJs6-Plugin-*` 仓库时直接复制为仓库根目录的 `AGENTS.md`. 它总结了现有插件中已经稳定采用的工程约定, 并将规则区分为强制项和按需项. 新项目初始化完成后, 应删除所有不适用的说明和占位符, 让仓库内的 `AGENTS.md` 只保留真实有效的项目约束.
+本文件用于新建 `Idlefish6-Plugin-*` 仓库时直接复制为仓库根目录的 `AGENTS.md`. 它总结了现有插件中已经稳定采用的工程约定, 并将规则区分为强制项和按需项. 新项目初始化完成后, 应删除所有不适用的说明和占位符, 让仓库内的 `AGENTS.md` 只保留真实有效的项目约束.
 
 ## 1. 规则等级与适用范围
 
@@ -8,7 +8,7 @@
 - `SHOULD`: 默认遵循. 只有项目本身存在明确理由时才可偏离, 并应在仓库文档中说明原因.
 - `CONDITIONAL`: 仅在插件具备对应能力时应用, 例如原生库, 独立界面, 更新检查或文件操作.
 - 用户在当前任务中的明确要求优先于本文件.
-- 不要机械复制某个现有插件的全部实现. `AutoJs6-Plugin-OpenCC` 适合作为构建, 文档, 资源和激活协议的基础参照, 但原生 ABI, 模型, 独立界面和上游源码管理均属于按需能力.
+- 不要机械复制某个现有插件的全部实现. `Idlefish6-Plugin-OpenCC` 适合作为构建, 文档, 资源和激活协议的基础参照, 但原生 ABI, 模型, 独立界面和上游源码管理均属于按需能力.
 
 ## 2. 建仓前必须确定的标识
 
@@ -16,22 +16,22 @@
 
 | 占位符 | 示例 | 约束 |
 |---|---|---|
-| `{PROJECT_ROOT}` | `D:/idea-projects/AutoJs6-Plugin-Example-Previewer` | 新插件仓库根目录的绝对路径 |
-| `{PROJECT_NAME}` | `AutoJs6-Plugin-Example-Previewer` | Git 仓库和目录名, 使用 `AutoJs6-Plugin-` 前缀 |
-| `{ROOT_PROJECT_NAME}` | `autojs6-plugin-example-previewer` | `rootProject.name`, 使用小写 kebab-case |
+| `{PROJECT_ROOT}` | `D:/idea-projects/Idlefish6-Plugin-Example-Previewer` | 新插件仓库根目录的绝对路径 |
+| `{PROJECT_NAME}` | `Idlefish6-Plugin-Example-Previewer` | Git 仓库和目录名, 使用 `Idlefish6-Plugin-` 前缀 |
+| `{ROOT_PROJECT_NAME}` | `idlefish6-plugin-example-previewer` | `rootProject.name`, 使用小写 kebab-case |
 | `{APP_NAME}` | `Example Previewer` | 英文标题, 不可翻译 |
-| `{APPLICATION_ID}` | `io.github.supermonster003.autojs6.plugin.example.previewer` | 小写 ASCII 包名, 不包含连字符 |
+| `{APPLICATION_ID}` | `io.github.supermonster003.idlefish6.plugin.example.previewer` | 小写 ASCII 包名, 不包含连字符 |
 | `{PLUGIN_ID}` | `example-previewer` | 稳定的逻辑 ID, 使用小写 ASCII |
 | `{PLUGIN_ENGINE}` | `example` | 宿主脚本引擎或能力标识, 无引擎时按契约定义 |
 | `{PLUGIN_VARIANT}` | `default` | 插件变体, 无特殊变体时使用 `default` |
 | `{PLUGIN_SERVICE}` | `ExamplePreviewerPluginService` | 对外 Binder Service 的类名 |
 | `{CAPABILITY_API}` | `example-previewer-api` | 专用 API AAR 或模块名 |
-| `{SERVICE_ACTION}` | `org.autojs.plugin.EXAMPLE_PREVIEWER` | Binder 服务发现 action, 必须与宿主契约一致 |
+| `{SERVICE_ACTION}` | `com.taobao.idlefish.y.plugin.EXAMPLE_PREVIEWER` | Binder 服务发现 action, 必须与宿主契约一致 |
 | `{SERVICE_CATEGORY}` | `example-previewer` | Binder 服务发现 category, 必须与宿主契约一致 |
 | `{REQUIRES_HOST_VERSION}` | `3923` | 使用该契约所需的最低宿主 versionCode |
 | `{LANGUAGE_TAG}` | `zh-Hans` | 运行时选择本地化文档时使用的 BCP 47 language tag |
 | `{VERSION_NAME}` | `1.0.0` | 语义化版本名称 |
-| `{PLATFORM_VERSIONS_PLUGIN_VERSION}` | `1.7.0` | 建仓时从 `AutoJs6-Gradle-Platform-Versions/version.properties` 的 `VERSION_NAME` 读取并确认已发布到公共仓库, 不沿用模板中的历史值 |
+| `{PLATFORM_VERSIONS_PLUGIN_VERSION}` | `1.7.0` | 建仓时从 `Idlefish6-Gradle-Platform-Versions/version.properties` 的 `VERSION_NAME` 读取并确认已发布到公共仓库, 不沿用模板中的历史值 |
 | `{ABI}` | `arm64-v8a` | 发布 APK 对应的 ABI, 通用包使用 `universal` |
 | `{CRC32}` | `A1B2C3D4` | `appendDigestToReleasedFiles` 写入文件名的 CRC32 摘要 |
 
@@ -39,7 +39,7 @@
 
 - 主项目当前是否已有同类能力. 插件应拥有可选能力的真实实现, 主项目只保留入口, 能力发现, 安装或启用引导以及合理退化. 插件未安装或被禁用时, 主项目不得继续通过重复代码提供同一完整功能.
 - 现有公共插件 API 是否已经覆盖需求. 若没有, 先设计宿主与插件共同使用的契约, 常量, AIDL 和能力协商方式, 不要在两侧各自维护近似但不同的定义.
-- 插件是否真的专属于 AutoJs6. 若协议可被其他 Auto.js 衍生版本实现, 用户可见描述不应写成 `适用于 AutoJs6`, `用于 AutoJs6` 或 `为 AutoJs6 提供`.
+- 插件是否真的专属于 Idlefish6. 若协议可被其他 Auto.js 衍生版本实现, 用户可见描述不应写成 `适用于 Idlefish6`, `用于 Idlefish6` 或 `为 Idlefish6 提供`.
 - 名称是否准确表达语义. 涉及预览器时使用 `Previewer`, 不使用 `Preview`. 涉及查看器时使用 `Viewer`, 不使用 `View`. 同步覆盖项目名, 应用标题, 包名, 类名, 服务 action, category, 插件 ID, 文档, URL 和测试夹具.
 - 新项目不为尚未发布的旧名称或旧包名保留兼容层. 已发布项目改名时, 除非用户明确要求兼容, 也以新名称整体一致和可正常工作为优先.
 
@@ -185,7 +185,7 @@ if (git status --short) {
 
 ### 5.1 在线平台版本插件
 
-- MUST 使用在线 Maven 仓库中的 `io.github.supermonster003.autojs6-platform-versions` 1.7.0 或经验证的后续稳定版. 建仓时先读取 `D:/idea-projects/AutoJs6-Gradle-Platform-Versions/version.properties` 的 `VERSION_NAME`, 再确认该不可变版本已能从公共仓库解析, 并据此替换 `{PLATFORM_VERSIONS_PLUGIN_VERSION}`. 升级时所有插件仓库统一更新, 不允许新仓库复制已经过期的版本号.
+- MUST 使用在线 Maven 仓库中的 `io.github.supermonster003.autojs6-platform-versions` 1.7.0 或经验证的后续稳定版. 建仓时先读取 `D:/idea-projects/Idlefish6-Gradle-Platform-Versions/version.properties` 的 `VERSION_NAME`, 再确认该不可变版本已能从公共仓库解析, 并据此替换 `{PLATFORM_VERSIONS_PLUGIN_VERSION}`. 升级时所有插件仓库统一更新, 不允许新仓库复制已经过期的版本号.
 - 禁止使用 `mavenLocal()` 或本地 Maven 仓库解析该插件.
 - 禁止继续使用旧的本地 platform versions 实现或手工复制同一组版本解析逻辑.
 - 平台插件 MUST 在根 `settings.gradle.kts` 中应用, 且整个 `plugins` 块 MUST 位于 `includeBuild("build-logic")` 之前. 只有这样, included build 才能读取插件提前发布的版本系统属性.
@@ -234,15 +234,15 @@ plugins {
 
 - 模块自己的 `plugins` 块只负责应用插件, 不重复硬编码版本. `build-logic/settings.gradle.kts` 不应用 platform-versions; 它可通过 `System.getProperty(...)` 消费根 settings 已发布的 Java、JVM target 与 Foojay 等版本属性.
 - 接入平台插件后, 根 build 禁止继续硬编码 AGP/Kotlin/KSP 版本, 根 settings 也禁止用手工 `System.setProperty(...)` 模拟插件输出. 版本逃生门只能使用 `version.properties` 中的 `OVERRIDDEN_*`, 并应在常规构建中保持 `NONE`.
-- 官方宿主与插件仓库 MUST 完全依赖已发布平台插件内置的兼容数据, 不得提交任何 `gradle/data` 消费端覆盖. 遇到兼容数据缺失或错误时, MUST 先在 `AutoJs6-Gradle-Platform-Versions` 中修正并验证数据, 发布新的不可变稳定版本, 再统一升级消费仓的 `{PLATFORM_VERSIONS_PLUGIN_VERSION}`; 不得以消费仓单文件覆盖作为紧急修复通道.
+- 官方宿主与插件仓库 MUST 完全依赖已发布平台插件内置的兼容数据, 不得提交任何 `gradle/data` 消费端覆盖. 遇到兼容数据缺失或错误时, MUST 先在 `Idlefish6-Gradle-Platform-Versions` 中修正并验证数据, 发布新的不可变稳定版本, 再统一升级消费仓的 `{PLATFORM_VERSIONS_PLUGIN_VERSION}`; 不得以消费仓单文件覆盖作为紧急修复通道.
 - 官方消费仓不得仅为 AGP 9 built-in Kotlin 或当前中央候选下界声明 `MIN_SUPPORTED_ANDROID_GRADLE_PLUGIN_VERSION`. compileSdk、KSP 等项目事实产生的下界应由中央解析器自动推导; 中央尚不能表达的真实兼容约束应先扩展中央数据模型和测试, 而不是在单个消费仓重复维护 AGP 下界. 中央 IDE→AGP 映射的最早版本是不可由消费仓放宽的全局 IDE 支持下界; `MIN_SUPPORTED_ANDROID_STUDIO_IDE_VERSION` 与 `MIN_SUPPORTED_INTELLIJ_IDEA_IDE_VERSION` 默认省略, 只有项目确需比中央下界更高的 IDE 时才可声明并说明理由. 没有 `version.properties` 的仓库应建立包含 compileSdk、targetSdk、最低 Java/Gradle 与 `OVERRIDDEN_*=NONE` 的最小版本输入.
-- 从旧内联机制迁移时, 根插件声明与根 settings 迁移 MUST 在同一个可构建变更中完成. 使用 `AutoJs6-Gradle-Platform-Versions/.python/migrate_modules.py` 先检查/补齐根插件声明, 再使用 `migrate_downstream.py` 替换 settings; 两步之间的工作树不可作为最终结果交付.
+- 从旧内联机制迁移时, 根插件声明与根 settings 迁移 MUST 在同一个可构建变更中完成. 使用 `Idlefish6-Gradle-Platform-Versions/.python/migrate_modules.py` 先检查/补齐根插件声明, 再使用 `migrate_downstream.py` 替换 settings; 两步之间的工作树不可作为最终结果交付.
 - `*.pre-platform-versions.bak` 只用于迁移过程回滚. 新机制通过构建验证且差异审阅完成后 MUST 删除这些临时副本; `.gitignore` 规则只是防止误提交的最后一道保护, 不能替代收尾清理.
 - 从本地源码快照迁移到公共插件时, 同步移除旧快照目录及其 `includeBuild`, CI 预热/离线测试步骤, 以及仓库受 Git 跟踪的 `.idea/gradle.xml` 复合构建引用. 被忽略的本地 `.idea` 属于开发者工作区, 不纳入迁移补丁; 提醒开发者重新导入 Gradle 即可. 历史 release notes 可以保留当时的命令, 现行受跟踪的工作流和 IDE 配置不得继续指向已删除目录.
 - 迁移或新建后 MUST 确认根 settings 不再包含 `agpVersionMap`, `notations.classpath` 或为 AGP/Kotlin 注入 classpath 的旧 `buildscript` 逻辑, 并确认构建日志只打印一套平台版本决策.
-- `build-logic` SHOULD 提供 `org.autojs.build.utils`, `org.autojs.build.versions`, `org.autojs.build.signs` 和 `org.autojs.build.jvm-convention` 等约定插件. 新项目可以从 OpenCC 的当前实现复制后再精简, 不要保留无用的项目专属常量.
+- `build-logic` SHOULD 提供 `com.taobao.idlefish.y.build.utils`, `com.taobao.idlefish.y.build.versions`, `com.taobao.idlefish.y.build.signs` 和 `com.taobao.idlefish.y.build.jvm-convention` 等约定插件. 新项目可以从 OpenCC 的当前实现复制后再精简, 不要保留无用的项目专属常量.
 - `app` 模块 MUST 从 `version.properties` 和版本约定插件读取 compileSdk, minSdk, targetSdk, versionCode 和 versionName. 不要在多个模块重复硬编码.
-- `rootProject.name` 的字符串值 MUST 全部为小写. 推荐使用 `autojs6-plugin-...` 小写 kebab-case, 禁止出现 `AutoJs6-Plugin-...` 或其他大写字母.
+- `rootProject.name` 的字符串值 MUST 全部为小写. 推荐使用 `idlefish6-plugin-...` 小写 kebab-case, 禁止出现 `Idlefish6-Plugin-...` 或其他大写字母.
 - Java 和 Kotlin 编译编码 MUST 为 UTF-8. JDK 工具链版本由平台约定统一管理.
 - 依赖优先使用 Maven Central, Google Maven 或明确可信的上游仓库. 能用明确坐标时不使用模糊的 `fileTree`.
 
@@ -256,13 +256,13 @@ plugins {
 
 ### 5.2 仓库边界与冗余构建代码
 
-- Gradle 构建 MUST 自包含. 禁止引用插件仓库外部的 JAR 或 AAR, 例如 `implementation(files("../AutoJs6/lib/xxx.aar"))`, `implementation(files("$rootDir/../AutoJs6/..."))` 或指向兄弟项目的 `flatDir`.
+- Gradle 构建 MUST 自包含. 禁止引用插件仓库外部的 JAR 或 AAR, 例如 `implementation(files("../Idlefish6/lib/xxx.aar"))`, `implementation(files("$rootDir/../Idlefish6/..."))` 或指向兄弟项目的 `flatDir`.
 - 宿主提供的公共或专用 API AAR 必须复制到插件仓库自己的 `libs/`, 改为受控源码模块, 或发布到可复现的 Maven 仓库. 宿主与插件需要同步更新时分别修改各仓库, 不通过跨仓库相对路径制造隐式耦合.
 - 本地 AAR 或 JAR SHOULD 有来源, 版本和 SHA-256 锁定信息. 更新二进制时同步更新锁文件和契约测试.
 - 除非插件明确集成 Visual Studio Code 或其扩展协议, 从 `version.properties`, `build-logic`, Gradle 脚本和相关文档中移除不必要的 VSCode 版本要求代码, 包括 `vscodeExtRequiredVersion` 等字段, accessor, 文档注释, 校验和版本映射. 名称中包含 `vscode-*` 的真实运行时依赖若确实被功能使用, 不属于可机械删除的版本要求代码.
 - 移除不必要的 `id("org.jetbrains.kotlin.android")` 声明. 先检查平台版本插件, Android Gradle Plugin 和 `build-logic` 是否已经提供 Kotlin Android 支持, 避免在 `settings.gradle.kts`, 根脚本, app 模块或 convention plugin 中重复声明.
 - 只有经过构建验证且确实无法由现有约定提供 Kotlin 支持时才保留 `org.jetbrains.kotlin.android`, 并在附近注释其必要原因.
-- 清理构建脚本时不得删除签名解析, `signingConfigs`, release signing 选择, `org.autojs.build.signs` 或发布产物校验等签名相关代码.
+- 清理构建脚本时不得删除签名解析, `signingConfigs`, release signing 选择, `com.taobao.idlefish.y.build.signs` 或发布产物校验等签名相关代码.
 
 ### 5.3 插件 API 依赖
 
@@ -277,9 +277,9 @@ plugins {
 
 | 宿主源文件 | 插件目标文件 | Git 处理 |
 |---|---|---|
-| `D:/idea-projects/AutoJs6/.gitignore` | `{PROJECT_ROOT}/.gitignore` | 按插件实际目录适当修改或补充后提交 |
-| `D:/idea-projects/AutoJs6/sign.properties` | `{PROJECT_ROOT}/sign.properties` | 本地签名配置, 必须忽略, 不得提交 |
-| `D:/idea-projects/AutoJs6/app/sm003.jks` | `{PROJECT_ROOT}/app/sm003.jks` | 本地签名密钥, 必须忽略, 不得提交 |
+| `D:/idea-projects/Idlefish6/.gitignore` | `{PROJECT_ROOT}/.gitignore` | 按插件实际目录适当修改或补充后提交 |
+| `D:/idea-projects/Idlefish6/sign.properties` | `{PROJECT_ROOT}/sign.properties` | 本地签名配置, 必须忽略, 不得提交 |
+| `D:/idea-projects/Idlefish6/app/sm003.jks` | `{PROJECT_ROOT}/app/sm003.jks` | 本地签名密钥, 必须忽略, 不得提交 |
 
 - `{PROJECT_ROOT}` 表示新插件项目根目录. 复制后检查 `storeFile` 能从新项目正确解析, 不在文档或日志输出密码内容.
 - `.gitignore` MUST 至少忽略 `/sign.properties`, `/local.properties`, `*.jks`, `*.keystore` 和 `*.pre-platform-versions.bak`, 因而包括 `/app/sm003.jks` 以及平台版本迁移脚本的临时回滚副本. 在第一次提交前使用 `git check-ignore` 验证签名文件与迁移备份确实不会进入索引.
@@ -323,7 +323,7 @@ ColorOS 等设备可能让新安装应用保持停止状态. 所有新插件 MUS
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <uses-permission android:name="org.autojs.permission.PLUGIN" />
+    <uses-permission android:name="com.taobao.idlefish.y.permission.PLUGIN" />
 
     <application
         android:allowBackup="false"
@@ -332,11 +332,11 @@ ColorOS 等设备可能让新安装应用保持停止状态. 所有新插件 MUS
         android:supportsRtl="true">
 
         <meta-data
-            android:name="org.autojs.plugin.WAKE_ACTIVITY"
+            android:name="com.taobao.idlefish.y.plugin.WAKE_ACTIVITY"
             android:value=".WakeActivity" />
 
         <meta-data
-            android:name="org.autojs.plugin.info.AUTHOR"
+            android:name="com.taobao.idlefish.y.plugin.info.AUTHOR"
             android:value="@string/plugin_author" />
 
         <activity
@@ -344,18 +344,18 @@ ColorOS 等设备可能让新安装应用保持停止状态. 所有新插件 MUS
             android:excludeFromRecents="true"
             android:exported="true"
             android:finishOnTaskLaunch="true"
-            android:permission="org.autojs.permission.PLUGIN"
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN"
             android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
                 <category android:name="android.intent.category.DEFAULT" />
-                <action android:name="org.autojs.plugin.action.WAKE" />
+                <action android:name="com.taobao.idlefish.y.plugin.action.WAKE" />
             </intent-filter>
         </activity>
 
         <service
             android:name=".{PLUGIN_SERVICE}"
             android:exported="true"
-            android:permission="org.autojs.permission.PLUGIN">
+            android:permission="com.taobao.idlefish.y.permission.PLUGIN">
             <intent-filter>
                 <action android:name="{SERVICE_ACTION}" />
                 <category android:name="{SERVICE_CATEGORY}" />
@@ -380,12 +380,12 @@ class WakeActivity : Activity() {
 
 ### 6.2 激活要求
 
-- `org.autojs.plugin.WAKE_ACTIVITY` 的值必须能解析到真实且启用的 Activity.
-- Wake Activity MUST 为 `exported=true`, 使用 `Theme.NoDisplay`, 受 `org.autojs.permission.PLUGIN` 保护, 响应 `org.autojs.plugin.action.WAKE` 与默认 category, 启动后立即结束.
+- `com.taobao.idlefish.y.plugin.WAKE_ACTIVITY` 的值必须能解析到真实且启用的 Activity.
+- Wake Activity MUST 为 `exported=true`, 使用 `Theme.NoDisplay`, 受 `com.taobao.idlefish.y.permission.PLUGIN` 保护, 响应 `com.taobao.idlefish.y.plugin.action.WAKE` 与默认 category, 启动后立即结束.
 - 不要给 Wake Activity 添加主界面副作用, 网络请求, 模型加载或耗时初始化.
-- 所有对外 Activity 和 Service 均逐项审查 `android:exported`. 插件契约入口 MUST 使用 `org.autojs.permission.PLUGIN` 或契约规定的等价保护.
+- 所有对外 Activity 和 Service 均逐项审查 `android:exported`. 插件契约入口 MUST 使用 `com.taobao.idlefish.y.permission.PLUGIN` 或契约规定的等价保护.
 - Binder 服务的 action, category, service class 和包名必须与宿主发现逻辑完全一致. 大小写差异也视为错误.
-- 若主能力接口本身不提供 `PluginInfo`, 或宿主设置页要求统一的信息入口, `CONDITIONAL` 增加受权限保护的 `org.autojs.plugin.INFO` Service, 实现 `IPluginInfoProvider`.
+- 若主能力接口本身不提供 `PluginInfo`, 或宿主设置页要求统一的信息入口, `CONDITIONAL` 增加受权限保护的 `com.taobao.idlefish.y.plugin.INFO` Service, 实现 `IPluginInfoProvider`.
 - 独立 UI 插件可按需增加 launcher 或 `ACTION_VIEW` 入口. 这些入口不能替代 Wake Activity.
 
 ### 6.3 激活验收
@@ -442,7 +442,7 @@ override fun getInfo(): PluginInfo {
 
 ## 9. 主项目职责与合理退化
 
-如果新插件同时需要修改 `D:/idea-projects/AutoJs6`, MUST 遵循以下边界:
+如果新插件同时需要修改 `D:/idea-projects/Idlefish6`, MUST 遵循以下边界:
 
 - 主项目保留合适的菜单, 文件操作, 设置项或脚本 API 入口.
 - 主项目先发现插件状态, 再区分 `未安装`, `已安装但未激活或禁用`, `版本不兼容`, `调用失败` 和 `可用`.
@@ -455,10 +455,10 @@ override fun getInfo(): PluginInfo {
 
 若改动公开脚本 API, 还要检查并同步:
 
-- `D:/webstorm-projects/AutoJs6-Documentation`
-- `D:/webstorm-projects/AutoJs6-TypeScript-Declarations`
-- `D:/idea-projects/AutoJs6-Plugin-Offline-Docs`
-- `D:/idea-projects/AutoJs6-Plugin-Ace-Editor`
+- `D:/webstorm-projects/Idlefish6-Documentation`
+- `D:/webstorm-projects/Idlefish6-TypeScript-Declarations`
+- `D:/idea-projects/Idlefish6-Plugin-Offline-Docs`
+- `D:/idea-projects/Idlefish6-Plugin-Ace-Editor`
 
 仅在真实涉及对应 API 时运行这些关联项目的生成脚本. 生成后按各仓库 `AGENTS.md` 处理版本, 测试和提交.
 
@@ -495,8 +495,8 @@ override fun getInfo(): PluginInfo {
 - 每个 locale MUST 有 `R.string.plugin_description`.
 - 描述简洁, 直接说明作用或功能, 句尾不加点号或其他终止标点.
 - 禁止使用 `文件管理器插件. xxx` 或同义前缀. 插件即使可从文件管理器调用, 描述也应强调其本身能力.
-- 除专属关系明确的插件, 避免 `适用于 AutoJs6`, `用于 AutoJs6`, `为 AutoJs6 提供` 及其他把功能限定到 AutoJs6 的表述.
-- 示例: `预览 HTML 文件并检查页面内容` 优于 `文件管理器插件. 为 AutoJs6 提供 HTML 预览功能.`
+- 除专属关系明确的插件, 避免 `适用于 Idlefish6`, `用于 Idlefish6`, `为 Idlefish6 提供` 及其他把功能限定到 Idlefish6 的表述.
+- 示例: `预览 HTML 文件并检查页面内容` 优于 `文件管理器插件. 为 Idlefish6 提供 HTML 预览功能.`
 - 英文示例: `Previews HTML files and inspects page content`, 句尾不加 `.`.
 
 ### 10.4 排序与标点
@@ -564,7 +564,7 @@ override fun getInfo(): PluginInfo {
 - 不写 Android Studio 或 IntelliJ IDEA 版本信息. 构建所需 JDK, Gradle 和 Android SDK 只在确有用户价值时简洁说明.
 - 不向普通用户解释 `supportedAbis = emptyArray()`, 内部 ABI 拆分策略, 安全边界声明, 证书签名过程或其他实现细枝末节, 除非它们直接影响安装, 权限, 数据或兼容性.
 - 不把文件管理器入口写成插件的唯一用途, 除非插件确实只能通过该入口工作.
-- 描述插件与 AutoJs6 的关系时保持克制. 专属协议, 离线文档和 APK 构建模板等明确专属能力可以说明依赖关系.
+- 描述插件与 Idlefish6 的关系时保持克制. 专属协议, 离线文档和 APK 构建模板等明确专属能力可以说明依赖关系.
 - README 中的链接必须指向真实仓库, release, issue, license 和生成 changelog, 不保留复制来源的 slug.
 
 ## 12. Changelog
@@ -582,7 +582,7 @@ override fun getInfo(): PluginInfo {
 - 当前版本来自 `version.properties` 的 `VERSION_NAME`, 忽略 Alpha 或 Beta 等后缀后使用 `vX.Y.Z` key.
 - `released_date` 更新为当日日期, 格式遵循既有 JSON, 推荐 `YYYY/MM/DD`.
 - 同一分类内条目按功能关系和用户影响排序, 不把相关内容分散到多个位置.
-- 与 AutoJs6 GitHub Issue 有关时 MUST 按既有格式写明 Issue 引用.
+- 与 Idlefish6 GitHub Issue 有关时 MUST 按既有格式写明 Issue 引用.
 
 ### 12.3 固定标签与写法
 
@@ -719,7 +719,7 @@ py .python/generate_markdown.py --check
 
 ### 激活与契约
 
-- [ ] Manifest 声明 `org.autojs.permission.PLUGIN`.
+- [ ] Manifest 声明 `com.taobao.idlefish.y.permission.PLUGIN`.
 - [ ] `WAKE_ACTIVITY`, Wake Activity, WAKE action 和默认 category 完整且可解析.
 - [ ] 导出的插件组件受权限保护.
 - [ ] 服务可按正式 action/category 发现并显式绑定.
@@ -732,7 +732,7 @@ py .python/generate_markdown.py --check
 - [ ] Application Label 为不可翻译英文.
 - [ ] `app/src/main/res/mipmap/ic_launcher.png` 存在, 可辨识且与 Manifest 和 README 引用一致.
 - [ ] 10 种语言资源完整, 默认英语与 `values-en` 共有内容一致.
-- [ ] `plugin_description` 简洁, 无句尾点号, 无文件管理器前缀, 无不必要的 AutoJs6 表述.
+- [ ] `plugin_description` 简洁, 无句尾点号, 无文件管理器前缀, 无不必要的 Idlefish6 表述.
 - [ ] 资源字符串无全角或 CJK 标点, 省略号使用 `...`.
 - [ ] string 按 name 排序, 不可翻译项和 plurals 位于正确文件.
 - [ ] README 使用 OpenCC 风格居中 `<div>`, 无 Android Studio 或 IntelliJ IDEA 版本信息.
@@ -757,11 +757,11 @@ py .python/generate_markdown.py --check
 
 只读取完成当前任务所需的参考, 不复制项目专属内容:
 
-- 构建平台, Wake 激活, PluginInfo, 多语言生成和 README 样式: `D:/idea-projects/AutoJs6-Plugin-OpenCC`
-- 纯 JVM PluginInfo 与真实 Binder 测试: `D:/idea-projects/AutoJs6-Plugin-Pinyin4j`
-- 原生 ABI, 发布产物和 16 KB 验证: `D:/idea-projects/AutoJs6-Plugin-OpenCC` 与 `D:/idea-projects/AutoJs6-Plugin-MediaInfo`
-- Explorer Action, 独立设置和内置发行历史: `D:/idea-projects/AutoJs6-Plugin-Three-Amber-Player` 与 `D:/idea-projects/AutoJs6-Plugin-Three-Terra-Player`
-- 更新对话框与发行历史页面: `D:/idea-projects/AutoJs6-Plugin-Three-Stone-AI`
-- 宿主入口, 插件发现, 安装和启用引导: `D:/idea-projects/AutoJs6`
+- 构建平台, Wake 激活, PluginInfo, 多语言生成和 README 样式: `D:/idea-projects/Idlefish6-Plugin-OpenCC`
+- 纯 JVM PluginInfo 与真实 Binder 测试: `D:/idea-projects/Idlefish6-Plugin-Pinyin4j`
+- 原生 ABI, 发布产物和 16 KB 验证: `D:/idea-projects/Idlefish6-Plugin-OpenCC` 与 `D:/idea-projects/Idlefish6-Plugin-MediaInfo`
+- Explorer Action, 独立设置和内置发行历史: `D:/idea-projects/Idlefish6-Plugin-Three-Amber-Player` 与 `D:/idea-projects/Idlefish6-Plugin-Three-Terra-Player`
+- 更新对话框与发行历史页面: `D:/idea-projects/Idlefish6-Plugin-Three-Stone-AI`
+- 宿主入口, 插件发现, 安装和启用引导: `D:/idea-projects/Idlefish6`
 
 参考时以这些仓库的当前代码为准, 不以历史 README 或旧 release 中已经淘汰的写法为准. 复制骨架后必须替换身份字段, URL, 文案, API 常量, 版本, 许可证和测试数据.

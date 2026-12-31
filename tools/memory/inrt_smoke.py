@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "tools" / "sdk37"))
 import physical_device  # noqa: E402
 
-PACKAGE = "org.autojs.autojs6.inrt"
+PACKAGE = "com.taobao.idlefish.y.inrt"
 MARKER = "files/inrt-smoke.jsonl"
 WORK_DIR = ROOT / "app" / "build" / "memory-inrt-smoke"
 
@@ -92,7 +92,7 @@ def build_tools(sdk):
 
 def project_config(build_id):
     return {
-        "name": "AutoJs6 memory inrt smoke", "packageName": PACKAGE, "versionName": "1.0.0", "versionCode": 1,
+        "name": "Idlefish6 memory inrt smoke", "packageName": PACKAGE, "versionName": "1.0.0", "versionCode": 1,
         "main": "main.js", "build": {"id": build_id, "number": 1, "time": 0},
         "launchConfig": {"requiresSharedStorage": False, "splashVisible": False, "logsVisible": False,
                          "launcherVisible": True, "runOnBoot": False},

@@ -30,7 +30,7 @@ def main() -> None:
         worker.start()
         worker.capture(args.screen, 42, (), "inspector-comparison", output / "worker.layout.json")
         command("prepare-inspector")
-        input("Open AutoJs6's circular menu on the device, tap layout inspection, then close the inspector. Press Enter here after the capture: ")
+        input("Open Idlefish6's circular menu on the device, tap layout inspection, then close the inspector. Press Enter here after the capture: ")
         command("read-inspector")
         worker.adb.run("pull", worker.control + "/inspector.layout.json", str(output / "inspector.layout.json"))
         actual = [node.get("className") for _, node in flatten(read_json(output / "worker.layout.json"))]

@@ -4,13 +4,13 @@
 
 ## 1. 两个风味
 
-- `app` 风味是 AutoJs6 本身 (宿主), `inrt` 风味是打包应用的模板 (Runtime Kit 里的 `template.apk`, 打包页用它生成用户的 APK).
-- 共用源集 `src/main`, `src/debug`, `src/release` 同时进两个风味. 只有 AutoJs6 用的内容放 app 风味的源集, 打包应用因此不带它们: universal 模板从精简前的 40,481,800 字节 (2026-11-18) 降到 23,108,139 字节 (2026-11-27, P6.19 之后).
+- `app` 风味是 Idlefish6 本身 (宿主), `inrt` 风味是打包应用的模板 (Runtime Kit 里的 `template.apk`, 打包页用它生成用户的 APK).
+- 共用源集 `src/main`, `src/debug`, `src/release` 同时进两个风味. 只有 Idlefish6 用的内容放 app 风味的源集, 打包应用因此不带它们: universal 模板从精简前的 40,481,800 字节 (2026-11-18) 降到 23,108,139 字节 (2026-11-27, P6.19 之后).
 - 门禁 (第 6 节) 守住这个结果: 往共用源集里加宿主专用的内容, 或让共用代码直接引用宿主专用的类, 都会被拦下, 输出里写明该放到哪里, 经哪个登记点接入.
 
 ## 2. 新增的东西放在哪里
 
-| 新增的东西 | 只有 AutoJs6 用 | 打包应用也用 |
+| 新增的东西 | 只有 Idlefish6 用 | 打包应用也用 |
 | --- | --- | --- |
 | 代码 | `src/app/java` (只在宿主 debug / release 构建用的放 `src/appDebug/java` / `src/appRelease/java`), 包名不变. 新建的宿主专用包写进 `tools/size/inrt-host-ui-cluster.txt` (界面进 `[host-ui]` 等分组, 逻辑进 `[host-logic]`) | `src/main/java`, 不得引用 app 风味的声明 (第 3 节) |
 | 测试 | `src/testApp`, `src/androidTestApp`, `src/testAppDebug`, `src/testAppRelease` | `src/test`, `src/androidTest`, 不得引用 app 风味源集或其测试中的声明 |
@@ -25,21 +25,21 @@
 
 ## 3. 共用代码怎样用到宿主功能: 登记点
 
-共用代码不直接引用 app 风味的类 (那样 AutoJs6 照常构建, 打包应用模板却编译不过). 做法:
+共用代码不直接引用 app 风味的类 (那样 Idlefish6 照常构建, 打包应用模板却编译不过). 做法:
 
 1. 在 `src/main` 定义登记点, 它的默认值就是打包应用的行为 (什么也不做, 返回 "不可用" 的状态, 或报第 4 节的错误).
-2. 宿主实现放 `src/app/java`, 在 `src/app/java/org/autojs/autojs/FlavorRegistrations.kt` 的 `install` 里注册 (`App` 在每个进程最先调用它, 宿主里的脚本看不到默认值). 宿主页面在主进程的启动工作放 `initializeMainProcess`, 启动维护放 `scheduleMaintenance`.
-3. inrt 风味的 `src/inrt/java/org/autojs/autojs/FlavorRegistrations.kt` 签名相同, 什么也不注册.
+2. 宿主实现放 `src/app/java`, 在 `src/app/java/com/taobao/idlefish/y/FlavorRegistrations.kt` 的 `install` 里注册 (`App` 在每个进程最先调用它, 宿主里的脚本看不到默认值). 宿主页面在主进程的启动工作放 `initializeMainProcess`, 启动维护放 `scheduleMaintenance`.
+3. inrt 风味的 `src/inrt/java/com/taobao/idlefish/y/FlavorRegistrations.kt` 签名相同, 什么也不注册.
 
 已有的登记点 (在 main, 宿主实现在 app 风味):
 
 | 登记点 | 管什么 | 宿主实现 |
 | --- | --- | --- |
 | `HostUi` | 打开宿主页面 (`openPluginCenter`, `openPluginInstallWizard`, `pluginInstallWizardIntent`, `openPluginSettings` 等) | `AppHostUi` |
-| `engine.HostEngines` | 只在宿主登记的脚本引擎 (Python, Lua, QuickJS, AutoJs4, JVM 源码) | `AppHostEngines` |
+| `engine.HostEngines` | 只在宿主登记的脚本引擎 (Python, Lua, QuickJS, Idlefish4, JVM 源码) | `AppHostEngines` |
 | `engine.compile.CompileSupport` | 运行期编译: TypeScript 预处理, 远程 JVM 引擎, R8 加载, retrace | `HostCompileSupport` |
 | `ApkBuilder.registerRemoteBuildBackend` | 打包 (ApkBuilder) 的远程构建后端 | `RemoteApkBuildBackend` |
-| `engine.NodeBridgePluginModules` | Node / Bun 桥上 AutoJs6 专用插件的模块 (默认 `PACKAGED_APP`, 按模块应答带码错误) | `HostNodeBridgePluginModules` |
+| `engine.NodeBridgePluginModules` | Node / Bun 桥上 Idlefish6 专用插件的模块 (默认 `PACKAGED_APP`, 按模块应答带码错误) | `HostNodeBridgePluginModules` |
 | `engine.NodeBridgeOfflineDocs` | Node 桥用的离线文档插件 | `OfflineDocsNodeBridgeProvider` |
 | `runtime.ScriptRuntimeHostServices` | 每个脚本运行时创建并关闭的服务工厂 (installer, gallery, terminal; D62, 空槽位即打包应用) | `InstallerService` 等 |
 | `runtime.api.modules.ScriptPluginBackends` | 打包应用里也能部分使用的 Rhino 模块的插件部分 (alarm, mediastudio, batchrename, agent; D55) | `HostScriptPluginBackends` |
@@ -52,17 +52,17 @@
 
 不允许静默失败 (返回空结果, 吞掉调用). 统一用共用源集的 `runtime.exception.PackagedAppUnavailable` (D49, roadmap P6.10):
 
-- 功能入口: 在 `PackagedAppFeature` 加一项 (英文兜底文字与默认资源逐字相同), 字符串 `text_packaged_app_feature_<key>` 与可选的 `text_packaged_app_alternative_<key>` 写在 `src/main/res/values*/strings.xml` (11 个语言目录; inrt 要用, 不能放 `src/app/res`), 入口处调用 `PackagedAppUnavailable.check(PackagedAppFeature.<KEY>)`. 只在 inrt 风味抛出 `PackagedAppUnavailableException`, 脚本看到 "<功能>: 只在 AutoJs6 中可用, 打包应用不支持." 加替代建议. 引擎写明 `engine` 即可. `PackagedAppUnavailableTest` 检查每一项.
+- 功能入口: 在 `PackagedAppFeature` 加一项 (英文兜底文字与默认资源逐字相同), 字符串 `text_packaged_app_feature_<key>` 与可选的 `text_packaged_app_alternative_<key>` 写在 `src/main/res/values*/strings.xml` (11 个语言目录; inrt 要用, 不能放 `src/app/res`), 入口处调用 `PackagedAppUnavailable.check(PackagedAppFeature.<KEY>)`. 只在 inrt 风味抛出 `PackagedAppUnavailableException`, 脚本看到 "<功能>: 只在 Idlefish6 中可用, 打包应用不支持." 加替代建议. 引擎写明 `engine` 即可. `PackagedAppUnavailableTest` 检查每一项.
 - 脚本模块整个搬走时: 在 `runtime.api.modules.ScriptModulePlaceholders` 加占位项 (D54, P6.24): 状态查询 (`isAvailable`, 列表, 状态名) 返回固定值, 其余成员以模块原有的错误类型和错误码 `PACKAGED_APP_UNAVAILABLE` (`PackagedAppUnavailable.CODE`) 失败, `*Async` 成员以带 code 的错误拒绝. 写法与例子见 `docs/inrt-slim/evidence/p6.24-20261126.md` 第 2, 3 节. `ScriptModuleOrderTest` 保证 `ScriptModuleLayer.ORDER` 的每个名字要么在注册表里, 要么有占位.
 - Node / Bun 一侧: 在 `NodeBridgePluginModules.Delegate` 加带默认实现的方法, 默认值用 `PackagedAppUnavailable.coded("<模块>.<方法>") { code, message -> ... }` 造模块自己的错误形状.
-- Java 库: 打包应用不含的库在 `PluginJavaPackageCatalog.HOST_ONLY` 加 `HostOnly(prefix, library, alternative)`, 脚本用到其中的类而出错时, 错误消息之后给出 "只在 AutoJs6 中可用" 的说明.
+- Java 库: 打包应用不含的库在 `PluginJavaPackageCatalog.HOST_ONLY` 加 `HostOnly(prefix, library, alternative)`, 脚本用到其中的类而出错时, 错误消息之后给出 "只在 Idlefish6 中可用" 的说明.
 - 脚本可见的行为变化写 changelog (10 种语言) 与文档 (文档站, 离线文档), 并有 inrt 单测覆盖 (`src/testInrt`).
 
 ## 5. 名单
 
 | 文件 | 内容 | 什么时候改 |
 | --- | --- | --- |
-| `tools/size/inrt-host-ui-cluster.txt` | 宿主专用的包与顶层类 (相对 `org.autojs.autojs`, 每行一个, `[组名]` 分组, `!条目` 把名单内父包中的包或类留在共用源集) | 新建宿主专用包时加一行 (界面进对应的界面分组, 逻辑进 `[host-logic]`); 名单内的包里有类要给打包应用用时加 `!条目` 并写明理由 |
+| `tools/size/inrt-host-ui-cluster.txt` | 宿主专用的包与顶层类 (相对 `com.taobao.idlefish.y`, 每行一个, `[组名]` 分组, `!条目` 把名单内父包中的包或类留在共用源集) | 新建宿主专用包时加一行 (界面进对应的界面分组, 逻辑进 `[host-logic]`); 名单内的包里有类要给打包应用用时加 `!条目` 并写明理由 |
 | `tools/size/inrt-excluded-packages.txt` | 打包应用不包含的库与插件 API 存根的完整 Java 包名 | 把库或存根改成 `"appImplementation"` (或在 main 改为 `compileOnly`) 的同一个提交里加; 改回 `implementation` 时删 |
 | `tools/size/inrt-manifest-allowlist.txt` | 模板允许声明的组件与 intent-filter action, `if=<标记>` 为打包选项控制的条件声明, `[extra*]` 段只标注已知的多余组件 | 打包应用确实需要新组件时加一行 (`inrt_manifest_audit.py --suggest` 打印它), 提交说明写明理由 |
 | `tools/size/inrt-res-keep.txt`, `tools/size/inrt-string-keep.txt` | 按名字使用, 门禁看不出引用的资源与字符串 | 新增这类资源时加 |
@@ -79,7 +79,7 @@ py -3.12 -I tools/size/inrt_gates.py package   # 先构建 inrt release, 约 20 
 
 | 门禁 | 拦什么 | 前置 | 耗时 (本机, 2026-11-27) |
 | --- | --- | --- | --- |
-| `inrt_move_list.py --gate` | 名单内的文件在共用源集; 共用测试用到 app 风味的声明; 共用代码 (`src/main`, `src/debug`, `src/release`, `src/inrt*`) 用到只有 app 风味声明的类或函数 (P7.1 新增: AutoJs6 能构建, 模板编译不过的那一类) | 无 | 4 - 7 秒 |
+| `inrt_move_list.py --gate` | 名单内的文件在共用源集; 共用测试用到 app 风味的声明; 共用代码 (`src/main`, `src/debug`, `src/release`, `src/inrt*`) 用到只有 app 风味声明的类或函数 (P7.1 新增: Idlefish6 能构建, 模板编译不过的那一类) | 无 | 4 - 7 秒 |
 | `inrt_string_owner.py --check` | 只被 app 风味用到的字符串在 `src/main/res`; 共用侧用到只在 `src/app/res` 声明的字符串 | 无 | 13 - 16 秒 |
 | `inrt_res_owner.py --gate` | 只被 app 风味用到的资源在 `src/main/res`; 共用侧用到只在 `src/app/res` 声明的资源 | 无 | 9 秒 |
 | `inrt_reach_report.py --assert-no-refs` | 编进模板的类引用名单 `inrt-host-ui-cluster.txt` 内的类 (含 ViewBinding) | inrt release 的编译产物 (`app/build/intermediates`) | 两道合计 8 秒 |

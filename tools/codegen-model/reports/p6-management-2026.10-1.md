@@ -1,6 +1,6 @@
 # P6.5-P6.8 model management acceptance
 
-Date: 2026-10-07. Host: AutoJs6 6.8.0, build 5319. This report covers the model
+Date: 2026-10-07. Host: Idlefish6 6.8.0, build 5319. This report covers the model
 comparison dialogs, official updates, management screen and P6 device acceptance.
 The generation dialog's model switch and ranking integration remain in P7.
 
@@ -52,8 +52,8 @@ The maintainer signed and dispatched the test release. The agent did not read a 
 sign a catalog or dispatch the workflow. Test repository commit:
 `39b6507a95ecd93a0d63c03acc2225441d0f6473`.
 
-- Workflow: <https://github.com/SuperMonster003/AutoJs6-Codegen-Distribution-Test/actions/runs/37570326238>
-- Release: <https://github.com/SuperMonster003/AutoJs6-Codegen-Distribution-Test/releases/tag/codegen-models-v2>
+- Workflow: <https://github.com/SuperMonster003/Idlefish6-Codegen-Distribution-Test/actions/runs/37570326238>
+- Release: <https://github.com/SuperMonster003/Idlefish6-Codegen-Distribution-Test/releases/tag/codegen-models-v2>
 - Key ID: `p256-fc44588d1cb789dc`.
 - Catalog version: 2; generated at `2026-10-07T03:52:56Z`.
 - CI: 63 distribution tests passed; current/historical signatures, reproduction and published
@@ -62,7 +62,7 @@ sign a catalog or dispatch the workflow. Test repository commit:
 
 | v2 file | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `autojs6-codegen-autojs6.codegen.tiny-test-v2-908bd23f.ajcgm` | 23,633 | `908bd23ff3efc04cfe8fc21f83dc0a8fd1713044d3a449f1e778e559cbc91591` |
+| `idlefish6-codegen-idlefish6.codegen.tiny-test-v2-908bd23f.ajcgm` | 23,633 | `908bd23ff3efc04cfe8fc21f83dc0a8fd1713044d3a449f1e778e559cbc91591` |
 | `catalog-v1.json` | 3,726 | `177aaa5b0212cba28c0d85d33427cf47da0a37a7c02dfc541b088db73c283906` |
 | `catalog-v1.sig.json` | 222 | `b001294f3e36d348065f0cab7597c819b317b4e8fbdf26d9029e51dc37fd4a44` |
 
@@ -155,7 +155,7 @@ From the host root, with JDK 21 and the configured Android SDK:
 
 ```powershell
 $env:CODEGEN_DOWNLOAD_INTEGRATION = '1'
-.\gradlew.bat --offline :app:assembleAppDebug :app:testAppDebugUnitTest --tests 'org.autojs.autojs.core.accessibility.codegen.*' --tests 'org.autojs.autojs.ui.settings.codegen.*' --tests 'org.autojs.autojs.ui.floating.codegen.*'
+.\gradlew.bat --offline :app:assembleAppDebug :app:testAppDebugUnitTest --tests 'com.taobao.idlefish.y.core.accessibility.codegen.*' --tests 'com.taobao.idlefish.y.ui.settings.codegen.*' --tests 'com.taobao.idlefish.y.ui.floating.codegen.*'
 .\gradlew.bat --offline :app:assembleAppDebugAndroidTest
 ```
 
@@ -163,7 +163,7 @@ For distribution device cases, explicitly enable USE_DISTRIBUTION_TEST_CATALOG i
 source, rebuild/install the host and test APKs, and use:
 
 ```text
-adb -s <device> shell am instrument -w -r -e codegenModelsDevice true -e class org.autojs.autojs.ui.floating.codegen.ModelDialogsDeviceTest,org.autojs.autojs.ui.settings.codegen.CodeGenModelsDeviceTest org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
+adb -s <device> shell am instrument -w -r -e codegenModelsDevice true -e class com.taobao.idlefish.y.ui.floating.codegen.ModelDialogsDeviceTest,com.taobao.idlefish.y.ui.settings.codegen.CodeGenModelsDeviceTest com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 Overlay permission and an unlocked device are required for the dialog cases. The runner uses

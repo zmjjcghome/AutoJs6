@@ -5,23 +5,23 @@
   "retainedClassCount": 197,
   "changedRetainedClasses": [],
   "removedExperimentalClasses": [
-    "org/autojs/plugin/compose/api/spike/ComposeUiContractException.class",
-    "org/autojs/plugin/compose/api/spike/ComposeUiEventSink.class",
-    "org/autojs/plugin/compose/api/spike/ComposeUiRenderer.class",
-    "org/autojs/plugin/compose/api/spike/ComposeUiRendererFactory.class",
-    "org/autojs/plugin/compose/api/spike/SpikeContract.class",
-    "org/autojs/plugin/compose/api/spike/UiEvent.class",
-    "org/autojs/plugin/compose/api/spike/UiNode.class"
+    "com/taobao/idlefish/y/plugin/compose/api/spike/ComposeUiContractException.class",
+    "com/taobao/idlefish/y/plugin/compose/api/spike/ComposeUiEventSink.class",
+    "com/taobao/idlefish/y/plugin/compose/api/spike/ComposeUiRenderer.class",
+    "com/taobao/idlefish/y/plugin/compose/api/spike/ComposeUiRendererFactory.class",
+    "com/taobao/idlefish/y/plugin/compose/api/spike/SpikeContract.class",
+    "com/taobao/idlefish/y/plugin/compose/api/spike/UiEvent.class",
+    "com/taobao/idlefish/y/plugin/compose/api/spike/UiNode.class"
   ],
   "addedInteropClasses": [
-    "org/autojs/plugin/compose/api/interop/AndroidViewBindingV1.class",
-    "org/autojs/plugin/compose/api/interop/AndroidViewClaimTable$Claim.class",
-    "org/autojs/plugin/compose/api/interop/AndroidViewClaimTable$Entry.class",
-    "org/autojs/plugin/compose/api/interop/AndroidViewClaimTable$IdentityReference.class",
-    "org/autojs/plugin/compose/api/interop/AndroidViewClaimTable.class",
-    "org/autojs/plugin/compose/api/interop/AndroidViewClaimsV1.class",
-    "org/autojs/plugin/compose/api/interop/AndroidViewInteropV1.class",
-    "org/autojs/plugin/compose/api/interop/AndroidViewRendererFactoryV1.class",
-    "org/autojs/plugin/compose/api/interop/AndroidViewRendererV1.class"
+    "com/taobao/idlefish/y/plugin/compose/api/interop/AndroidViewBindingV1.class",
+    "com/taobao/idlefish/y/plugin/compose/api/interop/AndroidViewClaimTable$Claim.class",
+    "com/taobao/idlefish/y/plugin/compose/api/interop/AndroidViewClaimTable$Entry.class",
+    "com/taobao/idlefish/y/plugin/compose/api/interop/AndroidViewClaimTable$IdentityReference.class",
+    "com/taobao/idlefish/y/plugin/compose/api/interop/AndroidViewClaimTable.class",
+    "com/taobao/idlefish/y/plugin/compose/api/interop/AndroidViewClaimsV1.class",
+    "com/taobao/idlefish/y/plugin/compose/api/interop/AndroidViewInteropV1.class",
+    "com/taobao/idlefish/y/plugin/compose/api/interop/AndroidViewRendererFactoryV1.class",
+    "com/taobao/idlefish/y/plugin/compose/api/interop/AndroidViewRendererV1.class"
   ]
 }

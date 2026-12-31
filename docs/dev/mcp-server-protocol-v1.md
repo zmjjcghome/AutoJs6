@@ -7,24 +7,24 @@ declaration order; a later contract version may only append methods and optional
 keys. The host side of this protocol (client, grant, broker, session controller)
 landed with roadmap P1.2, the bridge methods the MCP tool groups rely on with
 P1.3, and the delivering host build is recorded in `McpServerIds.REQUIRED_HOST_VERSION_CODE`.
-This protocol does not run an MCP server in the AutoJs6 host by itself.
+This protocol does not run an MCP server in the Idlefish6 host by itself.
 
 ## Decision
 
-The MCP server is a separate plugin APK (`io.github.supermonster003.autojs6.plugin.mcp.server`)
+The MCP server is a separate plugin APK (`io.github.supermonster003.idlefish6.plugin.mcp.server`)
 with its own UID and process. The Streamable HTTP listener, the MCP SDK, the
 pairing store and the tool registry live in that plugin and must not be loaded
-into the AutoJs6 process. The host contributes exactly one thing per session: a
+into the Idlefish6 process. The host contributes exactly one thing per session: a
 capability broker Binder that maps tool calls onto Node Bridge methods
 (`module.method`) under a host-issued grant (roadmap D2, D3, D6).
 
 The stable plugin ID, engine and variant are `mcp-server` / `mcp-server` /
 `default`. The discovery actions are:
 
-- `org.autojs.plugin.INFO` (plugin info service)
-- `org.autojs.plugin.MCP_SERVER` with category `mcp-server` (plugin service)
+- `com.taobao.idlefish.y.plugin.INFO` (plugin info service)
+- `com.taobao.idlefish.y.plugin.MCP_SERVER` with category `mcp-server` (plugin service)
 
-Both services are protected by the signature permission `org.autojs.permission.PLUGIN`.
+Both services are protected by the signature permission `com.taobao.idlefish.y.permission.PLUGIN`.
 Discovery does not grant authority. Before binding, the host pins the resolved
 component and requires the package name above, an exported and enabled service
 that declares the plugin permission, and membership in the set of components
@@ -74,7 +74,7 @@ features separately from the session contract.
 ## Bundle Keys
 
 All keys are constants of `McpServerContract` (plugin API package
-`org.autojs.plugin.mcp.server.api`); wire literals are listed for clients that
+`com.taobao.idlefish.y.plugin.mcp.server.api`); wire literals are listed for clients that
 read Bundles without the Kotlin module.
 
 ### Capabilities (`getCapabilities`)
@@ -251,9 +251,9 @@ the manifest the client confirmed as `expectedManifest`. Writes (`image.saveImag
 A `keys.*` call without a running accessibility service fails with the
 `unavailable` category, as the `accessibility` module does.
 
-`app.startRemoteServer()` starts the host's existing server mode (TCP 7347, for the AutoJs6 VS Code
+`app.startRemoteServer()` starts the host's existing server mode (TCP 7347, for the Idlefish6 VS Code
 extension) and requires the explicit `app.remote_server` token; neither `app` nor `app.activity`
-implies it. It takes no arguments and returns `schema: autojs6-bridge-remote-server-v1`, `enabled`,
+implies it. It takes no arguments and returns `schema: idlefish6-bridge-remote-server-v1`, `enabled`,
 `alreadyRunning`, `port`, and `connectedClients`. Success means the socket has opened, not that a
 computer has connected. Repeated calls preserve the listener and its clients. The listener belongs
 to the host application and survives the MCP request / session; the drawer's Server mode switch
@@ -297,22 +297,22 @@ JSON objects carry a `schema` field; the schemas below are frozen at `v1`.
 
 | Method | Schema | Notes |
 | --- | --- | --- |
-| `accessibility.dump(options)` | `autojs6-bridge-accessibility-dump-v1` | `format` text / json / xml, `window` active / all, `maxDepth <= 32`, `maxNodes <= 400`, `visibleOnly`, `properties`; JSON nodes carry the seven `BridgeNode` fields plus `root`, `depth`, `index`, `childCount`, `visible` and, since roadmap P3.2, the state flags `scrollable`, `checkable`, `checked`, `editable`, `focused`, `selected`, `longClickable`; text is capped at 256 KiB (`textTruncated`) |
-| `accessibility.explain(selector, options)` | `autojs6-bridge-accessibility-explain-v1` | Per-filter `steps` (matched, cumulative), `matches`, `nearMisses`, `failingIndex`, rendered `text` |
-| `accessibility.screenshot(options)` | `autojs6-bridge-accessibility-screenshot-v1` | API 30+ via `A11yScreenshotter`; `format` jpeg / png / webp, `quality`, `scale` or `maxWidth`, `region`, optional `savePath` inside the working directory; below API 30 an `unavailable` failure names the `media_projection` fallback; tokens `accessibility` + `screen_capture` |
-| `accessibility.captureScreenImage()` | image handle JSON | MCP roadmap P11 D23: the screen as a provider-owned image handle (`id` / `__autojs6ImageHandle` / `width` / `height` plus `captureSource` = `accessibility` or `media_projection`); the accessibility screenshot on API 30+ while the service is operational, otherwise the session's MediaProjection capture (`permission-denied` without consent); tokens `accessibility` + `screen_capture` + `image`; counts against the session image handle limit, which plugin sessions set to twice `maxConcurrentCalls` |
+| `accessibility.dump(options)` | `idlefish6-bridge-accessibility-dump-v1` | `format` text / json / xml, `window` active / all, `maxDepth <= 32`, `maxNodes <= 400`, `visibleOnly`, `properties`; JSON nodes carry the seven `BridgeNode` fields plus `root`, `depth`, `index`, `childCount`, `visible` and, since roadmap P3.2, the state flags `scrollable`, `checkable`, `checked`, `editable`, `focused`, `selected`, `longClickable`; text is capped at 256 KiB (`textTruncated`) |
+| `accessibility.explain(selector, options)` | `idlefish6-bridge-accessibility-explain-v1` | Per-filter `steps` (matched, cumulative), `matches`, `nearMisses`, `failingIndex`, rendered `text` |
+| `accessibility.screenshot(options)` | `idlefish6-bridge-accessibility-screenshot-v1` | API 30+ via `A11yScreenshotter`; `format` jpeg / png / webp, `quality`, `scale` or `maxWidth`, `region`, optional `savePath` inside the working directory; below API 30 an `unavailable` failure names the `media_projection` fallback; tokens `accessibility` + `screen_capture` |
+| `accessibility.captureScreenImage()` | image handle JSON | MCP roadmap P11 D23: the screen as a provider-owned image handle (`id` / `__idlefish6ImageHandle` / `width` / `height` plus `captureSource` = `accessibility` or `media_projection`); the accessibility screenshot on API 30+ while the service is operational, otherwise the session's MediaProjection capture (`permission-denied` without consent); tokens `accessibility` + `screen_capture` + `image`; counts against the session image handle limit, which plugin sessions set to twice `maxConcurrentCalls` |
 | `image.readImage(path)` in MCP / Agent sessions | image handle JSON | MCP roadmap P11 D45: model-facing plugin sessions decode with a power-of-two `inSampleSize` so the longest edge stays within 4096 px, and the handle JSON adds `sourceWidth` / `sourceHeight` / `scale` (decoded width / source width) so tools map bounds back to file pixels; the Node.js plugin's own sessions and embedded scripts keep full-size decodes without these fields |
 | path scope of MCP / Agent sessions | - | MCP roadmap P11 D26: `image.readImage`, `image.saveImage` and `mediainfo.*` resolve paths through `NodeBridgeModelPathPolicy`: the working directory always (relative or absolute); the primary shared storage read-only when the request declares `files.shared_read` and the host holds all-files access, with `Android/data` and `Android/obb` never readable; writes stay inside the working directory. `files.list` / `files.stat` accept absolute shared-storage paths under the same token (results carry `root` = the shared storage root, entries relative to it, the two hidden directories omitted); other `files.*` methods are unchanged. Denials are `permission-denied` with the reason. Script sessions are not affected |
-| `app.pluginCapabilities()` | `autojs6-bridge-app-plugin-capabilities-v1` | MCP roadmap P11 D27: live status of the plugin families behind bridge modules (`ocr`, `barcode`, `pinyin`, `pinyin4j`, `mediainfo`, `opencv`, `docs`): `status` is `available` / `not_installed` / `disabled` / `incompatible`, each family lists its `module.method` keys and the installed plugins (package, version, engine / variant, enabled / authorized / compatible, required host version), plus `hostVersionCode` and the Plugin Center component. Queried fresh on every call without binding a plugin, so plugins installed after the session opened are visible; `getBrokerInfo().availableOptionalMethods` adds the granted methods of the families available when the session opened. Token `app.query` |
-| `plugin_tools.list()` / `invoke(name, arguments, options)` / `cancel(invocationId)` | `autojs6-bridge-plugin-tools-list-v1` / `-invoke-v1` / `-cancel-v1` | MCP roadmap P12: the tools plugins describe themselves (`plugin-tool-protocol-v1.md`): arguments checked against each tool's schema, image arguments (`"screen"` or a path) and file arguments handed to the provider as descriptors, declared binary outputs written to working-directory paths, the tool's time limit with `cancel` at the provider; token `plugin_tools`, plus `plugin_tools.user_granted` for tools of USER_GRANTED plugins, `screen_capture` / `files` / `files.write` as the call needs |
-| `app.currentWindow()` | `autojs6-bridge-app-current-window-v1` | Package and activity from `ActivityInfoProvider`, window list from `A11yWindowFacts` |
-| `files.*` | `autojs6-bridge-files-<method>-v1` | Rooted at the working directory, normalized relative paths only, symbolic links cannot escape; `write` / `mkdir` / `rename` need `files.write`, `delete` needs `files.delete` |
-| `console.tail(options)` | `autojs6-bridge-console-tail-v1` | `lines <= 500`, `sinceId`, `level`, `maxBytes <= 256 KiB`; returns `firstId` / `lastId` / `nextSinceId` / `latestId` / `total` / `capacity` (4096) / `evicted`; token `console` |
+| `app.pluginCapabilities()` | `idlefish6-bridge-app-plugin-capabilities-v1` | MCP roadmap P11 D27: live status of the plugin families behind bridge modules (`ocr`, `barcode`, `pinyin`, `pinyin4j`, `mediainfo`, `opencv`, `docs`): `status` is `available` / `not_installed` / `disabled` / `incompatible`, each family lists its `module.method` keys and the installed plugins (package, version, engine / variant, enabled / authorized / compatible, required host version), plus `hostVersionCode` and the Plugin Center component. Queried fresh on every call without binding a plugin, so plugins installed after the session opened are visible; `getBrokerInfo().availableOptionalMethods` adds the granted methods of the families available when the session opened. Token `app.query` |
+| `plugin_tools.list()` / `invoke(name, arguments, options)` / `cancel(invocationId)` | `idlefish6-bridge-plugin-tools-list-v1` / `-invoke-v1` / `-cancel-v1` | MCP roadmap P12: the tools plugins describe themselves (`plugin-tool-protocol-v1.md`): arguments checked against each tool's schema, image arguments (`"screen"` or a path) and file arguments handed to the provider as descriptors, declared binary outputs written to working-directory paths, the tool's time limit with `cancel` at the provider; token `plugin_tools`, plus `plugin_tools.user_granted` for tools of USER_GRANTED plugins, `screen_capture` / `files` / `files.write` as the call needs |
+| `app.currentWindow()` | `idlefish6-bridge-app-current-window-v1` | Package and activity from `ActivityInfoProvider`, window list from `A11yWindowFacts` |
+| `files.*` | `idlefish6-bridge-files-<method>-v1` | Rooted at the working directory, normalized relative paths only, symbolic links cannot escape; `write` / `mkdir` / `rename` need `files.write`, `delete` needs `files.delete` |
+| `console.tail(options)` | `idlefish6-bridge-console-tail-v1` | `lines <= 500`, `sinceId`, `level`, `maxBytes <= 256 KiB`; returns `firstId` / `lastId` / `nextSinceId` / `latestId` / `total` / `capacity` (4096) / `evicted`; token `console` |
 | `engines.execScript` / `execScriptFile` options | execution JSON | `captureConsole` and `waitMs` (0..300000, defaults to `timeoutMs` when capturing) add `finished`, `outcome` (`running` / `success` / `exception`), `error` and a `console` window with `captureMode = "global-window"` |
-| `engines.list()` / `engines.stop(id)` | `autojs6-bridge-engines-list-v1` / `-stop-v1` | Host `ScriptEngineService` executions with `state` starting / running / finished; `stopAll({scope: "host"})` returns `autojs6-bridge-engines-stop-all-v1`, `stopAll()` without a scope keeps the plugin-process answer |
-| `device.info()` | `autojs6-bridge-device-info-v1` | Build fields, screen, battery, host version and process, accessibility state, screen state; no hardware identifiers |
-| `app.listSamples(path, options)` / `app.readSample(path, options)` | `autojs6-bridge-app-list-samples-v1` / `-read-sample-v1` | Read-only view of the `sample/` assets, dot entries hidden, `available: false` without samples; token `app.query` |
-| `app.listDocs(path, options)` / `app.readDoc(path, options)` | `autojs6-bridge-app-list-docs-v1` / `-read-doc-v1` | Read-only view of the verified `docs/` assets of the installed Offline Documentation plugin (`OfflineDocsPluginStateMonitor`); directories are derived from the inventory, the root listing carries `status`, `packageName`, `contentVersion`, `fileCount` and `available: false` (with the monitor status and `errorCode`) without an eligible plugin; token `app.query` |
+| `engines.list()` / `engines.stop(id)` | `idlefish6-bridge-engines-list-v1` / `-stop-v1` | Host `ScriptEngineService` executions with `state` starting / running / finished; `stopAll({scope: "host"})` returns `idlefish6-bridge-engines-stop-all-v1`, `stopAll()` without a scope keeps the plugin-process answer |
+| `device.info()` | `idlefish6-bridge-device-info-v1` | Build fields, screen, battery, host version and process, accessibility state, screen state; no hardware identifiers |
+| `app.listSamples(path, options)` / `app.readSample(path, options)` | `idlefish6-bridge-app-list-samples-v1` / `-read-sample-v1` | Read-only view of the `sample/` assets, dot entries hidden, `available: false` without samples; token `app.query` |
+| `app.listDocs(path, options)` / `app.readDoc(path, options)` | `idlefish6-bridge-app-list-docs-v1` / `-read-doc-v1` | Read-only view of the verified `docs/` assets of the installed Offline Documentation plugin (`OfflineDocsPluginStateMonitor`); directories are derived from the inventory, the root listing carries `status`, `packageName`, `contentVersion`, `fileCount` and `available: false` (with the monitor status and `errorCode`) without an eligible plugin; token `app.query` |
 
 ## Lifecycle And Death Handling
 
@@ -360,8 +360,8 @@ sample results use the P3.4 read-only descriptor path. No AIDL changes are
 needed; the default grant only gains the two read-only docs methods. Text /
 binary resource data remains bounded to 1 MiB and carries truncation metadata.
 Offline-Docs resources stay optional: the host relays the verified assets of
-an installed AutoJs6-Plugin-Offline-Docs and answers available: false
-otherwise, so the plugin lists autojs6://docs/ only while that plugin is
+an installed Idlefish6-Plugin-Offline-Docs and answers available: false
+otherwise, so the plugin lists idlefish6://docs/ only while that plugin is
 present.
 
 - The `dual` protocol mode (stateless MCP model of the 2026-07-28 specification)
@@ -389,10 +389,10 @@ from the plugin notification while the host was dead is respected on host relaun
 Manual drawer activation can start a stopped server. Neither application starts
 the endpoint at device boot.
 
-The settings action is `org.autojs.plugin.mcp.server.action.OPEN_SETTINGS`.
+The settings action is `com.taobao.idlefish.y.plugin.mcp.server.action.OPEN_SETTINGS`.
 Both drawer long-press and Plugin Center resolve one explicit activity in the
 MCP Server package and require it to be enabled, exported and guarded by
-`org.autojs.permission.PLUGIN`. Missing, disabled, unactivated, untrusted and
+`com.taobao.idlefish.y.permission.PLUGIN`. Missing, disabled, unactivated, untrusted and
 incompatible plugins have separate guidance. A user-granted signer requires
 the extra D18 confirmation, pinned to its current certificate fingerprints.
 
@@ -424,7 +424,7 @@ dependency changed, and the host release assembly was not repeated in P4.
 
 `test-apps/mcp-server-conformance` (registered in `pluginConformanceTestApps`) is a
 test-only fixture of this contract with a distinct package
-(`org.autojs.plugin.mcp.server.fake`), debug-only signing and `android:testOnly`.
+(`com.taobao.idlefish.y.plugin.mcp.server.fake`), debug-only signing and `android:testOnly`.
 It implements `IMcpServerPlugin` and `IMcpServerSession` without opening a socket,
 and every session reads the broker info and sends one `device.info` request through
 the host broker before it reports `running`. Five components, selected by manifest
@@ -436,7 +436,7 @@ process that dies while the host holds the session. The fixture README lists the
 components and the fixture-only status keys.
 
 The host side is `McpServerAndroidConformanceTest` (`app/src/androidTest`, opt-in
-with `-e autojs.mcpServer.conformance.enabled true`). Because `McpServerPluginHost`
+with `-e idlefish.mcpServer.conformance.enabled true`). Because `McpServerPluginHost`
 pins the production package, the test binds the fixture components directly and
 verifies `validatePluginInfo`, the `McpServerBundles` caps, and the real
 `McpHostCapabilityBroker` under the default grant: the wrong contract version is
@@ -495,7 +495,7 @@ Released plugin APKs up to 1.0.3 declare version 1 and stay on the legacy path.
 Device evidence: a 5329 host opened the listener through `openServerV2` and a
 5282 host through `openServer`, both with tool calls through the selected broker.
 
-3-Stove Agent's complete P1 integration declares host build 5285 (AutoJs6 6.8.0).
+3-Stove Agent's complete P1 integration declares host build 5285 (Idlefish6 6.8.0).
 That family-specific requirement does not raise the minimum for existing MCP V1
 plugins or make 3-Stove Agent depend on an installed MCP server. The MCP plugin's
 1.1.0 line uses the host compact dumps and nodeRef handling instead of its own

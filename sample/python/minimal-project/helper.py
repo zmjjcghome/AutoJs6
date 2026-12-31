@@ -1,2 +1,2 @@
 def greeting() -> str:
-    return "Hello from an AutoJs6 Python project"
+    return "Hello from an Idlefish6 Python project"

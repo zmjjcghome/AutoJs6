@@ -21,49 +21,49 @@
   "preflight": {
     "time": "2026-09-14T04:52:27.650166+00:00",
     "commands": {
-      "org.autojs.autojs6": {
+      "com.taobao.idlefish.y": {
         "command": [
           "E:/.android/sdk/platform-tools/adb.exe",
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6"
+          "pm path com.taobao.idlefish.y"
         ],
         "exitCode": 1,
         "stdout": "",
         "stderr": ""
       },
-      "org.autojs.autojs6.test": {
+      "com.taobao.idlefish.y.test": {
         "command": [
           "E:/.android/sdk/platform-tools/adb.exe",
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6.test"
+          "pm path com.taobao.idlefish.y.test"
         ],
         "exitCode": 1,
         "stdout": "",
         "stderr": ""
       },
-      "org.autojs.autojs6.inrt": {
+      "com.taobao.idlefish.y.inrt": {
         "command": [
           "E:/.android/sdk/platform-tools/adb.exe",
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6.inrt"
+          "pm path com.taobao.idlefish.y.inrt"
         ],
         "exitCode": 1,
         "stdout": "",
         "stderr": ""
       },
-      "org.autojs.autojs6.inrt.test": {
+      "com.taobao.idlefish.y.inrt.test": {
         "command": [
           "E:/.android/sdk/platform-tools/adb.exe",
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6.inrt.test"
+          "pm path com.taobao.idlefish.y.inrt.test"
         ],
         "exitCode": 1,
         "stdout": "",
@@ -121,19 +121,19 @@
       "sha256": "deeb533c5db68afe50581cfe20d8a066814799b32c277271bcccb4478a58fba3"
     },
     {
-      "path": "app\\src\\androidTest\\java\\org\\autojs\\autojs\\core\\http\\CleartextTrafficDeviceTest.kt",
+      "path": "app\\src\\androidTest\\java\\org\\idlefish\\idlefish\\core\\http\\CleartextTrafficDeviceTest.kt",
       "sha256": "6d8f7592b1581cb4ba1b7c8e20755e93af82cc63dee0f044d028befb9126ae2f"
     },
     {
-      "path": "app\\src\\androidTest\\java\\org\\autojs\\autojs\\core\\http\\NetworkSecurityCompatibilityDeviceTest.kt",
+      "path": "app\\src\\androidTest\\java\\org\\idlefish\\idlefish\\core\\http\\NetworkSecurityCompatibilityDeviceTest.kt",
       "sha256": "0e703fb318220258b83162cec5a31e592910c600b22937d42ef581eb8255cb4d"
     },
     {
-      "path": "app\\src\\androidTest\\java\\org\\autojs\\autojs\\core\\looper\\LooperPlatformCompatibilityDeviceTest.kt",
+      "path": "app\\src\\androidTest\\java\\org\\idlefish\\idlefish\\core\\looper\\LooperPlatformCompatibilityDeviceTest.kt",
       "sha256": "33783f27939eb23354823928d4fceebbefb81c6dc6de926c965a7ec2ec9a2773"
     },
     {
-      "path": "app\\src\\androidTest\\java\\org\\autojs\\autojs\\rhino\\AndroidClassLoaderRawDexDeviceTest.kt",
+      "path": "app\\src\\androidTest\\java\\org\\idlefish\\idlefish\\rhino\\AndroidClassLoaderRawDexDeviceTest.kt",
       "sha256": "fabfdbd7ffec09e048b819e532ab7455e4f4e579209d752ee9f1ae3615954d1c"
     },
     {
@@ -176,7 +176,7 @@
       "ended": "2026-09-14T04:56:21.953218+00:00",
       "name": "restored-app-debug",
       "serial": "localhost:37478",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "target": 36,
       "debuggable": true,
       "artifacts": [
@@ -196,61 +196,61 @@
         "-s",
         "localhost:37478",
         "shell",
-        "am instrument -w -r -e class 'org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading,org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing,org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt false -e sdk37.echMode 1 -e sdk37.clearInterrupt false -e sdk37.poolStarts 1 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading,com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing,com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt false -e sdk37.echMode 1 -e sdk37.clearInterrupt false -e sdk37.poolStarts 1 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "exitCode": 0,
       "timeout": false,
       "suites": {
         "cleartext": [
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
         ],
         "tls": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
         ],
         "core": [
-          "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-          "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-          "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+          "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+          "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+          "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
         ]
       },
       "success": true,
       "expected": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
       ],
       "finished": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-        "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+        "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
       ],
       "statusCodes": [
         1,
@@ -281,7 +281,7 @@
         0
       ],
       "packageStateExcerpt": [
-        "codePath=/data/app/~~a1gu2Hs4xJJKMUBcgOdByA==/org.autojs.autojs6-6gHw1YsouA4BZPITkpimGQ==",
+        "codePath=/data/app/~~a1gu2Hs4xJJKMUBcgOdByA==/com.taobao.idlefish.y-6gHw1YsouA4BZPITkpimGQ==",
         "versionCode=5280 minSdk=24 targetSdk=36",
         "android.permission.ACCESS_LOCAL_NETWORK",
         "User 0: ceDataInode=18847 deDataInode=18850 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false quarantined=false",
@@ -293,7 +293,7 @@
       "rawLog": {
         "path": "build\\sdk37-q7-samsung-20260914\\restored-app-debug\\instrumentation.txt",
         "sha256": "48af2a4b9a4a2cb33e29315f4068b9680547cf5b4cb8f44eb1487dc6a917a96c",
-        "text": "INSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest:\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 33.569\n\nOK (13 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
+        "text": "INSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest:\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 33.569\n\nOK (13 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
       },
       "installResults": {
         "app": {
@@ -333,7 +333,7 @@
       "ended": "2026-09-14T04:57:36.770633+00:00",
       "name": "restored-inrt-debug",
       "serial": "localhost:37478",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "target": 29,
       "debuggable": true,
       "artifacts": [
@@ -353,61 +353,61 @@
         "-s",
         "localhost:37478",
         "shell",
-        "am instrument -w -r -e class 'org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading,org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing,org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt false -e sdk37.echMode 1 -e sdk37.clearInterrupt false -e sdk37.poolStarts 1 org.autojs.autojs6.inrt.test/androidx.test.runner.AndroidJUnitRunner"
+        "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading,com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing,com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt false -e sdk37.echMode 1 -e sdk37.clearInterrupt false -e sdk37.poolStarts 1 com.taobao.idlefish.y.inrt.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "exitCode": 0,
       "timeout": false,
       "suites": {
         "cleartext": [
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
         ],
         "tls": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
         ],
         "core": [
-          "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-          "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-          "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+          "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+          "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+          "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
         ]
       },
       "success": true,
       "expected": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
       ],
       "finished": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-        "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+        "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
       ],
       "statusCodes": [
         1,
@@ -438,7 +438,7 @@
         0
       ],
       "packageStateExcerpt": [
-        "codePath=/data/app/~~VO0jxC4Up3mzAXMHvgqVEA==/org.autojs.autojs6.inrt-s8S-o2WMQ9LbPtvcctBQYQ==",
+        "codePath=/data/app/~~VO0jxC4Up3mzAXMHvgqVEA==/com.taobao.idlefish.y.inrt-s8S-o2WMQ9LbPtvcctBQYQ==",
         "versionCode=5280 minSdk=24 targetSdk=29",
         "android.permission.ACCESS_LOCAL_NETWORK",
         "User 0: ceDataInode=19256 deDataInode=19259 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false quarantined=false",
@@ -450,7 +450,7 @@
       "rawLog": {
         "path": "build\\sdk37-q7-samsung-20260914\\restored-inrt-debug\\instrumentation.txt",
         "sha256": "66561a6b197874cc7a2adcdb33040f8b73910d6183aa33de2571727505b92f66",
-        "text": "INSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest:\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 33.041\n\nOK (13 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
+        "text": "INSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest:\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 33.041\n\nOK (13 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
       },
       "installResults": {
         "app": {
@@ -490,7 +490,7 @@
       "ended": "2026-09-14T04:58:46.983988+00:00",
       "name": "target37-app-debug",
       "serial": "localhost:37478",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "target": 37,
       "debuggable": true,
       "artifacts": [
@@ -510,61 +510,61 @@
         "-s",
         "localhost:37478",
         "shell",
-        "am instrument -w -r -e class 'org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading,org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing,org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt true -e sdk37.echMode 2 -e sdk37.clearInterrupt true -e sdk37.poolStarts 0 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading,com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing,com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt true -e sdk37.echMode 2 -e sdk37.clearInterrupt true -e sdk37.poolStarts 0 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "exitCode": 0,
       "timeout": false,
       "suites": {
         "cleartext": [
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
         ],
         "tls": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
         ],
         "core": [
-          "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-          "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-          "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+          "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+          "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+          "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
         ]
       },
       "success": true,
       "expected": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
       ],
       "finished": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-        "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+        "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
       ],
       "statusCodes": [
         1,
@@ -595,7 +595,7 @@
         0
       ],
       "packageStateExcerpt": [
-        "codePath=/data/app/~~ENe-wJNTOXhkTsQRNGx8pA==/org.autojs.autojs6-auKojuRGJmPPdOGZFPOnQA==",
+        "codePath=/data/app/~~ENe-wJNTOXhkTsQRNGx8pA==/com.taobao.idlefish.y-auKojuRGJmPPdOGZFPOnQA==",
         "versionCode=5280 minSdk=24 targetSdk=37",
         "android.permission.ACCESS_LOCAL_NETWORK",
         "User 0: ceDataInode=18847 deDataInode=18850 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false",
@@ -607,7 +607,7 @@
       "rawLog": {
         "path": "build\\sdk37-q7-samsung-20260914\\target37-app-debug\\instrumentation.txt",
         "sha256": "de7780fa416b87a31c2580503df0f32a16ff6c1a6f4bfd39ec56ba4f65465494",
-        "text": "INSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest:\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 33.383\n\nOK (13 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
+        "text": "INSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest:\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 33.383\n\nOK (13 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
       },
       "installResults": {
         "app": {
@@ -647,7 +647,7 @@
       "ended": "2026-09-14T04:59:59.156573+00:00",
       "name": "target37-inrt-debug",
       "serial": "localhost:37478",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "target": 37,
       "debuggable": true,
       "artifacts": [
@@ -667,61 +667,61 @@
         "-s",
         "localhost:37478",
         "shell",
-        "am instrument -w -r -e class 'org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading,org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing,org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt true -e sdk37.echMode 2 -e sdk37.clearInterrupt true -e sdk37.poolStarts 0 org.autojs.autojs6.inrt.test/androidx.test.runner.AndroidJUnitRunner"
+        "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading,com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing,com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt true -e sdk37.echMode 2 -e sdk37.clearInterrupt true -e sdk37.poolStarts 0 com.taobao.idlefish.y.inrt.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "exitCode": 0,
       "timeout": false,
       "suites": {
         "cleartext": [
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
         ],
         "tls": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
         ],
         "core": [
-          "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-          "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-          "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+          "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+          "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+          "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
         ]
       },
       "success": true,
       "expected": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
       ],
       "finished": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-        "org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
-        "org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+        "com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest#rawDexAndReusedCacheRemainIntactAfterClassLoading",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#compatCancellationSurvivesPlatformInterruptClearing",
+        "com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest#threadPoolsRunWorkersWhenStartOverrideIsBypassed"
       ],
       "statusCodes": [
         1,
@@ -752,7 +752,7 @@
         0
       ],
       "packageStateExcerpt": [
-        "codePath=/data/app/~~hmbTvvUbw8VvhPRX2PwCrA==/org.autojs.autojs6.inrt-lj_RbFPSq-KQW15W9oQIjw==",
+        "codePath=/data/app/~~hmbTvvUbw8VvhPRX2PwCrA==/com.taobao.idlefish.y.inrt-lj_RbFPSq-KQW15W9oQIjw==",
         "versionCode=5280 minSdk=24 targetSdk=37",
         "android.permission.ACCESS_LOCAL_NETWORK",
         "User 0: ceDataInode=19256 deDataInode=19259 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false",
@@ -764,7 +764,7 @@
       "rawLog": {
         "path": "build\\sdk37-q7-samsung-20260914\\target37-inrt-debug\\instrumentation.txt",
         "sha256": "8615c53c0269dd360f15c0ec1138ca2486b348dac4369635a575ba89f4e18099",
-        "text": "INSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest:\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 33.516\n\nOK (13 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
+        "text": "INSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureAliasDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=6\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=debugCaTrustIsLimitedToItsDeclaredDomains\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=7\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=explicitCtRejectsAnUnloggedButTrustedChain\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=8\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=ctAndEchPolicyDefaultsMatchTheRecordedCompatState\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=9\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=insecureOptionDoesNotLeakToTheNextRhinoRequest\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=10\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest:\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.rhino.AndroidClassLoaderRawDexDeviceTest\nINSTRUMENTATION_STATUS: current=11\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rawDexAndReusedCacheRemainIntactAfterClassLoading\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=12\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=compatCancellationSurvivesPlatformInterruptClearing\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.looper.LooperPlatformCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=13\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=13\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=threadPoolsRunWorkersWhenStartOverrideIsBypassed\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 33.516\n\nOK (13 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
       },
       "installResults": {
         "app": {
@@ -804,7 +804,7 @@
       "ended": "2026-09-14T05:00:32.078033+00:00",
       "name": "restored-app-release",
       "serial": "localhost:37478",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "target": 36,
       "debuggable": false,
       "artifacts": [
@@ -824,36 +824,36 @@
         "-s",
         "localhost:37478",
         "shell",
-        "am instrument -w -r -e class 'org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt false -e sdk37.echMode 1 -e sdk37.clearInterrupt false -e sdk37.poolStarts 1 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+        "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt false -e sdk37.echMode 1 -e sdk37.clearInterrupt false -e sdk37.poolStarts 1 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "exitCode": 0,
       "timeout": false,
       "suites": {
         "cleartext": [
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
         ],
         "tls": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
         ],
         "core": []
       },
       "success": true,
       "expected": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
       ],
       "finished": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
       ],
       "statusCodes": [
         1,
@@ -868,7 +868,7 @@
         0
       ],
       "packageStateExcerpt": [
-        "codePath=/data/app/~~FdY8zbstB6IF0ihWURNPJw==/org.autojs.autojs6-2Em6BE5XGvXpkkB8KPbkkg==",
+        "codePath=/data/app/~~FdY8zbstB6IF0ihWURNPJw==/com.taobao.idlefish.y-2Em6BE5XGvXpkkB8KPbkkg==",
         "versionCode=5280 minSdk=24 targetSdk=36",
         "android.permission.ACCESS_LOCAL_NETWORK",
         "User 0: ceDataInode=18847 deDataInode=18850 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false",
@@ -880,7 +880,7 @@
       "rawLog": {
         "path": "build\\sdk37-q7-samsung-20260914\\restored-app-release\\instrumentation.txt",
         "sha256": "429be9474c1d5cb2f633749ca15cc450f6ad73cc218d45169ceda2feab0a9617",
-        "text": "INSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 1.03\n\nOK (5 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
+        "text": "INSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 1.03\n\nOK (5 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
       },
       "installResults": {
         "app": {
@@ -920,7 +920,7 @@
       "ended": "2026-09-14T05:01:06.659525+00:00",
       "name": "restored-inrt-release",
       "serial": "localhost:37478",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "target": 29,
       "debuggable": false,
       "artifacts": [
@@ -940,36 +940,36 @@
         "-s",
         "localhost:37478",
         "shell",
-        "am instrument -w -r -e class 'org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt false -e sdk37.echMode 1 -e sdk37.clearInterrupt false -e sdk37.poolStarts 1 org.autojs.autojs6.inrt.test/androidx.test.runner.AndroidJUnitRunner"
+        "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer,com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa' -e sdk37.tlsHost 127.0.0.1 -e sdk37.defaultCt false -e sdk37.echMode 1 -e sdk37.clearInterrupt false -e sdk37.poolStarts 1 com.taobao.idlefish.y.inrt.test/androidx.test.runner.AndroidJUnitRunner"
       ],
       "exitCode": 0,
       "timeout": false,
       "suites": {
         "cleartext": [
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-          "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+          "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy"
         ],
         "tls": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
         ],
         "core": []
       },
       "success": true,
       "expected": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
       ],
       "finished": [
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
-        "org.autojs.autojs.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
-        "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#githubHttpIsRejectedBeforeAnyRequestReachesTheServer",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#rhinoHttpUsesTheInstalledPolicy",
+        "com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest#httpToAnOrdinaryHostnameReceivesTheFixtureResponse",
+        "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
       ],
       "statusCodes": [
         1,
@@ -984,7 +984,7 @@
         0
       ],
       "packageStateExcerpt": [
-        "codePath=/data/app/~~N94WWnpVd0F8Es8QqWmW9w==/org.autojs.autojs6.inrt-x_eXUwGIZe7iYhtoK3fZ1w==",
+        "codePath=/data/app/~~N94WWnpVd0F8Es8QqWmW9w==/com.taobao.idlefish.y.inrt-x_eXUwGIZe7iYhtoK3fZ1w==",
         "versionCode=5280 minSdk=24 targetSdk=29",
         "android.permission.ACCESS_LOCAL_NETWORK",
         "User 0: ceDataInode=19256 deDataInode=19259 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false",
@@ -996,7 +996,7 @@
       "rawLog": {
         "path": "build\\sdk37-q7-samsung-20260914\\restored-inrt-release\\instrumentation.txt",
         "sha256": "c16360fe1ee4eb98ab5c5e0926f062e1407409bf8d4ba05ed4a423c1c6dba214",
-        "text": "INSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\norg.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 1.014\n\nOK (5 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
+        "text": "INSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest:\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=githubHttpIsRejectedBeforeAnyRequestReachesTheServer\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=2\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=installedPolicyAllowsScriptEndpointsAndKeepsGithubHttpsOnly\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=3\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=rhinoHttpUsesTheInstalledPolicy\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.CleartextTrafficDeviceTest\nINSTRUMENTATION_STATUS: current=4\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=httpToAnOrdinaryHostnameReceivesTheFixtureResponse\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=\ncom.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest:\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest\nINSTRUMENTATION_STATUS: current=5\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=5\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=defaultTrustRejectsThePrivateCa\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 1.014\n\nOK (5 tests)\n\n\nINSTRUMENTATION_CODE: -1\n"
       },
       "installResults": {
         "app": {
@@ -1100,17 +1100,17 @@
   },
   "logcatLimit": "The bounded SDK37-TLS/SDK37-Looper query returned an empty log. Runtime assertions are evidenced by full instrumentation transcripts and server events, not logcat values.",
   "finalInstalledApkHashes": {
-    "org.autojs.autojs6": {
+    "com.taobao.idlefish.y": {
       "path": {
         "command": [
           "E:/.android/sdk/platform-tools/adb.exe",
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6"
+          "pm path com.taobao.idlefish.y"
         ],
         "exitCode": 0,
-        "stdout": "package:/data/app/~~FdY8zbstB6IF0ihWURNPJw==/org.autojs.autojs6-2Em6BE5XGvXpkkB8KPbkkg==/base.apk\n",
+        "stdout": "package:/data/app/~~FdY8zbstB6IF0ihWURNPJw==/com.taobao.idlefish.y-2Em6BE5XGvXpkkB8KPbkkg==/base.apk\n",
         "stderr": ""
       },
       "hash": {
@@ -1119,10 +1119,10 @@
           "-s",
           "localhost:37478",
           "shell",
-          "sha256sum '/data/app/~~FdY8zbstB6IF0ihWURNPJw==/org.autojs.autojs6-2Em6BE5XGvXpkkB8KPbkkg==/base.apk'"
+          "sha256sum '/data/app/~~FdY8zbstB6IF0ihWURNPJw==/com.taobao.idlefish.y-2Em6BE5XGvXpkkB8KPbkkg==/base.apk'"
         ],
         "exitCode": 0,
-        "stdout": "9ae684f0e240a739e2ee992be998ec9b653500c9e7e1d5b8a646cfb2ffd637bb  /data/app/~~FdY8zbstB6IF0ihWURNPJw==/org.autojs.autojs6-2Em6BE5XGvXpkkB8KPbkkg==/base.apk\n",
+        "stdout": "9ae684f0e240a739e2ee992be998ec9b653500c9e7e1d5b8a646cfb2ffd637bb  /data/app/~~FdY8zbstB6IF0ihWURNPJw==/com.taobao.idlefish.y-2Em6BE5XGvXpkkB8KPbkkg==/base.apk\n",
         "stderr": ""
       },
       "localArtifact": {
@@ -1132,17 +1132,17 @@
       },
       "verifiedAt": "2026-09-14T05:02:09.523031+00:00"
     },
-    "org.autojs.autojs6.test": {
+    "com.taobao.idlefish.y.test": {
       "path": {
         "command": [
           "E:/.android/sdk/platform-tools/adb.exe",
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6.test"
+          "pm path com.taobao.idlefish.y.test"
         ],
         "exitCode": 0,
-        "stdout": "package:/data/app/~~08xMFYo9zF2JWE2AQ53hJA==/org.autojs.autojs6.test-eXnXI5UF0Vr3liT9pguWvA==/base.apk\n",
+        "stdout": "package:/data/app/~~08xMFYo9zF2JWE2AQ53hJA==/com.taobao.idlefish.y.test-eXnXI5UF0Vr3liT9pguWvA==/base.apk\n",
         "stderr": ""
       },
       "hash": {
@@ -1151,10 +1151,10 @@
           "-s",
           "localhost:37478",
           "shell",
-          "sha256sum '/data/app/~~08xMFYo9zF2JWE2AQ53hJA==/org.autojs.autojs6.test-eXnXI5UF0Vr3liT9pguWvA==/base.apk'"
+          "sha256sum '/data/app/~~08xMFYo9zF2JWE2AQ53hJA==/com.taobao.idlefish.y.test-eXnXI5UF0Vr3liT9pguWvA==/base.apk'"
         ],
         "exitCode": 0,
-        "stdout": "6d3c841a1de9dec7f61861578a8fe498b349b4a33d6f2c40408c4c02f71d8e50  /data/app/~~08xMFYo9zF2JWE2AQ53hJA==/org.autojs.autojs6.test-eXnXI5UF0Vr3liT9pguWvA==/base.apk\n",
+        "stdout": "6d3c841a1de9dec7f61861578a8fe498b349b4a33d6f2c40408c4c02f71d8e50  /data/app/~~08xMFYo9zF2JWE2AQ53hJA==/com.taobao.idlefish.y.test-eXnXI5UF0Vr3liT9pguWvA==/base.apk\n",
         "stderr": ""
       },
       "localArtifact": {
@@ -1164,17 +1164,17 @@
       },
       "verifiedAt": "2026-09-14T05:02:10.387080+00:00"
     },
-    "org.autojs.autojs6.inrt": {
+    "com.taobao.idlefish.y.inrt": {
       "path": {
         "command": [
           "E:/.android/sdk/platform-tools/adb.exe",
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6.inrt"
+          "pm path com.taobao.idlefish.y.inrt"
         ],
         "exitCode": 0,
-        "stdout": "package:/data/app/~~N94WWnpVd0F8Es8QqWmW9w==/org.autojs.autojs6.inrt-x_eXUwGIZe7iYhtoK3fZ1w==/base.apk\n",
+        "stdout": "package:/data/app/~~N94WWnpVd0F8Es8QqWmW9w==/com.taobao.idlefish.y.inrt-x_eXUwGIZe7iYhtoK3fZ1w==/base.apk\n",
         "stderr": ""
       },
       "hash": {
@@ -1183,10 +1183,10 @@
           "-s",
           "localhost:37478",
           "shell",
-          "sha256sum '/data/app/~~N94WWnpVd0F8Es8QqWmW9w==/org.autojs.autojs6.inrt-x_eXUwGIZe7iYhtoK3fZ1w==/base.apk'"
+          "sha256sum '/data/app/~~N94WWnpVd0F8Es8QqWmW9w==/com.taobao.idlefish.y.inrt-x_eXUwGIZe7iYhtoK3fZ1w==/base.apk'"
         ],
         "exitCode": 0,
-        "stdout": "f2750a101c0f5b3c40acc051924fdc27be17bd6d1b3ce9521fdc5d53a9ee8de5  /data/app/~~N94WWnpVd0F8Es8QqWmW9w==/org.autojs.autojs6.inrt-x_eXUwGIZe7iYhtoK3fZ1w==/base.apk\n",
+        "stdout": "f2750a101c0f5b3c40acc051924fdc27be17bd6d1b3ce9521fdc5d53a9ee8de5  /data/app/~~N94WWnpVd0F8Es8QqWmW9w==/com.taobao.idlefish.y.inrt-x_eXUwGIZe7iYhtoK3fZ1w==/base.apk\n",
         "stderr": ""
       },
       "localArtifact": {
@@ -1196,17 +1196,17 @@
       },
       "verifiedAt": "2026-09-14T05:02:11.259352+00:00"
     },
-    "org.autojs.autojs6.inrt.test": {
+    "com.taobao.idlefish.y.inrt.test": {
       "path": {
         "command": [
           "E:/.android/sdk/platform-tools/adb.exe",
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6.inrt.test"
+          "pm path com.taobao.idlefish.y.inrt.test"
         ],
         "exitCode": 0,
-        "stdout": "package:/data/app/~~tyLgEU3RVrZ4rNZTOPdFrA==/org.autojs.autojs6.inrt.test-57BznrX9YA4sl_v8UKwE1A==/base.apk\n",
+        "stdout": "package:/data/app/~~tyLgEU3RVrZ4rNZTOPdFrA==/com.taobao.idlefish.y.inrt.test-57BznrX9YA4sl_v8UKwE1A==/base.apk\n",
         "stderr": ""
       },
       "hash": {
@@ -1215,10 +1215,10 @@
           "-s",
           "localhost:37478",
           "shell",
-          "sha256sum '/data/app/~~tyLgEU3RVrZ4rNZTOPdFrA==/org.autojs.autojs6.inrt.test-57BznrX9YA4sl_v8UKwE1A==/base.apk'"
+          "sha256sum '/data/app/~~tyLgEU3RVrZ4rNZTOPdFrA==/com.taobao.idlefish.y.inrt.test-57BznrX9YA4sl_v8UKwE1A==/base.apk'"
         ],
         "exitCode": 0,
-        "stdout": "1598162ff0e03609d2e61e0f50fa9a063cb47ce24a60b3169dfb256880c88a08  /data/app/~~tyLgEU3RVrZ4rNZTOPdFrA==/org.autojs.autojs6.inrt.test-57BznrX9YA4sl_v8UKwE1A==/base.apk\n",
+        "stdout": "1598162ff0e03609d2e61e0f50fa9a063cb47ce24a60b3169dfb256880c88a08  /data/app/~~tyLgEU3RVrZ4rNZTOPdFrA==/com.taobao.idlefish.y.inrt.test-57BznrX9YA4sl_v8UKwE1A==/base.apk\n",
         "stderr": ""
       },
       "localArtifact": {
@@ -1263,7 +1263,7 @@
           "-s",
           "localhost:37478",
           "uninstall",
-          "org.autojs.autojs6.test"
+          "com.taobao.idlefish.y.test"
         ],
         "exitCode": 0,
         "stdout": "Success\n",
@@ -1275,7 +1275,7 @@
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6.test"
+          "pm path com.taobao.idlefish.y.test"
         ],
         "exitCode": 1,
         "stdout": "",
@@ -1287,7 +1287,7 @@
           "-s",
           "localhost:37478",
           "uninstall",
-          "org.autojs.autojs6.inrt.test"
+          "com.taobao.idlefish.y.inrt.test"
         ],
         "exitCode": 0,
         "stdout": "Success\n",
@@ -1299,7 +1299,7 @@
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6.inrt.test"
+          "pm path com.taobao.idlefish.y.inrt.test"
         ],
         "exitCode": 1,
         "stdout": "",
@@ -1311,7 +1311,7 @@
           "-s",
           "localhost:37478",
           "uninstall",
-          "org.autojs.autojs6"
+          "com.taobao.idlefish.y"
         ],
         "exitCode": 0,
         "stdout": "Success\n",
@@ -1323,7 +1323,7 @@
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6"
+          "pm path com.taobao.idlefish.y"
         ],
         "exitCode": 1,
         "stdout": "",
@@ -1335,7 +1335,7 @@
           "-s",
           "localhost:37478",
           "uninstall",
-          "org.autojs.autojs6.inrt"
+          "com.taobao.idlefish.y.inrt"
         ],
         "exitCode": 0,
         "stdout": "Success\n",
@@ -1347,7 +1347,7 @@
           "-s",
           "localhost:37478",
           "shell",
-          "pm path org.autojs.autojs6.inrt"
+          "pm path com.taobao.idlefish.y.inrt"
         ],
         "exitCode": 1,
         "stdout": "",

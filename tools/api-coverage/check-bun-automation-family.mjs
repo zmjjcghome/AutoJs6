@@ -16,14 +16,14 @@ import {resolve, dirname, join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {hostExports} from './host-exports.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), workspace = resolve(root, '..');
-const bun = resolve(workspace, 'AutoJs6-Plugin-Bun-Runtime'), node = resolve(workspace, 'AutoJs6-Plugin-NodeJs-Runtime');
-const ace = resolve(workspace, 'AutoJs6-Plugin-Ace-Editor');
+const bun = resolve(workspace, 'Idlefish6-Plugin-Bun-Runtime'), node = resolve(workspace, 'Idlefish6-Plugin-NodeJs-Runtime');
+const ace = resolve(workspace, 'Idlefish6-Plugin-Ace-Editor');
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 for (const script of ['sync-automation-family.mjs', 'sync-events.mjs', 'sync-system.mjs']) {
   execFileSync(process.execPath, [resolve(bun, 'tools/host-client', script), '--check', '--node-root', node], {stdio: 'inherit'});
 }
 const directory = mkdtempSync(join(tmpdir(), 'aj6-bun-automation-family-'));
-copyFileSync(resolve(bun, 'app/src/main/assets/autojs6/host-client.mjs'), join(directory, 'host-client.mjs'));
+copyFileSync(resolve(bun, 'app/src/main/assets/idlefish6/host-client.mjs'), join(directory, 'host-client.mjs'));
 process.on('exit', () => rmSync(directory, {recursive: true, force: true}));
 const sdk = await import(pathToFileURL(join(directory, 'host-client.mjs')));
 
@@ -40,8 +40,8 @@ const hostCalls = [];
 const host = await client(FAMILY, hostCalls);
 
 // host-client.d.mts type-checks.
-const ts = createRequire(import.meta.url)(resolve(ace, JSON.parse(read(resolve(ace, 'tools/ace-lsp/ace-builds-lock.json'))).assetRoot, 'autojs6/typescript/typescript.js'));
-const declarationsFile = resolve(bun, 'app/src/main/assets/autojs6/host-client.d.mts');
+const ts = createRequire(import.meta.url)(resolve(ace, JSON.parse(read(resolve(ace, 'tools/ace-lsp/ace-builds-lock.json'))).assetRoot, 'idlefish6/typescript/typescript.js'));
+const declarationsFile = resolve(bun, 'app/src/main/assets/idlefish6/host-client.d.mts');
 const program = ts.createProgram([declarationsFile], {noEmit: true, strict: true, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.NodeNext,
   moduleResolution: ts.ModuleResolutionKind.NodeNext, lib: ['lib.es2022.d.ts', 'lib.dom.d.ts'], types: []});
 const diagnostics = ts.getPreEmitDiagnostics(program).filter(item => item.file?.fileName.endsWith('host-client.d.mts'))
@@ -116,13 +116,13 @@ assert.equal(typeof host.global.wait.async, 'function', 'host.global.wait.async'
 assert.deepEqual(hostCalls, [], 'Reading the family must not call the host');
 
 // Host routes: what the factory calls is on the host's white lists; the recognition tables equal the host's.
-const engine = name => read(resolve(root, 'app/src/main/java/org/autojs/autojs/engine', name));
+const engine = name => read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/engine', name));
 const protocol = engine('NodeBridgeProtocol.kt'), automation = engine('RuntimeAutomationBridge.kt'), bridge = engine('BunAutomationBridge.kt');
 const names = body => [...body.matchAll(/"(\w+)"/g)].map(match => match[1]);
 const registry = (text, pattern) => { const body = text.match(pattern)?.[1]; assert(body, `${pattern}`); return names(body); };
 const byModule = {automator: registry(automation, /AUTOMATOR to setOf\(([^)]*)\)/), auto: registry(automation, /AUTO to setOf\(([^)]*)\)/),
   yolo: registry(automation, /YOLO to setOf\(([^)]*)\)/), accessibility: [...sdk.HOST_API_METHODS['accessibility.control']]};
-const client_ = read(resolve(bun, 'app/src/main/assets/autojs6/host-client.mjs'));
+const client_ = read(resolve(bun, 'app/src/main/assets/idlefish6/host-client.mjs'));
 const factory = client_.slice(client_.indexOf('// BEGIN GENERATED AUTOMATION FAMILY'), client_.indexOf('// END GENERATED AUTOMATION FAMILY'));
 const invoked = [...factory.matchAll(/invoke\("(\w+)", "(\w+)"/g)].map(match => [match[1], match[2]]);
 assert(invoked.length >= 30, 'factory routes');
@@ -137,7 +137,7 @@ for (const pattern of [/Grants\.OCR_CONTROL to NodeBridgeModules\.ocrMethods/, /
   /Grants\.ACCESSIBILITY_CONTROL to mapOf\(RuntimeAutomationBridge\.AUTOMATOR to [^\n]*\n\s*RuntimeAutomationBridge\.AUTO to /,
   /Grants\.ACCESSIBILITY_SERVICE in grants\) add\(NodeBridgePermissionManifest\.ACCESSIBILITY_SERVICE\)/,
   /Grants\.SCREEN_CAPTURE in grants\) add\(NodeBridgePermissionManifest\.SCREEN_CAPTURE\)/]) assert(pattern.test(bridge), `BunAutomationBridge ${pattern}`);
-const grantsFile = read(resolve(root, 'app/src/main/java/org/autojs/autojs/core/plugin/bun/BunHostCapabilityGrants.kt'));
+const grantsFile = read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/core/plugin/bun/BunHostCapabilityGrants.kt'));
 const preferences = read(resolve(root, 'app/src/main/res/xml/fragment_plugin_settings_preferences_official.xml'));
 const strings = read(resolve(root, 'app/src/main/res/values/strings_bun_automation_family.xml'));
 const hostCapability = declarations.match(/export type HostCapability = ([^;]*);/)[1];
@@ -152,7 +152,7 @@ for (const grant of ['accessibility.service', 'events.touch', 'events.key.interc
 // Without grants: the family rejects NOT_GRANTED with the missing Bun grants and never reaches the host.
 const calls = [];
 const denied = await client(['accessibility.control', 'events.observe', 'events.key'], calls);
-const image = {id: 'image', __autojs6ImageHandle: 'image'};
+const image = {id: 'image', __idlefish6ImageHandle: 'image'};
 for (const [name, call, missing] of [
   ['automator.press', () => denied.automator.press(1, 2), 'accessibility.gesture'],
   ['global.swipe', () => denied.global.swipe(0, 0, 9, 9, 100), 'accessibility.gesture'],

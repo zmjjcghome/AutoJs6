@@ -59,7 +59,7 @@ Brightness writes still follow the existing Node 0..255 input contract and requi
 
 Host 6.8.0 / Android build 5585; Node Runtime 1.20.0 / build 268; Bun Runtime 0.9.0 / build 268; declarations 4.67.0; Ace 2.29.0 / build 305; Offline Docs 6.8.25 / build 182; Builder 1.2.14 / repository build 89 paired to host 5585; Documentation revision 146.
 
-Kit: `autojs6-runtime-v6.8.0+5585-27c2cddc7b66ade945399243b097d623b50a3a93-arm64-v8a`. Its source basis is host 27c2cddc7b66ade945399243b097d623b50a3a93 plus this batch's changes and the pre-existing shared-checkout edits. The source-base identifier is not presented as the final content commit; exact tested APK hashes and receipts are archived. Four unrelated CircularMenu production/test files and five release-draft files existed before this batch and are excluded from its commits.
+Kit: `idlefish6-runtime-v6.8.0+5585-27c2cddc7b66ade945399243b097d623b50a3a93-arm64-v8a`. Its source basis is host 27c2cddc7b66ade945399243b097d623b50a3a93 plus this batch's changes and the pre-existing shared-checkout edits. The source-base identifier is not presented as the final content commit; exact tested APK hashes and receipts are archived. Four unrelated CircularMenu production/test files and five release-draft files existed before this batch and are excluded from its commits.
 
 Documentation source `c87563910897f1c2cd207a52a281c1343c029b7a` is pinned in both Offline Docs provenance files. All work remains local, without push, catalog upload or public release. Evidence, exact APKs and superseded attempts are in ignored `.bak/runtime-device-dialogs-20261019/`.
 

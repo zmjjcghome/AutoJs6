@@ -149,8 +149,8 @@ R6 新增 11 行: beginMultiSelect / endMultiSelect (帧内容器), setNextItemS
 | 文档站 api/imgui.md | 只有运行时表与一句 57 字符的占位话, 未挂侧栏 / 目录 (Q125) | 正文覆盖 0 / 572; 需 282 个函数 + 42 个常量 = 324 个标题, 248 个别名可入表 (名称门禁只把 `missing` 判失败, 表格提及算 `mention`, 能过门禁) | 约 5000 行 (每标题约 15 行), 1 个子会话 |
 | 文档站对象页 | 无 | Session / DrawList 等 228 个成员 (Q217 选登记时才进门禁) | 约 2500 行, 1 个子会话 (可与上一行合卡, 约 1.5 卡) |
 | 侧栏 / 目录 / changelog | 未挂 | Q125 约定补正文时挂; changelog 只写 zh-Hans | 随文档卡 |
-| TS 声明仓库 | 完全没有 imgui, 也没有引用插件 d.ts | 新建 `declarations/autojs6/aj6-int-imgui.d.ts`, 由插件 `imgui.d.ts` (R6 后约 1860 行) 改写, capture 的返回类型接到宿主 ImageWrapper. 方案 (b) 下 autojs6-node / autojs6-bun 不需要声明 | 0.5 个子会话 |
-| Ace 捆绑声明 | 完全没有 imgui | 同步 aj6-int-imgui.d.ts, 跑 `:app:generateAutoJs6LspDeclarations`, 查询清单约 +583 | 与 TS 同卡 |
+| TS 声明仓库 | 完全没有 imgui, 也没有引用插件 d.ts | 新建 `declarations/idlefish6/aj6-int-imgui.d.ts`, 由插件 `imgui.d.ts` (R6 后约 1860 行) 改写, capture 的返回类型接到宿主 ImageWrapper. 方案 (b) 下 idlefish6-node / idlefish6-bun 不需要声明 | 0.5 个子会话 |
+| Ace 捆绑声明 | 完全没有 imgui | 同步 aj6-int-imgui.d.ts, 跑 `:app:generateIdlefish6LspDeclarations`, 查询清单约 +583 | 与 TS 同卡 |
 | Offline Docs | imgui.html 与文档站 blob 相同 (46df5d20), 已同步 | 无, 随文档生成脚本更新 | 无额外工作 |
 | 门禁 | policy.json `deferredNameGate.imgui` 暂缓, 只管模块根的行, 不管返回对象成员 | 三面补齐后该项会被判 stale, 必须删除 | 1 行, 随 B / C 中后完成的卡 |
 
@@ -182,14 +182,14 @@ B 要等 A, 因为两张卡都改 `api/imgui.md`, 而且 B 的正文要引用 A 
 文件:
 
 - 宿主: `tools/api-coverage/runtime-policy.json` (放在 `internal-exports` 之后; 每格取首条命中的规则, `imgui.__pluginId` 仍归 `internal-exports`), `pending-baseline.json` 与 `docs/api-coverage/MATRIX.md` (`check.py --write-matrix --write-pending-baseline` 生成), ROADMAP 附录 D 新增 D-23 行.
-- 文档站: `api/imgui.md` 加逃生口约 30 行, 运行时表用 `node generator/runtime-support.js` 重生成, 再跑 `generator/auto-generate-for-autojs6.bat`. Offline Docs 随之更新.
+- 文档站: `api/imgui.md` 加逃生口约 30 行, 运行时表用 `node generator/runtime-support.js` 重生成, 再跑 `generator/auto-generate-for-idlefish6.bat`. Offline Docs 随之更新.
 - Ace: 查询文件有变化时跑 `node tools/ace-lsp/generate-runtime-api-queries.mjs`.
 - 冒烟脚本写成 `tools/api-coverage/` 下可复用的 `device_*.py`, 只输出通过 / 失败与关键数值.
 
 验收:
 
 1. `check.py --source ksp --matrix --strict-arity --strict-types --docs-support` 退出 0, pending 0 / 0 / 0, imgui 583 行三列都是 not-portable / `rhino-only`.
-2. `tools/api-coverage` 单测全过, Ace `generate-runtime-api-queries.mjs --check --host ../AutoJs6` 过.
+2. `tools/api-coverage` 单测全过, Ace `generate-runtime-api-queries.mjs --check --host ../Idlefish6` 过.
 3. 真机冒烟 Node 与 Bun 各一次: `engines.execScript` 启动 Rhino 脚本, imgui 窗口打开, 帧回调运行, 脚本结束后窗口关闭. Bun 要有 `engines.exec` 授权, 手机上的确认对话框由维护者点.
 4. 文档里的逃生口示例就是冒烟跑过的代码.
 5. 2.3 的三点有不成立时, 写明并改文档写法. Q213 (b) 不变, 排除规则照常落地.
@@ -206,7 +206,7 @@ B 要等 A, 因为两张卡都改 `api/imgui.md`, 而且 B 的正文要引用 A 
 文件:
 
 - 文档站: `api/imgui.md`, 新建 `api/imgui*Type.md`, `api/toc.md`, `.changelog/lang_zh-Hans.json` 与 `api/changelog.md`.
-- Offline Docs: 由 `generator/auto-generate-for-autojs6.bat` 更新.
+- Offline Docs: 由 `generator/auto-generate-for-idlefish6.bat` 更新.
 - 宿主: 只有把模块根的名称拆到别的页时, 才要在 `tools/api-coverage/policy.json` 加 `documentationModules.imgui`.
 
 验收:
@@ -222,18 +222,18 @@ B 要等 A, 因为两张卡都改 `api/imgui.md`, 而且 B 的正文要引用 A 
 
 - 由插件 `app/src/main/assets/types/imgui.d.ts` (R7 版) 改写 `aj6-int-imgui.d.ts`, capture 的返回类型接到宿主 ImageWrapper.
 - 每个返回对象都要能从调用表达式解析到成员 (例如 `imgui.createWindow.().setFps`), 卡 D 的 probe 靠这一点.
-- autojs6-node / autojs6-bun 不加声明 (Q213).
+- idlefish6-node / idlefish6-bun 不加声明 (Q213).
 
 文件:
 
-- TS 仓库: `declarations/autojs6/aj6-int-imgui.d.ts`, `declarations/autojs6/index.d.ts` 的引用.
-- Ace: `app/src/main/assets/editor/ace-builds-1.44.0/autojs6/types/autojs6/aj6-int-imgui.d.ts`, `:app:generateAutoJs6LspDeclarations` 生成的聚合与索引, `tools/ace-lsp/generate-runtime-api-queries.mjs` 生成的查询清单 (约 +583).
+- TS 仓库: `declarations/idlefish6/aj6-int-imgui.d.ts`, `declarations/idlefish6/index.d.ts` 的引用.
+- Ace: `app/src/main/assets/editor/ace-builds-1.44.0/idlefish6/types/idlefish6/aj6-int-imgui.d.ts`, `:app:generateIdlefish6LspDeclarations` 生成的聚合与索引, `tools/ace-lsp/generate-runtime-api-queries.mjs` 生成的查询清单 (约 +583).
 
 验收:
 
 1. check.py 报告里 `deferredNameGate.imgui.failingPaths` 为 0, `--strict-arity --strict-types` 退出 0.
 2. TS `npm test` 与 `tools/sync-runtime-declarations.mjs --check --ace` 过.
-3. Ace `generate-runtime-api-queries.mjs --check --host ../AutoJs6` 与 `verify-runtime-api-coverage.mjs --fresh` 过.
+3. Ace `generate-runtime-api-queries.mjs --check --host ../Idlefish6` 与 `verify-runtime-api-coverage.mjs --fresh` 过.
 4. 插件全部示例以 `tsc --strict` 对照这份声明通过.
 
 B 与 C 中后完成的卡要在同一次提交里删掉 `deferredNameGate.imgui`. 三面都补齐后该项还在, check.py 会判 stale 失败.
@@ -248,7 +248,7 @@ B 与 C 中后完成的卡要在同一次提交里删掉 `deferredNameGate.imgui
 
 - `plugin_exports.py` 新增一种 kind, 从插件 `imgui.d.ts` 读各接口的成员 (含 extends Component 继承的). `returned_objects.py` 已支持 `plugin:<name>`, 不用改.
 - 新增规则 `match: ["*#*"]`, `memberSource: "plugin:imgui"`, not-portable / `rhino-only`. 成员行的 id 是 `<对象>#<成员>`, `imgui.*` 匹配不到. 这条规则要和成员行同时落地, 否则新行是 pending, 违反 Q40 (a) 只减不增.
-- API coverage workflow 加 `AutoJs6-Plugin-ImGui` 的检出. 现在 CI 没有检出这个仓库, 缺了它 `plugin:imgui` 会被整个跳过, 门禁等于没有.
+- API coverage workflow 加 `Idlefish6-Plugin-ImGui` 的检出. 现在 CI 没有检出这个仓库, 缺了它 `plugin:imgui` 会被整个跳过, 门禁等于没有.
 - 勾选 P5.2, ROADMAP 写落点.
 
 不用 entry 里直接写 `members` 列表的做法: 它不用改工具, 但插件以后增减成员时门禁发现不了.
@@ -256,7 +256,7 @@ B 与 C 中后完成的卡要在同一次提交里删掉 `deferredNameGate.imgui
 文件:
 
 - `tools/api-coverage/plugin_exports.py`, `test_plugin_exports.py`.
-- `tools/api-coverage/policy.json`: `pluginExports.imgui`, root 用 `../AutoJs6-Plugin-ImGui/app/src/main/assets/types`, 并给 `rootEnvironment`.
+- `tools/api-coverage/policy.json`: `pluginExports.imgui`, root 用 `../Idlefish6-Plugin-ImGui/app/src/main/assets/types`, 并给 `rootEnvironment`.
 - `tools/api-coverage/returned-objects.json`: 11 个对象, 名称加 Imgui 前缀 (`ImguiSession` 等) 以免撞名, 各写 memberSource, catalog, producers, probe, documentation.
 - `tools/api-coverage/runtime-policy.json`, `docs/api-coverage/MATRIX.md`, ROADMAP 与附录 D 的 D-23 行, `.github/workflows/api-coverage.yml`.
 

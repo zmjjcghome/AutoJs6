@@ -48,16 +48,16 @@ before v27) get a first-level menu named after the plugin's display name, else i
   Entries of an uninstalled plugin keep their place in the stored layout but do not show; they come back when the
   plugin is installed again.
 
-## The AutoJs4 shim
+## The Idlefish4 shim
 
-"Run with AutoJs4" and "Run and compare with AutoJs4" are host items that only work with the AutoJs4 Runtime plugin.
-The host puts them under a first-level menu "AutoJs4" that behaves like the plugin's own group (id
-`group:plugin:<AutoJs4 Runtime package>`): it shows only while the plugin is installed and the row is an AutoJs4
-script (file menu) or a project (directory menu). With the plugin absent, no AutoJs4 entry shows; the former
-"Install AutoJs4 Runtime" item is gone, installation stays in the Plugin Center.
+"Run with Idlefish4" and "Run and compare with Idlefish4" are host items that only work with the Idlefish4 Runtime plugin.
+The host puts them under a first-level menu "Idlefish4" that behaves like the plugin's own group (id
+`group:plugin:<Idlefish4 Runtime package>`): it shows only while the plugin is installed and the row is an Idlefish4
+script (file menu) or a project (directory menu). With the plugin absent, no Idlefish4 entry shows; the former
+"Install Idlefish4 Runtime" item is gone, installation stays in the Plugin Center.
 
-From [protocol v28](explorer-action-protocol-v28.md) on, AutoJs4 Runtime 1.1.0 declares the two items in its own catalog
-(`presentation = hostEngine`) and the host's items remain only for AutoJs4 Runtime 1.0.1 and for views without plugin
+From [protocol v28](explorer-action-protocol-v28.md) on, Idlefish4 Runtime 1.1.0 declares the two items in its own catalog
+(`presentation = hostEngine`) and the host's items remain only for Idlefish4 Runtime 1.0.1 and for views without plugin
 actions.
 
 ## Example: 3-Stack Archive

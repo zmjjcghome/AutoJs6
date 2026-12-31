@@ -15,10 +15,10 @@ P6.3 **已于 2026-10-03 完成**. API 24 AVD, Sony API 31 / 33, Redmi API 33 �
 - 主题色按所在背景调整. 设备测试检查浅色 / 深色模式, 11 种主题色, 对话框 / 搜索栏 / 半透明层次背景, 以及选中行 / 命中子串 / 角标的前景背景组合. 文字目标对比度 4.5, 可用控件目标 3.0. 半透明表面分别叠加纯黑与纯白底图检查.
 - 搜索栏 Aa / k=v / $() 字样由 11 sp 增至 15 sp, 筛选 / 正则 / 导航图标也增大, 保留原搜索栏高度和按钮占位.
 
-设备测试为 `app/src/androidTest/java/org/autojs/autojs/ui/floating/layoutinspector/InspectorUiDeviceTest.kt`, 每台 3 项, 六台共 18 项通过. 相关 JVM 测试 78 项通过.
+设备测试为 `app/src/androidTest/java/com/taobao/idlefish/y/ui/floating/layoutinspector/InspectorUiDeviceTest.kt`, 每台 3 项, 六台共 18 项通过. 相关 JVM 测试 78 项通过.
 
 ```powershell
-.\gradlew.bat :app:assembleAppDebug :app:assembleAppDebugAndroidTest :app:testAppDebugUnitTest --tests 'org.autojs.autojs.core.accessibility.inspector.*' --tests 'org.autojs.autojs.ui.floating.layoutinspector.*' --console=plain
+.\gradlew.bat :app:assembleAppDebug :app:assembleAppDebugAndroidTest :app:testAppDebugUnitTest --tests 'com.taobao.idlefish.y.core.accessibility.inspector.*' --tests 'com.taobao.idlefish.y.ui.floating.layoutinspector.*' --console=plain
 ```
 
 界面改动对应的 2026-10-02 构建通过, 用时 3 分 49 秒. APK 通过构建中的 16 KB 原生库对齐检查. 设备测试使用手动安装测试 APK 后的 `am instrument`, 没有执行会卸载宿主的 connectedAndroidTest 清理流程. 2026-10-03 使用同一宿主构建进行实际界面复核.

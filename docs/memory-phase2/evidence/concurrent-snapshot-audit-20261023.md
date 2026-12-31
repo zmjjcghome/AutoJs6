@@ -1,6 +1,6 @@
 # C36 并发集合快照写法全量核对 (2026-10-23, mp2-snap)
 
-附录 C Q8 选 (b): 核对 `app/src/main/java/org/autojs/autojs/engine/` 与 `core/plugin/` 中对并发集合取快照或取单项的写法 (C35 同类). 行号以修复前的 f39ddf4da 为准; 逐处一行的全表见同目录 `concurrent-snapshot-audit-20261023.tsv` (965 行).
+附录 C Q8 选 (b): 核对 `app/src/main/java/com/taobao/idlefish/y/engine/` 与 `core/plugin/` 中对并发集合取快照或取单项的写法 (C35 同类). 行号以修复前的 f39ddf4da 为准; 逐处一行的全表见同目录 `concurrent-snapshot-audit-20261023.tsv` (965 行).
 
 ## 方法
 

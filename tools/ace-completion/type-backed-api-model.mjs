@@ -55,7 +55,7 @@ export function completeTypeBackedModules(dtsRoot, modules) {
     let module = known.get(moduleName);
     if (!module) {
       module = { name: moduleName, typeName: moduleName.replace(/\./g, "_"),
-        doc: `AutoJs6 ${moduleName} API`, members: [] };
+        doc: `Idlefish6 ${moduleName} API`, members: [] };
       known.set(moduleName, module);
     }
     const names = new Set(module.members.map(member => member.name));

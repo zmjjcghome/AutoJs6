@@ -17,12 +17,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 APP_DIR = REPO / 'app/build/outputs/apk/app/debug'
 TEST_APK = REPO / 'app/build/outputs/apk/androidTest/app/debug/app-app-debug-androidTest.apk'
-PKG = 'org.autojs.autojs6'
-RUNNER = 'org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner'
+PKG = 'com.taobao.idlefish.y'
+RUNNER = 'com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner'
 CLASSES = [
-    'org.autojs.autojs.ui.floating.CircularMenuMoreDialogInstrumentationTest',
-    'org.autojs.autojs.app.CircularMenuOperationDialogInstrumentationTest',
-    'org.autojs.autojs.runtime.api.WrappedShizukuTopActivityInstrumentationTest',
+    'com.taobao.idlefish.y.ui.floating.CircularMenuMoreDialogInstrumentationTest',
+    'com.taobao.idlefish.y.app.CircularMenuOperationDialogInstrumentationTest',
+    'com.taobao.idlefish.y.runtime.api.WrappedShizukuTopActivityInstrumentationTest',
 ]
 
 
@@ -35,7 +35,7 @@ def adb(serial, *args, check=True):
 
 def install(serial):
     abi = adb(serial, 'shell', 'getprop', 'ro.product.cpu.abi').strip()
-    apks = sorted(APP_DIR.glob(f'autojs6-v*-{abi}.apk')) or sorted(APP_DIR.glob('autojs6-v*-universal.apk'))
+    apks = sorted(APP_DIR.glob(f'idlefish6-v*-{abi}.apk')) or sorted(APP_DIR.glob('idlefish6-v*-universal.apk'))
     if not apks:
         raise SystemExit(f'No host APK in {APP_DIR}')
     for label, apk in (('host', apks[-1]), ('test', TEST_APK)):

@@ -8,7 +8,7 @@
 
 ### A. 版本与来源核实
 
-本次复评起始基线为 `AutoJs6-Plugin-Ace-Editor` 1.31.0, Ace 核心仍为 1.4.12. JS/TS 语言服务已经使用 TypeScript 6.0.3, Python 使用 Pyright, Lua 使用 LuaLS, Java 提供 ECJ 单文件诊断, Kotlin 提供 P2+ 补全. 这些能力由项目自己的桥接和 provider 实现, 不能把 Ace 核心版本等同于语言服务版本, 也不能把核心升级描述为自动获得完整 Java/Kotlin 语义服务.
+本次复评起始基线为 `Idlefish6-Plugin-Ace-Editor` 1.31.0, Ace 核心仍为 1.4.12. JS/TS 语言服务已经使用 TypeScript 6.0.3, Python 使用 Pyright, Lua 使用 LuaLS, Java 提供 ECJ 单文件诊断, Kotlin 提供 P2+ 补全. 这些能力由项目自己的桥接和 provider 实现, 不能把 Ace 核心版本等同于语言服务版本, 也不能把核心升级描述为自动获得完整 Java/Kotlin 语义服务.
 
 复评时 [Ace 官方发行页](https://github.com/ajaxorg/ace/releases/tag/v1.44.0) 仍将 1.44.0 标为 Latest. GitHub Release API 返回 `published_at = 2026-08-07T11:58:01Z`, `created_at = 2026-05-11T08:05:14Z`. 因此正式发行页的发布日期为 2026-08-07; 旧评估使用的 2026-05-11 是该 release 对象的 `created_at`, 不应继续作为正式发布日期.
 
@@ -32,10 +32,10 @@
 对比官方 1.4.12 后, 当前 `ace.js` 内可确认下列本地逻辑, 不能只审查桥接脚本:
 
 - 增加 `ace/mouse/regression.js`, `velocity-tracker.js`, `scroller.js`, `magnifier.js` 模块, 并改写触摸处理.
-- 接入 `autojs.showSoftInput`, `autojs.performLongPressFeedback`, `autojs.startActionMode`, `autojs.finishActionMode`, 服务于软键盘、长按反馈和 Android 原生选区菜单.
+- 接入 `idlefish.showSoftInput`, `idlefish.performLongPressFeedback`, `idlefish.startActionMode`, `idlefish.finishActionMode`, 服务于软键盘、长按反馈和 Android 原生选区菜单.
 - 调整修饰键状态、移动端默认鼠标处理、原生 context menu 抑制与 gutter tooltip 在触摸滚动时的关闭行为.
 
-`core/AceCodeEditor.kt` 的 `JS_BRIDGE_NAME` 仍为 `autojs`, `core/AceBridge.kt` 实现上述接口. 因而这些并非仅存在于旧代码中的失效字符串. 直接替换官方 `ace.js` 会移除这些集成, 必须先确认新版等价行为或迁移实现.
+`core/AceCodeEditor.kt` 的 `JS_BRIDGE_NAME` 仍为 `idlefish`, `core/AceBridge.kt` 实现上述接口. 因而这些并非仅存在于旧代码中的失效字符串. 直接替换官方 `ace.js` 会移除这些集成, 必须先确认新版等价行为或迁移实现.
 
 桥接层也存在历史清单未完整描述的依赖:
 
@@ -47,7 +47,7 @@
 | 动态 gutter 宽度补丁 | `$gutterLayer.$updateGutterWidth`, `$useWrapMode`, `$fixedWidth` | 自动换行、行号宽度、折叠命中区域 |
 | 折叠与触摸光标处理 | `$toggleFoldWidget`, `$mouseHandler`, `$padding` | 嵌套折叠、占位符展开、选区和滚动位置 |
 | 文本替换、编码和换行符历史桥接 | `session.undoChanges/redoChanges`, `markUndoGroup`, `document.$autoNewLine` | 内容与编码/换行符状态同步撤销, 历史分组不丢失 |
-| `autojs6.css` 与 tooltip/diagnostic 定位 | Ace DOM 类名与元素布局 | 主题、字体、缩放、软键盘弹出、提示框避让 |
+| `idlefish6.css` 与 tooltip/diagnostic 定位 | Ace DOM 类名与元素布局 | 主题、字体、缩放、软键盘弹出、提示框避让 |
 
 旧评估把 `$textLayer` 的用途主要归为设置 `aria-hidden`, 已不足以描述当前实现: 现在还会包装实际文本行渲染函数. 旧统计中的访问次数也不能作为现行兼容清单.
 
@@ -57,7 +57,7 @@
 
 ### C. 升级收益与可独立完成的改善
 
-[1.44.0 官方发布说明](https://github.com/ajaxorg/ace/releases/tag/v1.44.0) 包括分数坐标的行号计算修复、历史序列化修复、JavaScript 数字分隔符高亮、选区空白符扩展及查找框 Tab/Shift-Tab 行为修复. 对 AutoJs6 而言, 坐标、历史和高亮修复比新增不常用语言 mode 更值得优先验证. 这些是上游变化, 本次尚未证明 AutoJs6 的现有具体故障均会因此消失.
+[1.44.0 官方发布说明](https://github.com/ajaxorg/ace/releases/tag/v1.44.0) 包括分数坐标的行号计算修复、历史序列化修复、JavaScript 数字分隔符高亮、选区空白符扩展及查找框 Tab/Shift-Tab 行为修复. 对 Idlefish6 而言, 坐标、历史和高亮修复比新增不常用语言 mode 更值得优先验证. 这些是上游变化, 本次尚未证明 Idlefish6 的现有具体故障均会因此消失.
 
 新版还提供可供产品接入的 [内联补全扩展](https://github.com/ajaxorg/ace/blob/v1.44.0/src/ext/inline_autocomplete.js) 和更完整的 [language tools 配置](https://github.com/ajaxorg/ace/blob/v1.44.0/src/ext/language_tools.js). 如果后续采用内联预览, 需要同步设计触屏接受/取消交互; 自动补全触发、等待时间和阈值已有项目实现, 升级后要避免重复调度.
 
@@ -75,8 +75,8 @@
 | --- | --- | --- |
 | 高 | TSX 专用高亮 | 如上所述, 打包已有同版 TSX mode 并修正路由, 不需要更换核心 |
 | 高 | 诊断问题列表及上一/下一问题 | 桥接已有 `showDiagnosticMarkerAtPosition` 与诊断数据, 宿主菜单尚无集中问题列表和导航入口 |
-| 高 | 按语言和选区格式化 | `autojs6_ace_bridge.js` 的 `beautify` 统一调用旧 `ace/ext/beautify`, 应按语言选择格式化器并保持单次撤销、选区与缩进语义 |
-| 中高 | 文档符号大纲与查找引用 | `autojs6_semantic_provider.js` 的能力表没有 `documentSymbol` / `references`, 需增加 provider、传输与导航界面, 不能仅加入菜单 |
+| 高 | 按语言和选区格式化 | `idlefish6_ace_bridge.js` 的 `beautify` 统一调用旧 `ace/ext/beautify`, 应按语言选择格式化器并保持单次撤销、选区与缩进语义 |
+| 中高 | 文档符号大纲与查找引用 | `idlefish6_semantic_provider.js` 的能力表没有 `documentSymbol` / `references`, 需增加 provider、传输与导航界面, 不能仅加入菜单 |
 | 中 | 折叠状态恢复 | `AceEditorPluginSession.createStateSnapshot` 没有折叠范围, 可结合文件身份/内容版本保存与恢复, 避免内容变化后错误折叠 |
 | 中 | Python/Lua 重命名与 quick fix | 对应 provider 已有补全、悬停、参数提示、诊断和定义, 尚未暴露 rename/codeActions, 可沿现有语言服务扩展并复用宿主事务校验 |
 | 后续专项 | Java/Kotlin 语义能力 | Java 当前侧重 ECJ 单文件诊断, Kotlin 为 P2+ 补全; 更完整的补全、定义导航和重构应作为语言服务专项, 核心升级不会自动补齐 |
@@ -87,7 +87,7 @@
 
 1. **先保存可复现基线.** 固定当前插件与候选 `ace-builds@1.44.0` 的版本、许可证、上游完整性摘要, 建立核心、language tools、主题、snippet 的差异清单. 将需要保留的移动端行为整理为可读适配层或可重复应用的源码补丁. 特别记录触摸滚动、放大镜和原生选区菜单的现状.
 2. **在独立迁移分支整体更新分发集合.** 核心、已使用的 mode、worker、扩展和主题采用同一候选版本, 避免只替换 `ace.js`. 同步资源入口、`AceEditorAssets.requiredAssetPaths`、Gradle 生成路径、测试夹具和第三方声明. TypeScript/Pyright/LuaLS/ECJ 运行时版本保持为各自已锁定的版本, 让验证能归因到 Ace 迁移.
-3. **先跑自动检查再接设备.** 插件运行 `:app:verifyAutoJs6LspRuntime`, `:app:verifyAutoJs6PythonWorker`, `:app:verifyAutoJs6LuaLanguageServer`, `:app:verifyAutoJs6JavaSemanticRuntime`, `:app:verifyAutoJs6KotlinP2Plus` 和 JVM 测试, 再构建 debug/test APK. 宿主补充运行 `tools/ace-signature`, `tools/ace-tooltip`, `tools/ace-lsp` 下相关测试. 这些 Node/JVM 检查覆盖语言服务与桥接逻辑, 不能代替真实 Ace DOM 和输入法验证.
+3. **先跑自动检查再接设备.** 插件运行 `:app:verifyIdlefish6LspRuntime`, `:app:verifyIdlefish6PythonWorker`, `:app:verifyIdlefish6LuaLanguageServer`, `:app:verifyIdlefish6JavaSemanticRuntime`, `:app:verifyIdlefish6KotlinP2Plus` 和 JVM 测试, 再构建 debug/test APK. 宿主补充运行 `tools/ace-signature`, `tools/ace-tooltip`, `tools/ace-lsp` 下相关测试. 这些 Node/JVM 检查覆盖语言服务与桥接逻辑, 不能代替真实 Ace DOM 和输入法验证.
 4. **覆盖真实编辑路径.** 使用 `docs/dev/ace-editor-test-plan.md`、`ace-keyboard-viewport-test-plan.md` 与插件 `AceCodeEditorSmokeTest`, `AceLanguageRoutingSmokeTest`, `AcePerformanceBaselineTest` 作为现有基线. 必测中文组合输入和删除、Gboard/现用输入法、选区手柄与原生菜单、触摸滚动与长按、候选接受/滚动、键盘视口、折叠/展开、搜索替换、撤销重做、编码/换行符历史、极长行、主题字体缩放、worker 离线加载与语言服务降级.
 5. **发布条件明确.** 对当前维护设备、最低支持环境及一个现代 WebView 记录系统/WebView/输入法版本, 用同一文本样本比较首开、滚动、补全与长行耗时和内存. 不以 Android API level 代替 WebView 版本. 编辑保存正确性和主要交互通过后才合并发布; 发现输入丢失、保存变化、选区失效或不可接受的性能回退时, 保留旧版为发布基线, 在迁移分支继续修复.
 
@@ -101,11 +101,11 @@
 
 对应 `ace-smart-hints-roadmap.md` 的 P5. 结论先行: **暂缓升级**. 智能提示路线图所需能力均已在 1.4.12 上由桥接层自实现 (P1 / P2), 升级的直接收益 (内联幽灵文本, triggerCharacters, selectOnHover) 目前没有对应的产品需求, 而文本输入层与补全弹窗的重写会波及已经稳定的移动端交互 (IME 选区窗口, 选区菜单抑制, 弹窗触控滚动). 当出现需要新版能力的需求, 或 1.4.12 暴露无法绕过的缺陷时再按第 4 节的试水计划启动.
 
-历史快照: 2026-10-07, 插件 `AutoJs6-Plugin-Ace-Editor` 1.26.0, Ace 1.4.12, 升级评估目标 1.44.0. 1.44.0 的正式发布日期见本次复评更正.
+历史快照: 2026-10-07, 插件 `Idlefish6-Plugin-Ace-Editor` 1.26.0, Ace 1.4.12, 升级评估目标 1.44.0. 1.44.0 的正式发布日期见本次复评更正.
 
 ### 1. 桥接层对 Ace 1.4.12 的依赖清单
 
-以 `app/src/main/assets/editor/ace-builds-1.4.12/autojs6/` 下的脚本为对象 (grep 统计, 2026-10-07).
+以 `app/src/main/assets/editor/ace-builds-1.4.12/idlefish6/` 下的脚本为对象 (grep 统计, 2026-10-07).
 
 #### 1.1 私有成员 (`$` 前缀, 升级时无兼容承诺)
 
@@ -117,7 +117,7 @@
 | `renderer.$gutterLayer` | 1 | 折叠部件命中测试 | 同上, 用 DOM 查询 |
 | `renderer.$padding` | 1 | 坐标换算 | `renderer.getPadding()` 公开方法 |
 | `renderer.$isMousePressed` | 1 | 同 `$mouseHandler` | 同上 |
-| `session.$autojs6LongLineSafetyMode`, `editor.$autojs6*` | 4 | 桥接层自有标记 | 无风险 |
+| `session.$idlefish6LongLineSafetyMode`, `editor.$idlefish6*` | 4 | 桥接层自有标记 | 无风险 |
 
 #### 1.2 半公开对象与 DOM 结构
 
@@ -144,12 +144,12 @@
 1. 文本输入层重写: `installImeTextInputSelectionWindow`, 触摸光标保护 (`installTouchCursorSelectionGuard`) 与选区菜单抑制均建立在 1.4.12 的事件时序上, 升级后需逐项重测 (`docs/dev/ace-editor-test-plan.md`, `ace-keyboard-viewport-test-plan.md`).
 2. 补全弹窗: DOM / CSS 变化影响参数提示框的避让定位 (`autocompletePopupRect`), 以及弹窗触控滚动补丁.
 3. `ext-language_tools`: completer 接口新增字段 (`triggerCharacters`, `hideInlinePreview`), 现有 `StaticIndexCompleter` / LSP completer 需复核 `getCompletions` 调用时序 (新版在 `prefix` 为空时的行为不同).
-4. 资产体积与清单: `AceEditorAssets.requiredAssetPaths` 固定列出 `src-min-noconflict/*` 文件, 升级需同步; 主题与 `autojs6.css` 中覆盖的类名需复核.
+4. 资产体积与清单: `AceEditorAssets.requiredAssetPaths` 固定列出 `src-min-noconflict/*` 文件, 升级需同步; 主题与 `idlefish6.css` 中覆盖的类名需复核.
 5. jshint worker 与 mode 文件版本同步 (诊断提供方 `DIAGNOSTIC_PROVIDER_ACE_JSHINT`).
 
 ### 4. 试水计划 (启动条件满足后执行)
 
-1. 插件分支 `spike/ace-1.44`: 替换 `src-min-noconflict/`, 更新 `AceEditorAssets`, 不改桥接层, 先跑不依赖 Ace 内部的门: `:app:verifyAutoJs6LspRuntime`, 宿主 `tools/ace-signature`, `tools/ace-tooltip`, `tools/ace-lsp` Node 测试.
+1. 插件分支 `spike/ace-1.44`: 替换 `src-min-noconflict/`, 更新 `AceEditorAssets`, 不改桥接层, 先跑不依赖 Ace 内部的门: `:app:verifyIdlefish6LspRuntime`, 宿主 `tools/ace-signature`, `tools/ace-tooltip`, `tools/ace-lsp` Node 测试.
 2. 逐项处理第 1 节清单: 私有成员改公开路径; 补全弹窗相关代码以 1.44 的 `Autocomplete` API 重写; 删除被新版覆盖的补丁并记录.
 3. 设备矩阵 (`avd-smoke-from-worktree` 记忆中的 4 台实体机 + AVD): IME 输入 / 组合输入 / 退格, 选区菜单与手柄, 补全接受与触控滚动, 参数提示避让, 长按手势, 捏合缩放, 长行安全模式.
 4. 验收: 以 `ace-editor-ux-roadmap.md` 的 UX-1 ~ UX-7 验收项为回归基线, 全部通过方可合并.

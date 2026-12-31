@@ -117,7 +117,7 @@ Gradle version: 9.5.0
 > Task :app:assembleDebug
 
 =================================================================
-Version information for autojs6-plugin-python-runtime app library
+Version information for idlefish6-plugin-python-runtime app library
 -----------------------------------------------------------------
 Version name: 0.5.4
 Version code: 109
@@ -128,7 +128,7 @@ Java version: 21
 
 
 > Task :app:verifyDebugNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Python-Runtime\app\build\reports\native-alignment\Debug.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-Python-Runtime\app\build\reports\native-alignment\Debug.json
 
 > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
 > Task :app:validateSigningDebugAndroidTest UP-TO-DATE
@@ -171,14 +171,14 @@ Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Py
 > Task :app:generateReleaseRFile
 
 > Task :app:compileReleaseKotlin
-w: file:///D:/idea-projects/AutoJs6-Plugin-Python-Runtime/app/src/main/java/io/github/supermonster003/autojs6/plugin/python/runtime/PythonRuntimePluginInfoService.kt:41:116 'field versionCode: Int' is deprecated. Deprecated in Java.
-w: file:///D:/idea-projects/AutoJs6-Plugin-Python-Runtime/app/src/main/java/io/github/supermonster003/autojs6/plugin/python/runtime/service/PythonExecutionSession.kt:80:43 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
-w: file:///D:/idea-projects/AutoJs6-Plugin-Python-Runtime/app/src/main/java/io/github/supermonster003/autojs6/plugin/python/runtime/service/PythonExecutionSession.kt:81:36 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+w: file:///D:/idea-projects/Idlefish6-Plugin-Python-Runtime/app/src/main/java/io/github/supermonster003/idlefish6/plugin/python/runtime/PythonRuntimePluginInfoService.kt:41:116 'field versionCode: Int' is deprecated. Deprecated in Java.
+w: file:///D:/idea-projects/Idlefish6-Plugin-Python-Runtime/app/src/main/java/io/github/supermonster003/idlefish6/plugin/python/runtime/service/PythonExecutionSession.kt:80:43 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+w: file:///D:/idea-projects/Idlefish6-Plugin-Python-Runtime/app/src/main/java/io/github/supermonster003/idlefish6/plugin/python/runtime/service/PythonExecutionSession.kt:81:36 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
 
 > Task :app:javaPreCompileRelease UP-TO-DATE
 
 > Task :app:compileReleaseJavaWithJavac
-Note: D:\idea-projects\AutoJs6-Plugin-Python-Runtime\app\src\main\java\io\github\supermonster003\autojs6\plugin\python\runtime\LocalNetworkSettingsActivity.java uses or overrides a deprecated API.
+Note: D:\idea-projects\Idlefish6-Plugin-Python-Runtime\app\src\main\java\io\github\supermonster003\idlefish6\plugin\python\runtime\LocalNetworkSettingsActivity.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:mergeReleaseArtProfile UP-TO-DATE
@@ -224,17 +224,17 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:assembleRelease
 
 > Task :app:verifyReleaseNativePageAlignment
-Native page alignment verified (16384 bytes): D:\idea-projects\AutoJs6-Plugin-Python-Runtime\app\build\reports\native-alignment\Release.json
+Native page alignment verified (16384 bytes): D:\idea-projects\Idlefish6-Plugin-Python-Runtime\app\build\reports\native-alignment\Release.json
 
 > Task :app:appendDigestToReleasedFiles
 
 > Task :app:lintReportDebug
-Wrote HTML report to file:///D:/idea-projects/AutoJs6-Plugin-Python-Runtime/app/build/reports/lint-results-debug.html
-Wrote SARIF report to file:///D:/idea-projects/AutoJs6-Plugin-Python-Runtime/app/build/reports/lint-results-debug.sarif
+Wrote HTML report to file:///D:/idea-projects/Idlefish6-Plugin-Python-Runtime/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///D:/idea-projects/Idlefish6-Plugin-Python-Runtime/app/build/reports/lint-results-debug.sarif
 
 > Task :app:lintDebug
 
-[Incubating] Problems report is available at: file:///D:/idea-projects/AutoJs6-Plugin-Python-Runtime/build/reports/problems/problems-report.html
+[Incubating] Problems report is available at: file:///D:/idea-projects/Idlefish6-Plugin-Python-Runtime/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 

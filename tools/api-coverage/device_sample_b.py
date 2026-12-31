@@ -38,21 +38,21 @@ import uuid
 from device_sample_a import (adb, sh, package_state as installed_package_state, md5, install_files, parse_instrumentation,
                              failure_message, fetch_evidence, summarize)
 
-HOST = "org.autojs.autojs6"
-HOST_TEST = "org.autojs.autojs6.test"
-NODE = "io.github.supermonster003.autojs6.plugin.nodejs"
-BUN = "io.github.supermonster003.autojs6.plugin.bun.runtime"
-MAIL = "io.github.supermonster003.autojs6.plugin.three.stamp.mail"
+HOST = "com.taobao.idlefish.y"
+HOST_TEST = "com.taobao.idlefish.y.test"
+NODE = "io.github.supermonster003.idlefish6.plugin.nodejs"
+BUN = "io.github.supermonster003.idlefish6.plugin.bun.runtime"
+MAIL = "io.github.supermonster003.idlefish6.plugin.three.stamp.mail"
 MAIL_TEST = MAIL + ".test"
-STONE = "io.github.supermonster003.autojs6.plugin.threestoneai"
-STOVE = "io.github.supermonster003.autojs6.plugin.three.stove.agent"
-MACAW = "io.github.supermonster003.autojs6.plugin.three.macaw.speech"
+STONE = "io.github.supermonster003.idlefish6.plugin.threestoneai"
+STOVE = "io.github.supermonster003.idlefish6.plugin.three.stove.agent"
+MACAW = "io.github.supermonster003.idlefish6.plugin.three.macaw.speech"
 RUNNER = f"{HOST_TEST}/androidx.test.runner.AndroidJUnitRunner"
-ENGINE = "org.autojs.autojs.engine."
+ENGINE = "com.taobao.idlefish.y.engine."
 EVIDENCE_DIR = f"/sdcard/Android/data/{HOST}/files"
 ROOT = Path(__file__).resolve().parents[2]
-MAIL_REPO = ROOT.parent / "AutoJs6-Plugin-Three-Stamp-Mail"
-MAIL_SERVER = "io.github.supermonster003.autojs6.plugin.three.stamp.mail.core.runtime.RuntimeMailServerKt"
+MAIL_REPO = ROOT.parent / "Idlefish6-Plugin-Three-Stamp-Mail"
+MAIL_SERVER = "io.github.supermonster003.idlefish6.plugin.three.stamp.mail.core.runtime.RuntimeMailServerKt"
 MAIL_ALIAS = "runtime-mail-fixture"
 
 # Packages whose state is recorded; the first four are the ones sampling may replace.

@@ -10,7 +10,7 @@ This delivery addresses the audit's prioritized Pinyin, console controls, type d
 - Node console window and styling operations are asynchronous host calls. Controls target the console receiving that execution's output; `console.tail` remains a global-log operation. Global file-log configuration retains its explicitly global meaning. Showing a window requires Android overlay permission.
 - `screen_metrics` and the Node compatibility facade expose `cX`, `cY`, `cXy`, `cYx` and the existing `getScaleBases` / `setScaleBases` family. Each execution owns a fresh `Scale`; each axis can be assigned once. Getters and setters are asynchronous.
 - Node and Bun use `RuntimeCoordinateBridge`, which delegates to the same `CoordinateScale` and `Scale` used by Rhino. A display snapshot reads rotation once for both dimensions. Explicit bases, ratio mode, `width:height` literals, negative rounding and invalid inputs retain the shared rules.
-- Bun supplies an explicit SDK through `AUTOJS6_HOST_CLIENT_MODULE`. `createHostClient()` negotiates grants. `text.pinyin` (6 methods), `text.pinyin4j` (3), `screen.metrics` (11) and `console.control` (31) have independent Plugin Center switches. The existing toast and device-info calls remain available. Console control defaults off.
+- Bun supplies an explicit SDK through `IDLEFISH6_HOST_CLIENT_MODULE`. `createHostClient()` negotiates grants. `text.pinyin` (6 methods), `text.pinyin4j` (3), `screen.metrics` (11) and `console.control` (31) have independent Plugin Center switches. The existing toast and device-info calls remain available. Console control defaults off.
 - Both clients reject non-finite numeric arguments and explicitly undefined coordinate values before JSON can turn them into null. Zero-argument `cX()` / `cY()` and optional undefined base/mode values remain valid. Numeric coordinate strings are declared and supported.
 - Bun waits for the finished callback before closing the output receiver after a successful synchronous result. Failed results preserve their original error if callback delivery fails. Cancellation remains bounded.
 
@@ -58,10 +58,10 @@ The device checks exercise current compiled code and actual Binder/providers. Th
 python tools/api-coverage/check.py
 python -m unittest discover -s tools/api-coverage -p 'test_*.py'
 node tools/api-coverage/check-runtime-bridges.mjs
-.\gradlew.bat --offline :app:testAppDebugUnitTest --tests org.autojs.autojs.runtime.api.ScreenMetricsCacheTest --tests org.autojs.autojs.runtime.api.augment.global.CoordinateScaleTest
+.\gradlew.bat --offline :app:testAppDebugUnitTest --tests com.taobao.idlefish.y.runtime.api.ScreenMetricsCacheTest --tests com.taobao.idlefish.y.runtime.api.augment.global.CoordinateScaleTest
 ```
 
-The Android classes are `RuntimeCoordinateBridgeTest`, `BunOutputCallbackDeviceTest` and `RuntimeApiBridgeDeviceTest` in `org.autojs.autojs.engine`. The last class requires the current Node, Bun, Pinyin and Pinyin4j plugins. It restores Bun grants and screen rotation settings and stops only its owned UI fixture.
+The Android classes are `RuntimeCoordinateBridgeTest`, `BunOutputCallbackDeviceTest` and `RuntimeApiBridgeDeviceTest` in `com.taobao.idlefish.y.engine`. The last class requires the current Node, Bun, Pinyin and Pinyin4j plugins. It restores Bun grants and screen rotation settings and stops only its owned UI fixture.
 
 Detailed local build logs, APK identities and device JSON/screenshots are retained under ignored `.bak/runtime-api-20261017/`. Generated README/changelog files match their sources. The host's repository-wide translation-count check still reports pre-existing differences: before this work, the nine non-Simplified-Chinese files already lacked 12 feature, 8 fix and 6 improvement entries relative to the Simplified Chinese draft. This delivery adds the same six entries to all ten languages and leaves the unrelated draft/order changes untouched.
 

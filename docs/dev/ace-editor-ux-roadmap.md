@@ -75,7 +75,7 @@ Acceptance:
 
 Notes:
 
-- AutoJs6 now treats Android `ActionMode` as the host-owned ACE selection menu
+- Idlefish6 now treats Android `ActionMode` as the host-owned ACE selection menu
   and suppresses ACE's `.ace_mobile-menu` while that path is active. If ACE
   cannot measure the selection rect, it uses a non-zero viewport fallback anchor
   instead of the upper-left corner.
@@ -84,13 +84,13 @@ Notes:
   menus after scroll or app visibility transitions.
 - Sony right-edge back gestures appear to leak the edge `ACTION_DOWN` into
   WebView/ACE before the system consumes the back gesture, matching the same
-  behavior observed in Auto.js Pro. AutoJs6 now guards only the reported right
+  behavior observed in Auto.js Pro. Idlefish6 now guards only the reported right
   system-gesture inset so ACE does not start long-press selection from that
   edge sequence; manual Sony verification is still required for the acceptance
   gate.
 - Long-press selection drag now gives Android's floating `ActionMode` a short
   post-touch stabilization window. If the platform dismisses the menu
-  unexpectedly after finger-up while the ACE selection remains active, AutoJs6
+  unexpectedly after finger-up while the ACE selection remains active, Idlefish6
   restores the host-owned menu once; explicit copy/paste/delete/cancel paths
   still finish it normally.
 
@@ -129,7 +129,7 @@ Acceptance:
   single-file baseline; suppress unreliable module-not-found diagnostics and
   defer project resolution and NodeNext `.mts`/`.cts` semantics.
 - [x] Document the future Node.js type-completion plan for the Node engine
-  branch without enabling Node globals in the Rhino/AutoJs6 editor profile.
+  branch without enabling Node globals in the Rhino/Idlefish6 editor profile.
 
 Acceptance:
 
@@ -340,16 +340,16 @@ Notes:
 - The visible wrap-indentation chooser now offers only continuation indent and
   flush continuation. The old `default` key remains accepted for persisted
   compatibility but is no longer offered as a separate option.
-- ECMAScript completion now merges a local built-in layer into the AutoJs6
+- ECMAScript completion now merges a local built-in layer into the Idlefish6
   indices, covering common globals, constructors, and prototypes such as
   `Object`, `Array`, `String`, `Math`, `JSON`, `Promise`,
   `Function.prototype`, and `Object.prototype.hasOwnProperty`. Unknown plain
   member contexts such as `obj.` fall back to `Object.prototype` suggestions
-  while concrete AutoJs6 modules keep their indexed members first.
+  while concrete Idlefish6 modules keep their indexed members first.
 - Node.js type completion should stay engine-scoped. When the Node engine branch
   is ready, ingest the selected `@types/node` `.d.ts` set into a separate Node
   completion profile, gate it by editor/runtime engine, and avoid exposing Node
-  globals such as `process`, `Buffer`, or `require` in the current Rhino/AutoJs6
+  globals such as `process`, `Buffer`, or `require` in the current Rhino/Idlefish6
   profile.
 
 ## Latest User Feedback Matrix
@@ -449,7 +449,7 @@ and updated alongside commits.
    - [x] Strictly block text mutation paths while read-only is enabled.
    - [x] Suppress soft keyboard activation in read-only mode.
    - [x] Hide the function keyboard area while read-only mode is enabled.
-   - [x] Theme the Read-only mode menu checkbox with AutoJs6 colors in checked
+   - [x] Theme the Read-only mode menu checkbox with Idlefish6 colors in checked
      and unchecked states.
    - [x] Remove the occasional empty JsDroidEditor keyboard-area overlay after
      enabling read-only mode.
@@ -598,7 +598,7 @@ Additional notes:
 
 - Similar behavior was observed in Auto.js Pro, which suggests this may involve
   Sony's gesture navigation dispatch, Android WebView touch routing, ACE mobile
-  selection handling, or a combination of them rather than only AutoJs6 code.
+  selection handling, or a combination of them rather than only Idlefish6 code.
   Manual Sony XQ-AT72 verification should still capture full native
   `MotionEvent` sequences, JS `touchstart/touchmove/touchend` timing, system
   gesture inset values, and ACE long-press timing if the issue reappears.

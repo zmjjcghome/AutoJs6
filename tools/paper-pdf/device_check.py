@@ -35,18 +35,18 @@ import subprocess
 import sys
 from pathlib import Path
 
-HOST = "org.autojs.autojs6"
+HOST = "com.taobao.idlefish.y"
 RUNNER = f"{HOST}.test/androidx.test.runner.AndroidJUnitRunner"
-PLUGIN = "io.github.supermonster003.autojs6.plugin.three.paper.pdf"
+PLUGIN = "io.github.supermonster003.idlefish6.plugin.three.paper.pdf"
 TAG = "PaperPdfBinding"
 WITHOUT_PLUGIN = (
-    "org.autojs.autojs.ui.explorer.ExplorerPdfPreviewerInstrumentationTest",
-    "org.autojs.autojs.core.plugin.center.PluginWizardPdfDeviceTest",
-    "org.autojs.autojs.core.plugin.pdf.PdfPluginBindingDeviceTest#withoutThePluginIsAvailableAnswersFalse",
+    "com.taobao.idlefish.y.ui.explorer.ExplorerPdfPreviewerInstrumentationTest",
+    "com.taobao.idlefish.y.core.plugin.center.PluginWizardPdfDeviceTest",
+    "com.taobao.idlefish.y.core.plugin.pdf.PdfPluginBindingDeviceTest#withoutThePluginIsAvailableAnswersFalse",
 )
 WITH_PLUGIN = (
-    "org.autojs.autojs.core.plugin.pdf.PdfPluginBindingDeviceTest#getInfoAnswersThePageCountOverTheRealBinder",
-    "org.autojs.autojs.ui.explorer.ExplorerPdfPreviewerInstrumentationTest#theOpenActionOfThePluginOpensAPdf",
+    "com.taobao.idlefish.y.core.plugin.pdf.PdfPluginBindingDeviceTest#getInfoAnswersThePageCountOverTheRealBinder",
+    "com.taobao.idlefish.y.ui.explorer.ExplorerPdfPreviewerInstrumentationTest#theOpenActionOfThePluginOpensAPdf",
 )
 CODES = {0: "PASS", -1: "FAIL", -2: "FAIL", -3: "INFO", -4: "INFO"}
 

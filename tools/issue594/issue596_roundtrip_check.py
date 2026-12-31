@@ -62,7 +62,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from device_common import HOST_FILES, adb, backup, install, instrument  # noqa: E402
 
-PACKAGE = "org.autojs.autojs.apkbuilder.template"
+PACKAGE = "com.taobao.idlefish.y.apkbuilder.template"
 ROUND_TRIP = f"{PACKAGE}.LaunchConfigReversedAliasRoundTripTest"
 CLONE = f"{PACKAGE}.RemoteProjectConfigCloneReversedAliasTest"
 FALLBACK = f"{PACKAGE}.ProjectConfigFallbackCoverageTest"

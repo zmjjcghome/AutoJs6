@@ -60,7 +60,7 @@ class CollectorApp:
         style.map("Treeview.Heading", foreground=[("disabled", "#8994a3"), ("!disabled", "#243244")])
         style.map("Treeview", background=[("selected", "#2166a5")], foreground=[("selected", "white")])
         window.option_add("*Font", ("Microsoft YaHei UI", 10))
-        window.title("AutoJs6 · 真实应用数据采集助手")
+        window.title("Idlefish6 · 真实应用数据采集助手")
         window.geometry("1360x880")
         window.minsize(1040, 700)
         window.protocol("WM_DELETE_WINDOW", self.close)
@@ -624,7 +624,7 @@ class CollectorApp:
     def import_layout(self):
         self.require_session(editable=True)
         paths = filedialog.askopenfilenames(parent=self.window, title="选择私有目录中的布局 (按文件名顺序导入)",
-                                            initialdir=self.store.root, filetypes=[("AutoJs6 布局", "*.layout.json")])
+                                            initialdir=self.store.root, filetypes=[("Idlefish6 布局", "*.layout.json")])
         if not paths:
             return
         group_id = self.session["groupId"]

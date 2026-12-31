@@ -43,27 +43,27 @@ ERR final reset !! (同上, #70)
 
 ### 改动
 
-- 新增 `app/src/main/java/org/autojs/autojs/util/BeanProperties.kt`: `find(type, name)` 按 Kotlin 属性到 JVM 访问器的映射查找公开实例属性 (`foo` -> `getFoo()` / `setFoo(v)`; Boolean `isFoo` -> `isFoo()` / `setFoo(v)`), 只接受 public 非 static 非 synthetic 非 bridge 的方法, 名字含 `$` 的 (`internal` 名字改编) 与空名直接返回 null; `Property.get` / `set` 经 `Method.invoke`, `InvocationTargetException` 解包为原异常, 只读属性 `set` 抛 `IllegalStateException`. 与 P3 的 `util/CompanionProperties.kt` 同属"Java 反射替代 kotlin-reflect"的工具.
+- 新增 `app/src/main/java/com/taobao/idlefish/y/util/BeanProperties.kt`: `find(type, name)` 按 Kotlin 属性到 JVM 访问器的映射查找公开实例属性 (`foo` -> `getFoo()` / `setFoo(v)`; Boolean `isFoo` -> `isFoo()` / `setFoo(v)`), 只接受 public 非 static 非 synthetic 非 bridge 的方法, 名字含 `$` 的 (`internal` 名字改编) 与空名直接返回 null; `Property.get` / `set` 经 `Method.invoke`, `InvocationTargetException` 解包为原异常, 只读属性 `set` 抛 `IllegalStateException`. 与 P3 的 `util/CompanionProperties.kt` 同属"Java 反射替代 kotlin-reflect"的工具.
 - `runtime/api/Notice.kt`: `Config` 新增 `internal fun pristine() = Config(scriptRuntime)`, 供重置时读取"全新配置"的取值 (`Default.USE_*` / `ENABLE_*` 开关为 true, 其余预设为 null, `defaultChannelId` 回到脚本名).
 - `runtime/api/augment/notice/Notice.kt` `config()`: `rtConfig::class.members.find { it.name == key }` -> `BeanProperties.find(rtConfig.javaClass, key)`; `configProperty.call(rtConfig)` -> `get(rtConfig)`; 空值重置改为 `configProperty.get(pristine)` (`pristine` 为 lazy, 只在需要时构造一次); `configProperty is KMutableProperty1<*, *>` -> `isMutable`; `setter.call` -> `set`. 校验顺序与错误消息 (`Argument key "..." is invalid for notice.config`, `Property config.<key> for notice must be mutable`) 不变; 私有字段 (`privateDefaultChannelId`) 与 `internal` 成员照旧不可见.
 - 行为差异 (均为修复): (1) `null` / `undefined` 现在真正重置为初始值, 包括三个非空 Boolean 开关; (2) 类型不匹配 (如 `useDynamicDefaultNotificationId: "yes"`) 由 `Method.invoke` 抛 `IllegalArgumentException` (`argument 1 should have type boolean, got java.lang.String`), 原实现下是 kotlin-reflect 的 `IllegalArgumentException`, 同为脚本侧的 `InternalError`.
 
 ### JVM 单测
 
-- 新增 `app/src/test/java/org/autojs/autojs/util/BeanPropertiesTest.kt` 5 个用例: 公开 `var` 的 getter / setter (含 `String?`, 原生 `boolean`, `Any?`); Boolean `isReady` 以原名作 getter 且 `ready` 不可见; 自定义访问器与只读属性; 私有 / `internal` (名字改编) / 非属性方法 / `getWithArgument` / 空名 / `title$app` / `Companion` 均不可见; 访问器异常解包与类型不匹配.
+- 新增 `app/src/test/java/com/taobao/idlefish/y/util/BeanPropertiesTest.kt` 5 个用例: 公开 `var` 的 getter / setter (含 `String?`, 原生 `boolean`, `Any?`); Boolean `isReady` 以原名作 getter 且 `ready` 不可见; 自定义访问器与只读属性; 私有 / `internal` (名字改编) / 非属性方法 / `getWithArgument` / 空名 / `title$app` / `Companion` 均不可见; 访问器异常解包与类型不匹配.
 - 既有 `runtime/api/augment/notice/NoticeCompatibilityTest` 2 个用例不变.
 - `:app:testAppDebugUnitTest` 全量: 2,990 个用例 0 失败 (5 个跳过, 491 个结果文件), 编译阶段 (`--rerun`, 不带 `-q`) 零 `w:` 行.
 
 ### 修复后 (三台设备)
 
-宿主 6.8.0 build 5282 (`app/build/outputs/apk/app/release/autojs6-v6.8.0-universal.apk`), `bash build/tmp-size/notice_config_run.sh <serial> install`:
+宿主 6.8.0 build 5282 (`app/build/outputs/apk/app/release/idlefish6-v6.8.0-universal.apk`), `bash build/tmp-size/notice_config_run.sh <serial> install`:
 
 探针步骤: 设置 `{ defaultTitle: "PROBE-TITLE", useDynamicDefaultNotificationId: false, defaultIsSilent: true, defaultChannelId: "probe_channel" }` 后 `notice("probe-content-1")`, 用 `NotificationManager.getActiveNotifications()` 读回 id / `android.title` / `android.text` / 渠道; 再以 `null` / `undefined` 重置四项后 `notice("probe-content-2")` 读回; 然后检查未知 key (`noSuchPreset`), 私有字段 (`privateDefaultChannelId`), 类型不匹配 (`useDynamicDefaultNotificationId: "yes"`), 非对象参数 (`"x"`) 四种拒绝; 最后设置 `defaultContent` / `defaultTitle` 并以显式 title 发通知, 再全部重置.
 
 | 设备 | 结果 |
 | --- | --- |
 | Sony G8441 (API 28) | 10/10: 预设生效 (title = `PROBE-TITLE`, 渠道 `probe_channel`, id = `"script_notification".hashCode()` = 654640095); 重置后 title 为空, 渠道回到脚本名 `notice-config-probe.js`, id 回到动态值; 未知 key 与私有字段按 `Argument key "..." is invalid for notice.config` 拒绝, 类型不匹配按 `setUseDynamicDefaultNotificationId` 的参数类型错误拒绝, 非对象参数按原 `require` 拒绝; 之后 `defaultContent` 预设生效且显式 title 覆盖 `defaultTitle`; 最终重置成功 |
-| Redmi 22120RN86C (API 33) | 10/10, 与 Sony 一致 (当日为全新安装, 需先 `appops set org.autojs.autojs6 MANAGE_EXTERNAL_STORAGE allow`, 否则 `RunIntentActivity` 读不到 `/sdcard` 下的脚本, 无任何输出) |
+| Redmi 22120RN86C (API 33) | 10/10, 与 Sony 一致 (当日为全新安装, 需先 `appops set com.taobao.idlefish.y MANAGE_EXTERNAL_STORAGE allow`, 否则 `RunIntentActivity` 读不到 `/sdcard` 下的脚本, 无任何输出) |
 | AVD API 24 (x86) | 10/10, 与 Sony 一致 (API < 26 无渠道字段; 全新安装需先 `pm grant` READ / WRITE_EXTERNAL_STORAGE) |
 
 原始输出: `build/tmp-size/notice_config_before_sony.txt`, `notice_config_after.txt` (Sony), `notice_config_after2.txt` (Redmi + AVD).
@@ -89,13 +89,13 @@ ERR final reset !! (同上, #70)
 
 ## 3. 体积
 
-本项不以体积为目标. 当前 universal 31,711,892 字节, 对 P6.6 快照 (31,595,920) +115,972 字节 (+0.11 MiB, 全部在 dex, `org.autojs.autojs` +0.12 MiB), 来自 P6.6 之后已合入的 mail 脚本 API 等提交与本次新增的一个小工具类; 未达 P7.1 门禁阈值. 报告留在 `build/tmp-size/warn-size.{json,md}`, 不进入 evidence.
+本项不以体积为目标. 当前 universal 31,711,892 字节, 对 P6.6 快照 (31,595,920) +115,972 字节 (+0.11 MiB, 全部在 dex, `com.taobao.idlefish.y` +0.12 MiB), 来自 P6.6 之后已合入的 mail 脚本 API 等提交与本次新增的一个小工具类; 未达 P7.1 门禁阈值. 报告留在 `build/tmp-size/warn-size.{json,md}`, 不进入 evidence.
 
 ## 4. 文件
 
-- `app/src/main/java/org/autojs/autojs/util/BeanProperties.kt` (新增)
-- `app/src/test/java/org/autojs/autojs/util/BeanPropertiesTest.kt` (新增)
-- `app/src/main/java/org/autojs/autojs/runtime/api/Notice.kt`
-- `app/src/main/java/org/autojs/autojs/runtime/api/augment/notice/Notice.kt`
-- `app/src/main/java/org/autojs/autojs/engine/NodeMediaStore.kt`
+- `app/src/main/java/com/taobao/idlefish/y/util/BeanProperties.kt` (新增)
+- `app/src/test/java/com/taobao/idlefish/y/util/BeanPropertiesTest.kt` (新增)
+- `app/src/main/java/com/taobao/idlefish/y/runtime/api/Notice.kt`
+- `app/src/main/java/com/taobao/idlefish/y/runtime/api/augment/notice/Notice.kt`
+- `app/src/main/java/com/taobao/idlefish/y/engine/NodeMediaStore.kt`
 - 探针 (不入库): `build/tmp-size/notice-config-probe.js`, `notice_config_run.sh`, `k2probe/probe*.kt`

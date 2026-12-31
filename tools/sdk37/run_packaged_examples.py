@@ -22,11 +22,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from physical_device import Device, utc_now, write_json  # noqa: E402
 from run_gate import HOST, RUNNER_SUFFIX, a11y_services, describe_apk, find_aapt2, set_a11y_services  # noqa: E402
 
-PRODUCER_CLASS = "org.autojs.autojs.apkbuilder.template.Sdk37PackagedExamplesProducerDeviceTest"
-PRODUCER_ARGUMENT = "autojs.sdk37.produceExamples"
-PLUGIN = "org.autojs.plugin.apkbuilder.template"
-PACKAGE_PREFIX = "org.autojs.autojs6.sdk37"
-A11Y_CLASS = "org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+PRODUCER_CLASS = "com.taobao.idlefish.y.apkbuilder.template.Sdk37PackagedExamplesProducerDeviceTest"
+PRODUCER_ARGUMENT = "idlefish.sdk37.produceExamples"
+PLUGIN = "com.taobao.idlefish.y.plugin.apkbuilder.template"
+PACKAGE_PREFIX = "com.taobao.idlefish.y.sdk37"
+A11Y_CLASS = "com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
 EXAMPLES = ("a11y", "ui", "timer")
 RECEIPT = "sdk37-example.json"
 TIMED_RECEIPT = "sdk37-timed.json"

@@ -1,4 +1,4 @@
-"""Walks the main screens of AutoJs6 with LeakCanary on and reports, page by page, the leaks LeakCanary finds (docs/memory/ROADMAP.md P4.5).
+"""Walks the main screens of Idlefish6 with LeakCanary on and reports, page by page, the leaks LeakCanary finds (docs/memory/ROADMAP.md P4.5).
 
 Usage: py -3.12 -I -u tools/memory/ui_leak_walk.py -s SERIAL [--pages drawer,explorer,...] [--reps 3] [--tag TAG]
     [--evidence DIR] [--shots] [--analysis-wait 300] [--no-cold-start] [--keep-dump-setting] [--list]
@@ -39,15 +39,15 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RES = ROOT / "app" / "src" / "main" / "res"
 APP_RES = ROOT / "app" / "src" / "app" / "res"
-PACKAGE = "org.autojs.autojs6"
-MAIN_ACTIVITY = "org.autojs.autojs.ui.main.MainActivity"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
+PACKAGE = "com.taobao.idlefish.y"
+MAIN_ACTIVITY = "com.taobao.idlefish.y.ui.main.MainActivity"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
 DEVICE_DIR = "/sdcard/Download/aj6-ui-walk"
 DUMP_FILE = "/sdcard/Download/aj6-ui-walk/window.xml"
 LEAK_PREFS = "shared_prefs/LeakCanaryHeapDumpPrefs.xml"
 DUMP_KEY = "AboutScreenDumpEnabled"
 ENABLE_PREFS = "shared_prefs/plugin_center_enable_state.xml"
-OFFLINE_DOCS = "io.github.supermonster003.autojs6.plugin.offlinedocs"
+OFFLINE_DOCS = "io.github.supermonster003.idlefish6.plugin.offlinedocs"
 
 WATCH_RE = re.compile(r"Watching (?:instance of )?(\S+)(?: \((.*)\))? with key")
 FOUND_RE = re.compile(r"Found (\d+) objects? retained")
@@ -727,7 +727,7 @@ def walk_docs(w):
 @page("docs-activity", "documentation activity (exported entry point) opened and closed")
 def walk_docs_activity(w):
     w.main()
-    w.dev.shell(f"am start -n {PACKAGE}/org.autojs.autojs.ui.doc.DocumentationActivity")
+    w.dev.shell(f"am start -n {PACKAGE}/com.taobao.idlefish.y.ui.doc.DocumentationActivity")
     if not w.dev.wait_activity("DocumentationActivity", 10):
         raise WalkError(f"DocumentationActivity not shown (top: {w.dev.top_activity()})")
     time.sleep(3)
@@ -826,7 +826,7 @@ def settings_subpage(name, resource, description):
 
 settings_subpage("settings-theme", "text_theme_color", "settings > theme color")
 settings_subpage("settings-shortcut-backup", "shortcut_backup_title", "settings > shortcut backup")
-settings_subpage("settings-transfer", "settings_transfer_title", "settings > manage AutoJs6 settings (export / import wizard)")
+settings_subpage("settings-transfer", "settings_transfer_title", "settings > manage Idlefish6 settings (export / import wizard)")
 settings_subpage("settings-trash", "text_retention_policies", "settings > trash and version history > retention policies")
 settings_subpage("settings-editor", "text_all_settings", "settings > code editor > all settings")
 settings_subpage("settings-codegen", "text_codegen_models", "settings > code generation models")

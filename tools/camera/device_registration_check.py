@@ -3,7 +3,7 @@
 Usage: py -3.12 -I tools/camera/device_registration_check.py -s SERIAL [--host-apk APK [--install-host]]
        [--plugin-apk APK] [--screenshot DIR] [--settle SECONDS] [--expect-wizard-row] [--keep]
 
-1. host: the installed AutoJs6 versionCode, and with --host-apk whether the installed base.apk is that file (SHA-256);
+1. host: the installed Idlefish6 versionCode, and with --host-apk whether the installed base.apk is that file (SHA-256);
    --install-host installs it first (adb install -r).
 2. plugin: the installed 3-Prism Camera versionCode; --plugin-apk installs it first. The shell resolves the INFO and
    the CAMERA service (cmd package query-services). A plugin that is not installed fails this check, except with
@@ -30,7 +30,7 @@ Screenshots go to --screenshot (not committed). Nothing here answers a dialog; t
 changed besides --install-host / --plugin-apk is that wizard option, restored at the end. Output: PASS / FAIL / INFO per
 check with the key values. The pushed files are removed afterwards unless --keep is given.
 
-zh-CN: 在设备上检查宿主对 3-Prism Camera 的注册 (3-Prism Camera 路线图 P1.3). 1. 宿主: 已装 AutoJs6 的 versionCode, 给出 --host-apk 时比对
+zh-CN: 在设备上检查宿主对 3-Prism Camera 的注册 (3-Prism Camera 路线图 P1.3). 1. 宿主: 已装 Idlefish6 的 versionCode, 给出 --host-apk 时比对
 base.apk 的 SHA-256, --install-host 先安装. 2. 插件: 已装版本, --plugin-apk 先安装; shell 解析 INFO 与 CAMERA 服务. 插件未安装时该项失败,
 给出 --expect-wizard-row 时记为 INFO (检查未安装插件的向导行是有效状态); 此时跳过依赖插件的检查项 (INFO), 宿主与向导检查照常运行. 3. 宿主内: 经
 RunIntentActivity 运行脚本 (先把宿主启动器活动切到前台), 读取宿主 versionCode, 宿主可见的 CAMERA 服务数 (API 30 起依赖清单 queries 中的 CAMERA
@@ -53,14 +53,14 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-HOST = "org.autojs.autojs6"
-PLUGIN = "io.github.supermonster003.autojs6.plugin.three.prism.camera"
+HOST = "com.taobao.idlefish.y"
+PLUGIN = "io.github.supermonster003.idlefish6.plugin.three.prism.camera"
 PLUGIN_NAME = "3-Prism Camera"
 WIZARD_TITLES = ("3-Prism Camera", "Three Prism Camera")
-REMOTE = "/sdcard/Download/autojs6-camera-registration"
+REMOTE = "/sdcard/Download/idlefish6-camera-registration"
 ROOT = Path(__file__).resolve().parents[2]
-CENTER_CLASS = "org.autojs.autojs.core.plugin.center.PluginCenterActivity"
-SERVICES = (("org.autojs.plugin.INFO", "three-prism-camera"), ("org.autojs.plugin.CAMERA", "camera"))
+CENTER_CLASS = "com.taobao.idlefish.y.core.plugin.center.PluginCenterActivity"
+SERVICES = (("com.taobao.idlefish.y.plugin.INFO", "three-prism-camera"), ("com.taobao.idlefish.y.plugin.CAMERA", "camera"))
 
 SCRIPT = """
 var out = "%(out)s";
@@ -71,7 +71,7 @@ function attempt(name, fn) {
 }
 var Intent = android.content.Intent;
 function wizardStore() {
-    return Packages.org.autojs.autojs.core.plugin.center.wizard.PluginInstallWizardProfileStore.INSTANCE.getStore();
+    return Packages.com.taobao.idlefish.y.core.plugin.center.wizard.PluginInstallWizardProfileStore.INSTANCE.getStore();
 }
 if (%(show_installed)s !== null) {
     attempt("setShowInstalled", function () {
@@ -85,14 +85,14 @@ if (%(probe)s) {
         return { versionCode: Number(info.versionCode), sdk: Number(android.os.Build.VERSION.SDK_INT) };
     });
     attempt("cameraServices", function () {
-        return { count: Number(Packages.org.autojs.autojs.core.plugin.camera.CameraPluginHost.INSTANCE.queryServiceCount(context)) };
+        return { count: Number(Packages.com.taobao.idlefish.y.core.plugin.camera.CameraPluginHost.INSTANCE.queryServiceCount(context)) };
     });
     attempt("packageVisible", function () {
         var info = context.getPackageManager().getPackageInfo(pkg, 0);
         return { visible: true, versionCode: Number(info.versionCode) };
     });
     attempt("wizardEntry", function () {
-        var entry = Packages.org.autojs.autojs.core.plugin.center.wizard.PluginInstallWizardCatalog.INSTANCE.find(pkg);
+        var entry = Packages.com.taobao.idlefish.y.core.plugin.center.wizard.PluginInstallWizardCatalog.INSTANCE.find(pkg);
         if (entry == null) return { found: false };
         return { found: true, category: String(entry.getCategory().name()), title: String(entry.getFallbackTitle()) };
     });
@@ -159,7 +159,7 @@ def launcher(serial):
     listed = adb(serial, "shell", "cmd", "package", "query-activities", "--brief", "-a", "android.intent.action.MAIN",
                  "-c", "android.intent.category.LAUNCHER", HOST)
     own = [line.strip() for line in listed.splitlines() if line.strip().startswith(HOST + "/") and "leakcanary" not in line]
-    return own[0] if own else f"{HOST}/org.autojs.autojs.ui.splash.SplashActivity"
+    return own[0] if own else f"{HOST}/com.taobao.idlefish.y.ui.splash.SplashActivity"
 
 
 def query_services(serial, action, category):
@@ -181,7 +181,7 @@ def run_script(serial, name, probe=False, view="none", show_installed=None):
     adb(serial, "shell", "am", "start", "-n", launcher(serial))
     time.sleep(2)
     adb(serial, "shell", "am", "start", "-a", "android.intent.action.VIEW", "-t", "application/x-javascript",
-        "-d", f"file://{REMOTE}/{name}.js", "-n", f"{HOST}/org.autojs.autojs.external.open.RunIntentActivity")
+        "-d", f"file://{REMOTE}/{name}.js", "-n", f"{HOST}/com.taobao.idlefish.y.external.open.RunIntentActivity")
     deadline = time.time() + 60
     while time.time() < deadline:
         raw = adb(serial, "shell", "cat", f"{REMOTE}/{name}.json", check=False)
@@ -356,7 +356,7 @@ def run(serial, args):
     try:
         r = run_script(serial, "center", probe=True, view="center")
         if r is None:
-            report("script", False, "no result (unlock the device; AutoJs6 needs all-files access)")
+            report("script", False, "no result (unlock the device; Idlefish6 needs all-files access)")
             return False
         steps = r.get("steps", {})
         host_step = steps.get("host", {})

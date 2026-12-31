@@ -1,4 +1,4 @@
-# AutoJs6 Node.js Performance
+# Idlefish6 Node.js Performance
 
 Last reviewed: 2026-08-21.
 

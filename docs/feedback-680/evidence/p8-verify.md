@@ -1,6 +1,6 @@
 # P8.3 无障碍 "受限设置" 引导: 修复后验证
 
-F20 (红米 K90, HyperOS 4.0.5.0 = Android 17): 系统无障碍页 AutoJs6 显示 "由受限设置控制" 点不动. P8.2 (宿主本地提交 `c5f54df7f0`) 加了从系统无障碍页返回后的说明对话框, 无障碍服务管理器的 "受限设置" 行与启用失败说明里的提示. 复现与机制见 `p8-reproduce.md`.
+F20 (红米 K90, HyperOS 4.0.5.0 = Android 17): 系统无障碍页 Idlefish6 显示 "由受限设置控制" 点不动. P8.2 (宿主本地提交 `c5f54df7f0`) 加了从系统无障碍页返回后的说明对话框, 无障碍服务管理器的 "受限设置" 行与启用失败说明里的提示. 复现与机制见 `p8-reproduce.md`.
 
 ## 环境
 
@@ -15,14 +15,14 @@ F20 (红米 K90, HyperOS 4.0.5.0 = Android 17): 系统无障碍页 AutoJs6 显�
 | 项 | 做法 | 通过条件 |
 | --- | --- | --- |
 | R1 | 卸载后经 "文件" 应用 (内部存储 > Download) 点 APK, 软件包安装程序安装 | packageSource 为 3 (LOCAL_FILE), 系统无障碍开关受限 (API 33 appop deny, API 36 appop default + ECM) |
-| R2 | 启动宿主, 脚本 `auto.launchSettings()` 打开系统无障碍页, 点 AutoJs6 条目 (被系统拦下), 返回宿主 | 系统拦截, 宿主在 5 s 内弹出说明对话框 |
-| R3 | 点对话框的 "去应用信息" | 打开系统设置里 AutoJs6 的应用信息页 |
+| R2 | 启动宿主, 脚本 `auto.launchSettings()` 打开系统无障碍页, 点 Idlefish6 条目 (被系统拦下), 返回宿主 | 系统拦截, 宿主在 5 s 内弹出说明对话框 |
+| R3 | 点对话框的 "去应用信息" | 打开系统设置里 Idlefish6 的应用信息页 |
 | R4 | 同一受限期再走一次 R2 (不点条目) | 对话框不再弹出 |
 | R5 | 应用信息页 > 右上角菜单 > "允许受限设置" | appop 变为 allow (API 33 镜像的菜单没有这一项, 改用等效的 shell `cmd appops set ... allow`, 行内注明) |
-| R6 | 系统无障碍页打开 AutoJs6 的开关并确认 | 服务启用且已绑定 |
+| R6 | 系统无障碍页打开 Idlefish6 的开关并确认 | 服务启用且已绑定 |
 | R7 | 关掉服务, 解锁后再侧载同一 APK (观察项) | 只记录更新后是否重新受限 |
 | R8 | 更新带来新的受限期, 再走一次 R2 (不点条目) | 对话框再次弹出 (R7 未装上时跳过) |
-| R9 | shell 重新设为受限, 关服务, `pm grant org.autojs.autojs6 android.permission.WRITE_SECURE_SETTINGS`, 脚本 `auto.start()` | 不经系统开关, 服务启用且已绑定 |
+| R9 | shell 重新设为受限, 关服务, `pm grant com.taobao.idlefish.y android.permission.WRITE_SECURE_SETTINGS`, 脚本 `auto.start()` | 不经系统开关, 服务启用且已绑定 |
 
 结束时脚本关掉服务, 撤销 WRITE_SECURE_SETTINGS, 删除推到设备上的文件; 两台都是 `-read-only` 实例, 关机即丢弃安装.
 
@@ -57,7 +57,7 @@ F20 (红米 K90, HyperOS 4.0.5.0 = Android 17): 系统无障碍页 AutoJs6 显�
 
 ## HyperOS
 
-- 968e9f18 (HyperOS 2, OS2.0.9.0, Android 15) 只读探测: 有 ECM 服务 (EnhancedConfirmationManager), AutoJs6 的 ACCESS_RESTRICTED_SETTINGS appop 记录里有一次拒绝 (rejectTime), 说明 HyperOS 保留了 AOSP 的受限设置机制, 解锁与绕过路径大概率适用. 该机上的 AutoJs6 是 adb 安装的 debug 6551 (packageSource 1), 并未受限, 没有走点按流程.
+- 968e9f18 (HyperOS 2, OS2.0.9.0, Android 15) 只读探测: 有 ECM 服务 (EnhancedConfirmationManager), Idlefish6 的 ACCESS_RESTRICTED_SETTINGS appop 记录里有一次拒绝 (rejectTime), 说明 HyperOS 保留了 AOSP 的受限设置机制, 解锁与绕过路径大概率适用. 该机上的 Idlefish6 是 adb 安装的 debug 6551 (packageSource 1), 并未受限, 没有走点按流程.
 - HyperOS 4 / Android 17 (反馈者的红米 K90) 与真机点按流程: 未验证 (需维护者在真机上侧载并点按).
 
 ## 关键输出 (第五次)

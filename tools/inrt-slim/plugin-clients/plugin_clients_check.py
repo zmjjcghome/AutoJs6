@@ -2,10 +2,10 @@
 
 The probe app is the inrt template APK (`:app:assembleInrtRelease`) turned into a packaged app the way the APK Builder
 template plugin does it where it matters here: the template's definition of the signature permission
-`org.autojs.permission.PLUGIN` is taken out (the plugin renames it in the string pool to `...PLUGIX`, so neither the
+`com.taobao.idlefish.y.permission.PLUGIN` is taken out (the plugin renames it in the string pool to `...PLUGIX`, so neither the
 definition nor the use refers to the real permission any more), the project of `project/` goes to `assets/project/`, and
 the APK is signed with a throwaway key. A packaged app therefore holds no PLUGIN permission and binds no plugin service
-that requires it; the package name stays the template's (`org.autojs.autojs6.inrt`).
+that requires it; the package name stays the template's (`com.taobao.idlefish.y.inrt`).
 
 Subcommands:
   build   --inrt-apk APK --work DIR                       -> DIR/p621-probe.apk (key DIR/p621.jks, created once)
@@ -16,17 +16,17 @@ Subcommands:
 
 `run` restarts the app when one case blocks the script thread for --stall seconds (the script records it as `blocked`).
 Output is one line per case: kind (return / resolve / throw / reject / pending / blocked) and the key text; then one
-`expect` line per case of CONSOLE_EXPECT (P6.23: the console of the packaged app shows the "only available in AutoJs6"
-message of P6.10 for the engines only AutoJs6 has), and `run` exits with 1 when one of them fails.
+`expect` line per case of CONSOLE_EXPECT (P6.23: the console of the packaged app shows the "only available in Idlefish6"
+message of P6.10 for the engines only Idlefish6 has), and `run` exits with 1 when one of them fails.
 
 zh-CN:
 
 docs/inrt-slim/ROADMAP.md P6.21 的设备探针: 无打包通道的插件客户端在打包应用里的表现. 探针应用由 inrt 模板 APK 按 APK Builder
-模板插件的相关处理改成打包应用: 去掉模板对签名权限 `org.autojs.permission.PLUGIN` 的定义 (在字符串池里改名为 `...PLUGIX`, 定义与
+模板插件的相关处理改成打包应用: 去掉模板对签名权限 `com.taobao.idlefish.y.permission.PLUGIN` 的定义 (在字符串池里改名为 `...PLUGIX`, 定义与
 使用都不再指向真实权限), 把 `project/` 的工程放进 `assets/project/`, 用一次性密钥签名. 打包应用因此不持有 PLUGIN 权限, 绑定不了要求
-该权限的插件服务; 包名保留模板的 `org.autojs.autojs6.inrt`. `run` 在某个用例阻塞脚本线程 --stall 秒时重启应用 (脚本记为 blocked).
-输出每个用例一行: 结果类型与关键文案; 之后 CONSOLE_EXPECT 的每个用例一行 `expect` (P6.23: 只有 AutoJs6 才有的引擎, 打包应用的
-控制台显示 P6.10 的 "只在 AutoJs6 中可用" 消息), 其中有失败时 `run` 以 1 退出.
+该权限的插件服务; 包名保留模板的 `com.taobao.idlefish.y.inrt`. `run` 在某个用例阻塞脚本线程 --stall 秒时重启应用 (脚本记为 blocked).
+输出每个用例一行: 结果类型与关键文案; 之后 CONSOLE_EXPECT 的每个用例一行 `expect` (P6.23: 只有 Idlefish6 才有的引擎, 打包应用的
+控制台显示 P6.10 的 "只在 Idlefish6 中可用" 消息), 其中有失败时 `run` 以 1 退出.
 """
 from __future__ import annotations
 
@@ -41,24 +41,24 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE / "project"
-PACKAGE = "org.autojs.autojs6.inrt"
+PACKAGE = "com.taobao.idlefish.y.inrt"
 RESULT = "p621-result.json"
-PLUGIN = "org.autojs.permission.PLUGIN"
-RENAMED = "org.autojs.permission.PLUGIX"
+PLUGIN = "com.taobao.idlefish.y.permission.PLUGIN"
+RENAMED = "com.taobao.idlefish.y.permission.PLUGIX"
 SDK = Path(r"E:/.android/sdk")
 JAVA = Path(r"E:/.java/jdk-21.0.1")
 
-# P6.23 (docs/inrt-slim/ROADMAP.md D53): the engines only AutoJs6 has are not in a packaged app, so these cases end with the
-# "only available in AutoJs6" message of P6.10 in the console (logcat), in English or in Simplified Chinese by the language
+# P6.23 (docs/inrt-slim/ROADMAP.md D53): the engines only Idlefish6 has are not in a packaged app, so these cases end with the
+# "only available in Idlefish6" message of P6.10 in the console (logcat), in English or in Simplified Chinese by the language
 # of the device. The errors are asynchronous (the engine is created on the script thread), so the cases themselves stay
 # `pending`.
-# zh-CN: P6.23 (D53): 只有 AutoJs6 才有的引擎不在打包应用中, 这些用例在控制台 (logcat) 以 P6.10 的 "只在 AutoJs6 中可用" 消息结束,
+# zh-CN: P6.23 (D53): 只有 Idlefish6 才有的引擎不在打包应用中, 这些用例在控制台 (logcat) 以 P6.10 的 "只在 Idlefish6 中可用" 消息结束,
 # 按设备语言为英文或简体中文. 错误是异步的 (引擎在脚本线程上创建), 用例本身仍记为 pending.
 CONSOLE_EXPECT = {
-    "lua.execScriptFile": ("Lua scripts: only available in AutoJs6, not in packaged applications.",
-                           "Lua 脚本: 只在 AutoJs6 中可用, 打包应用不支持."),
-    "quickjs.execScript": ("QuickJS scripts: only available in AutoJs6, not in packaged applications.",
-                           "QuickJS 脚本: 只在 AutoJs6 中可用, 打包应用不支持."),
+    "lua.execScriptFile": ("Lua scripts: only available in Idlefish6, not in packaged applications.",
+                           "Lua 脚本: 只在 Idlefish6 中可用, 打包应用不支持."),
+    "quickjs.execScript": ("QuickJS scripts: only available in Idlefish6, not in packaged applications.",
+                           "QuickJS 脚本: 只在 Idlefish6 中可用, 打包应用不支持."),
 }
 
 

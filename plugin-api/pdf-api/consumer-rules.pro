@@ -1,2 +1,2 @@
--keep class org.autojs.plugin.pdf.api.** { *; }
--dontwarn org.autojs.plugin.pdf.api.**
+-keep class com.taobao.idlefish.y.plugin.pdf.api.** { *; }
+-dontwarn com.taobao.idlefish.y.plugin.pdf.api.**

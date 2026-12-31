@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Device comparison of the Bun system information & engines family (api-coverage roadmap P4.1b): host.autojs,
+"""Device comparison of the Bun system information & engines family (api-coverage roadmap P4.1b): host.idlefish,
 host.installer, host.memory, host.settings, host.sysprops, host.powerManager, the notice extras of host.notifications,
-host.engines, host.plugins, host.app.autojs, host.dialogs.build and the global system functions of host.global against
+host.engines, host.plugins, host.app.idlefish, host.dialogs.build and the global system functions of host.global against
 Rhino.
 
-The cases are those of the Node runtime (AutoJs6-Plugin-NodeJs-Runtime tools/nodejs/api/system/cases.js, P3.1b):
+The cases are those of the Node runtime (Idlefish6-Plugin-NodeJs-Runtime tools/nodejs/api/system/cases.js, P3.1b):
 [id, Rhino expression, runtime expression] or [id, null, runtime expression, expected]; the runtime expressions see
-autojs, installer, memory, settings, sysprops, powerManager, system (here host.global), notice (host.notifications),
+idlefish, installer, memory, settings, sysprops, powerManager, system (here host.global), notice (host.notifications),
 engines, plugins, app, dialogs and APK (a copy of an installed APK); the global system functions and R are also globals
 (host.global.install(), Q161 (a)). EXTRA_CASES adds Bun's engine record and a started script. The scripts are named
 p31b_<engine>_<run>.js, as the default notice channel id case expects. Results depend on the device (Root, settings,
@@ -52,7 +52,7 @@ SYSTEM_CASES = SYSTEM_CASES.concat([
     ["bun.myEngine", null, "(e => [e.engineName, e.backend, e.id.length > 0, e.sourceName.endsWith('.js'), e.spawnDepth, e.versionCode > 0, Object.isFrozen(e)])(engines.myEngine())",
         ["bun", "plugin", true, true, 0, true, true]],
     ["bun.execScript", null, "engines.execScript('p41b-exec', 'var p41b = 1;').then(r => [typeof r.id, r.spawnDepth])", ["number", 1]],
-    ["bun.global.app", null, "[system.isAutoJs6, typeof system.exit, app.autojs === autojs]", [true, "function", true]]
+    ["bun.global.app", null, "[system.isIdlefish6, typeof system.exit, app.idlefish === idlefish]", [true, "function", true]]
 ]);
 // An omitted notice channel id is the running file's full name (Q135 (b), Node a4d11a16): a Bun script runs as one file,
 // p31b_bun_<run>.js (Node expects the main.js of its project).
@@ -61,15 +61,15 @@ SYSTEM_CASES.forEach(function (c) {
         " const r = await notice.channel.remove(id); return [id === 'p31b_bun_' + P31B_RUN + '.js', r]; })()";
 });
 """
-GRANTS = ["autojs.control", "autojs.manage", "settings.control", "settings.write", "files.control", "sysprops.control", "memory.control",
+GRANTS = ["idlefish.control", "idlefish.manage", "settings.control", "settings.write", "files.control", "sysprops.control", "memory.control",
           "memory.dump", "installer.control", "installer.mutate", "engines.control", "engines.exec", "plugintools.control",
           "device.control", "device.power", "notifications.post", "notifications.settings", "clipboard.control",
           "accessibility.control", "app.control", "shell.control", "shell.root", "shell.shizuku"]
-QUERY_GRANTS = ["autojs.control", "settings.control", "memory.control", "installer.control", "engines.control", "device.control", "notifications.post"]
+QUERY_GRANTS = ["idlefish.control", "settings.control", "memory.control", "installer.control", "engines.control", "device.control", "notifications.post"]
 # The denied run: [id, Bun expression, expected] where expected is {missing: [...]} (NOT_GRANTED before the host) or
 # {ok: true} (any value). None of these reaches the host when its grant is off.
 DENIED_CASES = [
-    ["autojs.setRootMode", "autojs.setRootMode('auto')", {"missing": ["autojs.manage"]}],
+    ["idlefish.setRootMode", "idlefish.setRootMode('auto')", {"missing": ["idlefish.manage"]}],
     ["settings.setEnabled", "settings.setEnabled('p41b.none', true)", {"missing": ["settings.write"]}],
     ["settings.export", "settings.export('p41b-settings.json')", {"missing": ["files.control"]}],
     ["sysprops.get", "sysprops.get('ro.build.version.sdk')", {"missing": ["sysprops.control"]}],
@@ -79,7 +79,7 @@ DENIED_CASES = [
     ["powerManager", "powerManager.isIgnoringBatteryOptimizations()", {"missing": ["device.power"]}],
     ["notice.ensureEnabled", "notice.ensureEnabled()", {"missing": ["notifications.settings"]}],
     ["plugins.tools.list", "plugins.tools.list()", {"missing": ["plugintools.control"]}],
-    ["autojs.isRootAvailable", "autojs.isRootAvailable()", {"ok": True}],
+    ["idlefish.isRootAvailable", "idlefish.isRootAvailable()", {"ok": True}],
     ["settings.categories", "settings.categories().then(l => l.length > 0)", {"ok": True}],
     ["memory.snapshot", "memory.snapshot().then(s => typeof s)", {"ok": True}],
     ["installer.isAvailable", "installer.isAvailable()", {"ok": True}],
@@ -109,7 +109,7 @@ aj6Emit(AJ6_RUN, -1, {done: SYSTEM_CASES.length, sdk: android.os.Build.VERSION.S
 BUN_RUNNER_JS = """
 function aj6Env(host) {
     host.global.install();
-    return {autojs: host.autojs, installer: host.installer, memory: host.memory, settings: host.settings, sysprops: host.sysprops,
+    return {idlefish: host.idlefish, installer: host.installer, memory: host.memory, settings: host.settings, sysprops: host.sysprops,
         powerManager: host.powerManager, system: host.global, notice: host.notifications, engines: host.engines, plugins: host.plugins,
         app: host.app, dialogs: host.dialogs, APK: AJ6_APK, P31B_RUN: AJ6_RUN_ID, systemCount, systemKeys, systemIds};
 }
@@ -161,7 +161,7 @@ def bun_script(args, sources, modes, run):
     worker = common + """
 self.onmessage = async () => {
     try {
-        const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+        const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
         await aj6Run(aj6Env(await createHostClient()), AJ6_CASES, (i, r) => postMessage([i, r]));
     } catch (e) {
         postMessage([-2, String(e && e.stack || e)]);
@@ -172,7 +172,7 @@ self.onmessage = async () => {
     return ('"bun";\n' + f"const AJ6_RUN = '{run}', AJ6_MODES = {json.dumps(modes)};\n" + common + """
 (async () => {
     try {
-        const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+        const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
         if (AJ6_MODES.includes('main')) await aj6Run(aj6Env(await createHostClient()), AJ6_CASES, (i, r) => aj6Emit(AJ6_RUN, i, r));
         if (AJ6_MODES.includes('worker')) {
             await new Promise(resolve => {
@@ -245,10 +245,10 @@ def compare(args):
     model = base.sample.sh(args.serial, "getprop ro.product.model")
     device = {"model": model, "sdk": rhino.get(-1, {}).get("sdk"), "host": host.get("versionCode"), "bun": bun.get("versionCode")}
     ids = [case[0] for case in table]
-    for case_id in ("autojs.root", "installer.queries", "notice.isEnabled", "powerManager", "plugins.tools.list"):
+    for case_id in ("idlefish.root", "installer.queries", "notice.isEnabled", "powerManager", "plugins.tools.list"):
         device[case_id] = rhino.get(ids.index(case_id))
     print(f"rhino: {len([i for i in rhino if i >= 0])} / {len(table)} cases, host {device['host']}, bun {device['bun']}, {model} API {device['sdk']}")
-    print("device: " + ", ".join(f"{k} {json.dumps(device[k])[:80]}" for k in ("autojs.root", "installer.queries", "powerManager", "plugins.tools.list")))
+    print("device: " + ", ".join(f"{k} {json.dumps(device[k])[:80]}" for k in ("idlefish.root", "installer.queries", "powerManager", "plugins.tools.list")))
     report, failed = {"device": device, "modes": {}}, 0
     for mode, offset in (("main", 0), ("worker", 100000)):
         if mode not in modes:
@@ -302,7 +302,7 @@ def denied(args):
 # reports, then calls exit(error) or stop(). The execution must end before the main thread's second report.
 EXIT_JS = """
 (async () => {
-    const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+    const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
     await createHostClient();
     aj6Emit(AJ6_RUN, 0, "main");
     const w = new Worker(URL.createObjectURL(new Blob([%s], {type: "application/javascript"})));
@@ -315,7 +315,7 @@ EXIT_JS = """
 """
 EXIT_WORKER_JS = """
 self.onmessage = async () => {
-    const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+    const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
     const host = await createHostClient();
     postMessage(["worker", host.capabilities.includes("execution.control")]);
     await new Promise(resolve => setTimeout(resolve, 500));
@@ -346,8 +346,8 @@ def main():
     parser.add_argument("phase", choices=["record", "install", "restore", "verify", "grant", "compare", "denied", "exit"])
     parser.add_argument("--serial", required=True)
     parser.add_argument("--state", type=Path, help="private state directory (APK copies, recorded grants)")
-    parser.add_argument("--bun", type=Path, default=HERE.parents[2] / "AutoJs6-Plugin-Bun-Runtime", help="Bun runtime checkout")
-    parser.add_argument("--node", type=Path, default=HERE.parents[2] / "AutoJs6-Plugin-NodeJs-Runtime", help="Node runtime checkout (cases)")
+    parser.add_argument("--bun", type=Path, default=HERE.parents[2] / "Idlefish6-Plugin-Bun-Runtime", help="Bun runtime checkout")
+    parser.add_argument("--node", type=Path, default=HERE.parents[2] / "Idlefish6-Plugin-NodeJs-Runtime", help="Node runtime checkout (cases)")
     parser.add_argument("--modes", default="main,worker", help="compare / denied: main and / or worker")
     parser.add_argument("--report", type=Path, help="compare / denied: write the counts and failures as JSON")
     parser.add_argument("--show", type=int, default=40, help="failing cases printed per mode")

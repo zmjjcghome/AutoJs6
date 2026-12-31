@@ -67,7 +67,7 @@ my-python-project/
 - 项目 Build/Edit 配置界面；
 - 在线 `pip`、wheel、native extension 或动态下载；
 - 打包 APK；
-- AutoJs6 capability broker、UI 脚本和任意 Java 对象互操作；
+- Idlefish6 capability broker、UI 脚本和任意 Java 对象互操作；
 - 对原项目目录的写回。
 
 这些缺口不会改变安全边界：不支持的路径必须返回稳定错误，Python 项目不会被旧引擎接管。

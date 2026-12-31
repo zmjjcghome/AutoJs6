@@ -2,7 +2,7 @@
 
 ## Scope
 
-AutoJs6 exposes the independent R8 provider only through the explicit
+Idlefish6 exposes the independent R8 provider only through the explicit
 `runtime.loadJarWithR8(...)` compile/load entry and the explicit
 `runtime.retraceR8Stack(...)` protocol 1.1 entry. The existing `runtime.loadJar(...)` and
 `runtime.loadJarWithClasspath(...)` paths retain their D8/dx behavior and never select R8

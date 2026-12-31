@@ -9,7 +9,7 @@ Checks:
               and opening the home page afterwards shows no host dialog window.
   hint        ai.agent.run and ai.agent.presets fail with the PLUGIN_DISABLED hint, and the home page
               still shows no dialog afterwards.
-  foreground  (needs the maintainer) After "Open AutoJs6" is tapped in the workbench, Plugin Center
+  foreground  (needs the maintainer) After "Open Idlefish6" is tapped in the workbench, Plugin Center
               becomes the resumed activity without a dialog. Run it on its own while someone is at the phone.
 
 Examples:
@@ -25,18 +25,18 @@ import sys
 import time
 from pathlib import Path
 
-HOST = "org.autojs.autojs6"
-PLUGIN = "io.github.supermonster003.autojs6.plugin.three.stove.agent"
-RUNNER = f"{HOST}/org.autojs.autojs.external.open.RunIntentActivity"
-HOME = f"{HOST}/org.autojs.autojs.ui.main.MainActivity"
-PLUGIN_CENTER = "org.autojs.autojs.core.plugin.center.PluginCenterActivity"
+HOST = "com.taobao.idlefish.y"
+PLUGIN = "io.github.supermonster003.idlefish6.plugin.three.stove.agent"
+RUNNER = f"{HOST}/com.taobao.idlefish.y.external.open.RunIntentActivity"
+HOME = f"{HOST}/com.taobao.idlefish.y.ui.main.MainActivity"
+PLUGIN_CENTER = "com.taobao.idlefish.y.core.plugin.center.PluginCenterActivity"
 WORKBENCH = f"{PLUGIN}/.ui.LauncherActivity"
 FILES = f"/sdcard/Android/data/{HOST}/files"
-ATTACH_ACTION = "org.autojs.autojs6.action.THREE_STOVE_AGENT_ATTACH"
-DISABLED_HINT = "3-Stove Agent is disabled in AutoJs6 Plugin Center; enable it there"
+ATTACH_ACTION = "com.taobao.idlefish.y.action.THREE_STOVE_AGENT_ATTACH"
+DISABLED_HINT = "3-Stove Agent is disabled in Idlefish6 Plugin Center; enable it there"
 
 TEMPLATE = r'''
-var P = Packages.org.autojs.autojs.core.plugin;
+var P = Packages.com.taobao.idlefish.y.core.plugin;
 var receipt = {mode: "__MODE__"};
 var output = new java.io.File(context.getExternalFilesDir(null), "__RECEIPT__").getAbsolutePath();
 function state() { return String(P.agent.ThreeStoveAgentPluginInspector.INSTANCE.inspect(context).getState().name()); }
@@ -158,7 +158,7 @@ def main():
         if "foreground" in checks:
             open_home()
             adb("shell", "am", "start", "-n", WORKBENCH)
-            print(f"ACTION 请在手机的 3-Stove Agent 工作台点 \"打开 AutoJs6\" (等待 {args.tap_timeout} 秒)", flush=True)
+            print(f"ACTION 请在手机的 3-Stove Agent 工作台点 \"打开 Idlefish6\" (等待 {args.tap_timeout} 秒)", flush=True)
             deadline = time.monotonic() + args.tap_timeout
             top = ""
             while time.monotonic() < deadline and not top.endswith(PLUGIN_CENTER):
@@ -168,7 +168,7 @@ def main():
             dialogs = host_dialogs()
             shot = args.out / "foreground-plugin-center.png"
             shot.write_bytes(subprocess.run([args.adb, "-s", args.serial, "exec-out", "screencap", "-p"], capture_output=True).stdout)
-            report("foreground: Open AutoJs6 opens Plugin Center", top.endswith(PLUGIN_CENTER) and dialogs == 0,
+            report("foreground: Open Idlefish6 opens Plugin Center", top.endswith(PLUGIN_CENTER) and dialogs == 0,
                    f"resumed={top.split('/')[-1] or 'none'}, dialogs={dialogs}, screenshot={shot}")
     finally:
         after = host_script("restore", "true" if was_enabled else "false")

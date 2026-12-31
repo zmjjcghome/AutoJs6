@@ -1,5 +1,5 @@
 // Calls of the global Promise (roadmap P4.2 / appendix C Q95), appended to bench/calls_prelude.js by device_r2.py
-// --calls promise. The global Promise is the built-in one of Rhino (P9.5 of Rhino-For-AutoJs6; the Kotlin PromiseConstructor
+// --calls promise. The global Promise is the built-in one of Rhino (P9.5 of Rhino-For-Idlefish6; the Kotlin PromiseConstructor
 // before it, and assets/modules/promise.js until P5.2). The "ok" cases time the synchronous part of a call (then on a settled
 // promise queues a microtask, run when the case returns to the timer or by a wait()); the "fail" cases throw the TypeError
 // of the constructor, compared with the "ref" cases of the prelude.

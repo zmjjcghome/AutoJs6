@@ -16,7 +16,7 @@ Usage: py -3.12 -I tools/paper-pdf/device_bigargs_check.py -s SERIAL [--runtimes
 3. --expect channel (default) is a host and runtimes with the channel; --expect inline is a combination where one side
    lacks it (an older host or an older runtime): Node.js and Bun then refuse the large calls at their old bridge limits,
    and every run must still finish (no crash, no hang). Rhino is the reference in both modes.
-4. Rhino runs the code as an AutoJs6 script, node-cjs as a Node project (main.cjs), node-esm as a Node project (main.mjs),
+4. Rhino runs the code as an Idlefish6 script, node-cjs as a Node project (main.cjs), node-esm as a Node project (main.mjs),
    node-worker inside a Worker of main.cjs, bun through host.pdf in a project with bun.timeoutMs 600000 (the 60 s
    default is too short for these calls on a slow emulator) with the pdf.control grant on and ocr.control off for the
    run (set by a host script and put back afterwards). The outline lengths read back must be the same everywhere.
@@ -31,7 +31,7 @@ Node.js Runtime 与 Bun Runtime (API 33 或以上) 须已安装并启用, 宿主
 750 KB, 作为 Binder parcel 约 1.5 MB) 并读回 (与 Rhino 一样被截断), 把截断的目录写回 (约 379 KB), 2 MB 的 fromText, 超过通道上限 16,842,752
 字节的 fromText (Node.js 与 Bun 在发送前拒绝并写明上限), 以及没有 OCR 授权时超过 32 KiB 的 OCR text 调用 (Node.js: 未声明 ocr 能力, Bun: 未授予
 ocr.control), 用来确认通道不放宽许可. 3. --expect channel (默认) 对应宿主与运行时都有通道; --expect inline 对应一方没有 (旧宿主或旧运行时):
-Node.js 与 Bun 按原来的桥上限拒绝大调用, 每次运行仍须正常结束 (不崩溃, 不卡住). 两种模式都以 Rhino 为参照. 4. Rhino 作为 AutoJs6 脚本运行,
+Node.js 与 Bun 按原来的桥上限拒绝大调用, 每次运行仍须正常结束 (不崩溃, 不卡住). 两种模式都以 Rhino 为参照. 4. Rhino 作为 Idlefish6 脚本运行,
 node-cjs 与 node-esm 作为 Node 项目 (main.cjs / main.mjs), node-worker 在 main.cjs 的 Worker 中运行, bun 在 bun.timeoutMs 为 600000 的项目里经 host.pdf 运行 (默认的 60 秒在慢模拟器上不够), 运行期间由宿主脚本
 打开 pdf.control 并关闭 ocr.control, 结束后恢复. 读回的目录长度在各处必须相同. 5. 仅运行时的 debug 包 (run-as): 运行前在各运行时的缓存里放一个
 已不存在的进程留下的会话目录, 运行后不得留下参数文件, 放入的目录须已被清掉. 输出: 每项检查一行 (PASS / FAIL / SKIP / INFO, 运行时, 名称与
@@ -48,11 +48,11 @@ import time
 import uuid
 from pathlib import Path
 
-HOST = "org.autojs.autojs6"
-PLUGIN = "io.github.supermonster003.autojs6.plugin.three.paper.pdf"
-NODE = "io.github.supermonster003.autojs6.plugin.nodejs"
-BUN = "io.github.supermonster003.autojs6.plugin.bun.runtime"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
+HOST = "com.taobao.idlefish.y"
+PLUGIN = "io.github.supermonster003.idlefish6.plugin.three.paper.pdf"
+NODE = "io.github.supermonster003.idlefish6.plugin.nodejs"
+BUN = "io.github.supermonster003.idlefish6.plugin.bun.runtime"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
 DEVICE_DIR = "/sdcard/Download/aj6-paper-bigargs"
 RUNTIMES = ("rhino", "node-cjs", "node-esm", "node-worker", "bun")
 PREFIX = re.compile(r"^\d\d:\d\d:\d\d\.\d{3}/[A-Z]: ")
@@ -158,7 +158,7 @@ async function bigArgs(pdf, log) {
 RHINO_MAIN = "bigArgs(pdf, line => console.log(line)).catch(e => console.error('Error: ' + (e && e.message || e)));\n"
 NODE_CJS = "\"nodejs\";\nconst pdf = require('pdf');\n"
 NODE_CJS_TAIL = "bigArgs(pdf, line => console.log(line)).catch(e => console.error('Error: ' + (e && e.stack || e)));\n"
-NODE_ESM = "\"nodejs\";\nimport pdf from 'autojs6:pdf';\n"
+NODE_ESM = "\"nodejs\";\nimport pdf from 'idlefish6:pdf';\n"
 NODE_ESM_TAIL = "await bigArgs(pdf, line => console.log(line)).catch(e => console.error('Error: ' + (e && e.stack || e)));\n"
 WORKER_BODY = """const { parentPort } = require('node:worker_threads');
 const pdf = require('pdf');
@@ -171,8 +171,8 @@ worker.on("message", line => console.log(String(line)));
 worker.on("error", error => { console.error("Error: " + (error && error.stack || error)); process.exitCode = 1; });
 """
 BUN_MAIN = """"bun";
-const sdk = process.env.AUTOJS6_HOST_CLIENT_MODULE;
-if (!sdk) throw new Error("Enable the Bun host capability bridge in AutoJs6 Plugin Center");
+const sdk = process.env.IDLEFISH6_HOST_CLIENT_MODULE;
+if (!sdk) throw new Error("Enable the Bun host capability bridge in Idlefish6 Plugin Center");
 const { createHostClient } = await import(sdk);
 const host = await createHostClient();
 """
@@ -181,7 +181,7 @@ BUN_TAIL = "await bigArgs(host.pdf, line => console.log(line)).catch(e => consol
 GRANT_JS = """
 Object.keys(AJ6_GRANTS).forEach(function (capability) {
     var value = AJ6_GRANTS[capability];
-    var key = org.autojs.autojs.core.pref.keys.CredentialKeys.BUN_HOST_CAPABILITY_GRANT.key(capability);
+    var key = com.taobao.idlefish.y.core.pref.keys.CredentialKeys.BUN_HOST_CAPABILITY_GRANT.key(capability);
     var before = key.storedOrNull();
     if (value === 'absent') key.set(null, true); else key.set(java.lang.Boolean.valueOf(value === 'true'), true);
     var after = key.storedOrNull();

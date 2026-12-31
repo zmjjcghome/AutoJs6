@@ -3,20 +3,20 @@
 Status: contract version 1, frozen with the host contract module `plugin-api/pdf-api` (3-Paper PDF roadmap P1.1,
 decisions D27, D28, appendix C); contract version 2 (3-Paper PDF 1.1.0, roadmap P6.1, D58, D59) appends to it, see
 "Version 2". The implementation is the 3-Paper PDF plugin (package
-`io.github.supermonster003.autojs6.plugin.three.paper.pdf`, plugin id `three-paper-pdf`, repository
-`AutoJs6-Plugin-Three-Paper-PDF`). The module carries five AIDL interfaces and the constant tables `PdfActions`,
+`io.github.supermonster003.idlefish6.plugin.three.paper.pdf`, plugin id `three-paper-pdf`, repository
+`Idlefish6-Plugin-Three-Paper-PDF`). The module carries five AIDL interfaces and the constant tables `PdfActions`,
 `PdfIds`, `PdfContract`, `PdfCapabilityKeys`, `PdfErrorCodes` and `PdfOps`; `PdfAidlOrderTest` freezes the
 transaction order and the `oneway` markers, `PdfContractTest` snapshots the literals. Transactions are numbered in
 declaration order, so a later contract version may only append methods and optional keys. The host side (discovery,
-binding, handles, viewer launch, bitmap transfer) is roadmap P1.2 and lives in `org.autojs.autojs.core.plugin.pdf`; the
-script module `pdf` (roadmap P1.3 to P1.5) is documented in AutoJs6-Documentation, not here. The Plugin Center
+binding, handles, viewer launch, bitmap transfer) is roadmap P1.2 and lives in `com.taobao.idlefish.y.core.plugin.pdf`; the
+script module `pdf` (roadmap P1.3 to P1.5) is documented in Idlefish6-Documentation, not here. The Plugin Center
 registration, the install wizard row, the file manager type and the minimum host build are roadmap P1.6 ("Host
 Registration And File Manager (P1.6)").
 
 ## Decision
 
 PDF parsing, editing, generation and encryption (PDFBox-Android 2.0.27.0 with its BouncyCastle) and the viewer stay in
-a separate plugin APK with its own UID and process; nothing of them is loaded into the AutoJs6 process (roadmap D1,
+a separate plugin APK with its own UID and process; nothing of them is loaded into the Idlefish6 process (roadmap D1,
 D2). Pages are rendered with the platform `PdfRenderer` inside the plugin (D30). The host contributes discovery, a
 Binder client per document and per viewer session, file transfer through descriptors, the two-step viewer launch and
 the script objects.
@@ -30,11 +30,11 @@ passed as an input descriptor, so no Binder call carries more than `MAX_OPTIONS_
 
 | Item | Value |
 | --- | --- |
-| Service action / category | `org.autojs.plugin.PDF` / `pdf` (`PdfActions.SERVICE_ACTION`, `SERVICE_CATEGORY`) |
-| Permission | the signature permission `org.autojs.permission.PLUGIN`, declared by the service |
+| Service action / category | `com.taobao.idlefish.y.plugin.PDF` / `pdf` (`PdfActions.SERVICE_ACTION`, `SERVICE_CATEGORY`) |
+| Permission | the signature permission `com.taobao.idlefish.y.permission.PLUGIN`, declared by the service |
 | `PluginInfo.engine` / `variant` | `pdf` / `default` (`PdfIds.ENGINE`, `VARIANT_DEFAULT`) |
-| Viewer Activity | exported, action `org.autojs.plugin.PDF_VIEWER_OPEN`, extra `org.autojs.plugin.pdf.extra.SESSION_TOKEN` |
-| Packaged apps | separate entry appended to version 1 (roadmap Q145 (b), D43, as the EPUB and XLSX contracts): service action `org.autojs.plugin.PDF_PACKAGED` with category `pdf` (`PdfActions.PACKAGED_SERVICE_ACTION`), viewer action `org.autojs.plugin.PDF_PACKAGED_VIEWER_OPEN` (`PACKAGED_VIEWER_ACTIVITY_ACTION`), both protected by the normal permission `org.autojs.plugin.pdf.permission.RUNTIME` (`PACKAGED_PERMISSION`) the plugin defines |
+| Viewer Activity | exported, action `com.taobao.idlefish.y.plugin.PDF_VIEWER_OPEN`, extra `com.taobao.idlefish.y.plugin.pdf.extra.SESSION_TOKEN` |
+| Packaged apps | separate entry appended to version 1 (roadmap Q145 (b), D43, as the EPUB and XLSX contracts): service action `com.taobao.idlefish.y.plugin.PDF_PACKAGED` with category `pdf` (`PdfActions.PACKAGED_SERVICE_ACTION`), viewer action `com.taobao.idlefish.y.plugin.PDF_PACKAGED_VIEWER_OPEN` (`PACKAGED_VIEWER_ACTIVITY_ACTION`), both protected by the normal permission `com.taobao.idlefish.y.plugin.pdf.permission.RUNTIME` (`PACKAGED_PERMISSION`) the plugin defines |
 | Minimum host | `requiresHostVersion` of the plugin; the host refuses a plugin below its own `PdfIds.REQUIRED_HOST_VERSION_CODE` floor (6641 while 6.8.1 is in development, written back at roadmap P5.4; see "Minimum host build" below) |
 
 Before binding, the host requires an exported and enabled service in the candidate package that declares the plugin
@@ -49,8 +49,8 @@ retried after a `RemoteException`.
 
 ### Packaged apps (P5.5)
 
-AutoJs6 itself holding `org.autojs.permission.PLUGIN` binds the signed entry above. Every other application (a packaged
-app carrying the runtime, or AutoJs6 without that permission) binds the packaged entry instead: the host requires the
+Idlefish6 itself holding `com.taobao.idlefish.y.permission.PLUGIN` binds the signed entry above. Every other application (a packaged
+app carrying the runtime, or Idlefish6 without that permission) binds the packaged entry instead: the host requires the
 packaged service to declare `PACKAGED_PERMISSION` and answer `PACKAGED_SERVICE_ACTION` plus `pdf`, and starts the viewer
 through the packaged viewer action (`PdfEntry`, `PdfViewerLauncher.action`). The host manifest requests
 `PACKAGED_PERMISSION` and lists both packaged intents in `<queries>`, so packaged apps built from it inherit them; the
@@ -311,11 +311,11 @@ a closed session fail with `SESSION_CLOSED`.
 ## Versioning
 
 `PdfContract.CONTRACT_VERSION` (the baseline a plugin declares as `pdfContractVersion`) and `MIN_CONTRACT_VERSION`
-are 1; `MAX_CONTRACT_VERSION` is 2 since `autojs6-pdf-api` 1.1.0 (it was 1 in 1.0.0). The host accepts a plugin whose
+are 1; `MAX_CONTRACT_VERSION` is 2 since `idlefish6-pdf-api` 1.1.0 (it was 1 in 1.0.0). The host accepts a plugin whose
 `pdfContractVersion` lies in its own range, negotiates the smaller of `pdfMaxContractVersion` (or the baseline) and its
 own maximum, and writes that version into every request. A later version only appends AIDL methods at the end of an
 interface, optional keys and values of open sets; a host must not call a method of a version it did not negotiate
-(`PdfOps.isAvailable`). The Maven library version (`autojs6-pdf-api` 1.0.0 for version 1, 1.1.0 for version 2) is
+(`PdfOps.isAvailable`). The Maven library version (`idlefish6-pdf-api` 1.0.0 for version 1, 1.1.0 for version 2) is
 independent of the contract version.
 
 Before the first release, `displayNames` (merge) and `javaScript` with `DEFAULT_JAVA_SCRIPT` (fromHtml) were added to
@@ -331,7 +331,7 @@ information and outline editing are contract version 2 ("Version 2").
 ## Version 2
 
 Status: contract version 2 (3-Paper PDF 1.1.0, plugin roadmap P6.1, decisions D58, D59, appendix C.4), published with
-`autojs6-pdf-api` 1.1.0. 3-Paper PDF 1.0.0 is public, so version 2 does not change version 1 in place (the rule of
+`idlefish6-pdf-api` 1.1.0. 3-Paper PDF 1.0.0 is public, so version 2 does not change version 1 in place (the rule of
 appendix D Q60 no longer applies): it only appends a method at the end of `IPdfDocument`, operation names, optional
 keys, JSON fields and the stage `verifying`. Every method, key, value and ceiling of version 1 keeps its meaning, and
 version 2 adds no error code, no `pdfFeatures` value and no capability key.
@@ -508,7 +508,7 @@ which keeps only scalar options (D59).
   pages itself and always sends `force` true, and reports its own `skippedPages`.
 
 ```json
-{ "info": { "title": "Guide", "author": "AutoJs6", "keywords": null } }
+{ "info": { "title": "Guide", "author": "Idlefish6", "keywords": null } }
 ```
 
 - `setInfo`: `info` (required) with any of `title`, `author`, `subject`, `keywords`, `creator`, each a String or null.
@@ -682,7 +682,7 @@ warningArgs  = ["{\"count\":2}"]
 
 ## Host Client (P1.2)
 
-The host side lives in `org.autojs.autojs.core.plugin.pdf`.
+The host side lives in `com.taobao.idlefish.y.core.plugin.pdf`.
 
 - `PdfPluginHost` wraps one `AidlPluginHost` with the action, category and checks of "Discovery And Binding"
   (`preBindValidator` for the service, `validatePluginInfo` for engine, variant, contract version and minimum host),
@@ -755,7 +755,7 @@ fixture over the real Binder (contract 1, 2026-11-13); without the plugin `isAva
 ## Host Registration And File Manager (P1.6)
 
 - Plugin Center: both discovery tables of `InstalledPluginRepository` (the probe branch of `PdfPluginHost.ACTION_PDF`
-  and the PDF service query), the engine map of `PluginCenterViewModel` (`pdf` to `org.autojs.plugin.PDF`), the probe
+  and the PDF service query), the engine map of `PluginCenterViewModel` (`pdf` to `com.taobao.idlefish.y.plugin.PDF`), the probe
   of `PluginCenterFragment`, and the manifest queries of the official package and of the PDF service. The package also
   exports the common INFO service and the Explorer Action service; the Plugin Center lists it once, keyed by the INFO
   endpoint, and scripts bind the PDF service.

@@ -1,5 +1,5 @@
 name: Node.js runtime bug
-description: Report an AutoJs6 Node Profile, packaged APK, bridge, or scoped fs issue.
+description: Report an Idlefish6 Node Profile, packaged APK, bridge, or scoped fs issue.
 title: "[Node.js] "
 labels:
   - node
@@ -9,9 +9,9 @@ body:
       value: |
         Please attach only the smallest reproduction and the log window around the failure. Remove secrets and private data before uploading logs or projects.
   - type: input
-    id: autojs_version
+    id: idlefish_version
     attributes:
-      label: AutoJs6 version
+      label: Idlefish6 version
       description: Version name and version code, for example 6.7.1 Alpha4 / 3923.
     validations:
       required: true
@@ -34,7 +34,7 @@ body:
     attributes:
       label: Package identity
       options:
-        - org.autojs.autojs6
+        - com.taobao.idlefish.y
         - packaged APK
         - other
     validations:

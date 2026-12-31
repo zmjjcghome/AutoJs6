@@ -2,21 +2,21 @@
 
 ## Scope
 
-The first OpenCV plugin integration removes the large ABI-specific JNI payloads from the AutoJs6 application while preserving the existing Java and script API. It is an intentionally transitional, in-process design.
+The first OpenCV plugin integration removes the large ABI-specific JNI payloads from the Idlefish6 application while preserving the existing Java and script API. It is an intentionally transitional, in-process design.
 
 The boundary in this phase is:
 
 | Component | Owner |
 | --- | --- |
-| OpenCV 4.8.0 Java classes and the public `Mat` ABI | AutoJs6 host and APK Builder template |
+| OpenCV 4.8.0 Java classes and the public `Mat` ABI | Idlefish6 host and APK Builder template |
 | `libopencv_java4.so` | Official OpenCV plugin |
-| Process-wide `libc++_shared.so` dependency | AutoJs6 host and APK Builder template |
-| Plugin discovery, validation, staging, and loading | AutoJs6 host |
-| OpenCV algorithms after JNI loading | AutoJs6 process |
+| Process-wide `libc++_shared.so` dependency | Idlefish6 host and APK Builder template |
+| Plugin discovery, validation, staging, and loading | Idlefish6 host |
+| OpenCV algorithms after JNI loading | Idlefish6 process |
 
 The Java ABI remains in the host because existing code and scripts directly use OpenCV classes such as `Mat`, `Imgproc`, `Imgcodecs`, `CvType`, `Point`, `Rect`, and `Size`. Those objects cannot be moved transparently across a Binder boundary.
 
-The matching standalone implementation is maintained as the sibling `AutoJs6-Plugin-OpenCV` project. It publishes four single-ABI APKs plus a universal APK.
+The matching standalone implementation is maintained as the sibling `Idlefish6-Plugin-OpenCV` project. It publishes four single-ABI APKs plus a universal APK.
 
 ## Contract and discovery
 
@@ -24,11 +24,11 @@ The shared contract is in `plugin-api/opencv-api`. Both the host and plugin must
 
 The plugin exposes a service for:
 
-- Action `org.autojs.plugin.OPENCV`.
+- Action `com.taobao.idlefish.y.plugin.OPENCV`.
 - Category `opencv-runtime`.
 - Engine `opencv`.
 - Variant `4.8.0`.
-- Default package `io.github.supermonster003.autojs6.plugin.opencv`.
+- Default package `io.github.supermonster003.idlefish6.plugin.opencv`.
 
 The service or application metadata must provide the contract version, OpenCV version, native library name, native NDK version, Java API SHA-256 fingerprint, and optional minimum and maximum host version. The service also needs to expose the common plugin information Binder used by Plugin Center and APK Builder.
 
@@ -43,7 +43,7 @@ The host accepts an in-process candidate only when all of the following are true
 7. The Java API fingerprint exactly matches the classes retained by the host.
 8. The current host version is within the plugin's declared bounds.
 
-A user grant alone is deliberately insufficient. Loading native code into the AutoJs6 process grants it the same privileges and failure domain as the host.
+A user grant alone is deliberately insufficient. Loading native code into the Idlefish6 process grants it the same privileges and failure domain as the host.
 
 ## Native library staging
 
@@ -60,7 +60,7 @@ The selected payload is staged below the host code cache using the plugin packag
 
 The host then loads the staged file by absolute path. `libc++_shared.so` is loaded first on a best-effort basis because it may already be provided by another host dependency. OpenCV is rebuilt with the host's NDK 26.1.10909125 toolchain so its C++ exception unwinder is compatible with that process-wide runtime; older official OpenCV Android payloads built with NDK r18b are rejected by contract v2. The native runtime version reported through JNI must still equal the version declared in plugin metadata.
 
-Only an INRT packaged application may load a bundled OpenCV runtime. The ordinary AutoJs6 host never probes a bundled copy, even if a future transitive dependency accidentally packages one; it must always pass fixed-package discovery, enablement, signature/trust, metadata, and compatibility checks. The `verifyOpenCvPluginSeparation` Gradle task additionally rejects host APKs that contain `libopencv_java4.so`.
+Only an INRT packaged application may load a bundled OpenCV runtime. The ordinary Idlefish6 host never probes a bundled copy, even if a future transitive dependency accidentally packages one; it must always pass fixed-package discovery, enablement, signature/trust, metadata, and compatibility checks. The `verifyOpenCvPluginSeparation` Gradle task additionally rejects host APKs that contain `libopencv_java4.so`.
 
 ## Behavior without the plugin
 
@@ -68,18 +68,18 @@ Creating, retaining, displaying, or otherwise using a bitmap-backed `ImageWrappe
 
 Accessing a `Mat`, creating a BGR matrix, converting between `Mat` and `Bitmap`, or invoking an OpenCV-backed image algorithm initializes the runtime on demand. Such operations fail with an actionable plugin load error when no eligible native runtime is available. An algorithm must not silently substitute a different implementation with different image-processing semantics.
 
-Low-level consumers that directly construct `org.opencv.core.Mat` must first call the AutoJs6 initializer (`images.initOpenCvIfNeeded()` or `OpenCVHelper.initIfNeeded`). The retained upstream `OpenCVLoader.initDebug()` only searches the application's own native library path and cannot discover the external runtime plugin.
+Low-level consumers that directly construct `org.opencv.core.Mat` must first call the Idlefish6 initializer (`images.initOpenCvIfNeeded()` or `OpenCVHelper.initIfNeeded`). The retained upstream `OpenCVLoader.initDebug()` only searches the application's own native library path and cannot discover the external runtime plugin.
 
 Background scripts must not force an Activity or dialog to open. A foreground UI entry point may offer to open Plugin Center filtered to the official OpenCV package.
 
 ## Plugin lifecycle limitation
 
-This phase loads JNI into the AutoJs6 process. Android cannot safely unload that native library while Java objects, native allocations, or registered JNI methods may still reference it. Consequently:
+This phase loads JNI into the Idlefish6 process. Android cannot safely unload that native library while Java objects, native allocations, or registered JNI methods may still reference it. Consequently:
 
 - Disabling or uninstalling the plugin prevents selection on the next cold process start, but it cannot unload an already loaded runtime.
 - Installing an updated native runtime does not replace the active runtime in the current process.
-- Switching OpenCV contract or native versions requires a full AutoJs6 process restart.
-- A native crash still terminates the AutoJs6 process.
+- Switching OpenCV contract or native versions requires a full Idlefish6 process restart.
+- A native crash still terminates the Idlefish6 process.
 
 Plugin Center and user-facing messages must describe the restart requirement rather than implying complete runtime hot replacement. Package identity and CRC-based staging protect the next process start from reusing stale bytes; they do not turn JNI into an unloadable component.
 
@@ -101,13 +101,13 @@ Native libraries from the host and from every selected plugin are staged and res
 
 Release verification must cover each supported ABI and confirm these conditions:
 
-- The AutoJs6 host APK does not bundle the OpenCV JNI payload.
+- The Idlefish6 host APK does not bundle the OpenCV JNI payload.
 - A generated APK that includes OpenCV runs on a device without the plugin installed.
 - A generated APK that includes OpenCV and OCR keeps working when the private OpenCV of an OCR engine has another version (`tools/opencv-ocr/verify_packaged_ocr.py`).
 
 ## Future isolated runtime
 
-The target architecture is a dedicated OpenCV plugin process reached through a versioned AIDL contract. This will isolate native crashes and permit service rebinding after plugin disable, uninstall, update, or process death without loading plugin native code into AutoJs6.
+The target architecture is a dedicated OpenCV plugin process reached through a versioned AIDL contract. This will isolate native crashes and permit service rebinding after plugin disable, uninstall, update, or process death without loading plugin native code into Idlefish6.
 
 That migration requires replacing public native objects with process-neutral data. The expected design is:
 

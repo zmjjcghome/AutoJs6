@@ -7,7 +7,7 @@ Needs the host and the Node.js Runtime plugin installed (and enabled) on the dev
 /sdcard/Download/aj6-q126 and run through the host's RunIntentActivity, one after another:
 
   budget   prints a line after 8 s, past the former default budget of 5000 ms (which stopped such a project after about
-           4.8 s with ERR_AUTOJS6_SCRIPT_TIMEOUT); passes when the line arrives and no timeout is reported
+           4.8 s with ERR_IDLEFISH6_SCRIPT_TIMEOUT); passes when the line arrives and no timeout is reported
   stream   prints a line every 500 ms for 6 s from a timer; passes when the 12 lines reach the host console spread over
            at least 4 s (lines given to the host only when the script ends would arrive together)
   sync     prints a line every 500 ms for 3 s from a busy synchronous loop; passes when they are spread over at least 2 s
@@ -23,11 +23,11 @@ import sys
 import threading
 import time
 
-HOST = "org.autojs.autojs6"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
+HOST = "com.taobao.idlefish.y"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
 DEVICE_DIR = "/sdcard/Download/aj6-q126"
 MARK = "Q126"
-TIMEOUT_CODE = "ERR_AUTOJS6_SCRIPT_TIMEOUT"
+TIMEOUT_CODE = "ERR_IDLEFISH6_SCRIPT_TIMEOUT"
 
 PROJECTS = {
     "budget": """

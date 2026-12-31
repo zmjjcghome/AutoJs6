@@ -64,10 +64,10 @@ CLAUDE.md
 !/tools/opencv-ocr/
 !/tools/opencv-ocr/**
 /tools/opencv-ocr/__pycache__/
-!/tools/autojs4/
-!/tools/autojs4/**
-/tools/autojs4/__pycache__/
-/tools/autojs4/compare/
+!/tools/idlefish4/
+!/tools/idlefish4/**
+/tools/idlefish4/__pycache__/
+/tools/idlefish4/compare/
 !/tools/augment/
 !/tools/augment/**
 /tools/augment/__pycache__/

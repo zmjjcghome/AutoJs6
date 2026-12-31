@@ -1,1 +1,1 @@
--keep class org.autojs.plugin.quickjs.runtime.api.** { *; }
+-keep class com.taobao.idlefish.y.plugin.quickjs.runtime.api.** { *; }

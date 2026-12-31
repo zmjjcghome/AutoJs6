@@ -9,13 +9,13 @@ installed on the emulator). Steps, one line each with PASS / FAIL and the key va
   R1  sideload the APK through Files (Internal storage > Download) > package installer (--fresh uninstalls the host
       first): packageSource must be 3
       (LOCAL_FILE) and the accessibility switch restricted (appop deny on Android 13 / 14, default on Android 15+)
-  R2  start MainActivity, run auto.launchSettings(), tap the AutoJs6 entry (the system refuses), come back: the guide
+  R2  start MainActivity, run auto.launchSettings(), tap the Idlefish6 entry (the system refuses), come back: the guide
       dialog must show
-  R3  the guide's "Open app info" button must open the App info page of AutoJs6
+  R3  the guide's "Open app info" button must open the App info page of Idlefish6
   R4  the same round trip again: the guide must not show again in the same restriction period
   R5  App info > More options > "Allow restricted settings" must lift the restriction (appop allow); when the menu does
       not offer it (seen on the AVD_API_33 image), the equivalent shell command is used and the line says so
-  R6  the system switch of AutoJs6 must then turn the service on (Use AutoJs6 > Allow)
+  R6  the system switch of Idlefish6 must then turn the service on (Use Idlefish6 > Allow)
   R7  sideload the same APK again after the unlock (skipped with --skip-update): prints whether the update restricts
       the switch again (expected: again on Android 13 / 14, not on Android 15+)
   R8  a new period (the update of R7): the round trip of R2 without tapping the entry must show the guide again
@@ -40,9 +40,9 @@ import xml.etree.ElementTree as ElementTree  # noqa: E402
 
 from ui_leak_walk import DEVICE_DIR, Device, PACKAGE, RES, WalkError, log  # noqa: E402
 
-MAIN = f"{PACKAGE}/org.autojs.autojs.ui.main.MainActivity"
-RUNNER = f"{PACKAGE}/org.autojs.autojs.external.open.RunIntentActivity"
-SERVICE = f"{PACKAGE}/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+MAIN = f"{PACKAGE}/com.taobao.idlefish.y.ui.main.MainActivity"
+RUNNER = f"{PACKAGE}/com.taobao.idlefish.y.external.open.RunIntentActivity"
+SERVICE = f"{PACKAGE}/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
 REMOTE_APK = "/sdcard/Download/aj6-p8.apk"
 APK_NAME = REMOTE_APK.rsplit("/", 1)[-1]
 DOWNLOAD_DIR_URI = "content://com.android.externalstorage.documents/document/primary%3ADownload"
@@ -61,9 +61,9 @@ REFUSAL = re.compile(r"Restricted setting|denied access|currently unavailable", 
 CLOSE_BUTTON = re.compile(r"^(OK|Got it|Close|Cancel)$", re.I)
 MORE_OPTIONS = re.compile(r"More options", re.I)
 ALLOW_RESTRICTED = re.compile(r"Allow restricted settings", re.I)
-USE_SERVICE = re.compile(r"^Use AutoJs6$")
+USE_SERVICE = re.compile(r"^Use Idlefish6$")
 ALLOW_BUTTON = re.compile(r"^(Allow|ALLOW)$")
-APP_ENTRY = re.compile(r"^AutoJs6$")
+APP_ENTRY = re.compile(r"^Idlefish6$")
 SCAN_PROMPT = re.compile(r"^(Install anyway|INSTALL ANYWAY|Don't send|DON'T SEND|Install without scanning)$")
 # The warning a first install from an unknown source shows ("Your phone and personal data are more vulnerable ...").
 # zh-CN: 首次从未知来源安装时的风险提示.
@@ -205,7 +205,7 @@ class Check:
             self.dev.scroll_down()
             entry = self.dev.find(text=APP_ENTRY)
         if entry is None:
-            raise WalkError("the AutoJs6 entry is not listed")
+            raise WalkError("the Idlefish6 entry is not listed")
         self.dev.tap_node(entry, pause=2)
 
     def sideload(self):
@@ -263,7 +263,7 @@ class Check:
         return moved
 
     def round_trip(self, tap_entry):
-        """MainActivity > auto.launchSettings() > (tap the AutoJs6 entry) > back; returns whether the system refused.
+        """MainActivity > auto.launchSettings() > (tap the Idlefish6 entry) > back; returns whether the system refused.
         zh-CN: 打开无障碍设置再返回; 返回系统是否拦下了点击."""
         self.start_main()
         self.open_settings("auto.launchSettings()")
@@ -275,7 +275,7 @@ class Check:
             if close is not None:
                 self.dev.tap_node(close)
         if not self.back_to_host():
-            raise WalkError("could not come back to AutoJs6")
+            raise WalkError("could not come back to Idlefish6")
         return refused
 
     def guide_shown(self, timeout=GUIDE_TIMEOUT):
@@ -331,7 +331,7 @@ class Check:
         self.record("R3", opened, f"button found={button is not None}, front={self.front_package()}")
 
         if not self.back_to_host():
-            raise WalkError("could not come back to AutoJs6")
+            raise WalkError("could not come back to Idlefish6")
         self.dismiss_guide()
         self.round_trip(tap_entry=False)
         self.guide_check("R4", False, "second round trip in the same period")

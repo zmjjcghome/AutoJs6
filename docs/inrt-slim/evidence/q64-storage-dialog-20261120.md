@@ -22,11 +22,11 @@
 
 ## 2. 复现
 
-第 1 轮构建 (起点 `c449267ab` + 回归测试, 未修复) 的宿主 appDebug 与 Runtime Kit, 模板插件换上该 Runtime Kit 后, 在只读 AVD_API_33 (emulator-5994) 上用 `tools/inrt-slim/smoke/smoke_check.py --variants minimal --abi x86_64 --set 'minimal.launchConfig={"requiresSharedStorage":true}' --set 'minimal.packageName="org.autojs.autojs6.inrtslim.storage"' --keep-app` 打包 (27,969,849 字节), 无共享存储权限启动. 冒烟判定 `minimal launch: missing` (151 s 内无回执, 崩溃缓冲区有该包). 崩溃缓冲区关键行:
+第 1 轮构建 (起点 `c449267ab` + 回归测试, 未修复) 的宿主 appDebug 与 Runtime Kit, 模板插件换上该 Runtime Kit 后, 在只读 AVD_API_33 (emulator-5994) 上用 `tools/inrt-slim/smoke/smoke_check.py --variants minimal --abi x86_64 --set 'minimal.launchConfig={"requiresSharedStorage":true}' --set 'minimal.packageName="com.taobao.idlefish.y.inrtslim.storage"' --keep-app` 打包 (27,969,849 字节), 无共享存储权限启动. 冒烟判定 `minimal launch: missing` (151 s 内无回执, 崩溃缓冲区有该包). 崩溃缓冲区关键行:
 
 ```
 E/AndroidRuntime( 6641): FATAL EXCEPTION: main
-E/AndroidRuntime( 6641): Process: org.autojs.autojs6.inrtslim.storage, PID: 6641
+E/AndroidRuntime( 6641): Process: com.taobao.idlefish.y.inrtslim.storage, PID: 6641
 E/AndroidRuntime( 6641): android.content.res.Resources$NotFoundException: Resource ID #0x0
 E/AndroidRuntime( 6641): 	at android.content.res.ResourcesImpl.getValue(ResourcesImpl.java:230)
 E/AndroidRuntime( 6641): 	at android.content.res.Resources.getLayout(Resources.java:1261)
@@ -48,7 +48,7 @@ E/AndroidRuntime( 6641): 	at androidx.fragment.app.DialogFragment.onStart(Dialog
 
 ## 4. 修复
 
-`app/src/main/java/org/autojs/autojs/inrt/InrtLaunchGate.kt`:
+`app/src/main/java/com/taobao/idlefish/y/inrt/InrtLaunchGate.kt`:
 
 ```kotlin
 override fun onCreateDialog(savedInstanceState: Bundle?): Dialog = AlertDialog.Builder(ContextThemeWrapper(requireContext(), R.style.AppTheme))
@@ -64,12 +64,12 @@ override fun onCreateDialog(savedInstanceState: Bundle?): Dialog = AlertDialog.B
 
 ## 6. 回归测试与运行方法
 
-- 探针 `app/src/debug/java/org/autojs/autojs/inrt/InrtSplashThemeProbeActivity.kt` (AppCompatActivity, 只在 debug 清单声明, 主题 `@style/AppTheme.Splash`, 与打包应用启动页相同). 放共用的 `src/debug` 而不是 `src/appDebug`: 被测的 `InrtLaunchGate` 与 `AppTheme.Splash` 都在共用源集, 测试在共用的 `src/androidTest`, 两个风味的 debug 测试都能用; release 构建 (含 Runtime Kit 用的 inrtRelease) 不带它.
-- 测试 `app/src/androidTest/java/org/autojs/autojs/inrt/InrtStorageDialogDeviceTest.kt`: 先断言探针主题里解析不到 `alertDialogTheme` (保证测的是启动页条件), 再显示 `InrtLaunchGate.StorageDialog` 并核对标题, 说明文字, 取消按钮, 以及 "设置" 按钮 (可申请时显示, 不可申请时不显示). 两项: `theStorageRequestShowsOnTheSplashTheme`, `theUnavailableNoticeShowsOnTheSplashTheme`.
+- 探针 `app/src/debug/java/com/taobao/idlefish/y/inrt/InrtSplashThemeProbeActivity.kt` (AppCompatActivity, 只在 debug 清单声明, 主题 `@style/AppTheme.Splash`, 与打包应用启动页相同). 放共用的 `src/debug` 而不是 `src/appDebug`: 被测的 `InrtLaunchGate` 与 `AppTheme.Splash` 都在共用源集, 测试在共用的 `src/androidTest`, 两个风味的 debug 测试都能用; release 构建 (含 Runtime Kit 用的 inrtRelease) 不带它.
+- 测试 `app/src/androidTest/java/com/taobao/idlefish/y/inrt/InrtStorageDialogDeviceTest.kt`: 先断言探针主题里解析不到 `alertDialogTheme` (保证测的是启动页条件), 再显示 `InrtLaunchGate.StorageDialog` 并核对标题, 说明文字, 取消按钮, 以及 "设置" 按钮 (可申请时显示, 不可申请时不显示). 两项: `theStorageRequestShowsOnTheSplashTheme`, `theUnavailableNoticeShowsOnTheSplashTheme`.
 - 运行: 构建 `:app:assembleAppDebug :app:assembleAppDebugAndroidTest` (经构建闸门), 装好 appDebug 宿主与 `app-app-debug-androidTest.apk` 后:
 
 ```
-adb shell am instrument -w -r -e class org.autojs.autojs.inrt.InrtStorageDialogDeviceTest org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner
+adb shell am instrument -w -r -e class com.taobao.idlefish.y.inrt.InrtStorageDialogDeviceTest com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 - 结果: 修复前 (第 1 轮, AVD_API_33) `Tests run: 2, Failures: 2`, 两项都是 `Resources$NotFoundException: Resource ID #0x0` (`Dialog.show` <- `DialogFragment.onStart`); 修复后 (第 2 轮, AVD_API_33) `OK (2 tests)`, 用时 3.4 s.
@@ -94,7 +94,7 @@ adb shell am instrument -w -r -e class org.autojs.autojs.inrt.InrtStorageDialogD
 
 ## 8. 构建, 单测与体积
 
-- 第 2 轮 (修复后) 在隔离克隆里, 经构建闸门: `:app:generateRuntimeKit :app:assembleAppDebug :app:assembleAppDebugAndroidTest :app:testAppDebugUnitTest --tests 'org.autojs.autojs.inrt.*' --tests 'org.autojs.autojs.project.*'` 通过, Runtime Kit `autojs6-runtime-kit-v6.8.1+6642-universal`; 模板插件换上该 Runtime Kit 后 `:app:assembleDebug` 通过 (原生库 16 KB 对齐校验通过).
+- 第 2 轮 (修复后) 在隔离克隆里, 经构建闸门: `:app:generateRuntimeKit :app:assembleAppDebug :app:assembleAppDebugAndroidTest :app:testAppDebugUnitTest --tests 'com.taobao.idlefish.y.inrt.*' --tests 'com.taobao.idlefish.y.project.*'` 通过, Runtime Kit `idlefish6-runtime-kit-v6.8.1+6642-universal`; 模板插件换上该 Runtime Kit 后 `:app:assembleDebug` 通过 (原生库 16 KB 对齐校验通过).
 - `:app:assembleInrtRelease` 作为 `generateRuntimeKit` 的依赖执行 (`app/build.gradle.kts`). 不要在同一次调用里显式写它: 显式请求 inrt 打包任务时 `isInrtAssembleTaskRequested` 关闭 ABI 拆分, 同一调用里的 `generateRuntimeKit` 随后报 "Missing INRT arm64-v8a APK" (第 2 轮第一次排队即如此, 去掉显式任务后通过).
 - 单测: `ManifestFlavorGuardTest` 3, `AgentManifestParserTest` 11, `AgentScriptCatalogTest` 11, `ProjectConfigFallbackScannerTest` 25, `ProjectJsonMergeTest` 5, 共 55 项, 跳过 1, 失败 0.
 - 门禁 (提交后在共用工作区复跑): `tools/size/inrt_move_list.py --gate` 0 / 0 / 0, `tools/size/inrt_string_owner.py --check` 0 / 0. 本卡没有新增或修改字符串资源.

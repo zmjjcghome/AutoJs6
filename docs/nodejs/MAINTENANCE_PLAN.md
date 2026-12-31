@@ -1,4 +1,4 @@
-# AutoJs6 Node.js Maintenance Plan
+# Idlefish6 Node.js Maintenance Plan
 
 Last reviewed: 2026-08-26.
 
@@ -19,7 +19,7 @@ Last reviewed: 2026-08-26.
 
 Runtime/native/module-loader changes, runtime defaults, examples, declarations, and
 developer tooling belong in the plugin. Android API dispatch, permissions, trust,
-workspace transfer, and host routing belong in AutoJs6. Contract changes start in
+workspace transfer, and host routing belong in Idlefish6. Contract changes start in
 the plugin API module and are mirrored into the host. A change that crosses the
 boundary must include both repository revisions in its verification note.
 
@@ -30,7 +30,7 @@ boundary must include both repository revisions in its verification note.
   guards for cross-repository changes.
 - Run real-plugin instrumentation for routing, contract, workspace, or bridge changes.
 - Inspect the host APK for accidental libnode reintroduction before release.
-- Keep [Quick start](https://github.com/SuperMonster003/AutoJs6-Plugin-NodeJs-Runtime/blob/master/docs/nodejs/QUICK_START.md), [Testing](TESTING.md), and the plugin
+- Keep [Quick start](https://github.com/SuperMonster003/Idlefish6-Plugin-NodeJs-Runtime/blob/master/docs/nodejs/QUICK_START.md), [Testing](TESTING.md), and the plugin
   **docs/HOST-API.md** current.
 
 See [Post-GA smoke](POST_GA_SMOKE.md) and [Release checklist](RELEASE_CHECKLIST.md).

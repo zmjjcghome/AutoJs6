@@ -22,11 +22,11 @@ import uuid
 
 from physical_device import Device, snapshot, utc_now, write_json
 
-HOST = "org.autojs.autojs6"
-HTML_PACKAGE = "io.github.supermonster003.autojs6.plugin.htmlpreviewer"
-DOCS_PACKAGE = "io.github.supermonster003.autojs6.plugin.offlinedocs"
-CUSTOM_UA = "AutoJs6-SDK37-WebView-Probe/1.0"
-SUFFIX = " AutoJs6-SDK37-Probe/1.0"
+HOST = "com.taobao.idlefish.y"
+HTML_PACKAGE = "io.github.supermonster003.idlefish6.plugin.htmlpreviewer"
+DOCS_PACKAGE = "io.github.supermonster003.idlefish6.plugin.offlinedocs"
+CUSTOM_UA = "Idlefish6-SDK37-WebView-Probe/1.0"
+SUFFIX = " Idlefish6-SDK37-Probe/1.0"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
@@ -157,7 +157,7 @@ def validate_observation(route, mode, expected_reduced, receipt, dom, requests, 
             errors.append("Fresh fixture did not render")
         if dom.get("probeColor") != "rgb(20, 125, 100)":
             errors.append("Fixture stylesheet did not render")
-    elif "AutoJs6" not in dom.get("text", "") or dom.get("linkCount", 0) < 5:
+    elif "Idlefish6" not in dom.get("text", "") or dom.get("linkCount", 0) < 5:
         errors.append("Offline documentation content did not render")
     return errors
 
@@ -259,7 +259,7 @@ def main():
         # Each case owns a new task and stops the disposable previewer before launching.
         checked(device.shell("am", "force-stop", HOST))
         checked(device.shell("am", "force-stop", HTML_PACKAGE))
-        launch = device.shell("am", "start", "-n", HOST + "/org.autojs.autojs.external.open.RunIntentActivity",
+        launch = device.shell("am", "start", "-n", HOST + "/com.taobao.idlefish.y.external.open.RunIntentActivity",
                               "-f", "0x10008000", "--es", "script", script)
         write_json(args.output / "launch.json", launch)
         checked(launch)
@@ -296,7 +296,7 @@ def main():
                     targets = json.load(response)
                 candidates = [t for t in targets if t.get("type") == "page" and (
                     case_id in t.get("url", "") if args.route == "ui" else
-                    "offline-docs.autojs6.local/" in t.get("url", "") if args.route == "docs" else
+                    "offline-docs.idlefish6.local/" in t.get("url", "") if args.route == "docs" else
                     t.get("url", "").startswith("https://appassets.androidplatform.net/html-document/"))]
                 if len(candidates) == 1:
                     target_url = candidates[0]["webSocketDebuggerUrl"]
@@ -306,7 +306,7 @@ def main():
                         client = DevTools(target_url)
                         selected_url = target_url
                     dom = client.evaluate(DOM_EXPRESSION)
-                    if dom.get("ready") == "complete" and (dom.get("caseId") == case_id if args.route != "docs" else "AutoJs6" in dom.get("text", "")):
+                    if dom.get("ready") == "complete" and (dom.get("caseId") == case_id if args.route != "docs" else "Idlefish6" in dom.get("text", "")):
                         break
             except (OSError, ValueError) as error:
                 result["lastDevToolsConnectionError"] = str(error)

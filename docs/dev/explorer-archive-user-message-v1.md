@@ -2,7 +2,7 @@
 
 ## Purpose
 
-An archive plugin may attach one plain-language sentence for the user to an archive failure. AutoJs6
+An archive plugin may attach one plain-language sentence for the user to an archive failure. Idlefish6
 shows that sentence instead of its own text for the failure reason, so a plugin that knows more than
 the host's generic error codes (the archive is damaged, the compression method is unsupported, the
 storage is full, a file with the new name already exists, ...) can say so in the user's language.
@@ -10,7 +10,7 @@ storage is full, a file with the new name already exists, ...) can say so in the
 The English diagnostic in `errorMessage` is unchanged: hosts write it to the log and never show it.
 The sentence is optional. A plugin that sends nothing keeps the host's reason-based text.
 
-Introduced for 3-Tally Sheet Q288 (c) in AutoJs6 6.8.1. The official 3-Stack Archive plugin sends it
+Introduced for 3-Tally Sheet Q288 (c) in Idlefish6 6.8.1. The official 3-Stack Archive plugin sends it
 from version 3.1.5.
 
 ## The key
@@ -41,7 +41,7 @@ archive plugin, for example, still declares protocol v21. The mixed-version case
 - One or two short sentences for the user: what went wrong and, when there is one, what to do.
 - In the host's current interface language, not the system language and not the plugin's own
   language setting. An official plugin reads it from the host settings provider
-  (`content://org.autojs.autojs6.plugin.settings`, method `getSettings`, key `resolvedLanguageTag`).
+  (`content://com.taobao.idlefish.y.plugin.settings`, method `getSettings`, key `resolvedLanguageTag`).
   When the plugin cannot tell the host's language, it sends no sentence.
 - No exception class names, failure codes, paths of internal files or other diagnostics; those
   belong in `errorMessage`.

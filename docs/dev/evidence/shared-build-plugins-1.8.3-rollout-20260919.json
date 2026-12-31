@@ -2,59 +2,59 @@
   "date": "2026-09-19",
   "version": "1.8.3",
   "releaseCommit": "65501e1dbdec0711339d13f6a68f1cd43c179f85",
-  "publicationWorkflow": "https://github.com/SuperMonster003/AutoJs6-Gradle-Platform-Versions/actions/runs/35413646734",
+  "publicationWorkflow": "https://github.com/SuperMonster003/Idlefish6-Gradle-Platform-Versions/actions/runs/35413646734",
   "publicArtifacts": [
     {
-      "url": "https://repo.maven.apache.org/maven2/io/github/supermonster003/autojs6-gradle-platform-versions/1.8.3/autojs6-gradle-platform-versions-1.8.3.pom",
+      "url": "https://repo.maven.apache.org/maven2/io/github/supermonster003/idlefish6-gradle-platform-versions/1.8.3/idlefish6-gradle-platform-versions-1.8.3.pom",
       "status": 200,
       "bytes": 2144,
       "sha256": "584074dc01a6200cb14ffbdf0a6601b992a9ba8fb0cba83bd3a580b7cb104bb9"
     },
     {
-      "url": "https://repo.maven.apache.org/maven2/io/github/supermonster003/autojs6-gradle-platform-versions/1.8.3/autojs6-gradle-platform-versions-1.8.3.jar",
+      "url": "https://repo.maven.apache.org/maven2/io/github/supermonster003/idlefish6-gradle-platform-versions/1.8.3/idlefish6-gradle-platform-versions-1.8.3.jar",
       "status": 200,
       "bytes": 175788,
       "sha256": "d2498690b3e163ffae1f7aebc31d4749935d75c142b2324f2878ac79fd6e4e71"
     },
     {
-      "url": "https://repo.maven.apache.org/maven2/io/github/supermonster003/autojs6-platform-versions/io.github.supermonster003.autojs6-platform-versions.gradle.plugin/1.8.3/io.github.supermonster003.autojs6-platform-versions.gradle.plugin-1.8.3.pom",
+      "url": "https://repo.maven.apache.org/maven2/io/github/supermonster003/idlefish6-platform-versions/io.github.supermonster003.autojs6-platform-versions.gradle.plugin/1.8.3/io.github.supermonster003.autojs6-platform-versions.gradle.plugin-1.8.3.pom",
       "status": 200,
       "bytes": 2091,
       "sha256": "d10441ec935d5dd8010455eb68f1e26e23e93145de4cf091939837e54f262762"
     },
     {
-      "url": "https://repo.maven.apache.org/maven2/io/github/supermonster003/autojs6-native-alignment/io.github.supermonster003.autojs6-native-alignment.gradle.plugin/1.8.3/io.github.supermonster003.autojs6-native-alignment.gradle.plugin-1.8.3.pom",
+      "url": "https://repo.maven.apache.org/maven2/io/github/supermonster003/idlefish6-native-alignment/io.github.supermonster003.autojs6-native-alignment.gradle.plugin/1.8.3/io.github.supermonster003.autojs6-native-alignment.gradle.plugin-1.8.3.pom",
       "status": 200,
       "bytes": 2089,
       "sha256": "b1eaa04dad1a20cdd7a67e2ab28fc60375f5b3c110bec9e0aabc3055efe0b703"
     },
     {
-      "url": "https://plugins.gradle.org/m2/io/github/supermonster003/autojs6-gradle-platform-versions/1.8.3/autojs6-gradle-platform-versions-1.8.3.pom",
+      "url": "https://plugins.gradle.org/m2/io/github/supermonster003/idlefish6-gradle-platform-versions/1.8.3/idlefish6-gradle-platform-versions-1.8.3.pom",
       "status": 200,
       "bytes": 2144,
       "sha256": "584074dc01a6200cb14ffbdf0a6601b992a9ba8fb0cba83bd3a580b7cb104bb9"
     },
     {
-      "url": "https://plugins.gradle.org/m2/io/github/supermonster003/autojs6-gradle-platform-versions/1.8.3/autojs6-gradle-platform-versions-1.8.3.jar",
+      "url": "https://plugins.gradle.org/m2/io/github/supermonster003/idlefish6-gradle-platform-versions/1.8.3/idlefish6-gradle-platform-versions-1.8.3.jar",
       "status": 200,
       "bytes": 175788,
       "sha256": "d2498690b3e163ffae1f7aebc31d4749935d75c142b2324f2878ac79fd6e4e71"
     },
     {
-      "url": "https://plugins.gradle.org/m2/io/github/supermonster003/autojs6-platform-versions/io.github.supermonster003.autojs6-platform-versions.gradle.plugin/1.8.3/io.github.supermonster003.autojs6-platform-versions.gradle.plugin-1.8.3.pom",
+      "url": "https://plugins.gradle.org/m2/io/github/supermonster003/idlefish6-platform-versions/io.github.supermonster003.autojs6-platform-versions.gradle.plugin/1.8.3/io.github.supermonster003.autojs6-platform-versions.gradle.plugin-1.8.3.pom",
       "status": 200,
       "bytes": 742,
       "sha256": "528a437256512668f910e44395e458887895d7a3829878bd0821d158a999efeb"
     },
     {
-      "url": "https://plugins.gradle.org/m2/io/github/supermonster003/autojs6-native-alignment/io.github.supermonster003.autojs6-native-alignment.gradle.plugin/1.8.3/io.github.supermonster003.autojs6-native-alignment.gradle.plugin-1.8.3.pom",
+      "url": "https://plugins.gradle.org/m2/io/github/supermonster003/idlefish6-native-alignment/io.github.supermonster003.autojs6-native-alignment.gradle.plugin/1.8.3/io.github.supermonster003.autojs6-native-alignment.gradle.plugin-1.8.3.pom",
       "status": 200,
       "bytes": 740,
       "sha256": "d0ac2b58c183fe1702567a8982a04a27a10f4339bc8fad235dd327126aad0ce5"
     }
   ],
   "host": {
-    "repository": "AutoJs6",
+    "repository": "Idlefish6",
     "verified": true,
     "sdkWarning": false,
     "firstFullTests": {
@@ -66,9 +66,9 @@
       },
       "failed": [
         [
-          "org.autojs.autojs.core.automator.event.IdleWaiterTest",
+          "com.taobao.idlefish.y.core.automator.event.IdleWaiterTest",
           "aBusyStreamTimesOut",
-          "java.lang.AssertionError\n\tat org.junit.Assert.fail(Assert.java:87)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat org.junit.Assert.assertTrue(Assert.java:53)\n\tat org.autojs.autojs.core.automator.event.IdleWaiterTest.aBusyStreamTimesOut(IdleWaiterTest.kt:96)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)\n\tat org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)\n\tat org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)\n\tat org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)\n\tat org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)\n\tat org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)\n\tat org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)\n\tat org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)\n\tat org.junit.runners.ParentRunner$1.schedule(ParentRunne"
+          "java.lang.AssertionError\n\tat org.junit.Assert.fail(Assert.java:87)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat org.junit.Assert.assertTrue(Assert.java:53)\n\tat com.taobao.idlefish.y.core.automator.event.IdleWaiterTest.aBusyStreamTimesOut(IdleWaiterTest.kt:96)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)\n\tat org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)\n\tat org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)\n\tat org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)\n\tat org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)\n\tat org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)\n\tat org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)\n\tat org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)\n\tat org.junit.runners.ParentRunner$1.schedule(ParentRunne"
         ]
       ]
     },
@@ -84,7 +84,7 @@
   },
   "plugins": [
     {
-      "repository": "AutoJs6-Plugin-Accessibility-Compat",
+      "repository": "Idlefish6-Plugin-Accessibility-Compat",
       "checks": {
         "markdown": 0,
         "python-.python-tests": 0,
@@ -106,7 +106,7 @@
       "observedVersionBuild": 19
     },
     {
-      "repository": "AutoJs6-Plugin-Ace-Editor",
+      "repository": "Idlefish6-Plugin-Ace-Editor",
       "checks": {
         "markdown": 0,
         "python-.python-tests": 0,
@@ -128,7 +128,7 @@
       "observedVersionBuild": 103
     },
     {
-      "repository": "AutoJs6-Plugin-Angus-Mail",
+      "repository": "Idlefish6-Plugin-Angus-Mail",
       "checks": {
         "markdown": 0,
         "gradle": 0
@@ -152,7 +152,7 @@
       "observedVersionBuild": 25
     },
     {
-      "repository": "AutoJs6-Plugin-APK-Builder-Template",
+      "repository": "Idlefish6-Plugin-APK-Builder-Template",
       "checks": {
         "markdown": 0,
         "repository": 0,
@@ -175,7 +175,7 @@
       "observedVersionBuild": 45
     },
     {
-      "repository": "AutoJs6-Plugin-APK-Inspector",
+      "repository": "Idlefish6-Plugin-APK-Inspector",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -198,7 +198,7 @@
       "observedVersionBuild": 40
     },
     {
-      "repository": "AutoJs6-Plugin-Archive-Manager",
+      "repository": "Idlefish6-Plugin-Archive-Manager",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -223,7 +223,7 @@
       "observedVersionBuild": 108
     },
     {
-      "repository": "AutoJs6-Plugin-Bun-Runtime",
+      "repository": "Idlefish6-Plugin-Bun-Runtime",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -246,7 +246,7 @@
       "observedVersionBuild": 115
     },
     {
-      "repository": "AutoJs6-Plugin-DEX-Compiler",
+      "repository": "Idlefish6-Plugin-DEX-Compiler",
       "checks": {
         "markdown": 0,
         "repository": 0,
@@ -269,7 +269,7 @@
       "observedVersionBuild": 46
     },
     {
-      "repository": "AutoJs6-Plugin-File-Inspector",
+      "repository": "Idlefish6-Plugin-File-Inspector",
       "checks": {
         "markdown": 0,
         "python-.python-tests": 0,
@@ -291,7 +291,7 @@
       "observedVersionBuild": 18
     },
     {
-      "repository": "AutoJs6-Plugin-HTML-Previewer",
+      "repository": "Idlefish6-Plugin-HTML-Previewer",
       "checks": {
         "markdown": 0,
         "python-.python-tests": 0,
@@ -313,7 +313,7 @@
       "observedVersionBuild": 24
     },
     {
-      "repository": "AutoJs6-Plugin-Image-Quantization",
+      "repository": "Idlefish6-Plugin-Image-Quantization",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -335,7 +335,7 @@
       "observedVersionBuild": 25
     },
     {
-      "repository": "AutoJs6-Plugin-Image-Tools",
+      "repository": "Idlefish6-Plugin-Image-Tools",
       "checks": {
         "markdown": 0,
         "python-.python-tests": 0,
@@ -357,7 +357,7 @@
       "observedVersionBuild": 15
     },
     {
-      "repository": "AutoJs6-Plugin-Image-Viewer",
+      "repository": "Idlefish6-Plugin-Image-Viewer",
       "checks": {
         "markdown": 0,
         "python-.python-tests": 0,
@@ -379,7 +379,7 @@
       "observedVersionBuild": 14
     },
     {
-      "repository": "AutoJs6-Plugin-ImGui",
+      "repository": "Idlefish6-Plugin-ImGui",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -401,7 +401,7 @@
       "observedVersionBuild": 16
     },
     {
-      "repository": "AutoJs6-Plugin-Java-Runtime",
+      "repository": "Idlefish6-Plugin-Java-Runtime",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -423,7 +423,7 @@
       "observedVersionBuild": 59
     },
     {
-      "repository": "AutoJs6-Plugin-Kotlin-Runtime",
+      "repository": "Idlefish6-Plugin-Kotlin-Runtime",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -445,7 +445,7 @@
       "observedVersionBuild": 29
     },
     {
-      "repository": "AutoJs6-Plugin-Lua-Runtime",
+      "repository": "Idlefish6-Plugin-Lua-Runtime",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -467,7 +467,7 @@
       "observedVersionBuild": 78
     },
     {
-      "repository": "AutoJs6-Plugin-Markdown-Previewer",
+      "repository": "Idlefish6-Plugin-Markdown-Previewer",
       "checks": {
         "markdown": 0,
         "python-.python-tests": 0,
@@ -489,7 +489,7 @@
       "observedVersionBuild": 20
     },
     {
-      "repository": "AutoJs6-Plugin-MCP-Server",
+      "repository": "Idlefish6-Plugin-MCP-Server",
       "checks": {
         "markdown": 0,
         "gradle": 0
@@ -510,7 +510,7 @@
       "observedVersionBuild": 67
     },
     {
-      "repository": "AutoJs6-Plugin-MediaInfo",
+      "repository": "Idlefish6-Plugin-MediaInfo",
       "checks": {
         "markdown": 0,
         "gradle": 0
@@ -531,7 +531,7 @@
       "observedVersionBuild": 52
     },
     {
-      "repository": "AutoJs6-Plugin-MLKit-Barcode",
+      "repository": "Idlefish6-Plugin-MLKit-Barcode",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -553,7 +553,7 @@
       "observedVersionBuild": 18
     },
     {
-      "repository": "AutoJs6-Plugin-MLKit-OCR",
+      "repository": "Idlefish6-Plugin-MLKit-OCR",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -575,7 +575,7 @@
       "observedVersionBuild": 17
     },
     {
-      "repository": "AutoJs6-Plugin-NodeJs-Runtime",
+      "repository": "Idlefish6-Plugin-NodeJs-Runtime",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -597,7 +597,7 @@
       "observedVersionBuild": 220
     },
     {
-      "repository": "AutoJs6-Plugin-Offline-Docs",
+      "repository": "Idlefish6-Plugin-Offline-Docs",
       "checks": {
         "markdown": 0,
         "python-.python-tests": 0,
@@ -619,7 +619,7 @@
       "observedVersionBuild": 45
     },
     {
-      "repository": "AutoJs6-Plugin-OpenCC",
+      "repository": "Idlefish6-Plugin-OpenCC",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -641,7 +641,7 @@
       "observedVersionBuild": 104
     },
     {
-      "repository": "AutoJs6-Plugin-OpenCV",
+      "repository": "Idlefish6-Plugin-OpenCV",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -663,7 +663,7 @@
       "observedVersionBuild": 23
     },
     {
-      "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv3",
+      "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv3",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -685,7 +685,7 @@
       "observedVersionBuild": 23
     },
     {
-      "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv4",
+      "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv4",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -707,7 +707,7 @@
       "observedVersionBuild": 23
     },
     {
-      "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv5",
+      "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv5",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -729,7 +729,7 @@
       "observedVersionBuild": 25
     },
     {
-      "repository": "AutoJs6-Plugin-Paddle-OCR-PP-OCRv6",
+      "repository": "Idlefish6-Plugin-Paddle-OCR-PP-OCRv6",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -751,7 +751,7 @@
       "observedVersionBuild": 27
     },
     {
-      "repository": "AutoJs6-Plugin-Pinyin",
+      "repository": "Idlefish6-Plugin-Pinyin",
       "checks": {
         "markdown": 0,
         "repository": 0,
@@ -774,7 +774,7 @@
       "observedVersionBuild": 19
     },
     {
-      "repository": "AutoJs6-Plugin-Pinyin4j",
+      "repository": "Idlefish6-Plugin-Pinyin4j",
       "checks": {
         "markdown": 0,
         "repository": 0,
@@ -797,7 +797,7 @@
       "observedVersionBuild": 26
     },
     {
-      "repository": "AutoJs6-Plugin-Python-Runtime",
+      "repository": "Idlefish6-Plugin-Python-Runtime",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -819,7 +819,7 @@
       "observedVersionBuild": 111
     },
     {
-      "repository": "AutoJs6-Plugin-QuickJS-Runtime",
+      "repository": "Idlefish6-Plugin-QuickJS-Runtime",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -841,7 +841,7 @@
       "observedVersionBuild": 15
     },
     {
-      "repository": "AutoJs6-Plugin-R8-Compiler",
+      "repository": "Idlefish6-Plugin-R8-Compiler",
       "checks": {
         "markdown": 0,
         "repository": 0,
@@ -864,7 +864,7 @@
       "observedVersionBuild": 21
     },
     {
-      "repository": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv3",
+      "repository": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv3",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -886,7 +886,7 @@
       "observedVersionBuild": 26
     },
     {
-      "repository": "AutoJs6-Plugin-Rapid-OCR-PP-OCRv6",
+      "repository": "Idlefish6-Plugin-Rapid-OCR-PP-OCRv6",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -908,7 +908,7 @@
       "observedVersionBuild": 28
     },
     {
-      "repository": "AutoJs6-Plugin-Readium-EPUB-Reader",
+      "repository": "Idlefish6-Plugin-Readium-EPUB-Reader",
       "checks": {
         "markdown": 0,
         "python-.python-tests": 0,
@@ -933,7 +933,7 @@
       "observedVersionBuild": 17
     },
     {
-      "repository": "AutoJs6-Plugin-Screen-Color-Picker",
+      "repository": "Idlefish6-Plugin-Screen-Color-Picker",
       "checks": {
         "markdown": 0,
         "python-.python-tests": 0,
@@ -955,7 +955,7 @@
       "observedVersionBuild": 16
     },
     {
-      "repository": "AutoJs6-Plugin-Three-Ember-Player",
+      "repository": "Idlefish6-Plugin-Three-Ember-Player",
       "checks": {
         "markdown": 0,
         "repository": 0,
@@ -978,7 +978,7 @@
       "observedVersionBuild": 28
     },
     {
-      "repository": "AutoJs6-Plugin-Three-Stone-AI",
+      "repository": "Idlefish6-Plugin-Three-Stone-AI",
       "checks": {
         "markdown": 0,
         "repository": 0,
@@ -1001,7 +1001,7 @@
       "observedVersionBuild": 192
     },
     {
-      "repository": "AutoJs6-Plugin-Three-Terra-Player",
+      "repository": "Idlefish6-Plugin-Three-Terra-Player",
       "checks": {
         "markdown": 0,
         "repository": 0,
@@ -1024,7 +1024,7 @@
       "observedVersionBuild": 38
     },
     {
-      "repository": "AutoJs6-Plugin-TypeScript-Engine",
+      "repository": "Idlefish6-Plugin-TypeScript-Engine",
       "checks": {
         "markdown": 0,
         "python-.python": 0,
@@ -1046,7 +1046,7 @@
       "observedVersionBuild": 82
     },
     {
-      "repository": "AutoJs6-Plugin-Yolo-NCNN",
+      "repository": "Idlefish6-Plugin-Yolo-NCNN",
       "checks": {
         "markdown": 0,
         "python-.python": 0,

@@ -1,7 +1,7 @@
 # TypeScript parser contract V1
 
 Status: V1, added 2026-10-13 for the 3-Block Compose designer's TSX projects (plugin roadmap D42).
-The host owns `plugin-api/typescript-parser-api` (package `org.autojs.plugin.typescript.parser`);
+The host owns `plugin-api/typescript-parser-api` (package `com.taobao.idlefish.y.plugin.typescript.parser`);
 the TypeScript Engine plugin provides the service and the 3-Block Compose plugin is the first client.
 The host application itself neither binds nor packages this module.
 
@@ -25,8 +25,8 @@ interface ITypeScriptParserPlugin {
 }
 ```
 
-- The service is bound with action `org.autojs.plugin.typescript.PARSER` and must be protected by
-  `org.autojs.permission.PLUGIN`. A provider advertises it in its PluginInfo capabilities:
+- The service is bound with action `com.taobao.idlefish.y.plugin.typescript.PARSER` and must be protected by
+  `com.taobao.idlefish.y.permission.PLUGIN`. A provider advertises it in its PluginInfo capabilities:
   `typescriptParserContractVersion` (int), `typescriptParserServiceAction` (string) and
   `typescriptParserTreeSchemaRevision` (int), so clients can decide before binding.
 - `TypeScriptParserContract.HASH` is the SHA-256 of `HASH_INPUT`, which lists the transactions in order.
@@ -57,7 +57,7 @@ Result keys: `outcome` (`parsed`, `failed` or `timed_out`), and for `parsed` als
 `errorMessage` (at most 4096 chars). A source with syntax errors is still `parsed`: the errors are in the
 tree's `diagnostics`, and the tree contains TypeScript's recovery nodes.
 
-Error codes (`ERR_AUTOJS6_TYPESCRIPT_PARSER_*`): `INVALID_REQUEST`, `CONTRACT_MISMATCH`, `BUSY` (more than
+Error codes (`ERR_IDLEFISH6_TYPESCRIPT_PARSER_*`): `INVALID_REQUEST`, `CONTRACT_MISMATCH`, `BUSY` (more than
 `maxConcurrentParses` = 2 parses at once), `TIMEOUT`, `UNAVAILABLE`, `TREE_LIMIT` (more than 250000 nodes,
 32 MiB of JSON or 1000 diagnostics) and `OUTPUT_TRANSPORT`.
 

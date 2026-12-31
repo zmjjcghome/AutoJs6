@@ -4,7 +4,7 @@ prompt = no
 
 [subject]
 CN = trusted.sdk37.test
-O = AutoJs6 test fixture only
+O = Idlefish6 test fixture only
 
 [server]
 basicConstraints = critical,CA:FALSE

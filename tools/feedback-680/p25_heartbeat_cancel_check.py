@@ -5,7 +5,7 @@ Usage:
       [--sign-delay 120] [--cancel-rounds 2] [--cancel-after 8] [--scheme "V1 + V2"] [--libs OpenCV]
       [--abis arm64-v8a] [--cleanup]
 
-Needs a debug build of the APK Builder template with the P25 hooks: `debug.autojs6.apkbuilder.sign_delay_ms` makes the
+Needs a debug build of the APK Builder template with the P25 hooks: `debug.idlefish6.apkbuilder.sign_delay_ms` makes the
 signing step wait before apksig runs (release builds ignore it), so the signing takes longer than the host's 90 s
 stall notice. The script sets the property, opens the build page through RunIntentActivity and presses "Build"
 (BuildActivity.buildApk), then reads the progress dialog every 200 ms in the host process: its title, its content
@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import p25_sign_timing as base  # noqa: E402
 
 HOST, PLUGIN, TAG = base.HOST, base.PLUGIN, 'F680P25HB'
-DELAY_PROPERTY = 'debug.autojs6.apkbuilder.sign_delay_ms'
+DELAY_PROPERTY = 'debug.idlefish6.apkbuilder.sign_delay_ms'
 STALL_NOTICE_SECONDS = 90
 
 CHECK_JS = r'''

@@ -13,7 +13,7 @@ back_pressed listener of ui.emitter and in a click listener of its own full-scre
 and taps the middle of the screen, no dialog is involved; "suspend" (P3.2, appendix C Q23 in UI mode) suspends again
 after each kind of resume and dismisses its own dialog, no tap is needed; "ui" shows dialogs.confirm and waits for a tap
 on the phone (up to --ui-wait seconds); "images" runs images.loadAsync (ResultAdapter.promise); "automator" runs
-automator.captureScreen (ResultAdapter.wait), skipped when the AutoJs6 accessibility service is off. Only the marked
+automator.captureScreen (ResultAdapter.wait), skipped when the Idlefish6 accessibility service is off. Only the marked
 console lines are printed.
 
 Scripts start through RunIntentActivity; results are read from the GlobalConsole lines of logcat written since the
@@ -30,8 +30,8 @@ import time
 
 HERE = pathlib.Path(__file__).resolve().parent
 BENCH = HERE / "bench"
-PACKAGE = "org.autojs.autojs6"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
+PACKAGE = "com.taobao.idlefish.y"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
 DEVICE_DIR = "/sdcard/Download/aj6-augment-bench/p25"
 
 
@@ -131,12 +131,12 @@ def smoke(args, name):
         remote = f"{DEVICE_DIR}/{name}.js"
         push(args.serial, root / f"{name}.js", remote)
     if name == "automator" and not accessibility_on(args.serial):
-        print("automator: skipped, the AutoJs6 accessibility service is off")
+        print("automator: skipped, the Idlefish6 accessibility service is off")
         return False
     mark = {"coroutine": "AJ6P25C", "listener": "AJ6P25L", "suspend": "AJ6P32S", "ui": "AJ6P25U", "images": "AJ6P25I",
             "automator": "AJ6P25A"}[name]
     wait = args.ui_wait if name == "ui" else args.wait
-    notice = "ui: tap OK or CANCEL on the AutoJs6 dialog on the phone" if name == "ui" else None
+    notice = "ui: tap OK or CANCEL on the Idlefish6 dialog on the phone" if name == "ui" else None
     steps = ()
     if name == "listener":
         steps = (("registered", lambda: adb(args.serial, "shell", "input", "keyevent", "KEYCODE_BACK")),

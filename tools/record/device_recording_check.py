@@ -36,16 +36,16 @@ import subprocess
 import sys
 import time
 
-PACKAGE = "org.autojs.autojs6"
+PACKAGE = "com.taobao.idlefish.y"
 RUNNER = PACKAGE + ".test/androidx.test.runner.AndroidJUnitRunner"
-NODE_PACKAGE = "io.github.supermonster003.autojs6.plugin.nodejs"
+NODE_PACKAGE = "io.github.supermonster003.idlefish6.plugin.nodejs"
 PERMISSION = "android.permission.RECORD_AUDIO"
 PROJECTION_APPOP = "PROJECT_MEDIA"
 FILES_DIR = "/sdcard/Android/data/" + PACKAGE + "/files"
 KERNEL_EVIDENCE = "record-kernel-stereo.json"
-NODE_CLASS = "org.autojs.autojs.engine.NodeScreenRecordingDeviceTest"
-DENIED_CLASS = "org.autojs.autojs.engine.NodeScreenRecordingPermissionDeviceTest"
-KERNEL_CLASS = "org.autojs.autojs.core.record.RecordingKernelDeviceTest"
+NODE_CLASS = "com.taobao.idlefish.y.engine.NodeScreenRecordingDeviceTest"
+DENIED_CLASS = "com.taobao.idlefish.y.engine.NodeScreenRecordingPermissionDeviceTest"
+KERNEL_CLASS = "com.taobao.idlefish.y.core.record.RecordingKernelDeviceTest"
 CONSENTS = {NODE_CLASS: 5, DENIED_CLASS: 1, KERNEL_CLASS: 1}
 
 

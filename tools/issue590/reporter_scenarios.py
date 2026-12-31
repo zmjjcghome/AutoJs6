@@ -42,11 +42,11 @@ import sys
 import tempfile
 import time
 
-PACKAGE = "org.autojs.autojs6"
-SERVICE = PACKAGE + "/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+PACKAGE = "com.taobao.idlefish.y"
+SERVICE = PACKAGE + "/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher"
 TEST_PACKAGE = PACKAGE + ".test"
-FIXTURE_ACTIVITY = TEST_PACKAGE + "/org.autojs.autojs.engine.BunAutomationFixtureActivity"
-RUN_ACTIVITY = PACKAGE + "/org.autojs.autojs.external.open.RunIntentActivity"
+FIXTURE_ACTIVITY = TEST_PACKAGE + "/com.taobao.idlefish.y.engine.BunAutomationFixtureActivity"
+RUN_ACTIVITY = PACKAGE + "/com.taobao.idlefish.y.external.open.RunIntentActivity"
 REMOTE_DIR = "/sdcard/Download/issue590"
 RECEIPT_DIR = f"/sdcard/Android/data/{PACKAGE}/files"
 RECLAIM_WORDS = ("未被回收", "not reclaimed")
@@ -127,7 +127,7 @@ def hid_commands(presses: int, interval_ms: int = 1200) -> str:
     def line(**fields) -> str:
         return json.dumps({"id": 1, **fields})
 
-    lines = [line(command="register", name="AutoJs6 test keyboard", vid=0x18d1, pid=1, bus="usb", descriptor=HID_KEYBOARD_DESCRIPTOR),
+    lines = [line(command="register", name="Idlefish6 test keyboard", vid=0x18d1, pid=1, bus="usb", descriptor=HID_KEYBOARD_DESCRIPTOR),
              line(command="delay", duration=2000)]
     for _ in range(presses):
         lines += [line(command="report", report=[0, 0, HID_USAGE_COMMA, 0, 0, 0, 0, 0]), line(command="delay", duration=80),
@@ -138,7 +138,7 @@ def hid_commands(presses: int, interval_ms: int = 1200) -> str:
 def service_bound(serial: str) -> bool:
     for line in adb(serial, "shell", "dumpsys", "accessibility").splitlines():
         if line.strip().startswith("Bound services:"):
-            return "label=AutoJs6" in line
+            return "label=Idlefish6" in line
     return False
 
 
@@ -288,7 +288,7 @@ def main() -> int:
     front = bring_to_front(serial)
     print(f"in front: {front}")
     if not enable_accessibility(serial):
-        print("FAIL accessibility service: AutoJs6 did not bind within 25 s")
+        print("FAIL accessibility service: Idlefish6 did not bind within 25 s")
         return 1
     print("accessibility service: bound")
     adb(serial, "shell", "mkdir", "-p", REMOTE_DIR)

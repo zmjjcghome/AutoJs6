@@ -1,5 +1,5 @@
 {
-  "schema": "autojs.dex-compiler.r5-performance/v1",
+  "schema": "idlefish.dex-compiler.r5-performance/v1",
   "campaignId": "3d54691b-8d58-4d25-af8d-229dc14090de",
   "status": "FAIL",
   "benchmarkClassification": "R5_BASELINE",
@@ -74,9 +74,9 @@
   },
   "artifacts": [
     {
-      "label": "AutoJs6 host",
-      "path": "C:\\r5p\\app\\build\\outputs\\apk\\app\\debug\\autojs6-v6.8.0-x86_64.apk",
-      "packageName": "org.autojs.autojs6",
+      "label": "Idlefish6 host",
+      "path": "C:\\r5p\\app\\build\\outputs\\apk\\app\\debug\\idlefish6-v6.8.0-x86_64.apk",
+      "packageName": "com.taobao.idlefish.y",
       "versionCode": 5276,
       "versionName": "6.8.0",
       "sizeBytes": 42440776,
@@ -86,9 +86,9 @@
       "debuggable": false
     },
     {
-      "label": "AutoJs6 androidTest",
+      "label": "Idlefish6 androidTest",
       "path": "C:\\r5p\\app\\build\\outputs\\apk\\androidTest\\app\\debug\\app-app-debug-androidTest.apk",
-      "packageName": "org.autojs.autojs6.test",
+      "packageName": "com.taobao.idlefish.y.test",
       "versionCode": null,
       "versionName": "",
       "sizeBytes": 1711264,
@@ -99,8 +99,8 @@
     },
     {
       "label": "DEX compiler plugin",
-      "path": "D:\\idea-projects\\AutoJs6-Plugin-DEX-Compiler\\app\\build\\outputs\\apk\\release\\autojs6-plugin-dex-compiler-v1.0.0.apk",
-      "packageName": "io.github.supermonster003.autojs6.plugin.dexcompiler",
+      "path": "D:\\idea-projects\\Idlefish6-Plugin-DEX-Compiler\\app\\build\\outputs\\apk\\release\\idlefish6-plugin-dex-compiler-v1.0.0.apk",
+      "packageName": "io.github.supermonster003.idlefish6.plugin.dexcompiler",
       "versionCode": 4,
       "versionName": "1.0.0",
       "sizeBytes": 6638094,
@@ -112,21 +112,21 @@
   ],
   "initialPackageState": [
     {
-      "packageName": "org.autojs.autojs6",
+      "packageName": "com.taobao.idlefish.y",
       "initiallyInstalledForUser0": false,
       "initiallyGlobalKnown": false,
       "apkCount": 0,
       "apkSha256": []
     },
     {
-      "packageName": "org.autojs.autojs6.test",
+      "packageName": "com.taobao.idlefish.y.test",
       "initiallyInstalledForUser0": false,
       "initiallyGlobalKnown": false,
       "apkCount": 0,
       "apkSha256": []
     },
     {
-      "packageName": "io.github.supermonster003.autojs6.plugin.dexcompiler",
+      "packageName": "io.github.supermonster003.idlefish6.plugin.dexcompiler",
       "initiallyInstalledForUser0": false,
       "initiallyGlobalKnown": false,
       "apkCount": 0,
@@ -668,7 +668,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -745,7 +745,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -822,7 +822,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -899,7 +899,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -976,7 +976,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1053,7 +1053,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1130,7 +1130,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1207,7 +1207,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1284,7 +1284,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1361,7 +1361,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1438,7 +1438,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1515,7 +1515,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1592,7 +1592,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1669,7 +1669,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1746,7 +1746,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1823,7 +1823,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1900,7 +1900,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -1977,7 +1977,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2054,7 +2054,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2131,7 +2131,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2208,7 +2208,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2285,7 +2285,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2362,7 +2362,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2439,7 +2439,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2516,7 +2516,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2593,7 +2593,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2670,7 +2670,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2747,7 +2747,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2824,7 +2824,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2901,7 +2901,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -2978,7 +2978,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3055,7 +3055,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3132,7 +3132,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3209,7 +3209,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3286,7 +3286,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3363,7 +3363,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3440,7 +3440,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3517,7 +3517,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3594,7 +3594,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3671,7 +3671,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3748,7 +3748,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3825,7 +3825,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3902,7 +3902,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -3979,7 +3979,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4056,7 +4056,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4133,7 +4133,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4210,7 +4210,7 @@
           "loaderCacheBytes": 1656
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4287,7 +4287,7 @@
           "loaderCacheBytes": 948
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4364,7 +4364,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4441,7 +4441,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4518,7 +4518,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4595,7 +4595,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4672,7 +4672,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4749,7 +4749,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4826,7 +4826,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4903,7 +4903,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -4980,7 +4980,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5057,7 +5057,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5134,7 +5134,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5211,7 +5211,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5288,7 +5288,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5365,7 +5365,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5442,7 +5442,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5519,7 +5519,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5596,7 +5596,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5673,7 +5673,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5750,7 +5750,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5827,7 +5827,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5904,7 +5904,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -5981,7 +5981,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6058,7 +6058,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6135,7 +6135,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6212,7 +6212,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6289,7 +6289,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6366,7 +6366,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6443,7 +6443,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6520,7 +6520,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6597,7 +6597,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6674,7 +6674,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6751,7 +6751,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6828,7 +6828,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6905,7 +6905,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -6982,7 +6982,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7059,7 +7059,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7136,7 +7136,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7213,7 +7213,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7290,7 +7290,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7367,7 +7367,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7444,7 +7444,7 @@
           "loaderCacheBytes": 30272
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -7521,7 +7521,7 @@
           "loaderCacheBytes": 60304
         },
         "host": {
-          "packageName": "org.autojs.autojs6",
+          "packageName": "com.taobao.idlefish.y",
           "versionName": "6.8.0",
           "versionCode": 5276
         },
@@ -8008,7 +8008,7 @@
     "statisticalInferenceClaimed": false,
     "note": "This report records repeated descriptive measurements; promotion thresholds are evaluated separately."
   },
-  "error": "timed sample java8-128x8 BUILTIN CACHE_HIT #9 did not complete exactly one passing test (exit=0)\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.plugin.dex.DexCompilerR5PerformanceAndroidTest\r\nINSTRUMENTATION_STATUS: current=1\r\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\r\nINSTRUMENTATION_STATUS: numtests=1\r\nINSTRUMENTATION_STATUS: stream=\r\norg.autojs.autojs.core.plugin.dex.DexCompilerR5PerformanceAndroidTest:\r\nINSTRUMENTATION_STATUS: test=measureSingleProcessColdSample\r\nINSTRUMENTATION_STATUS_CODE: 1\r\nINSTRUMENTATION_STATUS: class=org.autojs.autojs.core.plugin.dex.DexCompilerR5PerformanceAndroidTest\r\nINSTRUMENTATION_STATUS: current=1\r\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\r\nINSTRUMENTATION_STATUS: numtests=1\r\nINSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Built-in cache-hit artifact size changed expected:<30152> but was:<30176>\r\n\tat org.junit.Assert.fail(Assert.java:88)\r\n\tat org.junit.Assert.failNotEquals(Assert.java:834)\r\n\tat org.junit.Assert.assertEquals(Assert.java:645)\r\n\tat org.autojs.autojs.core.plugin.dex.DexCompilerR5PerformanceAndroidTest.measureSingleProcessColdSample(DexCompilerR5PerformanceAndroidTest.kt:271)\r\n\r\nINSTRUMENTATION_STATUS: stream=\r\nError in measureSingleProcessColdSample(org.autojs.autojs.core.plugin.dex.DexCompilerR5PerformanceAndroidTest):\r\njava.lang.AssertionError: Built-in cache-hit artifact size changed expected:<30152> but was:<30176>\r\n\tat org.junit.Assert.fail(Assert.java:88)\r\n\tat org.junit.Assert.failNotEquals(Assert.java:834)\r\n\tat org.junit.Assert.assertEquals(Assert.java:645)\r\n\tat org.autojs.autojs.core.plugin.dex.DexCompilerR5PerformanceAndroidTest.measureSingleProcessColdSample(DexCompilerR5PerformanceAndroidTest.kt:271)\r\n\r\nINSTRUMENTATION_STATUS: test=measureSingleProcessColdSample\r\nINSTRUMENTATION_STATUS_CODE: -2\r\nINSTRUMENTATION_RESULT: stream=\r\n\r\nTime: 2.123\r\nThere was 1 failure:\r\n1) measureSingleProcessColdSample(org.autojs.autojs.core.plugin.dex.DexCompilerR5PerformanceAndroidTest)\r\njava.lang.AssertionError: Built-in cache-hit artifact size changed expected:<30152> but was:<30176>\r\n\tat org.junit.Assert.fail(Assert.java:88)\r\n\tat org.junit.Assert.failNotEquals(Assert.java:834)\r\n\tat org.junit.Assert.assertEquals(Assert.java:645)\r\n\tat org.autojs.autojs.core.plugin.dex.DexCompilerR5PerformanceAndroidTest.measureSingleProcessColdSample(DexCompilerR5PerformanceAndroidTest.kt:271)\r\n\tat java.lang.reflect.Method.invoke(Native Method)\r\n\tat org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)\r\n\tat org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)\r\n\tat org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)\r\n\tat org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)\r\n\tat org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)\r\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)\r\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)\r\n\tat org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)\r\n\tat org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)\r\n\tat org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)\r\n\tat org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)\r\n\tat org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)\r\n\tat org.junit.runners.ParentRunner.run(ParentRunner.java:363)\r\n\tat org.junit.runners.Suite.runChild(Suite.java:128)\r\n\tat org.junit.runners.Suite.runChild(Suite.java:27)\r\n\tat org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)\r\n\tat org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)\r\n\tat org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)\r\n\tat org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)\r\n\tat org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)\r\n\tat org.junit.runners.ParentRunner.run(ParentRunner.java:363)\r\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:137)\r\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:115)\r\n\tat androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)\r\n\tat androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)\r\n\tat androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)\r\n\tat android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2361)\r\n\r\nFAILURES!!!\r\nTests run: 1,  Failures: 1\r\n\r\n\r\nINSTRUMENTATION_CODE: -1\r\n",
+  "error": "timed sample java8-128x8 BUILTIN CACHE_HIT #9 did not complete exactly one passing test (exit=0)\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.plugin.dex.DexCompilerR5PerformanceAndroidTest\r\nINSTRUMENTATION_STATUS: current=1\r\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\r\nINSTRUMENTATION_STATUS: numtests=1\r\nINSTRUMENTATION_STATUS: stream=\r\ncom.taobao.idlefish.y.core.plugin.dex.DexCompilerR5PerformanceAndroidTest:\r\nINSTRUMENTATION_STATUS: test=measureSingleProcessColdSample\r\nINSTRUMENTATION_STATUS_CODE: 1\r\nINSTRUMENTATION_STATUS: class=com.taobao.idlefish.y.core.plugin.dex.DexCompilerR5PerformanceAndroidTest\r\nINSTRUMENTATION_STATUS: current=1\r\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\r\nINSTRUMENTATION_STATUS: numtests=1\r\nINSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Built-in cache-hit artifact size changed expected:<30152> but was:<30176>\r\n\tat org.junit.Assert.fail(Assert.java:88)\r\n\tat org.junit.Assert.failNotEquals(Assert.java:834)\r\n\tat org.junit.Assert.assertEquals(Assert.java:645)\r\n\tat com.taobao.idlefish.y.core.plugin.dex.DexCompilerR5PerformanceAndroidTest.measureSingleProcessColdSample(DexCompilerR5PerformanceAndroidTest.kt:271)\r\n\r\nINSTRUMENTATION_STATUS: stream=\r\nError in measureSingleProcessColdSample(com.taobao.idlefish.y.core.plugin.dex.DexCompilerR5PerformanceAndroidTest):\r\njava.lang.AssertionError: Built-in cache-hit artifact size changed expected:<30152> but was:<30176>\r\n\tat org.junit.Assert.fail(Assert.java:88)\r\n\tat org.junit.Assert.failNotEquals(Assert.java:834)\r\n\tat org.junit.Assert.assertEquals(Assert.java:645)\r\n\tat com.taobao.idlefish.y.core.plugin.dex.DexCompilerR5PerformanceAndroidTest.measureSingleProcessColdSample(DexCompilerR5PerformanceAndroidTest.kt:271)\r\n\r\nINSTRUMENTATION_STATUS: test=measureSingleProcessColdSample\r\nINSTRUMENTATION_STATUS_CODE: -2\r\nINSTRUMENTATION_RESULT: stream=\r\n\r\nTime: 2.123\r\nThere was 1 failure:\r\n1) measureSingleProcessColdSample(com.taobao.idlefish.y.core.plugin.dex.DexCompilerR5PerformanceAndroidTest)\r\njava.lang.AssertionError: Built-in cache-hit artifact size changed expected:<30152> but was:<30176>\r\n\tat org.junit.Assert.fail(Assert.java:88)\r\n\tat org.junit.Assert.failNotEquals(Assert.java:834)\r\n\tat org.junit.Assert.assertEquals(Assert.java:645)\r\n\tat com.taobao.idlefish.y.core.plugin.dex.DexCompilerR5PerformanceAndroidTest.measureSingleProcessColdSample(DexCompilerR5PerformanceAndroidTest.kt:271)\r\n\tat java.lang.reflect.Method.invoke(Native Method)\r\n\tat org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)\r\n\tat org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)\r\n\tat org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)\r\n\tat org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)\r\n\tat org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)\r\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)\r\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)\r\n\tat org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)\r\n\tat org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)\r\n\tat org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)\r\n\tat org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)\r\n\tat org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)\r\n\tat org.junit.runners.ParentRunner.run(ParentRunner.java:363)\r\n\tat org.junit.runners.Suite.runChild(Suite.java:128)\r\n\tat org.junit.runners.Suite.runChild(Suite.java:27)\r\n\tat org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)\r\n\tat org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)\r\n\tat org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)\r\n\tat org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)\r\n\tat org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)\r\n\tat org.junit.runners.ParentRunner.run(ParentRunner.java:363)\r\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:137)\r\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:115)\r\n\tat androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)\r\n\tat androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)\r\n\tat androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)\r\n\tat android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2361)\r\n\r\nFAILURES!!!\r\nTests run: 1,  Failures: 1\r\n\r\n\r\nINSTRUMENTATION_CODE: -1\r\n",
   "cleanupErrors": [],
   "restorationErrors": []
 }

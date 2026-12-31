@@ -6,24 +6,24 @@ the request reached the host, which system lines mention a blocked start, the wo
 --status the host then runs ai.agent.status() through RunIntentActivity and reports state / errorCode / reason.
 The plugin-* scenarios check the other direction: the host keeps running, the plugin is killed (plugin-killed) or
 force-stopped (plugin-stopped), and a host script connects on demand through ai.agent.presets(), in the foreground or
-after the host was sent to the background (plugin-stopped-bg). Every workbench scenario also reports whether AutoJs6
+after the host was sent to the background (plugin-stopped-bg). Every workbench scenario also reports whether Idlefish6
 came to the foreground (jump) while the workbench connected on its own, which it never should.
 The tap-* scenarios check P3.6 (Stove 1.4.1): the workbench opens with the host killed, so its own request does not reach
-the host, then the check taps the workbench's own "Connect to AutoJs6" button (only while the workbench is the top
-activity and the button is enabled). tap-killed expects AutoJs6 to come to the foreground and finish connecting;
+the host, then the check taps the workbench's own "Connect to Idlefish6" button (only while the workbench is the top
+activity and the button is enabled). tap-killed expects Idlefish6 to come to the foreground and finish connecting;
 tap-running first starts the host process behind the workbench (the transparent RunIntentActivity without a script) and
 expects the tap to connect without a jump. No other control is tapped: dialogs and plugin center switches are left to
-the person at the device, and the tap-* scenarios stop with a NOTE when AutoJs6 shows anything but its main activity.
+the person at the device, and the tap-* scenarios stop with a NOTE when Idlefish6 shows anything but its main activity.
 
 zh-CN: feedback-680 P3 的设备检查 (3-Stove Agent "15 秒内未建立连接", F4). 每个场景先把宿主进程置于一种状态 (后台运行, 已被杀,
 已强行停止), 再打开 3-Stove Agent 的任务台 (启动时发出连接请求), --wait 秒后报告请求是否到达宿主, 系统日志中与启动被拦截有关的行,
 任务台横幅与连接结果. 加 --status 时宿主随后经 RunIntentActivity 运行 ai.agent.status(), 报告 state / errorCode / reason.
 plugin-* 场景检查反方向: 宿主保持运行, 插件被杀 (plugin-killed) 或被强行停止 (plugin-stopped), 宿主脚本经 ai.agent.presets()
-按需连接, 宿主在前台或先进入后台 (plugin-stopped-bg). 任务台场景还报告自动连接期间 AutoJs6 是否被切到前台 (jump), 应当从不发生.
-tap-* 场景检查 P3.6 (Stove 1.4.1): 宿主被杀后打开任务台, 自动连接的请求到不了宿主, 随后点任务台自己的 "连接 AutoJs6" 按钮
-(只在任务台是最上层 Activity 且按钮可用时). tap-killed 期望 AutoJs6 被切到前台并完成连接; tap-running 先在任务台后面启动宿主进程
+按需连接, 宿主在前台或先进入后台 (plugin-stopped-bg). 任务台场景还报告自动连接期间 Idlefish6 是否被切到前台 (jump), 应当从不发生.
+tap-* 场景检查 P3.6 (Stove 1.4.1): 宿主被杀后打开任务台, 自动连接的请求到不了宿主, 随后点任务台自己的 "连接 Idlefish6" 按钮
+(只在任务台是最上层 Activity 且按钮可用时). tap-killed 期望 Idlefish6 被切到前台并完成连接; tap-running 先在任务台后面启动宿主进程
 (不带脚本的透明 RunIntentActivity), 期望点按后连上且不跳转. 不点其他控件: 对话框与插件中心开关由设备旁的人操作,
-AutoJs6 显示的不是主界面时 tap-* 场景以 NOTE 停下.
+Idlefish6 显示的不是主界面时 tap-* 场景以 NOTE 停下.
 
 Usage: py -3 tools/feedback-680/device_stove_attach_check.py -s <serial>
            [--scenario running killed stopped asis plugin-killed plugin-stopped plugin-stopped-bg tap-killed tap-running]
@@ -37,13 +37,13 @@ import subprocess
 import sys
 import time
 
-HOST = "org.autojs.autojs6"
-STOVE = "io.github.supermonster003.autojs6.plugin.three.stove.agent"
+HOST = "com.taobao.idlefish.y"
+STOVE = "io.github.supermonster003.idlefish6.plugin.three.stove.agent"
 STOVE_LAUNCHER = STOVE + "/.ui.LauncherActivity"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
 BANNER_ID = STOVE + ":id/launcher_host_status"
 CONNECT_ID = STOVE + ":id/launcher_connect"
-HOST_MAIN = "org.autojs.autojs.ui.main.MainActivity"
+HOST_MAIN = "com.taobao.idlefish.y.ui.main.MainActivity"
 DEVICE_DIR = "/sdcard/Download/aj6-f680-p3"
 UI_DUMP = "/data/local/tmp/aj6-f680-p3-ui.xml"
 MARK = "F680P3"
@@ -240,10 +240,10 @@ def tap_scenario(serial, scenario, wait):
     jump, activity = watch_foreground(serial, 10, until_host=scenario == "tap-killed")
     if scenario == "tap-killed":
         if jump is None:
-            print("FAIL %s AutoJs6 did not come to the foreground within 10 s" % scenario)
+            print("FAIL %s Idlefish6 did not come to the foreground within 10 s" % scenario)
             return
         if activity != HOST_MAIN:
-            print("NOTE %s AutoJs6 shows %s, left to the person at the device" % (scenario, activity))
+            print("NOTE %s Idlefish6 shows %s, left to the person at the device" % (scenario, activity))
             return
         time.sleep(4)
         host_lines, started, _ = log_summary(serial)

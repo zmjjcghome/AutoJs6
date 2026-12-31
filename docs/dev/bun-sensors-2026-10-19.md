@@ -6,7 +6,7 @@ Date: 2026-10-19. Scope: the existing Node sensor contract in Bun, main threads 
 
 - Shared sensors factory: getAvailableSensors, once, subscribe, policy and immutable event snapshots. The three types remain accelerometer, gyroscope and light.
 - Bun host.sensors uses the independent default-off sensors.control grant, also declared explicitly in packaged bun.hostCapabilities. Five native routes are covered by the capability catalog. Invalid local inputs and sample timeouts use Bun INVALID_REQUEST/TIMEOUT errors.
-- Node bare and autojs6:sensors imports work in main threads, CommonJS, ESM and nested Workers. Main threads preserve negotiated pushed events. Workers and Bun use bounded queue polling.
+- Node bare and idlefish6:sensors imports work in main threads, CommonJS, ESM and nested Workers. Main threads preserve negotiated pushed events. Workers and Bun use bounded queue polling.
 - once uses a temporary subscription and releases it on sample, timeout or abort. The subscription signal remains active after registration. Repeated close, close while registration is pending, polling failures and Worker termination release their listeners. Late Worker registration replies and abandoned Bun registration results are cleaned up.
 - Host sensor registration and destruction are serialized so queued registration cannot resurrect listeners after execution destruction. Sensor unsubscribe checks its own subscription map and cannot close an image or another resource kind.
 - Documentation, Node/Bun source declarations, shared declarations, Ace assets and default popup checks are synchronized. Release notes and settings are localized; offline source provenance is pinned.
@@ -58,7 +58,7 @@ The additional full Augmentable coverage scan queried 1527 paths across 1356 exp
 
 Host 6.8.0 / Android build 5581; Node Runtime 1.17.0 / build 265; Bun Runtime 0.6.0 / build 265; declarations 4.64.0; Ace 2.26.0 / build 301; Offline Docs 6.8.21 / build 175; APK Builder 1.2.11 / build 86. Documentation revision 142.
 
-Runtime Kit: `autojs6-runtime-v6.8.0+5581-d2d4b8044de84c884f83f381dd07561c99a8e280-arm64-v8a`. Source basis is host commit d2d4b8044de84c884f83f381dd07561c99a8e280 plus this delivery's working changes; this basis is not claimed as the final content commit. APK hashes, installation receipts and DEX hashes identify the tested candidates. Node's bridge was rebuilt; Node/V8 versions and Bun's native runtime payload/support matrix were unchanged. Documentation source `7840c32f9e353002de9b54e6a52082e51f14a3a3` is pinned in both Offline Docs provenance files. All changes are local; nothing was pushed, released or uploaded to a plugin catalog.
+Runtime Kit: `idlefish6-runtime-v6.8.0+5581-d2d4b8044de84c884f83f381dd07561c99a8e280-arm64-v8a`. Source basis is host commit d2d4b8044de84c884f83f381dd07561c99a8e280 plus this delivery's working changes; this basis is not claimed as the final content commit. APK hashes, installation receipts and DEX hashes identify the tested candidates. Node's bridge was rebuilt; Node/V8 versions and Bun's native runtime payload/support matrix were unchanged. Documentation source `7840c32f9e353002de9b54e6a52082e51f14a3a3` is pinned in both Offline Docs provenance files. All changes are local; nothing was pushed, released or uploaded to a plugin catalog.
 
 ## Reproduction and retained evidence
 

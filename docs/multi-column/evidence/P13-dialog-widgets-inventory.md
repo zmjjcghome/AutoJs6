@@ -97,7 +97,7 @@ Controls with a color:
 
 - A/app/tool/JsonSocketClientTool.kt:229 input (theme, host)
 - A/app/tool/JsonSocketClientTool.kt:656 prompt (theme, host)
-- A/core/plugin/autojs4/AutoJs4Comparison.kt:87 circular (theme, host)
+- A/core/plugin/idlefish4/Idlefish4Comparison.kt:87 circular (theme, host)
 - A/core/plugin/center/PluginAboutActivity.kt:216 prompt (theme, host)
 - A/core/plugin/center/PluginInstallActions.kt:23 input (theme, host)
 - A/core/plugin/center/PluginSettingsFragment.kt:887 prompt (theme, host)

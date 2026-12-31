@@ -52,26 +52,26 @@ import re
 import subprocess
 import sys
 
-HOST = "org.autojs.autojs6"
+HOST = "com.taobao.idlefish.y"
 TEST = f"{HOST}.test"
-PLUGIN = "io.github.supermonster003.autojs6.plugin.threestoneai"
-FAKE = "org.autojs.plugin.ai.provider.fake"
+PLUGIN = "io.github.supermonster003.idlefish6.plugin.threestoneai"
+FAKE = "com.taobao.idlefish.y.plugin.ai.provider.fake"
 RUNNER = f"{TEST}/androidx.test.runner.AndroidJUnitRunner"
-TEST_PACKAGE = "org.autojs.autojs.core.plugin.ai"
+TEST_PACKAGE = "com.taobao.idlefish.y.core.plugin.ai"
 TEST_CLASS = f"{TEST_PACKAGE}.AiProviderTargetListingAndroidConformanceTest"
 HANDSHAKE_CLASS = f"{TEST_PACKAGE}.AiProviderAndroidConformanceTest"
 SESSION_CLASS = f"{TEST_PACKAGE}.AiProviderSessionAndroidConformanceTest"
 LISTING_METHOD = "exactRealPluginListsExternallyProvisionedThreeModelCatalogAcrossStablePages"
 DEFAULT_METHOD = "exactRealPluginDefaultTargetPersistsAcrossManagerProcessRestartAndOnlyMovesBinderDefault"
 FAKE_METHOD = "exactComponentTargetListingRevalidatesAndCollectsAllFakeModels"
-LISTING_ARG = "autojs.aiProvider.realTargetListing.conformance"
-DEFAULT_ARG = "autojs.aiProvider.realDefaultTarget.conformance"
-FAKE_ARG = "autojs.aiProvider.targetListing.conformance.enabled"
+LISTING_ARG = "idlefish.aiProvider.realTargetListing.conformance"
+DEFAULT_ARG = "idlefish.aiProvider.realDefaultTarget.conformance"
+FAKE_ARG = "idlefish.aiProvider.targetListing.conformance.enabled"
 # Fake-provider runs: label, class, single method (None runs the whole class), opt-in argument.
 # zh-CN: 假提供者运行: 标签, 类, 单个方法 (None 表示整个类), 开关参数.
 FAKE_RUNS = (
-    ("handshake", HANDSHAKE_CLASS, None, "autojs.aiProvider.conformance.enabled"),
-    ("session", SESSION_CLASS, None, "autojs.aiProvider.session.conformance.enabled"),
+    ("handshake", HANDSHAKE_CLASS, None, "idlefish.aiProvider.conformance.enabled"),
+    ("session", SESSION_CLASS, None, "idlefish.aiProvider.session.conformance.enabled"),
     ("listing", TEST_CLASS, FAKE_METHOD, FAKE_ARG),
 )
 INSTRUMENTATION_CODES = {0: "passed", -1: "error", -2: "failed", -3: "ignored", -4: "assumption-skipped"}

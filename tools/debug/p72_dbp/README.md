@@ -8,9 +8,9 @@ APK.
 | File | Role |
 | --- | --- |
 | `src/P72DbpBench.java` | driver: one `PathClassLoader` per label over the dexed Rhino jar and the runner, rounds with the modes rotated, one line per run (`RUN <label> <mode> local=... prop=... elem=... closure=... fib=... r=... watched=...`) |
-| `src/org/autojs/p72dbp/Runner.java` | runs the workloads once in one mode, configured like AutoJs6 (interpreter, ES6, debug info, instruction observer); m0 no debugger, m1 a minimal debugger without data breakpoints, h the same debugger with a watch on every written location |
-| `src/org/autojs/p72dbp/Probe.java` | the minimal debugger (one frame per call on a per-thread stack, one breakpoint table lookup per line, as the probe of 3-Probe P0.2 / P10.1) |
-| `src/org/autojs/p72dbp/Watches.java` | mode h: `DataWatches` on the register local `s` of `loopLocal`, property `x`, element 5 of the array and the closure variable `c` of `loopClosure`; the listeners only count. Loaded by name, so the original jar (without `DataWatches`) never links it |
+| `src/com/taobao/idlefish/y/p72dbp/Runner.java` | runs the workloads once in one mode, configured like Idlefish6 (interpreter, ES6, debug info, instruction observer); m0 no debugger, m1 a minimal debugger without data breakpoints, h the same debugger with a watch on every written location |
+| `src/com/taobao/idlefish/y/p72dbp/Probe.java` | the minimal debugger (one frame per call on a per-thread stack, one breakpoint table lookup per line, as the probe of 3-Probe P0.2 / P10.1) |
+| `src/com/taobao/idlefish/y/p72dbp/Watches.java` | mode h: `DataWatches` on the register local `s` of `loopLocal`, property `x`, element 5 of the array and the closure variable `c` of `loopClosure`; the listeners only count. Loaded by name, so the original jar (without `DataWatches`) never links it |
 | `workload.js` | local (register local), prop (own data property), elem (dense array), closure (variable of an activation), fib |
 
 ## Reading the report

@@ -1,11 +1,11 @@
 plugins {
-    id("org.autojs.build.versions")
-    id("org.autojs.build.jvm-convention")
+    id("com.taobao.idlefish.y.build.versions")
+    id("com.taobao.idlefish.y.build.jvm-convention")
     id("com.android.library")
 }
 
 android {
-    namespace = "org.autojs.plugin.mediastudio.api"
+    namespace = "com.taobao.idlefish.y.plugin.mediastudio.api"
     compileSdk = versions.sdkVersionCompile
 
     defaultConfig {
@@ -34,9 +34,9 @@ android {
     }
 }
 
-extra["mavenArtifactId"] = "autojs6-media-studio-api"
-extra["mavenName"] = "AutoJs6 Media Studio API"
-extra["mavenDescription"] = "Contract of AutoJs6 media studio plugins that process video and audio for the video and audio script modules."
+extra["mavenArtifactId"] = "idlefish6-media-studio-api"
+extra["mavenName"] = "Idlefish6 Media Studio API"
+extra["mavenDescription"] = "Contract of Idlefish6 media studio plugins that process video and audio for the video and audio script modules."
 extra["mavenVersion"] = "1.0.0"
 apply(from = "../maven-central.gradle.kts")
 

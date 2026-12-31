@@ -1,20 +1,20 @@
-"""3-Probe Q240 device check: the heartbeat of AutoJs6 while one large frame needs minutes on a slow network (PeerLiveness,
+"""3-Probe Q240 device check: the heartbeat of Idlefish6 while one large frame needs minutes on a slow network (PeerLiveness,
 protocol.md of the VSCode extension, section 5).
 
 Usage:
   py -3.12 -I tools/debug/dev_connection_slow_frame_check.py SERIAL [--only receive,send,stall-in,stall-out] [--rate KIB]
 
-Needs a debuggable AutoJs6 (run-as), no taps and no Wi-Fi: server mode (port 7347) is started by a host script
+Needs a debuggable Idlefish6 (run-as), no taps and no Wi-Fi: server mode (port 7347) is started by a host script
 (RunIntentActivity) when it is not running yet, and this script is the client, over adb forward. It speaks the protocol
-itself and never gives up the device, so only the heartbeat of AutoJs6 is measured. Default rate: 400 KiB/s.
+itself and never gives up the device, so only the heartbeat of Idlefish6 is measured. Default rate: 400 KiB/s.
 
 Checks:
-  receive    the computer sends a project of 36 MiB in one frame (about 92 s; AutoJs6 gave up after 60 to 80 s): the
+  receive    the computer sends a project of 36 MiB in one frame (about 92 s; Idlefish6 gave up after 60 to 80 s): the
              connection outlives it, the file on the device has the same md5, the device stays visible meanwhile (its
              pings; released clients give up after 25 to 30 s without one), the heartbeat goes on afterwards;
   send       the computer reads a file of 28 MiB with one `fs.read` (37 MiB as base64, about 95 s), slowly: the same;
-  stall-in   the computer stops in the middle of a frame: AutoJs6 gives it up 60 to 80 s after the last byte;
-  stall-out  the computer stops reading in the middle of the answer: AutoJs6 gives it up 40 to 85 s later.
+  stall-in   the computer stops in the middle of a frame: Idlefish6 gives it up 60 to 80 s after the last byte;
+  stall-out  the computer stops reading in the middle of the answer: Idlefish6 gives it up 40 to 85 s later.
 
 About 7 minutes. Prints PASS / FAIL per check with the key numbers only (no device id, no hello fields), puts server mode
 back and deletes its files on the device.
@@ -35,8 +35,8 @@ import time
 import uuid
 import zipfile
 
-PKG = 'org.autojs.autojs6'
-RUN_INTENT = f'{PKG}/org.autojs.autojs.external.open.RunIntentActivity'
+PKG = 'com.taobao.idlefish.y'
+RUN_INTENT = f'{PKG}/com.taobao.idlefish.y.external.open.RunIntentActivity'
 SERVER_PORT = 7347
 HELPER_SCRIPT = 'files/probe-q240-helper.js'
 MARKER = 'AJ6Q240'
@@ -51,8 +51,8 @@ QUIET_SECONDS = 25
 CHECKS = ('receive', 'send', 'stall-in', 'stall-out')
 
 HELPER = """
-// AutoJs.devPluginService is internal (its getter name carries the module suffix), so find it by prefix.
-let host = org.autojs.autojs.AutoJs.getInstance();
+// Idlefish.devPluginService is internal (its getter name carries the module suffix), so find it by prefix.
+let host = com.taobao.idlefish.y.Idlefish.getInstance();
 let getters = host.getClass().getMethods();
 let svc = null;
 for (let i = 0; i < getters.length; i++) {
@@ -232,7 +232,7 @@ class Client:
         if not wait_for(lambda: self.hello is not None, 5):
             return False
         self.send_json({'type': 'hello', 'data': {'extensionVersion': '0.0.0-q240-check', 'protocolVersion': 2, 'features': [],
-                                                  'name': 'AutoJs6 slow frame check', 'platform': 'python'}})
+                                                  'name': 'Idlefish6 slow frame check', 'platform': 'python'}})
         time.sleep(1)
         self.read_rate = self.slow_rate
         return self.closed_at is None
@@ -330,7 +330,7 @@ def device_time(serial):
 
 
 def timed_out(serial, since):
-    """Seconds of silence in the line AutoJs6 logs when it gives a peer up. zh-CN: AutoJs6 判失联时的日志行中的静默秒数."""
+    """Seconds of silence in the line Idlefish6 logs when it gives a peer up. zh-CN: Idlefish6 判失联时的日志行中的静默秒数."""
     match = TIMED_OUT.search(adb(serial, 'logcat', '-d', '-T', since, '-s', 'JsonSocket:W', check=False))
     return int(match.group(1)) / 1000 if match else None
 

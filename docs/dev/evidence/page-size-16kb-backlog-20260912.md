@@ -33,23 +33,23 @@ PageSizeReadinessInspector reads only the ELF header + program-header table (<= 
 
 ## B5: 32 位第三方库对齐 (仅记录)
 
-All misaligned entries are 32-bit (armeabi-v7a / x86): NDK r28.2 libc++_shared.so, ONNX Runtime libonnxruntime4j_jni.so, Paddle-Lite libpaddle_light_api_shared.so / libpaddle_lite_jni.so and the self-built libautojs6_luals.so of Ace Editor. Android 16 KB devices only run 64-bit code, so these rows have no runtime effect; they stay informational until upstreams ship 16 KB 32-bit builds (libautojs6_luals.so could be relinked with -z max-page-size=16384 if ever wanted).
+All misaligned entries are 32-bit (armeabi-v7a / x86): NDK r28.2 libc++_shared.so, ONNX Runtime libonnxruntime4j_jni.so, Paddle-Lite libpaddle_light_api_shared.so / libpaddle_lite_jni.so and the self-built libidlefish6_luals.so of Ace Editor. Android 16 KB devices only run 64-bit code, so these rows have no runtime effect; they stay informational until upstreams ship 16 KB 32-bit builds (libidlefish6_luals.so could be relinked with -z max-page-size=16384 if ever wanted).
 
 `tools/16kb/scan_alignment.py --max-apks 3 (2026-09-12 13:21)`: 64 位不合规 0 项, 32 位不合规 14 项:
 
 | 仓库 | 来源 | ABI | 条目 | 最小 PT_LOAD 对齐 |
 | --- | --- | --- | --- | --- |
-| AutoJs6 | `(repo files)` | armeabi-v7a | `app/src/main/jniLibs/armeabi-v7a/libc++_shared.so` | `0x1000` |
-| AutoJs6 | `(repo files)` | x86 | `app/src/main/jniLibs/x86/libc++_shared.so` | `0x1000` |
-| Ace-Editor | `autojs6-plugin-ace-editor-v1.1.25-universal.apk` | armeabi-v7a | `lib/armeabi-v7a/libautojs6_luals.so` | `0x1000` |
-| Ace-Editor | `(repo files)` | armeabi-v7a | `app/src/main/jniLibs/armeabi-v7a/libautojs6_luals.so` | `0x1000` |
+| Idlefish6 | `(repo files)` | armeabi-v7a | `app/src/main/jniLibs/armeabi-v7a/libc++_shared.so` | `0x1000` |
+| Idlefish6 | `(repo files)` | x86 | `app/src/main/jniLibs/x86/libc++_shared.so` | `0x1000` |
+| Ace-Editor | `idlefish6-plugin-ace-editor-v1.1.25-universal.apk` | armeabi-v7a | `lib/armeabi-v7a/libidlefish6_luals.so` | `0x1000` |
+| Ace-Editor | `(repo files)` | armeabi-v7a | `app/src/main/jniLibs/armeabi-v7a/libidlefish6_luals.so` | `0x1000` |
 | Paddle-OCR-PP-OCRv3 | `(repo files)` | armeabi-v7a | `libs/paddleocr/PaddleLite/cxx/libs/armeabi-v7a/libc++_shared.so` | `0x1000` |
 | Paddle-OCR-PP-OCRv3 | `(repo files)` | armeabi-v7a | `libs/paddleocr/PaddleLite/cxx/libs/armeabi-v7a/libpaddle_light_api_shared.so` | `0x1000` |
 | Paddle-OCR-PP-OCRv3 | `(repo files)` | armeabi-v7a | `libs/paddleocr/PaddleLite/java/libs/armeabi-v7a/libpaddle_lite_jni.so` | `0x1000` |
-| Paddle-OCR-PP-OCRv4 | `autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-universal.apk` | armeabi-v7a | `lib/armeabi-v7a/libc++_shared.so` | `0x1000` |
-| Paddle-OCR-PP-OCRv4 | `autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-universal.apk` | armeabi-v7a | `lib/armeabi-v7a/libonnxruntime4j_jni.so` | `0x1000` |
-| Paddle-OCR-PP-OCRv4 | `autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-en-armeabi-v7a.apk` | armeabi-v7a | `lib/armeabi-v7a/libc++_shared.so` | `0x1000` |
-| Paddle-OCR-PP-OCRv4 | `autojs6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-en-armeabi-v7a.apk` | armeabi-v7a | `lib/armeabi-v7a/libonnxruntime4j_jni.so` | `0x1000` |
+| Paddle-OCR-PP-OCRv4 | `idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-universal.apk` | armeabi-v7a | `lib/armeabi-v7a/libc++_shared.so` | `0x1000` |
+| Paddle-OCR-PP-OCRv4 | `idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-universal.apk` | armeabi-v7a | `lib/armeabi-v7a/libonnxruntime4j_jni.so` | `0x1000` |
+| Paddle-OCR-PP-OCRv4 | `idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-en-armeabi-v7a.apk` | armeabi-v7a | `lib/armeabi-v7a/libc++_shared.so` | `0x1000` |
+| Paddle-OCR-PP-OCRv4 | `idlefish6-plugin-paddle-ocr-pp-ocrv4-v1.0.2-mobile-en-armeabi-v7a.apk` | armeabi-v7a | `lib/armeabi-v7a/libonnxruntime4j_jni.so` | `0x1000` |
 | Paddle-OCR-PP-OCRv4 | `(repo files)` | armeabi-v7a | `libs/ppocrv4-plugin-runtime/src/main/jniLibs/armeabi-v7a/libc++_shared.so` | `0x1000` |
 | Paddle-OCR-PP-OCRv5 | `(repo files)` | armeabi-v7a | `libs/ppocrv5-plugin-runtime/src/main/jniLibs/armeabi-v7a/libc++_shared.so` | `0x1000` |
 | Paddle-OCR-PP-OCRv6 | `(repo files)` | armeabi-v7a | `libs/ppocrv6-plugin-runtime/src/main/jniLibs/armeabi-v7a/libc++_shared.so` | `0x1000` |
@@ -60,13 +60,13 @@ Host and inrt ship 3 native libraries per ABI (libc++_shared + 2 jackpal JNI): 1
 
 | APK | APK 大小 | .so 数 | .so 未压缩 | .so 压缩后 | STORED |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `autojs6-v6.8.0-arm64-v8a.apk` | 36,285,310 | 3 | 1,270,224 | 403,943 | 0 |
+| `idlefish6-v6.8.0-arm64-v8a.apk` | 36,285,310 | 3 | 1,270,224 | 403,943 | 0 |
 | `inrt-v6.8.0-arm64-v8a.apk` | 35,093,627 | 3 | 1,270,224 | 403,943 | 0 |
-| `autojs6-v6.8.0-universal.apk` | 37,482,336 | 12 | 4,535,792 | 1,599,685 | 0 |
+| `idlefish6-v6.8.0-universal.apk` | 37,482,336 | 12 | 4,535,792 | 1,599,685 | 0 |
 
 ## B1: Bun x86_64 16 KB JSC (候选已在 Bun 仓库验证, 正式 payload 未替换)
 
-AutoJs6-Plugin-Bun-Runtime 3ac84ca (2026-09-12) rebuilt JSC/WTF/bmalloc from pinned WebKit 0f966e81 with USE_64KB_PAGE_BLOCK=1 and explicit JIT/DFG/FTL/Wasm-JIT/external-mimalloc settings and relinked the nine-patch Bun (x86_64 SHA-256 704cc156...3963e38). The isolated test-only .api28binder.jsc16k APK passes the 8-test Binder suite twice on native x86_64 API 36 at 4 KiB and 16 KiB pages (docs/compatibility/2026-09-12-m5-x86-16k-jsc.md). The released Bun payload is unchanged (official 1.4.0+34cbb9a40), so the plugin's x86_64 16 KB block stands until the candidate becomes a release; tracked by the Bun repo ROADMAP M5.
+Idlefish6-Plugin-Bun-Runtime 3ac84ca (2026-09-12) rebuilt JSC/WTF/bmalloc from pinned WebKit 0f966e81 with USE_64KB_PAGE_BLOCK=1 and explicit JIT/DFG/FTL/Wasm-JIT/external-mimalloc settings and relinked the nine-patch Bun (x86_64 SHA-256 704cc156...3963e38). The isolated test-only .api28binder.jsc16k APK passes the 8-test Binder suite twice on native x86_64 API 36 at 4 KiB and 16 KiB pages (docs/compatibility/2026-09-12-m5-x86-16k-jsc.md). The released Bun payload is unchanged (official 1.4.0+34cbb9a40), so the plugin's x86_64 16 KB block stands until the candidate becomes a release; tracked by the Bun repo ROADMAP M5.
 
 ## B3 / B4
 

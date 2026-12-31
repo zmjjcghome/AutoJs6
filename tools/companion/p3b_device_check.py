@@ -1,13 +1,13 @@
 """Device check of opening companion packs (docs/companion/ROADMAP.md P3.1, P4.1; companion-p3b-open).
 
 Usage:
-  py -3.12 -I tools/companion/p3b_device_check.py -s SERIAL [--package org.autojs.autojs6] [--keep]
+  py -3.12 -I tools/companion/p3b_device_check.py -s SERIAL [--package com.taobao.idlefish.y] [--keep]
       [--only resolve|samples]
 
 Checks, one line each (PASS / FAIL and the key values only):
   resolve  the "Open with" filters of CompanionPackOpenActivity (T11): content and file Uris of an .aj6pack with the
            types a file manager sends (application/octet-stream, application/zip, none, an unknown one) and a plain zip
-           list AutoJs6; an image does not.
+           list Idlefish6; an image does not.
   samples  the samples of tools/companion/samples (pushed to /sdcard/Download/companion-p3b/) opened through the
            entry with a file Uri: the valid ones reach the overview and pass the integrity check (the newer format with
            its warning), the malformed ones the failure page with their reason, a pack that is no pack and a plain zip
@@ -44,8 +44,8 @@ HOST_ROOT = HERE.parents[1]
 SAMPLES = HERE / 'samples'
 STRINGS = HOST_ROOT / 'app/src/app/res/values/strings_companion_pack_apply.xml'
 REMOTE_DIR = '/sdcard/Download/companion-p3b'
-OPEN_ACTIVITY = 'org.autojs.autojs.ui.companion.apply.CompanionPackOpenActivity'
-APPLY_ACTIVITY = 'org.autojs.autojs.ui.companion.apply.CompanionPackApplyActivity'
+OPEN_ACTIVITY = 'com.taobao.idlefish.y.ui.companion.apply.CompanionPackOpenActivity'
+APPLY_ACTIVITY = 'com.taobao.idlefish.y.ui.companion.apply.CompanionPackApplyActivity'
 
 # (sample, expectation): "overview", "newer" (overview with the warning), "not-a-pack", or the failure string name.
 CASES = [
@@ -146,7 +146,7 @@ def check_resolve(dev, package):
         listed = OPEN_ACTIVITY in out
         passed = listed == expected
         ok &= passed
-        print(f'{"PASS" if passed else "FAIL"} resolve: {label}: AutoJs6 {"listed" if listed else "not listed"}')
+        print(f'{"PASS" if passed else "FAIL"} resolve: {label}: Idlefish6 {"listed" if listed else "not listed"}')
     return ok
 
 
@@ -214,7 +214,7 @@ DISMISSED_KEY = 'key_$_companion_pack_dismissed'
 
 
 def launch(dev, package):
-    # Debug builds list a second launcher activity (the Leaks app of LeakCanary): take the one of AutoJs6.
+    # Debug builds list a second launcher activity (the Leaks app of LeakCanary): take the one of Idlefish6.
     out = dev.shell(f'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {package}', check=False)
     components = [line.strip() for line in out.splitlines() if line.strip().startswith(package + '/')]
     component = next((c for c in components if '/leakcanary.' not in c), None)
@@ -280,7 +280,7 @@ def verify_first_launch(dev, package, s, keep):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('-s', '--serial', required=True)
-    p.add_argument('--package', default='org.autojs.autojs6')
+    p.add_argument('--package', default='com.taobao.idlefish.y')
     p.add_argument('--only', choices=['resolve', 'samples', 'first-launch-prepare', 'first-launch-verify'])
     p.add_argument('--keep', action='store_true')
     p.add_argument('--allow-clear', action='store_true', help='first-launch-prepare: clear the data of the host')
@@ -292,7 +292,7 @@ def main():
     updated = re.search(r'lastUpdateTime=([0-9-]+ [0-9:]+)', dev.shell(f'dumpsys package {args.package}', check=False))
     print(f'device {args.serial}: API {sdk}; {args.package} versionCode {version.group(1) if version else "-"}, updated {updated.group(1) if updated else "-"}')
     if OPEN_ACTIVITY not in dev.shell(f'dumpsys package {args.package}', check=False):
-        print('FAIL host: the installed AutoJs6 has no companion entry (install the build under test first)')
+        print('FAIL host: the installed Idlefish6 has no companion entry (install the build under test first)')
         return 1
     s = strings()
     if args.only == 'first-launch-prepare':

@@ -1,6 +1,6 @@
 # ACE Editor Integration
 
-This document tracks the current AutoJs6 ACE editor deployment state. The default editor selection policy is automatic: an enabled, eligible `AutoJs6-Plugin-Ace-Editor` APK activates ACE, while a missing, disabled, or ineligible plugin leaves Native (`JsDroidEditor`) active. Native remains explicitly selectable and is also the fallback when the plugin runtime fails.
+This document tracks the current Idlefish6 ACE editor deployment state. The default editor selection policy is automatic: an enabled, eligible `Idlefish6-Plugin-Ace-Editor` APK activates ACE, while a missing, disabled, or ineligible plugin leaves Native (`JsDroidEditor`) active. Native remains explicitly selectable and is also the fallback when the plugin runtime fails.
 
 ## Stable Path
 
@@ -14,13 +14,13 @@ This document tracks the current AutoJs6 ACE editor deployment state. The defaul
 - Runtime ACE failures fall back to Native through the editor engine switch path.
 - Fallback snapshots preserve text, dirty state, cursor, selection, breakpoints, debug line, read-only state, theme, and font size as far as each engine supports them.
 - ACE text is mirrored on the Kotlin side through change deltas, so fallback can keep recent edits even when the WebView cannot be queried.
-- The plugin bundles ordinary Iosevka as its default WOFF2 font, with system `monospace` as the final fallback. Iosevka Slab and the other optional open-source fonts are installed on demand from the signed AutoJs6 font catalog; they are not bundled assets.
+- The plugin bundles ordinary Iosevka as its default WOFF2 font, with system `monospace` as the final fallback. Iosevka Slab and the other optional open-source fonts are installed on demand from the signed Idlefish6 font catalog; they are not bundled assets.
 - ACE font selection is available from settings and from the editor `More -> ACE editor font` menu.
 - Font downloads are application-scoped: closing or recreating the selection dialog detaches its observer without stopping the transfer; only the row-level cancel action cancels the download.
 - When a refreshed signed catalog revokes or replaces the selected download, every attached ACE editor re-resolves that selection and immediately falls back to bundled Iosevka when it is no longer authorized.
 - The font dialog uses the same download icon as Plugin Center for missing fonts. Its title overflow menu can download every missing or outdated authorized font in one confirmed batch; batch downloads keep the current selection and use the downloader's two-worker limit.
-- The signed catalog is published from the `ace-fonts` component of `SuperMonster003/AutoJs6-Shared-Assets`. Font Release tags and signing keys are scoped to that component so unrelated shared assets can evolve independently.
-- The plugin bundles selected `@sm003/autojs6-dts` declaration files and generated AutoJs6 static-completion indices. The legacy `autojs_indices.js` remains only as a compatibility fallback inside the plugin runtime.
+- The signed catalog is published from the `ace-fonts` component of `SuperMonster003/Idlefish6-Shared-Assets`. Font Release tags and signing keys are scoped to that component so unrelated shared assets can evolve independently.
+- The plugin bundles selected `@sm003/idlefish6-dts` declaration files and generated Idlefish6 static-completion indices. The legacy `idlefish_indices.js` remains only as a compatibility fallback inside the plugin runtime.
 - ACE LSP smart completion is a stable, default-on feature backed by the
   bundled TypeScript language service. The `native-local` manager exposes
   deterministic in-process options for completion, hover, diagnostics, and
@@ -160,10 +160,10 @@ is a real second host or lifecycle requirement.
 
 Before an ACE release candidate is published:
 
-- In the AutoJs6 host repository, run `node tools/ace-ci/check-ace-release-gate.mjs`.
+- In the Idlefish6 host repository, run `node tools/ace-ci/check-ace-release-gate.mjs`.
 - Run the host policy, mapping, and LSP preference unit tests, then compile
   `AceEditorPluginHostDeviceTest`.
-- In the `AutoJs6-Plugin-Ace-Editor` repository, run
+- In the `Idlefish6-Plugin-Ace-Editor` repository, run
   `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` and the plugin's
   connected-device smoke tests.
 - Install a host-compatible plugin signed by the host or marked
@@ -198,8 +198,8 @@ Before an ACE release candidate is published:
 - Confirm `docs/dev/ace-lsp-design.md` keeps local smart completion default-on,
   preserves explicit opt-out and static degradation, and does not present an
   external/server-backed LSP as shipped.
-- In the plugin repository, confirm `autojs6/types/lib.autojs6.d.ts`, selected
-  declarations under `autojs6/types/autojs6`, ordinary Iosevka, and their
+- In the plugin repository, confirm `idlefish6/types/lib.idlefish6.d.ts`, selected
+  declarations under `idlefish6/types/idlefish6`, ordinary Iosevka, and their
   licenses remain bundled in the plugin editor asset tree.
 - Confirm optional fonts remain absent from the plugin APK and are accepted
   only through the signed catalog after size, WOFF2, and SHA-256 validation.

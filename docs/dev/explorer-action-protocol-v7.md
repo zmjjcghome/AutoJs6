@@ -8,7 +8,7 @@ Protocol v7 adds one optional verification step to the request-scoped v4 host se
 
 `openPendingOutput(transactionId)` is appended after every existing method in `IExplorerActionHostSession.aidl`. Existing Binder transaction numbers therefore remain unchanged. Plugins compiled against v4, v5 or v6 can continue to call `listChildren`, `openFile`, `prepareOutput`, `openOutput`, `commitOutput`, `abortOutput` and `close` without recompilation.
 
-Only plugins that advertise protocol v7 may call the appended method. A v7 plugin must still declare the minimum AutoJs6 host version that first ships this interface.
+Only plugins that advertise protocol v7 may call the appended method. A v7 plugin must still declare the minimum Idlefish6 host version that first ships this interface.
 
 ## Pending output lifecycle
 

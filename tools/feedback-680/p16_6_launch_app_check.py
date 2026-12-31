@@ -31,8 +31,8 @@ import subprocess
 import sys
 import time
 
-PACKAGE = "org.autojs.autojs6"
-RUN_ACTIVITY = "org.autojs.autojs.external.open.RunIntentActivity"
+PACKAGE = "com.taobao.idlefish.y"
+RUN_ACTIVITY = "com.taobao.idlefish.y.external.open.RunIntentActivity"
 DEVICE_DIR = "/sdcard/Download/aj6-f680-p22"
 CANDIDATES = ["com.xiaomi.misettings", "com.android.settings"]
 

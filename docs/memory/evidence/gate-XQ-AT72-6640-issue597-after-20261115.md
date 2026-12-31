@@ -1,7 +1,7 @@
 # Memory gate XQ-AT72 (6640) 20261115
 
 - Device: Sony XQ-AT72, API 31, serial QV710AF65F
-- Host: org.autojs.autojs6 versionCode 6640 (6.8.1), debuggable
+- Host: com.taobao.idlefish.y versionCode 6640 (6.8.1), debuggable
 - Run: XQ-AT72-6640-20261115143205, label issue597-after, 2026-11-15T06:30:54.160891+00:00 -> 2026-11-15T06:33:04.229529+00:00
 - Device state at start: {'batteryLevel': 96, 'powered': ['USB'], 'wakefulness': 'Awake'}
 - Merged runs: XQ-AT72-6640-20261115143054 (all); XQ-AT72-6640-20261115143205 (S1)

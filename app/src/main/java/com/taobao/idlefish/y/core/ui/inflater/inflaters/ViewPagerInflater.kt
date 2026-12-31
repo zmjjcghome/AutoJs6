@@ -1,0 +1,18 @@
+package com.taobao.idlefish.y.core.ui.inflater.inflaters
+
+import android.content.Context
+import android.view.ViewGroup
+import androidx.viewpager.widget.ViewPager
+import com.taobao.idlefish.y.core.ui.inflater.ResourceParser
+import com.taobao.idlefish.y.core.ui.inflater.ViewCreator
+import com.taobao.idlefish.y.runtime.ScriptRuntime
+
+open class ViewPagerInflater<V : ViewPager>(scriptRuntime: ScriptRuntime, resourceParser: ResourceParser) : ViewGroupInflater<V>(scriptRuntime, resourceParser) {
+
+    override fun getCreator(): ViewCreator<in V> = object : ViewCreator<ViewPager> {
+        override fun create(context: Context, attrs: HashMap<String, String>, parent: ViewGroup?): ViewPager {
+            return ViewPager(context)
+        }
+    }
+
+}

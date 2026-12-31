@@ -1,4 +1,4 @@
-# autojs6/script-modules.json of the host, one line per module, function, accessor, install and Java class (ScriptSurfaceGateTest.metadataSurface)
+# idlefish6/script-modules.json of the host, one line per module, function, accessor, install and Java class (ScriptSurfaceGateTest.metadataSurface)
 # run ScriptSurfaceGateTest, then `py -3.12 -I tools/augment/surface_gate.py --update`
 accessor Numberx.ICU	kind="property" writable=false attributes=4 global="NONE" builtIn=["STATIC"]
 accessor ai.agent	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
@@ -12,15 +12,15 @@ accessor auto.state	kind="getter" writable=false attributes=4 global="NONE" buil
 accessor auto.stats	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
 accessor auto.windowRoots	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
 accessor auto.windows	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
-accessor autojs.R	kind="getter" writable=false attributes=4 global="ALSO" builtIn=[]
-accessor autojs.name	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor autojs.orientation	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
-accessor autojs.packageName	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor autojs.rotation	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
-accessor autojs.themeColor	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
-accessor autojs.versionCode	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor autojs.versionDate	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor autojs.versionName	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor idlefish.R	kind="getter" writable=false attributes=4 global="ALSO" builtIn=[]
+accessor idlefish.name	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor idlefish.orientation	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
+accessor idlefish.packageName	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor idlefish.rotation	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
+accessor idlefish.themeColor	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
+accessor idlefish.versionCode	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor idlefish.versionDate	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor idlefish.versionName	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
 accessor colors.all	kind="getter" writable=false attributes=2 global="NONE" builtIn=[]
 accessor colors.android	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
 accessor colors.css	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
@@ -45,7 +45,7 @@ accessor global.axios	kind="getter" writable=false attributes=4 global="ONLY" bu
 accessor global.cheerio	kind="getter" writable=false attributes=4 global="ONLY" builtIn=[]
 accessor global.dayjs	kind="getter" writable=false attributes=4 global="ONLY" builtIn=[]
 accessor global.i18n	kind="getter" writable=false attributes=4 global="ONLY" builtIn=[]
-accessor global.isAutoJs6	kind="property" writable=false attributes=4 global="ONLY" builtIn=[]
+accessor global.isIdlefish6	kind="property" writable=false attributes=4 global="ONLY" builtIn=[]
 accessor global.pangu	kind="getter" writable=false attributes=4 global="ONLY" builtIn=[]
 accessor http.__okhttp__	kind="property" writable=false attributes=7 global="NONE" builtIn=[]
 accessor installer.status	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
@@ -64,23 +64,23 @@ accessor keys.volume_up	kind="property" writable=false attributes=4 global="NONE
 accessor mail.default	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
 accessor notice.builder	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
 accessor ocr.mode	kind="getter" writable=true attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.autojs.AutojsModule.version.code	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.autojs.AutojsModule.version.date	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.autojs.AutojsModule.version.name	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.cvt.CvtModule.bytes.AUTO	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.cvt.CvtModule.bytes.IEC_DIV	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.cvt.CvtModule.bytes.SI_DIV	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.cvt.CvtModule.bytes.UNITS	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.BatchRenameError	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.fmt.FmtModule.bytes.AUTO	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.fmt.FmtModule.bytes.IEC_DIV	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.fmt.FmtModule.bytes.SI_DIV	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.fmt.FmtModule.bytes.UNITS	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.speech.SpeechModule.resident.enabled	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.speech.SpeechModule.resident.paused	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.util.UtilModule.inspect.colors	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.util.UtilModule.inspect.styles	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
-accessor org.autojs.autojs.runtime.api.modules.util.UtilModule.version.sdkInt	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.idlefish.IdlefishModule.version.code	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.idlefish.IdlefishModule.version.date	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.idlefish.IdlefishModule.version.name	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.cvt.CvtModule.bytes.AUTO	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.cvt.CvtModule.bytes.IEC_DIV	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.cvt.CvtModule.bytes.SI_DIV	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.cvt.CvtModule.bytes.UNITS	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.BatchRenameError	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.fmt.FmtModule.bytes.AUTO	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.fmt.FmtModule.bytes.IEC_DIV	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.fmt.FmtModule.bytes.SI_DIV	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.fmt.FmtModule.bytes.UNITS	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.resident.enabled	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.resident.paused	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.inspect.colors	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.inspect.styles	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
+accessor com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.version.sdkInt	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
 accessor plugins.extend	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
 accessor plugins.extendAll	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
 accessor plugins.extendAllBut	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
@@ -91,7 +91,7 @@ accessor tts.maxInputLength	kind="property" writable=false attributes=4 global="
 accessor tts.maxSynthesisFileSize	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
 accessor ui.R	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
 accessor ui.Widget	kind="property" writable=false attributes=4 global="NONE" builtIn=[]
-accessor ui.__autojs6TsxFragment	kind="property" writable=false attributes=4 global="ALSO" builtIn=[]
+accessor ui.__idlefish6TsxFragment	kind="property" writable=false attributes=4 global="ALSO" builtIn=[]
 accessor ui.__widgets__	kind="getter" writable=false attributes=6 global="NONE" builtIn=[]
 accessor ui.emitter	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
 accessor ui.navigationBarHeight	kind="getter" writable=false attributes=4 global="NONE" builtIn=[]
@@ -263,18 +263,18 @@ fn auto.stateListener	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] 
 fn auto.stop	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
 fn auto.wait	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-5(v)
 fn auto.waitFor	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(o)
-fn autojs.canDisplayOverOtherApps	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn autojs.canModifySystemSettings	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn autojs.canWriteSecureSettings	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn autojs.exit	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(o)
-fn autojs.getLanguage	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn autojs.getLanguageTag	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn autojs.getRootMode	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn autojs.isRootAvailable	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn autojs.isScreenLandscape	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn autojs.isScreenPortrait	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn autojs.restart	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(o)
-fn autojs.setRootMode	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
+fn idlefish.canDisplayOverOtherApps	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn idlefish.canModifySystemSettings	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn idlefish.canWriteSecureSettings	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn idlefish.exit	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(o)
+fn idlefish.getLanguage	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn idlefish.getLanguageTag	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn idlefish.getRootMode	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn idlefish.isRootAvailable	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn idlefish.isScreenLandscape	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn idlefish.isScreenPortrait	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn idlefish.restart	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(o)
+fn idlefish.setRootMode	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
 fn automator.accessibilityAllApps	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
 fn automator.accessibilityButton	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
 fn automator.accessibilityButtonChooser	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
@@ -627,7 +627,7 @@ fn global.isUiThread	attributes=4 global="ONLY" length=0 aliases=[] builtIn=[] b
 fn global.notStopped	attributes=4 global="ONLY" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
 fn global.random	attributes=4 global="ONLY" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
 fn global.requiresApi	attributes=4 global="ONLY" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn global.requiresAutojsVersion	attributes=4 global="ONLY" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn global.requiresIdlefishVersion	attributes=4 global="ONLY" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
 fn global.setClip	attributes=4 global="ONLY" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
 fn global.setScaleBaseX	attributes=4 global="ONLY" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
 fn global.setScaleBaseY	attributes=4 global="ONLY" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
@@ -821,127 +821,127 @@ fn opencc.twi2jp	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] built
 fn opencc.twi2s	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
 fn opencc.twi2t	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
 fn opencc.twi2tw	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.holidays.info	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.holidays.isHoliday	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-2(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.holidays.isWorkday	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-2(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.holidays.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.holidays.refresh	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.holidays.refreshAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.holidays.regions	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.ringtones.getDefault	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.ringtones.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.stopwatch.lap	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.stopwatch.pause	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.stopwatch.reset	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.stopwatch.resume	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.stopwatch.start	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.stopwatch.state	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.system.dismissAlarm	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.system.dismissTimer	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.system.handlers	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.system.next	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.system.setAlarm	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.system.setTimer	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.system.showAlarms	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.system.showTimers	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.system.snoozeAlarm	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.timers.addTime	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.timers.cancel	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.timers.get	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.timers.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.timers.pause	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.timers.reset	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.timers.resume	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.timers.start	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
-fn org.autojs.autojs.runtime.api.modules.autojs.AutojsModule.version.isAtLeast	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
-fn org.autojs.autojs.runtime.api.modules.autojs.AutojsModule.version.isEqual	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.autojs.AutojsModule.version.isHigherThan	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.autojs.AutojsModule.version.isLowerThan	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.colors.ColorsModule.theme.activate	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
-fn org.autojs.autojs.runtime.api.modules.colors.ColorsModule.theme.current	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn org.autojs.autojs.runtime.api.modules.colors.ColorsModule.theme.deactivate	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn org.autojs.autojs.runtime.api.modules.colors.ColorsModule.theme.get	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn org.autojs.autojs.runtime.api.modules.colors.ColorsModule.theme.libraries	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn org.autojs.autojs.runtime.api.modules.colors.ColorsModule.theme.next	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn org.autojs.autojs.runtime.api.modules.colors.ColorsModule.theme.reset	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn org.autojs.autojs.runtime.api.modules.colors.ColorsModule.theme.set	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
-fn org.autojs.autojs.runtime.api.modules.colors.ColorsModule.theme.state	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.cvt.CvtModule.bytes.loose	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-4(rv)
-fn org.autojs.autojs.runtime.api.modules.cvt.CvtModule.bytes.strict	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-4(rv)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.apply	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.applyAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.clearHistory	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.deleteHistory	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.history	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.importPresets	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.importPresetsAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.isAvailable	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.plan	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.planAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.presets	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.presetsAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.preview	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.previewAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.undo	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename.undoAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.fmt.FmtModule.bytes.loose	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-4(rv)
-fn org.autojs.autojs.runtime.api.modules.fmt.FmtModule.bytes.strict	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-4(rv)
-fn org.autojs.autojs.runtime.api.modules.mediastudio.VideoModule.subtitles.parse	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.mediastudio.VideoModule.subtitles.parseAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.mediastudio.VideoModule.subtitles.write	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
-fn org.autojs.autojs.runtime.api.modules.mediastudio.VideoModule.subtitles.writeAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
-fn org.autojs.autojs.runtime.api.modules.notice.NoticeModule.channel.contains	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.notice.NoticeModule.channel.create	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
-fn org.autojs.autojs.runtime.api.modules.notice.NoticeModule.channel.createIfNeeded	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
-fn org.autojs.autojs.runtime.api.modules.notice.NoticeModule.channel.get	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.notice.NoticeModule.channel.getAll	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn org.autojs.autojs.runtime.api.modules.notice.NoticeModule.channel.remove	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.ocr.OcrModule.mlkit.detect	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
-fn org.autojs.autojs.runtime.api.modules.ocr.OcrModule.mlkit.recognizeText	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
-fn org.autojs.autojs.runtime.api.modules.ocr.OcrModule.paddle.detect	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
-fn org.autojs.autojs.runtime.api.modules.ocr.OcrModule.paddle.recognizeText	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
-fn org.autojs.autojs.runtime.api.modules.ocr.OcrModule.rapid.detect	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
-fn org.autojs.autojs.runtime.api.modules.ocr.OcrModule.rapid.recognizeText	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
-fn org.autojs.autojs.runtime.api.modules.plugins.PluginsModule.tools.call	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(roo)
-fn org.autojs.autojs.runtime.api.modules.plugins.PluginsModule.tools.callAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-3(v)
-fn org.autojs.autojs.runtime.api.modules.plugins.PluginsModule.tools.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn org.autojs.autojs.runtime.api.modules.plugins.PluginsModule.tools.providers	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.models.getDefault	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.models.importFile	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.models.install	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.models.installAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.models.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.models.refreshCatalog	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.models.remove	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.models.setDefault	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.resident.disable	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.resident.enable	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.resident.get	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.resident.off	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.resident.on	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.resident.pause	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.resident.resume	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.resident.set	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.speaker.enroll	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.speaker.enrollAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.speaker.identify	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.speaker.identifyAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.speaker.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.speaker.remove	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.speaker.verify	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
-fn org.autojs.autojs.runtime.api.modules.speech.SpeechModule.speaker.verifyAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.java.array	attributes=4 global="NONE" length=2 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(rrv)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.java.instanceof	attributes=4 global="NONE" length=2 aliases=["instanceOf"] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(rr)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.java.mapToObject	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.java.objectToMap	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.java.toJsArray	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.morseCode.getCode	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.morseCode.getPattern	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.morseCode.vibrate	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.versionCodes.search	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.versionCodes.searchAll	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.versionCodes.summary	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(o)
-fn org.autojs.autojs.runtime.api.modules.util.UtilModule.versionCodes.toString	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="LITERAL" overloads=-(o)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.holidays.info	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.holidays.isHoliday	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.holidays.isWorkday	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.holidays.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.holidays.refresh	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.holidays.refreshAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.holidays.regions	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.ringtones.getDefault	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.ringtones.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.stopwatch.lap	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.stopwatch.pause	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.stopwatch.reset	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.stopwatch.resume	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.stopwatch.start	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.stopwatch.state	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.system.dismissAlarm	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.system.dismissTimer	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.system.handlers	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.system.next	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.system.setAlarm	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.system.setTimer	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.system.showAlarms	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.system.showTimers	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.system.snoozeAlarm	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.timers.addTime	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.timers.cancel	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.timers.get	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.timers.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.timers.pause	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.timers.reset	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.timers.resume	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.timers.start	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.idlefish.IdlefishModule.version.isAtLeast	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
+fn com.taobao.idlefish.y.runtime.api.modules.idlefish.IdlefishModule.version.isEqual	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn com.taobao.idlefish.y.runtime.api.modules.idlefish.IdlefishModule.version.isHigherThan	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn com.taobao.idlefish.y.runtime.api.modules.idlefish.IdlefishModule.version.isLowerThan	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn com.taobao.idlefish.y.runtime.api.modules.colors.ColorsModule.theme.activate	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
+fn com.taobao.idlefish.y.runtime.api.modules.colors.ColorsModule.theme.current	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn com.taobao.idlefish.y.runtime.api.modules.colors.ColorsModule.theme.deactivate	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn com.taobao.idlefish.y.runtime.api.modules.colors.ColorsModule.theme.get	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn com.taobao.idlefish.y.runtime.api.modules.colors.ColorsModule.theme.libraries	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn com.taobao.idlefish.y.runtime.api.modules.colors.ColorsModule.theme.next	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn com.taobao.idlefish.y.runtime.api.modules.colors.ColorsModule.theme.reset	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn com.taobao.idlefish.y.runtime.api.modules.colors.ColorsModule.theme.set	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
+fn com.taobao.idlefish.y.runtime.api.modules.colors.ColorsModule.theme.state	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn com.taobao.idlefish.y.runtime.api.modules.cvt.CvtModule.bytes.loose	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-4(rv)
+fn com.taobao.idlefish.y.runtime.api.modules.cvt.CvtModule.bytes.strict	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-4(rv)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.apply	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.applyAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.clearHistory	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.deleteHistory	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.history	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.importPresets	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.importPresetsAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.isAvailable	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.plan	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.planAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.presets	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.presetsAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.preview	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.previewAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.undo	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename.undoAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.fmt.FmtModule.bytes.loose	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-4(rv)
+fn com.taobao.idlefish.y.runtime.api.modules.fmt.FmtModule.bytes.strict	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-4(rv)
+fn com.taobao.idlefish.y.runtime.api.modules.mediastudio.VideoModule.subtitles.parse	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.mediastudio.VideoModule.subtitles.parseAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.mediastudio.VideoModule.subtitles.write	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
+fn com.taobao.idlefish.y.runtime.api.modules.mediastudio.VideoModule.subtitles.writeAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
+fn com.taobao.idlefish.y.runtime.api.modules.notice.NoticeModule.channel.contains	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn com.taobao.idlefish.y.runtime.api.modules.notice.NoticeModule.channel.create	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
+fn com.taobao.idlefish.y.runtime.api.modules.notice.NoticeModule.channel.createIfNeeded	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
+fn com.taobao.idlefish.y.runtime.api.modules.notice.NoticeModule.channel.get	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn com.taobao.idlefish.y.runtime.api.modules.notice.NoticeModule.channel.getAll	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn com.taobao.idlefish.y.runtime.api.modules.notice.NoticeModule.channel.remove	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn com.taobao.idlefish.y.runtime.api.modules.ocr.OcrModule.mlkit.detect	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
+fn com.taobao.idlefish.y.runtime.api.modules.ocr.OcrModule.mlkit.recognizeText	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
+fn com.taobao.idlefish.y.runtime.api.modules.ocr.OcrModule.paddle.detect	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
+fn com.taobao.idlefish.y.runtime.api.modules.ocr.OcrModule.paddle.recognizeText	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
+fn com.taobao.idlefish.y.runtime.api.modules.ocr.OcrModule.rapid.detect	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
+fn com.taobao.idlefish.y.runtime.api.modules.ocr.OcrModule.rapid.recognizeText	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(oo)
+fn com.taobao.idlefish.y.runtime.api.modules.plugins.PluginsModule.tools.call	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(roo)
+fn com.taobao.idlefish.y.runtime.api.modules.plugins.PluginsModule.tools.callAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-3(v)
+fn com.taobao.idlefish.y.runtime.api.modules.plugins.PluginsModule.tools.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn com.taobao.idlefish.y.runtime.api.modules.plugins.PluginsModule.tools.providers	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-()
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.models.getDefault	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.models.importFile	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.models.install	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.models.installAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.models.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.models.refreshCatalog	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.models.remove	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.models.setDefault	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.resident.disable	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.resident.enable	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.resident.get	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.resident.off	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.resident.on	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.resident.pause	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.resident.resume	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.resident.set	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.speaker.enroll	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.speaker.enrollAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.speaker.identify	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.speaker.identifyAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-2(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.speaker.list	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=0-0(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.speaker.remove	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-1(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.speaker.verify	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
+fn com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.speaker.verifyAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-3(v)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.java.array	attributes=4 global="NONE" length=2 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(rrv)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.java.instanceof	attributes=4 global="NONE" length=2 aliases=["instanceOf"] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(rr)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.java.mapToObject	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.java.objectToMap	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.java.toJsArray	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.morseCode.getCode	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.morseCode.getPattern	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.morseCode.vibrate	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.versionCodes.search	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.versionCodes.searchAll	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.versionCodes.summary	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(o)
+fn com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.versionCodes.toString	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="LITERAL" overloads=-(o)
 fn pdf.addTextLayer	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-4(v)
 fn pdf.addTextLayerAsync	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-4(v)
 fn pdf.compress	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=1-3(v)
@@ -1223,7 +1223,7 @@ fn tts.synthesis	attributes=4 global="NONE" length=2 aliases=["synthesizeTask","
 fn tts.synthesize	attributes=4 global="NONE" length=2 aliases=["synthesizeToFile"] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(rro)
 fn tts.utterance	attributes=4 global="NONE" length=1 aliases=["speakTask"] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(ro)
 fn tts.voices	attributes=4 global="NONE" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(o)
-fn ui.__autojs6Tsx	attributes=4 global="ALSO" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-null(v)
+fn ui.__idlefish6Tsx	attributes=4 global="ALSO" length=0 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=2-null(v)
 fn ui.__inflate__	attributes=6 global="NONE" length=2 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(rroo)
 fn ui.backgroundColor	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
 fn ui.findById	attributes=4 global="NONE" length=1 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(r)
@@ -1401,7 +1401,7 @@ fn zip.zipDir	attributes=4 global="NONE" length=2 aliases=[] builtIn=[] builtInO
 fn zip.zipFile	attributes=4 global="NONE" length=2 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(rro)
 fn zip.zipFiles	attributes=4 global="NONE" length=2 aliases=[] builtIn=[] builtInOnly=false toStringRole="NONE" overloads=-(rro)
 install alarms:AlarmError	kind="property" attributes=4 global="NONE" target=null arity=null
-install app:autojs	kind="property" attributes=0 global="NONE" target=null arity=null
+install app:idlefish	kind="property" attributes=0 global="NONE" target=null arity=null
 install audio:MediaStudioError	kind="property" attributes=4 global="NONE" target=null arity=null
 install camera:CameraError	kind="property" attributes=4 global="NONE" target=null arity=null
 install compose:ComposeError	kind="property" attributes=4 global="ALSO" target=null arity=null
@@ -2095,9 +2095,9 @@ install terminal:TerminalError	kind="property" attributes=4 global="NONE" target
 install terminal:npm	kind="property" attributes=4 global="NONE" target=null arity=null
 install video:MediaStudioError	kind="property" attributes=4 global="NONE" target=null arity=null
 install xlsx:XlsxError	kind="property" attributes=4 global="NONE" target=null arity=null
-javaClass crypto.Key	type="org.autojs.autojs.core.crypto.Crypto.Key" global="NONE" attributes=4
-javaClass crypto.KeyPair	type="org.autojs.autojs.core.crypto.Crypto.KeyPair" global="NONE" attributes=4
-javaClass images.ObjectFrame	type="org.autojs.autojs.runtime.api.modules.images.ObjectFrame" global="NONE" attributes=4
+javaClass crypto.Key	type="com.taobao.idlefish.y.core.crypto.Crypto.Key" global="NONE" attributes=4
+javaClass crypto.KeyPair	type="com.taobao.idlefish.y.core.crypto.Crypto.KeyPair" global="NONE" attributes=4
+javaClass images.ObjectFrame	type="com.taobao.idlefish.y.runtime.api.modules.images.ObjectFrame" global="NONE" attributes=4
 javaClass web.ByteString	type="okio.ByteString" global="NONE" attributes=4
 module Arrayx	names=["Arrayx"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn="Array" prototype=null install=null invoke=false construct=false installsComputed=false
 module Canvas	names=["Canvas"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=true installsComputed=false
@@ -2111,7 +2111,7 @@ module alarms	names=["alarms","$alarms"] aliases=[] attributes=4 dollarPrefix=tr
 module app	names=["app","$app"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype="prototype" install="install" invoke=false construct=false installsComputed=false
 module audio	names=["audio","$audio"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install="install" invoke=false construct=false installsComputed=false
 module auto	names=["auto","$auto"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
-module autojs	names=["autojs","$autojs"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module idlefish	names=["idlefish","$idlefish"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
 module automator	names=["automator","$automator"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
 module barcode	names=["barcode","$barcode"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
 module base64	names=["base64","$base64"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
@@ -2151,30 +2151,30 @@ module nanoid	names=["nanoid","$nanoid"] aliases=[] attributes=4 dollarPrefix=tr
 module notice	names=["notice","$notice"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
 module ocr	names=["ocr","$ocr"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
 module opencc	names=["opencc","$opencc"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.holidays	names=["holidays"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.ringtones	names=["ringtones"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.stopwatch	names=["stopwatch"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.system	names=["system"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.alarms.AlarmsModule.timers	names=["timers"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.autojs.AutojsModule.version	names=["version"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.colors.ColorsModule.theme	names=["theme"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.cvt.CvtModule.bytes	names=["bytes"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.files.FilesModule.batchRename	names=["batchRename"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.fmt.FmtModule.bytes	names=["bytes"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.mediastudio.VideoModule.subtitles	names=["subtitles"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.notice.NoticeModule.channel	names=["channel"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.ocr.OcrModule.mlkit	names=["mlkit"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.ocr.OcrModule.paddle	names=["paddle"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.ocr.OcrModule.rapid	names=["rapid"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.plugins.PluginsModule.tools	names=["tools"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.speech.SpeechModule.models	names=["models"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.speech.SpeechModule.resident	names=["resident"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.speech.SpeechModule.speaker	names=["speaker"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.util.UtilModule.inspect	names=["inspect"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.util.UtilModule.java	names=["java"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.util.UtilModule.morseCode	names=["morseCode"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.util.UtilModule.version	names=["version"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
-module org.autojs.autojs.runtime.api.modules.util.UtilModule.versionCodes	names=["versionCodes"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype="prototype" install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.holidays	names=["holidays"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.ringtones	names=["ringtones"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.stopwatch	names=["stopwatch"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.system	names=["system"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.alarms.AlarmsModule.timers	names=["timers"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.idlefish.IdlefishModule.version	names=["version"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.colors.ColorsModule.theme	names=["theme"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.cvt.CvtModule.bytes	names=["bytes"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.files.FilesModule.batchRename	names=["batchRename"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.fmt.FmtModule.bytes	names=["bytes"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.mediastudio.VideoModule.subtitles	names=["subtitles"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.notice.NoticeModule.channel	names=["channel"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.ocr.OcrModule.mlkit	names=["mlkit"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.ocr.OcrModule.paddle	names=["paddle"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.ocr.OcrModule.rapid	names=["rapid"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.plugins.PluginsModule.tools	names=["tools"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.models	names=["models"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.resident	names=["resident"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.speech.SpeechModule.speaker	names=["speaker"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.inspect	names=["inspect"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.java	names=["java"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.morseCode	names=["morseCode"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.version	names=["version"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=false construct=false installsComputed=false
+module com.taobao.idlefish.y.runtime.api.modules.util.UtilModule.versionCodes	names=["versionCodes"] aliases=[] attributes=4 dollarPrefix=false eager=false emitter=false assign=false proxy=false builtIn=null prototype="prototype" install=null invoke=false construct=false installsComputed=false
 module pdf	names=["pdf","$pdf"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install="install" invoke=false construct=false installsComputed=false
 module pinyin	names=["pinyin","$pinyin"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install="install" invoke=true construct=false installsComputed=false
 module pinyin4j	names=["pinyin4j","$pinyin4j"] aliases=[] attributes=4 dollarPrefix=true eager=false emitter=false assign=false proxy=false builtIn=null prototype=null install=null invoke=true construct=false installsComputed=false

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: AutoJs6 release tag, for example v6.7.1
+        description: Idlefish6 release tag, for example v6.7.1
         required: true
         type: string
       compatibility_min_host_version_code:
@@ -32,12 +32,12 @@ jobs:
   build-runtime-kit:
     runs-on: ubuntu-latest
     env:
-      # AutoJs6 Releases carry only the host APKs, because users kept downloading the kits by mistake.
-      # Not an AutoJs6-Plugin-* repository: the official plugin index treats every Release there as a plugin version.
-      RUNTIME_KIT_REPO: SuperMonster003/AutoJs6-Runtime-Kits
+      # Idlefish6 Releases carry only the host APKs, because users kept downloading the kits by mistake.
+      # Not an Idlefish6-Plugin-* repository: the official plugin index treats every Release there as a plugin version.
+      RUNTIME_KIT_REPO: SuperMonster003/Idlefish6-Runtime-Kits
 
     steps:
-      - name: Checkout AutoJs6
+      - name: Checkout Idlefish6
         uses: actions/checkout@v4
 
       - name: Set up Node.js 24
@@ -63,13 +63,13 @@ jobs:
         run: |
           args=(":app:generateRuntimeKit" "-x" ":app:lintVitalAnalyzeInrtRelease")
           if [ -n "$COMPATIBILITY_MIN_HOST_VERSION_CODE" ]; then
-            args+=("--project-prop=autojs.runtimeKit.compatibility.minHostVersionCode=$COMPATIBILITY_MIN_HOST_VERSION_CODE")
+            args+=("--project-prop=idlefish.runtimeKit.compatibility.minHostVersionCode=$COMPATIBILITY_MIN_HOST_VERSION_CODE")
           fi
           if [ -n "$COMPATIBILITY_MAX_HOST_VERSION_CODE" ]; then
-            args+=("--project-prop=autojs.runtimeKit.compatibility.maxHostVersionCode=$COMPATIBILITY_MAX_HOST_VERSION_CODE")
+            args+=("--project-prop=idlefish.runtimeKit.compatibility.maxHostVersionCode=$COMPATIBILITY_MAX_HOST_VERSION_CODE")
           fi
           allow_patch_version_mismatch="${ALLOW_PATCH_VERSION_MISMATCH:-false}"
-          args+=("--project-prop=autojs.runtimeKit.compatibility.allowPatchVersionMismatch=$allow_patch_version_mismatch")
+          args+=("--project-prop=idlefish.runtimeKit.compatibility.allowPatchVersionMismatch=$allow_patch_version_mismatch")
           ./gradlew "${args[@]}"
 
       - name: Verify native ELF and APK ZIP alignment
@@ -87,31 +87,31 @@ jobs:
       - name: Upload Runtime Kit artifact
         uses: actions/upload-artifact@v4
         with:
-          name: autojs6-runtime-kit
-          path: app/build/runtime-kit/autojs6-runtime-kit-*.zip
+          name: idlefish6-runtime-kit
+          path: app/build/runtime-kit/idlefish6-runtime-kit-*.zip
 
       - name: Publish Runtime Kit to the Runtime Kit repository
         env:
-          GH_TOKEN: ${{ secrets.AUTOJS6_RUNTIME_KIT_REPO_TOKEN || secrets.AUTOJS6_PLUGIN_REPO_TOKEN }}
+          GH_TOKEN: ${{ secrets.IDLEFISH6_RUNTIME_KIT_REPO_TOKEN || secrets.IDLEFISH6_PLUGIN_REPO_TOKEN }}
           TARGET_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
           shopt -s nullglob
           if [ -z "$GH_TOKEN" ]; then
-            if [ "$GITHUB_REPOSITORY" = "SuperMonster003/AutoJs6" ]; then
-              echo "AUTOJS6_RUNTIME_KIT_REPO_TOKEN or AUTOJS6_PLUGIN_REPO_TOKEN must be configured." >&2
+            if [ "$GITHUB_REPOSITORY" = "SuperMonster003/Idlefish6" ]; then
+              echo "IDLEFISH6_RUNTIME_KIT_REPO_TOKEN or IDLEFISH6_PLUGIN_REPO_TOKEN must be configured." >&2
               exit 1
             fi
             echo "No Runtime Kit repository token is configured; skipping the Runtime Kit Release."
             exit 0
           fi
           tag="$TARGET_TAG"
-          archives=(app/build/runtime-kit/autojs6-runtime-kit-*.zip)
+          archives=(app/build/runtime-kit/idlefish6-runtime-kit-*.zip)
           test "${#archives[@]}" -gt 0
           notes="Runtime Kit archives built from $GITHUB_REPOSITORY $tag ($GITHUB_SHA).
 
-          These zip files are build inputs of SuperMonster003/AutoJs6-Plugin-APK-Builder-Template and cannot be installed on a device.
-          To install AutoJs6, download an APK from https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag"
+          These zip files are build inputs of SuperMonster003/Idlefish6-Plugin-APK-Builder-Template and cannot be installed on a device.
+          To install Idlefish6, download an APK from https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag"
           if gh release view "$tag" --repo "$RUNTIME_KIT_REPO" >/dev/null 2>&1; then
             gh release edit "$tag" --repo "$RUNTIME_KIT_REPO" --notes "$notes"
           else
@@ -123,7 +123,7 @@ jobs:
           uploaded_names="$(for file in "${archives[@]}"; do basename "$file"; done)"
           while IFS= read -r asset_name; do
             case "$asset_name" in
-              autojs6-runtime-kit-*) ;;
+              idlefish6-runtime-kit-*) ;;
               *) continue ;;
             esac
             if ! grep -Fxq -- "$asset_name" <<< "$uploaded_names"; then
@@ -134,22 +134,22 @@ jobs:
 
       - name: Trigger APK Builder plugin repository
         env:
-          GH_TOKEN: ${{ secrets.AUTOJS6_PLUGIN_REPO_TOKEN }}
-          PLUGIN_REPO: SuperMonster003/AutoJs6-Plugin-APK-Builder-Template
+          GH_TOKEN: ${{ secrets.IDLEFISH6_PLUGIN_REPO_TOKEN }}
+          PLUGIN_REPO: SuperMonster003/Idlefish6-Plugin-APK-Builder-Template
           TARGET_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            if [ "$GITHUB_REPOSITORY" = "SuperMonster003/AutoJs6" ]; then
-              echo "AUTOJS6_PLUGIN_REPO_TOKEN must be configured." >&2
+            if [ "$GITHUB_REPOSITORY" = "SuperMonster003/Idlefish6" ]; then
+              echo "IDLEFISH6_PLUGIN_REPO_TOKEN must be configured." >&2
               exit 1
             fi
-            echo "AUTOJS6_PLUGIN_REPO_TOKEN is not configured; skipping repository_dispatch."
+            echo "IDLEFISH6_PLUGIN_REPO_TOKEN is not configured; skipping repository_dispatch."
             exit 0
           fi
           tag="$TARGET_TAG"
           gh api \
             "repos/$PLUGIN_REPO/dispatches" \
-            -f event_type=autojs6_runtime_kit_released \
+            -f event_type=idlefish6_runtime_kit_released \
             -f client_payload[tag]="$tag" \
             -f client_payload[source_repo]="$GITHUB_REPOSITORY" \
             -f client_payload[runtime_kit_repo]="$RUNTIME_KIT_REPO"

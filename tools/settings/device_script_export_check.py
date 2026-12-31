@@ -2,7 +2,7 @@
 
 Usage: py -3.12 -I tools/settings/device_script_export_check.py -s SERIAL --out DIR [--wait SECONDS]
 
-device/script_export_check.js, run inside AutoJs6 as a script, lists the categories; exports with an explicit path and
+device/script_export_check.js, run inside Idlefish6 as a script, lists the categories; exports with an explicit path and
 credentials requested (they must be skipped), with the defaults (the backup directory of the working directory), to a
 relative directory and over an existing file; and checks that bad arguments and calls on the UI thread are refused. The
 explicit and the default archives are pulled to DIR and checked with archive_inspect.py: no problems, no credentials,

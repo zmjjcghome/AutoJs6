@@ -44,13 +44,13 @@ $PSNativeCommandUseErrorActionPreference = $false
 $expectedSerial = 'QV710AF65F'
 $expectedDeviceAbi = 'arm64-v8a'
 $expectedSignerSha256 = '2e64822e13a6c80c12e1c4b47e8fb32d1e9334526289da75777b7a79145de4b8'
-$hostPackage = 'org.autojs.autojs6'
-$testPackage = 'org.autojs.autojs6.test'
-$pluginPackage = 'io.github.supermonster003.autojs6.plugin.python.runtime'
+$hostPackage = 'com.taobao.idlefish.y'
+$testPackage = 'com.taobao.idlefish.y.test'
+$pluginPackage = 'io.github.supermonster003.idlefish6.plugin.python.runtime'
 $runnerComponent = "$testPackage/androidx.test.runner.AndroidJUnitRunner"
-$testClass = 'org.autojs.autojs.core.plugin.python.PythonRuntimeRealPluginStagingTimeoutDiagnosticTest'
+$testClass = 'com.taobao.idlefish.y.core.plugin.python.PythonRuntimeRealPluginStagingTimeoutDiagnosticTest'
 $testMethod = 'stagingDeadlineFailsBeforeOldBinderDeathThenExactRebindRunsFiniteReliablePipeOnce'
-$optInArgument = 'autojs.python.r2.stagingTimeout.enabled'
+$optInArgument = 'idlefish.python.r2.stagingTimeout.enabled'
 $expectedUserIds = @('0', '10')
 
 function Resolve-ExactFile {
@@ -617,7 +617,7 @@ $deviceFingerprint = Get-DeviceProperty -Property 'ro.build.fingerprint' -Label 
 
 $temporaryRoot = Join-Path `
     ([IO.Path]::GetTempPath()) `
-    ("autojs6-python-r2-staging-timeout-" + [Guid]::NewGuid().ToString('N'))
+    ("idlefish6-python-r2-staging-timeout-" + [Guid]::NewGuid().ToString('N'))
 [void] (New-Item -ItemType Directory -Path $temporaryRoot)
 
 $hostInstalled = $false

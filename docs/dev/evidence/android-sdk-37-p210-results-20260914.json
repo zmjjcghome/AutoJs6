@@ -225,7 +225,7 @@
       "compat": {
         "enabled": true,
         "source": "packageOverrides",
-        "definition": "ChangeId(437043173; name=FILTER_GENERIC_OTP; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+        "definition": "ChangeId(437043173; name=FILTER_GENERIC_OTP; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
       },
       "installedApkSha256": "23854f0cca57e94424792a293f4fbeb3ec6dfe086b0302b8cd35b67fcb3fd0b5",
       "scriptSha256": "e02dc54c5a8976d6e8e6072393da03f887aa286e42001f0349be17ecef8dbf20",
@@ -499,7 +499,7 @@
       "compat": {
         "enabled": false,
         "source": "packageOverrides",
-        "definition": "ChangeId(437043173; name=FILTER_GENERIC_OTP; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=false}; rawOverrides={org.autojs.autojs6=false})"
+        "definition": "ChangeId(437043173; name=FILTER_GENERIC_OTP; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=false}; rawOverrides={com.taobao.idlefish.y=false})"
       },
       "installedApkSha256": "b068ac720b55d7efed94db1fa86e8104eca416cc2909bbba54781afcc4c6e28f",
       "scriptSha256": "346b4b2fc5738694c05d66c96b568e57c6d76217fc76e2fe76ef2b0d1d3d2238",

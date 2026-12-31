@@ -20,7 +20,7 @@ are not counted), both participants reporting images.getScreenCaptureOptions() w
 point (the Rhino probe also checks that the bean property shared is a boolean), no failed Rhino capture, at most one refused
 Node capture per re-request and no host crash. The notices are expected in the language of the host: English by default,
 --locale zh-CN sets the app locale with `cmd locale set-app-locales` (API 33+) for the run and expects the simplified Chinese
-resources. Needs AutoJs6-Plugin-NodeJs-Runtime on the device and a debuggable host (probes go through run-as); --grant allows
+resources. Needs Idlefish6-Plugin-NodeJs-Runtime on the device and a debuggable host (probes go through run-as); --grant allows
 PROJECT_MEDIA with appops (emulators only), on a phone the consent dialogs are confirmed by hand. Output: one PASS / FAIL line
 per scenario with the key values; --verbose adds the probe and notice lines.
 """
@@ -187,7 +187,7 @@ def evaluate(key, lines, script_label, node_label, consents, crashes, separate, 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("-s", "--serial", required=True)
-    parser.add_argument("--package", default="org.autojs.autojs6")
+    parser.add_argument("--package", default="com.taobao.idlefish.y")
     parser.add_argument("--scenarios", default="EF")
     parser.add_argument("--locale", choices=sorted(TEXTS), default="en")
     parser.add_argument("--grant", action="store_true")

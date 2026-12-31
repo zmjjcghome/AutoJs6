@@ -1,6 +1,6 @@
 # Dev connection script lifecycle (JetBrains plugin roadmap P7.4), 2026-11-19
 
-Roadmap: `D:/idea-projects/AutoJs6-JetBrains-Plugin/ROADMAP.md` P7.4, Q31 = A (results are merged there from the board notes `notes/jetbrains/p7-4-roadmap-patch.md`). Protocol text: `AutoJs6-VSCode-Extension/protocol.md` section 12. Draft: `notes/jetbrains/spike-run-session.md` ("宿主事件的帧格式草案").
+Roadmap: `D:/idea-projects/Idlefish6-JetBrains-Plugin/ROADMAP.md` P7.4, Q31 = A (results are merged there from the board notes `notes/jetbrains/p7-4-roadmap-patch.md`). Protocol text: `Idlefish6-VSCode-Extension/protocol.md` section 12. Draft: `notes/jetbrains/spike-run-session.md` ("宿主事件的帧格式草案").
 
 ## What changed
 

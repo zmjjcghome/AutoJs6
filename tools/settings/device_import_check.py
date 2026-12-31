@@ -13,9 +13,9 @@ PHASE is one of
            wizard does) and b.zip (plugin_enable_state with one installed plugin flipped and a package that is not
            installed, item 4), then sets and applies the "B" values. a-v2.zip, a copy of a.zip with formatVersion 2
            (item 3, archive_inspect.py --set-format-version), is pushed next to them. a.zip is pulled to DIR.
-  open     opens "Manage AutoJs6 settings" with the import wizard, or the export wizard with --wizard export
+  open     opens "Manage Idlefish6 settings" with the import wizard, or the export wizard with --wizard export
            (device/open_transfer.js); the maintainer chooses the file and goes through the wizard (no taps are sent).
-  page     opens "Manage AutoJs6 settings" without a wizard ("Undo last import", "Restore default settings...").
+  page     opens "Manage Idlefish6 settings" without a wizard ("Undo last import", "Restore default settings...").
   verify   checks that the values are --expect (A after an import of a.zip, B after its undo), applied without a
            restart (theme color, night mode; language and launcher icon when given), the test token kept, the
            internal backups at most 5; pulls the newest operation backup written since prepare (T20, P9.1) to DIR
@@ -72,7 +72,7 @@ import archive_inspect  # noqa: E402
 import device_store_check as base  # noqa: E402
 
 REMOTE_DIR = "/sdcard/Download/aj6-import-check"
-ACTIVITY = "org.autojs.autojs.ui.settings.transfer.SettingsTransferActivity"
+ACTIVITY = "com.taobao.idlefish.y.ui.settings.transfer.SettingsTransferActivity"
 
 
 def js(value):

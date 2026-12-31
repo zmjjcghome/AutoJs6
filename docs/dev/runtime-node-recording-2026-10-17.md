@@ -6,7 +6,7 @@ claim full Rhino API parity or publication of a new runtime release.
 
 ## Delivered behavior
 
-- `screen_recorder` and `autojs6:screen_recorder` expose start(path, options?),
+- `screen_recorder` and `idlefish6:screen_recorder` expose start(path, options?),
   stop(options?), cancel(options?) and getStatus(options?) in the main thread and
   real CJS/ESM/nested Workers. Video is H.264 MP4; audio is none (default, also
   false), microphone, playback or mixed. AAC uses 48 kHz mono and a 128 kbit/s
@@ -72,7 +72,7 @@ with 40 ms video inspection steps, not a precision latency benchmark.
 The Worker matrix fixture was adjusted to allow time for six real recordings
 before its rotation checkpoint and to keep result JSON below the console's
 per-line limit. The raw-permission case now expects the existing
-ERR_AUTOJS6_BRIDGE_CAPABILITY_NOT_DECLARED code. Ace's assertion accepts the
+ERR_IDLEFISH6_BRIDGE_CAPABILITY_NOT_DECLARED code. Ace's assertion accepts the
 qualified ActiveRecording return type actually displayed by TypeScript. These
 fixture corrections did not relax media, image or capability assertions.
 

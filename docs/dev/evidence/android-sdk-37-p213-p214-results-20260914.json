@@ -23,58 +23,58 @@
       "success": true,
       "stages": {
         "initial": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 97827805,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{90141aa u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{90141aa u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "refreshed": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 97827805,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{90141aa u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{90141aa u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "recreated": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 109397990,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{90141aa u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{90141aa u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "self-exit": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 28408358,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:18 +0800\nProcess: org.autojs.autojs6 (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:18 +0800\nProcess: com.taobao.idlefish.y (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{a4f8a3e u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{a4f8a3e u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "multiple-processes": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 82347399,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:35 +0800\nProcess: org.autojs.autojs6:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: org.autojs.autojs6 (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:35 +0800\nProcess: com.taobao.idlefish.y:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.taobao.idlefish.y (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{64e9d88 u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{64e9d88 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "user-stop": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 43794225,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: org.autojs.autojs6 (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: org.autojs.autojs6:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: org.autojs.autojs6 (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: com.taobao.idlefish.y (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: com.taobao.idlefish.y:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.taobao.idlefish.y (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{c0956b9 u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{c0956b9 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         }
       },
       "observers": [
@@ -130,58 +130,58 @@
       "success": true,
       "stages": {
         "initial": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 225635156,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: org.autojs.autojs6 (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: org.autojs.autojs6 (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: org.autojs.autojs6:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: org.autojs.autojs6 (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.taobao.idlefish.y (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: com.taobao.idlefish.y (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: com.taobao.idlefish.y:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.taobao.idlefish.y (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{4e5a7a5 u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{4e5a7a5 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "refreshed": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 225635156,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: org.autojs.autojs6 (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: org.autojs.autojs6 (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: org.autojs.autojs6:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: org.autojs.autojs6 (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.taobao.idlefish.y (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: com.taobao.idlefish.y (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: com.taobao.idlefish.y:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.taobao.idlefish.y (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{4e5a7a5 u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{4e5a7a5 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "recreated": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 236305199,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: org.autojs.autojs6 (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: org.autojs.autojs6 (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: org.autojs.autojs6:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: org.autojs.autojs6 (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.taobao.idlefish.y (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: com.taobao.idlefish.y (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: com.taobao.idlefish.y:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.taobao.idlefish.y (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{4e5a7a5 u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{4e5a7a5 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "self-exit": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 234391957,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:45:57 +0800\nProcess: org.autojs.autojs6 (PID 7068)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:45:57 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 7123)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: org.autojs.autojs6 (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: org.autojs.autojs6 (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: org.autojs.autojs6:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: org.autojs.autojs6 (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:45:57 +0800\nProcess: com.taobao.idlefish.y (PID 7068)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:45:57 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 7123)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.taobao.idlefish.y (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: com.taobao.idlefish.y (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: com.taobao.idlefish.y:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.taobao.idlefish.y (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{242d743 u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{242d743 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "multiple-processes": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 79701416,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:46:11 +0800\nProcess: org.autojs.autojs6:crash_report (PID 7963)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:45:57 +0800\nProcess: org.autojs.autojs6 (PID 7068)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:45:57 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 7123)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: org.autojs.autojs6 (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: org.autojs.autojs6 (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: org.autojs.autojs6:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: org.autojs.autojs6 (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:46:11 +0800\nProcess: com.taobao.idlefish.y:crash_report (PID 7963)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:45:57 +0800\nProcess: com.taobao.idlefish.y (PID 7068)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:45:57 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 7123)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.taobao.idlefish.y (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: com.taobao.idlefish.y (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: com.taobao.idlefish.y:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.taobao.idlefish.y (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{3e56d0d u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{3e56d0d u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "user-stop": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 232243694,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:46:17 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 7623)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:46:17 +0800\nProcess: org.autojs.autojs6 (PID 7553)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 8054\n\n2026-09-14 11:46:11 +0800\nProcess: org.autojs.autojs6:crash_report (PID 7963)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:45:57 +0800\nProcess: org.autojs.autojs6 (PID 7068)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:45:57 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 7123)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: org.autojs.autojs6 (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: org.autojs.autojs6 (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: org.autojs.autojs6:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: org.autojs.autojs6 (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: org.autojs.autojs6 (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop org.autojs.autojs6 due to from pid 5347\n\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\n2026-09-14 11:46:17 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 7623)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:46:17 +0800\nProcess: com.taobao.idlefish.y (PID 7553)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 8054\n\n2026-09-14 11:46:11 +0800\nProcess: com.taobao.idlefish.y:crash_report (PID 7963)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:45:57 +0800\nProcess: com.taobao.idlefish.y (PID 7068)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:45:57 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 7123)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6595)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:56 +0800\nProcess: com.taobao.idlefish.y (PID 6540)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6947\n\n2026-09-14 11:44:41 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 6062)\nSystem termination; see the reason and description\nSystem reason: REASON_OTHER (13), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:44:41 +0800\nProcess: com.taobao.idlefish.y (PID 5980)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 6527\n\n2026-09-14 11:44:35 +0800\nProcess: com.taobao.idlefish.y:crash_report (PID 6401)\nUnclassified exit; see the reason and description\nSystem reason: REASON_SIGNALED (2), status: 9\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.taobao.idlefish.y (PID 5445)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\nNo system description.\n\n2026-09-14 11:44:18 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 5500)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (PID 4903)\nProcess exited on its own\nSystem reason: REASON_EXIT_SELF (1), status: 0\nPSS / RSS: 0 / 0 KiB\n[ISOLATED NOT NEEDED] isolated not needed\n\n2026-09-14 11:43:02 +0800\nProcess: com.taobao.idlefish.y (PID 4818)\nUser or system stop request\nSystem reason: REASON_USER_REQUESTED (10), status: 0\nPSS / RSS: 0 / 0 KiB\n[FORCE STOP] stop com.taobao.idlefish.y due to from pid 5347\n\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{e61c842 u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{e61c842 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         }
       },
       "observers": [
@@ -237,31 +237,31 @@
       "success": true,
       "stages": {
         "initial": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 114887691,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\nNo system exit records in this time range.\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\nNo system exit records in this time range.\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{146b0d6 u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{146b0d6 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "refreshed": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 114887691,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\nNo system exit records in this time range.\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\nNo system exit records in this time range.\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{146b0d6 u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{146b0d6 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         },
         "recreated": {
-          "activity": "org.autojs.autojs.ui.error.ProcessExitHistoryActivity",
+          "activity": "com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity",
           "instance": 9725005,
-          "report": "Current app: AutoJs6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\norg.autojs.autojs6\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\nNo system exit records in this time range.\n",
+          "report": "Current app: Idlefish6 6.8.0 (5280)\nAPI Lv.37 (Android 17) [Cinnamon Bun]\ncom.taobao.idlefish.y\n\nUp to 20 system records from the last 7 days of this installation, across processes associated with this app. Normal exits and system stops are included; a record does not always indicate a crash. History may be incomplete. PSS / RSS are the last system samples, not memory usage at exit; 0 means no sample. Records may belong to an earlier app version.\n\nNo system exit records in this time range.\n",
           "copyEnabled": true,
           "refreshEnabled": true,
           "title": "Process exit history",
-          "focusedWindow": "mCurrentFocus=Window{146b0d6 u0 org.autojs.autojs6/org.autojs.autojs.ui.error.ProcessExitHistoryActivity}"
+          "focusedWindow": "mCurrentFocus=Window{146b0d6 u0 com.taobao.idlefish.y/com.taobao.idlefish.y.ui.error.ProcessExitHistoryActivity}"
         }
       },
       "observers": [
@@ -339,15 +339,15 @@
         },
         "enabled-before-protection": {
           "protection": "false",
-          "enabled": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
-          "boundLine": "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+          "enabled": "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher",
+          "boundLine": "Bound services:{Service[label=Idlefish6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
           "hostBound": true,
           "nonToolRestriction": false
         },
         "protection-enabled": {
           "protection": "true",
-          "enabled": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
-          "boundLine": "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+          "enabled": "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher",
+          "boundLine": "Bound services:{Service[label=Idlefish6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
           "hostBound": true,
           "nonToolRestriction": false
         },
@@ -360,22 +360,22 @@
         },
         "enable-request-while-protected": {
           "protection": "true",
-          "enabled": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
-          "boundLine": "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+          "enabled": "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher",
+          "boundLine": "Bound services:{Service[label=Idlefish6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
           "hostBound": true,
           "nonToolRestriction": false
         },
         "protection-disabled": {
           "protection": "false",
-          "enabled": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
-          "boundLine": "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+          "enabled": "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher",
+          "boundLine": "Bound services:{Service[label=Idlefish6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
           "hostBound": true,
           "nonToolRestriction": false
         },
         "enabled-after-protection": {
           "protection": "false",
-          "enabled": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
-          "boundLine": "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+          "enabled": "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher",
+          "boundLine": "Bound services:{Service[label=Idlefish6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
           "hostBound": true,
           "nonToolRestriction": false
         },
@@ -423,7 +423,7 @@
         "",
         "",
         "",
-        "Use AutoJs6",
+        "Use Idlefish6",
         "",
         "",
         "",
@@ -431,7 +431,7 @@
         "",
         "",
         "",
-        "AutoJs6 shortcut",
+        "Idlefish6 shortcut",
         "Off",
         "",
         "",
@@ -466,15 +466,15 @@
         },
         "enabled-before-protection": {
           "protection": "false",
-          "enabled": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
-          "boundLine": "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+          "enabled": "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher",
+          "boundLine": "Bound services:{Service[label=Idlefish6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
           "hostBound": true,
           "nonToolRestriction": false
         },
         "protection-enabled": {
           "protection": "true",
-          "enabled": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
-          "boundLine": "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+          "enabled": "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher",
+          "boundLine": "Bound services:{Service[label=Idlefish6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
           "hostBound": true,
           "nonToolRestriction": false
         },
@@ -487,22 +487,22 @@
         },
         "enable-request-while-protected": {
           "protection": "true",
-          "enabled": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
-          "boundLine": "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+          "enabled": "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher",
+          "boundLine": "Bound services:{Service[label=Idlefish6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
           "hostBound": true,
           "nonToolRestriction": false
         },
         "protection-disabled": {
           "protection": "false",
-          "enabled": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
-          "boundLine": "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+          "enabled": "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher",
+          "boundLine": "Bound services:{Service[label=Idlefish6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
           "hostBound": true,
           "nonToolRestriction": false
         },
         "enabled-after-protection": {
           "protection": "false",
-          "enabled": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
-          "boundLine": "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+          "enabled": "com.taobao.idlefish.y/com.taobao.idlefish.y.core.accessibility.AccessibilityServiceUsher",
+          "boundLine": "Bound services:{Service[label=Idlefish6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
           "hostBound": true,
           "nonToolRestriction": false
         },
@@ -550,7 +550,7 @@
         "",
         "",
         "",
-        "Use AutoJs6",
+        "Use Idlefish6",
         "",
         "",
         "",
@@ -558,7 +558,7 @@
         "",
         "",
         "",
-        "AutoJs6 shortcut",
+        "Idlefish6 shortcut",
         "Off",
         "",
         "",
@@ -579,7 +579,7 @@
       "target": 37
     },
     "restrictionReproduced": false,
-    "failedDetailIntent": "Direct ACCESSIBILITY_DETAILS_SETTINGS was denied to shell by OPEN_ACCESSIBILITY_DETAILS_SETTINGS; final runs navigated from ACCESSIBILITY_SETTINGS through Downloaded apps and AutoJs6.",
+    "failedDetailIntent": "Direct ACCESSIBILITY_DETAILS_SETTINGS was denied to shell by OPEN_ACCESSIBILITY_DETAILS_SETTINGS; final runs navigated from ACCESSIBILITY_SETTINGS through Downloaded apps and Idlefish6.",
     "officialSources": [
       "https://blog.google/security/whats-new-in-android-security-privacy-2026/",
       "https://developer.android.com/privacy-and-security/advanced-protection-mode",
@@ -601,7 +601,7 @@
     "target36/app": {
       "path": "build/sdk37-p213-20260914/apks/target36/app.apk",
       "sha256": "4bf66bd2008ae70915f573a55c9efcc40b2424c1da274ce41e6e714cb65d415b",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "target": 36,
       "versionCode": 5280,
       "versionName": "6.8.0"
@@ -609,7 +609,7 @@
     "target36/inrt": {
       "path": "build/sdk37-p213-20260914/apks/target36/inrt.apk",
       "sha256": "453bc438c1c52cb6818fdd116b043466a0677c533961d627130f1a8723746d65",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "target": 29,
       "versionCode": 5280,
       "versionName": "6.8.0"
@@ -617,7 +617,7 @@
     "target37/app": {
       "path": "build/sdk37-p213-20260914/apks/target37/app.apk",
       "sha256": "c7d4809e3cdc3e3f8a47399d8cc3da74e095180450927a3b313f44729ec24206",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "target": 37,
       "versionCode": 5280,
       "versionName": "6.8.0"
@@ -625,7 +625,7 @@
     "target37/inrt": {
       "path": "build/sdk37-p213-20260914/apks/target37/inrt.apk",
       "sha256": "d9e4a354daa33b111bd2a45fd83edf099a63d2235923cfa04bf108cbb8d50cf4",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "target": 37,
       "versionCode": 5280,
       "versionName": "6.8.0"
@@ -633,7 +633,7 @@
     "restored36/app": {
       "path": "build/sdk37-p213-20260914/apks/restored36/app.apk",
       "sha256": "f519c58da6f3d9ce4d18217724126d4a829a1fdaba690ecbfb215940ce1ad234",
-      "package": "org.autojs.autojs6",
+      "package": "com.taobao.idlefish.y",
       "target": 36,
       "versionCode": 5280,
       "versionName": "6.8.0"
@@ -641,7 +641,7 @@
     "restored36/inrt": {
       "path": "build/sdk37-p213-20260914/apks/restored36/inrt.apk",
       "sha256": "bc3574473836cb251c646442226907b8d1d1d65b7d191a8ba66663f1d71a52ec",
-      "package": "org.autojs.autojs6.inrt",
+      "package": "com.taobao.idlefish.y.inrt",
       "target": 29,
       "versionCode": 5280,
       "versionName": "6.8.0"
@@ -649,7 +649,7 @@
   },
   "validation": {
     "jvm": {
-      "name": "org.autojs.autojs.tool.ProcessExitHistoryTest",
+      "name": "com.taobao.idlefish.y.tool.ProcessExitHistoryTest",
       "tests": "12",
       "skipped": "0",
       "failures": "0",
@@ -714,12 +714,12 @@
     }
   },
   "sources": {
-    "app/src/main/java/org/autojs/autojs/tool/ProcessExitHistory.kt": "30dc8427146fc8244d3159364397411d6d18a7ceae709e5edb556ea506072eb3",
-    "app/src/main/java/org/autojs/autojs/ui/error/ProcessExitHistoryActivity.kt": "558c955644dbe3aa0d9e5addcfbe022dcacd81931bd7b017e9f76a606ead02c2",
+    "app/src/main/java/com/taobao/idlefish/y/tool/ProcessExitHistory.kt": "30dc8427146fc8244d3159364397411d6d18a7ceae709e5edb556ea506072eb3",
+    "app/src/main/java/com/taobao/idlefish/y/ui/error/ProcessExitHistoryActivity.kt": "558c955644dbe3aa0d9e5addcfbe022dcacd81931bd7b017e9f76a606ead02c2",
     "app/src/main/res/layout/activity_process_exit_history.xml": "97867914b394fb1caa61a769f416fd7f1854f8ebd46c7e5d5034d27f3e2dc799",
     "tools/sdk37/run_exit_history_probe.py": "dcfb545738e9d0aa6223465346b060142977449bf1c68980c524a56a7a8a5244",
     "tools/sdk37/smoke-exit-history.js": "2028e41596d2929ba8e1633d26846447bf1f00104a0b7b3d9716da533341dc18",
-    "app/src/test/java/org/autojs/autojs/tool/ProcessExitHistoryTest.kt": "119a2259e39d34bcea718077af2fbac3231173fa070c5fc46cd0c4ee330413ac"
+    "app/src/test/java/com/taobao/idlefish/y/tool/ProcessExitHistoryTest.kt": "119a2259e39d34bcea718077af2fbac3231173fa070c5fc46cd0c4ee330413ac"
   },
   "rawArtifacts": [
     {

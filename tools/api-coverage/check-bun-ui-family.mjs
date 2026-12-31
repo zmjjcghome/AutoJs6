@@ -17,11 +17,11 @@ import {resolve, dirname, join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {hostExports} from './host-exports.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), workspace = resolve(root, '..');
-const bun = resolve(workspace, 'AutoJs6-Plugin-Bun-Runtime'), node = resolve(workspace, 'AutoJs6-Plugin-NodeJs-Runtime');
-const ace = resolve(workspace, 'AutoJs6-Plugin-Ace-Editor');
+const bun = resolve(workspace, 'Idlefish6-Plugin-Bun-Runtime'), node = resolve(workspace, 'Idlefish6-Plugin-NodeJs-Runtime');
+const ace = resolve(workspace, 'Idlefish6-Plugin-Ace-Editor');
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 execFileSync(process.execPath, [resolve(bun, 'tools/host-client/sync-ui-family.mjs'), '--check', '--node-root', node], {stdio: 'inherit'});
-const clientFile = resolve(bun, 'app/src/main/assets/autojs6/host-client.mjs'), clientText = read(clientFile);
+const clientFile = resolve(bun, 'app/src/main/assets/idlefish6/host-client.mjs'), clientText = read(clientFile);
 const portable = read(resolve(node, 'tools/nodejs/api/portable-ui-compose.js'));
 assert(clientText.includes(portable), 'The Bun UI facade differs from Node portable-ui-compose.js (run Node tools/nodejs/api/sync-ui-compose.js)');
 const directory = mkdtempSync(join(tmpdir(), 'aj6-bun-ui-family-'));
@@ -41,8 +41,8 @@ const hostCalls = [];
 const host = await client(FAMILY, hostCalls);
 
 // host-client.d.mts type-checks.
-const ts = createRequire(import.meta.url)(resolve(ace, JSON.parse(read(resolve(ace, 'tools/ace-lsp/ace-builds-lock.json'))).assetRoot, 'autojs6/typescript/typescript.js'));
-const declarationsFile = resolve(bun, 'app/src/main/assets/autojs6/host-client.d.mts');
+const ts = createRequire(import.meta.url)(resolve(ace, JSON.parse(read(resolve(ace, 'tools/ace-lsp/ace-builds-lock.json'))).assetRoot, 'idlefish6/typescript/typescript.js'));
+const declarationsFile = resolve(bun, 'app/src/main/assets/idlefish6/host-client.d.mts');
 const program = ts.createProgram([declarationsFile], {noEmit: true, strict: true, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.NodeNext,
   moduleResolution: ts.ModuleResolutionKind.NodeNext, lib: ['lib.es2022.d.ts', 'lib.dom.d.ts'], types: []});
 const diagnostics = ts.getPreEmitDiagnostics(program).filter(item => item.file?.fileName.endsWith('host-client.d.mts'))
@@ -131,7 +131,7 @@ for (const name of ['newWebSocket', 'newInjectableWebView', 'newInjectableWebCli
 assert.deepEqual(hostCalls, [], 'Reading the family must not call the host');
 
 // Host routes: the client's window method lists equal the broker's; the facade's terminal methods are host terminal routes.
-const engine = name => read(resolve(root, 'app/src/main/java/org/autojs/autojs/engine', name));
+const engine = name => read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/engine', name));
 const broker = engine('BunHostCapabilityBroker.kt'), bridge = engine('BunAutomationBridge.kt');
 const strings = body => [...body.matchAll(/["'](\w+)["']/g)].map(match => match[1]).sort();
 const list = (text, pattern) => { const body = text.match(pattern)?.[1]; assert(body, `${pattern}`); return strings(body); };
@@ -146,7 +146,7 @@ for (const pattern of [/Grants\.TERMINAL_CONTROL to NodeBridgeModules\.terminalM
   /Grants\.FLOATY_RAW in grants\)/, /Grants\.FLOATY_TOUCH in grants\)/]) assert(pattern.test(bridge), `BunAutomationBridge ${pattern}`);
 for (const pattern of [/BunHostCapabilityGrants\.FLOATY_CONTROL ->/, /if \(method in FLOATY_PERMISSION_METHODS\) awaitImageCall\(NodeBridgeModules\.UI_OVERLAY/, /NodeBridgeModules\.uiMethods - FLOATY_WINDOW_METHODS/,
   /NodeBridgeModules\.uiMethods - ACTIVITY_WINDOW_METHODS/]) assert(pattern.test(broker), `BunHostCapabilityBroker ${pattern}`);
-const grantsFile = read(resolve(root, 'app/src/main/java/org/autojs/autojs/core/plugin/bun/BunHostCapabilityGrants.kt'));
+const grantsFile = read(resolve(root, 'app/src/main/java/com/taobao/idlefish/y/core/plugin/bun/BunHostCapabilityGrants.kt'));
 const preferences = read(resolve(root, 'app/src/main/res/xml/fragment_plugin_settings_preferences_official.xml'));
 const resources = read(resolve(root, 'app/src/main/res/values/strings_bun_ui_family.xml'));
 const hostCapability = declarations.match(/export type HostCapability = ([^;]*);/)[1];

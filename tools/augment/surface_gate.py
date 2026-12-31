@@ -7,11 +7,11 @@ the actual surfaces to app/build/script-modules-surface/ and fails when they dif
 tools/augment/baseline/:
     surface-jvm.txt             the global object with every top-level module of the layer mounted on the JVM
                                 (described by surface_snapshot.js, in the line format of device_surface_snapshot.py)
-    script-modules-surface.txt  autojs6/script-modules.json: modules, functions with the arity of each overload,
+    script-modules-surface.txt  idlefish6/script-modules.json: modules, functions with the arity of each overload,
                                 accessors, installs and Java classes
 --diff (the default) prints the differences between the actual files and the baselines. After an intended change of the
 surface:
-    gradlew :app:testAppDebugUnitTest --tests org.autojs.autojs.runtime.api.modules.ScriptSurfaceGateTest
+    gradlew :app:testAppDebugUnitTest --tests com.taobao.idlefish.y.runtime.api.modules.ScriptSurfaceGateTest
     py -3.12 -I tools/augment/surface_gate.py --update
 and commit the baseline diff together with the change. Lines starting with "#" are comments and not compared.
 """

@@ -2,17 +2,17 @@
 
 > 现状以同目录 [ROADMAP.md](ROADMAP.md) 为准: 本文的决策已迁入其第 2 节 (2026-11-07), 实施与验收 (P0 - P5) 已于 2026-11-12 完成并回填在 ROADMAP. 本文只保留立项前的评估记录, 不再更新.
 
-日期: 2026-11-07. 范围: AutoJs6 宿主 6.8.1 开发版 (master, 2ce4e5d044 之后). 本文是立项前的评估, 决策定稿后迁入同目录 ROADMAP.md.
+日期: 2026-11-07. 范围: Idlefish6 宿主 6.8.1 开发版 (master, 2ce4e5d044 之后). 本文是立项前的评估, 决策定稿后迁入同目录 ROADMAP.md.
 
-起因: 对比 jdkshen/ai.js-pro 时看到它的 `images.shareScreenCapture()` / `useSharedScreenCapture(token)` 让多个引擎共用一次录屏授权. 本文核对 AutoJs6 的现状, Android 的约束, 以及 ai.js-pro 的实现, 给出建议方案与待拍板的分叉.
+起因: 对比 jdkshen/ai.js-pro 时看到它的 `images.shareScreenCapture()` / `useSharedScreenCapture(token)` 让多个引擎共用一次录屏授权. 本文核对 Idlefish6 的现状, Android 的约束, 以及 ai.js-pro 的实现, 给出建议方案与待拍板的分叉.
 
 ## 1. 结论先说
 
-- AutoJs6 现在是 "一个消费者一次授权一个投影": 每个 Rhino 脚本, 每个 `engines.execScript` 子脚本, 每次 Node / Bun 执行, 每个 Web 页面的 getDisplayMedia, 3-Stove Agent 的每次执行都各自走一遍系统授权框并各建一个 MediaProjection.
+- Idlefish6 现在是 "一个消费者一次授权一个投影": 每个 Rhino 脚本, 每个 `engines.execScript` 子脚本, 每次 Node / Bun 执行, 每个 Web 页面的 getDisplayMedia, 3-Stove Agent 的每次执行都各自走一遍系统授权框并各建一个 MediaProjection.
 - Android 系统同一时刻只允许一个活动的 MediaProjection: AOSP `MediaProjectionManagerService.startProjectionLocked` 在新投影启动时调用 `mProjectionGrant.stop(STOP_NEW_PROJECTION)` 停掉已有投影. 因此两个并发截屏消费者 (例如主脚本 + 子脚本, 或脚本 + MCP 回退路径) 会互相打断: 后来者停掉先到者, 先到者下次 `captureScreen` 又重新申请 (6.8.0 起 "系统释放截图器后再次申请授权"), 形成反复弹窗. 这是代码分析加 AOSP 源码得出的结论, 还没有在真机上用两脚本交替截图复现, 立项后第一步就是补这个用例.
 - 所以 "共享截屏会话" 不只是省一次点击, 而是让多消费者并发截屏在 Android 14+ 上可用的唯一路径. 建议做 "进程级共享会话" (方案 B), 不照搬 ai.js-pro 的显式凭据 API (方案 A), 后者解决不了 Node / Bun / MCP 这些不经脚本源码传递凭据的消费者.
 
-## 2. AutoJs6 现状
+## 2. Idlefish6 现状
 
 ### 2.1 链路
 
@@ -46,7 +46,7 @@
 
 ## 3. ai.js-pro 的做法
 
-实现在 `com.stardust.autojs.core.image.capture.SharedCaptureRegistry` 与 `runtime/api/Images.java` (dev-763, 2026-10-02):
+实现在 `com.stardust.idlefish.core.image.capture.SharedCaptureRegistry` 与 `runtime/api/Images.java` (dev-763, 2026-10-02):
 
 - 所有者脚本先正常申请授权, 再调用 `shareScreenCapture()`: 把自己的 ScreenCapturer 移交给注册表里的会话, 换回一个 UUID 凭据; 所有者自己也只持有一个租约.
 - 子引擎拿到凭据后调用 `useSharedScreenCapture(token)` 取得租约, 之后 `captureScreen()` 走会话; 凭据只在当前进程有效, 由脚本自己传给子引擎 (例如拼进 `engines.execScript` 的源码).

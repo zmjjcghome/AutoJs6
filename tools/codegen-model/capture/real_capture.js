@@ -9,7 +9,7 @@ if (config.format !== 1 || !/^[a-f0-9]{32}$/.test(config.runId) ||
     !control.endsWith("/files/codegen-real/" + config.runId + "/")) {
     throw new Error("Invalid real capture configuration");
 }
-let api = org.autojs.autojs.core.accessibility;
+let api = com.taobao.idlefish.y.core.accessibility;
 let accessibilityTool = new api.AccessibilityTool(context);
 let gson = new com.google.gson.GsonBuilder().disableHtmlEscaping().create();
 let lastRequest = "";
@@ -62,11 +62,11 @@ try {
                     raw = null;
                     sleep(100);
                 }
-                if (!raw) throw new Error("Open the selected app, dismiss overlays and enable AutoJs6 accessibility");
+                if (!raw) throw new Error("Open the selected app, dismiss overlays and enable Idlefish6 accessibility");
                 let root = api.NodeInfo.Companion.capture(context, raw);
                 if (String(root.getPackageName()) !== config.expectedPackage) throw new Error("Active package changed");
                 let stamp = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", java.util.Locale.US).format(new java.util.Date());
-                let snapshot = new api.LayoutSnapshotFiles.LayoutSnapshot(1, "AutoJs6", stamp, api.NodeInfoSnapshot.Companion.of(root));
+                let snapshot = new api.LayoutSnapshotFiles.LayoutSnapshot(1, "Idlefish6", stamp, api.NodeInfoSnapshot.Companion.of(root));
                 let json = String(gson.toJson(snapshot));
                 if (json.length > 16000000) throw new Error("Layout is too large");
                 pending = "snapshot-" + request.requestId + ".layout.json";

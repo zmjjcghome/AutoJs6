@@ -33,7 +33,7 @@ static char *read_path(JNIEnv *env, jbyteArray bytes) {
 }
 
 JNIEXPORT jint JNICALL
-Java_org_autojs_autojs_model_explorer_PrivilegedFileNative_renameNoReplaceInternal(
+Java_com_taobao_idlefish_y_model_explorer_PrivilegedFileNative_renameNoReplaceInternal(
         JNIEnv *env, jclass type, jbyteArray source_bytes, jbyteArray destination_bytes) {
     (void)type;
     char *source = read_path(env, source_bytes);
@@ -52,7 +52,7 @@ Java_org_autojs_autojs_model_explorer_PrivilegedFileNative_renameNoReplaceIntern
 }
 
 JNIEXPORT jint JNICALL
-Java_org_autojs_autojs_model_explorer_PrivilegedFileNative_exchangeInternal(
+Java_com_taobao_idlefish_y_model_explorer_PrivilegedFileNative_exchangeInternal(
         JNIEnv *env, jclass type, jbyteArray source_bytes, jbyteArray destination_bytes) {
     (void)type;
     char *source = read_path(env, source_bytes);
@@ -75,7 +75,7 @@ Java_org_autojs_autojs_model_explorer_PrivilegedFileNative_exchangeInternal(
 #define MAX_ALL_XATTR_BYTES (1024 * 1024)
 
 JNIEXPORT jint JNICALL
-Java_org_autojs_autojs_model_explorer_PrivilegedFileNative_tryLockInternal(
+Java_com_taobao_idlefish_y_model_explorer_PrivilegedFileNative_tryLockInternal(
         JNIEnv *env, jclass type, jint fd) {
     (void)env;
     (void)type;
@@ -218,7 +218,7 @@ static int compare_metadata(int source_fd, int destination_fd) {
 }
 
 JNIEXPORT jint JNICALL
-Java_org_autojs_autojs_model_explorer_PrivilegedFileNative_compareSaveMetadataInternal(
+Java_com_taobao_idlefish_y_model_explorer_PrivilegedFileNative_compareSaveMetadataInternal(
         JNIEnv *env, jclass type, jint source_fd, jint destination_fd) {
     (void)env;
     (void)type;
@@ -226,7 +226,7 @@ Java_org_autojs_autojs_model_explorer_PrivilegedFileNative_compareSaveMetadataIn
 }
 
 JNIEXPORT jint JNICALL
-Java_org_autojs_autojs_model_explorer_PrivilegedFileNative_copySaveMetadataInternal(
+Java_com_taobao_idlefish_y_model_explorer_PrivilegedFileNative_copySaveMetadataInternal(
         JNIEnv *env, jclass type, jint source_fd, jint destination_fd) {
     (void)env;
     (void)type;

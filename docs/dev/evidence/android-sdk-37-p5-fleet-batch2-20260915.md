@@ -51,7 +51,7 @@ HTML-Previewer 与 OpenCC 的 manifest 契约测试断言 `requestedPermissions`
 
 ### 3.2 平台插件按 Gradle 版本封顶 AGP; AGP 9.3 库模块拒绝 source-set 覆盖
 
-`autojs6-platform-versions` 1.8.1 按 wrapper 版本选最高 AGP: Gradle 9.3.0 只到 9.0.1, 而 compileSdk 37 需要 AGP 9.1.1+ ("The highest AGP available ... on Gradle 9.3.0 is 9.0.1, but this project requires AGP 9.1.1 or higher"). 10 个仓库先单独提交 wrapper 9.3.0 -> 9.5.0 (解析到 AGP 9.3.2, Yolo-NCNN 已验证): MLKit-OCR `56cb291`, Paddle v3 `b0fe113`, v4 `947781c`, v5 `754ec1c`, v6 `27f442a`, Rapid v3 `e9e2331`, v6 `5c0e01e`, Ace-Editor `3501db2`, MLKit-Barcode `413aaaa`, NodeJs-Runtime `e02eec5`. Paddle v4-v6 的 `libs/ppocr-android-sdk` 与 `libs/ppocrvN-plugin-runtime` 在 AGP 9.3 下配置失败 (`ClassCastException: DefaultAndroidLibrarySourceSet_Decorated -> AndroidLibrarySourceSet`), 原因是库模块脚本的 `sourceSets.named("main") { kotlin.directories += "src/main/java" }`; AGP 内建 Kotlin 已编译 `src/main/java`, 删除该块即可 (app 模块不受影响).
+`idlefish6-platform-versions` 1.8.1 按 wrapper 版本选最高 AGP: Gradle 9.3.0 只到 9.0.1, 而 compileSdk 37 需要 AGP 9.1.1+ ("The highest AGP available ... on Gradle 9.3.0 is 9.0.1, but this project requires AGP 9.1.1 or higher"). 10 个仓库先单独提交 wrapper 9.3.0 -> 9.5.0 (解析到 AGP 9.3.2, Yolo-NCNN 已验证): MLKit-OCR `56cb291`, Paddle v3 `b0fe113`, v4 `947781c`, v5 `754ec1c`, v6 `27f442a`, Rapid v3 `e9e2331`, v6 `5c0e01e`, Ace-Editor `3501db2`, MLKit-Barcode `413aaaa`, NodeJs-Runtime `e02eec5`. Paddle v4-v6 的 `libs/ppocr-android-sdk` 与 `libs/ppocrvN-plugin-runtime` 在 AGP 9.3 下配置失败 (`ClassCastException: DefaultAndroidLibrarySourceSet_Decorated -> AndroidLibrarySourceSet`), 原因是库模块脚本的 `sourceSets.named("main") { kotlin.directories += "src/main/java" }`; AGP 内建 Kotlin 已编译 `src/main/java`, 删除该块即可 (app 模块不受影响).
 
 ### 3.3 SDK 37 存根的可空标注 (Three-Ember-Player)
 

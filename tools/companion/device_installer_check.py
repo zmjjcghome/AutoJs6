@@ -1,4 +1,4 @@
-"""Device check of the system installer path of AutoJs6 (docs/companion/ROADMAP.md appendix C Q22 A, companion-host-fixes).
+"""Device check of the system installer path of Idlefish6 (docs/companion/ROADMAP.md appendix C Q22 A, companion-host-fixes).
 
 Usage: py -3.12 -I -u tools/companion/device_installer_check.py -s SERIAL COMMAND [options]
 
@@ -24,7 +24,7 @@ import subprocess
 import sys
 import time
 
-HOST = 'org.autojs.autojs6'
+HOST = 'com.taobao.idlefish.y'
 APK_TYPE = 'application/vnd.android.package-archive'
 CHOOSERS = ('ResolverActivity', 'ChooserActivity')
 failed = False

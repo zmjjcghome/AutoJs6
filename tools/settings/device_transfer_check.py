@@ -1,4 +1,4 @@
-"""Device checks of the page "Manage AutoJs6 settings" and its export wizard (docs/settings/ROADMAP.md P6.2 - P6.4, E3).
+"""Device checks of the page "Manage Idlefish6 settings" and its export wizard (docs/settings/ROADMAP.md P6.2 - P6.4, E3).
 
 Usage: py -3.12 -I tools/settings/device_transfer_check.py -s SERIAL CHECK --out DIR [--install APK]
        [--locale TAG] [--settle SECONDS]
@@ -14,7 +14,7 @@ CHECK is one of
            state, not from the remembered one). The remembered selection and the rotation are restored afterwards.
   wizard   P6.3 / P6.4: opens the page with the export wizard and saves DIR/wizard-<locale>.png; the maintainer then
            goes through the wizard on the device (dialogs and the system "save" page are not tapped by this script).
-  collect  P6.4: saves DIR/collect-<locale>.png (the done page), pulls the newest /sdcard/Download/autojs6-settings-*.zip
+  collect  P6.4: saves DIR/collect-<locale>.png (the done page), pulls the newest /sdcard/Download/idlefish6-settings-*.zip
            into DIR and checks it with archive_inspect.py (--expect-categories N, --expect-ids IDS).
 
 --locale sets the language of the app (`cmd locale set-app-locales`, Android 13+) for the check and restores the
@@ -35,7 +35,7 @@ sys.path.insert(0, str(HERE))
 import archive_inspect  # noqa: E402
 import device_store_check as base  # noqa: E402
 
-ACTIVITY = "org.autojs.autojs.ui.settings.transfer.SettingsTransferActivity"
+ACTIVITY = "com.taobao.idlefish.y.ui.settings.transfer.SettingsTransferActivity"
 
 
 def resumed_activity(serial):
@@ -127,9 +127,9 @@ def rotate_check(args, tag):
 def collect_check(args, tag):
     base.screenshot(args.serial, args.out / f"collect-{tag}.png")
     listing = base.adb(args.serial, "shell", "ls", "-t", "/sdcard/Download/").stdout.split()
-    names = [n for n in listing if n.startswith("autojs6-settings-") and n.endswith(".zip")]
+    names = [n for n in listing if n.startswith("idlefish6-settings-") and n.endswith(".zip")]
     if not names:
-        print("FAIL no autojs6-settings-*.zip in /sdcard/Download")
+        print("FAIL no idlefish6-settings-*.zip in /sdcard/Download")
         return 1
     local = args.out / f"{args.serial}-{names[0]}"
     local.parent.mkdir(parents=True, exist_ok=True)

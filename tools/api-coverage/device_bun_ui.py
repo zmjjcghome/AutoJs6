@@ -2,7 +2,7 @@
 """Device comparison of the Bun UI family (api-coverage roadmap P4.3): host.ui, host.floaty, host.web, host.terminal,
 host.console, host.toast, host.compose and the family's globals against Rhino.
 
-The cases are those of the Node runtime (AutoJs6-Plugin-NodeJs-Runtime tools/nodejs/api/ui-family/cases.js, P3.3):
+The cases are those of the Node runtime (Idlefish6-Plugin-NodeJs-Runtime tools/nodejs/api/ui-family/cases.js, P3.3):
 [id, Rhino expression, runtime expression] or [id, null, runtime expression, expected]; the runtime expressions see ui,
 floaty, web, terminal, console, toast and compose (here the host client's namespaces) and the family's globals (here those
 of host.global). A case whose id ends with "~" waits for an event. The host is expected to hold the overlay permission and
@@ -166,7 +166,7 @@ def bun_script(args, sources, modes, run):
     worker = common + """
 self.onmessage = async () => {
     try {
-        const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+        const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
         await aj6Run(aj6Env(await createHostClient()), AJ6_CASES, (i, r) => postMessage([i, r]));
     } catch (e) {
         postMessage([-2, String(e && e.stack || e)]);
@@ -177,7 +177,7 @@ self.onmessage = async () => {
     return ('"bun";\n' + f"const AJ6_RUN = '{run}', AJ6_MODES = {json.dumps(modes)};\n" + common + """
 (async () => {
     try {
-        const {createHostClient} = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+        const {createHostClient} = await import(process.env.IDLEFISH6_HOST_CLIENT_MODULE);
         if (AJ6_MODES.includes('main')) await aj6Run(aj6Env(await createHostClient()), AJ6_CASES, (i, r) => aj6Emit(AJ6_RUN, i, r));
         if (AJ6_MODES.includes('worker')) {
             await new Promise(resolve => {
@@ -304,8 +304,8 @@ def main():
     parser.add_argument("phase", choices=["record", "install", "restore", "verify", "grant", "compare", "denied"])
     parser.add_argument("--serial", required=True)
     parser.add_argument("--state", type=Path, help="private state directory (APK copies, recorded grants)")
-    parser.add_argument("--bun", type=Path, default=HERE.parents[2] / "AutoJs6-Plugin-Bun-Runtime", help="Bun runtime checkout")
-    parser.add_argument("--node", type=Path, default=HERE.parents[2] / "AutoJs6-Plugin-NodeJs-Runtime", help="Node runtime checkout (cases)")
+    parser.add_argument("--bun", type=Path, default=HERE.parents[2] / "Idlefish6-Plugin-Bun-Runtime", help="Bun runtime checkout")
+    parser.add_argument("--node", type=Path, default=HERE.parents[2] / "Idlefish6-Plugin-NodeJs-Runtime", help="Node runtime checkout (cases)")
     parser.add_argument("--modes", default="main,worker", help="compare / denied: main and / or worker")
     parser.add_argument("--report", type=Path, help="compare / denied: write the counts and failures as JSON")
     parser.add_argument("--show", type=int, default=40, help="failing cases printed per mode")

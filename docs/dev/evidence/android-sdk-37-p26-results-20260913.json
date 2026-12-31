@@ -42,24 +42,24 @@
             "-s",
             "emulator-5572",
             "shell",
-            "am instrument -w -r -e class 'org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.echMode 2 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+            "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.echMode 2 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
           ],
           "success": true,
           "expected": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
           ],
           "finished": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
           ],
           "statusCodes": [
             1,
@@ -133,24 +133,24 @@
             "-s",
             "emulator-5572",
             "shell",
-            "am instrument -w -r -e class 'org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt false -e sdk37.echMode 2 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+            "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt false -e sdk37.echMode 2 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
           ],
           "success": true,
           "expected": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
           ],
           "finished": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
           ],
           "statusCodes": [
             1,
@@ -168,7 +168,7 @@
           ]
         },
         "compatBefore": [
-          "ChangeId(407952621; name=DEFAULT_ENABLE_CERTIFICATE_TRANSPARENCY; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=false}; rawOverrides={org.autojs.autojs6=false})",
+          "ChangeId(407952621; name=DEFAULT_ENABLE_CERTIFICATE_TRANSPARENCY; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=false}; rawOverrides={com.taobao.idlefish.y=false})",
           "ChangeId(419020719; name=ENABLE_DEFAULT_ENCRYPTED_CLIENT_HELLO; enableSinceTargetSdk=37)"
         ],
         "evidence": [
@@ -224,24 +224,24 @@
             "-s",
             "emulator-5572",
             "shell",
-            "am instrument -w -r -e class 'org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.echMode 1 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+            "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.echMode 1 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
           ],
           "success": true,
           "expected": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
           ],
           "finished": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
           ],
           "statusCodes": [
             1,
@@ -260,7 +260,7 @@
         },
         "compatBefore": [
           "ChangeId(407952621; name=DEFAULT_ENABLE_CERTIFICATE_TRANSPARENCY; enableSinceTargetSdk=37)",
-          "ChangeId(419020719; name=ENABLE_DEFAULT_ENCRYPTED_CLIENT_HELLO; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=false}; rawOverrides={org.autojs.autojs6=false})"
+          "ChangeId(419020719; name=ENABLE_DEFAULT_ENCRYPTED_CLIENT_HELLO; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=false}; rawOverrides={com.taobao.idlefish.y=false})"
         ],
         "evidence": [
           {
@@ -315,24 +315,24 @@
             "-s",
             "emulator-5572",
             "shell",
-            "am instrument -w -r -e class 'org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt false -e sdk37.echMode 1 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+            "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt false -e sdk37.echMode 1 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
           ],
           "success": true,
           "expected": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
           ],
           "finished": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
           ],
           "statusCodes": [
             1,
@@ -406,24 +406,24 @@
             "-s",
             "emulator-5572",
             "shell",
-            "am instrument -w -r -e class 'org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.echMode 1 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+            "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.echMode 1 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
           ],
           "success": true,
           "expected": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
           ],
           "finished": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
           ],
           "statusCodes": [
             1,
@@ -441,7 +441,7 @@
           ]
         },
         "compatBefore": [
-          "ChangeId(407952621; name=DEFAULT_ENABLE_CERTIFICATE_TRANSPARENCY; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})",
+          "ChangeId(407952621; name=DEFAULT_ENABLE_CERTIFICATE_TRANSPARENCY; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})",
           "ChangeId(419020719; name=ENABLE_DEFAULT_ENCRYPTED_CLIENT_HELLO; enableSinceTargetSdk=37)"
         ],
         "evidence": [
@@ -497,24 +497,24 @@
             "-s",
             "emulator-5572",
             "shell",
-            "am instrument -w -r -e class 'org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt false -e sdk37.echMode 2 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+            "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt false -e sdk37.echMode 2 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
           ],
           "success": true,
           "expected": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
           ],
           "finished": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
           ],
           "statusCodes": [
             1,
@@ -533,7 +533,7 @@
         },
         "compatBefore": [
           "ChangeId(407952621; name=DEFAULT_ENABLE_CERTIFICATE_TRANSPARENCY; enableSinceTargetSdk=37)",
-          "ChangeId(419020719; name=ENABLE_DEFAULT_ENCRYPTED_CLIENT_HELLO; enableSinceTargetSdk=37; packageOverrides={org.autojs.autojs6=true}; rawOverrides={org.autojs.autojs6=true})"
+          "ChangeId(419020719; name=ENABLE_DEFAULT_ENCRYPTED_CLIENT_HELLO; enableSinceTargetSdk=37; packageOverrides={com.taobao.idlefish.y=true}; rawOverrides={com.taobao.idlefish.y=true})"
         ],
         "evidence": [
           {
@@ -601,24 +601,24 @@
             "-s",
             "emulator-5574",
             "shell",
-            "am instrument -w -r -e class 'org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt false -e sdk37.echMode 0 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+            "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt false -e sdk37.echMode 0 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
           ],
           "success": true,
           "expected": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
           ],
           "finished": [
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-            "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+            "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
           ],
           "statusCodes": [
             1,
@@ -700,23 +700,23 @@
   "normalApkResources": [
     {
       "variant": "appDebug",
-      "apk": "app\\build\\outputs\\apk\\app\\debug\\autojs6-v6.8.0-universal.apk",
+      "apk": "app\\build\\outputs\\apk\\app\\debug\\idlefish6-v6.8.0-universal.apk",
       "sha256": "3781ae4d6c69a1b945b5cf6a2dd90132f240a72832c981fcc2849fdc7d4a174a",
       "testCaResources": [
         "res/raw/sdk37_test_ca.pem"
       ],
       "badging": [
-        "package: name='org.autojs.autojs6' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+        "package: name='com.taobao.idlefish.y' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
         "targetSdkVersion:'36'"
       ]
     },
     {
       "variant": "appRelease",
-      "apk": "app\\build\\outputs\\apk\\app\\release\\autojs6-v6.8.0-universal.apk",
+      "apk": "app\\build\\outputs\\apk\\app\\release\\idlefish6-v6.8.0-universal.apk",
       "sha256": "7f29fdd02bf3661aaf068c1289efcf8ea0060061bc756e297167d5542f41397a",
       "testCaResources": [],
       "badging": [
-        "package: name='org.autojs.autojs6' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+        "package: name='com.taobao.idlefish.y' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
         "targetSdkVersion:'36'"
       ]
     },
@@ -728,22 +728,22 @@
         "res/raw/sdk37_test_ca.pem"
       ],
       "badging": [
-        "package: name='org.autojs.autojs6.inrt' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+        "package: name='com.taobao.idlefish.y.inrt' versionCode='5280' versionName='6.8.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
         "targetSdkVersion:'29'"
       ]
     }
   ],
   "sourceFiles": [
     {
-      "path": "app/src/main/java/org/autojs/autojs/runtime/api/augment/http/RequestBuilder.kt",
+      "path": "app/src/main/java/com/taobao/idlefish/y/runtime/api/augment/http/RequestBuilder.kt",
       "sha256": "c57eaafc164b753dc4a323b7b470a89bad6937269b3b6215c31a4c8775193103"
     },
     {
-      "path": "app/src/main/java/org/autojs/autojs/runtime/api/augment/http/Http.kt",
+      "path": "app/src/main/java/com/taobao/idlefish/y/runtime/api/augment/http/Http.kt",
       "sha256": "50dea4ee1c0463aae1d1d8cb0425bbb5fa5aca93db954aee6ac175f7b650dc43"
     },
     {
-      "path": "app/src/androidTest/java/org/autojs/autojs/core/http/NetworkSecurityCompatibilityDeviceTest.kt",
+      "path": "app/src/androidTest/java/com/taobao/idlefish/y/core/http/NetworkSecurityCompatibilityDeviceTest.kt",
       "sha256": "0e703fb318220258b83162cec5a31e592910c600b22937d42ef581eb8255cb4d"
     },
     {
@@ -818,21 +818,21 @@
           "-s",
           "emulator-5572",
           "shell",
-          "am instrument -w -r -e class 'org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.defaultEch true org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+          "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.defaultEch true com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
         ],
         "success": false,
         "expected": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
         ],
         "finished": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
         ],
         "statusCodes": [
           1,
@@ -873,12 +873,12 @@
           "-s",
           "emulator-5572",
           "shell",
-          "am instrument -w -r -e class 'org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.defaultEch true -e debug true org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+          "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.defaultEch true -e debug true com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
         ],
         "success": false,
         "expected": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
         ],
         "finished": [],
         "statusCodes": [
@@ -911,16 +911,16 @@
           "-s",
           "emulator-5572",
           "shell",
-          "am instrument -w -r -e class 'org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.echMode 2 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+          "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.echMode 2 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
         ],
         "success": false,
         "expected": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
         ],
         "finished": [],
         "statusCodes": [
@@ -955,22 +955,22 @@
           "-s",
           "emulator-5572",
           "shell",
-          "am instrument -w -r -e class 'org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.echMode 2 org.autojs.autojs6.test/androidx.test.runner.AndroidJUnitRunner"
+          "am instrument -w -r -e class 'com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest,com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest' -e sdk37.tlsHost 10.0.2.2 -e sdk37.defaultCt true -e sdk37.echMode 2 com.taobao.idlefish.y.test/androidx.test.runner.AndroidJUnitRunner"
         ],
         "success": false,
         "expected": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureOptionDoesNotLeakToTheNextRhinoRequest",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#insecureAliasDoesNotLeakToTheNextRhinoRequest"
         ],
         "finished": [
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
-          "org.autojs.autojs.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#debugCaTrustIsLimitedToItsDeclaredDomains",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#explicitCtRejectsAnUnloggedButTrustedChain",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#ctAndEchPolicyDefaultsMatchTheRecordedCompatState",
+          "com.taobao.idlefish.y.core.http.NetworkSecurityCompatibilityDeviceTest#defaultTrustRejectsThePrivateCa"
         ],
         "statusCodes": [
           1,
@@ -1001,14 +1001,14 @@
   },
   "hostJvmTests": [
     {
-      "name": "org.autojs.autojs.core.http.LocalNetworkDiagnosticsTest",
+      "name": "com.taobao.idlefish.y.core.http.LocalNetworkDiagnosticsTest",
       "tests": "5",
       "failures": "0",
       "errors": "0",
       "skipped": "0"
     },
     {
-      "name": "org.autojs.autojs.runtime.api.augment.http.HttpContinuationCompatibilityTest",
+      "name": "com.taobao.idlefish.y.runtime.api.augment.http.HttpContinuationCompatibilityTest",
       "tests": "1",
       "failures": "0",
       "errors": "0",
@@ -1051,7 +1051,7 @@
     "contentSha256": "2331d9f04557e9cde2eadc79c8daec32bc732c8ac6316aa82ff6e10f522fd5b4",
     "jvmTests": [
       {
-        "name": "io.github.supermonster003.autojs6.plugin.offlinedocs.OfflineDocsContractTest",
+        "name": "io.github.supermonster003.idlefish6.plugin.offlinedocs.OfflineDocsContractTest",
         "tests": "2",
         "failures": "0",
         "errors": "0",
