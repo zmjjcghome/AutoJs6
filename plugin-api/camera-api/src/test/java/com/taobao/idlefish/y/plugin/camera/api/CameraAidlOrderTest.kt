@@ -69,7 +69,7 @@ class CameraAidlOrderTest {
     private data class Declaration(val oneway: Boolean, val methods: List<String>)
 
     private companion object {
-        val AIDL_PACKAGE_PATH: Path = Paths.get("org", "idlefish", "plugin", "camera", "api")
+        val AIDL_PACKAGE_PATH: Path = Paths.get("com", "taobao", "idlefish", "y", "plugin", "camera", "api")
 
         val FROZEN = linkedMapOf(
             "ICameraPlugin.aidl" to Declaration(

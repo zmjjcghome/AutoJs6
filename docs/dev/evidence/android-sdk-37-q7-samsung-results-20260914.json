@@ -121,19 +121,19 @@
       "sha256": "deeb533c5db68afe50581cfe20d8a066814799b32c277271bcccb4478a58fba3"
     },
     {
-      "path": "app\\src\\androidTest\\java\\org\\idlefish\\idlefish\\core\\http\\CleartextTrafficDeviceTest.kt",
+      "path": "app\\src\\androidTest\\java\\com\\taobao\\idlefish\\y\\core\\http\\CleartextTrafficDeviceTest.kt",
       "sha256": "6d8f7592b1581cb4ba1b7c8e20755e93af82cc63dee0f044d028befb9126ae2f"
     },
     {
-      "path": "app\\src\\androidTest\\java\\org\\idlefish\\idlefish\\core\\http\\NetworkSecurityCompatibilityDeviceTest.kt",
+      "path": "app\\src\\androidTest\\java\\com\\taobao\\idlefish\\y\\core\\http\\NetworkSecurityCompatibilityDeviceTest.kt",
       "sha256": "0e703fb318220258b83162cec5a31e592910c600b22937d42ef581eb8255cb4d"
     },
     {
-      "path": "app\\src\\androidTest\\java\\org\\idlefish\\idlefish\\core\\looper\\LooperPlatformCompatibilityDeviceTest.kt",
+      "path": "app\\src\\androidTest\\java\\com\\taobao\\idlefish\\y\\core\\looper\\LooperPlatformCompatibilityDeviceTest.kt",
       "sha256": "33783f27939eb23354823928d4fceebbefb81c6dc6de926c965a7ec2ec9a2773"
     },
     {
-      "path": "app\\src\\androidTest\\java\\org\\idlefish\\idlefish\\rhino\\AndroidClassLoaderRawDexDeviceTest.kt",
+      "path": "app\\src\\androidTest\\java\\com\\taobao\\idlefish\\y\\rhino\\AndroidClassLoaderRawDexDeviceTest.kt",
       "sha256": "fabfdbd7ffec09e048b819e532ab7455e4f4e579209d752ee9f1ae3615954d1c"
     },
     {

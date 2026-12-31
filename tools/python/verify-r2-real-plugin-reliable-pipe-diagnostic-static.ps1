@@ -173,7 +173,7 @@ foreach ($entry in $forbiddenRunnerRegexes.GetEnumerator()) {
 }
 $forbiddenTestRegexes = [ordered]@{
     'JUnit assumption or skip' = '(?i)\b(?:Assume|assumeTrue|assumeFalse|assumeNotNull|assumeNoException)\b'
-    'fake provider reference' = 'org\.idlefish\.plugin\.python\.runtime\.fake'
+    'fake provider reference' = 'com\.taobao\.idlefish\.y\.plugin\.python\.runtime\.fake'
     'raw ParcelFileDescriptor dup' = 'ParcelFileDescriptor\s*\.\s*dup\s*\('
     'raw Os dup' = '(?:android\.system\.)?Os\s*\.\s*dup\s*\('
     'raw file-descriptor adoption' = 'ParcelFileDescriptor\s*\.\s*adoptFd\s*\('

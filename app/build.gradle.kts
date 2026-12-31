@@ -2,8 +2,8 @@
 
 import com.android.build.api.artifact.SingleArtifact
 import com.android.build.api.variant.FilterConfiguration
-import com.taobao.idlefish.y.build.alignment.ElfLoadAlignment
-import com.taobao.idlefish.y.build.alignment.VerifyNativePageAlignment
+import org.autojs.build.alignment.ElfLoadAlignment
+import org.autojs.build.alignment.VerifyNativePageAlignment
 import org.gradle.kotlin.dsl.support.uppercaseFirstChar
 import java.nio.ByteBuffer
 import java.nio.ByteOrder

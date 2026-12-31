@@ -60,7 +60,7 @@ Assert-Contains "plugin-api/yolo-api/src/main/aidl/com/taobao/idlefish/y/plugin/
 Assert-Contains "plugin-api/yolo-api/src/main/aidl/com/taobao/idlefish/y/plugin/yolo/api/IYoloCallback.aidl" 'void\s+onDetected'
 Assert-Contains "plugin-api/yolo-api/src/main/aidl/com/taobao/idlefish/y/plugin/yolo/api/IYoloCallback.aidl" 'void\s+onFailed'
 Assert-Contains "plugin-api/yolo-api/src/main/aidl/com/taobao/idlefish/y/plugin/yolo/api/IYoloCallback.aidl" 'void\s+onCancelled'
-Assert-Contains "plugin-api/yolo-api/src/main/java/com/taobao/idlefish/y/plugin/yolo/api/YoloContract.kt" 'SERVICE_ACTION\s*=\s*"org\.idlefish\.plugin\.YOLO"'
+Assert-Contains "plugin-api/yolo-api/src/main/java/com/taobao/idlefish/y/plugin/yolo/api/YoloContract.kt" 'SERVICE_ACTION\s*=\s*"com\.taobao\.idlefish\.y\.plugin\.YOLO"'
 Assert-Contains "plugin-api/yolo-api/src/main/java/com/taobao/idlefish/y/plugin/yolo/api/YoloContract.kt" 'MAX_METADATA_BYTES'
 Assert-Contains "plugin-api/yolo-api/src/main/java/com/taobao/idlefish/y/plugin/yolo/api/YoloContract.kt" 'MAX_DETECTIONS\s*=\s*400'
 Assert-Contains "plugin-api/yolo-api/src/main/java/com/taobao/idlefish/y/plugin/yolo/api/YoloCodec.kt" 'TaggedWire'

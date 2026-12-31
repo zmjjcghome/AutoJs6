@@ -68,7 +68,7 @@ class SpeechAidlOrderTest {
     private data class Declaration(val oneway: Boolean, val methods: List<String>)
 
     private companion object {
-        val AIDL_PACKAGE_PATH: Path = Paths.get("org", "idlefish", "plugin", "speech", "api")
+        val AIDL_PACKAGE_PATH: Path = Paths.get("com", "taobao", "idlefish", "y", "plugin", "speech", "api")
 
         val FROZEN = linkedMapOf(
             "ISpeechPlugin.aidl" to Declaration(

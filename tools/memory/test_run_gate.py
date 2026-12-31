@@ -149,7 +149,7 @@ class BridgeSuiteTest(unittest.TestCase):
         self.assertEqual(list(run_gate.SCENARIOS), run_gate.scenario_list(""))
 
     def test_bridge_methods_exist_in_the_device_test(self):
-        source = (run_gate.ROOT / "app" / "src" / "androidTest" / "java" / "org" / "idlefish" / "idlefish" / "memory" / "bridge"
+        source = (run_gate.ROOT / "app" / "src" / "androidTest" / "java" / "com" / "taobao" / "idlefish" / "y" / "memory" / "bridge"
                   / "BridgeLeakGateDeviceTest.kt").read_text(encoding="utf-8")
         for scenario, method in run_gate.BRIDGE_SCENARIOS.items():
             self.assertIn(f"fun {method}() = gate(\"{scenario}\")", source)

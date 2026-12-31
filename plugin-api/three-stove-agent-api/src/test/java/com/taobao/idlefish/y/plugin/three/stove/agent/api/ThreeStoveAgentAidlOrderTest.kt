@@ -59,7 +59,7 @@ class ThreeStoveAgentAidlOrderTest {
     private data class Declaration(val oneway: Boolean, val methods: List<String>)
 
     private companion object {
-        val AIDL_PACKAGE_PATH: Path = Paths.get("org", "idlefish", "plugin", "three", "stove", "agent", "api")
+        val AIDL_PACKAGE_PATH: Path = Paths.get("com", "taobao", "idlefish", "y", "plugin", "three", "stove", "agent", "api")
 
         val FROZEN = linkedMapOf(
             "IThreeStoveAgentPlugin.aidl" to Declaration(

@@ -274,7 +274,7 @@ class ScriptModuleArityTest {
             pluginBackend(source, receiver)?.let { return it }
             val type = if (receiver[0].isUpperCase()) receiver else Regex("""\bval $receiver\b[^\n]*?\b([A-Z]\w*)\(""").find(source)?.groupValues?.get(1) ?: return null
             val target = classFile(Regex("""^package ([\w.]+)$""", RegexOption.MULTILINE).find(source)!!.groupValues[1], type) ?: run {
-                val import = Regex("""^import (org\.idlefish\.idlefish\.runtime\.api\.(?:augment|modules\.\w+)(?:\.\w+)*)\.$type$""", RegexOption.MULTILINE).find(source) ?: return null
+                val import = Regex("""^import (com\.taobao\.idlefish\.y\.runtime\.api\.(?:augment|modules\.\w+)(?:\.\w+)*)\.$type$""", RegexOption.MULTILINE).find(source) ?: return null
                 classFile(import.groupValues[1], type).also { assertTrue("no file of $type", it != null) }
             }
             return target?.takeIf { it != file && "@ScriptModule" !in text(it) }

@@ -2991,7 +2991,7 @@
     },
     {
       "repository": "shared",
-      "name": "com.taobao.idlefish.y.build.alignment.ApkManifestAlignmentTest",
+      "name": "org.autojs.build.alignment.ApkManifestAlignmentTest",
       "reportSha256": "26ad3739bf001c992fdcff85816d5823f919de55726c46e241e214b4e764a218",
       "tests": 2,
       "failures": 0,
@@ -3000,7 +3000,7 @@
     },
     {
       "repository": "shared",
-      "name": "com.taobao.idlefish.y.build.alignment.NativeAlignmentTest",
+      "name": "org.autojs.build.alignment.NativeAlignmentTest",
       "reportSha256": "22dc8e0bd57d138403190a52039b435dc259c41d11f3dcefa881260b3a12ca3d",
       "tests": 9,
       "failures": 0,

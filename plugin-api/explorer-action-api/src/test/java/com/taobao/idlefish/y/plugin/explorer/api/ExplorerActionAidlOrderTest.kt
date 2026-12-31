@@ -113,7 +113,7 @@ class ExplorerActionAidlOrderTest {
     }
 
     private fun locateAidlDirectory(): Path {
-        val packagePath = Paths.get("org", "idlefish", "plugin", "explorer", "api")
+        val packagePath = Paths.get("com", "taobao", "idlefish", "y", "plugin", "explorer", "api")
         val candidates = listOf(
             Paths.get("src", "main", "aidl").resolve(packagePath),
             Paths.get("plugin-api", "explorer-action-api", "src", "main", "aidl").resolve(packagePath),

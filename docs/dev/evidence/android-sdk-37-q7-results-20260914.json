@@ -26,11 +26,11 @@
       "sha256": "deeb533c5db68afe50581cfe20d8a066814799b32c277271bcccb4478a58fba3"
     },
     {
-      "path": "app\\src\\androidTest\\java\\org\\idlefish\\idlefish\\core\\http\\CleartextTrafficDeviceTest.kt",
+      "path": "app\\src\\androidTest\\java\\com\\taobao\\idlefish\\y\\core\\http\\CleartextTrafficDeviceTest.kt",
       "sha256": "6d8f7592b1581cb4ba1b7c8e20755e93af82cc63dee0f044d028befb9126ae2f"
     },
     {
-      "path": "app\\src\\androidTest\\java\\org\\idlefish\\idlefish\\core\\http\\NetworkSecurityCompatibilityDeviceTest.kt",
+      "path": "app\\src\\androidTest\\java\\com\\taobao\\idlefish\\y\\core\\http\\NetworkSecurityCompatibilityDeviceTest.kt",
       "sha256": "0e703fb318220258b83162cec5a31e592910c600b22937d42ef581eb8255cb4d"
     },
     {

@@ -344,7 +344,7 @@ def audit():
         text = file.read_text(encoding="utf-8", errors="replace")
         kotlin = file.suffix == ".kt"
         code = strip_code(text, kotlin)
-        relative = file.relative_to(source / "org" / "idlefish" / "idlefish").as_posix() if (source / "org" / "idlefish" / "idlefish") in file.parents else file.relative_to(source).as_posix()
+        relative = file.relative_to(source / "com" / "taobao" / "idlefish" / "y").as_posix() if (source / "com" / "taobao" / "idlefish" / "y") in file.parents else file.relative_to(source).as_posix()
         imports = imports_of(text)
         statics += kotlin_statics(relative, code, imports) if kotlin else java_statics(relative, code, imports)
         for name, register, release in PAIRS:
@@ -622,7 +622,7 @@ def bridge_audit():
     files, statics, untyped, pairs, sticky_reads = [], [], [], [], []
     located = {}
     for file, source in source_files():
-        base = source / "org" / "idlefish" / "idlefish"
+        base = source / "com" / "taobao" / "idlefish" / "y"
         if base not in file.parents:
             continue
         relative = file.relative_to(base).as_posix()
@@ -680,7 +680,7 @@ def bridge_markdown(date, head, files, statics, untyped, pairs, sticky_reads, gu
     selected = {(row[1], row[2].split("#")[0]) for row in guard if row[0] == "field"}
     reasons = whitelist_reasons()
     reported = [row for row in statics if not constant_like(row)]
-    dirty = git_dirty([str(source / "org" / "idlefish" / "idlefish" / p) for source in SOURCES for p in ("engine", "core/plugin")])
+    dirty = git_dirty([str(source / "com" / "taobao" / "idlefish" / "y" / p) for source in SOURCES for p in ("engine", "core/plugin")])
     worktree = f" plus uncommitted edits in {len(dirty)} files of the scanned directories (line numbers follow that working tree)" if dirty else ""
     lines = [
         f"# Static audit of the plugin engine bridges {date}",

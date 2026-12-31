@@ -49,7 +49,7 @@ class PythonRuntimeAidlGoldenTest {
         .joinToString(separator = "") { byte -> "%02x".format(byte.toInt() and 0xff) }
 
     private companion object {
-        val AIDL_PACKAGE_PATH: Path = Paths.get("org", "idlefish", "plugin", "python", "runtime", "api")
+        val AIDL_PACKAGE_PATH: Path = Paths.get("com", "taobao", "idlefish", "y", "plugin", "python", "runtime", "api")
 
         val GOLDEN_SHA256 = linkedMapOf(
             "IPythonExecutionCallback.aidl" to "1b2b6fca423b54854347183cd9e1d0c4d37547064d0f711f09db0239e0155450",

@@ -226,7 +226,7 @@ def extract_kotlin(host):
     BASE = HOST / 'app/src/main/java/com/taobao/idlefish/y/runtime/api/augment'
     runtime = (HOST / 'app/src/main/java/com/taobao/idlefish/y/runtime/ScriptRuntime.kt').read_text(encoding='utf-8')
     imports = {}
-    for m in re.finditer('^import org\\.idlefish\\.idlefish\\.runtime\\.api\\.augment\\.([\\w.]+)(?: as (\\w+))?$', runtime, re.M):
+    for m in re.finditer('^import com\\.taobao\\.idlefish\\.y\\.runtime\\.api\\.augment\\.([\\w.]+)(?: as (\\w+))?$', runtime, re.M):
         imports[m[2] or m[1].split('.')[-1]] = m[1]
     routes = []
     # Mount syntax is code, not strings or comments. Keep offsets for matching

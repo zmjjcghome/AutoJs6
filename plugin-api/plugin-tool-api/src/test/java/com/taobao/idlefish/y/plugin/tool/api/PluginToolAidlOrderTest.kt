@@ -78,7 +78,7 @@ class PluginToolAidlOrderTest {
         .filter { it.isNotEmpty() }
 
     private fun aidlDirectory(): Path {
-        val packagePath = Paths.get("org", "idlefish", "plugin", "tool", "api")
+        val packagePath = Paths.get("com", "taobao", "idlefish", "y", "plugin", "tool", "api")
         val candidates = listOf(
             Paths.get("src", "main", "aidl").resolve(packagePath),
             Paths.get("plugin-api", "plugin-tool-api", "src", "main", "aidl").resolve(packagePath),

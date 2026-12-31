@@ -63,7 +63,7 @@ def tap(node, long=False, phone_insets=False):
         # TYPE_PHONE accessibility bounds can briefly omit the window's status-bar offset.
         windows = adb('shell', 'dumpsys', 'window', 'windows')
         for block in windows.split('  Window #')[1:]:
-            if not re.search(r'^[^\n]* u0 org\.idlefish\.idlefish6\}', block):
+            if not re.search(r'^[^\n]* u0 com\.taobao\.idlefish\.y\}', block):
                 continue
             frame = re.search(r'm?[Ff]rame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]', block)
             if frame:

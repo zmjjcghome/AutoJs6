@@ -46,7 +46,7 @@ class BatchRenameAidlOrderTest {
     }
 
     private fun locateAidlSourceDirectory(): Path {
-        val packagePath = Paths.get("org", "idlefish", "plugin", "batchrename", "api")
+        val packagePath = Paths.get("com", "taobao", "idlefish", "y", "plugin", "batchrename", "api")
         val candidates = listOf(
             Paths.get("src", "main", "aidl").resolve(packagePath),
             Paths.get("plugin-api", "batch-rename-api", "src", "main", "aidl").resolve(packagePath),

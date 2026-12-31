@@ -11,9 +11,10 @@ const UI_EDIT_ROOT = path.join(
   "src",
   "main",
   "java",
-  "org",
+  "com",
+  "taobao",
   "idlefish",
-  "idlefish",
+  "y",
   "ui",
   "edit",
 );

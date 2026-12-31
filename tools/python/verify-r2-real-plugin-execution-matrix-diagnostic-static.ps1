@@ -151,7 +151,7 @@ foreach ($entry in $forbiddenRunnerRegexes.GetEnumerator()) {
 }
 $forbiddenTestRegexes = [ordered]@{
     'JUnit assumption or skip' = '(?i)\b(?:Assume|assumeTrue|assumeFalse|assumeNotNull|assumeNoException)\b'
-    'fake provider reference' = 'org\.idlefish\.plugin\.python\.runtime\.fake'
+    'fake provider reference' = 'com\.taobao\.idlefish\.y\.plugin\.python\.runtime\.fake'
 }
 foreach ($entry in $forbiddenTestRegexes.GetEnumerator()) {
     if ($test -match $entry.Value) {

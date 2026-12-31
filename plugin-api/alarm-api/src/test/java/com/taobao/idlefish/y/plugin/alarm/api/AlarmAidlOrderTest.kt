@@ -64,7 +64,7 @@ class AlarmAidlOrderTest {
     private data class Declaration(val oneway: Boolean, val methods: List<String>)
 
     private companion object {
-        val AIDL_PACKAGE_PATH: Path = Paths.get("org", "idlefish", "plugin", "alarm", "api")
+        val AIDL_PACKAGE_PATH: Path = Paths.get("com", "taobao", "idlefish", "y", "plugin", "alarm", "api")
 
         val FROZEN = linkedMapOf(
             "IAlarmPlugin.aidl" to Declaration(

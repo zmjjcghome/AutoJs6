@@ -40,7 +40,7 @@ sys.path.insert(0, str(HERE))
 
 import device_store_check as base  # noqa: E402
 
-KEYS_DIR = HERE.parent.parent / "app" / "src" / "main" / "java" / "org" / "idlefish" / "idlefish" / "core" / "pref" / "keys"
+KEYS_DIR = HERE.parent.parent / "app" / "src" / "main" / "java" / "com" / "taobao" / "idlefish" / "y" / "core" / "pref" / "keys"
 
 # Values a user could set on the old build: item 1 of appendix D (theme color, night mode, editor text size, plugin
 # center sort), the credential, and one key of each stored type; "res" names a key resource, "name" a literal key.

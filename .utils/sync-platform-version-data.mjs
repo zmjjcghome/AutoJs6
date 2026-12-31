@@ -5,7 +5,7 @@ import { parseProperties } from './utils/properties.mjs';
 
 const UTILS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const IDLEFISH6_DIR = path.resolve(UTILS_DIR, '..');
-const DATA_RELATIVE_DIR = path.join('src', 'main', 'resources', 'org', 'idlefish', 'build', 'platform', 'data');
+const DATA_RELATIVE_DIR = path.join('src', 'main', 'resources', 'org', 'autojs', 'build', 'platform', 'data');
 
 export const PLATFORM_VERSIONS_DIR_ENV = 'IDLEFISH6_GRADLE_PLATFORM_VERSIONS_DIR';
 export const DEFAULT_PLATFORM_VERSIONS_DIR = path.resolve(IDLEFISH6_DIR, '..', 'Idlefish6-Gradle-Platform-Versions');

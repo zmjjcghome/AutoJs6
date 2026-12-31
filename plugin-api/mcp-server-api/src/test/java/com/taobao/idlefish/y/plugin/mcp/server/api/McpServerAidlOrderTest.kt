@@ -59,7 +59,7 @@ class McpServerAidlOrderTest {
     private data class Declaration(val oneway: Boolean, val methods: List<String>)
 
     private companion object {
-        val AIDL_PACKAGE_PATH: Path = Paths.get("org", "idlefish", "plugin", "mcp", "server", "api")
+        val AIDL_PACKAGE_PATH: Path = Paths.get("com", "taobao", "idlefish", "y", "plugin", "mcp", "server", "api")
 
         val FROZEN = linkedMapOf(
             "IMcpServerPlugin.aidl" to Declaration(

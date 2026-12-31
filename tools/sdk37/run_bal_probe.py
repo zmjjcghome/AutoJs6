@@ -96,7 +96,7 @@ def main():
                 activities = adb("shell", "dumpsys", "activity", "activities")
                 (output / "activities-before-below.txt").write_text(activities, encoding="utf-8")
                 tops = re.findall(r"(?:topResumedActivity|mResumedActivity)\s*[:=]\s*ActivityRecord\{[^\n]*?\s"
-                                  r"org\.idlefish\.sdk37\.balfixture/\.TargetActivity\s+t(\d+)\b", activities)
+                                  r"com\.taobao\.idlefish\.y\.sdk37\.balfixture/\.TargetActivity\s+t(\d+)\b", activities)
                 record["taskBeforeBelow"] = [int(task) for task in tops]
             if result.get("completed"):
                 break
@@ -146,7 +146,7 @@ def main():
             # diagnostic after this probe's launch, attributed to its actual PID.
             platform_log = (output / "logcat.txt").read_text(encoding="utf-8", errors="replace")
             launches = list(re.finditer(r"^.*START u\d+ .*cmp=" + re.escape(args.package)
-                + r"/org\.idlefish\.idlefish\.compat\.ActivityLaunchCompatibilityProbeActivity.*$", platform_log, re.MULTILINE))
+                + r"/com\.taobao\.idlefish\.y\.compat\.ActivityLaunchCompatibilityProbeActivity.*$", platform_log, re.MULTILINE))
             current_log = platform_log[launches[-1].end():] if launches else ""
             pid_pattern = re.compile(r"(?:realCallingPid|callingPid): " + str(result["pid"]) + r"[;\]]")
             record["platformBlockEvidence"] = [line for line in current_log.splitlines()

@@ -66,7 +66,7 @@ CLOSE_TAG = re.compile(r"</resources\s*>")
 COMMENT_LINE = re.compile(r"^[ \t]*<!--.*-->[ \t]*$")
 BY_NAME_CALL = re.compile(r"\(\s*\"(string|plurals|array)\"\s*,\s*\"(\w+)\"")
 CODE_XML_REF = re.compile(r"@(string|plurals|array)/(\w+)")
-REFLECT_BY_NAME = re.compile(r"(?<![\w.])R\.(?:string|plurals|array)::class|idlefish6\.R.?\$")
+REFLECT_BY_NAME = re.compile(r"(?<![\w.])R\.(?:string|plurals|array)::class|idlefish\.y\.R.?\$")
 
 
 def rel(path: Path) -> str:

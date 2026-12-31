@@ -103,7 +103,7 @@ class XlsxAidlOrderTest {
     private data class Declaration(val oneway: Boolean, val methods: List<String>)
 
     private companion object {
-        val AIDL_PACKAGE_PATH: Path = Paths.get("org", "idlefish", "plugin", "xlsx", "api")
+        val AIDL_PACKAGE_PATH: Path = Paths.get("com", "taobao", "idlefish", "y", "plugin", "xlsx", "api")
         const val AIDL_PACKAGE = "com.taobao.idlefish.y.plugin.xlsx.api"
         const val TRANSACTION_PREFIX = "TRANSACTION_"
         val METHOD_NAME = Regex("(\\w+)\\(")

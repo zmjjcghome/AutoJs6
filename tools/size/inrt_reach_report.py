@@ -139,7 +139,7 @@ def find_jdeps(explicit):
 
 
 def run_jdeps(jdeps, dirs):
-    command = [jdeps, "-v", "-e", r"org\.idlefish\..*", *[str(d) for d in dirs]]
+    command = [jdeps, "-v", "-e", r"com\.taobao\.idlefish\.y\..*", *[str(d) for d in dirs]]
     out = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if out.returncode != 0 and not out.stdout:
         raise SystemExit("jdeps failed (%d): %s" % (out.returncode, out.stderr.strip()[-500:]))

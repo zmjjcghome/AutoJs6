@@ -60,7 +60,7 @@ class InstallerAidlOrderTest {
     private data class Declaration(val oneway: Boolean, val methods: List<String>)
 
     private companion object {
-        val AIDL_PACKAGE_PATH: Path = Paths.get("org", "idlefish", "plugin", "installer", "api")
+        val AIDL_PACKAGE_PATH: Path = Paths.get("com", "taobao", "idlefish", "y", "plugin", "installer", "api")
 
         val FROZEN = linkedMapOf(
             "IInstallerPlugin.aidl" to Declaration(

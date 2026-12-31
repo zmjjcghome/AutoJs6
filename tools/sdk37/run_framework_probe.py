@@ -333,7 +333,7 @@ def main():
             if not validate_allfiles_page(xml, config["expectAllFiles"]):
                 result["errors"].append("Settings page identity or all-files switch state is incorrect")
         (args.output / "windows.txt").write_text(windows, encoding="utf-8")
-        if args.suite in ("storage", "widgets") and not re.search(r"mCurrentFocus=.*org\.idlefish\.idlefish6/.*ScriptExecuteActivity", windows):
+        if args.suite in ("storage", "widgets") and not re.search(r"mCurrentFocus=.*com\.taobao\.idlefish\.y/.*ScriptExecuteActivity", windows):
             result["errors"].append("Probe host Activity is not in the foreground")
         capture = subprocess.run([args.adb, "-s", args.serial, "exec-out", "screencap", "-p"], capture_output=True, timeout=20)
         if capture.returncode or not capture.stdout.startswith(b"\x89PNG\r\n\x1a\n"):

@@ -135,8 +135,8 @@ class FakeDexCompilerEngineTest {
     fun rejectsNonCanonicalAndUnsafeEntryNames() {
         listOf(
             "../Program.class",
-            "org//idlefish/Program.class",
-            "org/./idlefish/Program.class",
+            "com/taobao/idlefish/y//Program.class",
+            "com/taobao/idlefish/y/./Program.class",
             "C:/Program.class",
             "com/taobao/idlefish/y/Program.class\u0000tail",
         ).forEach { entryName ->

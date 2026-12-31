@@ -55,7 +55,7 @@ $repositoryRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."
 $reportDirectory = Join-Path $repositoryRoot "build\reports\yolo"
 $sourceReportPath = Join-Path $reportDirectory "r6-source.generated.json"
 $artifactReportPath = Join-Path $reportDirectory "r6-publishable.generated.json"
-$trustSourcePath = Join-Path $repositoryRoot "app\src\main\java\org\idlefish\idlefish\core\plugin\center\PluginTrustManager.kt"
+$trustSourcePath = Join-Path $repositoryRoot "app\src\main\java\com\taobao\idlefish\y\core\plugin\center\PluginTrustManager.kt"
 $modelWeightsNotDistributedPattern = '(?is)model weights.*not\s+distributed'
 $providerAllowedAssets = @(
     "assets/THIRD_PARTY_NOTICES.md",
