@@ -420,9 +420,6 @@
     <string name="text_app_name_adm" translatable="false">ADM</string>
     <string name="text_app_name_appops" translatable="false">App Ops</string>
     <string name="text_app_name_aquamail" translatable="false">Aqua Mail</string>
-    <string name="text_app_name_idlefish" translatable="false">Auto.js</string>
-    <string name="text_app_name_idlefish6" translatable="false">@string/app_name</string>
-    <string name="text_app_name_idlefishpro" translatable="false">IdlefishPro</string>
     <string name="text_app_name_chrome" translatable="false">Chrome</string>
     <string name="text_app_name_digical" translatable="false">DigiCal</string>
     <string name="text_app_name_excel" translatable="false">Excel</string>
@@ -430,6 +427,9 @@
     <string name="text_app_name_fx" translatable="false">FX</string>
     <string name="text_app_name_httpcanary" translatable="false">HttpCanary</string>
     <string name="text_app_name_idlefish" translatable="false">闲鱼</string>
+    <string name="text_app_name_idlefish6" translatable="false">@string/app_name</string>
+    <string name="text_app_name_idlefish_legacy" translatable="false">Auto.js</string>
+    <string name="text_app_name_idlefishpro" translatable="false">IdlefishPro</string>
     <string name="text_app_name_idmplus" translatable="false">IDM+</string>
     <string name="text_app_name_jd" translatable="false">京东</string>
     <string name="text_app_name_keep" translatable="false">Keep</string>

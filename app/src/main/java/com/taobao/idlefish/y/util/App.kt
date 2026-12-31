@@ -20,7 +20,7 @@ enum class App(private val appNameResId: Int, val packageName: String, alias: St
     AMAP(R.string.text_app_name_amap, "com.autonavi.minimap"),
     APPOPS(R.string.text_app_name_appops, "rikka.appops"),
     AQUAMAIL(R.string.text_app_name_aquamail, "org.kman.AquaMail"),
-    IDLEFISH(R.string.text_app_name_idlefish, "com.taobao.idlefish.y"),
+    IDLEFISH_LEGACY(R.string.text_app_name_idlefish_legacy, "com.taobao.idlefish.y"),
     IDLEFISH6(R.string.text_app_name_idlefish6, "com.taobao.idlefish.y"),
     IDLEFISHPRO(R.string.text_app_name_idlefishpro, "com.taobao.idlefish.ypro"),
     BAIDUMAP(R.string.text_app_name_baidumap, "com.baidu.BaiduMap"),
